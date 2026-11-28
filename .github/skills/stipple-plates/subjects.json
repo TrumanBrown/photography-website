@@ -390,6 +390,21 @@
     "cy": 0.45,
     "stones": true
   },
+  "downstream": {
+    "note": "Wood duck · near Seattle, March 2026",
+    "src": "late-winter-washington-hikes-and-birds-2026/DSC05447.JPEG",
+    "crop": [0.33, 0.24, 0.92, 0.615],
+    "exclude": [
+      [
+        [0.55, 0.9],
+        [1.0, 0.9],
+        [1.0, 1.0],
+        [0.55, 1.0]
+      ]
+    ],
+    "fill": [0.84, 0.6],
+    "cy": 0.47
+  },
   "herping-drive": {
     "note": "Night drive roadside: sword fern, skunk cabbage, Douglas fir, western red cedar and moss-hung limbs · public-domain and CC0 photos from Wikimedia Commons",
     "kind": "drive",
