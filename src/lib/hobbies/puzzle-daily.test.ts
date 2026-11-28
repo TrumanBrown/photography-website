@@ -1,0 +1,97 @@
+import { describe, expect, it } from "vitest";
+import {
+  dailyRound,
+  dayNumber,
+  dayOf,
+  dayOrder,
+  nextMore,
+  readDay,
+  readMore,
+  shareText,
+} from "./puzzle-daily";
+
+describe("dayNumber", () => {
+  it("turns at the visitor's own midnight", () => {
+    const late = dayNumber(new Date(2026, 10, 28, 23, 59));
+    const early = dayNumber(new Date(2026, 10, 29, 0, 1));
+    expect(early - late).toBe(1);
+    expect(late).toBe(dayOf("2026-11-28"));
+  });
+});
+
+describe("dailyRound", () => {
+  const epoch = dayOf("2026-11-28");
+
+  it("plays list 1 on the launch day and counts up from there", () => {
+    expect(dailyRound(epoch, epoch, 14)).toEqual({ list: 1, index: 0 });
+    expect(dailyRound(epoch + 13, epoch, 14)).toEqual({ list: 14, index: 13 });
+  });
+
+  it("keeps every earlier day the same when rounds are added to the end", () => {
+    for (let d = epoch; d < epoch + 14; d++) {
+      expect(dailyRound(d, epoch, 14)).toEqual(dailyRound(d, epoch, 30));
+    }
+  });
+
+  it("wraps round once every round has been played", () => {
+    expect(dailyRound(epoch + 14, epoch, 14)).toEqual({ list: 15, index: 0 });
+  });
+
+  it("plays list 1 before the launch", () => {
+    expect(dailyRound(epoch - 3, epoch, 14)).toEqual({ list: 1, index: 0 });
+  });
+});
+
+describe("readDay", () => {
+  const check = (s: Record<string, unknown>) =>
+    typeof s.guess === "number" ? { guess: s.guess } : null;
+
+  it("keeps today's progress and drops another day's", () => {
+    expect(readDay({ day: 5, guess: 3 }, 5, check)).toEqual({ guess: 3 });
+    expect(readDay({ day: 4, guess: 3 }, 5, check)).toBeNull();
+    expect(readDay("junk", 5, check)).toBeNull();
+    expect(readDay({ day: 5, guess: "x" }, 5, check)).toBeNull();
+  });
+});
+
+describe("More rounds", () => {
+  it("resets the count when the day turns", () => {
+    expect(readMore({ day: 4, played: [1, 2], scores: {} }, 5)).toEqual({
+      day: 5,
+      played: [],
+      scores: {},
+    });
+    expect(
+      readMore({ day: 5, played: [1, "x"], scores: { 1: 90 } }, 5),
+    ).toEqual({ day: 5, played: [1], scores: { 1: 90 } });
+  });
+
+  it("deals unplayed rounds in the day's order and stops at the cap", () => {
+    const order = dayOrder(8, 20000);
+    expect([...order].sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(dayOrder(8, 20000)).toEqual(order);
+    expect(dayOrder(8, 20001)).not.toEqual(order);
+    const state = { day: 20000, played: [order[0]], scores: {} };
+    expect(nextMore(order, state, 5)).toBe(order[1]);
+    expect(nextMore(order, { ...state, played: order.slice(0, 5) }, 5)).toBe(
+      null,
+    );
+    expect(nextMore(order, { ...state, played: order }, 10)).toBe(null);
+  });
+});
+
+describe("shareText", () => {
+  it("names the list and the day and ends with where to play", () => {
+    expect(
+      shareText(
+        "Out of place",
+        3,
+        new Date(2026, 10, 30),
+        ["\u{1F7E9}\u{1F7E8}", "2,550"],
+        "trumanbrown.com/hobbies/out-of-place",
+      ),
+    ).toBe(
+      "Out of place 3, November 30\n\u{1F7E9}\u{1F7E8}\n2,550\ntrumanbrown.com/hobbies/out-of-place",
+    );
+  });
+});

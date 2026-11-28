@@ -138,6 +138,12 @@ const hobbies = defineCollection({
     /** Explicit ordering on the hobbies landing page (ascending). */
     order: z.number().int().nullable().optional(),
     /**
+     * Which group of Things to try it sits in: a "puzzle" is a daily game
+     * that takes the whole screen (Narrow nature and the puzzles after it),
+     * listed under Daily puzzles above the hobbies. See sortHobbies.
+     */
+    kind: z.enum(["hobby", "puzzle"]).default("hobby"),
+    /**
      * Which interactive island to mount on the hobby page. One island per
      * hobby; null/omitted renders the page without an interactive.
      */
@@ -151,6 +157,10 @@ const hobbies = defineCollection({
         "travel-map",
         "pixel-hike",
         "repo-explorer",
+        "out-of-place",
+        "how-high",
+        "downstream",
+        "earth-day",
       ])
       .nullable()
       .optional(),

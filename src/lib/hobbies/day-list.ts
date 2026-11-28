@@ -67,7 +67,6 @@ import {
 } from "./day-list-pixel";
 import {
   assignTints,
-  hexRgb,
   photoHues,
   punch,
   ringFor,
@@ -90,6 +89,7 @@ import {
   type RevealPlan,
   type Tier,
 } from "./day-list-reveal";
+import { TIER_RGB, entryFraction } from "./pixel-game";
 import puzzles from "./day-list.json";
 import { nameParts } from "./day-list-names";
 import { speciesName } from "../species-name";
@@ -395,25 +395,7 @@ export function scoreGuess(
 
 type Scored = ReturnType<typeof scoreGuess>;
 
-/**
- * Where the straight line from a pin to a place's middle crosses into its
- * boundary, as a share of the way (0 when the pin is already inside). The
- * line the bullseye leaves behind stops there, since the distance is
- * measured to the boundary.
- */
-export function entryFraction(pin: LonLat, to: LonLat, box: Box): number {
-  const axis = (a: number, q: number, lo: number, hi: number) =>
-    a < lo ? (lo - a) / (q - a) : a > hi ? (hi - a) / (q - a) : 0;
-  return clamp(
-    Math.max(
-      0,
-      axis(pin.lon, to.lon, box.w, box.e),
-      axis(pin.lat, to.lat, box.s, box.n),
-    ),
-    0,
-    1,
-  );
-}
+export { entryFraction } from "./pixel-game";
 
 /** Where to send people from the share text. */
 const SHARE_URL = `${siteConfig.domain}/hobbies/narrow-nature`;
@@ -815,15 +797,6 @@ interface MapFrame extends Frame {
 
 /** The camera's move to the answer. */
 const CAMERA_MS = 820;
-/**
- * Each result's colour on the map, by tier, matching the share squares: red
- * a world away, orange, yellow, green near, and the game's amber inside.
- * The verdict banner uses the same ones (DayList.astro).
- */
-const TIER_RGB: Record<"day" | "night", RGB[]> = {
-  day: ["#c8352c", "#ef7f22", "#f0d43a", "#4fae3c", "#ffb000"].map(hexRgb),
-  night: ["#f0584f", "#f59238", "#f5dc4a", "#62c44c", "#ffb000"].map(hexRgb),
-};
 /** Each species' bearing round its ring, for its token. */
 const BEARINGS = [-48, 30, -120, 120, -10, 70];
 /** Under this radius, in map pixels, a ring shows as a dot. */

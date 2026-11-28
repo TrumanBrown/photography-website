@@ -1,0 +1,158 @@
+/**
+ * What every daily puzzle shares about days: today's number, which round is
+ * today's, saved progress, the More rounds a browser has played, and the
+ * share line. Narrow nature (day-list.ts) keeps its own versions of these,
+ * written before the other puzzles existed.
+ *
+ * A puzzle's daily list starts at its launch day (`epoch`): list 1 is that
+ * day's round, list 2 the next day's, and so on. Rounds added to the end of a
+ * set before the list reaches them leave every earlier day as it was, so a
+ * set can grow without changing anyone's today. Once every round has been
+ * played the list wraps round to the start.
+ */
+
+/** Days since 1970 by the visitor's own calendar, so the list turns at their midnight. */
+export function dayNumber(at: Date = new Date()): number {
+  return Math.floor(
+    Date.UTC(at.getFullYear(), at.getMonth(), at.getDate()) / 86_400_000,
+  );
+}
+
+/** The day number of a "YYYY-MM-DD" date. */
+export function dayOf(iso: string): number {
+  const [y, m, d] = iso.split("-").map(Number);
+  return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+}
+
+/**
+ * Today's list number (1 on the launch day) and which of `count` rounds it
+ * plays. A day before the launch plays list 1.
+ */
+export function dailyRound(
+  day: number,
+  epoch: number,
+  count: number,
+): { list: number; index: number } {
+  const n = Math.max(0, day - epoch);
+  return { list: n + 1, index: count > 0 ? n % count : 0 };
+}
+
+/** "November 28", for the share line and the title panel. */
+export const shortDate = (at: Date = new Date()): string =>
+  new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric" }).format(
+    at,
+  );
+
+export function readStore(key: string): unknown {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeStore(key: string, value: unknown): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* private browsing; the puzzle still plays, it just won't persist */
+  }
+}
+
+/**
+ * Saved progress for `day`, or null when what's saved is from another day or
+ * isn't the shape `check` expects. Each puzzle stores `{ day, ...state }`.
+ */
+export function readDay<T>(
+  raw: unknown,
+  day: number,
+  check: (s: Record<string, unknown>) => T | null,
+): T | null {
+  if (!raw || typeof raw !== "object") return null;
+  const s = raw as Record<string, unknown>;
+  if (s.day !== day) return null;
+  return check(s);
+}
+
+/** How many More rounds a browser has played today, and which. */
+export interface MoreState {
+  day: number;
+  played: number[];
+  scores: Record<string, number>;
+}
+
+/** More rounds from storage, with today's count reset when the day turns. */
+export function readMore(raw: unknown, day: number): MoreState {
+  const fresh: MoreState = { day, played: [], scores: {} };
+  if (!raw || typeof raw !== "object") return fresh;
+  const s = raw as Partial<MoreState>;
+  if (s.day !== day) return fresh;
+  return {
+    day,
+    played: Array.isArray(s.played)
+      ? s.played.filter((v): v is number => Number.isInteger(v))
+      : [],
+    scores:
+      s.scores && typeof s.scores === "object"
+        ? (s.scores as Record<string, number>)
+        : {},
+  };
+}
+
+/**
+ * The next More round: the first in `order` (a list of round indexes) this
+ * browser hasn't played today, or null once the day's `cap` is reached or
+ * none are left. The More pool is kept apart from the daily set, so a More
+ * round can never spoil a future daily one.
+ */
+export function nextMore(
+  order: number[],
+  state: MoreState,
+  cap: number,
+): number | null {
+  if (state.played.length >= cap) return null;
+  return order.find((i) => !state.played.includes(i)) ?? null;
+}
+
+/**
+ * The same shuffle of `count` round indexes for everyone on `day`, so More
+ * rounds come in a different order each day.
+ */
+export function dayOrder(count: number, day: number): number[] {
+  const order = Array.from({ length: count }, (_, i) => i);
+  // mulberry32, seeded by the day
+  let a = day >>> 0;
+  const rand = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+/**
+ * The text a daily result copies: "<Name> 12, November 28", the result's
+ * lines (squares, numbers), then where to play. The squares are the grid
+ * people expect from daily puzzles; the page itself never shows emoji.
+ */
+export function shareText(
+  name: string,
+  list: number,
+  date: Date,
+  lines: string[],
+  url: string,
+): string {
+  return [`${name} ${list}, ${shortDate(date)}`, ...lines, url].join("\n");
+}
+
+/** Share on a phone, where most plays are; copy everywhere else. */
+export const sharesNatively = (): boolean =>
+  typeof navigator.share === "function" &&
+  window.matchMedia("(pointer: coarse)").matches;

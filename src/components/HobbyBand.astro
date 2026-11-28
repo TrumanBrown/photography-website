@@ -1,9 +1,20 @@
 ---
 import { getCollection } from "astro:content";
 import PlateArt from "@/components/PlateArt.astro";
-import { sortHobbies, hobbySlug, hobbyVerb } from "@/lib/hobbies";
+import {
+  isPuzzle,
+  sortHobbies,
+  hobbySlug,
+  hobbyVerb,
+  thingsToTryLine,
+} from "@/lib/hobbies";
 
 const hobbies = sortHobbies(await getCollection("hobbies"));
+// The daily puzzles on one row, the hobbies on the next, as on /hobbies/.
+const rows = [
+  { label: "Daily puzzles", items: hobbies.filter(isPuzzle) },
+  { label: "Hobbies", items: hobbies.filter((h) => !isPuzzle(h)) },
+].filter((r) => r.items.length > 0);
 ---
 
 {
@@ -12,20 +23,25 @@ const hobbies = sortHobbies(await getCollection("hobbies"));
       <div class="in">
         <div class="bhead">
           <h2 id="things-to-try">Things to try</h2>
-          <span class="u-label">Six hobbies I actually do</span>
+          <span class="u-label">{thingsToTryLine(hobbies)}</span>
         </div>
-        <div class="toyrow">
-          {hobbies.map((entry) => {
-            const slug = hobbySlug(entry);
-            return (
-              <a class="tcard" href={`/hobbies/${slug}/`} data-open="hobby">
-                <PlateArt slug={slug} size="mini" />
-                <span class="tn">{entry.data.title}</span>
-                <span class="tv">{hobbyVerb(slug)} →</span>
-              </a>
-            );
-          })}
-        </div>
+        {rows.map((row) => (
+          <div class="group">
+            <h3 class="u-label">{row.label}</h3>
+            <div class="toyrow">
+              {row.items.map((entry) => {
+                const slug = hobbySlug(entry);
+                return (
+                  <a class="tcard" href={`/hobbies/${slug}/`} data-open="hobby">
+                    <PlateArt slug={slug} size="mini" />
+                    <span class="tn">{entry.data.title}</span>
+                    <span class="tv">{hobbyVerb(slug)} →</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   )
@@ -56,9 +72,16 @@ const hobbies = sortHobbies(await getCollection("hobbies"));
     font-weight: 300;
     margin: 0;
   }
+  .group + .group {
+    margin-top: 30px;
+  }
+  .group h3 {
+    margin: 0 0 12px;
+    font-weight: 400;
+  }
   .toyrow {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 26px 16px;
   }
   .tcard {

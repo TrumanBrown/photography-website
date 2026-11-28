@@ -7,13 +7,21 @@ export function hobbySlug(entry: Hobby): string {
   return entry.id.replace(/\.(json|ya?ml)$/i, '');
 }
 
+/** A daily puzzle (Narrow nature and the ones after it) rather than a hobby. */
+export function isPuzzle(entry: Hobby): boolean {
+  return entry.data.kind === 'puzzle';
+}
+
 /**
- * Sort policy for the hobbies landing page: entries with an explicit `order`
- * come first (ascending), then the rest alphabetically by title.
+ * Sort policy for the hobbies landing page: the daily puzzles first, then
+ * the hobbies. Within each, entries with an explicit `order` come first
+ * (ascending), then the rest alphabetically by title.
  */
 export function sortHobbies(entries: Hobby[]): Hobby[] {
   const list = [...entries];
   list.sort((a, b) => {
+    const ap = isPuzzle(a);
+    if (ap !== isPuzzle(b)) return ap ? -1 : 1;
     const ao = a.data.order;
     const bo = b.data.order;
     if (ao != null && bo != null) return ao - bo;
@@ -22,6 +30,23 @@ export function sortHobbies(entries: Hobby[]): Hobby[] {
     return a.data.title.localeCompare(b.data.title);
   });
   return list;
+}
+
+/**
+ * The plates the front door's Things to try row shows: Narrow nature and
+ * the hobbies. Eleven plates in one row would be too small to read, so the
+ * newer puzzles are left to /hobbies/. Each keeps the view transition name
+ * of its card there (`plate-<n>`, by its place in sortHobbies), so it lands
+ * on its own card.
+ */
+export function frontDoorPlates(
+  entries: Hobby[],
+): { entry: Hobby; vt: string }[] {
+  return sortHobbies(entries)
+    .map((entry, i) => ({ entry, vt: `plate-${i + 1}` }))
+    .filter(
+      ({ entry }) => !isPuzzle(entry) || hobbySlug(entry) === 'narrow-nature',
+    );
 }
 
 /**
@@ -44,12 +69,14 @@ export function hobbyVerb(slug: string): string {
 
 /**
  * What's in Things to try, said the same way everywhere it's counted: "6
- * hobbies and a daily puzzle". Narrow nature is the puzzle; the rest are
- * hobbies.
+ * hobbies and 5 daily puzzles", or "6 hobbies and a daily puzzle" while
+ * there's only one.
  */
 export function thingsToTryLine(entries: Hobby[]): string {
-  const hobbies = entries.filter((h) => hobbySlug(h) !== 'narrow-nature').length;
-  const puzzle = hobbies < entries.length;
+  const puzzles = entries.filter(isPuzzle).length;
+  const hobbies = entries.length - puzzles;
   const noun = hobbies === 1 ? 'hobby' : 'hobbies';
-  return puzzle ? `${hobbies} ${noun} and a daily puzzle` : `${hobbies} ${noun}`;
+  if (!puzzles) return `${hobbies} ${noun}`;
+  const daily = puzzles === 1 ? 'a daily puzzle' : `${puzzles} daily puzzles`;
+  return `${hobbies} ${noun} and ${daily}`;
 }

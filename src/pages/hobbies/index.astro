@@ -2,9 +2,27 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HobbyCard from "@/components/HobbyCard.astro";
-import { sortHobbies } from "@/lib/hobbies";
+import { isPuzzle, sortHobbies } from "@/lib/hobbies";
 
 const hobbies = sortHobbies(await getCollection("hobbies"));
+// Two groups, the daily puzzles above the hobbies. Each card's view
+// transition name follows its place in the whole list, which is what the
+// front door's plates land on (frontDoorPlates).
+const cards = hobbies.map((entry, i) => ({ entry, vt: `plate-${i + 1}` }));
+const groups = [
+  {
+    id: "puzzles",
+    title: "Daily puzzles",
+    line: "A new round every day",
+    cards: cards.filter((c) => isPuzzle(c.entry)),
+  },
+  {
+    id: "hobbies",
+    title: "Hobbies",
+    line: "Things I actually do",
+    cards: cards.filter((c) => !isPuzzle(c.entry)),
+  },
+].filter((g) => g.cards.length > 0);
 ---
 
 <BaseLayout
@@ -29,14 +47,30 @@ const hobbies = sortHobbies(await getCollection("hobbies"));
           Nothing here yet.
         </div>
       ) : (
-        <ul class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {hobbies.map((entry, i) => (
-            <li>
-              <HobbyCard entry={entry} vt={`plate-${i + 1}`} />
-            </li>
-          ))}
-        </ul>
+        groups.map((group) => (
+          <section class="group" aria-labelledby={`group-${group.id}`}>
+            <div class="shead">
+              <h2 id={`group-${group.id}`}>{group.title}</h2>
+              <span class="shead-link">{group.line}</span>
+            </div>
+            <ul class="mt-5 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {group.cards.map(({ entry, vt }) => (
+                <li>
+                  <HobbyCard entry={entry} vt={vt} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
       )
     }
   </section>
 </BaseLayout>
+
+<style>
+  .group + .group {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+</style>

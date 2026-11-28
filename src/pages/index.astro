@@ -20,7 +20,12 @@ import Resume from "@/components/about/Resume.astro";
 import Projects from "@/components/about/Projects.astro";
 import { sortSessions, sessionSlug, splitSessionTitle } from "@/lib/sessions";
 import { buildLeadFrames, coverFileOf, type LeadItem } from "@/lib/archive";
-import { sortHobbies, hobbySlug, thingsToTryLine } from "@/lib/hobbies";
+import {
+  sortHobbies,
+  hobbySlug,
+  thingsToTryLine,
+  frontDoorPlates,
+} from "@/lib/hobbies";
 import { jsonForScript } from "@/lib/html";
 import { instagramUrl } from "@/lib/instagram";
 import { defaultPreview } from "@/lib/og";
@@ -46,6 +51,7 @@ const imageFor = (slug: string, file: string) =>
 
 const sessions = sortSessions(await getCollection("sessions"));
 const hobbies = sortHobbies(await getCollection("hobbies"));
+const doorPlates = frontDoorPlates(hobbies);
 const totalPhotos = sessions.reduce((n, s) => n + s.data.images.length, 0);
 const places = new Set(
   sessions.map((s) => s.data.location?.trim()).filter(Boolean),
@@ -275,14 +281,10 @@ const pageSchema = sitePhoto && {
             <span class="u-label">{thingsToTryLine(hobbies)}</span>
             <span class="drow-go">Try one →</span>
           </span>
-          <span class="strip plates" style={`--n:${hobbies.length}`}>
+          <span class="strip plates" style={`--n:${doorPlates.length}`}>
             {
-              hobbies.map((entry, i) => (
-                <PlateArt
-                  slug={hobbySlug(entry)}
-                  size="mini"
-                  vt={`plate-${i + 1}`}
-                />
+              doorPlates.map(({ entry, vt }) => (
+                <PlateArt slug={hobbySlug(entry)} size="mini" vt={vt} />
               ))
             }
           </span>

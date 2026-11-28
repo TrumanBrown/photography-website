@@ -1,0 +1,505 @@
+/*
+ * The daily puzzles' shared look: Narrow nature's pixel world (picked
+ * 2026-11-24), lifted out of DayList.astro so every puzzle after it looks
+ * like its sibling. Fonts, the day and night tokens, the page that doesn't
+ * scroll, Jersey type, the navy panels, the map's labels (place, rings,
+ * coordinates, the distance tape), the verdict banner in its tier colours,
+ * and the keys that press. Everything is under `.dl`, the game's root, so
+ * a puzzle's own styles sit beside it under their own prefix.
+ *
+ * Narrow nature still carries its own copy inside DayList.astro. Keep the
+ * two in step until it imports this file too.
+ */
+/* Jersey 15 and 25 (OFL, public/fonts/OFL-jersey.txt), the title screen's
+   pixel faces. Only .dl uses them, so no other page downloads them. */
+@font-face {
+  font-family: "Jersey 25";
+  src: url("/fonts/jersey-25.woff2") format("woff2");
+  font-display: block;
+}
+@font-face {
+  font-family: "Jersey 15";
+  src: url("/fonts/jersey-15.woff2") format("woff2");
+  font-display: block;
+}
+
+.dl {
+  --slate: #122a5b;
+  --rim: #2d4f8f;
+  --drop: #0a1838;
+  --snow: #f5f8fc;
+  --dim: #b9c9de;
+  --amber: #ffb000;
+  --amber-hi: #ffd35c;
+  --amber-lo: #c77f00;
+  --red: #d8402c;
+  --sea: #3f7fcf;
+  --key: #f5f8fc;
+  --key-hi: #ffffff;
+  --key-lo: #b9c9de;
+  --card-paper: #f5f8fc;
+  --card-ink: #122a5b;
+  --card-ink-2: #2d4f8f;
+  --c1: #5577e0;
+  --c2: #24a9b5;
+  --c3: #4fae3c;
+  --c4: #e9b21b;
+  --c5: #ef7f22;
+  --c6: #dd3f37;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* The hand, the months and the postcard are drawn for a 1440 x 900
+     screen and grow with a bigger one, so a big laptop screen shows them
+     the same share of the screen (--hud-b, one of their pixels). */
+  --hud-b: clamp(1px, min(calc(100vw / 1440), calc(100vh / 900)), 1.6px);
+  --b: 1px;
+  /* Six cards in a row beside the months: the hand starts 18px in, with
+     five 14px gaps, then a 22px gap and the 372px months 18px from the
+     right edge. They're as tall as the band under the map allows and
+     take any spare width, up to 1.25 times as wide as tall, as a wider
+     photo, so the cards never cover more of the map's southern edge. */
+  --card-w: clamp(
+    84px,
+    calc((100vw - 500 * var(--hud-b)) / 6),
+    calc(164 * var(--hud-b))
+  );
+  --card-hd: calc(205 * var(--hud-b));
+  --edge: 15px;
+}
+html.dark .dl {
+  --slate: #071230;
+  --rim: #1f3a72;
+  --drop: #030918;
+  --snow: #e9eff8;
+  --dim: #8fa3c4;
+  --sea: #10224a;
+  --key: #2a3f6e;
+  --key-hi: #3d5690;
+  --key-lo: #16264a;
+  --card-paper: #dfe7f3;
+  --amber-lo: #b06f00;
+  --red: #f0604a;
+  --c1: #6f8cf0;
+  --c2: #2fc0c9;
+  --c3: #62c44c;
+  --c4: #f2c230;
+  --c5: #f59238;
+  --c6: #f0584f;
+}
+
+/* The game is the page: no scroll either way, and the sea behind it. */
+html:has(.dl),
+html:has(.dl) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html:has(.dl) {
+  background: #3f7fcf;
+}
+html.dark:has(.dl) {
+  background: #10224a;
+}
+html:has(.dl) body {
+  background: transparent;
+}
+
+.dl {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--sea);
+  color: var(--snow);
+  font-family: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  text-wrap-style: pretty;
+}
+.dl *,
+.dl *::before,
+.dl *::after {
+  box-sizing: border-box;
+}
+.dl [hidden] {
+  display: none !important;
+}
+.dl :focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 0;
+}
+.dl :focus-visible:not(.dl-key) {
+  box-shadow: none;
+}
+.dl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Pixel type ---------- */
+
+.dl-px25,
+.dl-px15 {
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: none;
+}
+.dl-px25 {
+  font-family: "Jersey 25", ui-sans-serif, sans-serif;
+}
+.dl-px15 {
+  font-family: "Jersey 15", ui-sans-serif, sans-serif;
+}
+
+/* A solid pixel panel: slate, a lit rim, a hard drop. Everything written
+   over the map sits on one, so the land never shows through small type. */
+.dl-panel {
+  background: var(--slate);
+  color: var(--snow);
+  box-shadow:
+    inset 0 0 0 3px var(--rim),
+    0 0 0 3px var(--drop),
+    6px 6px 0 3px var(--drop);
+}
+
+/* ---------- The scene ---------- */
+
+.dl-map {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+  outline: none;
+}
+.dl-map.is-zoomed {
+  cursor: grab;
+}
+.dl-map.is-panning {
+  cursor: grabbing;
+}
+.dl.is-done .dl-map:not(.is-zoomed) {
+  cursor: default;
+}
+.dl-map:focus-visible {
+  outline: none;
+}
+.dl-map:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 3px solid var(--amber);
+  pointer-events: none;
+}
+.dl-map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+.dl-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.dl-ui > * {
+  pointer-events: auto;
+}
+
+/* What the map puts down: each ring's km, the place's name, its
+   coordinates. */
+.dl-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.dl-place {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 8px 5px;
+  font-size: 24px;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--slate);
+  color: var(--snow);
+  box-shadow:
+    0 0 0 3px var(--red),
+    4px 4px 0 3px var(--drop);
+}
+.dl-rk,
+.dl-rh {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  height: 24px;
+  padding: 0 7px;
+  font-size: 18px;
+  line-height: 23px;
+  white-space: nowrap;
+  background: var(--slate);
+  color: var(--snow);
+  box-shadow:
+    0 0 0 2px var(--drop),
+    3px 3px 0 2px var(--drop);
+}
+.dl-rk.is-hot {
+  background: var(--drop);
+  box-shadow:
+    0 0 0 2px currentColor,
+    3px 3px 0 2px var(--drop);
+}
+.dl-coords {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  padding: 2px 8px 4px;
+  font-size: 22px;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ff7a5c;
+  background: var(--slate);
+  box-shadow:
+    0 0 0 2px var(--drop),
+    3px 3px 0 2px var(--drop);
+}
+.dl-coords .dl-c-off {
+  color: transparent;
+}
+/* The distance ticking up at the line's head as it runs to the place,
+   taking the result's colour as the finder locks on. */
+.dl-tape {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  padding: 2px 8px 4px;
+  font-size: 22px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--snow);
+  background: var(--slate);
+  box-shadow:
+    0 0 0 2px var(--drop),
+    3px 3px 0 2px var(--drop);
+}
+.dl-tape[data-tier] {
+  color: #122a5b;
+  background: var(--tier);
+}
+/* A photo flying from its card to its ring, in whole map pixels. */
+.dl-fly {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* The verdict, dropped in from the top edge once the map has shown the
+   answer. */
+.dl-banner {
+  position: absolute;
+  z-index: 5;
+  left: calc(var(--edge) + 3px);
+  top: 0;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 22px 22px 12px;
+  background: var(--tier);
+  color: var(--slate);
+  white-space: nowrap;
+  box-shadow:
+    inset 0 -4px 0 var(--tier-lo),
+    0 0 0 3px var(--drop),
+    6px 6px 0 3px var(--drop);
+}
+html.dark .dl-banner {
+  color: #071230;
+}
+/* Each result in its own colour, the same bands as the share squares:
+   the game's amber inside the place, then green, yellow, orange and red
+   the further off (TIER_RGB in day-list.ts). */
+.dl {
+  --tier: var(--amber);
+  --tier-lo: var(--amber-lo);
+}
+.dl [data-tier="3"] {
+  --tier: #4fae3c;
+  --tier-lo: #2f7a27;
+}
+.dl [data-tier="2"] {
+  --tier: #f0d43a;
+  --tier-lo: #b89a12;
+}
+.dl [data-tier="1"] {
+  --tier: #ef7f22;
+  --tier-lo: #b3570c;
+}
+.dl [data-tier="0"] {
+  --tier: #c8352c;
+  --tier-lo: #8e2018;
+}
+html.dark .dl [data-tier="3"] {
+  --tier: #62c44c;
+}
+html.dark .dl [data-tier="2"] {
+  --tier: #f5dc4a;
+}
+html.dark .dl [data-tier="1"] {
+  --tier: #f59238;
+}
+html.dark .dl [data-tier="0"] {
+  --tier: #f0584f;
+}
+.dl-banner[data-tier="0"],
+html.dark .dl-banner[data-tier="0"] {
+  color: #fff;
+}
+.dl-banner b {
+  font-size: 41px;
+  line-height: 0.85;
+  font-weight: 400;
+  transform-origin: 0 60%;
+}
+.dl-banner span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* ---------- Keys ---------- */
+/* A square key with a dark outline, a lit top edge and a hard drop under
+   it. Pressed, it sits 4px down on its own drop. */
+.dl-key {
+  --k-face: var(--key);
+  --k-hi: var(--key-hi);
+  --k-lo: var(--key-lo);
+  --k-ink: var(--drop);
+  --k-drop: calc(4 * var(--b));
+  --k-text: var(--slate);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--b));
+  margin: 0 0 var(--k-drop);
+  padding: 0 calc(12 * var(--b));
+  border: 0;
+  border-radius: 0;
+  background: var(--k-face);
+  color: var(--k-text);
+  font-family: "Jersey 15", ui-sans-serif, sans-serif;
+  font-size: calc(24 * var(--b));
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 0 calc(3 * var(--b)) 0 var(--k-hi),
+    inset 0 calc(-3 * var(--b)) 0 var(--k-lo),
+    0 0 0 calc(3 * var(--b)) var(--k-ink),
+    0 calc(var(--k-drop) + 3 * var(--b)) 0 0 var(--k-ink);
+  transition:
+    transform 60ms var(--ease-out),
+    box-shadow 60ms var(--ease-out);
+  -webkit-font-smoothing: none;
+}
+a.dl-key:hover {
+  text-decoration: none;
+}
+html.dark .dl-key {
+  --k-text: var(--snow);
+}
+.dl-key:focus-visible {
+  outline: calc(3 * var(--b)) solid var(--amber);
+  outline-offset: calc(5 * var(--b));
+}
+.dl-key.is-down,
+.dl-key[aria-checked="true"] {
+  transform: translateY(var(--k-drop));
+  box-shadow:
+    inset 0 calc(3 * var(--b)) 0 var(--k-lo),
+    inset 0 calc(-3 * var(--b)) 0 var(--k-hi),
+    0 0 0 calc(3 * var(--b)) var(--k-ink),
+    0 calc(3 * var(--b)) 0 0 var(--k-ink);
+}
+.dl-key:disabled {
+  cursor: default;
+}
+.dl-key-amber,
+html.dark .dl-key-amber,
+.dl-key[aria-expanded="true"],
+.dl-key[aria-checked="true"],
+html.dark .dl-key[aria-checked="true"] {
+  --k-face: var(--amber);
+  --k-hi: var(--amber-hi);
+  --k-lo: var(--amber-lo);
+  --k-text: var(--slate);
+}
+html.dark .dl-key-amber,
+html.dark .dl-key[aria-checked="true"],
+html.dark .dl-key[aria-expanded="true"] {
+  --k-text: #071230;
+}
+.dl-key-small {
+  height: 30px;
+  padding: 0 11px 2px;
+  font-size: 21px;
+  white-space: nowrap;
+}
+.dl-back {
+  height: 26px;
+  padding: 0 9px 2px;
+  font-size: 19px;
+}
+.dl-tab {
+  height: 30px;
+  padding: 0 11px 2px;
+  font-size: 20px;
+  white-space: nowrap;
+}
+.dl-zkey {
+  width: 42px;
+  height: 38px;
+  padding: 0 0 3px;
+  font-family: "Jersey 25", ui-sans-serif, sans-serif;
+  font-size: 41px;
+}
+.dl-zkey:disabled {
+  --k-text: var(--dim);
+}
+/* Thumb room on touch screens without moving the layout. */
+@media (pointer: coarse) {
+  .dl-key::after {
+    content: "";
+    position: absolute;
+    inset: -6px -3px;
+  }
+}
+
+/* Reduced motion: keys and panels settle at once. Each puzzle's own motion
+   checks prefersReducedMotion() when it starts. */
+@media (prefers-reduced-motion: reduce) {
+  .dl *,
+  .dl *::before,
+  .dl *::after {
+    transition: none !important;
+  }
+}

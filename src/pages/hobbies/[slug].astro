@@ -54,9 +54,9 @@ const galleryItems = [
 ];
 const facts = hobbyFacts(entry);
 const slug = hobbySlug(entry);
-// Narrow nature is a game that takes the whole screen: no header, no footer,
-// and its own title panel holds the page's name (DayList.astro).
-const game = Boolean(dayList);
+// The daily puzzles take the whole screen: no header, no footer, and each
+// one's own title panel holds the page's name (DayList.astro and the rest).
+const game = Boolean(dayList) || entry.data.kind === "puzzle";
 // The link preview is the hobby's own stipple drawing (src/pages/og/[slug].jpg.ts).
 const hasPlate = Object.keys(
   import.meta.glob("/src/assets/plates/*-card.webp"),

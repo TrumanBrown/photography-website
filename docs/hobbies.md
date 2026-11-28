@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands and one daily puzzle are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (trail builder and postcard studio), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). More are planned (a travel map and a repo explorer), to be built one at a time.
+> Status: the shell, six islands and one daily puzzle are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (trail builder and postcard studio), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Four more daily puzzles are being built on Narrow nature's pixel world, one at a time: Out of place, How high, Downstream and One day on Earth ([Daily puzzles](#daily-puzzles)).
 
 ---
 
@@ -20,6 +20,7 @@ This doc covers how the section is wired, how to add a hobby, the conventions ev
 | Card                    | [src/components/HobbyCard.astro](../src/components/HobbyCard.astro)                                                                          |
 | Card opening scenes     | [src/lib/scenes/](../src/lib/scenes/), see [Opening scenes](#opening-scenes)                                                                 |
 | Slug, sort, card verbs  | [src/lib/hobbies.ts](../src/lib/hobbies.ts)                                                                                                  |
+| Daily puzzles' shared parts | [src/lib/hobbies/pixel-game.ts](../src/lib/hobbies/pixel-game.ts), [puzzle-daily.ts](../src/lib/hobbies/puzzle-daily.ts), [src/styles/pixel-game.css](../src/styles/pixel-game.css), see [Daily puzzles](#daily-puzzles) |
 | Facts line under titles | [src/lib/hobby-facts.ts](../src/lib/hobby-facts.ts)                                                                                          |
 | Shared UI parts         | [src/styles/global.css](../src/styles/global.css), [src/lib/motion.ts](../src/lib/motion.ts), see [Shared parts](#shared-parts-and-the-look) |
 | Nav + sidebar behavior  | [src/components/Header.astro](../src/components/Header.astro), [src/layouts/BaseLayout.astro](../src/layouts/BaseLayout.astro)               |
@@ -465,6 +466,44 @@ Like the other islands, the loop pauses offscreen and when the tab is hidden, an
 **From the keyboard**, the road takes focus as one stop: the arrow keys steer the beam in all four directions, and Enter or Space stops for the unfound animal nearest the middle of the spotlight, or failing that the one whose eyes shine brightest (or says "Nothing in the beam yet." through a polite live region).
 
 **A first find hops into the journal**, the same hop as tide pooling's ([journal-hop.ts](../src/lib/hobbies/journal-hop.ts)). The find is logged and "Last find" changes as the card opens, and the count waits. When "Keep driving" closes the card, a copy of the animal, stippled as it lay in the spotlight, hops from where it is on the road up to the count and goes to solid ink as it comes down, and the count rolls as it lands. "Found again" doesn't hop. On a phone with the count scrolled off the top, it hops off the top edge, and under reduced motion the count changes as the card opens.
+
+## Daily puzzles
+
+Things to try has two groups: **Daily puzzles** on top and **Hobbies** under them, on /hobbies/
+and in the band at the foot of /photographs/. A hobby JSON with `"kind": "puzzle"` is a daily
+puzzle: `sortHobbies` puts the puzzles first, the page shows them under their own heading, and
+their page takes the whole screen with no header or footer, as Narrow nature's does
+([src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro)). Truman picked this
+over a separate top-level section on 2026-11-28: no URL moves, no new menu item, and the hobbies
+stay findable. Every count says the same thing, "6 hobbies and 5 daily puzzles"
+(`thingsToTryLine` in [src/lib/hobbies.ts](../src/lib/hobbies.ts)).
+
+The front door's Things to try row shows only Narrow nature and the hobbies (`frontDoorPlates`),
+since eleven plates in one row would each be about 60 px, too small to read. Each plate keeps the
+view transition name of its card on /hobbies/ (`plate-<n>`, by its place in `sortHobbies`), so
+it still lands on its own card.
+
+The puzzles after Narrow nature share three files, so they look and behave like its siblings:
+
+- [src/styles/pixel-game.css](../src/styles/pixel-game.css): Narrow nature's look lifted out of
+  `DayList.astro` (Jersey type, the day and night tokens, the navy panels, the keys, the map's
+  labels, the distance tape, the verdict banner in its tier colours), under the same `.dl` root.
+  Each puzzle's component imports it, and its own styles use their own prefix. DayList.astro still
+  has its own copy; keep the two in step.
+- [src/lib/hobbies/pixel-game.ts](../src/lib/hobbies/pixel-game.ts): the world map in the pixel
+  palettes with a hook to draw a game into it (`pixelMap`), and the answer's parts (the pin, the
+  dotted line, the finder, the hold's dark, the flash and the ripples in the tier's colour). The
+  tier colours (`TIER_RGB`) and `entryFraction` live here and Narrow nature imports them.
+  `planForTier` plays the reveal's pacing (`revealPlan` in
+  [day-list-reveal.ts](../src/lib/hobbies/day-list-reveal.ts)) for a puzzle measured in metres or
+  days rather than km.
+- [src/lib/hobbies/puzzle-daily.ts](../src/lib/hobbies/puzzle-daily.ts): today's number by the
+  visitor's own midnight, today's round, saved progress, More rounds and the share line. A
+  puzzle's list starts at its launch day (`epoch`): list 1 is that day's round, and rounds added to
+  the end of a set before the list reaches them leave every earlier day as it was, so a set can
+  grow without changing anyone's today (Narrow nature's modulo can't, which is why it holds back
+  new places). More rounds come from a pool kept apart from the daily set, so they never spoil a
+  future day.
 
 ## Reference implementation: Narrow nature (daily puzzle)
 

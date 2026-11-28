@@ -5,6 +5,7 @@
   "plateNote": "The globe · new list every day",
   "accent": "#6b6250",
   "order": 0,
+  "kind": "puzzle",
   "dayList": {
     "heading": "Today's list"
   }
