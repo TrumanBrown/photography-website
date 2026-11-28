@@ -368,6 +368,12 @@
     "lon0": -100.0,
     "lat0": 22.0
   },
+  "earth-day": {
+    "note": "The globe · new day every day",
+    "kind": "globe",
+    "lon0": 20.0,
+    "lat0": 12.0
+  },
   "herping-drive": {
     "note": "Night drive roadside: sword fern, skunk cabbage, Douglas fir, western red cedar and moss-hung limbs · public-domain and CC0 photos from Wikimedia Commons",
     "kind": "drive",
