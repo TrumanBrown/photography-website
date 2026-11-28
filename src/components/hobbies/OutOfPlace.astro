@@ -1,0 +1,1591 @@
+---
+/**
+ * Out of place, a daily puzzle on Narrow nature's pixel world (mock picked
+ * 2026-11-28: "this one is a really good idea. and the animations are
+ * good"). Five quick hands a day. Each is six animal photos: five recorded at
+ * one place in one month, and one stowaway never recorded near it. Tap a
+ * card to pick it and Lock it in to accuse it. A wrong card proves it
+ * belongs and flies to a ring round the place; the right one gathers the
+ * five locals on the place and flies home.
+ *
+ * Its own look, like Narrow nature's (site-design.instructions.md): Jersey
+ * pixel type, navy panels with hard drops, keys that press, no site header
+ * or footer. The shared look is @/styles/pixel-game.css; everything here is
+ * prefixed op-.
+ *
+ * Behaviour lives in @/lib/hobbies/out-of-place, bound via [data-op-*]; the
+ * rules in ./out-of-place-game. Photos load from the iNaturalist CDN already
+ * allowed in the CSP.
+ */
+import "@/styles/pixel-game.css";
+
+interface Props {
+  title?: string;
+}
+const { title = "Out of place" } = Astro.props;
+---
+
+<div class="dl op" data-op>
+  <div class="op-map dl-map" data-op-map aria-hidden="true">
+    <canvas></canvas>
+    <div class="dl-labels" data-op-labels></div>
+  </div>
+
+  <div class="dl-ui" data-op-ui>
+    <header class="dl-panel op-title" data-op-title>
+      <div class="op-trow">
+        <a class="dl-key dl-back op-back" href="/hobbies/"
+          ><span aria-hidden="true">←</span>
+          <span class="op-back-word">Things to try</span></a
+        >
+        <h1 class="dl-px25">{title}</h1>
+        <button
+          type="button"
+          class="dl-key dl-key-small op-howkey"
+          data-op-how
+          aria-expanded="false"
+          aria-controls="op-how">How to play</button
+        >
+      </div>
+      <p class="op-rule dl-px15">
+        5 from one place <i>·</i> 1 stowaway <i>·</i> find it
+      </p>
+      <p class="op-date dl-px15" data-op-date></p>
+    </header>
+
+    <div class="dl-panel op-how" id="op-how" data-op-howpanel hidden>
+      <ol class="op-how-steps">
+        <li>
+          <span class="op-how-art op-art-pick" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i><i></i><i></i></span
+          >
+          <b class="dl-px15">Pick the stowaway</b>
+        </li>
+        <li>
+          <span class="op-how-art op-art-ring" aria-hidden="true"
+            ><i class="op-ar-ring"></i><i class="op-ar-tok"></i></span
+          >
+          <b class="dl-px15">A wrong card belongs</b>
+        </li>
+        <li>
+          <span class="op-how-art op-art-pts" aria-hidden="true"
+            ><i class="op-hn-num dl-px25"><s>1,000</s><s>500</s><s>250</s></i
+            ></span
+          >
+          <b class="dl-px15">Fewer tries, more points</b>
+        </li>
+      </ol>
+      <p class="op-how-note">
+        Five of the six were recorded at one place in one month. The sixth has
+        never been recorded in the wild within 300 km of it. Tap the one you
+        think is out of place, then Lock it in. A wrong card was recorded there,
+        and its ring shows roughly where. Region and Month show a clue for the
+        points on the key. A bar hides any place in a name until the answer.
+        Five hands a day, the same for everyone.
+      </p>
+      <button type="button" class="dl-key dl-key-small" data-op-how-close
+        >Back to the hand</button
+      >
+    </div>
+
+    <div class="dl-panel op-score" data-op-score>
+      <div class="op-score-top">
+        <span class="dl-px15 op-up" data-op-up>Up to</span>
+        <span class="dl-px25 op-num" data-op-worth>1,000</span>
+      </div>
+      <div class="op-score-foot dl-px15">
+        <span data-op-handno>Hand 1 of 5</span>
+        <span
+          class="op-tries"
+          data-op-tries
+          role="img"
+          aria-label="3 tries left"><i></i><i></i><i></i></span
+        >
+      </div>
+    </div>
+
+    <div class="op-clues" data-op-clues role="group" aria-label="Clues">
+      <button
+        type="button"
+        class="dl-key op-clue"
+        data-op-clue="region"
+        aria-pressed="false"
+      >
+        <span class="op-clue-k" data-op-k>Region</span><span
+          class="op-price"
+          data-op-price>&minus;200</span
+        >
+      </button>
+      <button
+        type="button"
+        class="dl-key op-clue"
+        data-op-clue="month"
+        aria-pressed="false"
+      >
+        <span class="op-clue-k" data-op-k>Month</span><span
+          class="op-price"
+          data-op-price>&minus;100</span
+        >
+      </button>
+    </div>
+
+    <section class="op-handbox" aria-labelledby="op-hand-h">
+      <h2 class="dl-sr" id="op-hand-h">
+        Six species. Five were recorded at one place in one month. Pick the one
+        that wasn't.
+      </h2>
+      <div
+        class="op-hand"
+        data-op-hand
+        role="group"
+        aria-labelledby="op-hand-h"
+      >
+      </div>
+    </section>
+    <button
+      type="button"
+      class="dl-key dl-key-amber op-lock"
+      data-op-lock
+      disabled>Lock it in</button
+    >
+    <section
+      class="dl-panel op-after"
+      data-op-after
+      hidden
+      aria-label="The answer"
+    >
+    </section>
+    <section
+      class="dl-panel op-final"
+      data-op-final
+      hidden
+      aria-labelledby="op-final-h"
+    >
+    </section>
+  </div>
+  <p class="dl-sr" aria-live="polite" data-op-announce></p>
+</div>
+
+<script>
+  import { initOutOfPlace } from "@/lib/hobbies/out-of-place";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-op]")
+    .forEach((el) => initOutOfPlace(el));
+</script>
+
+<style is:global>
+  /* Global rather than scoped, and namespaced under .op: the cards, the
+     tokens on the map, the panel after each hand and the set's result are
+     built by the script at runtime, and Astro's scoped styles only reach
+     markup present at build time. The shared pixel look (.dl, panels, keys,
+     the banner, the tape) is @/styles/pixel-game.css.
+
+     Laptop: six big cards along the foot, the bottom third of a 1440 x 900
+     screen, growing with a bigger one (--hud-b, as Narrow nature's hand
+     does); the title and the clue keys top left, the score top right, Lock
+     it in over the hand's top edge. Phone (.op-phone, set by layout() in
+     out-of-place.ts from what the browser leaves): the map as a strip along
+     the top, the clue keys and Lock it in under it, then the hand two cards
+     across, all sized from the screen. A short, wide screen (.op-short, a
+     phone on its side) keeps the laptop's order in less height. */
+
+  .op {
+    --gap: 14px;
+    --card-h: min(calc(290 * var(--hud-b)), 34vh);
+    --name: calc(22 * var(--hud-b));
+    --strip: calc(var(--name) * 2.05 + 10px);
+    --hand-h: calc(var(--card-h) + 6px);
+    --tok: 40px;
+    /* No zoom on a double tap anywhere in the game; the map still pans. */
+    touch-action: manipulation;
+  }
+
+  .op-map {
+    inset: 0;
+    cursor: grab;
+  }
+
+  /* ---------- Title, score, keys ---------- */
+
+  .op-title {
+    position: absolute;
+    left: var(--edge);
+    top: var(--edge);
+    padding: 10px 16px 12px;
+    transition: translate 220ms var(--ease-out);
+  }
+  .op-trow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .op-back {
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+  .op-back-word {
+    margin-left: 2px;
+  }
+  .op-title h1 {
+    margin: 0;
+    font-size: 46px;
+    line-height: 0.9;
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--snow);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+  .op-howkey {
+    margin-top: 4px;
+  }
+  .op-rule {
+    margin: 8px 0 0;
+    font-size: 21px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--snow);
+  }
+  .op-rule i {
+    font-style: normal;
+    color: var(--amber);
+    padding: 0 2px;
+  }
+  .op-date {
+    margin: 6px 0 0;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .op-score {
+    position: absolute;
+    right: var(--edge);
+    top: var(--edge);
+    padding: 10px 16px;
+    pointer-events: none;
+    display: grid;
+    gap: 6px;
+    justify-items: end;
+  }
+  .op-score-top {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .op-up {
+    font-size: 20px;
+    color: var(--dim);
+  }
+  .op-num {
+    display: inline-block;
+    font-size: 60px;
+    line-height: 0.8;
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+    min-width: 3.2ch;
+    text-align: right;
+  }
+  .op-score-foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .op-tries {
+    display: inline-flex;
+    gap: 5px;
+  }
+  .op-tries i {
+    width: 12px;
+    height: 12px;
+    background: var(--amber);
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  .op-tries i.is-used {
+    background: transparent;
+    box-shadow:
+      inset 0 0 0 2px var(--rim),
+      0 0 0 2px var(--drop);
+  }
+
+  .op-clues {
+    position: absolute;
+    left: calc(var(--edge) + 3px);
+    top: var(--clues-top, 150px);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  /* The clue keys and Lock it in grow with the hand on a big screen. */
+  .op-clue {
+    height: calc(40 * var(--hud-b));
+    padding: 0 calc(12 * var(--hud-b)) 3px;
+    font-size: calc(23 * var(--hud-b));
+    gap: calc(10 * var(--hud-b));
+    white-space: nowrap;
+  }
+  .op-price {
+    color: var(--red);
+  }
+  html.dark .op-price {
+    color: #ff8a73;
+  }
+  .op-clue[aria-pressed="true"] {
+    --k-face: var(--amber);
+    --k-hi: var(--amber-hi);
+    --k-lo: var(--amber-lo);
+    --k-text: var(--slate);
+    cursor: default;
+  }
+  html.dark .op-clue[aria-pressed="true"] {
+    --k-text: #071230;
+  }
+  .op-clue[aria-pressed="true"] .op-price {
+    display: none;
+  }
+  .op-clue:disabled:not([aria-pressed="true"]) {
+    --k-text: var(--dim);
+    cursor: default;
+  }
+  /* Lock it in sits over the hand's top edge, in the middle. */
+  .op-lock {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--hand-h) + var(--edge) + 28px);
+    translate: -50% 0;
+    height: calc(52 * var(--hud-b));
+    padding: 0 calc(28 * var(--hud-b)) 3px;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: calc(32 * var(--hud-b));
+    white-space: nowrap;
+  }
+  /* Over html.dark .dl-key-amber, so a lock with nothing picked reads as
+     off in both themes. */
+  .op .op-lock:disabled {
+    --k-face: var(--key);
+    --k-hi: var(--key-hi);
+    --k-lo: var(--key-lo);
+    --k-text: var(--dim);
+    cursor: default;
+  }
+
+  /* ---------- How to play ---------- */
+
+  .op-how {
+    position: absolute;
+    left: var(--edge);
+    top: var(--how-top, 140px);
+    z-index: 6;
+    width: 560px;
+    max-width: calc(100vw - 2 * var(--edge));
+    padding: 16px 16px 14px;
+  }
+  .op-how-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .op-how-steps li {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    text-align: center;
+  }
+  .op-how-steps b {
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1;
+    color: var(--snow);
+  }
+  .op-how-note {
+    margin: 14px 2px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--dim);
+  }
+  .op-how-art {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 96px;
+    background: var(--sea);
+    box-shadow: inset 0 0 0 3px var(--drop);
+    overflow: hidden;
+  }
+  /* Six cards, one lifting with the amber edge of a pick. */
+  .op-art-pick {
+    display: grid;
+    grid-template-columns: repeat(3, 26px);
+    gap: 8px 8px;
+    place-content: center;
+  }
+  .op-art-pick i {
+    width: 26px;
+    height: 30px;
+    background:
+      linear-gradient(var(--card-paper), var(--card-paper)) 0 100% / 100% 8px
+        no-repeat,
+      var(--c3);
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  .op-art-pick i:nth-child(2) {
+    background-color: var(--c4);
+  }
+  .op-art-pick i:nth-child(3) {
+    background-color: var(--c2);
+  }
+  .op-art-pick i:nth-child(4) {
+    background-color: var(--c5);
+  }
+  .op-art-pick i:nth-child(6) {
+    background-color: var(--c1);
+  }
+  .op-art-pick i:nth-child(5) {
+    animation: op-pick 2400ms steps(1, end) infinite;
+  }
+  @keyframes op-pick {
+    0%,
+    30% {
+      transform: none;
+      box-shadow: 0 0 0 2px var(--drop);
+    }
+    33%,
+    64% {
+      transform: translateY(-4px);
+      box-shadow:
+        0 0 0 2px var(--amber),
+        0 0 0 4px var(--drop);
+    }
+    67%,
+    100% {
+      transform: translateY(2px);
+      box-shadow:
+        0 0 0 2px var(--amber),
+        0 0 0 4px var(--drop);
+    }
+  }
+  /* A wrong card's photo dropping into its ring. */
+  .op-ar-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border: 2px dashed var(--snow);
+    animation: op-ring 2400ms steps(1, end) infinite;
+  }
+  .op-ar-tok {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    background: var(--c4);
+    box-shadow:
+      0 0 0 2px var(--snow),
+      0 0 0 4px var(--drop);
+    animation: op-tok 2400ms steps(1, end) infinite;
+  }
+  @keyframes op-tok {
+    0%,
+    20% {
+      transform: translate(-40px, 34px);
+      opacity: 0;
+    }
+    23% {
+      transform: translate(-28px, 6px);
+      opacity: 1;
+    }
+    26% {
+      transform: translate(-16px, -12px);
+    }
+    29% {
+      transform: translate(-6px, -6px);
+    }
+    32%,
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes op-ring {
+    0%,
+    31% {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+    32% {
+      opacity: 1;
+      transform: scale(1.3);
+    }
+    35% {
+      transform: scale(1.12);
+    }
+    38%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .op-art-pts {
+    display: grid;
+    place-items: center;
+  }
+  .op-hn-num {
+    position: relative;
+    display: block;
+    height: 44px;
+    width: 100%;
+    overflow: hidden;
+    font-style: normal;
+  }
+  .op-hn-num s {
+    position: absolute;
+    inset: 0;
+    text-decoration: none;
+    text-align: center;
+    font-size: 48px;
+    line-height: 44px;
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+    opacity: 0;
+  }
+  .op-hn-num s:nth-child(1) {
+    animation: op-hn1 2400ms steps(1, end) infinite;
+  }
+  .op-hn-num s:nth-child(2) {
+    animation: op-hn2 2400ms steps(1, end) infinite;
+  }
+  .op-hn-num s:nth-child(3) {
+    animation: op-hn3 2400ms steps(1, end) infinite;
+  }
+  @keyframes op-hn1 {
+    0%,
+    33% {
+      opacity: 1;
+      transform: none;
+    }
+    34%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes op-hn2 {
+    0%,
+    33% {
+      opacity: 0;
+    }
+    34% {
+      opacity: 1;
+      transform: translateY(-6px);
+    }
+    37%,
+    66% {
+      opacity: 1;
+      transform: none;
+    }
+    67%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes op-hn3 {
+    0%,
+    66% {
+      opacity: 0;
+    }
+    67% {
+      opacity: 1;
+      transform: translateY(-6px);
+    }
+    70%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------- The hand ---------- */
+
+  .op-hand {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: calc(var(--edge) + 6px);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: end;
+  }
+  .op-card {
+    --c-drop: 6px;
+    position: relative;
+    display: grid;
+    height: var(--card-h);
+    grid-template-rows: minmax(0, 1fr) var(--strip);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--card-paper);
+    color: var(--card-ink);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 3px var(--drop),
+      0 var(--c-drop) 0 3px var(--drop);
+    margin-bottom: var(--c-drop);
+    transition:
+      transform 60ms var(--ease-out),
+      box-shadow 60ms var(--ease-out);
+    touch-action: manipulation;
+  }
+  .op-card:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 5px;
+  }
+  .op-photo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--card-ink-2);
+  }
+  .op-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+  }
+  .op-name {
+    display: flex;
+    align-items: center;
+    padding: 2px 10px 4px;
+    font-size: var(--name);
+    line-height: 0.95;
+    overflow: hidden;
+  }
+  .op-name > span {
+    display: block;
+  }
+  /* A place in a name: a bar the same width for every word, never a blur. */
+  .op-bar {
+    display: inline-block;
+    width: 2.4em;
+    height: 0.6em;
+    margin-right: 0.08em;
+    background: currentColor;
+    vertical-align: 0.02em;
+  }
+  .op-num-k {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    z-index: 1;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px 2px;
+    font-size: 19px;
+    line-height: 21px;
+    text-align: center;
+    background: var(--slate);
+    color: var(--snow);
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  @media (hover: hover) {
+    .op-card:not([aria-disabled="true"]):hover {
+      transform: translateY(-4px);
+    }
+  }
+  .op-card[aria-pressed="true"] {
+    transform: translateY(-8px);
+    box-shadow:
+      0 0 0 3px var(--amber),
+      0 0 0 6px var(--drop),
+      0 calc(var(--c-drop) + 8px) 0 6px var(--drop);
+  }
+  .op-card.is-down {
+    transform: translateY(var(--c-drop));
+    box-shadow:
+      0 0 0 3px var(--drop),
+      0 0 0 3px var(--drop);
+  }
+  .op-card[aria-disabled="true"] {
+    cursor: default;
+    transform: translateY(var(--c-drop));
+    box-shadow: 0 0 0 3px var(--drop);
+  }
+  .op-tag {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    z-index: 2;
+    padding: 3px 9px 5px;
+    font-size: 22px;
+    line-height: 1;
+    color: #122a5b;
+    background: var(--tier);
+    box-shadow:
+      inset 0 -3px 0 var(--tier-lo),
+      0 0 0 3px var(--drop),
+      3px 3px 0 3px var(--drop);
+  }
+  .op-tag[data-tier="0"] {
+    color: #fff;
+  }
+
+  /* What lands on the map: a card's photo as a small token. */
+  .op-token {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--tok);
+    height: var(--tok);
+    margin: calc(var(--tok) / -2) 0 0 calc(var(--tok) / -2);
+    background: var(--card-paper);
+    box-shadow:
+      0 0 0 2px var(--snow),
+      0 0 0 4px var(--drop),
+      3px 3px 0 4px var(--drop);
+    overflow: hidden;
+  }
+  .op-token img,
+  .op-fly img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .op-token.is-stow {
+    box-shadow:
+      0 0 0 2px var(--amber),
+      0 0 0 4px var(--drop),
+      3px 3px 0 4px var(--drop);
+  }
+  .op-fly {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 20;
+    pointer-events: none;
+    overflow: hidden;
+    background: var(--card-paper);
+    box-shadow:
+      0 0 0 3px var(--drop),
+      4px 4px 0 3px var(--drop);
+    will-change: transform;
+  }
+  .op-region {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 2px 8px 4px;
+    font-size: 22px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--slate);
+    background: var(--amber);
+    box-shadow:
+      0 0 0 2px var(--drop),
+      3px 3px 0 2px var(--drop);
+  }
+  html.dark .op-region {
+    color: #071230;
+  }
+  /* Points off, popping up off whatever cost them. */
+  .op-pop {
+    position: fixed;
+    z-index: 30;
+    pointer-events: none;
+    padding: 1px 7px 3px;
+    font-size: 26px;
+    line-height: 1;
+    color: #fff;
+    background: var(--red);
+    box-shadow:
+      0 0 0 2px var(--drop),
+      3px 3px 0 2px var(--drop);
+  }
+
+  /* ---------- After a hand ---------- */
+
+  /* One line of what happened and the species fact. The evidence waits in a
+     closed "How we know". */
+  .op-after {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: calc(var(--edge) + 6px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: calc(20 * var(--hud-b));
+    align-items: start;
+    padding: calc(14 * var(--hud-b)) calc(18 * var(--hud-b))
+      calc(14 * var(--hud-b)) calc(14 * var(--hud-b));
+    max-height: calc(100% - 140px);
+    overflow: auto;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .op-after-card {
+    width: calc(150 * var(--hud-b));
+    background: var(--card-paper);
+    box-shadow: 0 0 0 3px var(--drop);
+  }
+  .op-after-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .op-after-body {
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    gap: calc(8 * var(--hud-b));
+  }
+  .op-line {
+    margin: 0;
+    font-size: calc(30 * var(--hud-b));
+    line-height: 0.95;
+    color: var(--snow);
+  }
+  .op-line span {
+    color: var(--amber);
+  }
+  .op-fact {
+    margin: 0;
+    max-width: 68ch;
+    font-size: calc(15 * var(--hud-b));
+    line-height: 1.4;
+    color: var(--snow);
+  }
+  .op-how-we,
+  .op-credits {
+    font-size: max(13px, calc(13.5 * var(--hud-b)));
+    line-height: 1.4;
+    color: var(--dim);
+  }
+  .op-how-we summary,
+  .op-credits summary {
+    cursor: pointer;
+    width: max-content;
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    font-size: calc(20 * var(--hud-b));
+    line-height: 1;
+    color: var(--snow);
+    list-style: none;
+  }
+  .op-how-we summary::-webkit-details-marker,
+  .op-credits summary::-webkit-details-marker {
+    display: none;
+  }
+  .op-how-we summary::before,
+  .op-credits summary::before {
+    content: "+ ";
+    color: var(--amber);
+  }
+  .op-how-we[open] summary::before,
+  .op-credits[open] summary::before {
+    content: "\2212 ";
+  }
+  .op-how-we p {
+    margin: 6px 0 0;
+    max-width: 80ch;
+  }
+  .op-how-we a,
+  .op-credits a {
+    color: inherit;
+  }
+  .op-after-photo {
+    display: none;
+  }
+  .op-after-side {
+    display: grid;
+    justify-items: end;
+    gap: calc(10 * var(--hud-b));
+  }
+  .op-got {
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-weight: 400;
+    font-size: calc(52 * var(--hud-b));
+    line-height: 0.85;
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+  .op-next {
+    height: calc(52 * var(--hud-b));
+    padding: 0 calc(24 * var(--hud-b)) 3px;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: calc(30 * var(--hud-b));
+    white-space: nowrap;
+  }
+  .op-after .dl-banner,
+  .op-final .dl-banner {
+    display: none;
+  }
+
+  /* ---------- The set's result ---------- */
+
+  /* Along the foot where the hand was, so the map above shows every place
+     joined to its stowaway's home. */
+  .op-final {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: calc(var(--edge) + 6px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 24px;
+    padding: 14px 18px 12px;
+    max-height: calc(100% - 140px);
+    overflow: auto;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .op-final h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 32px;
+    line-height: 0.9;
+    font-weight: 400;
+  }
+  .op-final h2 span {
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    font-size: 21px;
+    color: var(--dim);
+    margin-left: 12px;
+  }
+  .op-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .op-rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    padding: 8px 10px 9px;
+    background: var(--drop);
+    box-shadow: inset 0 4px 0 var(--tier);
+  }
+  .op-sq {
+    display: none;
+    width: 18px;
+    height: 18px;
+    background: var(--tier);
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  .op-rows li > div {
+    grid-row: 1;
+    grid-column: 1;
+    min-width: 0;
+    margin-top: 6px;
+  }
+  .op-rows b {
+    display: block;
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .op-rows small {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--dim);
+  }
+  .op-rows em {
+    grid-column: 2;
+    grid-row: 1;
+    font-style: normal;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: 30px;
+    line-height: 0.9;
+    margin-top: 6px;
+    color: var(--tier);
+    text-shadow: 2px 2px 0 #030918;
+  }
+  .op-final-side {
+    display: grid;
+    align-content: space-between;
+    justify-items: end;
+    gap: 12px;
+  }
+  .op-total {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .op-total span {
+    font-size: 21px;
+    color: var(--dim);
+  }
+  .op-total b {
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 0.8;
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+  .op-final-keys {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 16px;
+    align-items: center;
+  }
+  .op-final-keys .dl-key {
+    height: 46px;
+    padding: 0 18px 3px;
+    font-size: 26px;
+  }
+  .op-final-keys p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--dim);
+    text-align: right;
+  }
+  .op-credits {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+  .op-credits p {
+    margin: 8px 0 0;
+    columns: 2 320px;
+    column-gap: 28px;
+  }
+  .op-credits p.op-lead {
+    columns: auto;
+    max-width: 90ch;
+  }
+
+  /* The set over: the hand, the clues and the lock go. */
+  .op.is-final .op-handbox,
+  .op.is-final .op-clues,
+  .op.is-final .op-lock,
+  .op.is-final .op-after {
+    display: none;
+  }
+  .op.is-answer .op-clues,
+  .op.is-answer .op-lock {
+    visibility: hidden;
+  }
+  .op.is-answer:not(.op-phone) .op-title {
+    translate: 0 calc(-100% - 40px);
+    visibility: hidden;
+    transition:
+      translate 220ms var(--ease-out),
+      visibility 0s linear 220ms;
+  }
+  .op.is-final .op-tries {
+    display: none;
+  }
+
+  /* ---------- Big screens ---------- */
+
+  @media (min-width: 1600px) and (min-height: 960px) {
+    .op-title h1 {
+      font-size: 56px;
+    }
+    .op-rule {
+      font-size: 25px;
+    }
+    .op {
+      --tok: 48px;
+    }
+  }
+
+  /* ---------- A short, wide screen ---------- */
+  /* A phone on its side or a short window: one row along the top with the
+     title, the clues and Lock it in, the score top right, and the hand
+     along the foot taking what's left. */
+
+  .op.op-short {
+    --edge: 8px;
+    --gap: 10px;
+    --name: 15px;
+    --strip: 34px;
+    --tok: 26px;
+  }
+  .op.op-short .op-title {
+    padding: 5px 10px 7px;
+  }
+  .op.op-short .op-title h1 {
+    font-size: 30px;
+  }
+  .op.op-short .op-rule,
+  .op.op-short .op-date,
+  .op.op-short .op-back-word {
+    display: none;
+  }
+  .op.op-short .op-trow {
+    gap: 8px;
+  }
+  .op.op-short .op-score {
+    padding: 5px 10px 7px;
+    gap: 3px;
+  }
+  .op.op-short .op-num {
+    font-size: 34px;
+  }
+  .op.op-short .op-up,
+  .op.op-short .op-score-foot {
+    font-size: 15px;
+  }
+  .op.op-short .op-clue {
+    height: 32px;
+    font-size: 19px;
+    padding: 0 8px 3px;
+  }
+  /* The clue keys sit beside the title and Lock it in over the hand's
+     right end, so the band of map between them stays clear for the rings. */
+  .op.op-short .op-clues {
+    top: calc(var(--edge) + 6px);
+    left: var(--clues-left, 330px);
+  }
+  .op.op-short .op-lock {
+    left: auto;
+    right: calc(var(--edge) + 3px);
+    bottom: calc(var(--hand-h) + var(--edge) + 12px);
+    translate: none;
+    height: 36px;
+    font-size: 24px;
+    padding: 0 14px 3px;
+  }
+  .op.op-short .dl-banner {
+    padding: 8px 12px 6px;
+  }
+  .op.op-short .dl-banner b {
+    font-size: 28px;
+  }
+  .op.op-short .dl-banner span {
+    font-size: 16px;
+  }
+  .op.op-short .op-hand {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .op.op-short .op-card {
+    --c-drop: 4px;
+  }
+  .op.op-short .op-num-k {
+    display: none;
+  }
+  .op.op-short .op-tag {
+    font-size: 15px;
+    padding: 2px 5px 3px;
+    right: 3px;
+    top: 3px;
+  }
+  .op.op-short .op-after {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-height: calc(100% - 64px);
+    --hud-b: 0.8px;
+  }
+  .op.op-short .op-final {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-height: calc(100% - 20px);
+    padding: 8px 12px;
+  }
+  .op.op-short .op-final h2 {
+    font-size: 24px;
+  }
+  .op.op-short .op-rows {
+    gap: 8px;
+  }
+  .op.op-short .op-rows b {
+    font-size: 17px;
+  }
+  .op.op-short .op-rows em {
+    font-size: 22px;
+  }
+  .op.op-short .op-total b {
+    font-size: 38px;
+  }
+  .op.op-short .op-final-keys .dl-key {
+    height: 36px;
+    font-size: 21px;
+  }
+  .op.op-short .op-how {
+    top: 54px;
+    padding: 10px;
+  }
+  .op.op-short .op-how-art {
+    height: 64px;
+  }
+  .op.op-short .op-how-note {
+    margin: 8px 2px;
+  }
+
+  /* ---------- Phone ---------- */
+  /* Top to bottom, sized for what Safari leaves of an iPhone (390 x 664 on
+     an iPhone 14): the map as a strip with the title and the score on it,
+     the clue keys with Lock it in beside them, then the hand in three rows
+     of two. layout() in out-of-place.ts sets the map's height (--map-h) and
+     the photos' (--ph) from the screen. At the answer the hand goes and the
+     map grows into its room over the panel. */
+
+  .op.op-phone {
+    --edge: 8px;
+    --gap: 8px;
+    --name: 18px;
+    --strip: 28px;
+    --card-h: calc(var(--ph, 96px) + var(--strip));
+    --hand-h: calc(3 * (var(--card-h) + 4px) + 2 * var(--gap));
+    --tok: 24px;
+  }
+  .op.op-phone .op-map {
+    inset: auto;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--map-h, 210px);
+  }
+  .op.op-phone .op-title {
+    left: 6px;
+    top: 6px;
+    padding: 5px 8px 6px;
+  }
+  .op.op-phone .op-trow {
+    gap: 5px;
+  }
+  .op.op-phone .op-back {
+    margin-top: 0;
+    height: 24px;
+    padding: 0 7px 2px;
+    font-size: 17px;
+    --k-drop: 3px;
+  }
+  .op.op-phone .op-back-word,
+  .op.op-phone .op-date {
+    display: none;
+  }
+  .op.op-phone .op-title h1 {
+    font-size: clamp(20px, 6vw, 25px);
+  }
+  .op.op-phone .op-howkey {
+    margin-top: 0;
+    height: 24px;
+    padding: 0 6px 2px;
+    font-size: 15px;
+    --k-drop: 3px;
+  }
+  .op.op-phone .op-rule {
+    margin-top: 5px;
+    font-size: 14px;
+  }
+  .op.op-phone .op-score {
+    right: 6px;
+    top: 6px;
+    padding: 5px 8px 6px;
+    gap: 3px;
+  }
+  .op.op-phone .op-up {
+    font-size: 13px;
+  }
+  .op.op-phone .op-num {
+    font-size: 32px;
+    text-shadow: 2px 2px 0 var(--drop);
+  }
+  .op.op-phone .op-score-foot {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .op.op-phone .op-tries i {
+    width: 8px;
+    height: 8px;
+  }
+  .op.op-phone .op-clues {
+    left: 10px;
+    right: calc(10px + (100vw - 40px) * 0.375 + 10px);
+    top: calc(var(--map-h, 210px) + 9px);
+    gap: 10px;
+  }
+  .op.op-phone .op-clue {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 36px;
+    padding: 0 6px 3px;
+    font-size: 19px;
+    gap: 5px;
+  }
+  .op.op-phone .op-lock {
+    left: auto;
+    right: 10px;
+    bottom: auto;
+    top: calc(var(--map-h, 210px) + 9px);
+    width: calc((100vw - 40px) * 0.375);
+    translate: none;
+    height: 36px;
+    padding: 0 8px 3px;
+    font-size: 24px;
+  }
+  .op.op-phone .op-how {
+    top: calc(var(--map-h, 210px) + 9px);
+    left: 8px;
+    right: 8px;
+    width: auto;
+    padding: 12px;
+  }
+  .op.op-phone .op-how-steps {
+    gap: 8px;
+  }
+  .op.op-phone .op-how-steps b {
+    font-size: 16px;
+  }
+  .op.op-phone .op-how-art {
+    height: 78px;
+  }
+  .op.op-phone .op-hand {
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .op.op-phone .op-card {
+    --c-drop: 4px;
+    box-shadow:
+      0 0 0 2px var(--drop),
+      0 var(--c-drop) 0 2px var(--drop);
+  }
+  .op.op-phone .op-card[aria-pressed="true"] {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 3px var(--amber),
+      0 0 0 5px var(--drop),
+      0 calc(var(--c-drop) + 3px) 0 5px var(--drop);
+  }
+  .op.op-phone .op-card[aria-disabled="true"] {
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  .op.op-phone .op-name {
+    padding: 0 7px 2px;
+    line-height: 0.85;
+  }
+  .op.op-phone .op-name.is-long {
+    font-size: 15px;
+  }
+  .op.op-phone .op-num-k {
+    display: none;
+  }
+  .op.op-phone .op-tag {
+    right: 4px;
+    top: 4px;
+    font-size: 17px;
+    padding: 2px 6px 4px;
+    box-shadow:
+      inset 0 -2px 0 var(--tier-lo),
+      0 0 0 2px var(--drop);
+  }
+  .op.op-phone .op-pop {
+    font-size: 20px;
+  }
+  .op.op-phone .op-region {
+    font-size: 16px;
+    padding: 1px 5px 3px;
+  }
+  .op.op-phone .op-after {
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    top: var(--after-top, auto);
+    max-height: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 0 12px 12px;
+    overflow: hidden;
+  }
+  /* The words scroll if "How we know" is open; Next hand stays put. */
+  .op.op-phone .op-after-body {
+    overflow: auto;
+    align-self: stretch;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+  }
+  /* The stowaway's photo takes whatever room the words leave. */
+  .op.op-phone .op-after-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  .op.op-phone .op-how-we[open] ~ .op-after-photo {
+    display: none;
+  }
+  .op.op-phone .op-after .dl-banner {
+    display: grid;
+    grid-column: 1 / -1;
+    position: static;
+    margin: 0 -12px;
+    padding: 10px 12px 8px;
+    box-shadow: inset 0 -4px 0 var(--tier-lo);
+  }
+  .op.op-phone .op-after .dl-banner b {
+    font-size: 30px;
+  }
+  .op.op-phone .op-after .dl-banner span {
+    font-size: 18px;
+  }
+  .op.op-phone .op-after-card {
+    display: none;
+  }
+  .op.op-phone .op-line {
+    font-size: 21px;
+  }
+  .op.op-phone .op-fact {
+    font-size: 14px;
+  }
+  .op.op-phone .op-how-we,
+  .op.op-phone .op-credits {
+    font-size: 13px;
+  }
+  .op.op-phone .op-how-we summary,
+  .op.op-phone .op-credits summary {
+    font-size: 18px;
+  }
+  .op.op-phone .op-after-side {
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .op.op-phone .op-got {
+    font-size: 34px;
+  }
+  .op.op-phone .op-next {
+    height: 42px;
+    font-size: 24px;
+    padding: 0 14px 3px;
+  }
+  .op.op-phone .op-final {
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 12px;
+    gap: 8px;
+    max-height: calc(100% - var(--map-h, 160px) - 18px);
+  }
+  .op.op-phone .op-final h2 {
+    display: none;
+  }
+  .op.op-phone .op-rows {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .op.op-phone .op-rows li {
+    grid-template-columns: 14px minmax(0, 1fr) auto;
+    padding: 6px 0;
+    gap: 0 9px;
+    background: none;
+    box-shadow: none;
+    border-bottom: 2px solid var(--rim);
+  }
+  .op.op-phone .op-rows li:first-child {
+    border-top: 2px solid var(--rim);
+  }
+  .op.op-phone .op-sq {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    width: 12px;
+    height: 12px;
+    margin-top: 3px;
+  }
+  .op.op-phone .op-rows li > div {
+    grid-column: 2;
+    margin-top: 0;
+  }
+  .op.op-phone .op-rows b {
+    font-size: 18px;
+  }
+  .op.op-phone .op-rows small {
+    margin-top: 1px;
+  }
+  .op.op-phone .op-rows em {
+    grid-column: 3;
+    margin-top: 0;
+    font-size: 22px;
+  }
+  .op.op-phone .op-final-side {
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .op.op-phone .op-total {
+    display: grid;
+    gap: 2px;
+  }
+  .op.op-phone .op-total b {
+    font-size: 34px;
+  }
+  .op.op-phone .op-total span {
+    font-size: 15px;
+  }
+  .op.op-phone .op-final-keys {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .op.op-phone .op-final-keys .dl-key {
+    height: 40px;
+    font-size: 21px;
+    padding: 0 11px 3px;
+  }
+  .op.op-phone .op-final-keys p {
+    display: none;
+  }
+  .op.op-phone .op-credits summary {
+    font-size: 16px;
+  }
+  .op.op-phone .op-credits p {
+    columns: auto;
+  }
+  .op.op-phone.is-answer .op-clues,
+  .op.op-phone.is-answer .op-lock {
+    visibility: visible;
+  }
+  .op.op-phone.is-docked .op-clues,
+  .op.op-phone.is-docked .op-lock,
+  .op.op-phone.is-final .op-rule,
+  .op.op-phone.is-final .op-tries {
+    visibility: hidden;
+  }
+  .op.op-phone .dl-place {
+    font-size: 17px;
+    padding: 2px 6px 4px;
+    box-shadow:
+      0 0 0 2px var(--red),
+      3px 3px 0 2px var(--drop);
+  }
+  .op.op-phone .dl-tape {
+    font-size: 17px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .op-how-art *,
+    .op-how-art {
+      animation: none !important;
+    }
+  }
+</style>

@@ -592,6 +592,127 @@ twice as wide as tall), run `npm run build:earth-day`, look at the new pictures,
 note and record its source. Run `npx vitest run src/lib/hobbies/earth-day.test.ts`. A day in a
 new year adds about 2.5 MB of weekly pictures.
 
+### Out of place
+
+Five quick hands a day at `/hobbies/out-of-place/`. Each hand is six animal photos: five were
+recorded at one real place in one month, and one, the stowaway, has never been recorded in the
+wild near it. Tap a card to pick it, then Lock it in to accuse it. Truman picked it from the game
+ideas round on 2026-11-28: "this one is a really good idea. and the animations are good". It was
+ported from that mock with the same hands, motion and flow, including its second pass: big cards
+along the foot on a laptop and a short panel after each hand with "How we know" closed.
+
+**Files**
+
+- [src/components/hobbies/OutOfPlace.astro](../src/components/hobbies/OutOfPlace.astro), the
+  markup and styles: the title panel with its back key, How to play (three small looping
+  pictures and one paragraph), the score, the Region and Month keys, the hand, Lock it in, the
+  panel after each hand and the set's result. Everything is under `.op` in a global style block,
+  on top of [pixel-game.css](../src/styles/pixel-game.css).
+- [src/lib/hobbies/out-of-place.ts](../src/lib/hobbies/out-of-place.ts), the page: dealing a
+  hand, the clues, picking and accusing, the photo flights, the rings, the answer on the map, the
+  layouts, saved progress, keyboard play and the share text.
+- [src/lib/hobbies/out-of-place-game.ts](../src/lib/hobbies/out-of-place-game.ts), the rules as
+  pure functions (what a hand is worth, the verdict's tier, the ring a wrong card draws, reading a
+  save, the share lines), tested in
+  [out-of-place.test.ts](../src/lib/hobbies/out-of-place.test.ts) with the data checks below.
+- [src/lib/hobbies/out-of-place.json](../src/lib/hobbies/out-of-place.json), the hands, built by
+  [scripts/build-out-of-place.mjs](../scripts/build-out-of-place.mjs) (`npm run
+  build:out-of-place`).
+
+**A hand.** Three tries: the stowaway is worth 1,000 points on the first, 500 on the second and
+250 on the third, and nothing after that. Region (200) and Month (100) each show a clue for the
+points on the key, and a clue bought after a wrong card costs the same share of what's left. The
+most the hand can still score sits top right. Keys 1 to 6 pick a card, the same key again or Lock
+it in accuses it, and Escape puts it back.
+
+- **A wrong card** gets a green "Recorded here" tag, a try goes, the points pop off the card and
+  its photo flies to the map, landing in a ring round the place: 1,500 km across after the first
+  wrong card, 500 after the second. The ring's middle is shifted off the place by a bearing that
+  changes from hand to hand (`ringFor`), so it says where to look without giving the spot. The
+  place is always inside it.
+- **The right card**, or a third wrong one, starts the answer. The five locals fly or slide onto
+  the place in a ring of tokens, the place's box inks in and its name goes up. Then the
+  stowaway's photo joins them and sets off home along a dotted line, the km ticking up beside its
+  head, and the home's box and the finder close in. The pace is Narrow nature's answer
+  (`planForTier`) at the verdict's tier: first try with no clue is Spot on (amber), first try
+  with a clue Found it (green), second try Got there (yellow), third try Just about (orange), out
+  of tries It got away (red). The closer tiers hold, darken the world round the home, flash and
+  ripple. Only then the verdict banner drops in, the panel comes up and the score counts.
+- **The panel after a hand** is one line ("Yellow-legged gull, 9,343 km from home, the western
+  Canary Islands"), the stowaway's fact, and a closed "How we know": where the stowaway was
+  recorded, the link to iNaturalist's search round the place (empty, or only captive animals),
+  the five locals with a link to their records, which of them people brought there, and the photo
+  credits.
+- **After five hands** the map joins each place to its stowaway's home in its tier's colour, and
+  a result card lists the five with their points, the total, Copy result (Share result on a
+  phone) and a closed "Photos and sources". The share text is "Out of place 1, November 28", a
+  square per hand, the total and the clues, then trumanbrown.com/hobbies/out-of-place.
+
+**The day.** Everyone plays the same five hands: day 1 is the launch day (`epoch`, 2026-11-28),
+and a later day plays `(day - epoch) % days` ([puzzle-daily.ts](../src/lib/hobbies/puzzle-daily.ts)).
+Progress saves in `localStorage` under `out-of-place-v1` (the day, the hand on screen, and each
+hand's wrong cards and clues), so a reload carries on mid-hand, on the answer, or on the result.
+There are no More sets: every place the data can use is in the daily set, and a More pool would
+have to be kept apart from it.
+
+**Layouts**, chosen by `layout()` from what the browser leaves:
+
+- A laptop gets the mock's: six cards along the foot, the bottom third of a 1440 x 900 screen,
+  growing with a bigger one (`--hud-b`, as Narrow nature's hand does), the title and clue keys
+  top left, the score top right and Lock it in over the middle of the hand. The camera frames
+  everything in the room the panels leave (`room()`).
+- A phone (narrower than 760) is one screen top to bottom: the map as a strip with the title and
+  score on it, the clue keys with Lock it in beside them, then the hand in three rows of two. The
+  photos are 0.56 of their width when there's room, and shrink before the map goes under 2.4:1.
+  At the answer the hand goes and the map grows over the docked panel.
+- A short, wide screen (a phone on its side) keeps the laptop's order in less height.
+
+**The data.** [scripts/build-out-of-place.mjs](../scripts/build-out-of-place.mjs) holds the days
+by hand: each hand is a place, its five locals by name, and a stowaway with alternates. All of
+them come from Narrow nature's sets, whose photos were checked by eye for writing and for showing
+the whole animal (narrow-nature lesson 13), so Out of place needed no new photos. The builder
+checks everything against iNaturalist (about one request a second, cached in
+`.cache/out-of-place/`) and refuses to write a set that breaks a rule:
+
+- **Places** are Narrow nature's More lists places in their month. None of Narrow nature's daily
+  places is used, as a place or as a stowaway's home, so Out of place can never give away a day
+  of Narrow nature. A day never repeats a place, and a place shows up twice at most, with five
+  different species the second time.
+- **Locals** are animals with at least two research-grade records at the place in the month,
+  Narrow nature's rule against vagrants and misidentifications. Each is labelled native,
+  introduced or endemic for that place, by the majority of the place's own flagged records.
+  Introduced animals that really live there are welcome: the wild turkeys and koalas people
+  brought to Kangaroo Island, the red deer, chamois and Canada geese of Fiordland.
+- **The stowaway** has no research-grade record, and no wild record of any grade, within a circle
+  round the place's middle that takes in its whole boundary box plus 300 km, in any month. Captive
+  records (zoos, wildlife parks) are allowed and the panel says so. Its home is the More lists
+  place with the most research-grade records of it in that place's month, never a place played
+  the same day. Each stowaway was picked to pass at a glance: the same kind of animal as some of
+  the locals, with a look or a habitat that fits (a yellow-legged gull among western gulls, a mule
+  deer among Fiordland's red deer, an eastern comma beside a European one). Many first picks
+  failed: American robins have turned up in southern England, released Florida cooters live on
+  Crete and escaped canaries in the Lake District. The build log lists each failure and the
+  alternate it took.
+- **Names** keep Narrow nature's hiding: a place in a species' name is a bar until the answer
+  (`nameParts`).
+- **Photos** are Narrow nature's, never one whose licence has ND and never one listed in
+  `day-list-photos.json`. Most are CC BY-NC, as Narrow nature's are (292 of the 420 cards), and
+  the rest are CC BY, CC BY-SA, CC BY-NC-SA and CC0. Credits sit in the closed footnotes, never on the board.
+- **Facts** are Narrow nature's hand-written ones from `day-list-facts.json`.
+
+`out-of-place.test.ts` reads the built JSON and checks all of it again: two weeks of five, five
+locals and one stowaway each, no daily place, no repeats in a day, a place twice at most with new
+species, the records, the evidence and its circle, the homes and their distances, each place
+inside its region box, the licences, the facts against site-copy's rule, and no place word showing
+in a name.
+
+**Adding days.** Add days to the end of `DAYS` in the builder, never in the middle, so nobody's
+today changes, and run `npm run build:out-of-place`. Pick locals from the place's survey
+(`npm run build:out-of-place -- --candidates` prints, for every More lists place, its own
+species and every other Narrow nature animal recorded there that month), and give each stowaway
+an alternate or two. A new place or species needs Narrow nature's build first, so its photo has
+been checked. Then run `npx vitest run src/lib/hobbies/out-of-place.test.ts`.
+
 ## Reference implementation: Narrow nature (daily puzzle)
 
 A daily puzzle that asks you to read a community rather than a single organism. Six species were
