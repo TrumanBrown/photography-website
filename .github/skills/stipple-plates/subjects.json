@@ -382,6 +382,14 @@
     "cy": 0.45,
     "stones": true
   },
+  "how-high": {
+    "note": "American pika · Ball Mountain, May 2026",
+    "src": "may-ball-mountain-weekend/DSC01672.JPEG",
+    "crop": [0.24, 0.2, 0.8, 0.86],
+    "fill": [0.8, 0.62],
+    "cy": 0.45,
+    "stones": true
+  },
   "herping-drive": {
     "note": "Night drive roadside: sword fern, skunk cabbage, Douglas fir, western red cedar and moss-hung limbs · public-domain and CC0 photos from Wikimedia Commons",
     "kind": "drive",
