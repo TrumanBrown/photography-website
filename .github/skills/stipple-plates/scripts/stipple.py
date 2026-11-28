@@ -966,6 +966,120 @@ def globe_field(cfg, W, H, dark):
     return np.clip(rho, 0, 0.96).astype(np.float32)
 
 
+TERRARIUM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+
+
+def terrain(lat, lon, half_x, half_y, zoom, n):
+    """Heights in metres on an n x n grid, `half_x` km either side of (lat, lon)
+    east to west and `half_y` km north to south (row 0 is the north edge),
+    from the AWS Terrain Tiles (terrarium PNGs: USGS 3DEP and SRTM in the US,
+    public domain). Tiles are cached with every other download."""
+    ky = 110.574
+    kx = 111.320 * np.cos(np.radians(lat))
+    lats = lat + np.linspace(half_y, -half_y, n) / ky
+    lons = lon + np.linspace(-half_x, half_x, n) / kx
+    scale = 2**zoom
+
+    def tile_xy(la, lo):
+        x = (lo + 180) / 360 * scale
+        y = (1 - np.log(np.tan(np.radians(la)) + 1 / np.cos(np.radians(la))) / np.pi) / 2 * scale
+        return x, y
+
+    gx, gy = tile_xy(lats[:, None], lons[None, :])
+    gx = np.broadcast_to(gx, (n, n))
+    gy = np.broadcast_to(gy, (n, n))
+    tx0, tx1 = int(np.floor(gx.min())), int(np.floor(gx.max()))
+    ty0, ty1 = int(np.floor(gy.min())), int(np.floor(gy.max()))
+    mosaic = np.zeros(((ty1 - ty0 + 1) * 256, (tx1 - tx0 + 1) * 256), np.float32)
+    for ty in range(ty0, ty1 + 1):
+        for tx in range(tx0, tx1 + 1):
+            png = np.asarray(Image.open(download(TERRARIUM.format(z=zoom, x=tx, y=ty))).convert("RGB")).astype(np.float32)
+            h = png[..., 0] * 256 + png[..., 1] + png[..., 2] / 256 - 32768
+            mosaic[(ty - ty0) * 256 : (ty - ty0 + 1) * 256, (tx - tx0) * 256 : (tx - tx0 + 1) * 256] = h
+    px = ((gx - tx0) * 256 - 0.5).astype(np.float32)
+    py = ((gy - ty0) * 256 - 0.5).astype(np.float32)
+    return cv2.remap(mosaic, px, py, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
+def section_field(cfg, W, H, dark):
+    """The land cut straight through a spot, from `base` (sea level) up, as
+    How high's answer draws it: real heights from the AWS Terrain Tiles
+    (`terrain`) along a line `half` km either side of (lat, lon) at `bearing`
+    (degrees; 90 runs west to east, west on the left), filled in bands every
+    `bands` metres that alternate in tone, with a dotted gauge on the left
+    ticked at every band. Keys also: vex, zoom, tones [even, odd], fill, cy."""
+    half = cfg.get("half", 9.0)
+    bands = cfg.get("bands", 1000.0)
+    base = cfg.get("base", 0.0)
+    vex = cfg.get("vex", 1.3)
+    n = cfg.get("samples", 601)
+    zoom = cfg.get("zoom", 12)
+    brg = np.radians(cfg.get("bearing", 90.0))
+    # A thin strip of land along the line, then one height per step.
+    grid = terrain(cfg["lat"], cfg["lon"], half, half, zoom, 801)
+    t = np.linspace(-half, half, n)
+    ex, ny = np.sin(brg) * t, np.cos(brg) * t
+    col = (ex + half) / (2 * half) * 800
+    row = (half - ny) / (2 * half) * 800
+    prof = cv2.remap(grid, col.astype(np.float32)[None, :], row.astype(np.float32)[None, :], cv2.INTER_LINEAR)[0]
+    prof = cv2.GaussianBlur(prof[None, :].astype(np.float32), (0, 0), cfg.get("smooth", 1.2))[0]
+    top = float(prof.max())
+    gauge_top = np.ceil(top / bands) * bands
+    # Frame: the section plus its gauge, `gap` km to the left.
+    gap = cfg.get("gap", 1.4)
+    fill = cfg.get("fill", (0.82, 0.74))
+    cy = cfg.get("cy", 0.5)
+    span_x = 2 * half + gap
+    span_y = (gauge_top - base) / 1000 * vex
+    k = min(fill[0] * W / span_x, fill[1] * H / span_y)
+    ox = (W - span_x * k) / 2 + gap * k
+    oy = H * cy + span_y * k / 2  # screen y of the base
+
+    def sy(m):
+        return oy - (m - base) / 1000 * vex * k
+
+    ss = 4
+    yy, xx = np.mgrid[0 : H * ss, 0 : W * ss].astype(np.float32) / ss
+    sxp = ox + (t + half) * k
+    ground = np.interp(xx[0], sxp, sy(prof), left=np.nan, right=np.nan)
+    inside = (yy >= ground[None, :]) & (yy <= oy)
+    height = base + (oy - yy) / (vex * k) * 1000
+    band = np.floor(height / bands)
+    tones = cfg.get("tones", (0.34, 0.6))
+    tone = np.where(np.mod(band, 2) == 0, tones[0], tones[1])
+    # A little light from the left on the slopes, so it isn't flat.
+    slope = np.gradient(sy(prof), sxp)
+    lit = np.interp(xx[0], sxp, np.clip(slope * 0.18, -0.12, 0.12), left=0, right=0)
+    tone = tone - lit[None, :] * (yy - ground[None, :] < 26)
+    rho = np.where(inside, tone, 0).astype(np.float32)
+    # Level lines between bands, and the outline.
+    lw = cfg.get("line", 1.3)
+    lines = np.zeros_like(rho)
+    for b in np.arange(base + bands, top, bands):
+        y = sy(b)
+        lines = np.maximum(lines, ((np.abs(yy - y) < lw) & inside).astype(np.float32))
+    # The gauge: a dotted pole from the base to the band above the top, ticked.
+    gx = ox - gap * k * 0.55
+    pole = (np.abs(xx - gx) < lw) & (yy >= sy(gauge_top)) & (yy <= oy)
+    lines = np.maximum(lines, pole.astype(np.float32))
+    for b in np.arange(base, gauge_top + 1, bands):
+        y = sy(b)
+        lines = np.maximum(lines, ((np.abs(yy - y) < lw) & (xx >= gx) & (xx <= gx + gap * k * 0.32)).astype(np.float32))
+    # Sea level runs a little past the section either side.
+    sea = (np.abs(yy - oy) < lw) & (xx >= gx) & (xx <= ox + 2 * half * k + gap * k * 0.3)
+    lines = np.maximum(lines, sea.astype(np.float32))
+
+    def down(a):
+        return cv2.resize(a.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
+
+    R, IN, LN = down(rho), down(inside), down(lines)
+    rho = R + 0.95 * LN
+    rho = np.maximum(rho, 0.9 * rim((IN > 0.5).astype(np.float32), 1.2))
+    if dark:
+        rho = rho * cfg.get("dark_k", 0.88)
+    return np.clip(rho, 0, cfg.get("cap", 0.95)).astype(np.float32)
+
+
 def field(cfg, W, H, dark):
     # Per-theme overrides: {"light": {...}} or {"dark": {...}} replace keys for
     # that theme only (e.g. a lower density cap for a dark forest on paper).
@@ -974,6 +1088,8 @@ def field(cfg, W, H, dark):
         cfg = {**cfg, **theme}
     if cfg.get("kind") == "globe":
         return globe_field(cfg, W, H, dark)
+    if cfg.get("kind") == "section":
+        return section_field(cfg, W, H, dark)
     return subject_field(cfg, W, H, dark)
 
 
