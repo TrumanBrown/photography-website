@@ -531,6 +531,8 @@ export function initOutOfPlace(root: HTMLElement): void {
       return;
     }
     if (!H) return;
+    const size = tok();
+    const tokenSpots: Spot[] = [];
     for (const tk of H.tokens) {
       let where = tk.at;
       if (tk.ride && H.ans) {
@@ -546,6 +548,16 @@ export function initOutOfPlace(root: HTMLElement): void {
       const y = p.y + tk.dy;
       tk.el.hidden = !tk.shown || y < -20 || y > m.height + 20;
       tk.el.style.transform = `translate(${snap(x)}px,${snap(y)}px)`;
+      // A token on its way home is passing through; the names wait for it
+      // to land rather than dodge it.
+      if (tk.shown && !(tk.ride && !H.homeLabel)) {
+        tokenSpots.push({
+          x: snap(x) - size / 2 - 5,
+          y: snap(y) - size / 2 - 5,
+          w: size + 13,
+          h: size + 13,
+        });
+      }
     }
     if (H.regionLabel && H.regionBox) {
       const b = H.regionBox;
@@ -556,92 +568,158 @@ export function initOutOfPlace(root: HTMLElement): void {
         clamp(p.y - lh - 8, rm.top, m.height - rm.bottom - lh),
       )}px)`;
     }
-    // Each name keeps off the other end's tokens, and the home's off the
-    // place's name.
-    const near = (p: LonLat, r: number): Spot => {
-      const q2 = m.project(p.lon, p.lat);
-      return { x: q2.x - r, y: q2.y - r, w: 2 * r, h: 2 * r };
-    };
-    const size = tok();
-    const placed = H.placeLabel
-      ? stickLabel(H.placeLabel, H.data.place.bbox, H.data.home.at, [
-          near(H.data.home.at, size * 0.8),
-        ])
-      : null;
-    if (H.homeLabel) {
-      stickLabel(H.homeLabel, H.data.home.bbox, H.data.place.at, [
-        near(H.data.place.at, size * 1.6 + 4),
-        ...(placed ? [placed] : []),
-      ]);
-    }
+    if (H.placeLabel || H.homeLabel) placeAnswerLabels(tokenSpots);
     if (H.tape) placeTape(t);
   }
 
   /**
-   * A place's name sits just off its box and the tokens round it: on the
-   * side away from `away` if there's room, else below, beside or above.
+   * The place's name and the home's, each just off its box and the tokens
+   * round it, in the first spot that's on the map and clear of the panels,
+   * every token, both ends of the line and the other name: away from the
+   * other end first, then the sides and the corners (Narrow nature's
+   * placeAnswerLabels). With nowhere clear, the spot nearest its place that
+   * overlaps least, never the other name if any spot avoids it.
    */
-  function stickLabel(
-    el: HTMLElement,
-    box: Box,
-    away: LonLat,
-    avoid: Spot[],
-  ): Spot {
-    const a = m.project(box.w, box.n);
-    const z = m.project(box.e, box.s);
-    const c = m.project(away.lon, away.lat);
-    const w = el.offsetWidth;
-    const h = el.offsetHeight;
-    const midPt = { x: (a.x + z.x) / 2, y: (a.y + z.y) / 2 };
-    const reach = tok() * 1.6 + 6;
-    const hw = Math.max((z.x - a.x) / 2, reach);
-    const hh = Math.max((z.y - a.y) / 2, reach);
-    const top = H?.room ? H.room.top : 6;
-    const bottom = H?.room ? m.height - H.room.bottom : m.height - 6;
-    const spots = {
-      above: { x: midPt.x - w / 2, y: midPt.y - hh - h - 4 },
-      below: { x: midPt.x - w / 2, y: midPt.y + hh + 4 },
-      right: { x: midPt.x + hw + 6, y: midPt.y - h / 2 },
-      left: { x: midPt.x - hw - w - 6, y: midPt.y - h / 2 },
-    };
-    // Away from the other end first: up or down, then the far side.
-    const side: (keyof typeof spots)[] =
-      c.x > midPt.x ? ["left", "right"] : ["right", "left"];
-    const order: (keyof typeof spots)[] =
-      c.y < midPt.y ? ["below", ...side, "above"] : ["above", ...side, "below"];
-    const clear = (p: { x: number; y: number }) =>
-      avoid.every(
-        (a) =>
-          p.x + w + 4 <= a.x ||
-          p.x >= a.x + a.w + 4 ||
-          p.y + h + 4 <= a.y ||
-          p.y >= a.y + a.h + 4,
-      );
-    let pick: { x: number; y: number } | null = null;
-    for (const k of order) {
-      const p = spots[k];
-      if (
-        p.x >= 6 &&
-        p.x + w <= m.width - 6 &&
-        p.y >= top &&
-        p.y + h <= bottom &&
-        clear(p)
-      ) {
-        pick = p;
-        break;
+  function placeAnswerLabels(tokens: Spot[]): void {
+    const h = H!;
+    const r = surface!.getBoundingClientRect();
+    const blocks: Spot[] = [...tokens];
+    const panels = [
+      titleEl,
+      q("[data-op-score]"),
+      ui!.querySelector<HTMLElement>(":scope > .dl-banner"),
+      afterEl,
+      handEl,
+      cluesEl,
+      lockBtn,
+    ];
+    for (const el of panels) {
+      if (!el || el.hidden || !el.offsetWidth) continue;
+      // The panel that docks after the answer counts while it waits unseen,
+      // so the names don't hop when it comes up.
+      if (el !== afterEl && getComputedStyle(el).visibility === "hidden") {
+        continue;
       }
+      const b = el.getBoundingClientRect();
+      blocks.push({
+        x: b.left - r.left - 6,
+        y: b.top - r.top - 6,
+        w: b.width + 12,
+        h: b.height + 12,
+      });
     }
-    if (!pick) {
-      // Nowhere fits whole: the first clear spot pulled onto the map, or
-      // failing that the first.
-      const pulled = order.map((k) => ({
-        x: clamp(spots[k].x, 6, m.width - w - 6),
-        y: clamp(spots[k].y, top, bottom - h),
-      }));
-      pick = pulled.find(clear) ?? pulled[0];
+    const end = (p: LonLat): Spot => {
+      const c = m.project(p.lon, p.lat);
+      return { x: c.x - 10, y: c.y - 10, w: 20, h: 20 };
+    };
+    blocks.push(end(h.data.place.at), end(h.data.home.at));
+    const V = {
+      x0: Math.max(0, -r.left) + 4,
+      y0: Math.max(0, -r.top) + 4,
+      x1: Math.min(m.width, innerWidth - r.left) - 4,
+      y1: Math.min(m.height, innerHeight - r.top) - 4,
+    };
+    const overlap = (a: Spot, b: Spot) =>
+      Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
+      Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+    const inside = (b: Spot) =>
+      b.x >= V.x0 && b.y >= V.y0 && b.x + b.w <= V.x1 && b.y + b.h <= V.y1;
+    const clampIn = (b: Spot): Spot => ({
+      ...b,
+      x: clamp(b.x, V.x0, Math.max(V.x0, V.x1 - b.w)),
+      y: clamp(b.y, V.y0, Math.max(V.y0, V.y1 - b.h)),
+    });
+    const taken: Spot[] = [];
+    const size = tok();
+    const put = (el: HTMLElement, box: Box, away: LonLat, reach: number) => {
+      const w = el.offsetWidth;
+      const hh = el.offsetHeight;
+      const a = m.project(box.w, box.n);
+      const z = m.project(box.e, box.s);
+      const c = m.project(away.lon, away.lat);
+      const mid = { x: (a.x + z.x) / 2, y: (a.y + z.y) / 2 };
+      const rx = Math.max((z.x - a.x) / 2, reach);
+      const ry = Math.max((z.y - a.y) / 2, reach);
+      const at = {
+        above: { x: mid.x - w / 2, y: mid.y - ry - hh - 6 },
+        below: { x: mid.x - w / 2, y: mid.y + ry + 6 },
+        right: { x: mid.x + rx + 8, y: mid.y - hh / 2 },
+        left: { x: mid.x - rx - 8 - w, y: mid.y - hh / 2 },
+        aboveRight: { x: mid.x + rx * 0.4, y: mid.y - ry - hh - 6 },
+        aboveLeft: { x: mid.x - rx * 0.4 - w, y: mid.y - ry - hh - 6 },
+        belowRight: { x: mid.x + rx * 0.4, y: mid.y + ry + 6 },
+        belowLeft: { x: mid.x - rx * 0.4 - w, y: mid.y + ry + 6 },
+      };
+      const up = c.y < mid.y;
+      const toRight = c.x > mid.x;
+      const order: (keyof typeof at)[] = [
+        up ? "below" : "above",
+        toRight ? "left" : "right",
+        up
+          ? toRight
+            ? "belowLeft"
+            : "belowRight"
+          : toRight
+            ? "aboveLeft"
+            : "aboveRight",
+        up
+          ? toRight
+            ? "belowRight"
+            : "belowLeft"
+          : toRight
+            ? "aboveRight"
+            : "aboveLeft",
+        toRight ? "right" : "left",
+        up ? "above" : "below",
+        up
+          ? toRight
+            ? "aboveLeft"
+            : "aboveRight"
+          : toRight
+            ? "belowLeft"
+            : "belowRight",
+        up
+          ? toRight
+            ? "aboveRight"
+            : "aboveLeft"
+          : toRight
+            ? "belowRight"
+            : "belowLeft",
+      ];
+      const cands = order.map((k) => ({ ...at[k], w, h: hh }));
+      const clear = (b: Spot) =>
+        inside(b) &&
+        !blocks.some((o) => overlap(b, o) > 0) &&
+        !taken.some((o) => overlap(b, o) > 0);
+      let pick = cands.find(clear) ?? cands.map(clampIn).find(clear);
+      if (!pick) {
+        // Nowhere beside it is clear: sweep the map for the spot nearest
+        // the place that overlaps least, and never the other name.
+        let best = Infinity;
+        for (let y = V.y0; y + hh <= V.y1 || y === V.y0; y += 6) {
+          for (let x = V.x0; x + w <= V.x1 || x === V.x0; x += 6) {
+            const b = clampIn({ x, y, w, h: hh });
+            const cost =
+              taken.reduce((s2, o) => s2 + overlap(b, o), 0) * 1e6 +
+              blocks.reduce((s2, o) => s2 + overlap(b, o), 0) * 100 +
+              Math.hypot(b.x + w / 2 - mid.x, b.y + hh / 2 - mid.y);
+            if (cost < best) {
+              best = cost;
+              pick = b;
+            }
+          }
+        }
+      }
+      const b = pick ?? clampIn(cands[0]);
+      taken.push(b);
+      el.style.transform = `translate(${snap(b.x)}px,${snap(b.y)}px)`;
+    };
+    if (h.placeLabel) {
+      put(h.placeLabel, h.data.place.bbox, h.data.home.at, size * 1.6 + 6);
     }
-    el.style.transform = `translate(${snap(pick.x)}px,${snap(pick.y)}px)`;
-    return { x: pick.x, y: pick.y, w, h };
+    if (h.homeLabel) {
+      put(h.homeLabel, h.data.home.bbox, h.data.place.at, size / 2 + 6);
+    }
   }
 
   /** The km ticking up beside the line's head, off to one side of it. */
