@@ -1,0 +1,9 @@
+{
+  "title": "Downstream",
+  "summary": "A raindrop lands somewhere in the US. Tap the coast where it reaches the sea, or say it never gets there.",
+  "intro": "A raindrop lands somewhere in the US. Tap the coast where it reaches the sea, or say it never gets there.",
+  "plateNote": "Interim plate",
+  "order": 3,
+  "kind": "puzzle",
+  "interactive": "downstream"
+}

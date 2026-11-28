@@ -1,0 +1,1326 @@
+---
+/**
+ * Downstream, a daily puzzle: a raindrop lands on a real spot, and you guess
+ * where it reaches the sea, or that it never does. Built on the daily
+ * puzzles' shared pixel world (src/styles/pixel-game.css,
+ * src/lib/hobbies/pixel-game.ts), like Narrow nature's siblings.
+ *
+ * Behaviour lives in @/lib/hobbies/downstream, bound through [data-ds-*];
+ * the rounds come from scripts/build-downstream.mjs. Everything built at
+ * runtime is styled by the namespaced global block below (`ds-`). State
+ * classes are `ds-` too, never Narrow nature's `is-phone` or `is-done`:
+ * DayList.astro's global rules for those would reach this page.
+ */
+import "@/styles/pixel-game.css";
+
+interface Props {
+  title?: string;
+}
+const { title = "Downstream" } = Astro.props;
+---
+
+<div class="dl ds" data-ds>
+  <div
+    class="dl-map"
+    data-ds-map
+    tabindex="0"
+    role="application"
+    aria-label="Map. A raindrop has landed on a real spot. Tap the coast where you think it reaches the sea. Arrow keys move the pin, plus and minus zoom, Enter locks it in."
+  >
+    <canvas></canvas>
+  </div>
+  <div class="dl-labels" data-ds-labels aria-hidden="true"></div>
+
+  <div class="dl-ui">
+    <header class="dl-panel ds-title">
+      <div class="ds-trow">
+        <a class="dl-key dl-key-small dl-back" href="/hobbies/"
+          ><span aria-hidden="true">←</span>
+          <span class="ds-back-word">Things to try</span></a
+        >
+        <button
+          type="button"
+          class="dl-key dl-key-small ds-howkey"
+          data-ds-how
+          aria-expanded="false"
+          aria-controls="ds-how">How to play</button
+        >
+      </div>
+      <h1 class="dl-px25">{title}</h1>
+      <p class="dl-px25 ds-rules">
+        1 raindrop <i>·</i> where does it reach the sea?
+      </p>
+      <p class="dl-px15 ds-day" data-ds-day></p>
+    </header>
+
+    <div class="dl-panel ds-how" id="ds-how" data-ds-howpanel hidden>
+      <ol class="ds-how-steps">
+        <li>
+          <span class="ds-how-art ds-art-drop" aria-hidden="true"
+            ><i></i><s></s></span
+          >
+          <b class="dl-px15">A drop lands</b>
+        </li>
+        <li>
+          <span class="ds-how-art ds-art-line" aria-hidden="true"
+            ><i></i><s></s></span
+          >
+          <b class="dl-px15">Clues draw its river</b>
+        </li>
+        <li>
+          <span class="ds-how-art ds-art-coast" aria-hidden="true"
+            ><i></i><s></s></span
+          >
+          <b class="dl-px15">Tap where it reaches the sea</b>
+        </li>
+      </ol>
+      <p class="ds-how-note">
+        A raindrop lands somewhere in the US, and you get its height and the
+        place for free. Tap the coast where you think it reaches the sea, or
+        press It never gets there if it ends in a lake with no outlet. Each clue
+        draws more of its river and lowers the most you can score. You get one
+        guess, and everyone gets the same drop each day.
+      </p>
+      <button type="button" class="dl-key dl-key-small" data-ds-how-close
+        >Back to the map</button
+      >
+    </div>
+
+    <div class="dl-panel ds-score">
+      <span class="dl-px15 ds-up">Up to</span>
+      <span class="dl-px25 ds-num" data-ds-worth>5,000</span>
+    </div>
+
+    <div class="ds-zoom" role="group" aria-label="Zoom">
+      <button
+        type="button"
+        class="dl-key dl-zkey"
+        data-ds-zoom="in"
+        aria-label="Zoom in">+</button
+      >
+      <button
+        type="button"
+        class="dl-key dl-zkey"
+        data-ds-zoom="out"
+        aria-label="Zoom out">&minus;</button
+      >
+    </div>
+
+    <div class="ds-foot" data-ds-foot>
+      <div class="ds-hand">
+        <section class="dl-panel ds-free" aria-label="Free clue">
+          <b class="dl-px25" data-ds-height></b>
+          <span class="dl-px15 ds-free-place" data-ds-place></span>
+          <span class="dl-px15 ds-free-region" data-ds-region></span>
+        </section>
+        <ol class="ds-clues" aria-label="Clues" data-ds-clues></ol>
+      </div>
+      <div class="ds-act">
+        <button
+          type="button"
+          class="dl-key ds-never"
+          data-ds-never
+          aria-pressed="false">It never gets there</button
+        >
+        <button
+          type="button"
+          class="dl-key dl-key-amber ds-lock"
+          data-ds-lock
+          disabled>Lock it in</button
+        >
+      </div>
+    </div>
+
+    <article
+      class="dl-panel ds-card"
+      data-ds-card
+      hidden
+      aria-labelledby="ds-card-sea"
+    >
+      <header class="ds-card-hd">
+        <span class="dl-px15 ds-card-kicker" data-ds-card-kicker></span>
+        <h2 class="dl-px25" id="ds-card-sea" tabindex="-1" data-ds-card-sea>
+        </h2>
+        <p class="dl-px15 ds-card-at" data-ds-card-at></p>
+      </header>
+      <p class="dl-px25 ds-card-len" data-ds-card-len></p>
+      <ol class="ds-route" data-ds-route></ol>
+      <p class="ds-fact" data-ds-fact></p>
+      <dl class="ds-points" data-ds-points></dl>
+      <div class="ds-card-keys">
+        <button type="button" class="dl-key dl-key-small" data-ds-copy
+          >Copy result</button
+        >
+        <button
+          type="button"
+          class="dl-key dl-key-amber dl-key-small"
+          data-ds-route-key>Whole river</button
+        >
+      </div>
+      <details class="ds-src">
+        <summary class="dl-px15">Where the rivers come from</summary>
+        <p>
+          Every route is the US Geological Survey's own downstream path from the
+          spot, along its NHDPlus river lines, with names from its Geographic
+          Names Information System and heights from its 3D Elevation Program.
+          Lengths are measured along those lines, which follow every bend at
+          1:100,000, so some run longer than the lengths in books. Lakes are
+          from Natural Earth. All public domain.
+        </p>
+        <p>
+          The fact: <a data-ds-fact-src target="_blank" rel="noopener"></a>
+        </p>
+      </details>
+    </article>
+  </div>
+  <p class="dl-sr" aria-live="polite" data-ds-announce></p>
+</div>
+
+<script>
+  import { initDownstream } from "@/lib/hobbies/downstream";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-ds]")
+    .forEach((el) => initDownstream(el));
+</script>
+
+<style is:global>
+  /* Downstream: the pixel world with a raindrop's clues along the foot and
+     the answer as a card on the right (docked at the foot on a phone). */
+  .ds {
+    --water: #5cc8ff;
+    --water-hi: #d9f3ff;
+    --water-lo: #2a8fc6;
+  }
+  html.dark .ds {
+    --water: #4fb8f0;
+    --water-hi: #c4ecff;
+  }
+  .ds .dl-map {
+    top: 0;
+    bottom: 0;
+    height: 100%;
+  }
+
+  /* ---------- Title and score ---------- */
+  .ds-title {
+    position: absolute;
+    left: var(--edge);
+    top: var(--edge);
+    display: grid;
+    justify-items: start;
+    padding: 10px 16px 12px;
+    max-width: calc(100% - 300px);
+    transition: translate 220ms var(--ease-out);
+  }
+  .ds-trow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ds-title h1 {
+    margin: 12px 0 0;
+    font-size: 52px;
+    line-height: 0.8;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .ds-rules {
+    margin: 8px 0 0 2px;
+    font-size: 21px;
+    line-height: 1;
+    color: var(--snow);
+  }
+  .ds-rules i {
+    font-style: normal;
+    color: var(--amber);
+    padding: 0 2px;
+  }
+  .ds-day {
+    margin: 5px 0 0 2px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .ds.ds-done .ds-title {
+    translate: 0 calc(-100% - 40px);
+    visibility: hidden;
+    transition:
+      translate 220ms var(--ease-out),
+      visibility 0s linear 220ms;
+  }
+  .ds-score {
+    position: absolute;
+    right: var(--edge);
+    top: var(--edge);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 16px;
+    pointer-events: none;
+  }
+  .ds-up {
+    font-size: 20px;
+    color: var(--dim);
+  }
+  .ds-num {
+    display: inline-block;
+    min-width: 3.1ch;
+    text-align: right;
+    font-size: 60px;
+    line-height: 0.8;
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+  .ds.ds-card-up .ds-score {
+    display: none;
+  }
+
+  /* ---------- How to play ---------- */
+  .ds-how {
+    position: absolute;
+    left: var(--edge);
+    top: var(--how-top, 210px);
+    z-index: 6;
+    width: min(540px, calc(100% - 2 * var(--edge) - 9px));
+    max-height: calc(100% - var(--how-top, 210px) - 2 * var(--edge));
+    overflow: auto;
+    padding: 16px 16px 14px;
+  }
+  .ds-how-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .ds-how-steps li {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+  .ds-how-steps b {
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--snow);
+  }
+  .ds-how-art {
+    position: relative;
+    display: block;
+    width: 120px;
+    height: 72px;
+    overflow: hidden;
+    background: var(--sea);
+    box-shadow:
+      inset 0 0 0 3px var(--rim),
+      0 0 0 3px var(--drop);
+  }
+  /* A pixel drop falls and splashes. */
+  .ds-art-drop {
+    background: #8bb36a;
+  }
+  html.dark .ds-art-drop {
+    background: #3f5d3a;
+  }
+  .ds-art-drop i {
+    position: absolute;
+    left: 56px;
+    top: 0;
+    width: 8px;
+    height: 12px;
+    background: var(--water);
+    box-shadow:
+      0 0 0 2px var(--drop),
+      inset 2px 2px 0 var(--water-hi);
+    animation: ds-fall 1.8s steps(1, end) infinite;
+  }
+  .ds-art-drop s {
+    position: absolute;
+    left: 48px;
+    top: 44px;
+    width: 24px;
+    height: 10px;
+    border: 2px solid var(--water);
+    opacity: 0;
+    animation: ds-splash 1.8s steps(1, end) infinite;
+  }
+  @keyframes ds-fall {
+    0% {
+      transform: translateY(-14px);
+    }
+    10% {
+      transform: translateY(2px);
+    }
+    20% {
+      transform: translateY(14px);
+    }
+    30% {
+      transform: translateY(26px);
+    }
+    40%,
+    100% {
+      transform: translateY(36px);
+    }
+  }
+  @keyframes ds-splash {
+    0%,
+    38% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(0.6);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    70%,
+    100% {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+  /* The clue's dotted line growing down a river. */
+  .ds-art-line {
+    background: #8bb36a;
+  }
+  html.dark .ds-art-line {
+    background: #3f5d3a;
+  }
+  .ds-art-line i {
+    position: absolute;
+    left: 14px;
+    top: 18px;
+    height: 4px;
+    width: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--amber) 0 6px,
+      transparent 6px 12px
+    );
+    animation: ds-grow 2.4s steps(8, end) infinite;
+  }
+  .ds-art-line s {
+    position: absolute;
+    left: 14px;
+    top: 38px;
+    height: 4px;
+    width: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--amber) 0 6px,
+      transparent 6px 12px
+    );
+    animation: ds-grow2 2.4s steps(6, end) infinite;
+  }
+  @keyframes ds-grow {
+    0% {
+      width: 0;
+    }
+    40%,
+    100% {
+      width: 92px;
+    }
+  }
+  @keyframes ds-grow2 {
+    0%,
+    45% {
+      width: 0;
+    }
+    80%,
+    100% {
+      width: 66px;
+    }
+  }
+  /* A pin dropping on the coast. */
+  .ds-art-coast::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 64px;
+    background: #8bb36a;
+    box-shadow: 4px 0 0 #e9d7a2;
+  }
+  html.dark .ds-art-coast::before {
+    background: #3f5d3a;
+    box-shadow: 4px 0 0 #8a7a55;
+  }
+  .ds-art-coast i {
+    position: absolute;
+    left: 62px;
+    top: 30px;
+    width: 8px;
+    height: 12px;
+    background: var(--amber);
+    box-shadow: 0 0 0 2px var(--drop);
+    animation: ds-pin 2s steps(1, end) infinite;
+  }
+  .ds-art-coast s {
+    position: absolute;
+    left: 56px;
+    top: 42px;
+    width: 20px;
+    height: 8px;
+    border: 2px solid var(--amber);
+    opacity: 0;
+    animation: ds-splash 2s steps(1, end) infinite;
+  }
+  @keyframes ds-pin {
+    0% {
+      transform: translateY(-40px);
+      opacity: 0;
+    }
+    20% {
+      transform: translateY(-24px);
+      opacity: 1;
+    }
+    30% {
+      transform: translateY(-8px);
+    }
+    40%,
+    100% {
+      transform: translateY(0);
+    }
+  }
+  .ds-how-note {
+    margin: 14px 2px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--snow);
+  }
+
+  /* ---------- Zoom ---------- */
+  .ds-zoom {
+    position: absolute;
+    right: calc(var(--edge) + 3px);
+    top: 50%;
+    display: grid;
+    gap: 14px;
+    transform: translateY(-60%);
+  }
+  .ds.ds-card-up .ds-zoom {
+    right: calc(400px + var(--edge) + 18px);
+  }
+
+  /* ---------- The foot: the free clue, the clues, the guess ---------- */
+  .ds-foot {
+    position: absolute;
+    left: calc(var(--edge) + 3px);
+    right: calc(var(--edge) + 9px);
+    bottom: calc(var(--edge) + 9px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 22px;
+    pointer-events: none;
+    transition: translate 220ms var(--ease-out);
+  }
+  .ds-foot > * {
+    pointer-events: auto;
+  }
+  .ds.ds-done .ds-foot {
+    translate: 0 calc(100% + 40px);
+    visibility: hidden;
+    transition:
+      translate 220ms var(--ease-out),
+      visibility 0s linear 220ms;
+  }
+  .ds-hand {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    min-width: 0;
+  }
+  .ds-free {
+    display: grid;
+    align-content: start;
+    gap: 3px;
+    min-width: 220px;
+    max-width: 330px;
+    height: 104px;
+    padding: 12px 15px;
+    flex: none;
+  }
+  .ds-free b {
+    font-size: 40px;
+    line-height: 0.85;
+    font-weight: 400;
+    color: var(--water);
+  }
+  .ds-free-place {
+    font-size: 21px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ds-free-region {
+    font-size: 17px;
+    line-height: 1.05;
+    color: var(--dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ds-clues {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ds-clue {
+    position: relative;
+    width: 188px;
+    height: 104px;
+  }
+  .ds-clue-key {
+    width: 100%;
+    height: 100px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 11px 14px 12px;
+    text-align: left;
+  }
+  .ds-clue-what {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .ds-clue-cost {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+    font-size: 19px;
+    line-height: 1;
+  }
+  .ds-clue-cost em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .ds-clue-key:disabled {
+    --k-face: var(--key-lo);
+    --k-hi: var(--key-lo);
+    --k-text: var(--rim);
+  }
+  html.dark .ds-clue-key:disabled {
+    --k-face: var(--slate);
+    --k-hi: var(--slate);
+    --k-lo: var(--drop);
+    --k-text: var(--dim);
+  }
+  .ds-clue-key:disabled .ds-clue-cost em {
+    color: inherit;
+  }
+  .ds-clue-open {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    height: 104px;
+    padding: 11px 14px;
+  }
+  .ds-clue-open span {
+    font-size: 17px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .ds-clue-open b {
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    font-size: 22px;
+    line-height: 0.95;
+    font-weight: 400;
+    color: var(--amber);
+  }
+  .ds-clue-open i {
+    font-style: normal;
+    font-size: 17px;
+    line-height: 1;
+    color: var(--snow);
+  }
+  .ds-act {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    flex: none;
+  }
+  .ds-never {
+    height: 52px;
+    padding: 0 18px 3px;
+    font-size: 26px;
+    white-space: nowrap;
+  }
+  .ds-never[aria-pressed="true"] {
+    --k-face: var(--water);
+    --k-hi: var(--water-hi);
+    --k-lo: var(--water-lo);
+    --k-text: var(--slate);
+    transform: translateY(var(--k-drop));
+    box-shadow:
+      inset 0 3px 0 var(--k-lo),
+      inset 0 -3px 0 var(--k-hi),
+      0 0 0 3px var(--k-ink),
+      0 3px 0 0 var(--k-ink);
+  }
+  html.dark .ds-never[aria-pressed="true"] {
+    --k-text: #071230;
+  }
+  .ds-lock {
+    height: 52px;
+    padding: 0 28px 3px;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: 32px;
+    white-space: nowrap;
+  }
+  .ds-lock:disabled {
+    --k-face: var(--key-lo);
+    --k-hi: var(--key-lo);
+    --k-lo: var(--rim);
+    --k-text: var(--rim);
+  }
+  html.dark .ds-lock:disabled {
+    --k-face: var(--slate);
+    --k-hi: var(--slate);
+    --k-lo: var(--drop);
+    --k-text: var(--dim);
+  }
+
+  /* The price popping off the clue it bought. */
+  .ds-pop {
+    position: absolute;
+    right: -6px;
+    top: -14px;
+    z-index: 3;
+    padding: 0 6px 2px;
+    font-size: 28px;
+    line-height: 1;
+    color: #fff;
+    background: var(--red);
+    box-shadow:
+      0 0 0 3px var(--drop),
+      3px 3px 0 3px var(--drop);
+    pointer-events: none;
+  }
+
+  /* ---------- On the map ---------- */
+  .ds-tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    padding: 1px 7px 3px;
+    font-size: 19px;
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--slate);
+    color: var(--water);
+    box-shadow:
+      0 0 0 2px var(--drop),
+      3px 3px 0 2px var(--drop);
+  }
+  .ds-tag.is-km {
+    color: var(--amber);
+  }
+  .ds-tape {
+    display: grid;
+    gap: 2px;
+  }
+  .ds-tape small {
+    font-size: 16px;
+    color: var(--water);
+  }
+  .ds-tape[data-tier] small {
+    color: inherit;
+  }
+
+  /* ---------- The answer card ---------- */
+  .ds-card {
+    position: absolute;
+    z-index: 4;
+    right: var(--edge);
+    top: var(--edge);
+    max-height: calc(100% - 2 * var(--edge) - 6px);
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px 16px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .ds-card-hd {
+    display: grid;
+    gap: 5px;
+  }
+  .ds-card-kicker {
+    font-size: 17px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .ds-card h2 {
+    margin: 0;
+    font-size: 46px;
+    line-height: 0.85;
+    font-weight: 400;
+    color: var(--snow);
+    outline: none;
+  }
+  .ds-card-at {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .ds-card-len {
+    margin: 0;
+    font-size: 32px;
+    line-height: 0.9;
+    color: var(--water);
+  }
+  .ds-route {
+    margin: 0;
+    padding: 10px 0 8px;
+    list-style: none;
+    border-top: 3px solid var(--rim);
+    border-bottom: 3px solid var(--rim);
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    -webkit-font-smoothing: none;
+  }
+  .ds-route li {
+    display: grid;
+    grid-template-columns: 74px 14px 1fr;
+    align-items: baseline;
+    font-size: 20px;
+    line-height: 1.12;
+  }
+  .ds-route .km {
+    text-align: right;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+    padding-right: 10px;
+  }
+  .ds-route .dot {
+    width: 6px;
+    height: 6px;
+    margin-left: 2px;
+    background: var(--water);
+    box-shadow: 0 0 0 2px var(--drop);
+    align-self: center;
+  }
+  .ds-route li.is-end .nm {
+    color: var(--amber);
+  }
+  .ds-route li.is-end .dot {
+    background: var(--amber);
+  }
+  .ds-fact {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--snow);
+  }
+  .ds-points {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 0;
+    margin: 0;
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    -webkit-font-smoothing: none;
+    font-size: 20px;
+    line-height: 1.05;
+  }
+  .ds-points dt {
+    color: var(--dim);
+  }
+  .ds-points dd {
+    margin: 0;
+    padding-left: 12px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ds-points .is-total {
+    padding-top: 6px;
+    border-top: 3px solid var(--rim);
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: 30px;
+    color: var(--snow);
+  }
+  .ds-points dd.is-total {
+    color: var(--amber);
+    text-shadow: 2px 2px 0 var(--drop);
+  }
+  .ds-card-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 6px 0 4px;
+  }
+  .ds-card-keys .dl-key-small {
+    height: 40px;
+    padding: 0 14px 2px;
+    font-size: 22px;
+  }
+  .ds-src summary {
+    font-size: 16px;
+    color: var(--dim);
+    cursor: pointer;
+  }
+  .ds-src p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--dim);
+  }
+  .ds-src a {
+    color: var(--snow);
+  }
+
+  .ds .dl-banner span {
+    white-space: nowrap;
+  }
+
+  /* ---------- Big screens: the panels grow with the screen ---------- */
+  @media (min-width: 980px) {
+    .ds-title,
+    .ds-score,
+    .ds-zoom,
+    .ds-foot,
+    .ds-card,
+    .ds-how,
+    .ds .dl-banner {
+      zoom: var(--ds-z, 1);
+    }
+  }
+
+  /* ---------- Laptops under 1,500 px: the two keys stack ---------- */
+  @media (max-width: 1499px) and (min-width: 980px) {
+    .ds-act {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+    }
+  }
+  @media (max-width: 1179px) and (min-width: 980px) {
+    .ds-clue {
+      width: 150px;
+    }
+    .ds-clue-what {
+      font-size: 20px;
+    }
+    .ds-hand,
+    .ds-clues {
+      gap: 12px;
+    }
+    .ds-never {
+      font-size: 22px;
+    }
+  }
+
+  /* ---------- Phones and tablets ---------- */
+  /* The map fills the screen and everything sits over it: a small title on
+     top, the free clue, three clue keys and the two guess keys docked at
+     the foot, so Lock it in never leaves the screen. The camera frames the
+     drop in the room between them (room() in downstream.ts). At the answer
+     the card docks at the foot and the map takes the rest. */
+  @media (max-width: 979px) {
+    .ds {
+      --edge: 8px;
+    }
+    .ds-title {
+      padding: 7px 10px 8px;
+      max-width: calc(100% - 120px);
+    }
+    .ds-trow {
+      gap: 10px;
+    }
+    .ds-title h1 {
+      margin-top: 8px;
+      font-size: 30px;
+    }
+    .ds-rules {
+      margin-top: 5px;
+      font-size: 16px;
+    }
+    .ds-day {
+      display: none;
+    }
+    .ds-back-word {
+      display: none;
+    }
+    .ds-score {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      padding: 7px 10px 8px;
+    }
+    .ds-up {
+      font-size: 15px;
+    }
+    .ds-num {
+      font-size: 34px;
+    }
+    .ds-how-steps {
+      gap: 8px;
+    }
+    .ds-how-art {
+      width: 92px;
+      height: 60px;
+    }
+    .ds-how-steps b {
+      font-size: 15px;
+    }
+    .ds-how-note {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .ds-zoom {
+      top: auto;
+      bottom: calc(var(--foot-h, 214px) + 18px);
+      right: calc(var(--edge) + 5px);
+      transform: none;
+      gap: 12px;
+    }
+    .ds-zoom .dl-zkey {
+      width: 36px;
+      height: 32px;
+      font-size: 34px;
+    }
+    .ds.ds-card-up .ds-zoom {
+      display: none;
+    }
+    .ds-foot {
+      left: calc(var(--edge) + 3px);
+      right: calc(var(--edge) + 6px);
+      bottom: calc(var(--edge) + 6px);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .ds-hand {
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ds-free {
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      height: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 10px 7px;
+    }
+    .ds-free b {
+      font-size: 24px;
+      white-space: nowrap;
+      flex: none;
+    }
+    .ds-free-place {
+      font-size: 18px;
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+    .ds-free-region {
+      font-size: 15px;
+      min-width: 0;
+      flex: 1 1 0;
+    }
+    .ds-clues {
+      gap: 10px;
+    }
+    .ds-clue {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+      height: 66px;
+    }
+    .ds-clue-key {
+      height: 62px;
+      padding: 7px 8px 8px;
+    }
+    .ds-clue-what {
+      font-size: 17px;
+    }
+    .ds-clue-cost {
+      font-size: 16px;
+    }
+    .ds-clue-cost > span {
+      display: none;
+    }
+    .ds-clue-open {
+      height: 66px;
+      padding: 7px 8px;
+      gap: 2px;
+    }
+    .ds-clue-open span {
+      font-size: 14px;
+    }
+    .ds-clue-open b {
+      font-size: 16px;
+      line-height: 0.95;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .ds-clue-open i {
+      display: none;
+    }
+    .ds-act {
+      gap: 12px;
+    }
+    .ds-never {
+      flex: 1 1 0;
+      height: 46px;
+      padding: 0 8px 3px;
+      font-size: 20px;
+    }
+    .ds-lock {
+      flex: 1 1 0;
+      height: 46px;
+      padding: 0 10px 3px;
+      font-size: 28px;
+    }
+    .ds-pop {
+      font-size: 22px;
+      right: -4px;
+      top: -12px;
+    }
+    .ds .dl-banner {
+      left: 8px;
+      right: auto;
+      padding: 9px 12px 8px;
+    }
+    .ds .dl-banner b {
+      font-size: 26px;
+    }
+    .ds .dl-banner span {
+      font-size: 17px;
+    }
+    .ds-card {
+      top: auto;
+      left: var(--edge);
+      right: var(--edge);
+      bottom: calc(var(--edge) + 6px);
+      width: auto;
+      max-height: 56%;
+      gap: 8px;
+      padding: 11px 12px 0;
+    }
+    .ds-card-kicker {
+      display: none;
+    }
+    .ds-card-hd {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 10px;
+    }
+    .ds-card h2 {
+      font-size: 30px;
+    }
+    .ds-card-at {
+      font-size: 16px;
+    }
+    .ds-card-len {
+      font-size: 22px;
+    }
+    .ds-route {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 4px;
+      padding: 6px 0 5px;
+      border-width: 2px;
+    }
+    .ds-route li {
+      display: inline;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+    .ds-route li .km,
+    .ds-route li .dot {
+      display: none;
+    }
+    .ds-route li + li::before {
+      content: "\2192\00a0";
+      color: var(--dim);
+    }
+    .ds-fact {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .ds-points {
+      font-size: 17px;
+      gap: 2px 0;
+    }
+    .ds-points .is-total {
+      font-size: 24px;
+      padding-top: 4px;
+    }
+    /* A long river list scrolls under the keys, which stay on screen. */
+    .ds-card-keys {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      flex-wrap: nowrap;
+      gap: 12px;
+      margin-top: auto;
+      padding: 8px 0 9px;
+      background: var(--slate);
+      box-shadow: 0 -3px 0 var(--rim);
+    }
+    .ds-card-keys .dl-key-small {
+      flex: 1 1 0;
+      height: 38px;
+      font-size: 20px;
+    }
+    /* The score before the river list, so a short phone shows it without
+       scrolling the card. */
+    .ds-card-len {
+      order: 1;
+    }
+    .ds-points {
+      order: 2;
+    }
+    .ds-route {
+      order: 3;
+    }
+    .ds-fact {
+      order: 4;
+    }
+    .ds-card-keys {
+      order: 8;
+    }
+    .ds-src {
+      order: 9;
+      padding-bottom: 10px;
+    }
+    .ds-tag {
+      font-size: 16px;
+      padding: 0 5px 2px;
+    }
+    .ds-tape small {
+      font-size: 14px;
+    }
+  }
+
+  /* ---------- A phone on its side ---------- */
+  /* Too short for the stacked foot: the free clue, the clues and the two
+     guess keys go in a column down the right, the title is one line, and
+     the map takes the rest. The answer card docks on the right too. */
+  @media (max-height: 520px) and (min-aspect-ratio: 4/3) {
+    .ds-title {
+      grid-template-columns: auto auto;
+      align-items: center;
+      column-gap: 10px;
+    }
+    .ds-trow {
+      grid-row: 1;
+    }
+    .ds-title h1 {
+      margin-top: 0;
+      font-size: 26px;
+    }
+    .ds-rules {
+      display: none;
+    }
+    .ds-foot {
+      left: auto;
+      top: auto;
+      width: 260px;
+      gap: 8px;
+    }
+    .ds-hand {
+      gap: 8px;
+    }
+    .ds-free {
+      padding: 4px 9px 5px;
+    }
+    .ds-free b {
+      font-size: 20px;
+    }
+    .ds-free-place {
+      font-size: 15px;
+    }
+    .ds-free-region {
+      display: none;
+    }
+    .ds-clues {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ds-clue {
+      flex: none;
+      height: 42px;
+    }
+    .ds-clue-key {
+      height: 38px;
+      flex-direction: row;
+      align-items: center;
+      padding: 0 10px 2px;
+    }
+    .ds-clue-cost {
+      width: auto;
+    }
+    .ds-clue-open {
+      height: 42px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 10px;
+    }
+    .ds-clue-open b {
+      -webkit-line-clamp: 1;
+    }
+    .ds-never,
+    .ds-lock {
+      height: 40px;
+    }
+    .ds-never {
+      font-size: 17px;
+    }
+    .ds-lock {
+      font-size: 24px;
+    }
+    .ds-zoom {
+      bottom: calc(var(--edge) + 10px);
+      right: calc(260px + var(--edge) + 22px);
+    }
+    .ds-card {
+      top: var(--edge);
+      bottom: calc(var(--edge) + 6px);
+      left: auto;
+      width: min(400px, 52%);
+      max-height: none;
+    }
+    .ds .dl-banner {
+      top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-how-art i,
+    .ds-how-art s {
+      animation: none;
+    }
+    .ds-art-line i {
+      width: 92px;
+    }
+    .ds-art-line s {
+      width: 66px;
+    }
+    .ds-art-drop i {
+      transform: translateY(36px);
+    }
+  }
+</style>

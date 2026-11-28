@@ -17,6 +17,7 @@ import DayList from "@/components/hobbies/DayList.astro";
 import EarthDay from "@/components/hobbies/EarthDay.astro";
 import OutOfPlace from "@/components/hobbies/OutOfPlace.astro";
 import HowHigh from "@/components/hobbies/HowHigh.astro";
+import Downstream from "@/components/hobbies/Downstream.astro";
 import Lightbox from "@/components/Lightbox.astro";
 import { hobbySlug } from "@/lib/hobbies";
 import { hobbyFacts } from "@/lib/hobby-facts";
@@ -98,6 +99,13 @@ const hasPlate = Object.keys(
     interactive === "how-high" && (
       <div class="toy" data-toy={slug}>
         <HowHigh title={title} />
+      </div>
+    )
+  }
+  {
+    interactive === "downstream" && (
+      <div class="toy" data-toy={slug}>
+        <Downstream title={title} />
       </div>
     )
   }

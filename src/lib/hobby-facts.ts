@@ -35,6 +35,8 @@ export function hobbyFacts(entry: Hobby): string | undefined {
       return "New set every day · 5 hands";
     case "how-high":
       return "New spot every day";
+    case "downstream":
+      return "New drop every day";
   }
   if (dayList) return "New list every day · 10 more a day";
   return undefined;

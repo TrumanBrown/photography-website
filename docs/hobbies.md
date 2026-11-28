@@ -1400,6 +1400,236 @@ the title screen's Jersey 15 and 25 faces (`public/fonts/`) for this page.
 
 ---
 
+## Reference implementation: Downstream (daily puzzle)
+
+A raindrop lands on a real spot. Where does it reach the sea? You tap the coast where you think it
+comes out, or press "It never gets there", because some basins drain to no ocean. The free clue is
+the spot's height and its name. Three clues cost points, each narrower than the last: the first
+stream it runs into with the first 30 km of its path drawn, the first 160 km, then the last river,
+the one it ends in. Lock it in and the drop runs down its own river while the camera widens to
+follow it, the tape at its head naming the water it's in and ticking up the km. A close guess
+holds, flashes and stamps, like Narrow nature's. The card lists the waters in order with the km
+where the drop reaches each, the mouth, the length, a checked fact and the points.
+
+Truman, seeing the mock (2026-11-28): "down stream this might be your best idea. but absolutely
+make sure your sources are correct and the routes are correct. i think this one could become
+popular." So accuracy is the whole job, and every round's checks are in the table below.
+
+**Files**
+
+- [src/components/hobbies/Downstream.astro](../src/components/hobbies/Downstream.astro): the
+  markup (title panel with the back key and How to play, the score, the zoom keys, the free clue,
+  the clue keys, It never gets there and Lock it in, the answer card) and a namespaced
+  `<style is:global>` under `ds-`. It imports the shared look,
+  [src/styles/pixel-game.css](../src/styles/pixel-game.css).
+- [src/lib/hobbies/downstream.ts](../src/lib/hobbies/downstream.ts): `initDownstream(root)`, bound
+  through `data-ds-*`. The map (`pixelMap`), the lakes it fills in, the drop's fall and splash, the
+  clues, the pin, saved progress, the reveal and the card.
+- [src/lib/hobbies/downstream-core.ts](../src/lib/hobbies/downstream-core.ts): the pure parts.
+  Today's round (`todays`, on `dailyRound` from `puzzle-daily.ts`), where the drop is a given
+  distance down (`pointAt`, `waterAt`), the clues (`cluesFor`), scoring (`scoreGuess`, `tierOf`,
+  `accuracy`, `errorKm`), the share lines and saved progress. Tested in
+  [downstream.test.ts](../src/lib/hobbies/downstream.test.ts), which also reads the built data.
+- [src/lib/hobbies/downstream.json](../src/lib/hobbies/downstream.json): the rounds and the lakes
+  (generated, about 220 KB, loaded with the page's script).
+- [scripts/build-downstream.mjs](../scripts/build-downstream.mjs): the builder, `npm run
+build:downstream`.
+
+The page's root has the classes `dl ds`. Every state class is `ds-` (`ds-done`, `ds-card-up`,
+`ds-phone`), never Narrow nature's `is-phone` or `is-done`: Astro bundles DayList.astro's global
+styles into every hobby page, so its `.dl.is-phone ...` rules would reach this one.
+
+**The data and its sources.** Everything is public domain.
+
+- The route is the USGS NLDI's downstream main path over NHDPlus V2 (`comid/position` for the
+  catchment under the spot, then `navigation/DM/flowlines`), with each flowline's GNIS name,
+  length, hydrologic sequence and lake from the USGS wmadata geoserver. The drop runs straight to
+  the nearest point of its catchment's flowline first (under 2.1 km on every round).
+- Names NHDPlus V2 leaves blank come from its lake (Lake Sammamish), or from the USGS NHD high
+  resolution service at that spot (Lake Seminole, the Lake Washington Ship Canal, the lower
+  American River). A name NHDPlus gets wrong is fixed in the round's `rename` with the reason
+  beside it. The build log lists every name that didn't come straight from NHDPlus.
+- Heights are USGS 3DEP at the spot, from the Elevation Point Query Service.
+- The relief tiles have no inland water, so lakes come from Natural Earth's 1:10m lakes and its
+  North America supplement: big ones anywhere near a route and smaller ones close to one, drawn in
+  the sea's colours with its shallow rim and sandy shore. A closed basin's lake outline also scores
+  a pin dropped inside it.
+- Lengths are NHDPlus's own flowline lengths (`LENGTHKM`), which follow every bend at 1:100,000.
+  The vertices are scaled to them, so the tape and the card agree. Published lengths are often
+  measured on smaller-scale maps and come out shorter for a river that meanders (the Bear, the
+  South Fork New), so each round is checked against published figures, segment by segment where
+  river miles exist.
+- The Gulf of Mexico is named the way Wikipedia and international maps name it. Since February
+  2025 USGS and its Geographic Names Information System call it the Gulf of America (USGS news,
+  "As directed by the President, the Gulf of America enters the USGS official place names
+  database").
+- Facts are one sentence of 12 to 25 words from the source in the round's `factUrl` (Wikipedia, or
+  the National Park Service for Mount Rainier's rivers), checked against the article. The test
+  holds them to site-copy's Species facts rule.
+
+Every response is cached in `.cache/downstream/`, so a rebuild is offline. The build fails on a
+gap in a route, a route that doesn't end at a terminal flowline, or water left unnamed after the
+first named stream. A route that leaves the US isn't allowed: NHDPlus stops at the border, and the
+mock's Triple Divide Peak north face, traced across Canada to Hudson Bay along Natural Earth's
+rivers, was left out rather than shipped on data that can't be checked segment by segment. (Canada's
+National Hydro Network would do it; its work units are large downloads, a job for later.)
+
+**Picking a round.** A round needs a spot whose catchment is clearly on one side of its divide (the
+NLDI says which), a route NHDPlus covers to the end, every water named, a length that agrees with
+published figures, and an answer that surprises. The set has continental and triple divides
+(Triple Divide Peak, Two Ocean Pass, Hyak, Echo Summit both sides, Tioga Pass, Atlanta), four
+closed basins (Great Salt Lake, Mono Lake, Pyramid Lake, the Salton Sea), Chicago's reversed
+river, and five Washington spots, since Truman lives near Seattle. Divides a few metres apart:
+Tioga Pass itself drains west down the Dana Fork to the Tuolumne, 0.5 km from this round's spot,
+which drains to Mono Lake; Echo Summit's two sides end in Pyramid Lake and San Francisco Bay;
+Piedmont Park, 5 km north of Grant Park, drains to the Gulf of Mexico. No two days in a row end in
+the same water, and the test checks it. List 1 plays on `epoch` (2026-11-28) and the list counts
+up from there (`dailyRound`), so rounds added to the end leave every earlier day as it was. There
+are no More rounds: every checked round is a daily one.
+
+**The clues.** "First stream" names the first named stream (a lake doesn't count) and draws the
+first 30 km; "First 160 km" draws that much more. On a short route each stretch is a share of it
+instead (a fifth and 45%), so the drawing never reaches the end. The last clue names the last
+river, or, when that's the first stream again (Tioga Pass), says how far the drop runs. Each clue
+lowers the most you can score from 5,000 to 4,000, 3,000 and 2,000; the price pops off the key it
+bought and the score ticks down. Only the longest stretch drawn keeps its km tag, so a tag never
+sits on the line drawn past it.
+
+**Scoring.** A pin is scored on its distance from the mouth, or from a closed basin's lake (0
+anywhere inside it): spot on within 30 km, near enough within 120, wrong mouth within 400, wrong
+coast within 1,500, and wrong sea past that, the tiers that set the reveal's pace
+(`planForTier`) and the share square. The cap keeps all of its points within 30 km and
+`exp(-(km - 30) / 200)` of them past that. "It never gets there" scores the full cap on a closed
+basin and nothing on a round that reaches the sea.
+
+**The reveal.** Lock it in slides the title up and the foot down, presses the pin, and frames the
+drop. The drop then runs down its river as a water-coloured trail outlined in ink, the camera
+widening a little behind it so the trip so far stays in view, your pin joining the frame near the
+end. The tape beside the drop counts the km and names the water it's in, and the run crawls into
+its last stretch on a close guess (`crawl` from `day-list-reveal.ts`). A guess under 400 km holds
+while the map darkens round the mouth and the pin, then the finder slams onto the mouth, the map
+flashes in the tier's colour and ripples run out. Only then does the verdict drop in from the top,
+the dotted line run from your pin to the mouth, and the card slide in with the score counting up.
+Under reduced motion, or for a finished round restored on load, the answer is drawn at once. The
+camera keeps clear of the verdict and the card (`roomAnswer`), and "Whole river" reframes it.
+
+**The phone layout.** Under 980 px wide the map fills the screen at half resolution (2 px map
+pixels), keeps at least 1.6:1 and runs past both sides on a tall phone, and everything sits over
+it: a small title with the back arrow and How to play, the score top right, and docked at the foot
+the free clue on one line, the three clue keys in a row and the two guess keys, so Lock it in never
+leaves the screen. The camera frames the drop and the clues in the room between them
+(`roomPlay`). At the answer the card docks at the foot (at most 56% of the screen, the score above
+the river list and the keys pinned to its bottom) and the map takes the rest. A phone on its side
+(520 px tall or less, wider than 4:3) puts the free clue, the clues and the guess keys in a column
+down the right and docks the card on the right. Checked in WebKit at 375x548, 390x664, 393x660,
+430x740 and 740x340 with touch, and in Chromium at 1280x800, 1440x900, 1920x1080 and 2560x1440, in
+both themes, with reduced motion, from the keyboard and on a reload partway through and after the
+answer.
+
+**Keyboard and screen readers.** The map is a `role="application"` with arrow keys to move the
+pin and Enter to lock it in. A clue read from the keyboard moves focus to the next clue. Locking
+in moves focus to the card's heading and a polite live region reads the verdict, the mouth, the
+length and the score. Escape closes How to play.
+
+**Saved progress.** `downstream-v1` in localStorage keeps the day, the clues read, the pin or "It
+never gets there", and whether the round is done. A reload restores the clues and the guess, and a
+finished round comes back drawn, without moving focus or announcing again.
+
+**Share.** "Copy result" (on a phone, "Share result" and the share sheet) copies "Downstream 3,
+November 30", a drop for each clue read and a white square for each left, the result's square,
+the distance or "Said it never gets there", the clues and the score, then
+`trumanbrown.com/hobbies/downstream`.
+
+**Adding rounds.** Probe a spot with `npm run build:downstream -- --probe <lon>,<lat>`, which
+prints the waters with their km, the lakes and anything renamed. Pick one that's clearly on its
+side of the divide, add it to the end of `ROUNDS` in the builder (place, region, the mouth as its
+river's Wikipedia infobox names it, a fact and its source), run `npm run build:downstream`, read
+the log, check its lengths against published figures and add a row to the table below, then run
+`npx vitest run src/lib/hobbies/downstream.test.ts`. Add rounds to the end only, never in the
+middle, so no one's today changes.
+
+### The rounds and their checks (2026-11-28)
+
+The waters are NHDPlus's names in order, with the km where the drop reaches each. A segment
+counts as agreeing when it's within 10% of the published figure; anything further off is
+explained under the table. "Ends" is the mouth as the river's Wikipedia article names it. Lakes
+are the NHDPlus waterbodies the route runs through, named from NHDPlus or NHD high resolution,
+plus the reservoirs NHD high resolution maps where NHDPlus has only a river area. NHD high
+resolution's crossing missed two of the four lower Snake reservoirs, so those come from their dams'
+Wikipedia articles (Lower Granite Lake, and Lake Bryan behind Little Goose Dam).
+
+| #   | Spot, height                                                | Waters (km from the drop)                                                                                                                                | Ends                                                       | On the card | Checked against                                                                                                                                                                                                                                                                                                                                                                                                                                               | Lakes on the way                                                                                                                                                                                                                                                                                                            |
+| --- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Hyak, Snoqualmie Pass, WA, 780 m                            | Coal Creek 0, Keechelus Lake 0.4, Yakima River 9.4, Columbia River 357                                                                                   | Pacific Ocean, at the Columbia's mouth                     | 888 km      | Yakima 347.5 km vs 214 mi (344 km) from Keechelus Dam, Wikipedia: +1.0%. Columbia below the Yakima 531 km vs river mile 335 (539 km), Wikipedia "Yakima River Delta": -1.5%                                                                                                                                                                                                                                                                                   | Keechelus Lake, Lake Easton, Lake Wallula (NHDPlus V2 mislabels it "Casey Pond"), Lake Umatilla, Lake Celilo, Lake Bonneville                                                                                                                                                                                               |
+| 2   | The Loop, Chicago, IL, 176 m                                | Chicago River 0, South Branch Chicago River 0.8, Chicago Sanitary and Ship Canal 5.9, Des Plaines River 56.6, Illinois River 87.7, Mississippi River 529 | Gulf of Mexico, below the Head of Passes                   | 2,446 km    | Illinois 441.5 km vs 273 mi (439 km), Wikipedia: +0.6%. Mississippi 1,917 km vs 218.0 mi above the Ohio at the Illinois (USACE gage, Grafton) plus 953.8 mi from Cairo to the Head of Passes (USACE) plus the passes: within 0.3%. Canal 50.7 km vs 32 mi (51 km) in Wikipedia's lead (its infobox says 28 mi)                                                                                                                                                | Peoria Lake                                                                                                                                                                                                                                                                                                                 |
+| 3   | Hayden Peak, north side, Uinta Mountains, UT, 3,715 m       | Stillwater Fork 5.2, Bear River 21.6                                                                                                                     | Great Salt Lake, Bear River Bay (closed basin)             | 783 km      | Bear 761 km vs about 500 mi (805 km), Wyoming Water Development Office's 2011 Bear River Basin Plan, citing Utah DNR: -5.4%. Wikipedia's 350 mi (560 km) is 26% shorter; see below                                                                                                                                                                                                                                                                            | Woodruff Narrows Reservoir, Alexander Reservoir, Oneida Narrows Reservoir, Cutler Reservoir                                                                                                                                                                                                                                 |
+| 4   | Sunrise, Mount Rainier, WA, 1,949 m                         | White River 1.5, Puyallup River 117.8                                                                                                                    | Puget Sound, Commencement Bay                              | 134 km      | White 116 km vs 75 mi (121 km) from the Emmons Glacier, Wikipedia: -3.9% (the drop joins a little below the glacier). Puyallup 16.2 km of its 45 mi (72 km); no published river mile for the White's mouth found                                                                                                                                                                                                                                              | none                                                                                                                                                                                                                                                                                                                        |
+| 5   | Tioga Pass, east side, CA, 2,988 m                          | Tioga Lake 0.8, Lee Vining Creek 3.0                                                                                                                     | Mono Lake (closed basin)                                   | 22 km       | Lee Vining Creek 19.0 km of its 16.2 mi (26.1 km), Wikipedia; the creek rises above Tioga Lake's outlet                                                                                                                                                                                                                                                                                                                                                       | Tioga Lake, Ellery Lake                                                                                                                                                                                                                                                                                                     |
+| 6   | Triple Divide Peak, southeast face, Glacier NP, MT, 2,150 m | Atlantic Creek 1.1, North Fork Cut Bank Creek 5.3, Cut Bank Creek 42.1, Marias River 164, Missouri River 443, Mississippi River 3,724                    | Gulf of Mexico, below the Head of Passes                   | 5,604 km    | The sequence is word for word Wikipedia's Triple Divide Peak article. Cut Bank Creek 122 km vs 75 mi (121 km): +0.9%. Marias 278 km vs 170 mi (274 km), Montana FWP Marias River Drainage plan: +1.6% (Wikipedia's 210 mi is 18% longer). Missouri, NHDPlus from Three Forks 3,716 km vs 2,341 mi (3,767 km), Wikipedia: -1.4%. Mississippi 1,880 km vs 195 mi (Missouri mouth, Wikipedia) plus 953.8 mi plus the passes: -0.1%                               | Medicine Grizzly Lake, Lake Elwell, Fort Peck Lake, Lake Sakakawea, Lake Oahe, Lake Sharpe, Lake Francis Case, Lewis and Clark Lake                                                                                                                                                                                         |
+| 7   | Grant Park, Atlanta, GA, 299 m                              | Intrenchment Creek 1.4, South River 9.7, Jackson Lake 98.9, Ocmulgee River 102, Altamaha River 490                                                       | Atlantic Ocean, Altamaha Sound                             | 695 km      | South River 89 km of its 63.5 mi (102 km) from East Point. Ocmulgee 388 km vs 255 mi (410 km): -5.4%. Altamaha 205 km vs 137 mi (220 km): -6.8%. All Wikipedia                                                                                                                                                                                                                                                                                                | Jackson Lake                                                                                                                                                                                                                                                                                                                |
+| 8   | Hurricane Hill, Olympic NP, WA, 1,531 m                     | South Branch Little River 0.2, Little River 11.2, Elwha River 15.7                                                                                       | Strait of Juan de Fuca, at the Elwha's mouth               | 28 km       | Elwha 12.3 km vs the Little River's mouth at Elwha river mile 7.8 (12.6 km, Elwha watershed table, the only source found): -2%. NPS: the Elwha "flows freely ... to the Strait of Juan de Fuca"                                                                                                                                                                                                                                                               | The bed of Lake Aldwell, drained in 2012 (NHDPlus V2 still maps the lake)                                                                                                                                                                                                                                                   |
+| 9   | Echo Summit, east side, CA, 2,055 m                         | Upper Truckee River 0.6, Lake Tahoe 19.9, Truckee River 52.1                                                                                             | Pyramid Lake (closed basin)                                | 236 km      | Truckee 184 km vs 121 mi (195 km), Wikipedia: -5.7%. Lake Tahoe crossed in 32 km; it's 22 mi (35 km) long                                                                                                                                                                                                                                                                                                                                                     | Lake Tahoe                                                                                                                                                                                                                                                                                                                  |
+| 10  | Lakes of the Clouds, Mount Washington, NH, 1,529 m          | Ammonoosuc River 1.2, Connecticut River 87.8                                                                                                             | Long Island Sound, at Old Saybrook                         | 519 km      | Ammonoosuc 86.6 km vs 55 mi (89 km), Wikipedia, which says one branch is the outlet of the Lakes of the Clouds: -2.7%. Connecticut 431 km vs river mile 268 at Woodsville (431 km, a paddling guide, the only source found): 0%                                                                                                                                                                                                                               | none                                                                                                                                                                                                                                                                                                                        |
+| 11  | Two Ocean Pass, west side, WY, 2,533 m                      | Pacific Creek 0.9, Snake River 48.8, Columbia River 1,635                                                                                                | Pacific Ocean, at the Columbia's mouth                     | 2,149 km    | Snake, NHDPlus from its source 1,701 km vs about 1,080 mi (1,740 km), Wikipedia: -2.2%; this route joins it 115 km below its source. Columbia below the Snake 514 km vs 325 mi (523 km), Wikipedia: -1.7%. Pacific Creek 48 km vs "about 55 km", German Wikipedia (English gives none): -13%                                                                                                                                                                  | an unnamed 7.9 km² water body at the Snake, Palisades Reservoir, American Falls Reservoir, Lake Walcott, C J Strike Reservoir, Brownlee Reservoir, Oxbow Reservoir, Hells Canyon Reservoir, Lower Granite Lake, Lake Bryan, Lake Herbert G. West, Lake Sacajawea, Lake Wallula, Lake Umatilla, Lake Celilo, Lake Bonneville |
+| 12  | Issaquah, WA, 33 m                                          | Issaquah Creek 0.4, Lake Sammamish 5.7, Sammamish River 18.5, Lake Washington 39.8, Lake Union 58.0, Lake Washington Ship Canal 62.9                     | Puget Sound, through the Ballard Locks into Shilshole Bay  | 69 km       | Sammamish River 21.3 km vs 13.7 mi (22.0 km): -3%. Lake Sammamish crossed in 12.8 km; it's 7.3 mi (11.7 km) long. All Wikipedia                                                                                                                                                                                                                                                                                                                               | Lake Sammamish, Lake Washington, Lake Union                                                                                                                                                                                                                                                                                 |
+| 13  | Palm Springs, CA, 146 m                                     | Tahquitz Creek 2.1, Palm Canyon Wash 7.1, Whitewater River 9.4                                                                                           | Salton Sea (closed basin)                                  | 67 km       | Whitewater 57.6 km of its 53.9 mi (86.7 km), Wikipedia; the drop joins it partway down                                                                                                                                                                                                                                                                                                                                                                        | none                                                                                                                                                                                                                                                                                                                        |
+| 14  | Boone, NC, 980 m                                            | Boone Creek 0.7, Winkler Creek 2.4, South Fork New River 4.0, New River 146, Kanawha River 562, Ohio River 718, Mississippi River 1,858                  | Gulf of Mexico, below the Head of Passes                   | 3,420 km    | South Fork and New River 558 km vs about 360 mi (580 km), Wikipedia's lead: -3.8%. Kanawha 155 km vs 97 mi (156 km): -0.4%. Ohio 1,140 km vs 981 mi less the Kanawha's mile 265.7 (ORSANCO) = 715.3 mi (1,151 km): -0.9%. Mississippi 1,562 km vs 953.8 mi plus the passes: +0.1%                                                                                                                                                                             | Claytor Lake, Bluestone Lake                                                                                                                                                                                                                                                                                                |
+| 15  | Box Canyon, Mount Rainier, WA, 918 m                        | Muddy Fork Cowlitz River 0.1, Cowlitz River 13.6, Columbia River 216                                                                                     | Pacific Ocean, at the Columbia's mouth                     | 321 km      | Cowlitz: Mayfield Dam to the mouth 53.3 mi vs river mile 52.0, Mossyrock Dam 64.7 mi vs river mile 65.5 (Tacoma Power's FERC filings): +2.5% and -1.2%. Columbia below the Cowlitz 105 km vs river mile 68 (109 km, USACE Portland District): -3.8%. NPS: only the Muddy Fork and the Ohanapecosh leave the park for the Cowlitz                                                                                                                              | Lake Scanewa, Riffe Lake, Mayfield Lake                                                                                                                                                                                                                                                                                     |
+| 16  | Echo Summit, west side, CA, 2,454 m                         | Lake Audrian 1.0, South Fork American River 2.2, Folsom Lake 120, American River 138.5, Lake Natoma 141, Sacramento River 186                            | San Francisco Bay, in Suisun Bay where the Sacramento ends | 278 km      | South Fork 118 km to Folsom Lake's full shore, 136 km to the dam, vs 87 mi (140 km) "before emptying into Folsom Lake": the lake's South Fork arm is 18 km long, so the published figure falls between the two. American River from Folsom Lake to the Sacramento 47.5 km vs 30.6 mi (49.2 km): -3.5%. Sacramento 92 km vs river mile 60.1 at the American (USACE Sacramento District): -4.9%. Wikipedia's infobox gives the Sacramento's mouth as Suisun Bay | Lake Audrian, Slab Creek Reservoir, Folsom Lake, Lake Natoma                                                                                                                                                                                                                                                                |
+
+Closed basins, and the sources that call each one endorheic: Great Salt Lake, Wikipedia ("Type:
+Endorheic lake") and the Wyoming basin plan ("an internal drainage basin without an outlet to an
+ocean"); Mono Lake, Wikipedia ("an endorheic basin with no outlet to the ocean"); Pyramid Lake,
+Wikipedia's Lake Tahoe article ("into Pyramid Lake which has no outlet") and its own ("an
+endorheic lake"); the Salton Sea, Wikipedia ("a shallow, landlocked, highly saline endorheic
+lake", primary outflows: none). Each closed-basin route stops where it reaches its lake, not at
+the end of NHDPlus's path across it.
+
+What's renamed or counted, and why:
+
+- **Chicago**: NHDPlus's network leaves the Chicago River's main stem out (it's only an area), so
+  the drop's first 0.8 km, west from State Street to Wolf Point, is the straight overland leg,
+  named Chicago River. The next flowline, Wolf Point to about Racine Avenue (COMID 14786223),
+  carries the canal's GNIS name, though it's the South Branch. The mock had both.
+- **Tioga Pass**: the creek's last 6.4 km below the diversion pond (COMIDs 948090352, 948090777)
+  are unnamed in NHDPlus and NHD high resolution; they're Lee Vining Creek's lower course to the
+  lake, and the creek's published 26.1 km needs them.
+- **Hyak**: 1.1 km of the Yakima's channel near the Toppenish confluence carries Toppenish Creek's
+  name in NHDPlus and is counted as the Yakima.
+- **Echo Summit, both sides**: NHDPlus carries the river's name across Lake Tahoe and across
+  Folsom Lake; the card names the lakes there (`asLake`).
+- **The Mississippi's passes**: below the Head of Passes NHDPlus follows the eastern passes,
+  partly unnamed (NHD high resolution names part of it Southeast Pass). Those last 25.6 km are
+  counted as the Mississippi, the way its published length to the Gulf counts them.
+- Short unnamed connectors under 3 km take the name before them (the Cowlitz's last 1.4 km into
+  the Columbia).
+
+Where a published length disagrees by more than 10%:
+
+- **The Bear River** (Truman asked, since the mock said 790 km and Wikipedia about 560): the
+  route is the Bear's own channel, all StreamRiver and lake paths with no canals, and it never
+  detours through Bear Lake. The state figure, about 500 mi, agrees with NHDPlus within 5.4%.
+  Wikipedia's 350 mi is the outlier. The mock's 790 km ran to the end of NHDPlus's path in Bear
+  River Bay; the card stops where the river reaches the bay, 783 km.
+- **The Marias**: Montana FWP's 170 mi agrees; Wikipedia's 210 mi doesn't.
+- **Pacific Creek**: 48 km against German Wikipedia's rounded "about 55 km", the only published
+  length found. It's 2% of the route.
+- **The South Fork New River** alone: 142 km against NCpedia's 72 mi (116 km), but the South Fork
+  and the New together agree with Wikipedia within 4%.
+- **The Cowlitz**: Wikipedia's 105 mi is shorter than the dams' river miles allow. Tacoma Power's
+  Cowlitz project runs from river mile 49.5 to river mile 88.0, and the river runs on past Randle
+  and Packwood above it. Tacoma Power's river miles agree with NHDPlus within 2.5%.
+
+Left out after checking: Triple Divide Peak's north face to Hudson Bay (leaves the US, above); a
+Pennsylvania triple divide spot (the probe drained to the Genesee and Lake Ontario, which leaves
+the US at the St. Lawrence); the Humboldt River from the Ruby Mountains (NHDPlus gives the river
+670 km, and there wasn't time to find a published figure to check it against); and the Colorado
+and the Rio Grande, which don't reliably reach the sea and cross into Mexico. Two facts in the
+mock were dropped: Box Canyon's "Puget Sound is closer as the crow flies", replaced by the Park
+Service's own line that only the Muddy Fork and the Ohanapecosh drain to the Columbia, and Hayden
+Peak's "about 140,000 years ago", which USGS dates differently (60,000 to 50,000 years ago for
+the final diversion).
+
 ## Photo galleries (`hobby-media`)
 
 Any hobby can show a photo gallery, a hero image up top plus a thumbnail grid, each click opening the full-resolution original in the same PhotoSwipe lightbox the photography pages use. It's driven by the optional `media` field on the hobby (`hero` + `gallery`), with `mediaTitle` setting the heading (e.g. "My tank"). The render lives in [src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro) and only appears when `media` is present.

@@ -57,6 +57,7 @@ const VERBS: Record<string, string> = {
   'narrow-nature': 'Guess where',
   'out-of-place': 'Find the stowaway',
   'how-high': 'Guess the height',
+  downstream: 'Follow the drop',
   'aquarium-keeping': 'Plan a tank',
   'tide-pooling': 'Walk the beach',
   fishing: 'Open the maps',

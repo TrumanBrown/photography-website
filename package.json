@@ -25,6 +25,7 @@
     "build:earth-day": "node scripts/build-earth-day.mjs",
     "build:out-of-place": "node scripts/build-out-of-place.mjs",
     "build:how-high": "node scripts/build-how-high.mjs",
+    "build:downstream": "node scripts/build-downstream.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
