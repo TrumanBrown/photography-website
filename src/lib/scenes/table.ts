@@ -8,6 +8,8 @@ import fishing from "./fishing";
 import globe from "./globe";
 import herping from "./herping";
 import hiking from "./hiking";
+import howHigh from "./how-high";
+import howHighB from "./how-high-b";
 import { type Dots, median, split } from "./stage";
 
 /**
@@ -24,6 +26,8 @@ export const SCENES: Record<string, Scene> = {
   birding,
   herping,
   hiking,
+  "how-high": howHigh,
+  "how-high-b": howHighB,
 };
 
 export interface Staged {

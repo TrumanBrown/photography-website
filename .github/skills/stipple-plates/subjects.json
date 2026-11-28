@@ -445,6 +445,35 @@
     "cy": 0.5,
     "rim": 0.0
   },
+  "how-high-b": {
+    "note": "Mount Rainier · cut through the summit",
+    "kind": "section",
+    "lat": 46.8529,
+    "lon": -121.7604,
+    "half": 7,
+    "bearing": 0,
+    "vex": 1.9,
+    "tones": [0.22, 0.56],
+    "fill": [0.86, 0.8],
+    "data": "Heights from the AWS Terrain Tiles (terrarium, zoom 12), which here are USGS 3DEP and SRTM, both public domain (https://github.com/tilezen/joerd/blob/master/docs/attribution.md). A north to south line through the summit, 7 km either side, south on the left, in bands every 1,000 m from sea level, at 1.9 times vertical exaggeration."
+  },
+  "how-high-c": {
+    "note": "Mountain goat · Washington Cascades, September 2024",
+    "src": "https://www.inaturalist.org/observations/301916400",
+    "crop": [0.1, 0.42, 0.9, 0.76],
+    "exclude": [
+      [
+        [0.8, 0.4],
+        [1.0, 0.4],
+        [1.0, 0.7],
+        [0.8, 0.7]
+      ]
+    ],
+    "fill": [0.84, 0.62],
+    "cy": 0.45,
+    "stones": true,
+    "weight": 0.36
+  },
   "herping-drive": {
     "note": "Night drive roadside: sword fern, skunk cabbage, Douglas fir, western red cedar and moss-hung limbs · public-domain and CC0 photos from Wikimedia Commons",
     "kind": "drive",

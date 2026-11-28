@@ -185,6 +185,7 @@ polygon around any debris as well.
 | `stones`, `ground_at`           | Stone bed with cast shadow; height of the ground (0-1 of subject)                                                      |
 | `bubbles`                       | Rising bubbles in front of a fish's mouth                                                                              |
 | `kind: "globe"`, `lon0`, `lat0` | A lit globe from `src/lib/geo-land.json`                                                                               |
+| `kind: "section"`               | Real land cut through a spot from sea level up, in 1,000 m bands with a gauge, from the AWS Terrain Tiles (`lat`, `lon`, `half`, `bearing`, `vex`, `tones`) |
 | `kind: "drive"`                 | A toy's props, each cut out and drawn at several heights ([Drives](#drives)); `site` and `props` go with it            |
 | `mask: "green"`, `keep`         | Plants by colour, where rembg sees one texture; `keep` drops pieces smaller than that share of the largest             |
 | `v_min`, `h_max`                | Green mask: reach into shade (default 60) and blue-green (90), for dark fronds against red litter                      |
