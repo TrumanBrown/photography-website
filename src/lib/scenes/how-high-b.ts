@@ -41,7 +41,8 @@ const GAUGE_RIGHT = 117;
 const GAUGE_X = 92.6;
 const SUMMIT = [473, 153.8] as const;
 /** The summit's published height, m. */
-const SUMMIT_M = 4392;
+// Rainier is 4,392 m; SUMMIT_FT is the published figure the label shows.
+const _SUMMIT_M = 4392;
 /** As the tiles draw it, m: how far the cut has to sink to be under the sea. */
 const DRAWN_M = 4387;
 
@@ -84,7 +85,12 @@ function climbed(t: number): number {
   );
 }
 
-const label = (m: number) => `${m.toLocaleString("en-US")} m`;
+/** Heights in feet: the bands' lines to the nearest 100 ft (the plate's bands
+ * are 1,000 m apart until it's redrawn in feet), the summit as published. */
+const label = (m: number, step = 100) =>
+  `${(Math.round((m * 3.28084) / step) * step).toLocaleString("en-US")} ft`;
+/** Rainier's published height, 14,410 ft (USGS, NGVD 29). */
+const SUMMIT_FT = "14,410 ft";
 
 export default defineScene<Prep>({
   parts: [
@@ -199,7 +205,7 @@ export default defineScene<Prep>({
           t,
           FIND_FROM,
           LOCK_AT,
-          label(SUMMIT_M),
+          SUMMIT_FT,
           fade,
           230,
         );

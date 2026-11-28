@@ -97,16 +97,17 @@ export function finder(p: Painter, t: number, o: FinderOpts): void {
 }
 
 /**
- * The km tape's readings, from 0 up to `km`: it runs quickly at first and
+ * The tape's readings in miles, from 0 up to `km` converted: it runs quickly at first and
  * slows onto the answer, in a few steps, so each reading is a label the page
  * has drawn ahead of time.
  */
 export function tape(km: number, steps = 18): string[] {
+  const mi = Math.round(km * 0.621371);
   const out: string[] = [];
   for (let i = 0; i <= steps; i++) {
     const v =
-      i === steps ? km : Math.round((km * easeOut(i / steps, 2.6)) / 10) * 10;
-    out.push(`${v.toLocaleString("en-US")} km`);
+      i === steps ? mi : Math.round((mi * easeOut(i / steps, 2.6)) / 10) * 10;
+    out.push(`${v.toLocaleString("en-US")} mi`);
   }
   return out;
 }
