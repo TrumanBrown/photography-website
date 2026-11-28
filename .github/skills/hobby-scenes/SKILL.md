@@ -102,5 +102,6 @@ Judge smoothness on `npm run build && npm run preview` or the live site, with a 
 - A plate with fewer than 40 dots gets no scene.
 - Two open issues from 2026-10-15: a click before the card's plate has loaded gets the sink, and the herping page still hitches about 25 ms while decoding iNaturalist data.
 - The fishing plate is a coho salmon, though `fishing.ts` comments and the docs call it a trout.
+- Headless browsers here can't judge a scene on a build. `?scene-debug` and `__scene` exist only on the dev server (`import.meta.env.DEV`), and in headless Chromium with SwiftShader the worker never posts its first frame, so every scene, the live crab and bird included, stays covered until the head script's 8 s safety `uncover` (2026-11-28). On a build, check that a click carried a scene by reading the `globe-landing` note (`scene` set) and the new page's `landing-scene` class (`scene-trace.mjs` in the scratch tools), step the frames on the dev server, and leave smoothness to a real GPU.
 
 Add new verdicts and lessons here, dated, in the commit that acts on them.
