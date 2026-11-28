@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands and one daily puzzle are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (trail builder and postcard studio), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Four more daily puzzles are being built on Narrow nature's pixel world, one at a time: Out of place, How high, Downstream and One day on Earth ([Daily puzzles](#daily-puzzles)).
+> Status: the shell, six islands and four daily puzzles are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (trail builder and postcard studio), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high and One day on Earth are daily puzzles on the same pixel world, and Downstream is being built ([Daily puzzles](#daily-puzzles)).
 
 ---
 
@@ -713,6 +713,202 @@ today changes, and run `npm run build:out-of-place`. Pick locals from the place'
 species and every other Narrow nature animal recorded there that month), and give each stowaway
 an alternate or two. A new place or species needs Narrow nature's build first, so its photo has
 been checked. Then run `npx vitest run src/lib/hobbies/out-of-place.test.ts`.
+
+### How high
+
+Six animals were all recorded within 2 km of one real spot in one month. You
+guess how high the spot is. It lives at `/hobbies/how-high/`, second under
+Daily puzzles (`order: 2`), and its card ends "Guess the height".
+
+**How a round plays.** The animals arrive the widest-ranging first. Each card
+shows the animal's photo and name, and where half of its sightings are by
+height ("Half its sightings 440 to 1,900 m"). Each card adds a bar in its
+colour to the height gauge on the left of the mountain, and a bracket beside
+the bars marks where all the shown bars overlap, so the bands narrow as you
+go. The first card is free; every card after it costs 500 points (5,000 down
+to 2,500), priced on the card before you pay. You plant a flag on the
+mountain's west flank by dragging, tapping a height, the arrow keys (10 m, 100 m
+with Shift or Page Up and Page Down) or the arrow buttons under the hand (hold
+to run), then press Lock it in.
+
+**Scoring and tiers.** The score is the cap for the cards you saw times how
+close you were: all of it within 50 m, then `exp(-(off - 50) / 900)`, rounded
+to 10. The tiers are in metres: Spot on within 50 m, Near enough within 250,
+Right life zone within 700, Not quite within 1,500, Way off beyond. They pace
+the answer through `planForTier` and colour the banner, the flash and the share
+square, the same as Narrow nature's.
+
+**Files**
+
+- [src/components/hobbies/HowHigh.astro](../src/components/hobbies/HowHigh.astro):
+  the markup and its styles under `.hh` (a global block, since the cards, the
+  labels and the result are built at runtime), on the shared look from
+  `pixel-game.css`. Its state classes are `hh-phone`, `hh-short`, `hh-done`
+  and `hh-answer`, never Narrow nature's `is-phone` and `is-done`: every hobby
+  page loads DayList.astro's global styles, and its phone rules turned this
+  page's grid into `display: contents`.
+- [src/lib/hobbies/how-high.ts](../src/lib/hobbies/how-high.ts): `initHowHigh`,
+  the round, the hand, the flag, saved progress (`how-high-v1` in
+  localStorage: the day, cards shown, the flag, locked in or not), the answer,
+  the result card, the share text and How to play's three looping pictures.
+- [src/lib/hobbies/how-high-scene.ts](../src/lib/hobbies/how-high-scene.ts):
+  the two drawings, below.
+- [src/lib/hobbies/how-high-game.ts](../src/lib/hobbies/how-high-game.ts): the
+  pure rules (tiers, points, how heights print, today's round, saved progress,
+  the share text, the camera's zoom), tested in `how-high-game.test.ts`.
+- [src/lib/hobbies/how-high.json](../src/lib/hobbies/how-high.json): the rounds
+  (generated), checked by `how-high.test.ts`.
+- [src/lib/hobbies/how-high-photos.json](../src/lib/hobbies/how-high-photos.json):
+  photos turned down by eye, by photo id, with why.
+- [scripts/build-how-high.mjs](../scripts/build-how-high.mjs): the builder.
+
+**The mountain you guess on.** A made-up massif drawn in whole pixels at a
+third of the screen's resolution (half on a phone), after the hiking trail
+studio's postcard, which Truman approved after five rounds. The mock's
+mountain was a cut through Kilimanjaro stretched to fill the gauge, and he
+found it "a bit weird, super sharp, not a lot of details" (2026-11-28). This
+one has real proportions: a salt pan under sea level, an alluvial fan, dry
+foothills, a conifer forest up to a treeline at about 3,300 m, a tarn on the
+alpine meadow, rock bands with scree under them, snowfields and a summit
+pyramid at about 6,050 m, with an east ridge running off under the panels.
+Two hazy ranges sit behind it and a forested foothill in front of its base.
+The sun is in the west: a face is lit where the skyline above it rises to the
+east, judged on a wider and wider smoothing of the skyline the deeper the
+pixel, so faces split along ridges that run down from each summit. It has a
+day palette and a night one (moon and stars). Every pixel's height is read
+off the same scale as the gauge's ticks, so the flag, which stands on the
+first column of the west flank that reaches its height, sits where its number
+says. It's painted once per size and theme and copied into every frame.
+
+**The answer, in two stories, one at a time.** Truman on the mock's answer:
+"the reveal in how high looks weird I can't tell what it is showing. if
+you're going to do the zoom in, make sure to do it cleanly" (2026-11-28). The
+mock left the stand-in on screen as a pale ghost behind a short real profile
+drawn at another scale. Now:
+
+1. On the same mountain, a marker runs up or down the flank from your flag to
+   the true height, its tape crawling into the last metres. A close guess
+   holds while the mountain darkens round both, then the finder closes on the
+   true height, the frame flashes in the tier's colour with ripples from the
+   flag, and the verdict drops in (`planForTier`).
+2. The made-up mountain dissolves away completely in five dithered steps,
+   leaving the sky, the gauge, the true height's line and your flag's height
+   as a dotted amber line. The real land through the spot sweeps in west to
+   east on the whole gauge, then the camera zooms to it: the gauge's view goes
+   from -400 to 6,400 m to the land's own range in one ease, the span changing
+   evenly in log space and the middle moving in step, in 24 whole steps
+   (`viewAt`). The land, the ticks (relabelled every 100, 200, 500 or 1,000 m
+   as there's room), the bars and both lines all read the same view, so the
+   spot's height still reads off the gauge. Then the labels: a caption saying
+   what the drawing is ("The land 10 km either side, north to south"), the
+   place and its height by a stake at the spot, the named high point and its
+   published height on a marker at its summit, and your flag's height at the
+   end of its dotted line. Only then the result card, and the score counting
+   up.
+
+The real land is drawn as a section, not a picture: Narrow nature's relief
+colours by height (low green to white tops), lit from the west, the sea blue
+where the ground is under it, salt where a basin is below sea level. That way
+it doesn't claim forest or snow the place may not have.
+
+On a phone the hand and the keys give way at the moment the made-up mountain
+leaves, and the result card takes its place unseen, so the land is framed in
+the room it leaves above the card. Under reduced motion, or for a round
+already locked in when the page loads, everything shows at once, zoomed.
+
+**Layouts.** A laptop has the stage on the left and the hand on the right
+(`--col`), everything sized for 1,440 x 900 and grown with `--hud-b` up to 1.6
+times on a bigger screen. Under 760 px wide it's the phone layout: one row of
+title, the stage, a strip naming the picked card, a row of six photo-only
+cards and the keys. A short wide window (a phone on its side) keeps the
+phone's parts but puts the hand and the keys on the right of the stage, so
+the mountain keeps its height. Checked in WebKit at 375 x 548, 390 x 664,
+393 x 660, 430 x 740 and 740 x 340, and in Chromium at 1,280 x 800,
+1,440 x 900, 1,920 x 1,080 and 2,560 x 1,440.
+
+**The data.** `npm run build:how-high` (about fifteen minutes from cold,
+seconds from its cache) writes `how-high.json`. For each spot it:
+
+- reads the spot's height from the AWS Terrain Tiles (terrarium PNGs at zoom
+  14, `height = R * 256 + G + B / 256 - 32768`), and checks it against the
+  spot's published height on Wikidata (CC0), refusing a spot more than 50 m
+  off. Both are recorded. Where Wikidata disagrees with the article it cites,
+  the spot carries the article's figure (Summit Lake: Wikidata 3,963 m, the
+  article 12,836 ft or 3,912 m). Monteverde's point moved 900 m west, where
+  the tiles agree with the district's published 1,330 m;
+- takes the busiest month for animals within 2 km (research grade), and the
+  animals recorded there that month at least twice;
+- for each, two random pages of 200 research-grade records worldwide with open
+  coordinates accurate to 1 km, thinned to one record per 0.1 degree square
+  (the lowest record id in each), their heights read from the tiles at zoom 10.
+  The band is the middle half (25th to 75th percentile) of those heights. The
+  thinning stops a hotspot like Monteverde counting hundreds of times and
+  making a species look narrower than it is. A species needs 40 squares;
+- picks six: bands that miss the spot by more than half their own width (and
+  350 m) are left out unless there aren't six without them, then the widest,
+  the narrowest and four spread between, at most four birds, played widest
+  first. A spot can list `picks` to choose by hand;
+- takes each animal's photo from its iNaturalist taxon photos, or failing
+  those the most-faved research-grade records' first photos, from the
+  open-data bucket only, CC0, CC BY or CC BY-SA, skipping anything in
+  `how-high-photos.json` or Narrow nature's `day-list-photos.json`;
+- draws the land as 241 heights at zoom 13 along a straight line through the
+  spot towards its named high point and out as far the other way (at least 8
+  km either side), the end further west on the left. The high point is a
+  Wikidata summit picked by hand from `--peaks`, and the build refuses one
+  whose published height the tiles miss by more than 120 m at its position
+  (Huayna Picchu by 280 m and the Matterhorn by 200, so Machu Picchu uses
+  Montaña Machu Picchu and Gornergrat the Breithorn).
+
+Helpers: `--probe [--only=a,b]` lists each spot's candidates with their bands
+and the six it would pick, `--find "<name>"` searches Wikidata for an item's
+id and height, `--peaks <lat> <lon> <km>` lists named summits near a point,
+`--check <Q...>` compares an item's published height with the tiles, and
+`--grid <lat> <lon>` prints the tile heights round a point. Requests go about
+one a second with a descriptive User-Agent, retried with a widening pause, and
+are cached in `.cache/how-high/` for a week.
+
+**Sources and licences.** iNaturalist records (research grade; the photos'
+own licences, credited in the result's closed "Photos and data" footnote with
+links to each photo). AWS Terrain Tiles, credited as their
+[attribution page](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+asks (the full list is in the footnote: SRTM, USGS 3DEP, GMTED2010 and ETOPO1
+courtesy of the U.S. Geological Survey and NOAA, and the national models for
+Europe, Canada, Australia, Austria, Mexico, New Zealand, Norway and the UK).
+Wikidata (CC0) for the published heights. Natural Earth for the small world
+map on the result.
+
+**Rounds.** Fifteen, from `epoch` 2026-11-28, one a day by the visitor's own
+midnight (`puzzle-daily.ts`), in this order: Paradise (Mount Rainier),
+Furnace Creek (Death Valley, below sea level), Namche Bazaar, Boulders Beach
+(sea level), Machu Picchu, Summit Lake (Mount Blue Sky), Skukuza (Kruger),
+Gornergrat, Yosemite Village, Pikes Peak (4,302 m), Monteverde, Tuolumne
+Meadows, Puno, Lake Louise and Monterey (sea level). Lake Chungará and Volcano
+(Kīlauea) were tried and dropped: too few animals recorded there in any month
+with enough records worldwide. Cades Cove was dropped too: every animal there
+had its band a few hundred metres under the cove, so the round would have
+misled. There are no More rounds yet.
+
+All 90 clue photos were looked at by eye on contact sheets when the set was
+built (2026-11-28). Thirty more were turned down and listed with why in
+`how-high-photos.json` (writing on the photo, a hand, eggs or a caterpillar,
+an animal you can't see), on top of the mock's eighteen. Four animals whose
+openly licensed photos all failed (a white-spotted sawyer, a Melissa arctic,
+a Wilson's warbler and a California oak moth) are in the builder's
+`SKIP_TAXA`, with the honey bee, which counts as kept by people.
+
+**Add rounds.** Add spots to the end of `SPOTS` only, so nobody's today
+changes. Find the place's Wikidata id with `--find`, pick a high point with
+`--peaks` and `--check` it, `--probe --only=<id>` it, then build. Look at every
+new photo by eye on a contact sheet (writing on it, the animal hard to see, a
+hand, a white or odd one), list any you turn down in `how-high-photos.json`
+with why, and build again. `npx vitest run src/lib/hobbies/how-high.test.ts`
+checks the set: fourteen rounds or more, no spot twice, sea level to above
+4,000 m, every height within 50 m of its published figure, six animals widest
+first, photos from the open-data bucket under allowed licences and not turned
+down, names in sentence case with places hidden, the high point's label within
+120 m of the land drawn under it, and every visible word free of dashes and
+semicolons.
 
 ## Reference implementation: Narrow nature (daily puzzle)
 

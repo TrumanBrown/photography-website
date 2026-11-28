@@ -33,6 +33,8 @@ export function hobbyFacts(entry: Hobby): string | undefined {
       return "New day every day · NASA pictures";
     case "out-of-place":
       return "New set every day · 5 hands";
+    case "how-high":
+      return "New spot every day";
   }
   if (dayList) return "New list every day · 10 more a day";
   return undefined;

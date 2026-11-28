@@ -16,6 +16,7 @@ import TrailsWalked from "@/components/hobbies/TrailsWalked.astro";
 import DayList from "@/components/hobbies/DayList.astro";
 import EarthDay from "@/components/hobbies/EarthDay.astro";
 import OutOfPlace from "@/components/hobbies/OutOfPlace.astro";
+import HowHigh from "@/components/hobbies/HowHigh.astro";
 import Lightbox from "@/components/Lightbox.astro";
 import { hobbySlug } from "@/lib/hobbies";
 import { hobbyFacts } from "@/lib/hobby-facts";
@@ -90,6 +91,13 @@ const hasPlate = Object.keys(
     interactive === "out-of-place" && (
       <div class="toy" data-toy={slug}>
         <OutOfPlace title={title} />
+      </div>
+    )
+  }
+  {
+    interactive === "how-high" && (
+      <div class="toy" data-toy={slug}>
+        <HowHigh title={title} />
       </div>
     )
   }

@@ -1,0 +1,1428 @@
+---
+/**
+ * How high, a daily puzzle: six animals recorded round one spot in one
+ * month, and you guess how high the spot is (the game ideas round,
+ * 2026-11-28). A pixel mountain with a height gauge fills the screen; the
+ * hand of six cards and Lock it in sit over it on navy panels.
+ *
+ * The daily puzzles' shared look (src/styles/pixel-game.css, under .dl);
+ * this file's own styles are under .hh, in a global block because the
+ * cards, the labels on the scene and the result are built at runtime.
+ * Behaviour lives in @/lib/hobbies/how-high, bound via [data-hh-*].
+ */
+import "@/styles/pixel-game.css";
+
+interface Props {
+  /** The page's name, which the title panel carries as its h1. */
+  title?: string;
+}
+const { title = "How high" } = Astro.props;
+---
+
+<div class="dl hh" data-hh>
+  <div class="hh-scene">
+    <canvas class="hh-canvas" data-hh-canvas aria-hidden="true"></canvas>
+    <div class="dl-labels hh-labels" data-hh-labels aria-hidden="true"></div>
+  </div>
+  <div class="dl-ui hh-ui" data-hh-ui>
+    <div class="hh-stage" data-hh-stage></div>
+    <header class="dl-panel hh-title">
+      <a class="dl-key dl-key-small dl-back" href="/hobbies/"
+        ><span aria-hidden="true">←</span>
+        <span class="hh-back-word">Things to try</span></a
+      >
+      <div class="hh-title-top">
+        <h1 class="dl-px25">{title}</h1>
+        <span class="dl-px15 hh-list" data-hh-list></span>
+      </div>
+      <p class="dl-px15 hh-rules">
+        6 animals <i>·</i> 1 spot <i>·</i> 1 month <i>·</i> how high is it?
+      </p>
+      <button
+        type="button"
+        class="dl-key dl-key-small hh-howkey"
+        data-hh-how
+        aria-expanded="false"
+        aria-controls="hh-how">How to play</button
+      >
+    </header>
+    <div class="dl-panel hh-score">
+      <span class="dl-px15 hh-up" data-hh-up>Up to</span>
+      <span class="dl-px25 hh-num" data-hh-worth>5,000</span>
+    </div>
+    {
+      /* The slider sits over the stage; it comes after the title in the
+         page so a keyboard and a screen reader meet the name first. */
+    }
+    <div
+      class="hh-gauge"
+      tabindex="0"
+      role="slider"
+      data-hh-gauge
+      aria-label="Height gauge on the mountain. Drag the flag or tap a height. Arrow keys move it 10 m, Page Up and Page Down 100 m, Enter locks it in."
+      aria-orientation="vertical"
+    >
+    </div>
+    <section class="hh-hand" aria-label="The six animals, widest-ranging first">
+      <ol class="hh-tray" data-hh-tray></ol>
+      <p class="hh-pick dl-px15" data-hh-pick aria-hidden="true"></p>
+    </section>
+    <div class="hh-foot">
+      <button
+        type="button"
+        class="dl-key hh-nudge"
+        data-hh-nudge="-10"
+        aria-label="Lower the flag 10 m"
+        ><span aria-hidden="true">▼</span></button
+      >
+      <button
+        type="button"
+        class="dl-key dl-key-amber hh-lock"
+        data-hh-lock
+        disabled>Lock it in</button
+      >
+      <button
+        type="button"
+        class="dl-key hh-nudge"
+        data-hh-nudge="10"
+        aria-label="Raise the flag 10 m"
+        ><span aria-hidden="true">▲</span></button
+      >
+    </div>
+    <section
+      class="hh-post"
+      data-hh-post
+      hidden
+      aria-labelledby="hh-post-place"
+    >
+      <div class="hh-mini dl-panel">
+        <div class="hh-mini-map" data-hh-mini><canvas></canvas></div>
+      </div>
+      <div class="dl-panel hh-card" data-hh-card tabindex="-1"></div>
+    </section>
+    <section
+      class="dl-panel hh-how"
+      id="hh-how"
+      data-hh-howpanel
+      hidden
+      aria-label="How to play"
+    >
+      <ol class="hh-how-steps">
+        <li>
+          <canvas width="96" height="64" data-hh-howpic="0" aria-hidden="true"
+          ></canvas><span class="dl-px15">Read the animals</span>
+        </li>
+        <li>
+          <canvas width="96" height="64" data-hh-howpic="1" aria-hidden="true"
+          ></canvas><span class="dl-px15">Plant your flag</span>
+        </li>
+        <li>
+          <canvas width="96" height="64" data-hh-howpic="2" aria-hidden="true"
+          ></canvas><span class="dl-px15">Lock it in</span>
+        </li>
+      </ol>
+      <p>
+        All six were seen within 2 km of one spot in the same month. Each card
+        adds a bar to the gauge: the middle half of that animal's sightings, by
+        height. Every card after the first costs 500 points, and the closer your
+        flag, the more you keep. Today's spot is the same for everyone.
+      </p>
+      <button type="button" class="dl-key dl-key-small" data-hh-howclose
+        >Back to the mountain</button
+      >
+    </section>
+  </div>
+  <p class="dl-sr" aria-live="polite" data-hh-announce></p>
+</div>
+
+<script>
+  import { initHowHigh } from "@/lib/hobbies/how-high";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-hh]")
+    .forEach((el) => initHowHigh(el));
+</script>
+
+<style is:global>
+  /* Global rather than scoped, and namespaced under .hh: the cards, the
+     labels on the scene and the result are built by the script at runtime. */
+  /* How high: the scene (sky, the mountain gauge, the real land) fills the
+     screen like Narrow nature's map, and the panels sit over it in a grid:
+     on a laptop the hand is a column on the right, on a phone a band at the
+     foot. The stage cell is empty; its box is where the gauge is drawn. */
+
+  /* Drawn for a 1440 x 900 screen and grown with a bigger one, like
+     Narrow nature's hand (--hud-b, from pixel-game.css), so a big laptop
+     screen shows the panels at the same share of the screen. */
+  .hh {
+    --col: clamp(440px, 41vw, calc(620 * var(--hud-b)));
+    --gap: calc(14 * var(--hud-b));
+    --b: var(--hud-b);
+  }
+  .hh-scene {
+    position: absolute;
+    inset: 0;
+  }
+  .hh-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+  }
+  .hh-gauge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    cursor: ns-resize;
+    touch-action: none;
+    outline: none;
+  }
+  .dl .hh-gauge:focus-visible {
+    outline: none;
+  }
+  .hh-gauge.is-kbd:focus::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 3px solid var(--amber);
+    pointer-events: none;
+  }
+  .hh.hh-done .hh-gauge {
+    cursor: default;
+  }
+
+  /* ---------- The grid of panels ---------- */
+
+  .hh-ui {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--col);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--gap) 24px;
+    padding: var(--edge) calc(var(--edge) + 6px) calc(var(--edge) + 8px)
+      var(--edge);
+  }
+  .hh-stage {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    pointer-events: none !important;
+  }
+  .hh-title {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    align-self: start;
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: end;
+    gap: 4px 18px;
+    padding: 10px 14px 12px 16px;
+  }
+  .hh-title-top {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    grid-column: 1;
+  }
+  .hh-title h1 {
+    margin: 0;
+    font-size: calc(44 * var(--hud-b));
+    line-height: 0.9;
+    font-weight: 400;
+  }
+  .hh-list {
+    font-size: calc(18 * var(--hud-b));
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .hh-rules {
+    grid-column: 1;
+    margin: 0;
+    font-size: calc(20 * var(--hud-b));
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .hh-howkey {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+  .hh-score {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    padding: 10px 16px 12px;
+    pointer-events: none;
+  }
+  .hh-up {
+    font-size: calc(20 * var(--hud-b));
+    color: var(--dim);
+  }
+  .hh-num {
+    display: inline-block;
+    font-size: calc(56 * var(--hud-b));
+    line-height: 0.8;
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+
+  /* ---------- The hand ---------- */
+
+  .hh-hand {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none !important;
+  }
+  .hh-tray {
+    flex: 1 1 auto;
+    min-height: 0;
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0 6px 6px 3px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 22px 18px;
+  }
+  .hh-pick {
+    display: none;
+  }
+  .hh-slot {
+    --c: var(--c1);
+    position: relative;
+    min-height: 0;
+    pointer-events: auto;
+  }
+  .hh-slot:nth-child(2) {
+    --c: var(--c2);
+  }
+  .hh-slot:nth-child(3) {
+    --c: var(--c3);
+  }
+  .hh-slot:nth-child(4) {
+    --c: var(--c4);
+  }
+  .hh-slot:nth-child(5) {
+    --c: var(--c5);
+  }
+  .hh-slot:nth-child(6) {
+    --c: var(--c6);
+  }
+  .hh-face,
+  .hh-back {
+    position: absolute;
+    inset: 0;
+    background: var(--c);
+    box-shadow:
+      0 0 0 3px var(--drop),
+      5px 5px 0 3px var(--drop);
+  }
+  .hh-face {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 6px 0;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+  }
+  .hh-face:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 5px;
+  }
+  .hh-pic {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    background: var(--slate);
+    box-shadow: 0 0 0 3px var(--drop);
+    overflow: hidden;
+  }
+  .hh-pic img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hh-name {
+    flex: none;
+    height: calc(38 * var(--hud-b));
+    display: flex;
+    align-items: center;
+    margin: 3px 0 0;
+    padding: 3px 5px;
+    background: var(--card-paper);
+    box-shadow: 0 0 0 3px var(--drop);
+    font-family: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
+    font-size: calc(13 * var(--hud-b));
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--card-ink);
+    overflow: hidden;
+  }
+  .hh-name > span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hh .hh-hide {
+    display: inline-block;
+    width: 2.4em;
+    height: 0.74em;
+    vertical-align: -0.05em;
+    background: currentColor;
+  }
+  .hh-band {
+    flex: none;
+    display: grid;
+    justify-items: center;
+    margin: 6px -6px 0;
+    padding: 3px 4px 5px;
+    background: var(--slate);
+    color: var(--snow);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .hh-band small {
+    font-size: calc(15 * var(--hud-b));
+    color: var(--dim);
+  }
+  .hh-band b {
+    font-weight: 400;
+    font-size: calc(23 * var(--hud-b));
+  }
+  .hh-n {
+    position: absolute;
+    left: -9px;
+    top: -11px;
+    z-index: 2;
+    width: calc(26 * var(--hud-b));
+    height: calc(26 * var(--hud-b));
+    display: grid;
+    place-items: center;
+    background: var(--drop);
+    color: var(--snow);
+    font-size: calc(22 * var(--hud-b));
+    line-height: 1;
+    pointer-events: none;
+  }
+  .hh-slot.is-picked .hh-n {
+    background: var(--c);
+    color: var(--drop);
+  }
+  .hh-back {
+    display: grid;
+    place-items: center;
+    background: var(--slate);
+  }
+  .hh-back::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 3px solid color-mix(in srgb, var(--c) 70%, var(--slate));
+  }
+  .hh-q {
+    font-size: calc(58 * var(--hud-b));
+    line-height: 1;
+    color: color-mix(in srgb, var(--c) 85%, var(--slate));
+  }
+  .hh-next {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 6px 10px;
+    text-align: center;
+    white-space: normal;
+    line-height: 0.95;
+    font-size: calc(23 * var(--hud-b));
+  }
+  .hh-price {
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: calc(44 * var(--hud-b));
+    line-height: 0.85;
+    color: var(--red);
+  }
+  html.dark .hh-price {
+    color: var(--amber);
+  }
+  .hh-price-unit {
+    font-size: calc(20 * var(--hud-b));
+  }
+  .hh-next:disabled {
+    --k-text: var(--dim);
+  }
+
+  /* The points a card cost, rising off its corner. */
+  .hh-pop {
+    --p: 3px;
+    position: absolute;
+    right: 4px;
+    top: 2px;
+    z-index: 5;
+    font-size: calc(41 * var(--hud-b));
+    line-height: 1;
+    color: #ff6a50;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow:
+      calc(-1 * var(--p)) 0 0 var(--drop),
+      var(--p) 0 0 var(--drop),
+      0 calc(-1 * var(--p)) 0 var(--drop),
+      0 var(--p) 0 var(--drop),
+      var(--p) var(--p) 0 var(--drop),
+      calc(2 * var(--p)) calc(2 * var(--p)) 0 var(--drop);
+  }
+
+  /* ---------- Lock it in ---------- */
+
+  .hh-foot {
+    grid-column: 2;
+    grid-row: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 4px 0 2px;
+    pointer-events: none !important;
+  }
+  .hh-foot > * {
+    pointer-events: auto;
+  }
+  .hh-lock {
+    height: calc(56 * var(--hud-b));
+    padding: 0 34px 3px;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: calc(34 * var(--hud-b));
+  }
+  .hh-lock:disabled {
+    --k-face: var(--key);
+    --k-hi: var(--key-hi);
+    --k-lo: var(--key-lo);
+    --k-text: var(--dim);
+  }
+  html.dark .hh-lock:disabled {
+    --k-face: var(--key);
+    --k-hi: var(--key-hi);
+    --k-lo: var(--key-lo);
+    --k-text: var(--dim);
+  }
+  .hh-nudge {
+    width: calc(52 * var(--hud-b));
+    height: calc(46 * var(--hud-b));
+    padding: 0 0 3px;
+    font-size: calc(22 * var(--hud-b));
+  }
+  .hh-nudge:disabled {
+    --k-text: var(--key-lo);
+    cursor: default;
+  }
+
+  /* ---------- Labels on the scene ---------- */
+
+  .hh-tick {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: calc(18 * var(--hud-b));
+    line-height: 1;
+    color: var(--snow);
+    white-space: nowrap;
+  }
+  .hh-tick.is-sea {
+    color: var(--amber-hi);
+  }
+  .hh-tick.is-unit {
+    color: var(--dim);
+  }
+  .hh-flagtag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    padding: 2px 8px 4px;
+    font-size: calc(24 * var(--hud-b));
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--slate);
+    background: var(--amber);
+    box-shadow:
+      0 0 0 2px var(--drop),
+      3px 3px 0 2px var(--drop);
+  }
+  html.dark .hh-flagtag {
+    color: #071230;
+  }
+  .hh-dir {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 1px 6px 3px;
+    font-size: calc(17 * var(--hud-b));
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--snow);
+    background: var(--slate);
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  .hh .dl-place {
+    z-index: 3;
+  }
+  .hh .dl-place small {
+    display: block;
+    margin-top: 3px;
+    font-size: calc(17 * var(--hud-b));
+    color: var(--dim);
+  }
+
+  /* ---------- The verdict, the map and the card ---------- */
+
+  .hh .dl-banner {
+    left: calc(var(--edge) + 3px);
+  }
+  .hh-post {
+    grid-column: 2;
+    grid-row: 3;
+    position: relative;
+    padding: 0 6px 4px 3px;
+  }
+  /* The small map sits in the card's top corner, beside the place's name. */
+  .hh-mini {
+    position: absolute;
+    z-index: 1;
+    top: 14px;
+    right: 22px;
+    width: 46%;
+    padding: 4px;
+    box-shadow:
+      inset 0 0 0 3px var(--rim),
+      0 0 0 3px var(--drop);
+  }
+  .hh-mini-map {
+    position: relative;
+    height: 118px;
+    overflow: hidden;
+    background: var(--sea);
+  }
+  .hh-mini-map canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .hh-mini .dl-labels {
+    inset: 0;
+  }
+  .hh-mini .dl-place {
+    font-size: calc(18 * var(--hud-b));
+    padding: 2px 6px 4px;
+  }
+  .hh-card-head {
+    min-height: 118px;
+    padding-right: calc(46% + 26px);
+  }
+  .hh-card {
+    display: grid;
+    gap: 12px;
+    padding: 16px 18px 18px;
+    outline: none;
+  }
+  .hh-card-head b {
+    display: block;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-weight: 400;
+    font-size: calc(42 * var(--hud-b));
+    line-height: 0.9;
+  }
+  .hh-card-head span {
+    display: block;
+    margin-top: 4px;
+    font-size: calc(20 * var(--hud-b));
+    line-height: 1.05;
+    color: var(--dim);
+  }
+  .hh-nums {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+  .hh-nums div {
+    display: grid;
+    gap: 3px;
+    padding: 6px 8px 8px;
+    background: var(--drop);
+  }
+  .hh-nums dt,
+  .hh-points dt {
+    font-size: calc(16 * var(--hud-b));
+    line-height: 1;
+    color: var(--dim);
+  }
+  .hh-nums dd,
+  .hh-points dd {
+    margin: 0;
+    font-size: calc(30 * var(--hud-b));
+    line-height: 0.9;
+  }
+  .hh-nums .is-off dd {
+    color: var(--tier);
+  }
+  .hh-local {
+    margin: 0;
+    font-size: calc(18 * var(--hud-b));
+    line-height: 1.1;
+    color: var(--dim);
+  }
+  .hh-points {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0;
+  }
+  .hh-points dd {
+    font-size: calc(24 * var(--hud-b));
+    text-align: right;
+  }
+  .hh-points dt.hh-tot {
+    font-size: calc(22 * var(--hud-b));
+    color: var(--snow);
+  }
+  .hh-points dd.hh-tot {
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: calc(44 * var(--hud-b));
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+  .hh-points .hh-op {
+    font-size: calc(20 * var(--hud-b));
+    color: var(--dim);
+    text-align: center;
+  }
+  .hh-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 18px;
+    margin-top: 4px;
+  }
+  .hh-acts .dl-key {
+    height: 44px;
+    padding: 0 16px 3px;
+    font-size: calc(24 * var(--hud-b));
+  }
+  .hh-credits {
+    font-size: calc(13 * var(--hud-b));
+    line-height: 1.4;
+    color: var(--dim);
+  }
+  .hh-credits summary {
+    cursor: pointer;
+    font-size: calc(18 * var(--hud-b));
+    color: var(--dim);
+    width: max-content;
+  }
+  .hh-credits summary:hover {
+    color: var(--snow);
+  }
+  .hh-credits[open] summary {
+    color: var(--snow);
+  }
+  .hh-credits ol {
+    margin: 8px 0 4px;
+    padding-left: 18px;
+    max-height: 150px;
+    overflow: auto;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .hh-credits p {
+    margin: 6px 0 0;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .hh-credits a {
+    color: var(--snow);
+  }
+
+  /* ---------- How to play ---------- */
+
+  .hh-how {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-self: start;
+    z-index: 6;
+    display: grid;
+    gap: 14px;
+    margin: 6px 6px 0 3px;
+    padding: 16px 18px 18px;
+  }
+  .hh-how-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .hh-how-steps li {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+  }
+  .hh-how-steps canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    image-rendering: pixelated;
+    background: var(--drop);
+    box-shadow: 0 0 0 3px var(--rim);
+  }
+  .hh-how-steps span {
+    font-size: calc(19 * var(--hud-b));
+    text-align: center;
+  }
+  .hh-how p {
+    margin: 0;
+    font-size: calc(14 * var(--hud-b));
+    line-height: 1.5;
+    color: var(--snow);
+    max-width: 52ch;
+  }
+  .hh-how .dl-key {
+    justify-self: start;
+  }
+
+  /* ---------- Done ---------- */
+
+  .hh.hh-done:not(.hh-phone) .hh-foot {
+    display: none;
+  }
+  .hh.hh-done:not(.hh-phone) .hh-howkey {
+    visibility: hidden;
+  }
+  .hh.hh-done:not(.hh-phone) .hh-hand {
+    align-self: start;
+  }
+  .hh.hh-done:not(.hh-phone) .hh-title {
+    visibility: hidden;
+  }
+  /* The hand steps up to a row of small cards over the result. */
+  .hh.hh-done:not(.hh-phone) .hh-tray {
+    flex: none;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .hh.hh-done:not(.hh-phone) .hh-slot {
+    height: clamp(118px, 17vh, calc(150 * var(--hud-b)));
+  }
+  .hh.hh-done:not(.hh-phone) .hh-band {
+    display: none;
+  }
+  .hh.hh-done:not(.hh-phone) .hh-name {
+    height: 34px;
+    font-size: calc(11 * var(--hud-b));
+  }
+
+  /* ---------- Phone (the script sets .hh-phone from the screen; .is-phone would
+     pick up Narrow nature's phone rules, which every hobby page loads) ---------- */
+
+  .hh.hh-phone {
+    --edge: 8px;
+    --gap: 8px;
+    --b: 1px;
+  }
+
+  .hh.hh-phone .hh-ui {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 8px 10px 10px;
+  }
+
+  .hh.hh-phone .hh-stage {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .hh.hh-phone .hh-title {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: auto auto;
+    gap: 3px 10px;
+    padding: 7px 10px 8px 11px;
+  }
+
+  .hh.hh-phone .hh-howkey {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: end;
+  }
+
+  .hh.hh-phone .hh-rules {
+    grid-column: 1 / 3;
+  }
+
+  .hh.hh-phone .hh-title h1 {
+    font-size: 30px;
+  }
+
+  .hh.hh-phone .hh-list {
+    display: none;
+  }
+
+  .hh.hh-phone .hh-rules {
+    font-size: 15px;
+  }
+
+  .hh.hh-phone .hh-howkey.dl-key-small {
+    height: 26px;
+    padding: 0 8px 2px;
+    font-size: 17px;
+  }
+
+  .hh.hh-phone .hh-score {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 7px 10px 8px;
+    gap: 0;
+  }
+
+  .hh.hh-phone .hh-up {
+    font-size: 15px;
+  }
+
+  .hh.hh-phone .hh-num {
+    font-size: 36px;
+  }
+
+  .hh.hh-phone .hh-hand {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .hh.hh-phone .hh-pick {
+    display: grid;
+    gap: 2px;
+    order: -1;
+    margin: 0 0 9px;
+    padding: 5px 9px 6px;
+    background: var(--slate);
+    box-shadow:
+      inset 0 0 0 2px var(--rim),
+      0 0 0 2px var(--drop);
+    min-height: 46px;
+  }
+
+  .hh.hh-phone .hh-pick .hh-pick-name {
+    font-family: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hh.hh-phone .hh-pick .hh-pick-band {
+    font-size: 18px;
+    line-height: 1;
+    color: var(--snow);
+  }
+
+  .hh.hh-phone .hh-pick .hh-pick-band small {
+    font-size: 15px;
+    color: var(--dim);
+  }
+
+  .hh.hh-phone .hh-tray {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 62px;
+    gap: 9px;
+    margin: 4px 0 0;
+    padding: 0 4px 4px 3px;
+  }
+
+  .hh.hh-phone .hh-face {
+    padding: 3px;
+  }
+
+  .hh.hh-phone .hh-face,
+  .hh.hh-phone .hh-back {
+    box-shadow:
+      0 0 0 2px var(--drop),
+      3px 3px 0 2px var(--drop);
+  }
+
+  .hh.hh-phone .hh-pic {
+    box-shadow: none;
+  }
+
+  .hh.hh-phone .hh-name,
+  .hh.hh-phone .hh-band {
+    display: none;
+  }
+
+  .hh.hh-phone .hh-n {
+    left: -6px;
+    top: -8px;
+    width: 18px;
+    height: 18px;
+    font-size: 16px;
+  }
+
+  .hh.hh-phone .hh-back::before {
+    inset: 5px;
+    border-width: 2px;
+  }
+
+  .hh.hh-phone .hh-q {
+    font-size: 34px;
+  }
+
+  .hh.hh-phone .hh-next {
+    gap: 2px;
+    padding: 4px 2px 6px;
+    font-size: 15px;
+  }
+
+  .hh.hh-phone .hh-next .hh-next-words {
+    display: none;
+  }
+
+  .hh.hh-phone .hh-price {
+    font-size: 26px;
+  }
+
+  .hh.hh-phone .hh-price-unit {
+    font-size: 14px;
+  }
+
+  .hh.hh-phone .hh-pop {
+    top: -12px;
+    right: -6px;
+    font-size: 30px;
+  }
+
+  .hh.hh-phone .hh-foot {
+    grid-column: 1;
+    grid-row: 4;
+    gap: 10px;
+    padding: 0;
+  }
+
+  .hh.hh-phone .hh-lock {
+    flex: 1 1 auto;
+    height: 50px;
+    font-size: 30px;
+    padding: 0 12px 3px;
+  }
+
+  .hh.hh-phone .hh-nudge {
+    flex: none;
+    width: 58px;
+    height: 46px;
+  }
+
+  .hh.hh-phone .hh-tick {
+    font-size: 15px;
+  }
+
+  .hh.hh-phone .hh-flagtag {
+    font-size: 20px;
+    padding: 1px 6px 3px;
+  }
+
+  .hh.hh-phone .hh-dir {
+    font-size: 14px;
+  }
+
+  .hh.hh-phone .hh-how {
+    grid-column: 1;
+    grid-row: 2 / 5;
+    align-self: start;
+    margin: 0;
+    padding: 12px;
+  }
+
+  .hh.hh-phone .hh-how-steps span {
+    font-size: 15px;
+  }
+
+  .hh.hh-phone .hh-how p {
+    font-size: 13px;
+  }
+
+  .hh.hh-phone .dl-banner {
+    left: 8px;
+    right: 8px;
+    padding: 9px 12px;
+  }
+
+  .hh.hh-phone .dl-banner b {
+    font-size: 26px;
+  }
+
+  .hh.hh-phone .dl-banner span {
+    font-size: 18px;
+  }
+
+  .hh.hh-phone.hh-answer .hh-hand {
+    display: none;
+  }
+
+  .hh.hh-phone.hh-answer .hh-foot {
+    display: none;
+  }
+
+  .hh.hh-phone .hh-post {
+    grid-column: 1;
+    grid-row: 3 / 5;
+    padding: 0 3px 3px;
+  }
+
+  .hh.hh-phone .hh-mini {
+    left: 9px;
+    right: auto;
+    top: 9px;
+    width: 120px;
+  }
+
+  .hh.hh-phone .hh-mini-map {
+    height: 74px;
+  }
+
+  .hh.hh-phone .hh-mini .dl-place {
+    font-size: 14px;
+    padding: 1px 4px 2px;
+  }
+
+  .hh.hh-phone .hh-card {
+    gap: 8px;
+    padding: 9px 10px 10px;
+  }
+
+  .hh.hh-phone .hh-card-head {
+    padding: 0 0 0 130px;
+    min-height: 82px;
+  }
+
+  .hh.hh-phone .hh-card-head b {
+    font-size: 30px;
+  }
+
+  .hh.hh-phone .hh-card-head span {
+    font-size: 16px;
+  }
+
+  .hh.hh-phone .hh-nums {
+    gap: 6px;
+  }
+
+  .hh.hh-phone .hh-nums div {
+    padding: 4px 6px 6px;
+  }
+
+  .hh.hh-phone .hh-nums dt,
+  .hh.hh-phone .hh-points dt {
+    font-size: 14px;
+  }
+
+  .hh.hh-phone .hh-nums dd {
+    font-size: 23px;
+  }
+
+  .hh.hh-phone .hh-local {
+    font-size: 15px;
+  }
+
+  .hh.hh-phone .hh-points dd {
+    font-size: 19px;
+  }
+
+  .hh.hh-phone .hh-points dt.hh-tot {
+    font-size: 18px;
+  }
+
+  .hh.hh-phone .hh-points dd.hh-tot {
+    font-size: 32px;
+  }
+
+  .hh.hh-phone .hh-acts {
+    gap: 10px;
+  }
+
+  .hh.hh-phone .hh-acts .dl-key {
+    height: 40px;
+    font-size: 21px;
+    padding: 0 12px 3px;
+    flex: 1 1 auto;
+  }
+
+  .hh.hh-phone .hh-credits summary {
+    font-size: 15px;
+  }
+
+  /* ---------- Added for the live page ---------- */
+
+  .hh .dl-back {
+    height: 26px;
+    padding: 0 9px 2px;
+    font-size: 19px;
+  }
+  .hh-title .dl-back {
+    grid-column: 1 / 3;
+    justify-self: start;
+    margin-bottom: 6px;
+  }
+  .hh-rules i {
+    font-style: normal;
+    color: var(--amber);
+    padding: 0 1px;
+  }
+  .hh-scene {
+    z-index: 0;
+  }
+  /* No double-tap zoom on the keys and cards; the gauge takes every touch. */
+  .hh {
+    touch-action: manipulation;
+  }
+  .hh-flagtag[data-side="line"] {
+    font-size: 20px;
+    padding: 1px 6px 3px;
+  }
+  /* What the drawing is, over the land, after the zoom. */
+  .hh-caption {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    padding: 2px 8px 4px;
+    font-size: 18px;
+    line-height: 1;
+    white-space: normal;
+    width: max-content;
+    color: var(--snow);
+    background: var(--slate);
+    box-shadow:
+      0 0 0 2px var(--drop),
+      3px 3px 0 2px var(--drop);
+  }
+  .hh-peaktag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    padding: 2px 7px 4px;
+    font-size: 19px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--snow);
+    background: var(--slate);
+    box-shadow:
+      0 0 0 2px var(--snow),
+      3px 3px 0 2px var(--drop);
+  }
+  .hh-peaktag b {
+    font-weight: 400;
+    color: var(--dim);
+  }
+  .hh-card h2 {
+    margin: 0;
+    font-weight: 400;
+    font-size: 42px;
+    line-height: 0.9;
+  }
+  .hh-tomorrow {
+    margin: 0;
+    font-size: 18px;
+    color: var(--dim);
+  }
+  .hh-acts a.dl-key {
+    text-decoration: none;
+  }
+  .hh-mini-map {
+    background: var(--sea);
+  }
+  /* A phone after the answer: the hand and keys give way, the result docks
+     at the foot and the land takes the room above it. */
+  .hh.hh-phone.hh-answer .hh-ui {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .hh.hh-phone.hh-answer .hh-post {
+    grid-row: 3;
+  }
+  .hh.hh-phone .hh-card h2 {
+    font-size: 30px;
+  }
+  .hh.hh-phone .hh-caption,
+  .hh.hh-phone .hh-peaktag {
+    font-size: 15px;
+  }
+  .hh.hh-phone .hh-tomorrow {
+    display: none;
+  }
+  .hh.hh-tight .hh-mini {
+    display: none;
+  }
+  .hh.hh-tight .hh-card-head {
+    min-height: 0;
+    padding: 0;
+  }
+  .hh.hh-tight .hh-card {
+    gap: 6px;
+  }
+  /* ...and keeps only the score's last line: the heights above it say the rest. */
+  .hh.hh-tight .hh-points > :nth-child(-n + 6) {
+    display: none;
+  }
+  .hh.hh-phone .hh-placetag {
+    font-size: 19px;
+    padding: 2px 6px 4px;
+  }
+  .hh.hh-phone .hh-placetag small {
+    font-size: 15px;
+  }
+
+  /* The title: back to Things to try, the name and today's number, the
+     rules line, How to play beside them. */
+  .hh-title .dl-back {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+  .hh-title-top {
+    grid-row: 2;
+  }
+  .hh-rules {
+    grid-row: 3;
+  }
+  .hh-title .hh-howkey {
+    grid-row: 2 / 4;
+  }
+  /* A phone's title is one row: back, the name, How to play. The rules
+     line waits in How to play. */
+  .hh.hh-phone .hh-title {
+    grid-template-columns: auto auto auto;
+    align-items: center;
+    column-gap: 8px;
+  }
+  .hh.hh-phone .hh-title .dl-back {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0 0 3px;
+    padding: 0 7px 2px;
+    --k-drop: 3px;
+  }
+  .hh.hh-phone .hh-back-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .hh.hh-phone .hh-title-top {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .hh.hh-phone .hh-title .hh-howkey {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .hh.hh-phone .hh-rules {
+    display: none;
+  }
+  .hh.hh-phone .hh-score {
+    justify-self: end;
+  }
+  .hh.hh-phone .hh-title {
+    justify-self: start;
+  }
+
+  /* A phone on its side, or any short wide window: the phone's parts, with
+     the stage on the left and the hand, the keys and the result on the
+     right, so the mountain keeps its height. */
+  .hh.hh-short .hh-ui {
+    grid-template-columns: minmax(0, 1fr) min(48vw, 400px);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 6px 14px;
+    padding: 6px 12px 8px 8px;
+  }
+  .hh.hh-short .hh-title {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 5px 9px 6px;
+  }
+  .hh.hh-short .hh-score {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 5px 10px 6px;
+  }
+  .hh.hh-short .hh-num {
+    font-size: 30px;
+  }
+  .hh.hh-short .hh-stage {
+    grid-column: 1;
+    grid-row: 2 / 5;
+  }
+  .hh.hh-short .hh-hand {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-self: end;
+  }
+  .hh.hh-short .hh-foot {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .hh.hh-short .hh-lock {
+    height: 44px;
+    font-size: 26px;
+  }
+  .hh.hh-short .hh-nudge {
+    height: 40px;
+  }
+  .hh.hh-short.hh-answer .hh-ui {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .hh.hh-short .hh-post,
+  .hh.hh-short.hh-answer .hh-post {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: end;
+    overflow: auto;
+    max-height: 100%;
+  }
+  .hh.hh-short .hh-how {
+    grid-column: 2;
+    grid-row: 1 / 5;
+    overflow: auto;
+    max-height: 100%;
+  }
+  .hh.hh-short .dl-banner {
+    right: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hh * {
+      transition: none !important;
+    }
+  }
+</style>
