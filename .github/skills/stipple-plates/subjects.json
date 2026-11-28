@@ -374,6 +374,14 @@
     "lon0": 20.0,
     "lat0": 12.0
   },
+  "out-of-place": {
+    "note": "Baird's tapir · Costa Rica, August 2026",
+    "src": "costa-rica-tapir-valley-august-2026/DSC06866.JPEG",
+    "crop": [0.18, 0.18, 0.92, 0.95],
+    "fill": [0.88, 0.62],
+    "cy": 0.45,
+    "stones": true
+  },
   "herping-drive": {
     "note": "Night drive roadside: sword fern, skunk cabbage, Douglas fir, western red cedar and moss-hung limbs · public-domain and CC0 photos from Wikimedia Commons",
     "kind": "drive",
