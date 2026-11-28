@@ -69,7 +69,7 @@ export function onMuted(fn: (muted: boolean) => void): () => void {
 export function unlockSound(): void {
   if (muted) return;
   const c = audio(true);
-  if (c && c.state === "suspended") void c.resume();
+  if (c && c.state === "suspended") c.resume().catch(() => {});
 }
 
 function audio(create = false): AudioContext | null {
@@ -97,7 +97,7 @@ function audio(create = false): AudioContext | null {
     out.connect(limit);
     limit.connect(ctx.destination);
   }
-  if (ctx.state === "suspended") void ctx.resume();
+  if (ctx.state === "suspended") ctx.resume().catch(() => {});
   if (typeof document !== "undefined" && document.hidden) return null;
   return ctx;
 }
