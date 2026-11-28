@@ -223,7 +223,7 @@ export type Size = "l" | "s";
  * The More pool's pictures. The builder writes them outside the repo, to
  * ~/.cache/puzzles/earth-day/out/<version>/, and they're uploaded with the
  * same names to the site's public Blob container with immutable caching.
- * Bump the version with the builder's MORE_VERSION when a picture changes.
+ * Bump the version with MORE_VERSION in the builder and in scripts/upload-earth-day.mjs when a picture changes.
  */
 export const MORE_VERSION = "v1";
 export const MORE_BLOB = `https://${siteConfig.blobHost}/hobby-media/earth-day/${MORE_VERSION}`;

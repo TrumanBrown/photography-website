@@ -580,7 +580,10 @@ answer would tell anyone watching the network what it is).
   `https://<blobHost>/hobby-media/earth-day/v1/` (`MORE_BLOB` in earth-day-rules.ts, built from
   `blobHost` in site.config.ts; the host is already in the CSP's `img-src`). The builder writes the
   pool's pictures outside the repo, to `~/.cache/puzzles/earth-day/out/v1/`, with the same names,
-  and they're uploaded from there with immutable caching. On the dev server
+  and `AZURE_STORAGE_ACCOUNT=<account> node scripts/upload-earth-day.mjs` uploads them from there
+  with immutable caching, skipping any already uploaded at the same size (`--dry-run` counts
+  them; it signs in with your `az login`). The build never deletes them: it only removes
+  blobs from the private `incoming` container. On the dev server
   (`import.meta.env.DEV`) the page reads `/earth-day-more/v1/` instead: link the builder's folder
   in with `ln -s ~/.cache/puzzles/earth-day/out public/earth-day-more` (gitignored). Every picture
   loads with `crossOrigin = "anonymous"`, since the view reads its pixels for the dark and the
