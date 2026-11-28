@@ -13,7 +13,7 @@
  */
 import DATA from "./earth-day.json";
 import { siteConfig } from "../../../site.config";
-import { prefersReducedMotion, rollTo } from "../motion";
+import { initUnderlineTabs, prefersReducedMotion, rollTo } from "../motion";
 import {
   clamp,
   count,
@@ -42,22 +42,42 @@ import {
   type RevealPlan,
 } from "./day-list-reveal";
 import {
+  MORE_PER_DAY,
   dailyRound,
   dayNumber,
   dayOf,
+  dayOrder,
+  pickMore,
   readDay,
   readStore,
   sharesNatively,
+  startMore,
   writeStore,
 } from "./puzzle-daily";
+import {
+  buySound,
+  doneSound,
+  hitSound,
+  holdSound,
+  lockSound,
+  nextSound,
+  pickSound,
+  soundKey,
+  stampSound,
+  stopHold,
+  tickSound,
+  unlockSound,
+} from "./puzzle-sound";
 import {
   CAPS,
   COST,
   CUM,
+  MORE_BASE,
   SHORT,
   VERDICTS,
   YEAR,
   checkSaved,
+  dailyBase,
   dayIndex,
   daysOff,
   frameFor,
@@ -66,18 +86,26 @@ import {
   monthDay,
   monthLength,
   offsetDays,
+  moreLine,
   paths,
+  readMoreSaved,
   scoreGuess,
   shareResult,
   shortDay,
   wrap,
   type EarthData,
+  type EarthMore,
+  type MoreSaved,
   type Result,
+  type Round,
+  type Saved,
   type Size,
 } from "./earth-day-rules";
 
 const data = DATA as EarthData;
 const STORE = "earth-day-v1";
+/** More days: puzzle-daily's memory of what's been dealt, plus the round on the board. */
+const MORE_STORE = "earth-day-more-v1";
 const SHARE_URL = `${siteConfig.domain}/hobbies/earth-day`;
 const PHONE_BELOW = 760;
 
@@ -157,6 +185,7 @@ export function initEarthDay(root: HTMLElement): void {
     ui: q(".dl-ui"),
     title: q("[data-ed-title]"),
     meta: q("[data-ed-meta]"),
+    modes: q("[data-ed-modes]"),
     how: q<HTMLButtonElement>("[data-ed-how]"),
     score: q(".ed-score"),
     up: q("[data-ed-up]"),
@@ -180,6 +209,10 @@ export function initEarthDay(root: HTMLElement): void {
     credit: q("[data-ed-credit]"),
     parts: q("[data-ed-parts]"),
     copy: q<HTMLButtonElement>("[data-ed-copy]"),
+    toMore: q<HTMLButtonElement>("[data-ed-to-more]"),
+    nextDay: q<HTMLButtonElement>("[data-ed-next-day]"),
+    toDaily: q<HTMLButtonElement>("[data-ed-to-daily]"),
+    note: q("[data-ed-note]"),
     pops: q("[data-ed-pops]"),
     sheet: q("[data-ed-sheet]"),
     close: q<HTMLButtonElement>("[data-ed-close]"),
@@ -192,17 +225,28 @@ export function initEarthDay(root: HTMLElement): void {
   };
 
   const reduced = () => prefersReducedMotion();
-  const pics = paths(data.version);
+  const dailyPics = paths(dailyBase(data.version));
   const today = dayNumber();
   const { list, index } = dailyRound(
     today,
     dayOf(data.epoch),
     data.rounds.length,
   );
-  const round = data.rounds[index];
-  const answerDay = dayIndex(round.date);
-  const year = round.date.slice(0, 4);
-  const frames = data.frames[year] ?? [];
+
+  /* The round on the board: today's day, or a More day from the pool. */
+  type Play = "daily" | "more";
+  let play: Play = "daily";
+  let pool: EarthMore | null = null;
+  let more: MoreSaved = readMoreSaved(null, today, 0);
+  /** The More round on the board, by its place in the pool. */
+  let moreAt = -1;
+  let pics = dailyPics;
+  let round: Round = data.rounds[index];
+  let answerDay = dayIndex(round.date);
+  let year = round.date.slice(0, 4);
+  let frames: string[] = data.frames[year] ?? [];
+  /** Bumps whenever a round is put on the board, so an older answer stops. */
+  let gen = 0;
 
   /* ---------------------------------------------------------- pictures */
 
@@ -211,6 +255,9 @@ export function initEarthDay(root: HTMLElement): void {
     let im = cache.get(src);
     if (!im) {
       const n = new Image() as HTMLImageElement & { ready: Promise<void> };
+      // More days come from the Blob container, and the view reads its
+      // pixels for the dark and the flash, so every copy asks with CORS.
+      n.crossOrigin = "anonymous";
       n.decoding = "async";
       n.ready = new Promise<void>((res) => {
         n.onload = () => res();
@@ -249,15 +296,16 @@ export function initEarthDay(root: HTMLElement): void {
   let L: Layout;
 
   const size = (): Size => (L && L.view.cw > 330 ? "l" : "s");
-  const tileSize = (): Size => (L && L.mode === "laptop" ? "l" : "s");
 
   function persist(): void {
-    writeStore(STORE, {
-      day: today,
-      used: S.used,
-      guess: S.guess,
-      done: S.done,
-    });
+    const now = { used: S.used, guess: S.guess, done: S.done };
+    if (play === "daily") {
+      writeStore(STORE, { day: today, ...now });
+      return;
+    }
+    more.current = { i: moreAt, ...now };
+    if (S.done && S.result) more.scores[String(moreAt)] = S.result.score;
+    writeStore(MORE_STORE, more);
   }
 
   /* ------------------------------------------------------------ layout */
@@ -288,6 +336,9 @@ export function initEarthDay(root: HTMLElement): void {
     root.classList.toggle("ed-phone", mode !== "laptop");
     root.classList.toggle("ed-side", mode === "side");
     root.classList.toggle("ed-short", mode === "phone" && H < 600);
+    // A short laptop screen's card is one row deep: the notes get the room
+    // the long date takes, since the dial's hub shows the date.
+    root.classList.toggle("ed-low", mode === "laptop" && H < 960);
     const big = mode === "laptop" && W >= 1700;
     const e = mode !== "laptop" ? 8 : big ? 24 : 16;
     const gap = mode !== "laptop" ? 8 : big ? 20 : 16;
@@ -408,7 +459,7 @@ export function initEarthDay(root: HTMLElement): void {
         const maxH = (H - fixed) / 0.625;
         // The card takes the close-ups' row after the answer, so that row
         // keeps room for its notes, its score and its key.
-        const forCard = 2 * (H - e - top - gap - 172 - capH - 2 * pad);
+        const forCard = 2 * (H - e - top - gap - 190 - capH - 2 * pad);
         const vw = Math.max(240, Math.min(maxW, maxH, forCard));
         const cw = Math.floor(vw / P / 2) * 2;
         const css = cw * P;
@@ -548,8 +599,8 @@ export function initEarthDay(root: HTMLElement): void {
   function viewSrc(): string {
     const z = size();
     if (S.frame) return pics.frame(S.frame, z);
-    if (S.shown === 0) return pics.day(round.date, z);
-    return pics.clue(round.date, S.shown, z);
+    if (S.shown === 0) return pics.day(round.date);
+    return pics.clue(round.date, S.shown);
   }
 
   function drawView(): void {
@@ -642,9 +693,10 @@ export function initEarthDay(root: HTMLElement): void {
 
   /* ----------------------------------------------------------- close-ups */
 
-  const tileItems = [{ label: "Whole Earth" }, ...round.clues];
+  let tileItems = [{ label: "Whole Earth" }, ...round.clues];
 
   function buildTiles(): void {
+    tileItems = [{ label: "Whole Earth" }, ...round.clues];
     el.tiles.textContent = "";
     tileItems.forEach((it, i) => {
       const b = document.createElement("button");
@@ -654,6 +706,7 @@ export function initEarthDay(root: HTMLElement): void {
       const pic = document.createElement("span");
       pic.className = "ed-tile-pic";
       const im = document.createElement("img");
+      im.crossOrigin = "anonymous";
       im.alt = "";
       im.width = 320;
       im.height = 160;
@@ -683,8 +736,8 @@ export function initEarthDay(root: HTMLElement): void {
       if (!im) return;
       const want = open
         ? i === 0
-          ? pics.day(round.date, tileSize())
-          : pics.clue(round.date, i, tileSize())
+          ? pics.day(round.date)
+          : pics.clue(round.date, i)
         : "";
       if (want && im.getAttribute("src") !== want) im.src = want;
       if (!want) im.removeAttribute("src");
@@ -778,6 +831,7 @@ export function initEarthDay(root: HTMLElement): void {
     S.used = i;
     persist();
     press(b);
+    buySound();
     pop(b, `\u2212${COST}`);
     setWorth(CAPS[S.used]);
     say(
@@ -811,6 +865,7 @@ export function initEarthDay(root: HTMLElement): void {
     }
     if (i === S.shown && !S.frame) return;
     press(b);
+    pickSound(i);
     if (S.done && S.frame) S.frame = null;
     void show(i, true);
   });
@@ -822,15 +877,20 @@ export function initEarthDay(root: HTMLElement): void {
   function geom() {
     const n = el.dial.width;
     const c = (n - 1) / 2;
-    const out = n / 2 - 4;
-    const band = Math.max(9, Math.round(n * 0.13));
+    // The small dial beside a phone's card has no month names, so its band
+    // is thin and its hub big enough for the answer's date.
+    const small = S.carded && L?.mode !== "laptop";
+    const out = n / 2 - (small ? 2 : 4);
+    const band = small
+      ? Math.max(4, Math.round(n * 0.08))
+      : Math.max(9, Math.round(n * 0.13));
     return {
       n,
       c,
       out,
       inn: out - band,
       band,
-      hub: out - band - Math.max(5, Math.round(n * 0.05)),
+      hub: out - band - (small ? 2 : Math.max(5, Math.round(n * 0.05))),
     };
   }
   type Geom = ReturnType<typeof geom>;
@@ -890,7 +950,7 @@ export function initEarthDay(root: HTMLElement): void {
     const dp = dialPal();
     const P = f.P;
     const { d, W: n } = f;
-    const key = `${n}|${isDark()}|${hotMonth}`;
+    const key = `${n}|${g.band}|${isDark()}|${hotMonth}`;
     if (!a && base && base.key === key) {
       d.set(base.data);
       return;
@@ -1077,26 +1137,38 @@ export function initEarthDay(root: HTMLElement): void {
   function framesSoon(): void {
     // The year's weeks for the answer's scrub, nearest the day first, once
     // a guess says the answer is coming.
-    if (S.framesAsked) return;
+    if (S.framesAsked || S.guess === null) return;
     S.framesAsked = true;
     const z = size();
+    const from = S.guess;
+    const mine = gen;
+    // Nearest the guess first: the scrub starts there, and an order round
+    // the answer would tell anyone watching the network what it is.
     const order = frames
       .slice()
       .sort(
         (p, q2) =>
-          Math.abs(offsetDays(dayIndex(p), answerDay)) -
-          Math.abs(offsetDays(dayIndex(q2), answerDay)),
+          Math.abs(offsetDays(dayIndex(p), from)) -
+          Math.abs(offsetDays(dayIndex(q2), from)),
       );
     let i = 0;
-    const more = () => {
+    const next = () => {
+      if (mine !== gen) return;
       for (let j = 0; j < 6 && i < order.length; j++, i++)
         img(pics.frame(order[i], z));
-      if (i < order.length) setTimeout(more, 80);
+      if (i < order.length) setTimeout(next, 80);
     };
-    more();
+    next();
   }
 
   let readAnim = 0;
+  /** Saves a guess still waiting on its debounce, before the round changes. */
+  function flush(): void {
+    if (!readAnim) return;
+    clearTimeout(readAnim);
+    readAnim = 0;
+    persist();
+  }
   function setGuess(i: number, from: "drag" | "key"): void {
     if (S.done || S.busy) return;
     const to = wrap(i);
@@ -1105,6 +1177,8 @@ export function initEarthDay(root: HTMLElement): void {
     const changedMonth =
       S.guess === null || monthDay(S.guess).m !== monthDay(to).m;
     S.guess = to;
+    // A click as the needle crosses into a month, a step higher each pair.
+    if (changedMonth) pickSound(Math.floor(monthDay(to).m / 2));
     el.read.textContent = shortDay(to);
     el.read.classList.add("is-set");
     el.ring.setAttribute("aria-valuenow", String(to + 1));
@@ -1114,7 +1188,10 @@ export function initEarthDay(root: HTMLElement): void {
     syncMonths();
     framesSoon();
     clearTimeout(readAnim);
-    readAnim = window.setTimeout(persist, 250);
+    readAnim = window.setTimeout(() => {
+      readAnim = 0;
+      persist();
+    }, 250);
     if (reduced()) return;
     if (first) {
       el.read.animate(
@@ -1231,6 +1308,11 @@ export function initEarthDay(root: HTMLElement): void {
     S.banner = b;
     placeBanner();
     if (!animate) return;
+    // The thump as the banner lands, at the bottom of its drop.
+    const mine = gen;
+    setTimeout(() => {
+      if (mine === gen) stampSound();
+    }, 120);
     b.animate(
       [
         { transform: "translateY(-110%)" },
@@ -1267,11 +1349,15 @@ export function initEarthDay(root: HTMLElement): void {
   }
 
   function countUp(to: number, ms: number, plan: RevealPlan): Promise<void> {
+    let last = -1;
     return tween(
       ms,
       (k) => {
         const v = to * countEase(plan, k);
-        el.worth.textContent = count(k >= 1 ? to : Math.floor(v / 10) * 10);
+        const shown = k >= 1 ? to : Math.floor(v / 10) * 10;
+        el.worth.textContent = count(shown);
+        if (shown !== last && to > 0) tickSound(0.6 + 0.4 * (shown / to), true);
+        last = shown;
       },
       (k) => {
         const steps = Math.max(6, Math.round(ms / 40));
@@ -1284,7 +1370,11 @@ export function initEarthDay(root: HTMLElement): void {
     el.read.textContent = shortDay(a.t);
     el.read.dataset.tier = String(a.plan.tier);
     el.read.classList.remove("is-tape");
-    el.sub.textContent = `${year} \u00b7 you said ${shortDay(a.g)}`;
+    el.sub.textContent = year;
+    const said = document.createElement("span");
+    said.className = "ed-said";
+    said.textContent = ` \u00b7 you said ${shortDay(a.g)}`;
+    el.sub.append(said);
   }
 
   // The dial and the globe run from the clock while the answer plays.
@@ -1308,6 +1398,7 @@ export function initEarthDay(root: HTMLElement): void {
       }
       const shown = Math.round(Math.abs(a.s) * k);
       if (shown !== a.tapeShown) {
+        if (a.tapeShown >= 0) tickSound(k);
         a.tapeShown = shown;
         el.read.textContent = shown === 1 ? "1 day" : `${shown} days`;
         setCaption(`The same year, ${shortDay(a.head)}`);
@@ -1388,21 +1479,26 @@ export function initEarthDay(root: HTMLElement): void {
     if (S.done || S.busy || S.guess === null) return;
     S.done = true;
     S.busy = true;
+    const r = scoreGuess(S.guess, answerDay, S.used);
+    S.result = r;
+    S.tier = r.tier;
     persist();
     root.classList.add("ed-done");
     press(el.lock);
     el.lock.disabled = true;
-    const r = scoreGuess(S.guess, answerDay, S.used);
-    S.result = r;
-    S.tier = r.tier;
     el.ring.setAttribute("aria-disabled", "true");
     el.ring.tabIndex = -1;
+    const mine = gen;
+    const stale = () => mine !== gen;
 
     if (reduced()) {
+      // Under reduced motion the answer is all there at once, with one cue.
+      hitSound(r.tier);
       settle(r);
       sayResult(r);
       return;
     }
+    lockSound();
 
     const a = answerFor(r);
     const plan = a.plan;
@@ -1416,6 +1512,7 @@ export function initEarthDay(root: HTMLElement): void {
     if (start) {
       const im = img(pics.frame(start, z));
       await Promise.race([im.ready, wait(350)]);
+      if (stale()) return;
       if (ok(im)) S.frame = start;
     }
     setCaption(`The same year, ${shortDay(a.g)}`);
@@ -1425,10 +1522,12 @@ export function initEarthDay(root: HTMLElement): void {
     el.read.classList.add("is-tape");
     el.sub.textContent = "";
     await wait(260);
+    if (stale()) return;
     a.t0 = now();
     a.keep = true;
     kick();
     if (a.run > 0) await wait(a.run);
+    if (stale()) return;
     a.head = a.t;
     a.headK = 1;
     S.frame = null;
@@ -1452,6 +1551,7 @@ export function initEarthDay(root: HTMLElement): void {
       );
     if (plan.hold > 0) {
       const ink = Math.min(320, plan.hold);
+      holdSound(plan.hold + plan.slam);
       await Promise.all([
         tween(
           plan.hold,
@@ -1470,7 +1570,10 @@ export function initEarthDay(root: HTMLElement): void {
       await wait(Math.min(plan.glide, 260));
       await Promise.all([inkIn(260), closeIn()]);
     }
+    if (stale()) return;
     a.hitAt = now();
+    stopHold();
+    hitSound(r.tier);
     if (plan.hold > 0) {
       void tween(
         320,
@@ -1500,17 +1603,22 @@ export function initEarthDay(root: HTMLElement): void {
       ],
       { duration: 220, easing: "steps(6, end)" },
     );
+    if (stale()) return;
     showBanner(a, true);
     sayResult(r);
     await wait(160);
+    if (stale()) return;
     el.up.textContent = "Score";
     el.worth.dataset.value = String(r.score);
     await countUp(r.score, Math.min(plan.count, 500 + r.score / 4), plan);
     a.keep = false;
     await wait(240);
+    if (stale()) return;
     S.busy = false;
     syncTiles();
     openCard(true);
+    // The day's tenth More day is the last until tomorrow.
+    if (play === "more" && more.played.length >= MORE_PER_DAY) doneSound();
   }
 
   /* ---------------------------------------------------------- the card */
@@ -1557,13 +1665,20 @@ export function initEarthDay(root: HTMLElement): void {
     }
     el.when.textContent = LONG_DATE.format(new Date(`${round.date}T12:00:00Z`));
     el.parts.textContent = "";
+    const dateRow = row(
+      "",
+      "Date",
+      daysOff(r.days).replace("The very", "the very"),
+      `${r.pct}%`,
+    );
+    // On a phone the small dial has room for the date only, so the guess
+    // moves here.
+    const said = document.createElement("span");
+    said.className = "ed-said";
+    said.textContent = ` \u00b7 you said ${shortDay(r.g)}`;
+    dateRow.querySelector("dd")?.append(said);
     el.parts.append(
-      row(
-        "",
-        "Date",
-        daysOff(r.days).replace("The very", "the very"),
-        `${r.pct}%`,
-      ),
+      dateRow,
       row(
         "",
         "Close-ups",
@@ -1579,9 +1694,9 @@ export function initEarthDay(root: HTMLElement): void {
     );
     el.credit.textContent = "";
     const pic = document.createElement("p");
-    pic.textContent = `Pictures: ${data.credit}, VIIRS on NOAA-20, corrected reflectance, true colour, ${round.date}. NASA imagery is free to use.`;
+    pic.textContent = `Pictures: ${data.credit}, VIIRS on NOAA-20, corrected reflectance, true color, ${round.date}. NASA imagery is free to use.`;
     const head = document.createElement("p");
-    head.textContent = "Each note was checked against:";
+    head.textContent = "Where each note comes from:";
     const ol = document.createElement("ol");
     for (const n of round.notes) {
       const li = document.createElement("li");
@@ -1595,10 +1710,22 @@ export function initEarthDay(root: HTMLElement): void {
     }
     el.credit.append(pic, head, ol);
     el.copy.textContent = sharesNatively() ? "Share result" : "Copy result";
+    // The title and its keys are away once the answer is up, so the card is
+    // the way on: More days from today's, the next one from a More day.
+    const daily = play === "daily";
+    const left = more.played.length < MORE_PER_DAY;
+    el.copy.hidden = !daily;
+    el.toMore.hidden = !daily;
+    el.nextDay.hidden = daily || !left;
+    el.toDaily.hidden = daily;
+    el.note.textContent = daily
+      ? "A new day turns up tomorrow"
+      : moreLine(more);
   }
 
   function openCard(animate: boolean): void {
     fillCard();
+    el.pops.textContent = "";
     const active = document.activeElement;
     const hadFocus =
       !active || active === document.body || root.contains(active);
@@ -1704,12 +1831,12 @@ export function initEarthDay(root: HTMLElement): void {
   function openHow(): void {
     el.sheet.hidden = false;
     el.how.setAttribute("aria-expanded", "true");
-    el.howCredit.textContent = `Pictures: ${data.credit}, VIIRS on NOAA-20. The four above are from 2022.`;
-    el.howFace.style.backgroundImage = `url("${pics.howto(data.howto[1] ?? data.howto[0])}")`;
+    el.howCredit.textContent = `Pictures: ${data.credit}, VIIRS on NOAA-20. The four above are from ${data.howto[0].slice(0, 4)}, a year no round uses.`;
+    el.howFace.style.backgroundImage = `url("${dailyPics.howto(data.howto[1] ?? data.howto[0])}")`;
     let k = 0;
     const draw = () => {
       const date = data.howto[k % data.howto.length];
-      const im = img(pics.howto(date));
+      const im = img(dailyPics.howto(date));
       const ctx = el.howGlobe.getContext("2d");
       void im.ready.then(() => {
         if (!ctx || !ok(im)) return;
@@ -1812,41 +1939,248 @@ export function initEarthDay(root: HTMLElement): void {
     attributeFilter: ["class"],
   });
 
-  el.meta.textContent = `No. ${list} \u00b7 ${new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric" }).format(new Date())}`;
-  el.worth.textContent = count(CAPS[0]);
-  el.worth.dataset.value = String(CAPS[0]);
-  img(pics.day(round.date, "s"));
+  /* ------------------------------------------------------- the rounds */
 
-  const saved = readDay(readStore(STORE), today, checkSaved);
-  if (saved) {
-    S.used = saved.used;
-    S.guess = saved.guess;
+  const DATE = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+  });
+
+  function syncMeta(): void {
+    if (play === "daily") {
+      el.meta.textContent = `No. ${list} \u00b7 ${DATE.format(new Date())}`;
+      return;
+    }
+    const n = Math.max(1, more.played.indexOf(moreAt) + 1);
+    el.meta.textContent = `Day ${n} of ${MORE_PER_DAY} today`;
+  }
+
+  /**
+   * Put a round on the board as far along as `saved` says: everything from
+   * the last round goes, and a finished one shows its answer at once, with
+   * no sound.
+   */
+  function loadRound(
+    r: Round,
+    setPics: typeof pics,
+    setFrames: string[],
+    saved: Saved | null,
+  ): void {
+    gen++;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    stopHold();
+    round = r;
+    pics = setPics;
+    answerDay = dayIndex(r.date);
+    year = r.date.slice(0, 4);
+    frames = setFrames;
+    Object.assign(S, {
+      used: saved?.used ?? 0,
+      shown: 0,
+      guess: saved?.guess ?? null,
+      done: false,
+      busy: false,
+      carded: false,
+      develop: 0,
+      devToken: S.devToken + 1,
+      frame: null,
+      dim: 0,
+      flash: 0,
+      tier: 0,
+      ans: null,
+      result: null,
+      framesAsked: false,
+    });
+    S.banner?.remove();
+    S.banner = null;
+    el.pops.textContent = "";
+    root.classList.remove("ed-done", "ed-carded");
+    root.classList.toggle("ed-more", play === "more");
+    el.card.hidden = true;
+    el.read.textContent = "Pick a date";
+    el.read.classList.remove("is-set", "is-tape");
+    delete el.read.dataset.tier;
+    el.sub.textContent = "";
+    el.ring.removeAttribute("aria-disabled");
+    el.ring.tabIndex = 0;
+    el.ring.setAttribute("aria-valuenow", "1");
+    el.ring.setAttribute("aria-valuetext", "No date yet");
+    el.lock.disabled = true;
+    el.up.textContent = "Up to";
+    el.worth.getAnimations?.().forEach((a) => a.cancel());
     el.worth.textContent = count(CAPS[S.used]);
     el.worth.dataset.value = String(CAPS[S.used]);
+    img(pics.day(r.date));
+    syncMeta();
+    buildTiles();
+    layout();
+    if (S.guess !== null) {
+      el.read.textContent = shortDay(S.guess);
+      el.read.classList.add("is-set");
+      el.ring.setAttribute("aria-valuenow", String(S.guess + 1));
+      el.ring.setAttribute("aria-valuetext", longDay(S.guess));
+      el.lock.disabled = false;
+      drawDial();
+    }
+    if (saved?.done && S.guess !== null) {
+      S.done = true;
+      root.classList.add("ed-done");
+      el.lock.disabled = true;
+      el.ring.setAttribute("aria-disabled", "true");
+      el.ring.tabIndex = -1;
+      S.result = scoreGuess(S.guess, answerDay, S.used);
+      settle(S.result);
+    } else {
+      void show(S.used, false);
+      drawDial();
+      syncMonths();
+      say(
+        play === "daily"
+          ? `One day on Earth, number ${list}. What's the date?`
+          : `More days, ${el.meta.textContent}. What's the date?`,
+      );
+    }
   }
-  buildTiles();
-  layout();
-  if (saved && S.guess !== null) {
-    el.read.textContent = shortDay(S.guess);
-    el.read.classList.add("is-set");
-    el.ring.setAttribute("aria-valuenow", String(S.guess + 1));
-    el.ring.setAttribute("aria-valuetext", longDay(S.guess));
-    el.lock.disabled = false;
-    drawDial();
+
+  function loadDaily(): void {
+    play = "daily";
+    loadRound(
+      data.rounds[index],
+      dailyPics,
+      data.frames[data.rounds[index].date.slice(0, 4)] ?? [],
+      readDay(readStore(STORE), today, checkSaved),
+    );
   }
-  if (saved?.done && S.guess !== null) {
-    S.done = true;
-    root.classList.add("ed-done");
-    el.lock.disabled = true;
-    el.ring.setAttribute("aria-disabled", "true");
-    el.ring.tabIndex = -1;
-    S.result = scoreGuess(S.guess, answerDay, S.used);
-    settle(S.result);
-  } else {
-    show(S.used, false);
-    syncMonths();
-    say(`One day on Earth, number ${list}. What's the date?`);
+
+  function loadMore(i: number, saved: Saved | null): void {
+    if (!pool) return;
+    play = "more";
+    moreAt = i;
+    const r = pool.rounds[i];
+    loadRound(
+      r,
+      paths(MORE_BASE),
+      pool.frames[r.date.slice(0, 4)] ?? [],
+      saved,
+    );
   }
+
+  /** Deal the next More day, if today's ten aren't used up. */
+  function dealMore(): boolean {
+    if (!pool) return false;
+    flush();
+    const i = pickMore(dayOrder(pool.rounds.length, today), more);
+    if (i === null) return false;
+    more = { ...startMore(more, i), current: null };
+    more.played = [...more.played, i];
+    moreAt = i;
+    const fresh = { used: 0, guess: null, done: false };
+    more.current = { i, ...fresh };
+    writeStore(MORE_STORE, more);
+    loadMore(i, fresh);
+    return true;
+  }
+
+  /** The keys, the title and the address say which day this is. */
+  function showMode(next: Play, fromUser: boolean): void {
+    el.modes
+      .querySelectorAll<HTMLElement>('[role="radio"]')
+      .forEach((o) =>
+        o.setAttribute("aria-checked", String(o.dataset.value === next)),
+      );
+    if (fromUser) {
+      const url = `${location.pathname}${location.search}${next === "more" ? "#more-days" : ""}`;
+      history.replaceState(history.state, "", url);
+    }
+  }
+
+  // The mode asked for last: More days changes `play` only once its pool
+  // is loaded and a round is on the board.
+  let wanted: Play = "daily";
+  let switching = 0;
+
+  async function setMode(next: Play, fromUser: boolean): Promise<void> {
+    flush();
+    const ticket = ++switching;
+    wanted = next;
+    showMode(next, fromUser);
+    if (next === "daily") {
+      root.classList.remove("ed-loading");
+      loadDaily();
+      return;
+    }
+    if (!pool) {
+      root.classList.add("ed-loading");
+      el.meta.textContent = "Loading more days...";
+      try {
+        const mod = await import("./earth-day-more.json");
+        pool = (mod.default ?? mod) as unknown as EarthMore;
+      } catch {
+        if (ticket !== switching) return;
+        // Today's day is always there. A pool that won't load is usually a
+        // deploy that replaced it, so a reload fixes it.
+        await setMode("daily", fromUser);
+        el.meta.textContent =
+          "More days didn't load. Reload the page to try again.";
+        return;
+      }
+      root.classList.remove("ed-loading");
+      if (ticket !== switching) return;
+    }
+    more = readMoreSaved(readStore(MORE_STORE), today, pool.rounds.length);
+    const cur = more.current;
+    if (cur) {
+      if (!more.played.includes(cur.i)) more.played = [...more.played, cur.i];
+      loadMore(cur.i, cur);
+      persist();
+    } else if (!dealMore()) {
+      // Ten played and none on the board, which only an edited store can
+      // cause. Today's day is still there to play.
+      await setMode("daily", false);
+      el.meta.textContent = "That's all ten more days for today";
+    }
+  }
+
+  initUnderlineTabs(el.modes);
+  el.modes.addEventListener("utabs:change", (event) => {
+    const value = (event as CustomEvent<string>).detail;
+    const next: Play = value === "more" ? "more" : "daily";
+    if (next !== wanted) {
+      pickSound(next === "more" ? 1 : 0);
+      void setMode(next, true);
+    }
+  });
+  el.toMore.addEventListener("click", () => {
+    press(el.toMore);
+    void setMode("more", true).then(() => nextSound());
+  });
+  el.toDaily.addEventListener("click", () => {
+    press(el.toDaily);
+    pickSound(0);
+    void setMode("daily", true);
+  });
+  el.nextDay.addEventListener("click", (event) => {
+    if (play !== "more" || !S.done) return;
+    press(el.nextDay);
+    const keyboard = event.detail === 0;
+    if (dealMore()) {
+      nextSound();
+      if (keyboard) el.ring.focus({ preventScroll: true });
+    }
+  });
+
+  // Browsers start audio only inside a gesture: the first press wakes it.
+  const wake = () => {
+    unlockSound();
+    root.removeEventListener("pointerdown", wake);
+    root.removeEventListener("keydown", wake);
+  };
+  root.addEventListener("pointerdown", wake);
+  root.addEventListener("keydown", wake);
+  el.how.after(soundKey("dl-key dl-key-small ed-soundkey"));
+
+  void setMode(location.hash === "#more-days" ? "more" : "daily", false);
   void document.fonts?.ready.then(() => {
     layout();
     placeBanner();

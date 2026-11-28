@@ -8,8 +8,9 @@
  *
  * It wears Narrow nature's pixel look (@/styles/pixel-game.css, the `.dl`
  * root) with its own parts under `ed-`. Everything is placed by
- * @/lib/hobbies/earth-day (layout), bound through [data-ed-*]. The pictures
- * are same-origin WebP in public/earth-day/<version>/, made by
+ * @/lib/hobbies/earth-day (layout), bound through [data-ed-*]. Today's day
+ * plays from same-origin AVIF in public/earth-day/<version>/, More days (up
+ * to ten more a day) from the site's Blob container. Both are made by
  * scripts/build-earth-day.mjs.
  */
 import "@/styles/pixel-game.css";
@@ -40,7 +41,30 @@ const { title = "One day on Earth" } = Astro.props;
       <p class="dl-px25 ed-rules">
         1 planet <i>·</i> 1 day <i>·</i> what's the date?
       </p>
-      <p class="dl-px15 ed-meta" data-ed-meta></p>
+      <div class="ed-modes-row">
+        <div
+          class="ed-modes"
+          role="radiogroup"
+          aria-label="Which day"
+          data-ed-modes
+        >
+          <button
+            type="button"
+            role="radio"
+            aria-checked="true"
+            class="dl-key dl-tab"
+            data-value="daily">Today's day</button
+          >
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            class="dl-key dl-tab"
+            data-value="more">More days</button
+          >
+        </div>
+        <p class="dl-px15 ed-meta" data-ed-meta></p>
+      </div>
     </header>
 
     <div class="dl-panel ed-score">
@@ -97,10 +121,20 @@ const { title = "One day on Earth" } = Astro.props;
     >
       <dl class="ed-parts" data-ed-parts></dl>
       <div class="ed-keys">
-        <button type="button" class="dl-key dl-key-amber" data-ed-copy
-          >Copy result</button
+        <button type="button" class="dl-key dl-key-amber" data-ed-to-more
+          >Play more days</button
         >
-        <p class="dl-px15 ed-next">New day at midnight</p>
+        <button
+          type="button"
+          class="dl-key dl-key-amber"
+          data-ed-next-day
+          hidden>Next day</button
+        >
+        <button type="button" class="dl-key" data-ed-copy>Copy result</button>
+        <button type="button" class="dl-key" data-ed-to-daily hidden
+          >Today's day</button
+        >
+        <p class="dl-px15 ed-next" data-ed-note>A new day turns up tomorrow</p>
       </div>
       <div class="ed-notes">
         <p class="dl-px25 ed-when" data-ed-when></p>
@@ -155,7 +189,7 @@ const { title = "One day on Earth" } = Astro.props;
         equinox. Snow, sea ice, storms and the green of the Sahel tell spring
         from autumn. Each close-up is the same day and lowers the most you can
         score. Drag the needle or use the arrow keys, then lock it in. Everyone
-        gets the same day.
+        gets the same day. More days deals up to ten more a day.
       </p>
       <p class="ed-how-credit dl-px15" data-ed-how-credit></p>
       <button type="button" class="dl-key dl-key-amber" data-ed-close
@@ -222,7 +256,7 @@ const { title = "One day on Earth" } = Astro.props;
     padding: 0 2px;
   }
   .ed-meta {
-    margin: 8px 0 0 2px;
+    margin: 0 0 4px;
     font-size: 19px;
     line-height: 1;
     white-space: nowrap;
@@ -230,6 +264,30 @@ const { title = "One day on Earth" } = Astro.props;
   }
   .dl.ed-done .ed-title {
     visibility: hidden;
+  }
+  /* Today's day and More days, keys that press like the rest, with the
+     date line beside them. */
+  .ed-modes-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .ed-modes {
+    display: flex;
+    gap: 10px;
+  }
+  .ed-modes > .utabs-bar {
+    display: none;
+  }
+  .dl.ed-loading .ed-view,
+  .dl.ed-loading .ed-tiles,
+  .dl.ed-loading .ed-dial {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .ed-trow .ed-soundkey {
+    margin-left: -8px;
   }
 
   .ed-score {
@@ -592,9 +650,9 @@ const { title = "One day on Earth" } = Astro.props;
      only the close-ups' row to sit in on a short laptop screen. */
   .ed-card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(250px, 320px) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 300px) auto;
+    grid-template-rows: minmax(0, 1fr);
     grid-template-areas: "notes parts keys";
-    align-content: start;
     gap: 8px 28px;
     padding: 12px 18px 10px;
     overflow: visible;
@@ -614,9 +672,23 @@ const { title = "One day on Earth" } = Astro.props;
     gap: 10px;
     padding: 3px 3px 4px;
   }
+  /* On a laptop the card has only the close-ups' row: the notes scroll
+     there, under a head that stays put so Sources can open over the page. */
   .ed-notes {
     grid-area: notes;
     min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .ed-notes ol {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 2px;
+  }
+  .dl.ed-low .ed-notes .ed-when {
+    display: none;
   }
   .ed-notes-head {
     display: flex;
@@ -667,12 +739,20 @@ const { title = "One day on Earth" } = Astro.props;
     font-size: 22px;
     white-space: nowrap;
   }
+  .ed-keys [hidden] {
+    display: none !important;
+  }
   .ed-next {
     margin: 0 0 4px;
+    max-width: 190px;
     font-size: 18px;
-    line-height: 1;
+    line-height: 1.05;
     color: var(--dim);
-    white-space: nowrap;
+  }
+  /* The guess sits in the dial's hub on a laptop and in the card's date
+     row on a phone, where the small dial only has room for the date. */
+  .ed-parts .ed-said {
+    display: none;
   }
   .ed-notes .ed-when {
     margin: 0 0 8px;
@@ -1031,8 +1111,34 @@ const { title = "One day on Earth" } = Astro.props;
     margin: 6px 0 0 1px;
     font-size: 16px;
   }
+  .dl.ed-phone .ed-modes-row {
+    grid-column: 1 / -1;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .dl.ed-phone .ed-modes {
+    gap: 8px;
+  }
+  .dl.ed-phone .dl-tab {
+    height: 24px;
+    padding: 0 7px 2px;
+    font-size: 16px;
+    --k-drop: 3px;
+  }
   .dl.ed-phone .ed-meta {
-    display: none;
+    margin: 0 0 3px;
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dl.ed-phone .ed-soundkey {
+    height: 24px;
+    width: 26px;
+    --k-drop: 3px;
+  }
+  .dl.ed-phone .ed-soundkey svg {
+    width: 18px;
+    height: 15px;
   }
   .dl.ed-phone.ed-short .ed-rules {
     display: none;
@@ -1096,13 +1202,19 @@ const { title = "One day on Earth" } = Astro.props;
   .dl.ed-phone .ed-hub {
     gap: 6px;
   }
+  /* A phone's hub is small: the read-out scales with it (--ed-hub) and
+     "Pick a date" may take two lines, so nothing spills onto the ring. */
   .dl.ed-phone .ed-read {
-    font-size: 24px;
+    max-width: var(--ed-hub);
+    font-size: clamp(15px, calc(var(--ed-hub) * 0.26), 24px);
+    white-space: normal;
   }
   .dl.ed-phone .ed-read.is-set,
   .dl.ed-phone .ed-read.is-tape,
   .dl.ed-phone .ed-read[data-tier] {
-    font-size: 38px;
+    max-width: none;
+    font-size: clamp(20px, calc(var(--ed-hub) * 0.34), 38px);
+    white-space: nowrap;
   }
   .dl.ed-phone .ed-sub {
     font-size: 15px;
@@ -1121,13 +1233,23 @@ const { title = "One day on Earth" } = Astro.props;
   .dl.ed-phone .dl-banner span {
     font-size: 18px;
   }
+  /* The answer's date fits the small dial's hub (--ed-hub, set by
+     placeDial), and the guess moves to the card's date row. */
+  .dl.ed-phone.ed-carded .ed-hub {
+    gap: 3px;
+  }
   .dl.ed-phone.ed-carded .ed-read[data-tier] {
-    font-size: 28px;
+    font-size: clamp(16px, calc(var(--ed-hub) * 0.3), 30px);
+    text-shadow: 2px 2px 0 var(--drop);
   }
   .dl.ed-phone.ed-carded .ed-sub {
     font-size: 13px;
-    white-space: normal;
-    max-width: 9ch;
+  }
+  .dl.ed-phone.ed-carded .ed-sub .ed-said {
+    display: none;
+  }
+  .dl.ed-phone .ed-parts .ed-said {
+    display: inline;
   }
   .dl.ed-phone.ed-carded .ed-months {
     display: none;
@@ -1171,10 +1293,25 @@ const { title = "One day on Earth" } = Astro.props;
   .dl.ed-phone .ed-parts .ed-total dd.dl-px25 {
     font-size: 34px;
   }
+  /* A short phone's card keeps room for the notes: the close-ups' and the
+     total's working go, the date's stays. */
+  .dl.ed-phone.ed-short .ed-parts > div:not(:first-child) dd.dl-px15 {
+    display: none;
+  }
+  .dl.ed-phone.ed-short .ed-parts .ed-total {
+    padding-top: 3px;
+  }
+  .dl.ed-phone.ed-short:not(.ed-more) .ed-next {
+    display: none;
+  }
   .dl.ed-phone .ed-notes {
+    display: block;
     overflow-y: auto;
     overscroll-behavior: contain;
     touch-action: pan-y;
+  }
+  .dl.ed-phone .ed-notes ol {
+    overflow: visible;
   }
   .dl.ed-phone .ed-when {
     display: none;
@@ -1200,8 +1337,9 @@ const { title = "One day on Earth" } = Astro.props;
   }
   .dl.ed-phone .ed-keys {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 6px 10px;
     padding: 0;
   }
   .dl.ed-phone .ed-keys .dl-key {
@@ -1210,6 +1348,8 @@ const { title = "One day on Earth" } = Astro.props;
     font-size: 20px;
   }
   .dl.ed-phone .ed-next {
+    flex-basis: 100%;
+    max-width: none;
     font-size: 15px;
   }
   .dl.ed-phone .ed-sheet-in h2 {
@@ -1256,6 +1396,11 @@ const { title = "One day on Earth" } = Astro.props;
     }
     .ed-meta {
       font-size: 22px;
+    }
+    .ed-modes .dl-tab {
+      height: 34px;
+      padding: 0 13px 2px;
+      font-size: 23px;
     }
     .ed-num {
       font-size: 72px;

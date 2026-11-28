@@ -2,15 +2,23 @@
  * One day on Earth's rules, as pure functions the page (./earth-day) plays
  * and the tests check: the year dial's calendar, how far a guess is from the
  * day, the score and its tier, which of the year's weekly pictures the scrub
- * shows, where each picture lives, saved progress and the share text.
+ * shows, where each picture lives, saved progress (today's day and More
+ * days) and the share text.
  *
  * The dial is a 365-day year with no year on it, so a date is a day of the
  * year, 0 for January 1 to 364 for December 31, and February 29 counts as
  * February 28. A guess is measured the short way round, so December 30 is
  * three days from January 2.
  */
+import { siteConfig } from "../../../site.config";
+import { count } from "../units";
 import { TIER_SQUARE } from "./pixel-game";
-import { shareText as dailyShare } from "./puzzle-daily";
+import {
+  MORE_PER_DAY,
+  readMore,
+  shareText as dailyShare,
+  type MoreState,
+} from "./puzzle-daily";
 import type { Tier } from "./day-list-reveal";
 
 export const MONTHS = [
@@ -201,17 +209,37 @@ export interface EarthData {
   rounds: Round[];
 }
 
+/** The More days pool (earth-day-more.json), loaded when More days opens. */
+export interface EarthMore {
+  built: string;
+  version: string;
+  frames: Record<string, string[]>;
+  rounds: Round[];
+}
+
 export type Size = "l" | "s";
 
-/** Where each picture lives, as the builder writes them. */
-export const paths = (version: string) => ({
-  day: (date: string, size: Size) =>
-    `/earth-day/${version}/day/${date}-${size}.webp`,
-  clue: (date: string, n: number, size: Size) =>
-    `/earth-day/${version}/day/${date}-c${n}-${size}.webp`,
-  frame: (date: string, size: Size) =>
-    `/earth-day/${version}/frames/${date}-${size}.webp`,
-  howto: (date: string) => `/earth-day/${version}/howto/${date}.webp`,
+/**
+ * The More pool's pictures. The builder writes them outside the repo, to
+ * ~/.cache/puzzles/earth-day/out/<version>/, and they're uploaded with the
+ * same names to the site's public Blob container with immutable caching.
+ * Bump the version with the builder's MORE_VERSION when a picture changes.
+ */
+export const MORE_VERSION = "v1";
+export const MORE_BLOB = `https://${siteConfig.blobHost}/hobby-media/earth-day/${MORE_VERSION}`;
+/** On the dev server: the builder's output linked into public/ (gitignored). */
+export const MORE_LOCAL = `/earth-day-more/${MORE_VERSION}`;
+export const MORE_BASE = import.meta.env.DEV ? MORE_LOCAL : MORE_BLOB;
+
+/** The daily set's pictures, same-origin in public/earth-day/<version>/. */
+export const dailyBase = (version: string): string => `/earth-day/${version}`;
+
+/** Where each picture lives under a set's base, as the builder writes them. */
+export const paths = (base: string) => ({
+  day: (date: string) => `${base}/day/${date}.avif`,
+  clue: (date: string, n: number) => `${base}/day/${date}-c${n}.avif`,
+  frame: (date: string, size: Size) => `${base}/frames/${date}-${size}.avif`,
+  howto: (date: string) => `${base}/howto/${date}.avif`,
 });
 
 /**
@@ -258,6 +286,52 @@ export function checkSaved(s: Record<string, unknown>): Saved | null {
   const done = s.done === true;
   if (done && guess === null) return null;
   return { used: used as number, guess: guess as number | null, done };
+}
+
+/** More days, per browser: puzzle-daily's memory and the round in progress. */
+export interface MoreSaved extends MoreState {
+  /** The More round on the board, by its place in the pool. */
+  current: ({ i: number } & Saved) | null;
+}
+
+/**
+ * More days from storage, for a pool of `size` rounds. Today's count resets
+ * when the day turns; a round left half-played carries over as the new
+ * day's first.
+ */
+export function readMoreSaved(
+  raw: unknown,
+  day: number,
+  size: number,
+): MoreSaved {
+  const base = readMore(raw, day);
+  let current: MoreSaved["current"] = null;
+  const c =
+    raw && typeof raw === "object"
+      ? (raw as { current?: unknown }).current
+      : null;
+  if (c && typeof c === "object") {
+    const i = (c as { i?: unknown }).i;
+    const s = checkSaved(c as Record<string, unknown>);
+    if (Number.isInteger(i) && (i as number) >= 0 && (i as number) < size && s)
+      current = { i: i as number, ...s };
+  }
+  const played = base.played.filter((i) => i >= 0 && i < size);
+  const sameDay =
+    raw && typeof raw === "object" && (raw as { day?: unknown }).day === day;
+  if (!sameDay && current) {
+    if (current.done) current = null;
+    else played.push(current.i);
+  }
+  return { ...base, played, current };
+}
+
+/** The line under the keys on a More day's card. */
+export function moreLine(m: MoreSaved): string {
+  const points = Object.values(m.scores).reduce((a, b) => a + b, 0);
+  return m.played.length >= MORE_PER_DAY
+    ? `That's all ten for today, ${count(points)} points. Ten more turn up tomorrow`
+    : `${m.played.length} of ${MORE_PER_DAY} played today \u00b7 ${count(points)} points`;
 }
 
 /* -------------------------------------------------------------- sharing */

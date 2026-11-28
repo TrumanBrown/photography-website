@@ -1,29 +1,48 @@
 import { existsSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { siteConfig } from "../../../site.config";
 import {
   CAPS,
+  MORE_BLOB,
+  MORE_VERSION,
   checkSaved,
+  dailyBase,
   dayIndex,
   daysOff,
   frameFor,
   keyStep,
+  moreLine,
   offsetDays,
   paths,
   percentFor,
+  readMoreSaved,
   scoreGuess,
   shareResult,
   shortDay,
   tierFor,
   type EarthData,
+  type EarthMore,
 } from "./earth-day-rules";
-import { dailyRound, dayOf } from "./puzzle-daily";
+import {
+  dailyRound,
+  dayOf,
+  dayOrder,
+  pickMore,
+  startMore,
+} from "./puzzle-daily";
 import built from "./earth-day.json";
+import builtMore from "./earth-day-more.json";
 
 const data = built as EarthData;
+const pool = builtMore as unknown as EarthMore;
 const source = JSON.parse(
   readFileSync(join(process.cwd(), "scripts/earth-day-days.json"), "utf8"),
 ) as { epoch: string; days: { date: string }[] };
+const moreSource = JSON.parse(
+  readFileSync(join(process.cwd(), "scripts/earth-day-more.json"), "utf8"),
+) as { days: string[] };
 
 describe("the year dial", () => {
   it("counts days of the year from January 1, with February 29 as the 28th", () => {
@@ -126,18 +145,100 @@ describe("the scrub's weekly pictures", () => {
   });
 });
 
-// The built set, checked the way day-list.test.ts checks Narrow nature's.
+describe("More days", () => {
+  it("loads its pictures from the site's Blob container, version and all", () => {
+    expect(MORE_BLOB).toBe(
+      `https://${siteConfig.blobHost}/hobby-media/earth-day/${MORE_VERSION}`,
+    );
+    expect(pool.version).toBe(MORE_VERSION);
+  });
+
+  it("remembers the round on the board and carries a half-played one over", () => {
+    const day = 20_500;
+    const saved = {
+      day,
+      played: [4, 9],
+      scores: { 4: 3200 },
+      seen: { 4: day, 9: day },
+      current: { i: 9, used: 1, guess: 40, done: false },
+    };
+    const today = readMoreSaved(saved, day, 50);
+    expect(today.current).toEqual({ i: 9, used: 1, guess: 40, done: false });
+    expect(today.played).toEqual([4, 9]);
+    expect(moreLine(today)).toBe("2 of 10 played today \u00b7 3,200 points");
+    const tomorrow = readMoreSaved(saved, day + 1, 50);
+    expect(tomorrow.played).toEqual([9]);
+    expect(tomorrow.scores).toEqual({});
+    expect(tomorrow.seen).toEqual(saved.seen);
+    const done = readMoreSaved(
+      { ...saved, current: { ...saved.current, done: true } },
+      day + 1,
+      50,
+    );
+    expect(done.current).toBeNull();
+    expect(
+      readMoreSaved(
+        { ...saved, current: { i: 99, used: 0, guess: null, done: false } },
+        day,
+        50,
+      ).current,
+    ).toBeNull();
+  });
+
+  it("says when the day's ten are used up", () => {
+    const m = readMoreSaved(
+      {
+        day: 1,
+        played: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        scores: { 0: 31_000, 1: 200 },
+        seen: {},
+      },
+      1,
+      20,
+    );
+    expect(moreLine(m)).toBe(
+      "That's all ten for today, 31,200 points. Ten more turn up tomorrow",
+    );
+  });
+
+  it("deals ten a day from the pool before any repeat", () => {
+    let m = readMoreSaved(null, 100, pool.rounds.length);
+    const met = new Set<number>();
+    for (
+      let day = 100;
+      day < 100 + Math.floor(pool.rounds.length / 10);
+      day++
+    ) {
+      m = { ...readMoreSaved(m, day, pool.rounds.length), current: null };
+      for (let k = 0; k < 10; k++) {
+        const i = pickMore(dayOrder(pool.rounds.length, day), m);
+        expect(i).not.toBeNull();
+        expect(met.has(i as number)).toBe(false);
+        met.add(i as number);
+        m = { ...startMore(m, i as number), current: null };
+        m.played = [...m.played, i as number];
+      }
+      expect(pickMore(dayOrder(pool.rounds.length, day), m)).toBeNull();
+    }
+  });
+});
+
+// The built sets, checked the way day-list.test.ts checks Narrow nature's.
 describe("the built rounds", () => {
   const STOCK_OPENER =
     /^(did you know|fun fact|interestingly|believe it or not)\b/i;
   const BANNED =
     /\b(discover|explore|dive in|embark|unleash|elevate|immerse|journey through|unlock|stunning|breathtaking|vibrant|captivating|seamless|robust|rich|powerful|moreover|furthermore|additionally|in conclusion|ultimately|not just|isn't just|more than just)\b/i;
+  /** Units a visitor must never read: the page is US units only. */
+  const METRIC =
+    /\b(km|kilomet\w*|met(?:er|re)s?|cm|mm|kg|mb|hPa|knots?|kt)\b|°C|\d\s*m\b/i;
+  const sets = [
+    ["daily", data.rounds],
+    ["More", pool.rounds],
+  ] as const;
 
-  it("has at least two weeks of days, in two years or more, as the source lists them", () => {
-    expect(data.rounds.length).toBeGreaterThanOrEqual(14);
-    expect(
-      new Set(data.rounds.map((r) => r.date.slice(0, 4))).size,
-    ).toBeGreaterThanOrEqual(2);
+  it("plays 120 days or more before a repeat, as the source lists them", () => {
+    expect(data.rounds.length).toBeGreaterThanOrEqual(120);
     expect(data.rounds.map((r) => r.date)).toEqual(
       source.days.map((d) => d.date),
     );
@@ -150,71 +251,124 @@ describe("the built rounds", () => {
     });
   });
 
-  it("never repeats a day or lands on February 29", () => {
-    const dates = data.rounds.map((r) => r.date);
-    expect(new Set(dates).size).toBe(dates.length);
-    expect(dates.filter((d) => d.endsWith("-02-29"))).toEqual([]);
+  it("keeps the first fifteen days where they launched", () => {
+    expect(data.rounds.slice(0, 15).map((r) => r.date)).toEqual([
+      "2023-09-19",
+      "2024-01-15",
+      "2024-07-01",
+      "2023-03-22",
+      "2024-10-09",
+      "2023-05-14",
+      "2024-12-21",
+      "2023-06-07",
+      "2024-03-14",
+      "2024-11-19",
+      "2023-02-21",
+      "2024-08-15",
+      "2024-04-24",
+      "2023-11-02",
+      "2024-06-20",
+    ]);
   });
 
-  it("covers every season", () => {
-    const months = new Set(data.rounds.map((r) => Number(r.date.slice(5, 7))));
-    for (const season of [
-      [12, 1, 2],
-      [3, 4, 5],
-      [6, 7, 8],
-      [9, 10, 11],
-    ]) {
-      expect(season.some((m) => months.has(m))).toBe(true);
+  it("holds 400 More days or more, none of them a daily day", () => {
+    expect(pool.rounds.length).toBeGreaterThanOrEqual(400);
+    expect(pool.rounds.map((r) => r.date)).toEqual(moreSource.days);
+    const daily = new Set(data.rounds.map((r) => r.date));
+    expect(pool.rounds.filter((r) => daily.has(r.date))).toEqual([]);
+  });
+
+  it("never repeats a day or lands on February 29", () => {
+    for (const [, rounds] of sets) {
+      const dates = rounds.map((r) => r.date);
+      expect(new Set(dates).size).toBe(dates.length);
+      expect(dates.filter((d) => d.endsWith("-02-29"))).toEqual([]);
+    }
+  });
+
+  it("covers every month, in both sets", () => {
+    for (const [, rounds] of sets) {
+      const months = new Set(rounds.map((r) => Number(r.date.slice(5, 7))));
+      expect(months.size).toBe(12);
     }
   });
 
   it("opens on both poles, then a continent, then a telling place, each 2:1", () => {
-    for (const r of data.rounds) {
-      expect(r.clues).toHaveLength(3);
-      expect(r.clues[0].view).toBe("poles");
-      for (const c of r.clues.slice(1)) {
-        const [s, w, n, e] = c.box ?? [0, 0, 0, 0];
-        expect(n).toBeGreaterThan(s);
-        expect((e - w) / (n - s)).toBeCloseTo(2, 5);
-        expect(c.label.length).toBeGreaterThan(2);
+    for (const [, rounds] of sets) {
+      for (const r of rounds) {
+        expect(r.clues).toHaveLength(3);
+        expect(r.clues[0].view).toBe("poles");
+        for (const c of r.clues.slice(1)) {
+          const [s, w, n, e] = c.box ?? [0, 0, 0, 0];
+          expect(n).toBeGreaterThan(s);
+          expect((e - w) / (n - s)).toBeCloseTo(2, 5);
+          expect(c.label.length).toBeGreaterThan(2);
+        }
       }
     }
   });
 
   it("has two or three notes a day, each with its source", () => {
-    for (const r of data.rounds) {
-      expect(r.notes.length).toBeGreaterThanOrEqual(2);
-      expect(r.notes.length).toBeLessThanOrEqual(3);
-      for (const n of r.notes) {
-        expect(n.source.length).toBeGreaterThan(8);
-        expect(n.url).toMatch(/^https:\/\//);
+    for (const [, rounds] of sets) {
+      for (const r of rounds) {
+        expect(r.notes.length).toBeGreaterThanOrEqual(2);
+        expect(r.notes.length).toBeLessThanOrEqual(3);
+        for (const n of r.notes) {
+          expect(n.source.length).toBeGreaterThan(8);
+          expect(n.url).toMatch(/^https:\/\//);
+        }
       }
     }
   });
 
-  it("writes every note to site-copy's rules", () => {
-    const notes = data.rounds.flatMap((r) => r.notes.map((n) => n.text));
-    expect(notes.filter((t) => /[\u2014\u2013;]/.test(t))).toEqual([]);
-    expect(notes.filter((t) => STOCK_OPENER.test(t) || BANNED.test(t))).toEqual(
-      [],
-    );
-    expect(notes.filter((t) => /!|\.\.\.|\u2026/.test(t))).toEqual([]);
-    expect(notes.filter((t) => !/^[A-Z]/.test(t) || !/\.$/.test(t))).toEqual(
-      [],
-    );
-    expect(notes.filter((t) => t.split(/\s+/).length > 30)).toEqual([]);
+  it("writes every note to site-copy's rules, in US units", () => {
+    for (const [, rounds] of sets) {
+      const notes = rounds.flatMap((r) => r.notes.map((n) => n.text));
+      const labels = rounds.flatMap((r) => r.clues.map((c) => c.label));
+      expect(notes.filter((t) => /[\u2014\u2013;]/.test(t))).toEqual([]);
+      expect(
+        notes.filter((t) => STOCK_OPENER.test(t) || BANNED.test(t)),
+      ).toEqual([]);
+      expect(notes.filter((t) => /!|\.\.\.|\u2026/.test(t))).toEqual([]);
+      expect(notes.filter((t) => !/^[A-Z]/.test(t) || !/\.$/.test(t))).toEqual(
+        [],
+      );
+      expect(notes.filter((t) => t.split(/\s+/).length > 30)).toEqual([]);
+      expect([...notes, ...labels].filter((t) => METRIC.test(t))).toEqual([]);
+    }
   });
 
-  it("has every picture it names, from NASA only", () => {
+  it("shows no metric unit anywhere on the page", () => {
+    const astro = readFileSync(
+      join(process.cwd(), "src/components/hobbies/EarthDay.astro"),
+      "utf8",
+    );
+    const markup = astro.split("<style")[0].split("---").slice(2).join("---");
+    const text = markup
+      .replace(/<script[\s\S]*?<\/script>/g, "")
+      .replace(/<[^>]*>/g, " ");
+    expect(text.match(METRIC)).toBeNull();
+    // Every string literal the page script can put on screen.
+    for (const file of ["earth-day.ts", "earth-day-rules.ts"]) {
+      const ts = readFileSync(
+        join(process.cwd(), "src/lib/hobbies", file),
+        "utf8",
+      )
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/\/\/.*$/gm, "");
+      const strings = ts.match(/"[^"\n]*"|`[^`]*`/g) ?? [];
+      expect(strings.filter((t) => METRIC.test(t))).toEqual([]);
+    }
+  });
+
+  it("has every daily picture it names, from NASA only", () => {
     expect(data.credit).toBe("NASA EOSDIS GIBS / Worldview");
     expect(data.layer).toBe("VIIRS_NOAA20_CorrectedReflectance_TrueColor");
-    const P = paths(data.version);
+    const P = paths(dailyBase(data.version));
     const files: string[] = [];
     for (const r of data.rounds) {
-      for (const z of ["l", "s"] as const) {
-        files.push(P.day(r.date, z));
-        r.clues.forEach((_, i) => files.push(P.clue(r.date, i + 1, z)));
-      }
+      files.push(P.day(r.date));
+      r.clues.forEach((_, i) => files.push(P.clue(r.date, i + 1)));
       expect(data.frames[r.date.slice(0, 4)]?.length).toBeGreaterThan(40);
     }
     for (const year of Object.values(data.frames))
@@ -225,8 +379,26 @@ describe("the built rounds", () => {
     ).toEqual([]);
   });
 
-  it("keeps the How to play pictures off the rounds' years", () => {
-    const years = new Set(data.rounds.map((r) => r.date.slice(0, 4)));
+  // The More pictures live outside the repo until they're uploaded; this
+  // checks the builder's folder wherever it has been built.
+  const out = join(homedir(), ".cache/puzzles/earth-day/out", MORE_VERSION);
+  it.skipIf(!existsSync(out))("has every More picture it names", () => {
+    const P = paths(out);
+    const files: string[] = [];
+    for (const r of pool.rounds) {
+      files.push(P.day(r.date));
+      r.clues.forEach((_, i) => files.push(P.clue(r.date, i + 1)));
+      expect(pool.frames[r.date.slice(0, 4)]?.length).toBeGreaterThan(40);
+    }
+    for (const year of Object.values(pool.frames))
+      for (const f of year) files.push(P.frame(f, "l"), P.frame(f, "s"));
+    expect(files.filter((f) => !existsSync(f))).toEqual([]);
+  });
+
+  it("keeps the How to play pictures off every round's year", () => {
+    const years = new Set(
+      [...data.rounds, ...pool.rounds].map((r) => r.date.slice(0, 4)),
+    );
     expect(data.howto.filter((h) => years.has(h.slice(0, 4)))).toEqual([]);
   });
 });

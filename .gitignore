@@ -55,6 +55,11 @@ __pycache__/
 # The model file (public/birding/face_landmarker.task) IS committed.
 public/birding/wasm/
 
+# One day on Earth's More days pictures on the dev server: a link to the
+# builder's output (~/.cache/puzzles/earth-day/out), which production
+# serves from the Blob container instead.
+public/earth-day-more
+
 # Throwaway concept mocks + their prep scripts (never deployed).
 mocks/
 scripts-local/

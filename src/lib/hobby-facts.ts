@@ -30,7 +30,7 @@ export function hobbyFacts(entry: Hobby): string | undefined {
     case "pixel-hike":
       return "Ends in a postcard";
     case "earth-day":
-      return "New day every day · NASA pictures";
+      return "New day every day · 10 more a day";
     case "out-of-place":
       return "New set every day · 5 hands";
     case "how-high":
