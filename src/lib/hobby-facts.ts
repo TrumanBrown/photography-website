@@ -29,6 +29,8 @@ export function hobbyFacts(entry: Hobby): string | undefined {
       return `${HERP_SPECIES.length} species to spot`;
     case "pixel-hike":
       return "Ends in a postcard";
+    case "earth-day":
+      return "New day every day · NASA pictures";
   }
   if (dayList) return "New list every day · 10 more a day";
   return undefined;

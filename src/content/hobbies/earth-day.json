@@ -1,0 +1,9 @@
+{
+  "title": "One day on Earth",
+  "summary": "The whole Earth as one NASA satellite saw it on one day. Guess the date.",
+  "intro": "The whole Earth as one NASA satellite saw it on one day. Guess the date.",
+  "plateNote": "Interim plate",
+  "order": 4,
+  "kind": "puzzle",
+  "interactive": "earth-day"
+}

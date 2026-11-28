@@ -1,0 +1,288 @@
+/**
+ * One day on Earth's rules, as pure functions the page (./earth-day) plays
+ * and the tests check: the year dial's calendar, how far a guess is from the
+ * day, the score and its tier, which of the year's weekly pictures the scrub
+ * shows, where each picture lives, saved progress and the share text.
+ *
+ * The dial is a 365-day year with no year on it, so a date is a day of the
+ * year, 0 for January 1 to 364 for December 31, and February 29 counts as
+ * February 28. A guess is measured the short way round, so December 30 is
+ * three days from January 2.
+ */
+import { TIER_SQUARE } from "./pixel-game";
+import { shareText as dailyShare } from "./puzzle-daily";
+import type { Tier } from "./day-list-reveal";
+
+export const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+] as const;
+export const SHORT = MONTHS.map((m) => m.slice(0, 3));
+const LEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+export const CUM = LEN.reduce<number[]>(
+  (out, _, i) => [...out, i ? out[i - 1] + LEN[i - 1] : 0],
+  [],
+);
+export const YEAR = 365;
+export const monthLength = (m: number): number => LEN[m];
+
+export const wrap = (i: number): number => ((i % YEAR) + YEAR) % YEAR;
+
+/** The dial's day for "YYYY-MM-DD" (or "MM-DD" at the end of one). */
+export function dayIndex(iso: string): number {
+  const m = Number(iso.slice(-5, -3)) - 1;
+  const d = Number(iso.slice(-2));
+  return CUM[m] + Math.min(d, LEN[m]) - 1;
+}
+
+/** Month (0 to 11) and day of the month for a dial day. */
+export function monthDay(i: number): { m: number; d: number } {
+  const w = wrap(Math.round(i));
+  let m = 11;
+  while (CUM[m] > w) m--;
+  return { m, d: w - CUM[m] + 1 };
+}
+
+/** "Sep 19". */
+export function shortDay(i: number): string {
+  const { m, d } = monthDay(i);
+  return `${SHORT[m]} ${d}`;
+}
+
+/** "September 19". */
+export function longDay(i: number): string {
+  const { m, d } = monthDay(i);
+  return `${MONTHS[m]} ${d}`;
+}
+
+/**
+ * The guess `g` as days from the answer `t`, the short way round the year:
+ * positive when the guess is later, so `g = t + offset`.
+ */
+export function offsetDays(g: number, t: number): number {
+  const s = wrap(g - t);
+  return s > YEAR / 2 ? s - YEAR : s;
+}
+
+/** The days a guess moves for a key: Shift jumps a week. */
+export function keyStep(
+  key: string,
+  shift: boolean,
+  from: number | null,
+): number | null {
+  const g = from ?? 0;
+  const step = shift ? 7 : 1;
+  switch (key) {
+    case "ArrowRight":
+    case "ArrowUp":
+      return from === null ? 0 : wrap(g + step);
+    case "ArrowLeft":
+    case "ArrowDown":
+      return from === null ? YEAR - 1 : wrap(g - step);
+    case "PageUp": {
+      const { m, d } = monthDay(g);
+      const n = (m + 1) % 12;
+      return CUM[n] + Math.min(d, LEN[n]) - 1;
+    }
+    case "PageDown": {
+      const { m, d } = monthDay(g);
+      const n = (m + 11) % 12;
+      return CUM[n] + Math.min(d, LEN[n]) - 1;
+    }
+    case "Home":
+      return 0;
+    case "End":
+      return YEAR - 1;
+    default:
+      return null;
+  }
+}
+
+/* ------------------------------------------------------------- scoring */
+
+/** The most a round can score after 0, 1, 2 or 3 close-ups. */
+export const CAPS = [5000, 4400, 3800, 3200] as const;
+/** What each close-up costs. */
+export const COST = 600;
+
+/** The verdict for each tier, the widest miss first. */
+export const VERDICTS = [
+  "Wrong side of the year",
+  "Not quite",
+  "Right season",
+  "Near enough",
+  "Spot on",
+] as const;
+
+/** The tier for a guess `days` off: within 3, 14, 45 and 90 days. */
+export function tierFor(days: number): Tier {
+  return days <= 3 ? 4 : days <= 14 ? 3 : days <= 45 ? 2 : days <= 90 ? 1 : 0;
+}
+
+/** The share of the most you could score that a guess `days` off keeps. */
+export function percentFor(days: number): number {
+  return days <= 1 ? 100 : Math.round(100 * Math.exp(-(days - 1) / 40));
+}
+
+export interface Result {
+  /** The guess and the answer, as dial days. */
+  g: number;
+  t: number;
+  /** Days off, the short way round. */
+  days: number;
+  tier: Tier;
+  pct: number;
+  /** Close-ups bought. */
+  used: number;
+  cap: number;
+  score: number;
+}
+
+export function scoreGuess(g: number, t: number, used: number): Result {
+  const days = Math.abs(offsetDays(g, t));
+  const u = Math.max(0, Math.min(3, Math.round(used)));
+  const cap = CAPS[u];
+  const pct = percentFor(days);
+  return {
+    g,
+    t,
+    days,
+    tier: tierFor(days),
+    pct,
+    used: u,
+    cap,
+    score: Math.round((cap * pct) / 100 / 10) * 10,
+  };
+}
+
+export const daysOff = (days: number): string =>
+  days === 0 ? "The very day" : days === 1 ? "1 day off" : `${days} days off`;
+
+/* ------------------------------------------------------------- the data */
+
+export interface Clue {
+  label: string;
+  view?: "poles";
+  /** South, west, north, east. */
+  box?: [number, number, number, number];
+}
+
+export interface Note {
+  text: string;
+  source: string;
+  url: string;
+}
+
+export interface Round {
+  date: string;
+  clues: Clue[];
+  notes: Note[];
+}
+
+export interface EarthData {
+  built: string;
+  version: string;
+  epoch: string;
+  layer: string;
+  credit: string;
+  /** Each year's weekly pictures, by the day each was taken. */
+  frames: Record<string, string[]>;
+  howto: string[];
+  rounds: Round[];
+}
+
+export type Size = "l" | "s";
+
+/** Where each picture lives, as the builder writes them. */
+export const paths = (version: string) => ({
+  day: (date: string, size: Size) =>
+    `/earth-day/${version}/day/${date}-${size}.webp`,
+  clue: (date: string, n: number, size: Size) =>
+    `/earth-day/${version}/day/${date}-c${n}-${size}.webp`,
+  frame: (date: string, size: Size) =>
+    `/earth-day/${version}/frames/${date}-${size}.webp`,
+  howto: (date: string) => `/earth-day/${version}/howto/${date}.webp`,
+});
+
+/**
+ * The weekly picture of the answer's year nearest dial day `i`, the short
+ * way round, so the scrub plays the same year whichever way it turns.
+ */
+export function frameFor(frames: string[], i: number): string | null {
+  let best: string | null = null;
+  let gap = Infinity;
+  for (const f of frames) {
+    const d = Math.abs(offsetDays(dayIndex(f), i));
+    if (d < gap) {
+      gap = d;
+      best = f;
+    }
+  }
+  return best;
+}
+
+/* -------------------------------------------------------------- saving */
+
+export interface Saved {
+  /** Close-ups bought, 0 to 3. */
+  used: number;
+  /** The dial day set, if any. */
+  guess: number | null;
+  /** Locked in. */
+  done: boolean;
+}
+
+/** Saved progress in the shape `readDay` hands over, or null if it's not. */
+export function checkSaved(s: Record<string, unknown>): Saved | null {
+  const used = s.used;
+  const guess = s.guess;
+  if (!Number.isInteger(used) || (used as number) < 0 || (used as number) > 3)
+    return null;
+  if (
+    guess !== null &&
+    (!Number.isInteger(guess) ||
+      (guess as number) < 0 ||
+      (guess as number) >= YEAR)
+  )
+    return null;
+  const done = s.done === true;
+  if (done && guess === null) return null;
+  return { used: used as number, guess: guess as number | null, done };
+}
+
+/* -------------------------------------------------------------- sharing */
+
+/**
+ * "One day on Earth 3, November 30", the globe and a magnifier for each
+ * close-up bought, the tier's square with the days off and the score, then
+ * where to play.
+ */
+export function shareResult(
+  list: number,
+  date: Date,
+  r: Result,
+  url: string,
+): string {
+  let looks = "";
+  for (let i = 0; i < 3; i++) looks += i < r.used ? "\u{1F50D}" : "\u2B1C";
+  return dailyShare(
+    "One day on Earth",
+    list,
+    date,
+    [
+      `\u{1F30D}${looks}`,
+      `${TIER_SQUARE[r.tier]} ${daysOff(r.days).toLowerCase()} \u00b7 ${r.used}/3 close-ups \u00b7 ${r.score.toLocaleString("en-US")}`,
+    ],
+    url,
+  );
+}

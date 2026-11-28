@@ -1,0 +1,591 @@
+{
+  "built": "2026-11-28",
+  "version": "v1",
+  "epoch": "2026-11-28",
+  "layer": "VIIRS_NOAA20_CorrectedReflectance_TrueColor",
+  "credit": "NASA EOSDIS GIBS / Worldview",
+  "frames": {
+    "2023": [
+      "2023-01-01",
+      "2023-01-08",
+      "2023-01-15",
+      "2023-01-22",
+      "2023-01-29",
+      "2023-02-05",
+      "2023-02-12",
+      "2023-02-19",
+      "2023-02-26",
+      "2023-03-05",
+      "2023-03-12",
+      "2023-03-19",
+      "2023-03-26",
+      "2023-04-02",
+      "2023-04-09",
+      "2023-04-16",
+      "2023-04-23",
+      "2023-04-30",
+      "2023-05-07",
+      "2023-05-14",
+      "2023-05-21",
+      "2023-05-28",
+      "2023-06-04",
+      "2023-06-11",
+      "2023-06-18",
+      "2023-06-25",
+      "2023-07-02",
+      "2023-07-09",
+      "2023-07-16",
+      "2023-07-23",
+      "2023-07-30",
+      "2023-08-06",
+      "2023-08-13",
+      "2023-08-20",
+      "2023-08-27",
+      "2023-09-03",
+      "2023-09-10",
+      "2023-09-17",
+      "2023-09-24",
+      "2023-10-02",
+      "2023-10-16",
+      "2023-10-23",
+      "2023-10-30",
+      "2023-11-05",
+      "2023-11-12",
+      "2023-11-19",
+      "2023-11-26",
+      "2023-12-03",
+      "2023-12-10",
+      "2023-12-17",
+      "2023-12-24",
+      "2023-12-30"
+    ],
+    "2024": [
+      "2024-01-01",
+      "2024-01-08",
+      "2024-01-15",
+      "2024-01-22",
+      "2024-01-29",
+      "2024-02-06",
+      "2024-02-12",
+      "2024-02-19",
+      "2024-02-26",
+      "2024-03-04",
+      "2024-03-11",
+      "2024-03-18",
+      "2024-03-25",
+      "2024-04-01",
+      "2024-04-09",
+      "2024-04-15",
+      "2024-04-22",
+      "2024-04-29",
+      "2024-05-06",
+      "2024-05-13",
+      "2024-05-20",
+      "2024-05-27",
+      "2024-06-03",
+      "2024-06-10",
+      "2024-06-17",
+      "2024-06-24",
+      "2024-07-01",
+      "2024-07-08",
+      "2024-07-15",
+      "2024-07-22",
+      "2024-07-29",
+      "2024-08-05",
+      "2024-08-12",
+      "2024-08-19",
+      "2024-08-26",
+      "2024-09-02",
+      "2024-09-09",
+      "2024-09-16",
+      "2024-09-23",
+      "2024-09-30",
+      "2024-10-07",
+      "2024-10-14",
+      "2024-10-21",
+      "2024-10-28",
+      "2024-11-04",
+      "2024-11-11",
+      "2024-11-18",
+      "2024-11-25",
+      "2024-12-02",
+      "2024-12-09",
+      "2024-12-16",
+      "2024-12-23",
+      "2024-12-31"
+    ]
+  },
+  "howto": ["2022-03-20", "2022-06-21", "2022-09-23", "2022-12-21"],
+  "rounds": [
+    {
+      "date": "2023-09-19",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "North America",
+          "box": [25, -140, 65, -60]
+        },
+        {
+          "label": "The Sahel",
+          "box": [-2, -20, 30, 44]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Arctic sea ice was at its smallest of 2023 that day, 4.23 million km².",
+          "source": "NSIDC, Arctic sea ice minimum at sixth lowest extent on record, September 25, 2023",
+          "url": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-minimum-sixth-lowest-extent-record"
+        },
+        {
+          "text": "Black round both poles, far more in the south. The September equinox was four days later.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        },
+        {
+          "text": "The Sahel was still green. Most of its rain falls between June and September.",
+          "source": "Nicholson, Fink and Funk, Rainfall trends in the African Sahel, 2018",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6617823/"
+        }
+      ]
+    },
+    {
+      "date": "2024-01-15",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "Asia",
+          "box": [20, 40, 70, 140]
+        },
+        {
+          "label": "North India",
+          "box": [18, 62, 38, 102]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The white band along the plains of north India and Pakistan is fog. It came and went there from December 24 to January 18 that winter.",
+          "source": "NASA Earth Observatory, Fog Blankets the Indo-Gangetic Plain, January 2024",
+          "url": "https://science.nasa.gov/earth/earth-observatory/fog-blankets-the-indo-gangetic-plain-152337/"
+        },
+        {
+          "text": "The December solstice was 24 days before, and the Arctic was still black down to about 60° N.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        }
+      ]
+    },
+    {
+      "date": "2024-07-01",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "North America",
+          "box": [25, -140, 65, -60]
+        },
+        {
+          "label": "The Caribbean",
+          "box": [5, -90, 30, -40]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The spiral over the Windward Islands is Hurricane Beryl. It hit Carriacou in Grenada that morning as a category 4.",
+          "source": "NHC Tropical Cyclone Report, Hurricane Beryl (AL022024)",
+          "url": "https://www.nhc.noaa.gov/data/tcr/AL022024_Beryl.pdf"
+        },
+        {
+          "text": "That night Beryl became the earliest category 5 Atlantic hurricane on record.",
+          "source": "NHC Tropical Cyclone Report, Hurricane Beryl (AL022024)",
+          "url": "https://www.nhc.noaa.gov/data/tcr/AL022024_Beryl.pdf"
+        },
+        {
+          "text": "The June solstice was 11 days before, so the Arctic was lit all round and Antarctica dark.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-03-22",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "Asia",
+          "box": [20, 40, 70, 140]
+        },
+        {
+          "label": "Northeast China",
+          "box": [30, 100, 55, 150]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The brown swirl over northeast China is dust, blowing round Harbin, Changchun and Shenyang.",
+          "source": "NASA Earth Observatory, A Dusty Day in Northeastern China",
+          "url": "https://science.nasa.gov/earth/earth-observatory/a-dusty-day-in-northeastern-china-151131/"
+        },
+        {
+          "text": "Black round both poles, a little more in the south. The March equinox was two days before.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        }
+      ]
+    },
+    {
+      "date": "2024-10-09",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "North America",
+          "box": [25, -140, 65, -60]
+        },
+        {
+          "label": "Gulf of Mexico",
+          "box": [15, -100, 35, -60]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The storm in the Gulf of Mexico is Hurricane Milton. It came ashore on Siesta Key, Florida, that evening as a category 3.",
+          "source": "NHC Tropical Cyclone Report, Hurricane Milton (AL142024)",
+          "url": "https://www.nhc.noaa.gov/data/tcr/AL142024_Milton.pdf"
+        },
+        {
+          "text": "The September equinox was 17 days before, and the black round the North Pole had already grown past the South's.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-05-14",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "Asia",
+          "box": [20, 40, 70, 140]
+        },
+        {
+          "label": "Bay of Bengal",
+          "box": [5, 75, 30, 125]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The storm at the top of the Bay of Bengal is Cyclone Mocha, coming ashore near Sittwe in Myanmar that afternoon.",
+          "source": "India Meteorological Department, press release, May 18, 2023",
+          "url": "https://internal.imd.gov.in/press_release/20230518_pr_2328.pdf"
+        },
+        {
+          "text": "The monsoon hadn't reached India yet. It got to Kerala on June 8 that year.",
+          "source": "India Meteorological Department, end of season report, October 1, 2023",
+          "url": "https://internal.imd.gov.in/press_release/20231001_pr_2555.pdf"
+        },
+        {
+          "text": "The Arctic was lit all round and Antarctica black up to about 58° S. The June solstice was 38 days later.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        }
+      ]
+    },
+    {
+      "date": "2024-12-21",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "Asia",
+          "box": [20, 40, 70, 140]
+        },
+        {
+          "label": "The Sahel",
+          "box": [-2, -20, 30, 44]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The December solstice was that day. The Arctic was black down to about 57° N and Antarctica lit all round.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        },
+        {
+          "text": "The Sahel had gone brown. Most of its rain falls between June and September.",
+          "source": "Nicholson, Fink and Funk, Rainfall trends in the African Sahel, 2018",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6617823/"
+        }
+      ]
+    },
+    {
+      "date": "2023-06-07",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "North America",
+          "box": [25, -140, 65, -60]
+        },
+        {
+          "label": "New York and Quebec",
+          "box": [30, -95, 55, -45]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The grey haze over the northeastern US is smoke from fires in Quebec, under which New York's sky turned orange.",
+          "source": "NASA Earth Observatory, Smoke Smothers the Northeast; NASA GMAO, Exceptional Wildfire Smoke Across Canada Inundates the Northeastern United States",
+          "url": "https://science.nasa.gov/earth/earth-observatory/smoke-smothers-the-northeast-151433/"
+        },
+        {
+          "text": "Hudson Bay was still mostly frozen. Its ice usually melts away between June and August.",
+          "source": "NASA Earth Observatory, Surviving Summer in Hudson Bay; AMSR2 sea ice concentration on NASA GIBS that day",
+          "url": "https://science.nasa.gov/earth/earth-observatory/surviving-summer-in-hudson-bay-151571/"
+        },
+        {
+          "text": "The June solstice was two weeks later, so the Arctic was lit all round.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        }
+      ]
+    },
+    {
+      "date": "2024-03-14",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "North America",
+          "box": [25, -140, 65, -60]
+        },
+        {
+          "label": "Hudson Bay",
+          "box": [48, -100, 68, -60]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Arctic sea ice was at its biggest of 2024 that day, 15.01 million km².",
+          "source": "NSIDC, Arctic sea ice reaches a below-average maximum, March 25, 2024",
+          "url": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-reaches-below-average-maximum"
+        },
+        {
+          "text": "Black round both poles, about the same at each. The March equinox was six days later.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        },
+        {
+          "text": "Hudson Bay was frozen over. Its ice usually melts away between June and August.",
+          "source": "NASA Earth Observatory, Surviving Summer in Hudson Bay; AMSR2 sea ice concentration on NASA GIBS that day",
+          "url": "https://science.nasa.gov/earth/earth-observatory/surviving-summer-in-hudson-bay-151571/"
+        }
+      ]
+    },
+    {
+      "date": "2024-11-19",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "North America",
+          "box": [25, -140, 65, -60]
+        },
+        {
+          "label": "The northeast Pacific",
+          "box": [30, -160, 60, -100]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The huge swirl off Washington is a bomb cyclone. Its pressure fell to 942 mb, on par with the lowest there in about 50 years.",
+          "source": "NASA Earth Observatory, Extratropical Cyclone Whips Over the Pacific Northwest; NWS Monterey Bay",
+          "url": "https://science.nasa.gov/earth/earth-observatory/extratropical-cyclone-whips-over-the-pacific-northwest-153605/"
+        },
+        {
+          "text": "Hudson Bay was still open water. It usually freezes over in late October or November.",
+          "source": "NASA Earth Observatory, Surviving Summer in Hudson Bay; AMSR2 sea ice concentration on NASA GIBS that day",
+          "url": "https://science.nasa.gov/earth/earth-observatory/surviving-summer-in-hudson-bay-151571/"
+        },
+        {
+          "text": "The December solstice was 32 days later, and the Arctic was already black down to about 60° N.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-02-21",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "Asia",
+          "box": [20, 40, 70, 140]
+        },
+        {
+          "label": "Sea of Okhotsk",
+          "box": [40, 130, 65, 180]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Antarctic sea ice was at its smallest of 2023 that day, 1.79 million km², the lowest on record.",
+          "source": "NSIDC, Antarctic sea ice settles on record low extent, again, February 27, 2023",
+          "url": "https://nsidc.org/sea-ice-today/analyses/antarctic-sea-ice-settles-record-low-extent-again"
+        },
+        {
+          "text": "Ice on the north of the Sea of Okhotsk. It forms from November and covers most of the sea by March.",
+          "source": "Cavalieri and Zukor, Sea Ice Variability in the Sea of Okhotsk from Passive Microwave Satellite Observations, NASA; AMSR2 sea ice concentration on NASA GIBS that day",
+          "url": "https://ntrs.nasa.gov/citations/20010023033"
+        },
+        {
+          "text": "The March equinox was 27 days later.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels)",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        }
+      ]
+    },
+    {
+      "date": "2024-08-15",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "North America",
+          "box": [25, -140, 65, -60]
+        },
+        {
+          "label": "The western Atlantic",
+          "box": [10, -85, 35, -35]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The spiral north of Hispaniola is Hurricane Ernesto, two days before it hit Bermuda.",
+          "source": "NHC Tropical Cyclone Report, Hurricane Ernesto (AL052024)",
+          "url": "https://www.nhc.noaa.gov/data/tcr/AL052024_Ernesto.pdf"
+        },
+        {
+          "text": "Most of Antarctica was black. The sun doesn't rise at the South Pole until the September equinox.",
+          "source": "NASA Earth Observatory, Spring Sunrise Over South Pole",
+          "url": "https://science.nasa.gov/earth/earth-observatory/spring-sunrise-over-south-pole-35400/"
+        }
+      ]
+    },
+    {
+      "date": "2024-04-24",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "Europe",
+          "box": [34, -20, 72, 56]
+        },
+        {
+          "label": "The Black Sea",
+          "box": [30, 10, 55, 60]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Dust from the Sahara over Ukraine. It blew out of Libya on April 22 and crossed Greece the next day.",
+          "source": "NASA Earthdata, Worldview image archive: Northern African Dust Blows into Europe",
+          "url": "https://www.earthdata.nasa.gov/news/worldview-image-archive/northern-african-dust-blows-europe"
+        },
+        {
+          "text": "The March equinox was five weeks before, and Antarctica was black up to about 63° S.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-11-02",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "Europe",
+          "box": [34, -20, 72, 56]
+        },
+        {
+          "label": "The Bay of Biscay",
+          "box": [35, -30, 60, 20]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The storm over the UK and France is Storm Ciarán, which swept across Spain, Portugal, the UK and France on November 1 and 2.",
+          "source": "NASA Earth Observatory, Flooding in Tuscany; NASA Earthdata, Storm Ciarán over Western Europe",
+          "url": "https://science.nasa.gov/earth/earth-observatory/flooding-in-tuscany-152051/"
+        },
+        {
+          "text": "The September equinox was six weeks before, and the black round the North Pole had grown past the South's.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        }
+      ]
+    },
+    {
+      "date": "2024-06-20",
+      "clues": [
+        {
+          "label": "Both poles",
+          "view": "poles"
+        },
+        {
+          "label": "Asia",
+          "box": [20, 40, 70, 140]
+        },
+        {
+          "label": "Hudson Bay",
+          "box": [48, -100, 68, -60]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The June solstice was that day. Antarctica was black up to about 54° S and the Arctic lit all round.",
+          "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100 (AstroPixels); the black measured on the picture",
+          "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
+        },
+        {
+          "text": "Ice still on Hudson Bay. It usually melts away between June and August.",
+          "source": "NASA Earth Observatory, Surviving Summer in Hudson Bay; AMSR2 sea ice concentration on NASA GIBS that day",
+          "url": "https://science.nasa.gov/earth/earth-observatory/surviving-summer-in-hudson-bay-151571/"
+        }
+      ]
+    }
+  ]
+}

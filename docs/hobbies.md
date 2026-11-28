@@ -505,6 +505,93 @@ The puzzles after Narrow nature share three files, so they look and behave like 
   new places). More rounds come from a pool kept apart from the daily set, so they never spoil a
   future day.
 
+### One day on Earth
+
+The whole Earth as NOAA-20's VIIRS camera saw it on one day, and you guess the date. It's at
+`/hobbies/earth-day/` (`order` 4). The pictures are NASA GIBS corrected reflectance in true colour,
+never relabelled or recoloured. Three close-ups cost 600 points each, always in this order: both
+poles side by side, a continent, then one telling place (a hurricane, a smoke pall, fog, sea ice).
+You turn a year dial to a date and lock it in. Truman on it (2026-11-28): "build one day on earth,
+but i think it will need some work later on", so this is a first version.
+
+**Files**
+
+- [src/components/hobbies/EarthDay.astro](../src/components/hobbies/EarthDay.astro): the markup
+  and a namespaced global style block (`ed-`). The root's states are `ed-phone`, `ed-side`,
+  `ed-short`, `ed-done` and `ed-carded`, never Narrow nature's `is-phone` and `is-done`, because
+  every hobby page loads DayList.astro's global styles and its `.dl.is-phone .dl-ui > *` rule
+  turned every panel `position: relative` in WebKit's first test.
+- [src/lib/hobbies/earth-day.ts](../src/lib/hobbies/earth-day.ts): the page. Layout, the view
+  (a canvas at 1.5, 2 or 3 CSS px a pixel, like the map), the close-ups, the dial, the answer and
+  the card.
+- [src/lib/hobbies/earth-day-rules.ts](../src/lib/hobbies/earth-day-rules.ts): the pure parts,
+  tested in `earth-day.test.ts`: the dial's calendar, scoring, tiers, which weekly picture the
+  scrub shows, where each picture lives, saved progress and the share text.
+- [scripts/earth-day-days.json](../scripts/earth-day-days.json): the rounds, in the order they
+  play, each with its three close-ups and two or three notes, every note with its source and a
+  link. [scripts/build-earth-day.mjs](../scripts/build-earth-day.mjs) (`npm run build:earth-day`)
+  reads it, fetches the pictures and writes
+  [src/lib/hobbies/earth-day.json](../src/lib/hobbies/earth-day.json) and
+  `public/earth-day/v1/`.
+
+**The pictures.** The builder asks GIBS's WMS for layer
+`VIIRS_NOAA20_CorrectedReflectance_TrueColor` (no key): the whole Earth and each box in
+EPSG:4326, the poles from the Arctic and Antarctic polar grids (EPSG:3413 and 3031), all at twice
+the size they ship and cut down with Lanczos. Each comes in two WebP sizes, 640 x 320 (`-l`, the
+view at up to 3 CSS px a pixel on a 2,560 px screen) and 320 x 160 (`-s`, a phone's view of about
+250). The page picks by the canvas's width, and a locked close-up's picture isn't requested until
+it's bought. Every year a round falls in gets one picture a week from January 1 (512 x 256 and
+320 x 160, a little lighter, since they flash past), shared by every round in that year. A week
+whose day has missing swaths between 50 S and 50 N takes the cleanest day within four, and a week
+with none clean is left out (October 8, 2023). The whole set is about 8.7 MB. Everything is
+same-origin, so no new CSP host, and nothing is fetched from NASA by the visitor. `/earth-day/*`
+is served immutable, so bump `VERSION` in the builder whenever a picture changes. NASA imagery has
+no copyright; the card's Sources footnote and How to play credit "NASA EOSDIS GIBS / Worldview".
+Every picture was looked at in contact sheets: the black round the poles is where the sun was too
+low when the satellite passed, and the pale stripes over the oceans are sunglint along each orbit.
+
+**The notes and their sources.** Each note is checked against NSIDC's announced minimums and
+maximums (5-day averages, as NSIDC reports them), Fred Espenak's solstice and equinox table,
+NHC Tropical Cyclone Reports, IMD press releases, NASA Earth Observatory, or NASA's AMSR2 sea ice
+layer on GIBS for that day (Hudson Bay and the Sea of Okhotsk). Where a note says how far the
+black reaches ("down to about 57° N"), that was measured on the picture: the median latitude
+where each column of the whole Earth stops being black. What's left out: Hurricane Otis
+(October 24, 2023 had a missing swath over the Indian Ocean), "worst air on record" for New York
+(only a mayor's briefing says so), and fog on December 21, 2024 (NASA's fog article is for the
+winter before).
+
+**Picking a round.** `dailyRound(dayNumber(), dayOf(epoch), rounds.length)` from
+[puzzle-daily.ts](../src/lib/hobbies/puzzle-daily.ts): list 1 on the launch day, one a day after
+it, and adding days to the end of `earth-day-days.json` never changes an earlier day. There's no
+More rounds pool yet; the card says "New day at midnight". Progress saves in `earth-day-v1`
+(close-ups bought, the dial, locked or not) for that day only.
+
+**Scoring.** The most you can score is 5,000, less 600 for each close-up. A guess keeps 100% at
+a day off or less and `exp(-(days - 1) / 40)` after that, measured the short way round the year,
+so December 30 is three days from January 2. Tiers are 3, 14, 45 and 90 days: Spot on, Near
+enough, Right season, Not quite, Wrong side of the year.
+
+**The answer.** `planForTier` paces it like Narrow nature's. The view goes back to the whole
+Earth at your date, then the needle swings to the day, crawling into its last days, while the
+globe plays the answer's year week by week (`frameFor`) and the hub counts the days. A close
+guess holds while the view and the dial darken round the answer, the day inks into the ring, the
+finder slams on, and the view and the dial flash in the tier's colour with ripples. Only then the
+date, the banner in the tier's colour where the title was, and the score counting up. Reduced
+motion, and a reload after the answer, show it all at once.
+
+**The layout.** `layout()` sizes everything from the screen. On a laptop the view is as big as the
+height allows (keeping 172 px under it for the card), with the dial beside it and Lock it in under
+the ring. On a phone the view runs the width, the close-ups sit under it, and the dial takes the
+rest, with the score and Lock it in in its hub; a short phone (iPhone SE, 375 x 548) puts them
+beside the dial instead so the ring stays big enough for a thumb. A phone on its side puts the
+dial in a column on the right. The ring has `touch-action: none` and pointer capture, so a drag
+never scrolls the page, and arrow keys move it a day (Shift a week, Page Up and Down a month).
+
+**Adding a day.** Add an entry to `scripts/earth-day-days.json` (both poles first, then two boxes
+twice as wide as tall), run `npm run build:earth-day`, look at the new pictures, then check each
+note and record its source. Run `npx vitest run src/lib/hobbies/earth-day.test.ts`. A day in a
+new year adds about 2.5 MB of weekly pictures.
+
 ## Reference implementation: Narrow nature (daily puzzle)
 
 A daily puzzle that asks you to read a community rather than a single organism. Six species were

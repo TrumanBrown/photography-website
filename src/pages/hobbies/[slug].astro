@@ -14,6 +14,7 @@ import INatObservations from "@/components/hobbies/INatObservations.astro";
 import INatHerpMap from "@/components/hobbies/INatHerpMap.astro";
 import TrailsWalked from "@/components/hobbies/TrailsWalked.astro";
 import DayList from "@/components/hobbies/DayList.astro";
+import EarthDay from "@/components/hobbies/EarthDay.astro";
 import Lightbox from "@/components/Lightbox.astro";
 import { hobbySlug } from "@/lib/hobbies";
 import { hobbyFacts } from "@/lib/hobby-facts";
@@ -74,6 +75,13 @@ const hasPlate = Object.keys(
     dayList && (
       <div class="toy" data-toy={slug}>
         <DayList title={title} heading={dayList.heading} />
+      </div>
+    )
+  }
+  {
+    interactive === "earth-day" && (
+      <div class="toy" data-toy={slug}>
+        <EarthDay title={title} />
       </div>
     )
   }

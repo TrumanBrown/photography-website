@@ -1,0 +1,1287 @@
+---
+/**
+ * One day on Earth, a daily puzzle: the whole planet as NOAA-20's VIIRS
+ * camera saw it on one day (NASA GIBS, true colour, never recoloured). What's
+ * the date? Close-ups cost points: both poles side by side, a continent, then
+ * one telling place. Turn the year dial to a date and lock it in; the needle
+ * swings to the real day while the globe plays that year's weeks between.
+ *
+ * It wears Narrow nature's pixel look (@/styles/pixel-game.css, the `.dl`
+ * root) with its own parts under `ed-`. Everything is placed by
+ * @/lib/hobbies/earth-day (layout), bound through [data-ed-*]. The pictures
+ * are same-origin WebP in public/earth-day/<version>/, made by
+ * scripts/build-earth-day.mjs.
+ */
+import "@/styles/pixel-game.css";
+
+interface Props {
+  title?: string;
+}
+const { title = "One day on Earth" } = Astro.props;
+---
+
+<div class="dl ed" data-earthday>
+  <div class="dl-ui">
+    <header class="dl-panel ed-title" data-ed-title>
+      <a class="dl-key dl-key-small dl-back ed-back" href="/hobbies/"
+        ><span aria-hidden="true">←</span>
+        <span class="ed-back-word">Things to try</span></a
+      >
+      <div class="ed-trow">
+        <h1 class="dl-px25">{title}</h1>
+        <button
+          type="button"
+          class="dl-key dl-key-small ed-howkey"
+          data-ed-how
+          aria-expanded="false"
+          aria-controls="ed-howto">How to play</button
+        >
+      </div>
+      <p class="dl-px25 ed-rules">
+        1 planet <i>·</i> 1 day <i>·</i> what's the date?
+      </p>
+      <p class="dl-px15 ed-meta" data-ed-meta></p>
+    </header>
+
+    <div class="dl-panel ed-score">
+      <span class="dl-px15 ed-up" data-ed-up>Up to</span>
+      <span class="dl-px25 ed-num" data-ed-worth>5,000</span>
+    </div>
+
+    <figure class="dl-panel ed-view" data-ed-view>
+      <div class="ed-canvas">
+        <canvas data-ed-globe role="img" aria-label="The whole Earth, one day"
+        ></canvas>
+      </div>
+      <figcaption class="dl-px15" data-ed-caption>
+        The whole Earth, one day
+      </figcaption>
+    </figure>
+
+    <div class="ed-tiles" role="group" aria-label="Close-ups" data-ed-tiles>
+    </div>
+
+    <div class="dl-panel ed-dial" data-ed-dialbox>
+      <div
+        class="ed-ring"
+        data-ed-ring
+        role="slider"
+        tabindex="0"
+        aria-label="Year dial. Drag the needle round to a date, or use the arrow keys, then press Enter to lock it in."
+        aria-valuemin="1"
+        aria-valuemax="365"
+        aria-valuenow="1"
+        aria-valuetext="No date yet"
+      >
+        <canvas data-ed-dial aria-hidden="true"></canvas>
+        <div class="ed-months" aria-hidden="true" data-ed-months></div>
+      </div>
+      <div class="ed-hub" data-ed-hub>
+        <span class="dl-px25 ed-read" data-ed-read>Pick a date</span>
+        <span class="dl-px15 ed-sub" data-ed-sub></span>
+      </div>
+      <button
+        type="button"
+        class="dl-key dl-key-amber ed-lock"
+        data-ed-lock
+        disabled>Lock it in</button
+      >
+    </div>
+
+    <section
+      class="dl-panel ed-card"
+      data-ed-card
+      hidden
+      aria-label="Your result"
+      tabindex="-1"
+    >
+      <dl class="ed-parts" data-ed-parts></dl>
+      <div class="ed-keys">
+        <button type="button" class="dl-key dl-key-amber" data-ed-copy
+          >Copy result</button
+        >
+        <p class="dl-px15 ed-next">New day at midnight</p>
+      </div>
+      <div class="ed-notes">
+        <p class="dl-px25 ed-when" data-ed-when></p>
+        <div class="ed-notes-head">
+          <h2 class="dl-px15">What gave it away</h2>
+          <details class="ed-credit">
+            <summary class="dl-px15">Sources</summary>
+            <div class="ed-credit-in" data-ed-credit></div>
+          </details>
+        </div>
+        <ol data-ed-notes></ol>
+      </div>
+    </section>
+  </div>
+  <div class="ed-pops" aria-hidden="true" data-ed-pops></div>
+
+  <div class="ed-sheet" id="ed-howto" data-ed-sheet hidden>
+    <div
+      class="dl-panel ed-sheet-in"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ed-howto-h"
+    >
+      <h2 class="dl-px25" id="ed-howto-h">How to play</h2>
+      <ol class="ed-how">
+        <li>
+          <span class="ed-how-art ed-how-globe" aria-hidden="true"
+            ><canvas data-ed-how-globe width="128" height="64"></canvas><i
+              class="dl-px15"
+              data-ed-how-month>Mar</i
+            ></span
+          >
+          <b class="dl-px15">The poles keep time</b>
+        </li>
+        <li>
+          <span class="ed-how-art ed-how-clue" aria-hidden="true"
+            ><i class="ed-hc-back"></i><i class="ed-hc-face" data-ed-how-face
+            ></i><i class="ed-hc-pop dl-px25">−600</i></span
+          >
+          <b class="dl-px15">Close-ups cost points</b>
+        </li>
+        <li>
+          <span class="ed-how-art ed-how-dial" aria-hidden="true"
+            ><canvas data-ed-how-dial width="48" height="48"></canvas></span
+          >
+          <b class="dl-px15">Turn the dial</b>
+        </li>
+      </ol>
+      <p class="ed-how-note">
+        Black round a pole is where the sun didn't reach when the satellite
+        passed. It's biggest at a solstice and about even at both ends near an
+        equinox. Snow, sea ice, storms and the green of the Sahel tell spring
+        from autumn. Each close-up is the same day and lowers the most you can
+        score. Drag the needle or use the arrow keys, then lock it in. Everyone
+        gets the same day.
+      </p>
+      <p class="ed-how-credit dl-px15" data-ed-how-credit></p>
+      <button type="button" class="dl-key dl-key-amber" data-ed-close
+        >Back to the planet</button
+      >
+    </div>
+  </div>
+  <p class="dl-sr" aria-live="polite" data-ed-announce></p>
+</div>
+
+<script>
+  import { initEarthDay } from "@/lib/hobbies/earth-day";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-earthday]")
+    .forEach((el) => initEarthDay(el));
+</script>
+
+<style is:global>
+  /* One day on Earth's own parts, under .ed beside the shared .dl look.
+     Positions come from layout() in earth-day.ts; this is the look. The
+     root's states are ed-phone, ed-done and so on, never Narrow nature's
+     is-phone and is-done: every hobby page loads DayList.astro's global
+     styles too, and its .dl.is-phone rules would land here. */
+  .ed {
+    touch-action: manipulation;
+  }
+  .ed .dl-ui > * {
+    position: absolute;
+  }
+
+  /* ---------- Title and score ---------- */
+
+  .ed-title {
+    display: grid;
+    justify-items: start;
+    padding: 10px 16px 12px;
+  }
+  .ed-trow {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 10px;
+  }
+  .ed-title h1 {
+    margin: 0;
+    font-size: 50px;
+    font-weight: 400;
+    line-height: 0.8;
+    white-space: nowrap;
+    color: var(--snow);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+  .ed-rules {
+    margin: 9px 0 0 2px;
+    font-size: 21px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--snow);
+  }
+  .ed-rules i {
+    font-style: normal;
+    color: var(--amber);
+    padding: 0 2px;
+  }
+  .ed-meta {
+    margin: 8px 0 0 2px;
+    font-size: 19px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--dim);
+  }
+  .dl.ed-done .ed-title {
+    visibility: hidden;
+  }
+
+  .ed-score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    padding: 10px 16px 12px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .ed-score:not(.in-hub) .ed-up {
+    padding-top: 10px;
+  }
+  .dl.ed-carded .ed-score:not(.in-hub),
+  .dl.ed-carded .ed-tiles {
+    visibility: hidden;
+  }
+  .ed-up {
+    font-size: 20px;
+    color: var(--dim);
+  }
+  .ed-num {
+    display: inline-block;
+    font-size: 60px;
+    line-height: 0.8;
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+
+  /* ---------- The view: the planet, or a close-up ---------- */
+
+  .ed-view {
+    margin: 0;
+    padding: 9px 9px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .ed-canvas {
+    position: relative;
+    background: #000;
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  .ed-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .ed-view figcaption {
+    align-self: stretch;
+    height: 28px;
+    padding: 0 2px;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- Close-up tiles ---------- */
+
+  .ed-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  .ed-tile {
+    appearance: none;
+    border: 0;
+    margin: 0;
+    font: inherit;
+    color: var(--snow);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 5px 5px 0;
+    background: var(--slate);
+    cursor: pointer;
+    text-align: left;
+    box-shadow:
+      inset 0 0 0 3px var(--rim),
+      0 0 0 3px var(--drop),
+      4px 4px 0 3px var(--drop);
+    transition:
+      transform 60ms var(--ease-out),
+      box-shadow 60ms var(--ease-out);
+  }
+  .ed-tile-pic {
+    position: relative;
+    display: block;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    background: #000;
+  }
+  .ed-tile-pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .ed-tile-name {
+    display: block;
+    height: 24px;
+    padding: 0 2px;
+    font-size: 20px;
+    line-height: 24px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ed-tile-back {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-content: center;
+    justify-items: center;
+    gap: 2px;
+    background: repeating-conic-gradient(var(--rim) 0 25%, var(--slate) 0 50%) 0
+      0 / 8px 8px;
+  }
+  .ed-tile.is-next .ed-tile-back,
+  .ed-tile.is-locked .ed-tile-back {
+    display: grid;
+  }
+  .ed-tile.is-next .ed-tile-pic img,
+  .ed-tile.is-locked .ed-tile-pic img {
+    visibility: hidden;
+  }
+  .ed-tile-ask,
+  .ed-tile-price {
+    padding: 1px 7px 3px;
+    background: var(--slate);
+    line-height: 1;
+  }
+  .ed-tile-ask {
+    font-size: 18px;
+    color: var(--snow);
+  }
+  .ed-tile-price {
+    font-size: 28px;
+    color: var(--amber);
+  }
+  .ed-tile.is-next {
+    background: var(--amber);
+    color: var(--slate);
+    box-shadow:
+      inset 0 3px 0 var(--amber-hi),
+      inset 0 -3px 0 var(--amber-lo),
+      0 0 0 3px var(--drop),
+      4px 4px 0 3px var(--drop);
+  }
+  html.dark .ed-tile.is-next {
+    color: #071230;
+  }
+  .ed-tile.is-next .ed-tile-back {
+    background: repeating-conic-gradient(
+        var(--amber-lo) 0 25%,
+        var(--amber) 0 50%
+      )
+      0 0 / 8px 8px;
+  }
+  .ed-tile.is-locked {
+    cursor: default;
+    color: var(--dim);
+  }
+  .ed-tile.is-locked .ed-tile-ask {
+    display: none;
+  }
+  .ed-tile.is-locked .ed-tile-price {
+    color: var(--dim);
+  }
+  .ed-tile[aria-pressed="true"] {
+    box-shadow:
+      inset 0 0 0 3px var(--amber),
+      0 0 0 3px var(--drop),
+      4px 4px 0 3px var(--drop);
+  }
+  .ed-tile[aria-pressed="true"] .ed-tile-name {
+    color: var(--amber);
+  }
+  .ed-tile.is-down,
+  .ed-tile:not(:disabled):active {
+    transform: translate(3px, 3px);
+    box-shadow:
+      inset 0 0 0 3px var(--rim),
+      0 0 0 3px var(--drop),
+      1px 1px 0 3px var(--drop);
+  }
+  .ed-tile.is-next.is-down,
+  .ed-tile.is-next:active {
+    box-shadow:
+      inset 0 3px 0 var(--amber-lo),
+      inset 0 -3px 0 var(--amber-hi),
+      0 0 0 3px var(--drop),
+      1px 1px 0 3px var(--drop);
+  }
+  .ed-tile:disabled:not(.is-locked) {
+    cursor: default;
+  }
+  .ed-tile:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 5px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ed-tile.is-open:not(:disabled):hover .ed-tile-name {
+      color: var(--amber-hi);
+    }
+  }
+
+  /* ---------- The year dial ---------- */
+
+  .ed-dial {
+    padding: 0;
+    z-index: 2;
+  }
+  .ed-ring {
+    position: absolute;
+    touch-action: none;
+    cursor: grab;
+    outline: none;
+  }
+  .ed-dial.is-grab .ed-ring {
+    cursor: grabbing;
+  }
+  .dl.ed-done .ed-ring {
+    cursor: default;
+  }
+  .ed-ring canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .ed-ring:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 3px solid var(--amber);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ed-months {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .ed-months span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    line-height: 1;
+    color: var(--snow);
+    text-shadow: 1px 1px 0 var(--drop);
+  }
+  .ed-months span.is-hot {
+    color: #122a5b;
+    text-shadow: none;
+  }
+  .ed-hub {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    pointer-events: none;
+  }
+  .ed-hub > .dl-key {
+    pointer-events: auto;
+  }
+  .ed-read {
+    display: block;
+    font-size: 30px;
+    line-height: 0.9;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .ed-read.is-set,
+  .ed-read.is-tape,
+  .ed-read[data-tier] {
+    font-size: 50px;
+    color: var(--snow);
+  }
+  .ed-read[data-tier] {
+    color: var(--tier);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+  .ed-sub {
+    display: block;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .ed-sub:empty {
+    display: none;
+  }
+  .ed-dial > .ed-lock {
+    position: absolute;
+  }
+  .ed-lock {
+    height: 52px;
+    padding: 0 24px 3px;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: 32px;
+    white-space: nowrap;
+  }
+  .ed-lock:disabled {
+    --k-face: var(--key-lo);
+    --k-hi: var(--key);
+    --k-lo: var(--key-lo);
+    --k-text: var(--slate);
+    opacity: 0.85;
+  }
+  .dl.ed-done .ed-lock {
+    display: none;
+  }
+  .ed-score.in-hub {
+    position: static;
+    padding: 0;
+    gap: 6px;
+    background: none;
+    box-shadow: none;
+  }
+  .ed-score.in-hub .ed-up {
+    padding-top: 0;
+    font-size: 15px;
+  }
+  .ed-score.in-hub .ed-num,
+  .ed-score.is-beside .ed-num {
+    font-size: 28px;
+    text-shadow: 2px 2px 0 var(--drop);
+  }
+  .ed-score.is-beside {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 6px 10px;
+  }
+  .ed-score.is-beside .ed-up {
+    padding-top: 0;
+    font-size: 15px;
+  }
+
+  /* ---------- The verdict and the card ---------- */
+
+  .ed .dl-banner {
+    z-index: 6;
+  }
+  .ed-card:focus {
+    outline: none;
+  }
+  /* Notes, the score's parts, then the keys, side by side: the card has
+     only the close-ups' row to sit in on a short laptop screen. */
+  .ed-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 320px) auto;
+    grid-template-areas: "notes parts keys";
+    align-content: start;
+    gap: 8px 28px;
+    padding: 12px 18px 10px;
+    overflow: visible;
+  }
+  .ed-parts {
+    grid-area: parts;
+    margin: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .ed-keys {
+    grid-area: keys;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 3px 3px 4px;
+  }
+  .ed-notes {
+    grid-area: notes;
+    min-width: 0;
+  }
+  .ed-notes-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin: 0 0 6px;
+  }
+  .ed-credit {
+    position: relative;
+  }
+  .ed-parts > div {
+    display: grid;
+    grid-template-columns: 92px 1fr auto;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .ed-parts dt,
+  .ed-parts dd {
+    margin: 0;
+  }
+  .ed-parts dt {
+    font-size: 18px;
+    color: var(--dim);
+  }
+  .ed-parts dd.dl-px15 {
+    font-size: 18px;
+    color: var(--snow);
+  }
+  .ed-parts dd.dl-px25 {
+    font-size: 28px;
+    line-height: 0.9;
+    text-align: right;
+    color: var(--snow);
+  }
+  .ed-parts .ed-total {
+    margin-top: 2px;
+    padding-top: 6px;
+    border-top: 3px solid var(--rim);
+  }
+  .ed-parts .ed-total dd.dl-px25 {
+    font-size: 40px;
+    color: var(--amber);
+    text-shadow: 2px 2px 0 var(--drop);
+  }
+  .ed-keys .dl-key {
+    height: 40px;
+    padding: 0 14px 2px;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+  .ed-next {
+    margin: 0 0 4px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .ed-notes .ed-when {
+    margin: 0 0 8px;
+    font-size: 34px;
+    line-height: 0.9;
+    color: var(--snow);
+  }
+  .ed-notes h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .ed-notes ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  .ed-notes li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .ed-notes li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 6px;
+    width: 6px;
+    height: 6px;
+    background: var(--amber);
+    box-shadow: 2px 2px 0 var(--drop);
+  }
+  .ed-notes p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--snow);
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .ed-credit summary {
+    cursor: pointer;
+    font-size: 17px;
+    color: var(--dim);
+    list-style: none;
+  }
+  .ed-credit summary::-webkit-details-marker {
+    display: none;
+  }
+  .ed-credit summary::before {
+    content: "+ ";
+  }
+  .ed-credit[open] summary::before {
+    content: "\2212  ";
+  }
+  .ed-credit-in {
+    position: absolute;
+    left: -6px;
+    top: calc(100% + 8px);
+    z-index: 8;
+    width: min(420px, 86vw);
+    max-height: 60vh;
+    overflow: auto;
+    padding: 10px 12px 11px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--snow);
+    background: var(--drop);
+    box-shadow:
+      inset 0 0 0 3px var(--rim),
+      4px 4px 0 2px #000;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .ed-credit-in p {
+    margin: 0 0 6px;
+  }
+  .ed-credit-in ol {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 4px;
+  }
+  .ed-credit-in a {
+    color: var(--amber-hi);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* ---------- Points pop off a close-up ---------- */
+
+  .ed-pops {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ed-pop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--amber);
+    text-shadow:
+      3px 3px 0 var(--drop),
+      -2px 0 0 var(--drop),
+      0 -2px 0 var(--drop),
+      2px 0 0 var(--drop);
+    white-space: nowrap;
+  }
+
+  /* ---------- How to play ---------- */
+
+  .ed-sheet {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    background: rgba(5, 12, 31, 0.5);
+  }
+  .ed-sheet[hidden] {
+    display: none;
+  }
+  .ed-sheet-in {
+    width: min(600px, 100%);
+    max-height: 100%;
+    overflow: auto;
+    padding: 16px 18px 18px;
+  }
+  .ed-sheet-in h2 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    line-height: 0.9;
+    font-weight: 400;
+  }
+  .ed-how {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .ed-how li {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    text-align: center;
+  }
+  .ed-how b {
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1;
+    color: var(--snow);
+  }
+  .ed-how-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 96px;
+    background: var(--drop);
+    box-shadow: inset 0 0 0 3px var(--rim);
+    overflow: hidden;
+  }
+  .ed-how-globe canvas {
+    width: 128px;
+    height: 64px;
+    image-rendering: pixelated;
+    box-shadow: 0 0 0 2px #000;
+  }
+  .ed-how-globe i {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--amber);
+  }
+  .ed-how-dial canvas {
+    width: 96px;
+    height: 96px;
+    image-rendering: pixelated;
+  }
+  .ed-how-clue i {
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    width: 80px;
+    height: 40px;
+    margin-left: -40px;
+    box-shadow: 0 0 0 3px #000;
+    font-style: normal;
+  }
+  .ed-hc-back {
+    background: repeating-conic-gradient(
+        var(--amber-lo) 0 25%,
+        var(--amber) 0 50%
+      )
+      0 0 / 8px 8px;
+    animation: ed-hc-back 2400ms steps(1, end) infinite;
+  }
+  .ed-hc-face {
+    background-position: 30% 20%;
+    background-size: 360px 180px;
+    image-rendering: pixelated;
+    opacity: 0;
+    animation: ed-hc-face 2400ms steps(1, end) infinite;
+  }
+  .ed .ed-how-clue .ed-hc-pop {
+    width: auto;
+    height: auto;
+    top: 6px;
+    left: auto;
+    right: 10px;
+    margin: 0;
+    box-shadow: none;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--amber);
+    text-shadow: 2px 2px 0 #000;
+    opacity: 0;
+    animation: ed-hc-pop 2400ms steps(8, end) infinite;
+  }
+  @keyframes ed-hc-back {
+    0%,
+    30% {
+      transform: scaleX(1);
+    }
+    34% {
+      transform: scaleX(0.5);
+    }
+    38%,
+    100% {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes ed-hc-face {
+    0%,
+    38% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    42% {
+      opacity: 1;
+      transform: scaleX(0.5);
+    }
+    46%,
+    92% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes ed-hc-pop {
+    0%,
+    36% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    44% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    70% {
+      opacity: 1;
+      transform: translateY(-12px);
+    }
+    80%,
+    100% {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+  }
+  .ed-how-note {
+    margin: 14px 2px 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--dim);
+  }
+  .ed-how-credit {
+    margin: 0 2px 14px;
+    font-size: 16px;
+    line-height: 1.1;
+    color: var(--dim);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ed-how-art * {
+      animation: none !important;
+    }
+    .ed-hc-back {
+      display: none;
+    }
+    .ed-hc-face {
+      opacity: 1;
+    }
+    .ed .ed-how-clue .ed-hc-pop {
+      opacity: 1;
+    }
+  }
+
+  /* ---------- Phones (and phones on their side) ---------- */
+
+  .dl.ed-phone .ed-title {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 9px;
+    padding: 7px 10px 8px;
+  }
+  .dl.ed-phone .ed-back {
+    grid-row: 1;
+    grid-column: 1;
+    height: 26px;
+    margin-bottom: 3px;
+    padding: 0 8px 2px;
+    font-size: 19px;
+    --k-drop: 3px;
+  }
+  .dl.ed-phone .ed-back-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .dl.ed-phone .ed-trow {
+    grid-row: 1;
+    grid-column: 2;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    width: 100%;
+  }
+  .dl.ed-phone .ed-title h1 {
+    font-size: clamp(22px, 7vw, 28px);
+  }
+  .dl.ed-phone .ed-howkey {
+    height: 24px;
+    padding: 0 8px 2px;
+    font-size: 16px;
+    --k-drop: 3px;
+  }
+  .dl.ed-phone .ed-rules {
+    grid-column: 1 / -1;
+    margin: 6px 0 0 1px;
+    font-size: 16px;
+  }
+  .dl.ed-phone .ed-meta {
+    display: none;
+  }
+  .dl.ed-phone.ed-short .ed-rules {
+    display: none;
+  }
+  .dl.ed-phone .ed-view {
+    padding: 5px 5px 0;
+  }
+  .dl.ed-phone .ed-view figcaption {
+    height: 20px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .dl.ed-phone .ed-tiles {
+    gap: 6px;
+  }
+  .dl.ed-phone .ed-tile {
+    padding: 3px 3px 0;
+    box-shadow:
+      inset 0 0 0 2px var(--rim),
+      0 0 0 2px var(--drop),
+      3px 3px 0 2px var(--drop);
+  }
+  .dl.ed-phone .ed-tile.is-next {
+    box-shadow:
+      inset 0 2px 0 var(--amber-hi),
+      inset 0 -2px 0 var(--amber-lo),
+      0 0 0 2px var(--drop),
+      3px 3px 0 2px var(--drop);
+  }
+  .dl.ed-phone .ed-tile[aria-pressed="true"] {
+    box-shadow:
+      inset 0 0 0 2px var(--amber),
+      0 0 0 2px var(--drop),
+      3px 3px 0 2px var(--drop);
+  }
+  .dl.ed-phone .ed-tile-name {
+    height: 17px;
+    font-size: 13px;
+    line-height: 17px;
+  }
+  .dl.ed-phone.ed-short .ed-tile {
+    padding-bottom: 3px;
+  }
+  .dl.ed-phone.ed-short .ed-tile-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .dl.ed-phone .ed-tile-ask {
+    display: none;
+  }
+  .dl.ed-phone .ed-tile-price {
+    font-size: 20px;
+    padding: 0 4px 2px;
+  }
+  .dl.ed-phone .ed-tile-back {
+    background-size: 6px 6px;
+  }
+  .dl.ed-phone .ed-hub {
+    gap: 6px;
+  }
+  .dl.ed-phone .ed-read {
+    font-size: 24px;
+  }
+  .dl.ed-phone .ed-read.is-set,
+  .dl.ed-phone .ed-read.is-tape,
+  .dl.ed-phone .ed-read[data-tier] {
+    font-size: 38px;
+  }
+  .dl.ed-phone .ed-sub {
+    font-size: 15px;
+  }
+  .dl.ed-phone .ed-lock {
+    height: 44px;
+    padding: 0 16px 3px;
+    font-size: 27px;
+  }
+  .dl.ed-phone .dl-banner {
+    padding: 10px 12px 8px;
+  }
+  .dl.ed-phone .dl-banner b {
+    font-size: 30px;
+  }
+  .dl.ed-phone .dl-banner span {
+    font-size: 18px;
+  }
+  .dl.ed-phone.ed-carded .ed-read[data-tier] {
+    font-size: 28px;
+  }
+  .dl.ed-phone.ed-carded .ed-sub {
+    font-size: 13px;
+    white-space: normal;
+    max-width: 9ch;
+  }
+  .dl.ed-phone.ed-carded .ed-months {
+    display: none;
+  }
+  .dl.ed-phone.ed-carded .ed-dial {
+    background: none;
+    box-shadow: none;
+  }
+  .dl.ed-phone .ed-card {
+    grid-template-columns: var(--ed-small) minmax(0, 1fr);
+    grid-template-rows: minmax(var(--ed-small), auto) auto minmax(0, 1fr);
+    grid-template-areas:
+      ". parts"
+      "keys keys"
+      "notes notes";
+    gap: 8px 10px;
+    padding: 10px;
+  }
+  .dl.ed-phone .ed-parts {
+    align-self: center;
+  }
+  .dl.ed-phone .ed-parts > div {
+    grid-template-columns: 1fr auto;
+    gap: 0 6px;
+  }
+  .dl.ed-phone .ed-parts dt {
+    grid-column: 1;
+    font-size: 15px;
+  }
+  .dl.ed-phone .ed-parts dd.dl-px15 {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 14px;
+    color: var(--dim);
+  }
+  .dl.ed-phone .ed-parts dd.dl-px25 {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 24px;
+  }
+  .dl.ed-phone .ed-parts .ed-total dd.dl-px25 {
+    font-size: 34px;
+  }
+  .dl.ed-phone .ed-notes {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+  .dl.ed-phone .ed-when {
+    display: none;
+  }
+  .dl.ed-phone .ed-notes-head {
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .dl.ed-phone .ed-notes h2,
+  .dl.ed-phone .ed-credit summary {
+    font-size: 15px;
+  }
+  .dl.ed-phone .ed-credit-in {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 6px 0;
+    font-size: 13px;
+  }
+  .dl.ed-phone .ed-notes p {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .dl.ed-phone .ed-keys {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+  }
+  .dl.ed-phone .ed-keys .dl-key {
+    flex: 1;
+    height: 40px;
+    font-size: 20px;
+  }
+  .dl.ed-phone .ed-next {
+    font-size: 15px;
+  }
+  .dl.ed-phone .ed-sheet-in h2 {
+    font-size: 28px;
+  }
+  .dl.ed-phone .ed-how {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .dl.ed-phone .ed-how li {
+    grid-template-columns: 132px 1fr;
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+  }
+  .dl.ed-phone .ed-how-art {
+    height: 74px;
+  }
+  .dl.ed-phone .ed-how-globe canvas {
+    width: 112px;
+    height: 56px;
+  }
+  .dl.ed-phone .ed-how-dial canvas {
+    width: 72px;
+    height: 72px;
+  }
+  .ed-lock.is-beside {
+    padding: 0 8px 3px;
+  }
+  /* On its side the close-ups stay after the answer: the card takes the
+     dial's column, not theirs. */
+  .dl.ed-side.ed-carded .ed-tiles {
+    visibility: visible;
+  }
+
+  /* ---------- Bigger screens ---------- */
+
+  @media (min-width: 1700px) {
+    .ed-title h1 {
+      font-size: 60px;
+    }
+    .ed-rules {
+      font-size: 25px;
+    }
+    .ed-meta {
+      font-size: 22px;
+    }
+    .ed-num {
+      font-size: 72px;
+    }
+    .ed-up {
+      font-size: 24px;
+    }
+    .ed-view figcaption {
+      height: 32px;
+      font-size: 24px;
+      line-height: 32px;
+    }
+    .ed-tile-name {
+      font-size: 23px;
+      height: 28px;
+      line-height: 28px;
+    }
+    .ed-notes p {
+      font-size: 17px;
+    }
+    .ed-parts dt,
+    .ed-parts dd.dl-px15 {
+      font-size: 21px;
+    }
+    .ed-notes .ed-when {
+      font-size: 40px;
+    }
+  }
+</style>

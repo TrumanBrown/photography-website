@@ -22,6 +22,7 @@
     "build:day-list": "node scripts/build-day-list.mjs",
     "build:day-list-relief": "node scripts/build-day-list-relief.mjs",
     "build:day-list-borders": "node scripts/build-day-list-borders.mjs",
+    "build:earth-day": "node scripts/build-earth-day.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
