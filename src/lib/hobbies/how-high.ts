@@ -961,87 +961,141 @@ export function initHowHigh(root: HTMLElement): void {
         y1: r.bottom - rr.top,
       });
     }
-    // The land's top under a span of columns, so a label above the land
-    // never sits on it.
-    const ground = (x0: number, x1: number) => {
-      let top = Infinity;
-      const H = round.profile.heights;
-      for (let x = Math.floor(x0 / u); x <= Math.ceil(x1 / u); x++) {
-        const k = clamp((x - g.a) / (g.b - g.a), 0, 1) * (H.length - 1);
-        top = Math.min(top, yOf(H[Math.round(k)]) * u);
-      }
-      return top;
-    };
-    // Lines a label mustn't cover: the spot's true height and the flag's.
-    const lines = [
-      yOf(round.height) * u,
-      ...(guess != null ? [yOf(guess) * u] : []),
-    ];
-    const fits = (el: HTMLElement, xx: number, yy: number, over: boolean) => {
-      const b = box(el, xx, yy);
-      if (yy < topY || b.y1 > botY) return null;
-      if (used.some((o) => hits(o, b))) return null;
-      if (over && b.y1 > ground(b.x0, b.x1) - 2) return null;
-      if (lines.some((ly) => ly > b.y0 - 3 && ly < b.y1 + 3)) return null;
-      return b;
-    };
+    labels!.querySelectorAll(".hh-leader").forEach((n) => n.remove());
     const set = (el: HTMLElement, b: Box) => {
       el.style.transform = `translate(${Math.round(b.x0)}px,${Math.round(b.y0)}px)`;
       el.hidden = false;
       used.push(b);
     };
-    // The place first, then the high point, each beside its marker; the
-    // caption takes the top of the land or, failing that, its foot.
-    const near = (
-      el: HTMLElement,
-      ax: number,
-      ay: number,
-      overLand = false,
-    ): boolean => {
+    // The two markers drawn on the land, in CSS pixels: neither label may
+    // cover either.
+    const sx = spotX();
+    const sy = Math.round(yOf(round.height));
+    const spotBox: Box = {
+      x0: (sx - 1) * u,
+      y0: (sy - 7) * u,
+      x1: (sx + 4) * u,
+      y1: (sy + 1) * u,
+    };
+    const kx = peakX();
+    const ky = Math.round(yOf(peakHeightOnLand()));
+    const peakBox: Box = {
+      x0: (kx - 1) * u,
+      y0: (ky - 4) * u,
+      x1: (kx + 2) * u,
+      y1: ky * u,
+    };
+    const markers = [spotBox, peakBox];
+    const flagY = guess != null ? yOf(guess) * u : null;
+    const trueY = yOf(round.height) * u;
+    /** How far a box's nearest edge is from a point. */
+    const gapTo = (b: Box, x: number, y: number) =>
+      Math.hypot(
+        Math.max(b.x0 - x, 0, x - b.x1),
+        Math.max(b.y0 - y, 0, y - b.y1),
+      );
+    /**
+     * A label as close beside its marker as it fits: above, beside, below,
+     * then the same a step further out each time. It mustn't cover a
+     * marker or another label, and crossing a line costs it a little.
+     */
+    const beside = (el: HTMLElement, m: Box): Box | null => {
       const w = el.offsetWidth;
       const h = el.offsetHeight;
-      const xs = [ax - w / 2, ax + 12, ax - w - 12];
-      const ys = [ay - h - 14, ay - h - 34, ay - h - 56, ay + 14, ay + 34];
-      for (const yy of ys)
-        for (const x0 of xs) {
-          const xx = clamp(x0, left, right - w);
-          const b = fits(el, xx, yy, yy < ay && !overLand);
-          if (b) {
-            set(el, b);
-            return true;
+      const mx = (m.x0 + m.x1) / 2;
+      const my = (m.y0 + m.y1) / 2;
+      let best: Box | null = null;
+      let bestScore = Infinity;
+      for (let step = 0; step < 7; step++) {
+        const d = 6 + step * 14;
+        const spots = [
+          [mx - w / 2, m.y0 - d - h],
+          [m.x1 + d, my - h / 2],
+          [m.x0 - d - w, my - h / 2],
+          [mx - w / 2, m.y1 + d],
+          [m.x1 + d, m.y0 - d - h],
+          [m.x0 - d - w, m.y0 - d - h],
+          [m.x1 + d, m.y1 + d],
+          [m.x0 - d - w, m.y1 + d],
+        ];
+        for (const [x, y] of spots) {
+          const b = box(el, clamp(x, left, right - w), y);
+          if (b.y0 < topY || b.y1 > botY) continue;
+          if (used.some((o) => hits(o, b, 4))) continue;
+          if (markers.some((o) => hits(o, b, 2))) continue;
+          let score = gapTo(b, mx, my);
+          if (flagY != null && flagY > b.y0 - 2 && flagY < b.y1 + 2)
+            score += 24;
+          if (trueY > b.y0 - 2 && trueY < b.y1 + 2 && b.x0 < sx * u)
+            score += 24;
+          if (score < bestScore) {
+            best = b;
+            bestScore = score;
           }
         }
-      return false;
+        if (best && bestScore < d + 30) break;
+      }
+      return best;
     };
-    const spotY = Math.round(yOf(round.height)) * u - 7 * u;
-    if (!near(place, spotX() * u, spotY)) {
-      // Nowhere clear: over the spot anyway, the one label that must show.
-      const w = place.offsetWidth;
-      set(
-        place,
-        box(
-          place,
-          clamp(spotX() * u - w / 2, left, right - w),
-          Math.max(topY, spotY - place.offsetHeight - 14),
-        ),
-      );
-    }
-    // The high point beside its summit, or on its slope when the sky is full.
-    const px0 = peakX() * u;
-    const py0 = Math.round(yOf(peakHeightOnLand())) * u - 4 * u;
-    peak.hidden = !(near(peak, px0, py0) || near(peak, px0, py0, true));
+    /** A 1px line in the label's colour from the label to its marker. */
+    const leader = (b: Box, m: Box, kind: string) => {
+      const mx = Math.round((m.x0 + m.x1) / 2);
+      const my = Math.round((m.y0 + m.y1) / 2);
+      if (gapTo(b, mx, my) < 14 * Math.max(1, u / 2)) return;
+      const seg = (x0: number, y0: number, x1: number, y1: number) => {
+        const el = document.createElement("span");
+        el.className = `hh-leader hh-leader-${kind}`;
+        el.style.transform = `translate(${Math.round(Math.min(x0, x1))}px,${Math.round(Math.min(y0, y1))}px)`;
+        el.style.width = `${Math.max(1, Math.round(Math.abs(x1 - x0)))}px`;
+        el.style.height = `${Math.max(1, Math.round(Math.abs(y1 - y0)))}px`;
+        labels!.append(el);
+      };
+      if (my > b.y1 || my < b.y0) {
+        // Above or below: down (or up) from the label, then across.
+        const lx = Math.round(clamp(mx, b.x0 + 6, b.x1 - 6));
+        const fromY = my > b.y1 ? b.y1 : b.y0;
+        const toY = lx === mx ? (my > b.y1 ? m.y0 - 2 : m.y1 + 2) : my;
+        seg(lx, fromY, lx, toY);
+        if (lx !== mx) seg(lx, my, mx < lx ? m.x1 + 2 : m.x0 - 2, my);
+      } else {
+        // Beside it: straight across at the marker's height.
+        const fromX = mx > b.x1 ? b.x1 : b.x0;
+        seg(fromX, my, mx > b.x1 ? m.x0 - 2 : m.x1 + 2, my);
+      }
+    };
+    // The caption first, across the top of the land where the zoom left
+    // sky, clear of the flag's tag; then the place, the one label that must
+    // show, then the high point, each beside its marker.
     cap.style.maxWidth = `${Math.floor(right - left - 6)}px`;
     const capW = cap.offsetWidth;
-    const capH = cap.offsetHeight;
-    const capAt = [
-      [left + 6, topY],
-      [right - capW, topY],
-      [left + 6, botY - capH - 6],
-      [right - capW, botY - capH - 6],
-    ].find(([x, y]) => fits(cap, clamp(x, left, right - capW), y, false));
-    if (capAt)
-      set(cap, box(cap, clamp(capAt[0], left, right - capW), capAt[1]));
-    else set(cap, box(cap, left + 6, botY - capH - 6));
+    const capTries: Box[] = [];
+    for (const y of [topY, ...used.map((o) => o.y1 + 6)])
+      for (const x of [left + 6, right - capW])
+        capTries.push(box(cap, clamp(x, left, right - capW), y));
+    set(
+      cap,
+      capTries.find(
+        (b) =>
+          b.y1 <= botY &&
+          !used.some((o) => hits(o, b, 4)) &&
+          !markers.some((o) => hits(o, b, 2)),
+      ) ?? capTries[0],
+    );
+    const placeAt =
+      beside(place, spotBox) ??
+      box(
+        place,
+        clamp(sx * u - place.offsetWidth / 2, left, right - place.offsetWidth),
+        Math.max(topY, spotBox.y0 - place.offsetHeight - 6),
+      );
+    set(place, placeAt);
+    leader(placeAt, spotBox, "place");
+    const peakAt = beside(peak, peakBox);
+    peak.hidden = !peakAt;
+    if (peakAt) {
+      set(peak, peakAt);
+      leader(peakAt, peakBox, "peak");
+    }
   }
 
   /* ---------------------------------------------------------- the hand */
@@ -1632,9 +1686,17 @@ export function initHowHigh(root: HTMLElement): void {
   }
 
   function labelsIn(): void {
+    if (prefersReducedMotion()) return;
+    for (const el of labels!.querySelectorAll<HTMLElement>(".hh-leader"))
+      el.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 120,
+        delay: 140,
+        easing: "steps(2, end)",
+        fill: "backwards",
+      });
     ["caption", "place", "peak"].forEach((k, i) => {
       const el = tags[k];
-      if (!el || prefersReducedMotion()) return;
+      if (!el) return;
       el.animate(
         [
           { opacity: 0, transform: `${el.style.transform} translateY(6px)` },

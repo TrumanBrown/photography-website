@@ -1417,8 +1417,29 @@ const { title = "How high" } = Astro.props;
     overflow: auto;
     max-height: 100%;
   }
+  /* The verdict takes the title's whole slot, as it does in portrait,
+     on one row so it doesn't reach down over the gauge. */
   .hh.hh-short .dl-banner {
-    right: auto;
+    left: 8px;
+    right: calc(min(48vw, 400px) + 26px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 8px 12px 9px;
+  }
+  /* A 1px line joining a label that had to move away to its marker. */
+  .hh-leader {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    background: var(--red);
+    box-shadow: 1px 1px 0 var(--drop);
+    pointer-events: none;
+  }
+  .hh-leader-peak {
+    background: var(--snow);
   }
   @media (prefers-reduced-motion: reduce) {
     .hh * {

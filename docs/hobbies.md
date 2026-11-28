@@ -803,8 +803,12 @@ drawn at another scale. Now:
    what the drawing is ("The land 10 km either side, north to south"), the
    place and its height by a stake at the spot, the named high point and its
    published height on a marker at its summit, and your flag's height at the
-   end of its dotted line. Only then the result card, and the score counting
-   up.
+   end of its dotted line. The caption goes first, across the sky the zoom
+   left; each other label takes the nearest spot beside its marker that
+   covers no marker, label or tag, and one that had to move away is joined
+   to its marker by a 1px leader line in its own colour (red for the place,
+   white for the high point). Only then the result card, and the score
+   counting up.
 
 The real land is drawn as a section, not a picture: Narrow nature's relief
 colours by height (low green to white tops), lit from the west, the sea blue
@@ -822,7 +826,8 @@ times on a bigger screen. Under 760 px wide it's the phone layout: one row of
 title, the stage, a strip naming the picked card, a row of six photo-only
 cards and the keys. A short wide window (a phone on its side) keeps the
 phone's parts but puts the hand and the keys on the right of the stage, so
-the mountain keeps its height. Checked in WebKit at 375 x 548, 390 x 664,
+the mountain keeps its height, and its verdict banner covers the title's
+whole slot on one row. Checked in WebKit at 375 x 548, 390 x 664,
 393 x 660, 430 x 740 and 740 x 340, and in Chromium at 1,280 x 800,
 1,440 x 900, 1,920 x 1,080 and 2,560 x 1,440.
 
