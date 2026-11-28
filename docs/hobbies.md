@@ -687,7 +687,8 @@ checks everything against iNaturalist (about one request a second, cached in
   round the place's middle that takes in its whole boundary box plus 300 km, in any month. Captive
   records (zoos, wildlife parks) are allowed and the panel says so. Its home is the More lists
   place with the most research-grade records of it in that place's month, never a place played
-  the same day. Each stowaway was picked to pass at a glance: the same kind of animal as some of
+  the same day and never one where people brought it (the guttural toad's records on Mauritius
+  don't make it home). Each stowaway was picked to pass at a glance: the same kind of animal as some of
   the locals, with a look or a habitat that fits (a yellow-legged gull among western gulls, a mule
   deer among Fiordland's red deer, an eastern comma beside a European one). Many first picks
   failed: American robins have turned up in southern England, released Florida cooters live on

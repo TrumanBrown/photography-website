@@ -24,7 +24,8 @@
  *    misidentification.
  *  - species_counts with introduced, native and endemic set, for the
  *    locals' standing at the place, by the majority of the place's own
- *    flagged records (build-day-list.mjs `standings`).
+ *    flagged records (build-day-list.mjs `standings`), and the stowaway's at
+ *    its home, which has to be a place it wasn't brought to.
  *  - observations counts round each place for its stowaway: research grade,
  *    wild of any grade, and captive, within a circle that takes in the
  *    place's boundary box plus MARGIN_KM. A stowaway needs no research-grade
@@ -784,6 +785,7 @@ const DAYS = [
         "Johnston's Chameleon",
       ],
       "Panther Chameleon",
+      "Taiwan Japalure",
       "Rhesus Macaque",
     ),
     L(
@@ -959,6 +961,7 @@ const DAYS = [
         "Madeira Lizard",
       ],
       "Guttural Toad",
+      "Brown Marsh Frog",
       "Ornate Day Gecko",
     ),
     L(
@@ -1341,15 +1344,27 @@ for (const [d, dayHands] of DAYS.entries()) {
     for (const name of h.stow) {
       const c = poolByName(name);
       if (locals.some((x) => x.id === c.id)) continue;
-      let home = null;
-      let best = 1;
+      // Home is where it lives on its own: the place with the most records
+      // of it that month, passing over any where people brought it (the
+      // guttural toad and panther chameleon on Mauritius).
+      const homes = [];
       for (const r of EXTRA) {
         if (r.name === h.place || todays.has(r.name)) continue;
         const k = (await surveyOf(r)).get(c.id) ?? 0;
-        if (k > best) {
-          best = k;
-          home = r;
+        if (k >= 2) homes.push({ r, k });
+      }
+      homes.sort((a, b) => b.k - a.k);
+      let home = null;
+      let best = 0;
+      for (const { r, k } of homes) {
+        const label = (await standings(r.placeId, [c.id])).get(c.id);
+        if (label === "introduced") {
+          console.log(`  ${name} was brought to ${r.name}, not its home`);
+          continue;
         }
+        home = r;
+        best = k;
+        break;
       }
       if (!home) {
         console.log(`  ${h.place}: ${name} has no home among the More lists`);
