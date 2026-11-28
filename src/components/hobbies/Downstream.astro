@@ -150,6 +150,7 @@ const { title = "Downstream" } = Astro.props;
         <dl class="ds-points" data-ds-points></dl>
         <details class="ds-src">
           <summary class="dl-px15">Where the rivers come from</summary>
+          <p class="ds-note" data-ds-note hidden></p>
           <p>
             Every route is the US Geological Survey's own downstream path from
             the spot, along its NHDPlus river lines, with names from its
@@ -896,6 +897,9 @@ const { title = "Downstream" } = Astro.props;
     font-size: 13px;
     line-height: 1.45;
     color: var(--dim);
+  }
+  .ds-src .ds-note {
+    color: var(--snow);
   }
   .ds-src a {
     color: var(--snow);

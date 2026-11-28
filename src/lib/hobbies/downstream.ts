@@ -925,6 +925,9 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     for (const w of round.waters) row(w.km, w.name);
     row(round.totalKm, round.end.sea, true);
     q("[data-ds-fact]").textContent = round.fact;
+    const note = q("[data-ds-note]");
+    note.textContent = round.note ?? "";
+    note.hidden = !round.note;
     const src = q<HTMLAnchorElement>("[data-ds-fact-src]");
     src.href = round.factUrl;
     src.textContent = round.factUrl.includes("wikipedia.org")

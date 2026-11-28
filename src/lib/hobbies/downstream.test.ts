@@ -135,6 +135,15 @@ describe("the built rounds", () => {
     }
   });
 
+  it("keep each note on why an answer stands short and plain", () => {
+    const notes = rounds.filter((r) => r.note);
+    expect(notes.map((r) => r.id).sort()).toEqual(["chicago", "tioga"]);
+    for (const r of notes) {
+      expect(r.note!.split(/\s+/).length, r.id).toBeLessThanOrEqual(35);
+      expect(r.note, r.id).not.toMatch(/[\u2014\u2013;!]|\s-\s/);
+    }
+  });
+
   it("draw lakes as closed rings", () => {
     for (const l of data.lakes) {
       expect(l.b[0]).toBeLessThanOrEqual(l.b[2]);

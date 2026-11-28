@@ -383,6 +383,7 @@ const ROUNDS = [
       sea: "Gulf of Mexico",
       at: "past the Head of Passes, below Venice, Louisiana",
     },
+    note: "In rare big storms the gates at the lake are opened and the river runs back into Lake Michigan for a while. The rest of the time it flows to the Mississippi.",
     fact: "Until the Sanitary and Ship Canal opened in 1900, the Chicago River flowed the other way, into Lake Michigan.",
     factUrl: "https://en.wikipedia.org/wiki/Chicago_Sanitary_and_Ship_Canal",
   },
@@ -410,7 +411,7 @@ const ROUNDS = [
       sea: "Puget Sound",
       at: "in Commencement Bay, Tacoma",
     },
-    fact: "Until a flood and logjam in 1906, the White River ran north into the Green and reached Puget Sound at Seattle.",
+    fact: "Until a flood and logjam in 1906, the White River ran into the Green at Auburn and reached Puget Sound at Seattle.",
     factUrl: "https://en.wikipedia.org/wiki/White_River_(Washington)",
   },
   {
@@ -434,6 +435,9 @@ const ROUNDS = [
       sea: "Mono Lake",
       at: "at the foot of Lee Vining Creek, and no further",
     },
+    // Los Angeles diverts some of the creek; the 1994 order (SWRCB Decision
+    // 1631, Wikipedia's Mono Lake article) keeps it flowing to the lake.
+    note: "Los Angeles still takes water from Lee Vining Creek for its aqueduct, but a 1994 state order keeps the creek flowing into Mono Lake, so the drop ends there.",
     fact: "Mono Lake has no outlet, so the salts its creeks carry in stay behind and make the water alkaline.",
     factUrl: "https://en.wikipedia.org/wiki/Mono_Lake",
   },
@@ -465,7 +469,7 @@ const ROUNDS = [
   },
   {
     id: "hurricane-hill",
-    place: "Hurricane Hill",
+    place: "Hurricane Hill, southeast side",
     region: "Olympic National Park, Washington",
     drop: [-123.5195, 47.981],
     end: {
@@ -473,7 +477,7 @@ const ROUNDS = [
       sea: "Strait of Juan de Fuca",
       at: "at the mouth of the Elwha, west of Port Angeles",
     },
-    fact: "Its last stretch runs through the old bed of Lake Aldwell, drained in 2012 when the Elwha Dam came down.",
+    fact: "Near the end it runs through the old bed of Lake Aldwell, drained in 2012 when the Elwha Dam came down.",
     factUrl: "https://en.wikipedia.org/wiki/Elwha_River",
   },
   {
@@ -516,7 +520,7 @@ const ROUNDS = [
       sea: "Pacific Ocean",
       at: "at the mouth of the Columbia, by Astoria",
     },
-    fact: "At the Parting of the Waters nearby, North Two Ocean Creek splits in two, half to Pacific Creek and half to Atlantic Creek.",
+    fact: "At the Parting of the Waters nearby, North Two Ocean Creek splits in two, one branch to Pacific Creek and one to Atlantic Creek.",
     factUrl: "https://en.wikipedia.org/wiki/Two_Ocean_Pass",
   },
   {
@@ -556,7 +560,7 @@ const ROUNDS = [
       sea: "Gulf of Mexico",
       at: "past the Head of Passes, below Venice, Louisiana",
     },
-    fact: "The New River flows northeast through Virginia into West Virginia, where it joins the Gauley to form the Kanawha.",
+    fact: "The New River flows north through Virginia into West Virginia, where it joins the Gauley to form the Kanawha.",
     factUrl:
       "https://en.wikipedia.org/wiki/New_River_(Kanawha_River_tributary)",
   },
@@ -919,6 +923,7 @@ async function buildRound(round, log) {
       clueKm: [shortKm, longKm],
       fact: round.fact,
       factUrl: round.factUrl,
+      ...(round.note ? { note: round.note } : {}),
       path,
       runs: runsOut,
     },

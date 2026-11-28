@@ -36,6 +36,8 @@ export interface Round {
   clueKm: [number, number];
   fact: string;
   factUrl: string;
+  /** Why the answer stands where a player could argue it (Tioga, Chicago). */
+  note?: string;
   /** Flat [lon, lat, km, lon, lat, km, ...], from the drop to the end. */
   path: number[];
   /** Where each water starts, by vertex index into `path`. */
