@@ -6,6 +6,8 @@ import fishing from "./fishing";
 import globe from "./globe";
 import herping from "./herping";
 import hiking from "./hiking";
+import outOfPlace from "./out-of-place";
+import outOfPlaceB from "./out-of-place-b";
 import { type Dots, median, split } from "./stage";
 
 /**
@@ -20,6 +22,8 @@ export const SCENES: Record<string, Scene> = {
   birding,
   herping,
   hiking,
+  "out-of-place": outOfPlace,
+  "out-of-place-b": outOfPlaceB,
 };
 
 export interface Staged {
