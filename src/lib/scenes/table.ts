@@ -1,6 +1,8 @@
 import aquarium from "./aquarium";
 import birding from "./birding";
 import crab from "./crab";
+import earthDay from "./earth-day";
+import earthDayB from "./earth-day-b";
 import type { Scene } from "./engine";
 import fishing from "./fishing";
 import globe from "./globe";
@@ -20,6 +22,8 @@ export const SCENES: Record<string, Scene> = {
   birding,
   herping,
   hiking,
+  "earth-day": earthDay,
+  "earth-day-b": earthDayB,
 };
 
 export interface Staged {

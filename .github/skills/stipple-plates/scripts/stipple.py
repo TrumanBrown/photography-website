@@ -925,8 +925,104 @@ def prop_mask(cfg, W, H):
     return m_p
 
 
+def land_raster(RW=2880, RH=1440):
+    """The site's own coastlines (src/lib/geo-land.json) as an equirectangular
+    land mask, 0-1, softened a pixel."""
+    polys = json.loads((REPO / "src" / "lib" / "geo-land.json").read_text())
+    raster = Image.new("L", (RW, RH), 0)
+    d = ImageDraw.Draw(raster)
+    for poly in polys:
+        pts = [((lon + 180) / 360 * RW, (90 - lat) / 180 * RH) for lon, lat in poly]
+        if len(pts) > 2:
+            d.polygon(pts, fill=255)
+    return cv2.GaussianBlur(np.asarray(raster).astype(np.float32) / 255.0, (0, 0), 1.0)
+
+
+def day_picture(cfg):
+    """A whole Earth on one day, from `src`: an equirectangular picture from
+    -180 to 180 and 90 to -90 (NASA GIBS true colour). Returns three maps
+    the size of the picture: its brightness, how white it is (clouds and ice,
+    0-1, from the dimmest channel less any warm cast, so a bright desert
+    isn't taken for cloud), and where it's black, which is polar night or a
+    missing swath."""
+    path = resolve_src(cfg["src"])
+    rgb = np.asarray(Image.open(path).convert("RGB")).astype(np.float32) / 255.0
+    black = cv2.GaussianBlur((rgb.max(axis=-1) < 0.04).astype(np.float32), (0, 0), 1.5)
+    w = rgb.min(axis=-1) - 1.2 * np.clip(rgb[..., 0] - rgb[..., 2], 0, 1)
+    c0, c1 = cfg.get("cloud", (0.4, 0.75))
+    white = np.clip((w - c0) / (c1 - c0), 0, 1)
+    return luminance(rgb), white, black
+
+
+def day_tone(L, white, land, dark, cfg):
+    """Dot density for one day: sea, land and cloud, as seen from space. On
+    paper the dark sea takes the most ink, land less (deserts least), and
+    clouds and ice are bare paper; scratchboard is the same picture lit, so
+    the clouds are the dots. `sea`, `ground` and `cloud_ink` set the three.
+    The densest stays near 0.6: past that the dots touch, and a scene reads a
+    run of touching dots back as a grid of them (plate-dots.ts findDots)."""
+    soil = np.clip((L - 0.15) / 0.5, 0, 1)
+    if dark:
+        sea = cfg.get("sea", 0.05)
+        ground = cfg.get("ground", 0.16) + 0.22 * soil
+        base = sea * (1 - land) + ground * land
+        return base * (1 - white) + cfg.get("cloud_ink", 0.64) * white
+    sea = cfg.get("sea", 0.6)
+    ground = cfg.get("ground", 0.5) - 0.26 * soil
+    base = sea * (1 - land) + ground * land
+    return base * (1 - white) + cfg.get("cloud_ink", 0.02) * white
+
+
+def night_of(lat, lon, cfg, black):
+    """How much of each point (radians) the day hasn't reached, 0 to 1: black
+    in the picture (polar night, a missing swath), the sun below its horizon
+    (`sun`, the subsolar point [lat, lon] in degrees, with `twilight` degrees
+    of soft edge), or west of where the satellite has got to (`track`, the
+    longitude its orbit crosses the equator at and how far it leans west per
+    degree north, as NOAA-20's ground track does going north)."""
+    night = black
+    sun = cfg.get("sun")
+    if sun:
+        sl, so = np.radians(sun[0]), np.radians(sun[1])
+        up = np.sin(lat) * np.sin(sl) + np.cos(lat) * np.cos(sl) * np.cos(lon - so)
+        tw = np.sin(np.radians(cfg.get("twilight", 8.0)))
+        night = np.maximum(night, np.clip(0.5 - up / (2 * tw), 0, 1))
+    track = cfg.get("track")
+    if track:
+        edge = track[0] - track[1] * np.degrees(lat)
+        tw = cfg.get("twilight", 3.0)
+        night = np.maximum(night, np.clip(0.5 + (edge - np.degrees(lon)) / (2 * tw), 0, 1))
+    return night
+
+
+def night_tone(rho, night, dark, cfg):
+    """The night side thinned to a sparse sprinkle (`night_ink`), so the line
+    between day and night shows."""
+    level = cfg.get("night_ink", 0.05 if not dark else 0.025)
+    return rho * (1 - night) + level * night
+
+
+def coastline(rho, land, white, cfg):
+    """`coast` strength of ink along the coasts (the site's coastlines), as
+    `globe_field` draws them, faded under cloud."""
+    k = cfg.get("coast", 0.0)
+    if not k:
+        return rho
+    edge = np.clip(cv2.GaussianBlur(land, (0, 0), 0.8) - cv2.GaussianBlur(land, (0, 0), 2.5), 0, 1)
+    return rho + k * edge * (1 - 0.8 * white)
+
+
+def sample(maps, u, v):
+    """Equirectangular maps read at pixel coordinates (u, v), wrapping round."""
+    return [cv2.remap(m, u, v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP) for m in maps]
+
+
 def globe_field(cfg, W, H, dark):
-    """A lit globe from the site's own coastline data (src/lib/geo-land.json)."""
+    """A lit globe from the site's own coastline data (src/lib/geo-land.json),
+    or, with `src`, the whole Earth on one day from an equirectangular
+    picture (`day_picture`), its night side thinned (`night_of`)."""
+    if cfg.get("src"):
+        return day_globe_field(cfg, W, H, dark)
     polys = json.loads((REPO / "src" / "lib" / "geo-land.json").read_text())
     RW, RH = 2880, 1440
     raster = Image.new("L", (RW, RH), 0)
@@ -966,6 +1062,105 @@ def globe_field(cfg, W, H, dark):
     return np.clip(rho, 0, 0.96).astype(np.float32)
 
 
+def day_maps(cfg):
+    """The day's picture (`day_picture`) and the land under it, cached per source."""
+    key = (cfg["src"], tuple(cfg.get("cloud", (0.4, 0.75))))
+    if key not in _DAY:
+        L, white, black = day_picture(cfg)
+        PH, PW = L.shape
+        land = cv2.resize(land_raster(), (PW, PH), interpolation=cv2.INTER_AREA)
+        _DAY[key] = (L, white, black, land)
+    return _DAY[key]
+
+
+_DAY = {}
+
+
+def unpainted(rho, night, dark, cfg):
+    """What the thinned side still needs to look like the day: the extra ink
+    the opening scene stipples in as the satellite's swaths pass. Polar night
+    and missing swaths stay as they are, so `night` here leaves them out."""
+    level = cfg.get("night_ink", 0.05 if not dark else 0.025)
+    return np.clip(night * (rho - level), 0, 0.96)
+
+
+def day_globe_field(cfg, W, H, dark, extra=False):
+    """The globe of `globe_field`, same size and place, drawn from one day's
+    picture: its clouds, storms, ice and deserts over the site's coastlines,
+    with the night side (`sun`) and polar night thinned to a sprinkle."""
+    L, white, black, land = day_maps(cfg)
+    PH, PW = L.shape
+    R = 0.4 * H
+    cx, cy = W / 2, 0.47 * H
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    x, y = (xx - cx) / R, -(yy - cy) / R
+    r2 = x**2 + y**2
+    inside = r2 <= 1
+    z = np.sqrt(np.clip(1 - r2, 0, 1))
+    lat0, lon0 = np.radians(cfg.get("lat0", 22.0)), np.radians(cfg.get("lon0", -100.0))
+    lat = np.arcsin(np.clip(z * np.sin(lat0) + y * np.cos(lat0), -1, 1))
+    lon = lon0 + np.arctan2(x, z * np.cos(lat0) - y * np.sin(lat0))
+    u = (((np.degrees(lon) + 180) % 360) / 360 * PW - 0.5).astype(np.float32)
+    v = ((90 - np.degrees(lat)) / 180 * PH - 0.5).astype(np.float32)
+    Lg, Wg, Bg, Gg = sample([L, white, black, land], u, v)
+    Wg = cv2.GaussianBlur(Wg, (0, 0), cfg.get("soften", 0.8))
+    rho = coastline(day_tone(Lg, Wg, Gg, dark, cfg), Gg, Wg, cfg)
+    # Toward the rim the picture is seen edge on: a touch lighter, so it rounds.
+    rho = rho * (1 - cfg.get("limb", 0.25) * (1 - z) ** 2)
+    if extra:
+        night = night_of(lat, lon, cfg, 0 * Bg) * (1 - Bg)
+        return (unpainted(rho, night, dark, cfg) * inside).astype(np.float32)
+    night = night_of(lat, lon, cfg, Bg)
+    rho = night_tone(rho, night, dark, cfg)
+    rho = np.maximum(rho * inside, 0.85 * rim(inside.astype(np.float32), 1.6))
+    if not dark:
+        sh = np.clip(1 - (((xx - cx) / (0.8 * R)) ** 2 + ((yy - (cy + 1.08 * R)) / (0.09 * R)) ** 2), 0, 1) ** 1.5
+        rho = rho + 0.35 * sh * ~inside
+    return np.clip(rho, 0, 0.96).astype(np.float32)
+
+
+def map_field(cfg, W, H, dark, extra=False):
+    """One day's picture (`day_picture`) laid flat, as the game shows it:
+    `bbox` [south, west, north, east] of it, `fill` of the plate's width,
+    its night (`sun`) and polar night thinned, the left and right ends
+    dissolving over `sides` of its width (the map runs on round), and fine
+    rules along the top and bottom (`rule`)."""
+    L, white, black, land = day_maps(cfg)
+    PH, PW = L.shape
+    s, w, n, e = cfg.get("bbox", (-90, -180, 90, 180))
+    mw = cfg.get("fill", 0.92) * W
+    mh = mw * (n - s) / (e - w)
+    x0, y0 = (W - mw) / 2, cfg.get("cy", 0.47) * H - mh / 2
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    fx, fy = (xx - x0) / mw, (yy - y0) / mh
+    inside = (fx >= 0) & (fx <= 1) & (fy >= 0) & (fy <= 1)
+    lon_d = w + fx * (e - w)
+    lat_d = n - fy * (n - s)
+    u = (((lon_d + 180) % 360) / 360 * PW - 0.5).astype(np.float32)
+    v = np.clip((90 - lat_d) / 180 * PH - 0.5, 0, PH - 1).astype(np.float32)
+    Lg, Wg, Bg, Gg = sample([L, white, black, land], u, v)
+    Wg = cv2.GaussianBlur(Wg, (0, 0), cfg.get("soften", 0.8))
+    rho = coastline(day_tone(Lg, Wg, Gg, dark, cfg), Gg, Wg, cfg)
+    if extra:
+        night = night_of(np.radians(lat_d), np.radians(lon_d), cfg, 0 * Bg) * (1 - Bg)
+        return (unpainted(rho, night, dark, cfg) * inside).astype(np.float32)
+    night = night_of(np.radians(lat_d), np.radians(lon_d), cfg, Bg)
+    rho = night_tone(rho, night, dark, cfg)
+    fade = np.ones_like(rho)
+    side = cfg.get("sides", 0.0)
+    if side:
+        fade = np.clip(np.minimum(fx, 1 - fx) / side, 0, 1)
+        noise = cv2.GaussianBlur(np.random.default_rng(5).random((H, W)).astype(np.float32), (0, 0), 3.0)
+        fade = np.clip(fade * 1.15 - 0.3 * (noise - 0.5), 0, 1) ** 1.3
+    rho = rho * fade * inside
+    rule = cfg.get("rule", 0.0)
+    if rule:
+        edge = np.minimum(np.abs(yy - y0), np.abs(yy - (y0 + mh)))
+        line = np.exp(-((edge / 1.2) ** 2)) * ((fx >= 0) & (fx <= 1)) * fade
+        rho = np.maximum(rho, rule * line)
+    return np.clip(rho, 0, 0.96).astype(np.float32)
+
+
 def field(cfg, W, H, dark):
     # Per-theme overrides: {"light": {...}} or {"dark": {...}} replace keys for
     # that theme only (e.g. a lower density cap for a dark forest on paper).
@@ -974,6 +1169,8 @@ def field(cfg, W, H, dark):
         cfg = {**cfg, **theme}
     if cfg.get("kind") == "globe":
         return globe_field(cfg, W, H, dark)
+    if cfg.get("kind") == "map":
+        return map_field(cfg, W, H, dark)
     return subject_field(cfg, W, H, dark)
 
 
@@ -1114,11 +1311,47 @@ def build_drive(name, cfg, out=None):
     print(f"review sheet {review}", file=sys.stderr)
 
 
+SCENE_STEP = 4
+
+
+def scene_tone(cfg, path):
+    """A day globe or map's opening scene paints the day onto its thinned
+    side. This writes, as JSON, the extra ink that side needs (`unpainted`)
+    in card units: both themes on a grid of SCENE_STEP px from (x, y), w by h
+    cells, each cell 4 bits (k/15 of 0.96), two cells a byte, in base64."""
+    import base64
+
+    W, H, _ = SIZES["card"]
+    grids = {}
+    for theme in ("light", "dark"):
+        dark = theme == "dark"
+        c = {**cfg, **cfg[theme]} if isinstance(cfg.get(theme), dict) else cfg
+        f = day_globe_field if c.get("kind") == "globe" else map_field
+        grids[theme] = f(c, W, H, dark, extra=True)
+    ys, xs = np.nonzero(np.maximum(grids["light"], grids["dark"]) > 0.02)
+    S = SCENE_STEP
+    x0, y0 = int(xs.min()) // S * S, int(ys.min()) // S * S
+    x1, y1 = -(-(int(xs.max()) + 1) // S) * S, -(-(int(ys.max()) + 1) // S) * S
+    w, h = (x1 - x0) // S, (y1 - y0) // S
+    doc = {"step": S, "x": x0, "y": y0, "w": w, "h": h}
+    for theme, g in grids.items():
+        cells = cv2.resize(g[y0:y1, x0:x1], (w, h), interpolation=cv2.INTER_AREA).ravel()
+        q = np.clip(np.round(cells / 0.96 * 15), 0, 15).astype(np.uint8)
+        if q.size % 2:
+            q = np.append(q, 0)
+        doc[theme] = base64.b64encode((q[0::2] << 4 | q[1::2]).astype(np.uint8).tobytes()).decode()
+    Path(path).write_text(json.dumps(doc) + "\n")
+    print(f"scene tone {path} ({w}x{h} cells)", file=sys.stderr)
+
+
 def build(name, cfg, out, sizes=("card",), themes=("light", "dark"), frames=3):
     if cfg.get("kind") == "drive":
         return build_drive(name, cfg, out)
+    elsewhere = out is not None
     out = Path(out) if out else DEFAULT_OUT
     out.mkdir(parents=True, exist_ok=True)
+    if cfg.get("scene") and "card" in sizes:
+        scene_tone(cfg, out / f"{name}-scene.json" if elsewhere else REPO / cfg["scene"])
     for theme in themes:
         dark = theme == "dark"
         suffix = "-dark" if dark else ""

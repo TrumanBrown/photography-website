@@ -369,6 +369,33 @@
     "lat0": 22.0
   },
   "earth-day": {
+    "note": "Typhoon Hagibis · the Pacific, October 9, 2019",
+    "kind": "globe",
+    "src": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=1280&HEIGHT=640&FORMAT=image/jpeg&TIME=2019-10-09",
+    "lon0": 138.0,
+    "lat0": 16.0,
+    "sun": [-6.05, -162.0],
+    "soften": 1.0,
+    "coast": 0.5,
+    "scene": "src/lib/scenes/earth-day-day.json",
+    "credit": "NASA EOSDIS GIBS / Worldview, VIIRS on NOAA-20, corrected reflectance in true colour, October 9, 2019, fetched the way scripts/build-earth-day.mjs fetches a round's whole Earth. NASA imagery has no copyright (public domain). Coastlines from src/lib/geo-land.json. The day isn't one of the rounds, so the card gives nothing away."
+  },
+  "earth-day-b": {
+    "note": "The whole Earth · October 9, 2019",
+    "kind": "map",
+    "src": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=1280&HEIGHT=640&FORMAT=image/jpeg&TIME=2019-10-09",
+    "bbox": [-62, -180, 76, 180],
+    "fill": 0.96,
+    "track": [-62, 0.2],
+    "rule": 0.8,
+    "soften": 1.6,
+    "coast": 0.9,
+    "cloud": [0.5, 0.8],
+    "light": { "ground": 0.3 },
+    "scene": "src/lib/scenes/earth-day-b-day.json",
+    "credit": "NASA EOSDIS GIBS / Worldview, VIIRS on NOAA-20, corrected reflectance in true colour, October 9, 2019, fetched the way scripts/build-earth-day.mjs fetches a round's whole Earth. NASA imagery has no copyright (public domain). Coastlines from src/lib/geo-land.json. The day isn't one of the rounds, so the card gives nothing away."
+  },
+  "earth-day-c": {
     "note": "The globe · new day every day",
     "kind": "globe",
     "lon0": 20.0,
