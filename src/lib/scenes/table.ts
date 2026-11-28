@@ -12,6 +12,8 @@ import herping from "./herping";
 import hiking from "./hiking";
 import howHigh from "./how-high";
 import howHighB from "./how-high-b";
+import outOfPlace from "./out-of-place";
+import outOfPlaceB from "./out-of-place-b";
 import { type Dots, median, split } from "./stage";
 
 /**
@@ -32,6 +34,8 @@ export const SCENES: Record<string, Scene> = {
   "how-high-b": howHighB,
   "earth-day": earthDay,
   "earth-day-b": earthDayB,
+  "out-of-place": outOfPlace,
+  "out-of-place-b": outOfPlaceB,
 };
 
 export interface Staged {

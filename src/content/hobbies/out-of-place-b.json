@@ -1,0 +1,9 @@
+{
+  "title": "Out of place · B",
+  "summary": "Six animals, five recorded at the same place in the same month. Find the one that wasn't.",
+  "intro": "Six animals, and five were recorded at the same place in the same month. The sixth has never been recorded near it. Find it in as few tries as you can.",
+  "plateNote": "Baird's tapir · Costa Rica, August 2026",
+  "order": 11,
+  "kind": "puzzle",
+  "interactive": "out-of-place"
+}
