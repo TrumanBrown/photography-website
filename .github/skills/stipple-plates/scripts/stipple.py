@@ -966,7 +966,61 @@ def globe_field(cfg, W, H, dark):
     return np.clip(rho, 0, 0.96).astype(np.float32)
 
 
-def field(cfg, W, H, dark):
+def rivers_field(cfg, W, H, dark, r0):
+    """A river system as a map (scripts/rivers.py builds it from public-domain
+    data): the basin a pale wash inside its divide, every river a line of dense
+    dots that thickens downstream, and the sea a sparse tone round the mouth.
+    Land outside the basin is bare paper, so the basin reads as one shape."""
+    from rivers import network
+
+    net = network(cfg)
+    k = W / 880
+    ss = 2
+    big = (W * ss, H * ss)
+
+    def poly(rings):
+        m = np.zeros(big[::-1], np.uint8)
+        for ring in rings:
+            cv2.fillPoly(m, [np.round(np.asarray(ring) * k * ss).astype(np.int32)], 255)
+        return cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+
+    basin = poly(net["basin"])
+    sea = poly(net["sea"])
+    mx, my = net["mouth"] * k
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    # The coast: a pen line along the sea's edge.
+    coast = rim(sea, 1.1)
+    # The sea and its coast fade out away from the mouth, wider than tall.
+    reach = cfg.get("sea_glow", 0.22) * W
+    near = np.clip(1 - np.hypot((xx - mx) / reach, (yy - my) / (0.55 * reach)), 0, 1)
+    sea *= near**1.2
+    coast *= np.clip(1.6 * near, 0, 1) ** 0.8
+    # Lines: a minimum width in dots, so the smallest tributary is still a
+    # row of dots at the mini size.
+    wmin = cfg.get("line_min", 2.1) * r0
+    lo, hi = cfg.get("line_tone", (0.95, 0.95))
+    wmax = max(float(r["w"].max()) for r in net["rivers"])
+    lines = np.zeros(big[::-1], np.uint8)
+    # Thin ones first, so a big river's tone wins where they meet.
+    for r in sorted(net["rivers"], key=lambda r: float(r["w"].max())):
+        p = r["p"] * k * ss
+        w = np.maximum(r["w"] * k, wmin) * ss
+        for i in range(1, len(p)):
+            tone = lo + (hi - lo) * min(1.0, float(r["w"][i]) / wmax) ** 0.5
+            cv2.line(lines, tuple(np.round(p[i - 1] * 16).astype(int)), tuple(np.round(p[i] * 16).astype(int)), int(255 * tone), max(1, int(round((w[i - 1] + w[i]) / 2))), cv2.LINE_AA, shift=4)
+    lines = cv2.resize(lines, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    # Light from the top left, as on the globe: the far side of the basin a
+    # touch darker on paper, brighter on scratchboard.
+    lit = np.clip(0.5 + 0.5 * ((xx / W - 0.5) * 0.6 + (yy / H - 0.5) * 0.8), 0, 1)
+    divide = rim(basin, 1.2)
+    if dark:
+        rho = (0.07 + 0.08 * (1 - lit)) * basin + 0.07 * sea + 0.45 * divide + 0.7 * coast
+    else:
+        rho = (0.1 + 0.1 * lit) * basin + 0.12 * sea + 0.55 * divide + 0.8 * coast
+    return np.clip(np.maximum(rho, lines), 0, 0.96).astype(np.float32)
+
+
+def field(cfg, W, H, dark, r0=1.25):
     # Per-theme overrides: {"light": {...}} or {"dark": {...}} replace keys for
     # that theme only (e.g. a lower density cap for a dark forest on paper).
     theme = cfg.get("dark" if dark else "light")
@@ -974,6 +1028,8 @@ def field(cfg, W, H, dark):
         cfg = {**cfg, **theme}
     if cfg.get("kind") == "globe":
         return globe_field(cfg, W, H, dark)
+    if cfg.get("kind") == "rivers":
+        return rivers_field(cfg, W, H, dark, r0)
     return subject_field(cfg, W, H, dark)
 
 
@@ -1127,7 +1183,7 @@ def build(name, cfg, out, sizes=("card",), themes=("light", "dark"), frames=3):
             c = cfg
             if size == "icon":
                 c = dict(cfg, **ICON_OVERRIDES, weight=cfg.get("weight", 0.46) + 0.14)
-            rho = field(c, W, H, dark)
+            rho = field(c, W, H, dark, r0)
             rng = np.random.default_rng(11)
             pts = lloyd(rho, dot_count(rho, r0), 60, rng)
             save(render(pts, rho, r0, rng), out / f"{name}-{size}{suffix}.webp", theme)

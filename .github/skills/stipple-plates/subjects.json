@@ -391,19 +391,23 @@
     "stones": true
   },
   "downstream": {
-    "note": "Wood duck · near Seattle, March 2026",
-    "src": "late-winter-washington-hikes-and-birds-2026/DSC05447.JPEG",
-    "crop": [0.33, 0.24, 0.92, 0.615],
-    "exclude": [
-      [
-        [0.55, 0.9],
-        [1.0, 0.9],
-        [1.0, 1.0],
-        [0.55, 1.0]
-      ]
-    ],
-    "fill": [0.84, 0.6],
-    "cy": 0.47
+    "note": "The Mississippi · new drop every day",
+    "kind": "rivers",
+    "scene": "src/lib/scenes/downstream-rivers.json",
+    "note_data": "Rivers: Natural Earth 1:10m rivers and lake centerlines with the North America supplement (public domain). Basin: USGS Watershed Boundary Dataset 2-digit regions 05, 06, 07, 08, 10 and 11 (public domain). Coast: Natural Earth 1:10m land. Albers equal-area conic, as USGS maps the lower 48.",
+    "huc2": ["05", "06", "07", "08", "10", "11"],
+    "mouth": [-89.42, 28.93],
+    "source": [-111.48, 44.55],
+    "sea_name": "Gulf of Mexico",
+    "rank": 9,
+    "lakes": true,
+    "fill": [0.92, 0.88],
+    "cy": 0.47,
+    "sea_reach": 0.03,
+    "width": [1.6, 15.0],
+    "width_pow": 0.6,
+    "line_tone": [0.62, 0.96],
+    "tribs": 12
   },
   "herping-drive": {
     "note": "Night drive roadside: sword fern, skunk cabbage, Douglas fir, western red cedar and moss-hung limbs · public-domain and CC0 photos from Wikimedia Commons",

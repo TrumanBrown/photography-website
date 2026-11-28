@@ -1,6 +1,7 @@
 import aquarium from "./aquarium";
 import birding from "./birding";
 import crab from "./crab";
+import downstream from "./downstream";
 import type { Scene } from "./engine";
 import fishing from "./fishing";
 import globe from "./globe";
@@ -14,6 +15,7 @@ import { type Dots, median, split } from "./stage";
  */
 export const SCENES: Record<string, Scene> = {
   "narrow-nature": globe,
+  downstream,
   "aquarium-keeping": aquarium,
   "tide-pooling": crab,
   fishing,
