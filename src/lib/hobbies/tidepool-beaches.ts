@@ -243,7 +243,7 @@ export const OTHER_LIFE: Record<string, OtherLife> = {
   "bull-kelp": {
     common: "Bull kelp",
     scientific: "Nereocystis luetkeana",
-    fact: "It lives one season, growing from a spore to as much as 30 m long, held up by a single gas-filled float.",
+    fact: "It lives one season, growing from a spore to as much as 100 feet long, held up by a single gas-filled float.",
   },
   eelgrass: {
     common: "Eelgrass",
@@ -253,7 +253,7 @@ export const OTHER_LIFE: Record<string, OtherLife> = {
   "tube-worms": {
     common: "Spiral tube worms",
     scientific: "Spirorbinae",
-    fact: "Each tiny white coil is the limy tube of a worm a few millimetres long, which fans out feathery gills when the tide covers it.",
+    fact: "Each tiny white coil is the limy tube of a worm a fraction of an inch long, which fans out feathery gills when the tide covers it.",
   },
   surfgrass: {
     common: "Surfgrass",
