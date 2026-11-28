@@ -5,9 +5,11 @@ import {
   dayOf,
   dayOrder,
   nextMore,
+  pickMore,
   readDay,
   readMore,
   shareText,
+  startMore,
 } from "./puzzle-daily";
 
 describe("dayNumber", () => {
@@ -55,15 +57,30 @@ describe("readDay", () => {
 });
 
 describe("More rounds", () => {
-  it("resets the count when the day turns", () => {
-    expect(readMore({ day: 4, played: [1, 2], scores: {} }, 5)).toEqual({
-      day: 5,
-      played: [],
-      scores: {},
-    });
+  it("resets the count when the day turns but keeps what's been seen", () => {
+    expect(
+      readMore({ day: 4, played: [1, 2], scores: {}, seen: { 1: 4 } }, 5),
+    ).toEqual({ day: 5, played: [], scores: {}, seen: { 1: 4 } });
     expect(
       readMore({ day: 5, played: [1, "x"], scores: { 1: 90 } }, 5),
-    ).toEqual({ day: 5, played: [1], scores: { 1: 90 } });
+    ).toEqual({ day: 5, played: [1], scores: { 1: 90 }, seen: {} });
+  });
+
+  it("deals rounds never seen first, then the one seen longest ago", () => {
+    const order = [3, 0, 2, 1];
+    let state = readMore(null, 10);
+    state = startMore(state, 3);
+    state = { ...state, played: [3] };
+    expect(pickMore(order, state)).toBe(0);
+    const old = {
+      day: 12,
+      played: [],
+      scores: {},
+      seen: { 0: 11, 1: 9, 2: 10, 3: 12 },
+    };
+    expect(pickMore(order, old)).toBe(1);
+    expect(pickMore(order, { ...old, played: [0, 1, 2, 3] })).toBe(null);
+    expect(pickMore(order, { ...old, played: [0] }, 1)).toBe(null);
   });
 
   it("deals unplayed rounds in the day's order and stops at the cap", () => {
@@ -71,7 +88,7 @@ describe("More rounds", () => {
     expect([...order].sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
     expect(dayOrder(8, 20000)).toEqual(order);
     expect(dayOrder(8, 20001)).not.toEqual(order);
-    const state = { day: 20000, played: [order[0]], scores: {} };
+    const state = { day: 20000, played: [order[0]], scores: {}, seen: {} };
     expect(nextMore(order, state, 5)).toBe(order[1]);
     expect(nextMore(order, { ...state, played: order.slice(0, 5) }, 5)).toBe(
       null,

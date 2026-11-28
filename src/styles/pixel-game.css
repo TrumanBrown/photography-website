@@ -464,6 +464,16 @@ html.dark .dl-key[aria-expanded="true"] {
   font-size: 21px;
   white-space: nowrap;
 }
+/* The mute key (puzzle-sound.ts soundKey): the same small key, square, with
+   a pixel speaker drawn at 2 px a pixel. */
+.pz-sound {
+  width: 30px;
+  padding: 0 0 2px;
+}
+.pz-sound svg {
+  width: 22px;
+  height: 18px;
+}
 .dl-back {
   height: 26px;
   padding: 0 9px 2px;

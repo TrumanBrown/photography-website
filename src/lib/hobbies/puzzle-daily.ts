@@ -75,19 +75,34 @@ export function readDay<T>(
   return check(s);
 }
 
-/** How many More rounds a browser has played today, and which. */
+/** The cap on More rounds a browser gets a day, the same on every puzzle. */
+export const MORE_PER_DAY = 10;
+
+/**
+ * How many More rounds a browser has played today, and which, plus every
+ * round it has ever started (`seen`, round index to the day it was started),
+ * so a keen player doesn't meet a round again until the pool runs out.
+ */
 export interface MoreState {
   day: number;
   played: number[];
   scores: Record<string, number>;
+  seen: Record<string, number>;
 }
 
-/** More rounds from storage, with today's count reset when the day turns. */
+/**
+ * More rounds from storage. Today's count resets when the day turns; what's
+ * been seen carries over.
+ */
 export function readMore(raw: unknown, day: number): MoreState {
-  const fresh: MoreState = { day, played: [], scores: {} };
+  const fresh: MoreState = { day, played: [], scores: {}, seen: {} };
   if (!raw || typeof raw !== "object") return fresh;
   const s = raw as Partial<MoreState>;
-  if (s.day !== day) return fresh;
+  const seen: Record<string, number> = {};
+  if (s.seen && typeof s.seen === "object")
+    for (const [k, v] of Object.entries(s.seen))
+      if (Number.isInteger(Number(k)) && Number.isFinite(v)) seen[k] = v;
+  if (s.day !== day) return { ...fresh, seen };
   return {
     day,
     played: Array.isArray(s.played)
@@ -97,7 +112,33 @@ export function readMore(raw: unknown, day: number): MoreState {
       s.scores && typeof s.scores === "object"
         ? (s.scores as Record<string, number>)
         : {},
+    seen,
   };
+}
+
+/**
+ * The next More round to deal: the first in today's `order` this browser has
+ * never started, or once it has started them all, the one it started longest
+ * ago. Null once today's `cap` is reached.
+ */
+export function pickMore(
+  order: number[],
+  state: MoreState,
+  cap = MORE_PER_DAY,
+): number | null {
+  if (state.played.length >= cap) return null;
+  const open = order.filter((i) => !state.played.includes(i));
+  if (!open.length) return null;
+  const fresh = open.find((i) => !(String(i) in state.seen));
+  if (fresh !== undefined) return fresh;
+  return open.reduce((a, b) =>
+    (state.seen[String(b)] ?? 0) < (state.seen[String(a)] ?? 0) ? b : a,
+  );
+}
+
+/** `state` with round `i` started today. */
+export function startMore(state: MoreState, i: number): MoreState {
+  return { ...state, seen: { ...state.seen, [String(i)]: state.day } };
 }
 
 /**
