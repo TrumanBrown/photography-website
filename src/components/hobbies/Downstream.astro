@@ -137,16 +137,32 @@ const { title = "Downstream" } = Astro.props;
       hidden
       aria-labelledby="ds-card-sea"
     >
-      <header class="ds-card-hd">
-        <span class="dl-px15 ds-card-kicker" data-ds-card-kicker></span>
-        <h2 class="dl-px25" id="ds-card-sea" tabindex="-1" data-ds-card-sea>
-        </h2>
-        <p class="dl-px15 ds-card-at" data-ds-card-at></p>
-      </header>
-      <p class="dl-px25 ds-card-len" data-ds-card-len></p>
-      <ol class="ds-route" data-ds-route></ol>
-      <p class="ds-fact" data-ds-fact></p>
-      <dl class="ds-points" data-ds-points></dl>
+      <div class="ds-card-body" data-ds-card-body>
+        <header class="ds-card-hd">
+          <span class="dl-px15 ds-card-kicker" data-ds-card-kicker></span>
+          <h2 class="dl-px25" id="ds-card-sea" tabindex="-1" data-ds-card-sea>
+          </h2>
+          <p class="dl-px15 ds-card-at" data-ds-card-at></p>
+        </header>
+        <p class="dl-px25 ds-card-len" data-ds-card-len></p>
+        <ol class="ds-route" data-ds-route></ol>
+        <p class="ds-fact" data-ds-fact></p>
+        <dl class="ds-points" data-ds-points></dl>
+        <details class="ds-src">
+          <summary class="dl-px15">Where the rivers come from</summary>
+          <p>
+            Every route is the US Geological Survey's own downstream path from
+            the spot, along its NHDPlus river lines, with names from its
+            Geographic Names Information System and heights from its 3D
+            Elevation Program. Lengths are measured along those lines, which
+            follow every bend at 1:100,000, so some run longer than the lengths
+            in books. Lakes are from Natural Earth. All public domain.
+          </p>
+          <p>
+            The fact: <a data-ds-fact-src target="_blank" rel="noopener"></a>
+          </p>
+        </details>
+      </div>
       <div class="ds-card-keys">
         <button type="button" class="dl-key dl-key-small" data-ds-copy
           >Copy result</button
@@ -157,20 +173,6 @@ const { title = "Downstream" } = Astro.props;
           data-ds-route-key>Whole river</button
         >
       </div>
-      <details class="ds-src">
-        <summary class="dl-px15">Where the rivers come from</summary>
-        <p>
-          Every route is the US Geological Survey's own downstream path from the
-          spot, along its NHDPlus river lines, with names from its Geographic
-          Names Information System and heights from its 3D Elevation Program.
-          Lengths are measured along those lines, which follow every bend at
-          1:100,000, so some run longer than the lengths in books. Lakes are
-          from Natural Earth. All public domain.
-        </p>
-        <p>
-          The fact: <a data-ds-fact-src target="_blank" rel="noopener"></a>
-        </p>
-      </details>
     </article>
   </div>
   <p class="dl-sr" aria-live="polite" data-ds-announce></p>
@@ -741,6 +743,9 @@ const { title = "Downstream" } = Astro.props;
   }
 
   /* ---------- The answer card ---------- */
+  /* The card's body scrolls inside it when it's taller than the room, and
+     the two keys stay at its foot, outside the scroll, so nothing runs
+     under them. */
   .ds-card {
     position: absolute;
     z-index: 4;
@@ -750,13 +755,21 @@ const { title = "Downstream" } = Astro.props;
     width: 400px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
     padding: 18px 20px 16px;
-    overflow: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
+    overflow: hidden;
     user-select: text;
     -webkit-user-select: text;
+  }
+  .ds-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rim) transparent;
   }
   .ds-card-hd {
     display: grid;
@@ -861,9 +874,12 @@ const { title = "Downstream" } = Astro.props;
   }
   .ds-card-keys {
     display: flex;
+    flex: none;
     flex-wrap: wrap;
     gap: 16px;
-    padding: 6px 0 4px;
+    margin-top: 12px;
+    padding: 12px 0 4px;
+    box-shadow: 0 -3px 0 var(--rim);
   }
   .ds-card-keys .dl-key-small {
     height: 40px;
@@ -1114,8 +1130,11 @@ const { title = "Downstream" } = Astro.props;
       bottom: calc(var(--edge) + 6px);
       width: auto;
       max-height: 56%;
-      gap: 8px;
       padding: 11px 12px 0;
+    }
+    .ds-card-body {
+      gap: 8px;
+      padding-bottom: 8px;
     }
     .ds-card-kicker {
       display: none;
@@ -1167,17 +1186,11 @@ const { title = "Downstream" } = Astro.props;
       font-size: 24px;
       padding-top: 4px;
     }
-    /* A long river list scrolls under the keys, which stay on screen. */
     .ds-card-keys {
-      position: sticky;
-      bottom: 0;
-      z-index: 1;
       flex-wrap: nowrap;
       gap: 12px;
-      margin-top: auto;
+      margin-top: 0;
       padding: 8px 0 9px;
-      background: var(--slate);
-      box-shadow: 0 -3px 0 var(--rim);
     }
     .ds-card-keys .dl-key-small {
       flex: 1 1 0;
@@ -1198,12 +1211,8 @@ const { title = "Downstream" } = Astro.props;
     .ds-fact {
       order: 4;
     }
-    .ds-card-keys {
-      order: 8;
-    }
     .ds-src {
       order: 9;
-      padding-bottom: 10px;
     }
     .ds-tag {
       font-size: 16px;
