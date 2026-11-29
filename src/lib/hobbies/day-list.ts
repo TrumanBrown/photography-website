@@ -90,6 +90,22 @@ import {
   type Tier,
 } from "./day-list-reveal";
 import { TIER_RGB, entryFraction } from "./pixel-game";
+import { MORE_PER_DAY, dailyRound, dayOf } from "./puzzle-daily";
+import {
+  buySound,
+  doneSound,
+  hitSound,
+  holdSound,
+  lockSound,
+  nextSound,
+  pickSound,
+  soundKey,
+  stampSound,
+  stopHold,
+  tickSound,
+  unlockSound,
+} from "./puzzle-sound";
+import { kmToMiles, miles, milesToKm } from "../units";
 import puzzles from "./day-list.json";
 import { nameParts } from "./day-list-names";
 import { speciesName } from "../species-name";
@@ -180,8 +196,17 @@ const MAX_MONTH_POINTS = 1000;
 
 const DAILY_KEY = "day-list-v2";
 const EXTRA_KEY = "day-list-extra-v1";
-/** Extra lists a browser can start in a day. The pool is finite, so pace it. */
-export const EXTRA_PER_DAY = 10;
+/** Extra lists a browser can start in a day, the same cap as every puzzle's. */
+export const EXTRA_PER_DAY = MORE_PER_DAY;
+
+/**
+ * The day list 1 was played. Until November 2026 the daily list was today's
+ * day number modulo the set's size, 39 rounds, which put list 1 on October 22,
+ * 2026. Counting from that day plays every day up to the change exactly as it
+ * was, list numbers and all, and a round added to the end of the set waits its
+ * turn instead of shifting everyone's today (`dailyRound`).
+ */
+export const EPOCH = dayOf("2026-10-22");
 
 const MAP_LABEL =
   "World map. Each species draws a ring round your pin, as far as half its sightings are from the spot. Tap where you think the six were seen. Arrow keys move the pin, plus and minus zoom.";
@@ -201,19 +226,25 @@ const count = (value: number): string =>
 const clamp = (v: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, v));
 
+/** Rounded up to two figures: 3,229 reads 3,300 and 747 reads 750. */
+const upTwoFigures = (n: number): number => {
+  const step = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1);
+  return Math.ceil(n / step - 1e-9) * step;
+};
+
 /**
- * A reach rounded up to two figures, so "half within" stays true: 3,229 km
- * reads 3,300 and 747 reads 750.
+ * A reach in miles, rounded up to two figures so "half within" stays true:
+ * 3,229 km is 2,006 miles and reads 2,100. The ring is drawn at exactly this
+ * many miles, so the map and the card agree.
  */
-export function reachKm(km: number): number {
-  const step = 10 ** Math.max(0, Math.floor(Math.log10(km)) - 1);
-  return Math.ceil(km / step) * step;
+export function reachMiles(km: number): number {
+  return upTwoFigures(kmToMiles(km));
 }
 
 /** The line under a species name, read out for each card. */
 export function reachLine(clue: Pick<Clue, "reach" | "global">): string {
   return clue.reach
-    ? `Half its sightings within ${count(reachKm(clue.reach))} km of the spot`
+    ? `Half its sightings within ${count(reachMiles(clue.reach))} miles of the spot`
     : `${count(clue.global)} sightings worldwide`;
 }
 
@@ -397,6 +428,9 @@ type Scored = ReturnType<typeof scoreGuess>;
 
 export { entryFraction } from "./pixel-game";
 
+/** Where the tape's ticks end up, by tier: a far guess ends low. */
+const TAPE_TOP = [0.3, 0.45, 0.65, 0.9, 1];
+
 /** Where to send people from the share text. */
 const SHARE_URL = `${siteConfig.domain}/hobbies/narrow-nature`;
 
@@ -434,8 +468,7 @@ export function shareText(result: {
         : off <= 3
           ? "\u{1F7E7}"
           : "\u2B1C";
-  const where =
-    km === 0 ? "inside the boundary" : `${count(Math.round(km))} km off`;
+  const where = km === 0 ? "inside the boundary" : `${miles(km)} off`;
   return [
     `Narrow nature list ${result.list}, ${DATE_SHORT.format(result.date)}`,
     read,
@@ -887,7 +920,8 @@ export function initDayList(root: HTMLElement): void {
   const creditList = q<HTMLElement>("[data-daylist-credit-list]");
 
   const day = todayNumber();
-  const daily = ROUNDS[day % ROUNDS.length];
+  const today = dailyRound(day, EPOCH, ROUNDS.length);
+  const daily = ROUNDS[today.index];
   const isDark = () => document.documentElement.classList.contains("dark");
   const coarse = window.matchMedia("(pointer: coarse)");
 
@@ -1495,7 +1529,7 @@ export function initDayList(root: HTMLElement): void {
         if (!e.css && it.i !== newest) continue;
         if (e.css && !g.flying && !(g.landed && now() >= g.landed)) continue;
         if (!e.css && it.rpx < DOT) continue;
-        const text = `${count(twoFigures(it.labelKm))} km`;
+        const text = `${count(twoFigures(kmToMiles(it.labelKm)))} mi`;
         const w = textW(text, font) + (phone ? 10 : 14);
         const h = phone ? 20 : 24;
         const tokR = (TOK + 4) * u * 0.5;
@@ -1578,7 +1612,7 @@ export function initDayList(root: HTMLElement): void {
     // The readout by the score: the newest ring's figure, rolling with it.
     const it = items.find((x) => x.i === newest);
     if (it) {
-      const text = count(twoFigures(it.labelKm));
+      const text = count(twoFigures(kmToMiles(it.labelKm)));
       if (reachEl!.textContent !== text) reachEl!.textContent = text;
       readout!.style.setProperty("--g-c", tintOf(it.i).hex);
     } else if (ready && newest === null && reachEl!.textContent !== "?") {
@@ -1917,6 +1951,8 @@ export function initDayList(root: HTMLElement): void {
       if (Math.hypot(a.x - b.x, a.y - b.y) <= NEAR_PX) pins.tapNear(pin);
       else pins.drop(pin, was);
     }
+    // A blip as a dropped pin lands (it takes 128 to 148ms to fall).
+    if (how === "tap") setTimeout(() => pickSound(0), reduced() ? 0 : 130);
     surface!.classList.add("is-placed");
     blockVersion++;
     syncLock();
@@ -2237,8 +2273,8 @@ export function initDayList(root: HTMLElement): void {
         clue.global,
       )} <small>seen</small></span><span class="dl-sr">${line}</span></p>`;
     }
-    const km = count(reachKm(clue.reach));
-    return `<p class="dl-card-reach dl-px15" title="${line}"><span aria-hidden="true"><small>within</small> ${km} <small>km</small></span><span class="dl-sr">${line}</span></p>`;
+    const mi = count(reachMiles(clue.reach));
+    return `<p class="dl-card-reach dl-px15" title="${line}"><span aria-hidden="true"><small>within</small> ${mi} <small>mi</small></span><span class="dl-sr">${line}</span></p>`;
   }
 
   function cardFace(i: number): string {
@@ -2296,7 +2332,7 @@ export function initDayList(root: HTMLElement): void {
     if (!clue) return;
     pickEl.style.setProperty("--c", tintOf(i).hex);
     const reach = clue.reach
-      ? `within ${count(reachKm(clue.reach))} km`
+      ? `within ${count(reachMiles(clue.reach))} mi`
       : `${count(clue.global)} seen`;
     pickEl.innerHTML = `<i></i><b>${hiddenNameHtml(clue.name)}</b><span>${reach}</span>`;
     Array.from(tray!.children).forEach((li, j) =>
@@ -2332,6 +2368,7 @@ export function initDayList(root: HTMLElement): void {
     const img = photoSoon(clue.photo);
     if (reduced() || typeof li.animate !== "function") {
       slot(i);
+      setTimeout(() => pickSound(i), 170);
       return;
     }
     const half = 70;
@@ -2353,6 +2390,9 @@ export function initDayList(root: HTMLElement): void {
     pic.append(cv);
     const loaded = await img;
     if (mine !== generation) return;
+    // The coin has gone out by now; the card turning up gets its own blip,
+    // a step higher for each card along.
+    pickSound(i);
     const steps = [26, 14, 8, 4];
     blocky(cv, loaded, pic, steps[0]);
     face.animate(
@@ -2460,6 +2500,7 @@ export function initDayList(root: HTMLElement): void {
     ms = 360,
     from: number | null = null,
     ease: (k: number) => number = (k) => k,
+    onStep?: (k: number) => void,
   ): Promise<void> {
     const start = from ?? Number(el.dataset.value ?? to);
     el.dataset.value = String(to);
@@ -2477,7 +2518,11 @@ export function initDayList(root: HTMLElement): void {
         const v = start + (to - start) * ease(k);
         // Whole tens on the way, never past where it's going.
         const tens = to > start ? Math.floor(v / 10) : Math.ceil(v / 10);
-        el.textContent = count(k >= 1 ? to : tens * 10);
+        const text = count(k >= 1 ? to : tens * 10);
+        if (el.textContent !== text) {
+          el.textContent = text;
+          onStep?.(k);
+        }
       },
       (k) => Math.round(k * steps) / steps,
     );
@@ -2779,6 +2824,8 @@ export function initDayList(root: HTMLElement): void {
 
   function setMonth(j: number): void {
     if (done || revealing) return;
+    // Up the scale through the year, two months a step.
+    if (j !== month) pickSound(Math.floor(j / 2));
     month = j;
     syncMonths();
     syncLock();
@@ -2892,6 +2939,7 @@ export function initDayList(root: HTMLElement): void {
     picked = null;
     if (phone) hot = null;
     const k = lines - 1;
+    buySound();
     ringIn(k, mine);
     void turn(k);
     if (lines < round.clues.length) slot(lines);
@@ -2929,6 +2977,7 @@ export function initDayList(root: HTMLElement): void {
     const li = target?.closest<HTMLElement>(".dl-card.is-shown");
     if (!li || done) return;
     picked = Number(li.dataset.i);
+    pickSound(picked);
     hot = picked;
     syncPick();
     m.redraw();
@@ -2967,7 +3016,7 @@ export function initDayList(root: HTMLElement): void {
   /* ------------------------------------------------------------ the answer */
 
   const verdictLine = (r: Scored) =>
-    r.km === 0 ? "Inside the boundary" : `${count(r.km)} km off`;
+    r.km === 0 ? "Inside the boundary" : `${miles(r.km)} off`;
 
   /** Share on a phone, where most plays are; copy everywhere else. */
   const sharesNatively = () =>
@@ -3068,7 +3117,7 @@ export function initDayList(root: HTMLElement): void {
     const el = document.createElement("span");
     el.className = "dl-tape dl-px15";
     el.setAttribute("aria-hidden", "true");
-    el.textContent = "0 km";
+    el.textContent = "0 mi";
     labels!.append(el);
     tapeEl = el;
   }
@@ -3081,8 +3130,13 @@ export function initDayList(root: HTMLElement): void {
     const el = tapeEl;
     if (!a || !el || !result) return;
     const head = Math.min(headAt(a.plan, a.frac, t - a.t0), a.frac);
-    const text = `${count(tapeKm(result.km, head, a.frac))} km`;
-    if (el.textContent !== text) el.textContent = text;
+    const text = miles(tapeKm(result.km, head, a.frac));
+    if (el.textContent !== text) {
+      el.textContent = text;
+      // A tick for each new figure, pitched up as the line closes in and
+      // the closer the guess, the higher it ends (puzzle-sound's tape).
+      if (head > 0) tickSound((head / a.frac) * TAPE_TOP[a.plan.tier]);
+    }
     const p = m.project(
       lerp(a.pin.lon, a.to.lon, head),
       lerp(a.pin.lat, a.to.lat, head),
@@ -3187,6 +3241,7 @@ export function initDayList(root: HTMLElement): void {
   }
 
   function showBanner(r: Scored, animate: boolean): void {
+    const mine = generation;
     let el = ui!.querySelector<HTMLElement>(":scope > .dl-banner");
     if (!el) {
       el = document.createElement("div");
@@ -3201,6 +3256,14 @@ export function initDayList(root: HTMLElement): void {
     )}</span>`;
     blockVersion++;
     if (!animate || reduced()) return;
+    // The thump as it lands: where the banner bottoms out as it drops, or
+    // on a close guess where the verdict stamps onto it.
+    setTimeout(
+      () => {
+        if (mine === generation) stampSound();
+      },
+      plan.stamp ? 260 : 200,
+    );
     if (!plan.stamp) {
       el.animate(
         [
@@ -3335,6 +3398,8 @@ export function initDayList(root: HTMLElement): void {
       await m.fit(answerBox(), { animate: false, room: answerRoom });
       if (mine !== generation) return;
       ans = settledAnswer();
+      // Reduced motion plays only the hit; a round restored plays nothing.
+      if (animate) hitSound(revealPlan(r.km).tier);
       showCoords();
       typeCoords(1);
       showName(false);
@@ -3416,6 +3481,7 @@ export function initDayList(root: HTMLElement): void {
       // while the rings drift in, the boundary inks in from where the line
       // touched it, then the finder slams in.
       const ink = Math.min(320, plan.hold);
+      holdSound(plan.hold);
       await Promise.all([
         tween(
           plan.hold,
@@ -3445,6 +3511,7 @@ export function initDayList(root: HTMLElement): void {
     // close guess the map flashes in the result's colour, ripples run out
     // from the pin, the rings shudder and the pin gives under it.
     a.hitAt = now();
+    hitSound(plan.tier);
     if (plan.flash) hitTape(plan.tier);
     if (plan.hold > 0) {
       a.settle = a.hitAt;
@@ -3486,7 +3553,9 @@ export function initDayList(root: HTMLElement): void {
     // bigger score and a closer guess.
     const ms = Math.min(plan.count, 500 + r.score / 4);
     const ease = (k: number) => countEase(plan, k);
-    const counting = countTo(worthEl!, r.score, ms, 0, ease);
+    const counting = countTo(worthEl!, r.score, ms, 0, ease, (k) =>
+      tickSound(0.6 + 0.4 * k, true),
+    );
     worthEl!.animate(
       [{ transform: "scale(1.12)" }, { transform: "scale(1)" }],
       {
@@ -3506,6 +3575,7 @@ export function initDayList(root: HTMLElement): void {
       ?.focus({ preventScroll: true });
     await counting;
     if (mine !== generation) return;
+    if (mode === "extra" && extra.played.length >= EXTRA_PER_DAY) doneSound();
     blockVersion++;
     m.redraw();
     worthEl!.animate(
@@ -3525,6 +3595,7 @@ export function initDayList(root: HTMLElement): void {
 
   lockBtn.addEventListener("click", () => {
     if (done || revealing || !pin || month === null) return;
+    lockSound();
     void finish(true);
   });
 
@@ -3622,6 +3693,7 @@ export function initDayList(root: HTMLElement): void {
     }
     if (target?.closest("[data-daylist-next]")) {
       const keyboard = event.detail === 0;
+      nextSound();
       startExtra();
       if (keyboard) {
         setTimeout(
@@ -3641,7 +3713,7 @@ export function initDayList(root: HTMLElement): void {
     if (!copy || !result) return;
     const shareLabel = sharesNatively() ? "Share result" : "Copy result";
     const text = shareText({
-      list: (day % ROUNDS.length) + 1,
+      list: today.list,
       date: new Date(),
       km: result.km,
       off: result.off,
@@ -3694,6 +3766,7 @@ export function initDayList(root: HTMLElement): void {
     generation++;
     const mine = generation;
     revealing = false;
+    stopHold();
     pins.clear();
     round = next;
     lines = clamp(progress?.lines ?? 1, 1, next.clues.length);
@@ -3717,7 +3790,7 @@ export function initDayList(root: HTMLElement): void {
     centre = null;
     lay = [];
     rings = round.clues.map((c, k) => ({
-      km: c.reach ? reachKm(c.reach) : null,
+      km: c.reach ? milesToKm(reachMiles(c.reach)) : null,
       shown: k < lines,
       t0: -1e9,
       d: 0,
@@ -3876,6 +3949,7 @@ export function initDayList(root: HTMLElement): void {
     const ticket = ++switching;
     wanted = next;
     showMode(next, fromUser);
+    if (fromUser) nextSound();
 
     if (next === "daily") {
       setBusy(false);
@@ -3932,6 +4006,14 @@ export function initDayList(root: HTMLElement): void {
   }
 
   /* ---------------------------------------------------------------- boot */
+
+  // Browsers start audio only inside a gesture, so the first press anywhere
+  // on the game wakes it (puzzle-sound.ts). Later cues then play on time.
+  root.addEventListener("pointerdown", unlockSound);
+  root.addEventListener("keydown", unlockSound);
+  root
+    .querySelector("[data-daylist-hkeys]")
+    ?.append(soundKey("dl-key dl-key-small dl-soundkey"));
 
   addEventListener("resize", () => {
     layout();

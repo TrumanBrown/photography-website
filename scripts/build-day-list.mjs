@@ -40,7 +40,10 @@
  * everyone. EXTRA_PLACES feeds "More lists", up to ten a day per player. They
  * never share a place, so playing extras can't spoil a future daily list.
  *
- *   npm run build:day-list                      daily set -> day-list.json
+ *   npm run build:day-list                      rebuild every daily round
+ *                                               -> day-list.json (don't: it
+ *                                               changes rounds people have
+ *                                               played. Use --append)
  *   npm run build:day-list -- --extra           extras -> day-list-extra.json
  *   npm run build:day-list -- --retag [--extra] refresh the native/introduced
  *                                               labels only, same species
@@ -48,7 +51,12 @@
  *                                               links only, same species
  *   npm run build:day-list -- --photos [--extra] swap any photo listed in
  *                                               day-list-photos.json, same species
+ *   npm run build:day-list -- --append [--extra] [--batch N]
+ *                                               keep every round already in
+ *                                               the set and build only the new
+ *                                               places, N at a time, onto the end
  */
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -58,6 +66,11 @@ const EXTRA = process.argv.includes("--extra");
 const RETAG = process.argv.includes("--retag");
 const FACTS = process.argv.includes("--facts");
 const PHOTOS = process.argv.includes("--photos");
+const APPEND = process.argv.includes("--append");
+const BATCH = (() => {
+  const i = process.argv.indexOf("--batch");
+  return i > -1 ? Number(process.argv[i + 1]) : Infinity;
+})();
 const OUT = join(
   root,
   EXTRA
@@ -79,14 +92,45 @@ const SKIPPED = JSON.parse(
 /** "https://.../photos/64197228/medium.jpg" -> "64197228". */
 const photoId = (url) => (/\/photos\/(\d+)\//.exec(url) || [])[1] || "";
 
+/** Responses and counts are cached so a rerun doesn't cost another hour. */
+const CACHE_DIR = join(root, ".cache/day-list");
+const CACHE_DAYS = 7;
+
 const UA = {
   "User-Agent": "trumanbrown.com day-list builder (+https://trumanbrown.com)",
   Accept: "application/json",
 };
 
-/** iNaturalist asks for no more than one request a second. */
-const THROTTLE = 1150;
+/**
+ * iNaturalist asks for no more than one request a second. The gap is counted
+ * from when each request starts, so a survey can have a few in flight. When
+ * the API answers 429 (too many, which other tools on the same network can
+ * cause too) the gap widens, and it narrows back slowly as calls go through.
+ * Its cap is per network, so when another builder shares the connection,
+ * set INAT_GAP_MS=3000 and the two together stay under it.
+ */
+const THROTTLE = Number(process.env.INAT_GAP_MS || 1100);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let gap = THROTTLE;
+let nextTurn = 0;
+let fine = 0;
+async function turn() {
+  const now = Date.now();
+  const at = Math.max(now, nextTurn);
+  nextTurn = at + gap;
+  if (at > now) await sleep(at - now);
+}
+function slowDown() {
+  gap = Math.min(Math.max(3000, THROTTLE * 2), Math.round(gap * 1.5));
+  fine = 0;
+  nextTurn = Date.now() + 15_000;
+}
+function wentThrough() {
+  if (++fine >= 20 && gap > THROTTLE) {
+    gap = Math.max(THROTTLE, Math.round(gap * 0.85));
+    fine = 0;
+  }
+}
 
 /**
  * Photo hosts to take clue photos from. The page reads each photo's pixels
@@ -108,474 +152,26 @@ const OPEN_LICENCES = new Map([
 ]);
 
 /**
- * Real iNaturalist place IDs, resolved and data-checked with
- * scripts/resolve-day-list-places.mjs. The month is chosen for when that place
- * is busiest with records, which is also when somebody would realistically have
- * been out keeping a list.
+ * The places, in scripts/day-list-places.json: `daily` is the daily rotation,
+ * `extra` the More lists pool. Each is a real iNaturalist place ID, resolved
+ * and data-checked with scripts/resolve-day-list-places.mjs, and a month,
+ * the one when that place is busiest with research-grade records, which is
+ * also when somebody would realistically have been out keeping a list.
  *
- * `label` and `region` are set here rather than taken from the API because some
- * official place names are unusable in a reveal ("RB ESP 04. Reserva de la
- * Biosfera Donana. Andalucia. Espana."). The place id still anchors every
+ * `label` and `region` are set there rather than taken from the API because
+ * some official place names are unusable in a reveal ("RB ESP 04. Reserva de
+ * la Biosfera Donana. Andalucia. Espana."). The place id still anchors every
  * query, so the data stays exactly as authoritative.
+ *
+ * The daily list plays its rounds in order from its launch day, so a new
+ * daily place goes on the end and every earlier day keeps its round. Places
+ * right next to a place in the other set (Jasper beside Banff, Hawaii
+ * Volcanoes beside Haleakala) are left out, because their lists would give
+ * that one away; see checkSpacing.
  */
-const PLACES = [
-  // North America
-  {
-    id: 69094,
-    month: 7,
-    label: "Olympic National Park",
-    region: "Washington, United States",
-  },
-  {
-    id: 8838,
-    month: 8,
-    label: "Mount Rainier National Park",
-    region: "Washington, United States",
-  },
-  {
-    id: 65739,
-    month: 4,
-    label: "Saguaro National Park",
-    region: "Arizona, United States",
-  },
-  {
-    id: 53957,
-    month: 1,
-    label: "Everglades National Park",
-    region: "Florida, United States",
-  },
-  {
-    id: 10211,
-    month: 6,
-    label: "Yellowstone National Park",
-    region: "Wyoming, United States",
-  },
-  {
-    id: 3680,
-    month: 3,
-    label: "Joshua Tree National Park",
-    region: "California, United States",
-  },
-  {
-    id: 71077,
-    month: 7,
-    label: "Denali National Park",
-    region: "Alaska, United States",
-  },
-  {
-    id: 72645,
-    month: 5,
-    label: "Great Smoky Mountains",
-    region: "Tennessee, United States",
-  },
-  {
-    id: 55071,
-    month: 4,
-    label: "Big Bend National Park",
-    region: "Texas, United States",
-  },
-  {
-    id: 5781,
-    month: 10,
-    label: "Point Reyes",
-    region: "California, United States",
-  },
-  { id: 56788, month: 6, label: "Haleakala", region: "Hawaii, United States" },
-  {
-    id: 90295,
-    month: 6,
-    label: "Algonquin Provincial Park",
-    region: "Ontario, Canada",
-  },
-  {
-    id: 66300,
-    month: 7,
-    label: "Banff National Park",
-    region: "Alberta, Canada",
-  },
-
-  // Central and South America
-  {
-    id: 10110,
-    month: 8,
-    label: "Tortuguero National Park",
-    region: "Costa Rica",
-  },
-  { id: 54414, month: 9, label: "Manu National Park", region: "Peru" },
-  {
-    id: 130690,
-    month: 1,
-    label: "Torres del Paine",
-    region: "Patagonia, Chile",
-  },
-  { id: 12990, month: 2, label: "The Galapagos", region: "Ecuador" },
-  { id: 9120, month: 1, label: "Tierra del Fuego", region: "Argentina" },
-
-  // Africa
-  { id: 69054, month: 2, label: "Serengeti National Park", region: "Tanzania" },
-  { id: 188740, month: 8, label: "Ngorongoro", region: "Tanzania" },
-  {
-    id: 69020,
-    month: 9,
-    label: "Kruger National Park",
-    region: "South Africa",
-  },
-  {
-    id: 71668,
-    month: 10,
-    label: "Table Mountain",
-    region: "Western Cape, South Africa",
-  },
-  { id: 69030, month: 6, label: "Etosha National Park", region: "Namibia" },
-  { id: 131526, month: 8, label: "The Okavango Delta", region: "Botswana" },
-  { id: 7783, month: 11, label: "Madagascar", region: "Indian Ocean" },
-
-  // Europe and the Arctic
-  { id: 7353, month: 7, label: "Svalbard", region: "Arctic Norway" },
-  { id: 7278, month: 6, label: "Iceland", region: "North Atlantic" },
-  { id: 200477, month: 4, label: "Donana", region: "Andalusia, Spain" },
-  { id: 198736, month: 5, label: "The Camargue", region: "Provence, France" },
-  { id: 117827, month: 5, label: "The Danube Delta", region: "Romania" },
-  {
-    id: 138717,
-    month: 6,
-    label: "Bialowieza Forest",
-    region: "Poland and Belarus",
-  },
-  { id: 138716, month: 9, label: "The Wadden Sea", region: "North Sea coast" },
-  { id: 162899, month: 7, label: "The Cairngorms", region: "Scotland" },
-
-  // Asia
-  { id: 13078, month: 6, label: "Hokkaido", region: "Japan" },
-  { id: 34090, month: 5, label: "Yakushima", region: "Kagoshima, Japan" },
-  { id: 186468, month: 4, label: "The Ogasawara Islands", region: "Japan" },
-  // Held out: the old rule that the opener needed 120,000 records worldwide
-  // skipped these four, so the live rotation has never had them. Adding a
-  // daily round moves everyone's "today" (todayNumber() % ROUNDS.length), so
-  // drop `hold` only in a rebuild that ships close to midnight.
-  {
-    id: 150778,
-    month: 2,
-    label: "Sinharaja Forest",
-    region: "Sri Lanka",
-    hold: true,
-  },
-  {
-    id: 131079,
-    month: 3,
-    label: "Kinabalu Park",
-    region: "Sabah, Borneo",
-    hold: true,
-  },
-  {
-    id: 69564,
-    month: 6,
-    label: "Crocker Range",
-    region: "Sabah, Borneo",
-    hold: true,
-  },
-  {
-    id: 131063,
-    month: 7,
-    label: "Komodo National Park",
-    region: "Indonesia",
-    hold: true,
-  },
-
-  // Australia and the Pacific
-  {
-    id: 131697,
-    month: 7,
-    label: "Kakadu National Park",
-    region: "Northern Territory, Australia",
-  },
-  {
-    id: 71841,
-    month: 12,
-    label: "Cradle Mountain",
-    region: "Tasmania, Australia",
-  },
-  {
-    id: 141083,
-    month: 11,
-    label: "The Great Otway",
-    region: "Victoria, Australia",
-  },
-];
-
-/**
- * The "More lists" pool, resolved with
- * `node scripts/resolve-day-list-places.mjs --extra`. Same rules as PLACES:
- * the month is the place's busiest for research-grade records. Places right
- * next to a daily one (Jasper beside Banff, Hawaii Volcanoes beside Haleakala)
- * are left out, because their lists would give that daily away.
- */
-const EXTRA_PLACES = [
-  // North America
-  {
-    id: 49610,
-    month: 7,
-    label: "Acadia National Park",
-    region: "Maine, United States",
-  },
-  {
-    id: 69216,
-    month: 5,
-    label: "Grand Canyon National Park",
-    region: "Arizona, United States",
-  },
-  {
-    id: 50634,
-    month: 5,
-    label: "Zion National Park",
-    region: "Utah, United States",
-  },
-  {
-    id: 49676,
-    month: 7,
-    label: "Rocky Mountain National Park",
-    region: "Colorado, United States",
-  },
-  {
-    id: 68542,
-    month: 6,
-    label: "Yosemite National Park",
-    region: "California, United States",
-  },
-  {
-    id: 3157,
-    month: 4,
-    label: "Channel Islands National Park",
-    region: "California, United States",
-  },
-  {
-    id: 4504,
-    month: 3,
-    label: "Death Valley National Park",
-    region: "California, United States",
-  },
-  {
-    id: 9012,
-    month: 7,
-    label: "Shenandoah National Park",
-    region: "Virginia, United States",
-  },
-  {
-    id: 95121,
-    month: 8,
-    label: "Cape Cod National Seashore",
-    region: "Massachusetts, United States",
-  },
-  {
-    id: 72841,
-    month: 7,
-    label: "Glacier National Park",
-    region: "Montana, United States",
-  },
-  {
-    id: 112932,
-    month: 5,
-    label: "Point Pelee National Park",
-    region: "Ontario, Canada",
-  },
-  {
-    id: 68850,
-    month: 5,
-    label: "Pacific Rim National Park",
-    region: "British Columbia, Canada",
-  },
-  {
-    id: 95245,
-    month: 6,
-    label: "Isle Royale",
-    region: "Michigan, United States",
-  },
-  {
-    id: 119523,
-    month: 3,
-    label: "The Okefenokee Swamp",
-    region: "Georgia, United States",
-  },
-  {
-    id: 119590,
-    month: 11,
-    label: "Santa Ana Wildlife Refuge",
-    region: "Texas, United States",
-  },
-  {
-    id: 95300,
-    month: 5,
-    label: "Padre Island",
-    region: "Texas, United States",
-  },
-
-  // Latin America
-  { id: 118509, month: 7, label: "Monteverde", region: "Costa Rica" },
-  {
-    id: 68640,
-    month: 1,
-    label: "Corcovado National Park",
-    region: "Costa Rica",
-  },
-  { id: 54190, month: 2, label: "Sian Ka'an", region: "Quintana Roo, Mexico" },
-  { id: 68655, month: 1, label: "Tikal", region: "Guatemala" },
-  {
-    id: 68566,
-    month: 10,
-    label: "Iguazú National Park",
-    region: "Misiones, Argentina",
-  },
-  {
-    id: 126436,
-    month: 2,
-    label: "Tijuca National Park",
-    region: "Rio de Janeiro, Brazil",
-  },
-  {
-    id: 233255,
-    month: 10,
-    label: "Itatiaia National Park",
-    region: "Rio de Janeiro, Brazil",
-  },
-  { id: 68650, month: 3, label: "Yasuní National Park", region: "Ecuador" },
-  { id: 64055, month: 8, label: "The Pantanal", region: "Brazil" },
-  {
-    id: 131713,
-    month: 11,
-    label: "Península Valdés",
-    region: "Patagonia, Argentina",
-  },
-
-  // Europe
-  {
-    id: 81743,
-    month: 8,
-    label: "The New Forest",
-    region: "Hampshire, England",
-  },
-  {
-    id: 163159,
-    month: 7,
-    label: "The Lake District",
-    region: "Cumbria, England",
-  },
-  { id: 174739, month: 7, label: "Picos de Europa", region: "Spain" },
-  {
-    id: 108268,
-    month: 3,
-    label: "The western Canary Islands",
-    region: "Spain",
-  },
-  { id: 7291, month: 4, label: "Madeira", region: "Portugal" },
-  {
-    id: 184355,
-    month: 7,
-    label: "The Swiss National Park",
-    region: "Switzerland",
-  },
-  {
-    id: 153340,
-    month: 7,
-    label: "Gran Paradiso",
-    region: "Aosta Valley, Italy",
-  },
-  { id: 68877, month: 9, label: "The Bavarian Forest", region: "Germany" },
-  { id: 119785, month: 5, label: "The Biebrza Marshes", region: "Poland" },
-  { id: 68886, month: 6, label: "Hortobágy", region: "Hungary" },
-  { id: 163585, month: 4, label: "Lesbos", region: "Greece" },
-  { id: 7095, month: 4, label: "Crete", region: "Greece" },
-  { id: 195476, month: 7, label: "Lofoten", region: "Norway" },
-  { id: 69050, month: 7, label: "Abisko", region: "Swedish Lapland" },
-
-  // Africa
-  {
-    id: 69891,
-    month: 7,
-    label: "Bwindi Impenetrable Forest",
-    region: "Uganda",
-  },
-  { id: 68929, month: 8, label: "Amboseli", region: "Kenya" },
-  { id: 219297, month: 8, label: "Lake Nakuru", region: "Kenya" },
-  { id: 69134, month: 7, label: "South Luangwa", region: "Zambia" },
-  { id: 69215, month: 8, label: "Hwange National Park", region: "Zimbabwe" },
-  {
-    id: 71275,
-    month: 7,
-    label: "Hluhluwe-iMfolozi Park",
-    region: "KwaZulu-Natal, South Africa",
-  },
-  {
-    id: 69021,
-    month: 9,
-    label: "Kgalagadi Transfrontier Park",
-    region: "South Africa and Botswana",
-  },
-  { id: 8357, month: 4, label: "Mauritius", region: "Indian Ocean" },
-
-  // Asia
-  { id: 69667, month: 3, label: "Chitwan National Park", region: "Nepal" },
-  { id: 68897, month: 11, label: "Kaziranga", region: "Assam, India" },
-  { id: 69064, month: 1, label: "Khao Yai", region: "Thailand" },
-  { id: 69072, month: 2, label: "Doi Inthanon", region: "Thailand" },
-  { id: 68946, month: 3, label: "Taman Negara", region: "Malaysia" },
-  {
-    id: 131153,
-    month: 8,
-    label: "Bako National Park",
-    region: "Sarawak, Borneo",
-  },
-  { id: 191493, month: 10, label: "Danum Valley", region: "Sabah, Borneo" },
-  { id: 69569, month: 5, label: "Yangmingshan", region: "Taiwan" },
-  { id: 69587, month: 7, label: "Taroko Gorge", region: "Taiwan" },
-  { id: 11003, month: 7, label: "Jeju Island", region: "South Korea" },
-
-  // Australia and the Pacific
-  {
-    id: 68745,
-    month: 9,
-    label: "The Daintree",
-    region: "Queensland, Australia",
-  },
-  {
-    id: 51506,
-    month: 10,
-    label: "Lamington National Park",
-    region: "Queensland, Australia",
-  },
-  { id: 131698, month: 6, label: "K'gari", region: "Queensland, Australia" },
-  {
-    id: 48996,
-    month: 10,
-    label: "The Blue Mountains",
-    region: "New South Wales, Australia",
-  },
-  {
-    id: 196253,
-    month: 1,
-    label: "Kosciuszko National Park",
-    region: "New South Wales, Australia",
-  },
-  { id: 19271, month: 10, label: "Kangaroo Island", region: "South Australia" },
-  {
-    id: 72050,
-    month: 9,
-    label: "Uluru-Kata Tjuta",
-    region: "Northern Territory, Australia",
-  },
-  {
-    id: 18651,
-    month: 2,
-    label: "Lord Howe Island",
-    region: "Tasman Sea, Australia",
-  },
-  {
-    id: 131030,
-    month: 1,
-    label: "Tongariro National Park",
-    region: "New Zealand",
-  },
-  { id: 89730, month: 1, label: "Fiordland", region: "New Zealand" },
-];
+const { daily: PLACES, extra: EXTRA_PLACES } = JSON.parse(
+  readFileSync(join(root, "scripts/day-list-places.json"), "utf8"),
+);
 
 {
   const daily = new Set(PLACES.map((p) => p.id));
@@ -591,19 +187,50 @@ const EXTRA_PLACES = [
  * A full build is well over a thousand requests, so a dropped socket or a
  * momentary 503 is a matter of when, not if. Retry with a widening pause rather
  * than throwing away twenty minutes of work.
+ *
+ * Every response is kept on disk by its URL (CACHE_DIR/http) for CACHE_DAYS,
+ * so a rerun, a retune of the bands or a build in batches doesn't ask
+ * iNaturalist again for what it already answered.
  */
 async function api(path, params = {}, attempt = 1) {
   const q = new URLSearchParams(params);
   const url = `https://api.inaturalist.org/v1/${path}${q.toString() ? `?${q}` : ""}`;
+  const file = join(
+    CACHE_DIR,
+    "http",
+    `${createHash("sha1").update(url).digest("hex")}.json`,
+  );
+  if (existsSync(file)) {
+    const cached = JSON.parse(readFileSync(file, "utf8"));
+    const age = (Date.now() - Date.parse(cached.fetched)) / 86_400_000;
+    if (age < CACHE_DAYS) return cached.body;
+  }
   try {
+    await turn();
     const res = await fetch(url, { headers: UA });
+    if (res.status === 429) {
+      slowDown();
+      console.error(
+        `429 from iNaturalist on ${path}, now ${gap} ms between requests`,
+      );
+    }
     if (res.status === 429 || res.status >= 500) {
       throw new Error(`${path} HTTP ${res.status}`);
     }
     if (!res.ok) throw new Error(`${path} HTTP ${res.status}`);
-    return await res.json();
+    wentThrough();
+    const body = await res.json();
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(
+      file,
+      JSON.stringify({ url, fetched: new Date().toISOString(), body }),
+    );
+    return body;
   } catch (error) {
-    if (attempt >= 4) throw error;
+    // A 429 is iNaturalist asking to wait, not a failure, so it gets more
+    // tries than a dropped socket does.
+    const busy = String(error?.message).endsWith("429");
+    if (attempt >= (busy ? 12 : 6)) throw error;
     await sleep(THROTTLE * attempt * 3);
     return api(path, params, attempt + 1);
   }
@@ -664,12 +291,17 @@ function factFrom(summary) {
 function factFor(id, taxon, link = "") {
   const written = WRITTEN[String(id)];
   const wiki = taxon ? wikiUrl(taxon.wikipedia_url) : link;
-  if (!written) return { fact: factFrom(taxon?.wikipedia_summary), wiki };
+  // More lists show a fact only where one was written and checked, so a
+  // species new to them shows none rather than a summary nobody read.
+  if (!written) {
+    return { fact: EXTRA ? "" : factFrom(taxon?.wikipedia_summary), wiki };
+  }
   return { fact: written.fact, wiki: written.wiki ?? wiki };
 }
 
-/** Species on the board that still need a fact written. */
+/** Species on the daily board that still need a fact written. */
 function unwritten(rounds) {
+  if (EXTRA) return new Map();
   const missing = new Map();
   for (const round of rounds) {
     for (const clue of round.clues) {
@@ -767,7 +399,6 @@ async function flaggedCounts(placeId, ids, flag) {
     per_page: String(Math.max(ids.length * 2, 20)),
     [flag]: "true",
   });
-  await sleep(THROTTLE);
   const counts = new Map();
   for (const row of data.results || []) counts.set(row.taxon.id, row.count);
   return counts;
@@ -786,14 +417,12 @@ async function endemicShare(id) {
     quality_grade: "research",
     per_page: "0",
   });
-  await sleep(THROTTLE);
   const flagged = await api("observations", {
     taxon_id: String(id),
     quality_grade: "research",
     endemic: "true",
     per_page: "0",
   });
-  await sleep(THROTTLE);
   return all.total_results ? flagged.total_results / all.total_results : 0;
 }
 
@@ -839,10 +468,8 @@ const RINGS = [
  */
 const NEAR_KM = 4500;
 const NEAR_SHARE = 0.8;
-
-/** Counts are cached so retuning the bands doesn't cost another hour. */
-const CACHE_DIR = join(root, ".cache/day-list");
-const CACHE_DAYS = 7;
+/** The fewest species with two local records a place can make a round from. */
+const MIN_CANDIDATES = 30;
 
 /** Research-grade counts for these taxa, by id, with any extra filter. */
 async function countsFor(ids, extra = {}) {
@@ -852,7 +479,6 @@ async function countsFor(ids, extra = {}) {
     per_page: "500",
     ...extra,
   });
-  await sleep(THROTTLE);
   const counts = {};
   for (const row of data.results || []) counts[row.taxon.id] = row.count;
   return counts;
@@ -890,7 +516,6 @@ async function survey(entry) {
   }
 
   const data = await api(`places/${entry.id}`);
-  await sleep(THROTTLE);
   const place = (data.results || [])[0];
   if (!place) throw new Error(`place ${entry.id} not found`);
   const [lat, lng] = String(place.location || "")
@@ -910,7 +535,6 @@ async function survey(entry) {
     per_page: "200",
     locale: "en",
   });
-  await sleep(THROTTLE);
   const candidates = (listed.results || [])
     .filter((r) => r.taxon.rank === "species" && r.taxon.observations_count > 0)
     .map((r) => ({
@@ -926,6 +550,13 @@ async function survey(entry) {
     // an escape, or a misidentification, none of which belong in a puzzle
     // that claims to describe a place.
     .filter((s) => s.local >= 2);
+  // Six bands of reach need a list to choose from. Under this many there's
+  // no round in it, so don't spend the ring counts finding that out.
+  if (candidates.length < MIN_CANDIDATES) {
+    throw new Error(
+      `only ${candidates.length} species with two records in month ${entry.month}`,
+    );
+  }
 
   const ids = candidates.map((c) => c.id);
   const world = ids.length ? await countsFor(ids) : {};
@@ -1029,6 +660,56 @@ function preferred(a, b) {
   return b.global - a.global;
 }
 
+/** Taxa by id: their photos, Wikipedia summary and conservation rank. */
+const TAXA = new Map();
+const TAXA_DIR = join(CACHE_DIR, "taxa");
+
+/**
+ * Fetches taxa thirty to a request (the most iNaturalist's taxa endpoint
+ * returns at once), and keeps each on disk for CACHE_DAYS, so a species met
+ * at a second place costs nothing.
+ */
+async function prefetchTaxa(ids) {
+  const want = [];
+  for (const id of new Set(ids)) {
+    if (TAXA.has(id)) continue;
+    const file = join(TAXA_DIR, `${id}.json`);
+    if (existsSync(file)) {
+      const cached = JSON.parse(readFileSync(file, "utf8"));
+      const age = (Date.now() - Date.parse(cached.fetched)) / 86_400_000;
+      if (age < CACHE_DAYS) {
+        TAXA.set(id, cached.taxon);
+        continue;
+      }
+    }
+    want.push(id);
+  }
+  mkdirSync(TAXA_DIR, { recursive: true });
+  for (let i = 0; i < want.length; i += 30) {
+    const batch = want.slice(i, i + 30);
+    const data = await api(`taxa/${batch.join(",")}`, { locale: "en" });
+    const fetched = new Date().toISOString();
+    for (const taxon of data.results || []) {
+      TAXA.set(taxon.id, taxon);
+      writeFileSync(
+        join(TAXA_DIR, `${taxon.id}.json`),
+        JSON.stringify({ fetched, taxon }),
+      );
+    }
+  }
+}
+
+async function taxonOf(id) {
+  if (!TAXA.has(id)) {
+    try {
+      await prefetchTaxa([id]);
+    } catch {
+      return null;
+    }
+  }
+  return TAXA.get(id) || null;
+}
+
 /**
  * Fetches the fact, citation and credited photo for a species. Returns null
  * when the species has no openly-licensed photo, so the caller can try the
@@ -1036,14 +717,7 @@ function preferred(a, b) {
  * picked (see standings()).
  */
 async function enrich(clue) {
-  let taxon;
-  try {
-    const data = await api(`taxa/${clue.id}`, { locale: "en" });
-    taxon = (data.results || [])[0];
-  } catch {
-    taxon = null;
-  }
-  await sleep(THROTTLE);
+  const taxon = await taxonOf(clue.id);
   if (!taxon) return null;
 
   const photo = usablePhoto(taxon);
@@ -1099,6 +773,20 @@ async function buildClues(list) {
       return true;
     }
     return false;
+  }
+
+  // The candidates each band would try first, fetched in one or two
+  // requests rather than one each.
+  const likely = BANDS.flatMap(([lo, hi], band) =>
+    pool
+      .filter((s) => s.reach >= lo && s.reach < hi && allowed(s, band))
+      .sort(preferred)
+      .slice(0, TRIES_PER_BAND),
+  );
+  try {
+    await prefetchTaxa(likely.map((s) => s.id));
+  } catch {
+    /* each one is fetched on its own as it's tried */
   }
 
   for (let band = 0; band < BANDS.length; band++) {
@@ -1183,14 +871,8 @@ if (FACTS) {
   for (const round of set.rounds) {
     for (const clue of round.clues) {
       let taxon = null;
-      if (!WRITTEN[String(clue.id)]) {
-        try {
-          const data = await api(`taxa/${clue.id}`, { locale: "en" });
-          taxon = (data.results || [])[0] || null;
-        } catch {
-          taxon = null;
-        }
-        await sleep(THROTTLE);
+      if (!WRITTEN[String(clue.id)] && !EXTRA) {
+        taxon = await taxonOf(clue.id);
         // Without its summary there's nothing better to put there.
         if (!taxon) continue;
       }
@@ -1222,14 +904,7 @@ if (PHOTOS) {
       if (!SKIPPED[photoId(clue.photo)]) continue;
       let photo = picked.get(clue.id);
       if (photo === undefined) {
-        let taxon = null;
-        try {
-          const data = await api(`taxa/${clue.id}`, { locale: "en" });
-          taxon = (data.results || [])[0] || null;
-        } catch {
-          taxon = null;
-        }
-        await sleep(THROTTLE);
+        const taxon = await taxonOf(clue.id);
         photo = taxon ? usablePhoto(taxon) : null;
         picked.set(clue.id, photo);
       }
@@ -1259,22 +934,121 @@ if (PHOTOS) {
   process.exit(0);
 }
 
+/**
+ * Places a guess is scored against must be places, not half a hemisphere: a
+ * pin anywhere in the box scores as exact. Madagascar, the biggest so far, is
+ * about 7 by 13 degrees.
+ */
+const MAX_BOX = { w: 20, h: 15 };
+/**
+ * How far apart two places' boundaries must be, km. A More list beside a
+ * daily one would give it away, since their local species are the same
+ * animals; two places in one set that close would read as the same list.
+ */
+const SPACING = { across: 100, within: 40 };
+/**
+ * Pairs that were picked by hand before the spacing check, kept as they
+ * were: Pacific Rim is across the strait from Olympic, the Biebrza marshes a
+ * few km from Bialowieza, Ngorongoro beside the Serengeti, Zion just north of
+ * the Grand Canyon.
+ */
+const SPACED_BY_HAND = new Set([
+  "69094:68850",
+  "138717:119785",
+  "69054:188740",
+  "69216:50634",
+]);
+
+/** Km between the nearest points of two boxes, 0 when they meet. */
+function boxGap(a, b) {
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const lat = clamp((a.s + a.n) / 2, b.s, b.n);
+  const lon = clamp((a.w + a.e) / 2, b.w, b.e);
+  const p = { lat: clamp(lat, a.s, a.n), lon: clamp(lon, a.w, a.e) };
+  const q = { lat: clamp(p.lat, b.s, b.n), lon: clamp(p.lon, b.w, b.e) };
+  const p2 = { lat: clamp(q.lat, a.s, a.n), lon: clamp(q.lon, a.w, a.e) };
+  const r = Math.PI / 180;
+  const h =
+    Math.sin(((q.lat - p2.lat) * r) / 2) ** 2 +
+    Math.cos(p2.lat * r) *
+      Math.cos(q.lat * r) *
+      Math.sin(((q.lon - p2.lon) * r) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+const byHand = (a, b) =>
+  SPACED_BY_HAND.has(`${a}:${b}`) || SPACED_BY_HAND.has(`${b}:${a}`);
+
+/** Why a place is too close to one already in a set, or null. */
+function tooClose(placeId, bbox, own, other) {
+  for (const [set, gap] of [
+    [other, SPACING.across],
+    [own, SPACING.within],
+  ]) {
+    for (const r of set) {
+      if (r.placeId === placeId || byHand(placeId, r.placeId)) continue;
+      const km = boxGap(bbox, r.bbox);
+      if (km < gap) return `${Math.round(km)} km from ${r.name}`;
+    }
+  }
+  return null;
+}
+
+/** The other set, which a new place must keep its distance from. */
+const OTHER = join(
+  root,
+  EXTRA
+    ? "src/lib/hobbies/day-list.json"
+    : "src/lib/hobbies/day-list-extra.json",
+);
+const otherRounds = existsSync(OTHER)
+  ? JSON.parse(readFileSync(OTHER, "utf8")).rounds
+  : [];
+
+/**
+ * --append keeps every round already in the set, where it is, and builds
+ * only the places that aren't in it yet. The daily list plays its rounds in
+ * order from its launch day, so this is how it grows without changing any
+ * day that has already been played.
+ */
+const kept =
+  APPEND && existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")).rounds : [];
+const keptIds = new Set(kept.map((r) => r.placeId));
+for (const round of kept) for (const clue of round.clues) onBoard.add(clue.id);
+
 const rounds = [];
 const problems = [];
 const notes = [];
+const entries = (EXTRA ? EXTRA_PLACES : PLACES)
+  .filter((entry) => !keptIds.has(entry.id))
+  .slice(0, BATCH);
 
-for (const entry of EXTRA ? EXTRA_PLACES : PLACES) {
-  if (entry.hold) {
-    notes.push(`${entry.label}: held out of the rotation`);
-    continue;
-  }
+// The surveys are most of the requests, and a ring count can take ten
+// seconds to answer, so several run at once (still one request a second
+// between them) before the rounds are put together in order. A failure
+// here is reported when its round comes up.
+const SURVEYS = Number(process.env.SURVEYS || 2);
+{
+  const queue = entries.slice();
+  const work = async () => {
+    while (queue.length) {
+      const entry = queue.shift();
+      try {
+        await survey(entry);
+      } catch {
+        /* reported below */
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: SURVEYS }, work));
+}
 
+for (const entry of entries) {
   let surveyed;
   try {
     surveyed = await survey(entry);
   } catch (error) {
     problems.push(`${entry.label}: survey failed (${error.message})`);
-    await sleep(THROTTLE);
     continue;
   }
   const { place, candidates } = surveyed;
@@ -1282,6 +1056,17 @@ for (const entry of EXTRA ? EXTRA_PLACES : PLACES) {
   const bbox = bboxOf(place);
   if (!bbox) {
     problems.push(`${entry.label}: no bounding box`);
+    continue;
+  }
+  if (bbox.e - bbox.w > MAX_BOX.w || bbox.n - bbox.s > MAX_BOX.h) {
+    problems.push(
+      `${entry.label}: boundary too big (${(bbox.e - bbox.w).toFixed(1)} by ${(bbox.n - bbox.s).toFixed(1)} degrees)`,
+    );
+    continue;
+  }
+  const close = tooClose(entry.id, bbox, [...kept, ...rounds], otherRounds);
+  if (close) {
+    problems.push(`${entry.label}: ${close}`);
     continue;
   }
 
@@ -1293,7 +1078,7 @@ for (const entry of EXTRA ? EXTRA_PLACES : PLACES) {
     continue;
   }
   // An island of endemics can start close to solved. Worth knowing, not a
-  // reason to drop the place: dropping a daily round moves everyone's today.
+  // reason to drop the place: dropping a daily round moves every later day.
   if ((enriched[0].reach ?? Infinity) < BANDS[1][0]) {
     notes.push(
       `${entry.label}: opens narrow, the first species reaches ${enriched[0].reach} km`,
@@ -1342,20 +1127,43 @@ if (problems.length) {
   for (const p of problems) console.log(`  - ${p}`);
 }
 
-if (rounds.length < 10) {
+const all = [...kept, ...rounds];
+if (all.length < 10) {
   console.error(
-    `\nOnly ${rounds.length} rounds built; refusing to write a thin puzzle set.`,
+    `\nOnly ${all.length} rounds built; refusing to write a thin puzzle set.`,
   );
   process.exit(1);
+}
+
+// The same checks over the whole set, kept rounds and all, so a hand edit
+// to either file can't slip a near neighbour in.
+{
+  const otherIds = new Set(otherRounds.map((r) => r.placeId));
+  const shared = all.filter((r) => otherIds.has(r.placeId));
+  if (shared.length) {
+    throw new Error(
+      `Daily and extra sets share ${shared.map((r) => r.name).join(", ")}; an extra list would spoil a daily one.`,
+    );
+  }
+  const crowded = [];
+  all.forEach((r, i) => {
+    const close = tooClose(r.placeId, r.bbox, all.slice(0, i), otherRounds);
+    if (close) crowded.push(`${r.name}: ${close}`);
+  });
+  if (crowded.length) {
+    throw new Error(`Places too close together:\n  ${crowded.join("\n  ")}`);
+  }
 }
 
 const payload = {
   built: new Date().toISOString().slice(0, 10),
   source: "iNaturalist research-grade observations",
-  rounds,
+  rounds: all,
 };
 
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, `${JSON.stringify(payload, null, 2)}\n`);
-console.log(`\nWrote ${OUT} with ${rounds.length} rounds.`);
-reportUnwritten(rounds);
+console.log(
+  `\nWrote ${OUT} with ${all.length} rounds (${rounds.length} new, ${entries.length - rounds.length} skipped).`,
+);
+reportUnwritten(all);

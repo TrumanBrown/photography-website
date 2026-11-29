@@ -4,7 +4,7 @@
  * way Krillion, Plain and Farflung play their best results (2026-11-27):
  *
  * - The dotted line runs out from the pin with the distance ticking up at
- *   its head, quick at first and crawling into the last few km, so you don't
+ *   its head, quick at first and crawling into the last few miles, so you don't
  *   know where it stops until it does (Krillion's depth counter slows the
  *   same way into its last few metres).
  * - A held beat: the world darkens in stepped bands round a pool of light on
@@ -16,8 +16,10 @@
  * - The score counts up and slows into its last digits (Plain's climb).
  *
  * Everything here is a pure function of time, so it can be tested without a
- * page; day-list.ts plays it.
+ * page; day-list.ts plays it. Distances stay in km inside, as the data and
+ * the scoring are; the page shows them in miles (../units).
  */
+import { kmToMiles } from "../units";
 
 /** How close a guess was: 4 inside the place, 0 a world away. */
 export type Tier = 0 | 1 | 2 | 3 | 4;
@@ -31,9 +33,24 @@ export const VERDICTS = [
   "Spot on",
 ] as const;
 
+/**
+ * Where the verdicts change, in miles off, closest first: under 250 is near
+ * enough, under 1,000 the right part of the world, under 3,000 not quite.
+ * Round numbers, so the bands a player reads and the ones scored agree.
+ */
+export const TIER_MILES = [250, 1000, 3000] as const;
+
 /** The tier for a guess `km` from the place (0 inside it). */
 export function tierFor(km: number): Tier {
-  return km <= 0 ? 4 : km < 400 ? 3 : km < 1500 ? 2 : km < 5000 ? 1 : 0;
+  if (km <= 0) return 4;
+  const mi = kmToMiles(km);
+  return mi < TIER_MILES[0]
+    ? 3
+    : mi < TIER_MILES[1]
+      ? 2
+      : mi < TIER_MILES[2]
+        ? 1
+        : 0;
 }
 
 /** How the answer plays for one guess. Times in ms. */
@@ -157,9 +174,13 @@ export function headAt(plan: RevealPlan, frac: number, ms: number): number {
 export const settledAt = (plan: RevealPlan, frac: number): number =>
   (frac > 0 ? plan.run : 0) + plan.glide;
 
-/** The distance shown at the line's head, `head` of the way along. */
+/**
+ * The distance at the line's head, `head` of the way along, in km: the page
+ * shows it in miles, and at the boundary it's the whole distance, so the
+ * tape stops on the figure the verdict gives.
+ */
 export const tapeKm = (km: number, head: number, frac: number): number =>
-  frac > 0 ? Math.round(km * clamp01(head / frac)) : 0;
+  frac > 0 ? km * clamp01(head / frac) : 0;
 
 /**
  * How dark a map pixel `d` away from the middle of the light gets, with the

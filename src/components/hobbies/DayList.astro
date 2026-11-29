@@ -54,12 +54,15 @@ const MONTHS = [
       >
       <div class="dl-trow">
         <h1 class="dl-px25">{title}</h1>
-        <button
-          type="button"
-          class="dl-key dl-key-small dl-howkey"
-          data-daylist-how
-          aria-expanded="false"
-          aria-controls="dl-how">How to play</button
+        {/* How to play, and the mute key the script adds beside it. */}
+        <span class="dl-hkeys" data-daylist-hkeys
+          ><button
+            type="button"
+            class="dl-key dl-key-small dl-howkey"
+            data-daylist-how
+            aria-expanded="false"
+            aria-controls="dl-how">How to play</button
+          ></span
         >
       </div>
       <p class="dl-rule dl-px25">
@@ -139,7 +142,7 @@ const MONTHS = [
       <span class="dl-r-line dl-px25"
         ><span class="dl-r-w">within</span>
         <b data-daylist-reach>?</b>
-        <span class="dl-r-km">km</span></span
+        <span class="dl-r-km">mi</span></span
       >
     </div>
   </div>
@@ -670,6 +673,21 @@ const MONTHS = [
     align-items: center;
     gap: 18px;
     margin-top: 10px;
+  }
+  .dl-hkeys {
+    display: flex;
+    gap: 10px;
+  }
+  /* The mute key (puzzle-sound.ts soundKey): a small square key with a
+     pixel speaker at 2px a pixel, as in pixel-game.css. Scoped to this
+     puzzle, since these styles load on every hobby page. */
+  [data-daylist] .pz-sound {
+    width: 30px;
+    padding: 0 0 2px;
+  }
+  [data-daylist] .pz-sound svg {
+    width: 22px;
+    height: 18px;
   }
   .dl-title h1 {
     margin: 0;
@@ -1228,7 +1246,7 @@ const MONTHS = [
     padding: calc(3 * var(--b)) calc(4 * var(--b));
     background: var(--card-paper);
     box-shadow: 0 0 0 calc(3 * var(--b)) var(--drop);
-    font-size: calc(12.5 * var(--b));
+    font-size: calc(13 * var(--b));
     font-weight: 500;
     line-height: 1.15;
     color: var(--card-ink);
@@ -1332,9 +1350,9 @@ const MONTHS = [
   }
   @container (max-width: 111px) {
     .dl:not(.is-phone) .dl-card-name {
-      height: 30px;
-      font-size: 10.5px;
-      line-height: 1.1;
+      height: 34px;
+      font-size: 13px;
+      line-height: 1.05;
     }
     .dl:not(.is-phone) .dl-card-reach {
       gap: 3px;
@@ -1701,7 +1719,7 @@ const MONTHS = [
   }
   .dl-entry-sci {
     margin: 0;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--card-ink-2);
   }
   .dl-entry-sci i {
@@ -1712,7 +1730,7 @@ const MONTHS = [
   }
   .dl-entry-meta {
     margin: 2px 0 0;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
     color: var(--card-ink-2);
     font-variant-numeric: tabular-nums;
@@ -1730,7 +1748,7 @@ const MONTHS = [
   .dl-sheet-foot {
     margin: 22px 14px 0;
     max-width: 72ch;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.6;
     color: var(--card-ink-2);
   }
@@ -1738,7 +1756,7 @@ const MONTHS = [
      can give the place away. So the credits wait here, closed. */
   .dl-credits {
     margin: 8px 14px 14px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.6;
     color: var(--card-ink-2);
   }
@@ -1772,7 +1790,7 @@ const MONTHS = [
 
   @media (max-width: 1240px) and (min-width: 760px) {
     .dl-card-name {
-      font-size: 11.5px;
+      font-size: 13px;
     }
   }
   @media (max-height: 760px) and (min-width: 760px) {
@@ -1880,13 +1898,22 @@ const MONTHS = [
   .dl.is-phone .dl-title h1 {
     font-size: clamp(22px, 7.2vw, 28px);
   }
-  .dl.is-phone .dl-howkey {
+  .dl.is-phone .dl-hkeys {
     position: absolute;
     right: 10px;
     bottom: 11px;
+    gap: 6px;
+  }
+  .dl.is-phone .dl-howkey {
     height: 24px;
     padding: 0 8px 2px;
     font-size: 16px;
+    --k-drop: 3px;
+  }
+  .dl.is-phone[data-daylist] .pz-sound {
+    width: 28px;
+    height: 24px;
+    padding: 0 0 2px;
     --k-drop: 3px;
   }
   .dl.is-phone .dl-rule,
@@ -1925,7 +1952,7 @@ const MONTHS = [
   }
   .dl.is-phone .dl-s-up,
   .dl.is-phone .dl-s-unit {
-    font-size: 12px;
+    font-size: 13px;
   }
   .dl.is-phone .dl-how {
     position: absolute;

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import {
+  EPOCH,
   EXTRA_PER_DAY,
   bestPossible,
   coords,
@@ -10,6 +11,7 @@ import {
   readDaily,
   readExtra,
   reachLine,
+  reachMiles,
   scoreGuess,
   shareText,
   tidyFact,
@@ -17,6 +19,8 @@ import {
   type Round,
 } from "./day-list";
 import { nameParts } from "./day-list-names";
+import { dailyRound, dayOf } from "./puzzle-daily";
+import { milesToKm } from "../units";
 import { speciesName } from "../species-name";
 import puzzles from "./day-list.json";
 import extras from "./day-list-extra.json";
@@ -46,6 +50,71 @@ describe("the two puzzle sets", () => {
     expect(new Set(extra.map((r) => r.placeId)).size).toBeGreaterThanOrEqual(
       EXTRA_PER_DAY * 6,
     );
+  });
+
+  it("never repeat a daily place", () => {
+    expect(new Set(daily.map((r) => r.placeId)).size).toBe(daily.length);
+  });
+
+  // A pin anywhere in the box scores as exact, so a box has to be a place.
+  // Svalbard's takes in the sea out to Jan Mayen; it was picked before this
+  // check and stays.
+  it("keep every boundary to a place, not half a hemisphere", () => {
+    const big = [...daily, ...extra].filter(
+      (r) =>
+        r.name !== "Svalbard" &&
+        (r.bbox.e - r.bbox.w > 20 || r.bbox.n - r.bbox.s > 15),
+    );
+    expect(big.map((r) => r.name)).toEqual([]);
+  });
+
+  // A More list beside a daily one would give it away, since their local
+  // species are the same animals. The builder refuses these too.
+  it("keep places apart: 100 km across the two sets, 40 km within one", () => {
+    const clamp = (v: number, lo: number, hi: number) =>
+      Math.min(hi, Math.max(lo, v));
+    const gap = (a: Round["bbox"], b: Round["bbox"]) => {
+      const p = {
+        lat: clamp(clamp((a.s + a.n) / 2, b.s, b.n), a.s, a.n),
+        lon: clamp(clamp((a.w + a.e) / 2, b.w, b.e), a.w, a.e),
+      };
+      const q = { lat: clamp(p.lat, b.s, b.n), lon: clamp(p.lon, b.w, b.e) };
+      const p2 = { lat: clamp(q.lat, a.s, a.n), lon: clamp(q.lon, a.w, a.e) };
+      const r = Math.PI / 180;
+      const h =
+        Math.sin(((q.lat - p2.lat) * r) / 2) ** 2 +
+        Math.cos(p2.lat * r) *
+          Math.cos(q.lat * r) *
+          Math.sin(((q.lon - p2.lon) * r) / 2) ** 2;
+      return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+    };
+    // Picked by hand before the check: Pacific Rim and Olympic, Biebrza and
+    // Bialowieza, Ngorongoro and the Serengeti, Zion and the Grand Canyon.
+    const byHand = new Set([
+      "68850:69094",
+      "119785:138717",
+      "69054:188740",
+      "50634:69216",
+    ]);
+    const pair = (a: Round, b: Round) =>
+      [a.placeId, b.placeId].sort((x, y) => x - y).join(":");
+    const close: string[] = [];
+    const sets: [Round[], Round[], number][] = [
+      [daily, extra, 100],
+      [daily, daily, 40],
+      [extra, extra, 40],
+    ];
+    for (const [one, two, km] of sets) {
+      one.forEach((a, i) =>
+        two.forEach((b, j) => {
+          if (one === two && j <= i) return;
+          if (byHand.has(pair(a, b))) return;
+          const d = gap(a.bbox, b.bbox);
+          if (d < km) close.push(`${a.name} ~ ${b.name} ${Math.round(d)} km`);
+        }),
+      );
+    }
+    expect(close).toEqual([]);
   });
 
   // Ordered by worldwide record count, the first four were Mallards and
@@ -106,6 +175,9 @@ describe("place names in species names", () => {
     );
     expect(shown("Cape robin-chat")).toBe("# robin-chat");
     expect(shown("Western Australian magpie")).toBe("Western # magpie");
+    // Sentence case lowercases "Sea", so a phrase has to be known by name.
+    expect(shown("Red sea goatfish")).toBe("# goatfish");
+    expect(shown("Christmas island red crab")).toBe("# red crab");
   });
 
   it("leaves people, compass words, habitats and the animal's own name", () => {
@@ -181,12 +253,22 @@ describe("place names in species names", () => {
 });
 
 describe("reachLine", () => {
-  it("rounds up to two figures, so half its sightings really are within it", () => {
+  it("rounds up to two figures in miles, so half its sightings really are within it", () => {
+    // 3,229 km is 2,006 miles, 747 km is 464 and 25 km is 15.5.
     expect(reachLine({ reach: 3229, global: 1 })).toBe(
-      "Half its sightings within 3,300 km of the spot",
+      "Half its sightings within 2,100 miles of the spot",
     );
-    expect(reachLine({ reach: 747, global: 1 })).toContain("within 750 km");
-    expect(reachLine({ reach: 25, global: 1 })).toContain("within 25 km");
+    expect(reachLine({ reach: 747, global: 1 })).toContain("within 470 miles");
+    expect(reachLine({ reach: 25, global: 1 })).toContain("within 16 miles");
+  });
+
+  it("draws the ring at the figure the card gives, never inside the reach", () => {
+    for (const km of [25, 99, 160.9344, 747, 3229, 6100]) {
+      const mi = reachMiles(km);
+      expect(milesToKm(mi)).toBeGreaterThanOrEqual(km - 1e-9);
+      expect(String(mi).replace(/^(\d\d)0*$/, "$1")).toMatch(/^\d{1,2}$/);
+    }
+    expect(reachMiles(160.9344)).toBe(100);
   });
 
   it("falls back to the worldwide count for a species with no reach", () => {
@@ -307,15 +389,16 @@ describe("shareText", () => {
     expect(lines.at(-1)).toBe("trumanbrown.com/hobbies/narrow-nature");
   });
 
-  it("keeps the grid and the numbers", () => {
+  it("keeps the grid and the numbers, the distance in miles", () => {
     expect(text).toContain("\u{1F4D6}".repeat(4) + "\u2B1C".repeat(2));
-    expect(text).toContain("8,024 km off \u00b7 4/6 species \u00b7 371");
+    expect(text).toContain("4,986 mi off \u00b7 4/6 species \u00b7 371");
   });
 });
 
 describe("verdictFor", () => {
-  it("names the same bands as the share squares", () => {
-    expect([0, 1, 399, 400, 1499, 1500, 4999, 5000].map(verdictFor)).toEqual([
+  it("changes at 250, 1,000 and 3,000 miles, the bands the share squares use", () => {
+    const at = (mi: number) => verdictFor(milesToKm(mi));
+    expect([0, 1, 249.9, 250, 999.9, 1000, 2999.9, 3000].map(at)).toEqual([
       "Spot on",
       "Near enough",
       "Near enough",
@@ -325,6 +408,33 @@ describe("verdictFor", () => {
       "Not quite",
       "Wrong side of the planet",
     ]);
+  });
+});
+
+describe("the daily list", () => {
+  const old = 39;
+
+  it("plays every day up to the change as the old day-number modulo did", () => {
+    for (let day = EPOCH; day < EPOCH + old; day++) {
+      const now = dailyRound(day, EPOCH, daily.length);
+      expect(now.index).toBe(day % old);
+      expect(now.list).toBe((day % old) + 1);
+    }
+    // November 28, 2026, the day the set began to grow: list 38.
+    expect(dailyRound(dayOf("2026-11-28"), EPOCH, daily.length)).toEqual({
+      list: 38,
+      index: 37,
+    });
+  });
+
+  it("plays the new rounds in order after the old set, before any repeat", () => {
+    const first = dailyRound(EPOCH + old, EPOCH, daily.length);
+    expect(first.index).toBe(daily.length > old ? old : 0);
+    const seen = new Set<number>();
+    for (let day = EPOCH; day < EPOCH + daily.length; day++) {
+      seen.add(dailyRound(day, EPOCH, daily.length).index);
+    }
+    expect(seen.size).toBe(daily.length);
   });
 });
 
@@ -403,10 +513,21 @@ describe("the full list's facts", () => {
       .map((c) => `${c.id} ${c.name}: ${c.fact}`);
   const words = (fact: string) => fact.split(/\s+/).filter(Boolean).length;
 
-  it("give every species a fact, unless the facts file says why not", () => {
+  it("give every daily species a fact, unless the facts file says why not", () => {
     expect(
-      clues
+      daily
+        .flatMap((r) => r.clues)
         .filter((c) => !c.fact.trim() && !written[c.id]?.why)
+        .map((c) => `${c.id} ${c.name}`),
+    ).toEqual([]);
+  });
+
+  // A More list shows only facts that were written and checked, or none.
+  it("give a More list species its written fact or none", () => {
+    expect(
+      extra
+        .flatMap((r) => r.clues)
+        .filter((c) => c.fact && written[c.id]?.fact !== c.fact)
         .map((c) => `${c.id} ${c.name}`),
     ).toEqual([]);
   });
@@ -573,5 +694,63 @@ describe("tidyFact", () => {
         expect(tidy).not.toMatch(/(\.\.\.|\u2026)$/);
       }
     }
+  });
+});
+
+// The puzzle is played in the US: nothing a visitor reads says km, m, cm,
+// mm, kg or °C (2026-11-28). Data stays metric inside.
+describe("US units", () => {
+  const METRIC =
+    /\d[\d,.]*\s?(?:km|m|cm|mm|kg|°C)\b|\b(?:km|cm|mm|kg)\b|°C|\b(?:kilomet|metre|meter|centimet|millimet|kilogram)/i;
+  const read = (path: string) =>
+    readFileSync(new URL(path, import.meta.url), "utf8");
+
+  it("in every round's names, regions and facts, and the facts file", () => {
+    const texts = [...daily, ...extra].flatMap((r) => [
+      r.name,
+      r.region,
+      ...r.clues.flatMap((c) => [c.name, c.fact]),
+    ]);
+    const all = Object.values(
+      (facts as { facts: Record<string, { fact: string }> }).facts,
+    ).map((e) => e.fact);
+    expect([...texts, ...all].filter((t) => METRIC.test(t))).toEqual([]);
+  });
+
+  it("in the page's markup", () => {
+    const markup = read("../../components/hobbies/DayList.astro")
+      .replace(/<style[\s\S]*?<\/style>/g, "")
+      .replace(/<script[\s\S]*?<\/script>/g, "")
+      .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
+      .replace(/^---[\s\S]*?---/, "")
+      .replace(/<[^>]*>/g, " ");
+    expect(markup.match(METRIC)).toBeNull();
+  });
+
+  // Every string the engine writes into the page, with the code inside a
+  // template's ${...} and the comments taken out.
+  it("in the strings the engine writes", () => {
+    const source = read("./day-list.ts")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/^\s*\/\/.*$/gm, "");
+    const strings = [
+      ...source.matchAll(/`(?:[^`\\]|\\.)*`|"(?:[^"\\\n]|\\.)*"/g),
+    ].map((m) => m[0].replace(/\$\{[^}]*\}/g, " "));
+    expect(strings.filter((t) => METRIC.test(t))).toEqual([]);
+  });
+
+  it("in the verdict, the reach and the share text", () => {
+    expect(reachLine({ reach: 3229, global: 1 })).not.toMatch(METRIC);
+    const text = shareText({
+      list: 40,
+      date: new Date(2026, 10, 30),
+      km: 37,
+      off: 0,
+      used: 6,
+      total: 6,
+      score: 4200,
+    });
+    expect(text).toContain("23 mi off");
+    expect(text).not.toMatch(METRIC);
   });
 });

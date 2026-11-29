@@ -67,7 +67,7 @@
     },
     "2025": {
       "name": "Orange-footed Scrubfowl",
-      "fact": "Only the size of a chicken, it builds nest mounds of sand and leaf litter up to 4.5 meters tall and 9 meters across.",
+      "fact": "Only the size of a chicken, it builds nest mounds of sand and leaf litter up to 15 feet tall and 30 feet across.",
       "wiki": "https://en.wikipedia.org/wiki/Orange-footed_scrubfowl"
     },
     "2038": {
@@ -132,6 +132,10 @@
       "name": "Common Wood-Pigeon",
       "fact": "In the UK and Ireland its cooing is remembered as 'take two cows, Teddy', though the call starts and ends partway through the phrase.",
       "wiki": "https://en.wikipedia.org/wiki/Common_wood_pigeon"
+    },
+    "3454": {
+      "name": "Mourning Dove",
+      "fact": "One of North America's most abundant and widespread birds, the mourning dove is also a leading game bird."
     },
     "3460": {
       "name": "White-winged Dove",
@@ -258,6 +262,10 @@
       "name": "Red-throated Loon",
       "fact": "The smallest of the world's loons, it only gets its reddish throat patch in breeding season and is plain grey and white in winter."
     },
+    "4635": {
+      "name": "Christmas Island Frigatebird",
+      "fact": "It breeds only on Christmas Island, and the male inflates a striking red throat pouch to attract a mate."
+    },
     "4661": {
       "name": "Dickinson's Kestrel",
       "fact": "Also called the white-rumped kestrel, it's mostly dark gray with a pale head and rump, and bare yellow skin around the eye.",
@@ -369,6 +377,10 @@
       "name": "Bald Eagle",
       "fact": "In 2017 a pair in British Columbia adopted a red-tailed hawk chick they'd likely carried home as prey, and it went on to fledge.",
       "wiki": "https://en.wikipedia.org/wiki/Bald_eagle"
+    },
+    "5325": {
+      "name": "European Honey-buzzard",
+      "fact": "Unusually for a big bird of prey, the sexes differ in plumage, with males wearing a blue-gray head and females a brown one."
     },
     "5349": {
       "name": "Snail Kite",
@@ -534,7 +546,7 @@
     },
     "8350": {
       "name": "Yellow-billed Chough",
-      "fact": "It has nested at 6,500 meters, higher than any other bird, and has been seen following climbers on Mount Everest at 8,200 meters.",
+      "fact": "It has nested at 21,300 feet, higher than any other bird, and has been seen following climbers on Mount Everest at 26,900 feet.",
       "wiki": "https://en.wikipedia.org/wiki/Alpine_chough"
     },
     "8355": {
@@ -647,6 +659,10 @@
     "10070": {
       "name": "Common Chaffinch",
       "fact": "After farmers thresh their crops, it sometimes spends weeks picking grain out of the discarded chaff, which likely gave it its name."
+    },
+    "10079": {
+      "name": "Ruby-crowned Tanager",
+      "fact": "Males are glossy blue-black with a red crown patch that's usually hidden except when they display."
     },
     "10094": {
       "name": "Dark-eyed Junco",
@@ -849,6 +865,14 @@
       "fact": "At home around people, it even nests in gardens, building a loose cup that looks untidy outside but is neatly lined with plant fibers.",
       "wiki": "https://en.wikipedia.org/wiki/Yellow-vented_bulbul"
     },
+    "14878": {
+      "name": "Chalk-browed Mockingbird",
+      "fact": "A bird of open woodland, it's at home in city gardens too, eating fruit, insects and small vertebrates."
+    },
+    "14886": {
+      "name": "Northern Mockingbird",
+      "fact": "Famous for its mimicry, it carries a scientific name, Mimus polyglottos, that means 'many-tongued mimic'."
+    },
     "14939": {
       "name": "Superb Starling",
       "fact": "Check the eyes: pale creamy white on this one, red on the look-alike Hildebrandt's starling, which also lacks the white breast band.",
@@ -862,6 +886,10 @@
       "name": "Asian Glossy Starling",
       "fact": "Adults are glossy black and most have bright red eyes, while streaky juveniles have eyes of yellow, orange or pink.",
       "wiki": "https://en.wikipedia.org/wiki/Asian_glossy_starling"
+    },
+    "14978": {
+      "name": "Tristram's Starling",
+      "fact": "Named for the Reverend Henry Baker Tristram, who collected natural history specimens, it nests mainly on rocky cliff faces."
     },
     "15071": {
       "name": "Bare-cheeked Babbler",
@@ -877,7 +905,7 @@
     },
     "16230": {
       "name": "White-throated Spadebill",
-      "fact": "Only about 9 to 11 centimetres long, it has a large head with a bold face pattern, a stubby tail and a wide, flat bill."
+      "fact": "Only about 3.5 to 4.5 inches long, it has a large head with a bold face pattern, a stubby tail and a wide, flat bill."
     },
     "16447": {
       "name": "Vermilion Flycatcher",
@@ -982,6 +1010,10 @@
       "fact": "The smallest parrot on mainland Africa, it's often mistaken for Fischer's lovebird, which is slightly larger, with a blue rump.",
       "wiki": "https://en.wikipedia.org/wiki/Lilian's_lovebird"
     },
+    "19214": {
+      "name": "Plain Parakeet",
+      "fact": "Found only in Brazil, it's almost all green, and many in São Paulo state carry a blue color mutation."
+    },
     "19975": {
       "name": "Burrowing Owl",
       "fact": "Despite the name, it rarely digs its own burrow, moving instead into old ones dug by prairie dogs, ground squirrels, badgers or foxes."
@@ -998,11 +1030,11 @@
     },
     "20526": {
       "name": "Common Ostrich",
-      "fact": "Its eyes are the largest of any land vertebrate, 50 millimetres across, which helps it spot predators at a great distance."
+      "fact": "Its eyes are the largest of any land vertebrate, 2 inches across, which helps it spot predators at a great distance."
     },
     "20637": {
       "name": "Elegant Crested-Tinamou",
-      "fact": "Its flights cover only about 500 meters, and a botched takeoff can end in a fatal crash into a branch or wire.",
+      "fact": "Its flights cover only about a third of a mile, and a botched takeoff can end in a fatal crash into a branch or wire.",
       "wiki": "https://en.wikipedia.org/wiki/Elegant_crested_tinamou"
     },
     "20969": {
@@ -1019,7 +1051,7 @@
     },
     "23006": {
       "name": "Santa Catarina Tree Toad",
-      "fact": "Males measure about 25 to 28 mm from snout to vent, with a brown or gray back marked with stripes and a white belly."
+      "fact": "Males measure about 1 to 1.1 inches from snout to vent, with a brown or gray back marked with stripes and a white belly."
     },
     "23027": {
       "name": "Rock River Frog",
@@ -1068,6 +1100,10 @@
       "name": "Dark-eared Tree Frog",
       "fact": "Found even in some large cities, it lays its eggs in foam nests on leaves or twigs that hang over ponds and ditches."
     },
+    "26571": {
+      "name": "Spot-legged Tree Frog",
+      "fact": "Also called the Hong Kong whipping frog, it lives across central and southern China and the Indochina peninsula."
+    },
     "26747": {
       "name": "Northwestern Salamander",
       "fact": "Gilled adults get more common with altitude, so lowland adults almost all live on land while most at very high elevations keep their gills.",
@@ -1088,7 +1124,7 @@
     },
     "27411": {
       "name": "Pygmy Salamander",
-      "fact": "Just 35 to 44 millimetres long, it's among the smallest salamanders in the world and has no free-living larval stage."
+      "fact": "Just 1.4 to 1.7 inches long, it's among the smallest salamanders in the world and has no free-living larval stage."
     },
     "27413": {
       "name": "Seal Salamander",
@@ -1105,7 +1141,7 @@
     },
     "30737": {
       "name": "Panamint Rattlesnake",
-      "fact": "Also called the tiger rattlesnake, it gives birth to live young in July and August, each about 25 centimetres long."
+      "fact": "Also called the tiger rattlesnake, it gives birth to live young in July and August, each about 10 inches long."
     },
     "30901": {
       "name": "Meadow Viper",
@@ -1145,6 +1181,14 @@
       "name": "Forest Garden Lizard",
       "fact": "Look for three separate small clusters of spines on each side of its head, one behind the brow and two above the eardrum."
     },
+    "31276": {
+      "name": "Common Green Forest Lizard",
+      "fact": "It lives in the forests of India's Western Ghats and Shevaroy Hills, and in Sri Lanka."
+    },
+    "31281": {
+      "name": "Indian Garden Lizard",
+      "fact": "Also called the changeable lizard, it ranges widely across Asia and has been introduced to many other parts of the world."
+    },
     "31302": {
       "name": "Green Crested Lizard",
       "fact": "This bright green lizard turns darker brown when threatened, and its very long, thin tail makes up three quarters of its length."
@@ -1173,7 +1217,7 @@
     },
     "33118": {
       "name": "Brown Basilisk",
-      "fact": "Smaller ones can sprint about 10 to 20 meters across water without sinking, opening flaps on their hind feet for extra surface area.",
+      "fact": "Smaller ones can sprint about 30 to 65 feet across water without sinking, opening flaps on their hind feet for extra surface area.",
       "wiki": "https://en.wikipedia.org/wiki/Brown_basilisk"
     },
     "34033": {
@@ -1191,7 +1235,15 @@
     },
     "35303": {
       "name": "Black Spiny-tailed Iguana",
-      "fact": "The Guinness Book of World Records lists it as the world's fastest lizard, with a top sprint speed of 34.6 kilometers per hour."
+      "fact": "The Guinness Book of World Records lists it as the world's fastest lizard, with a top sprint speed of 21.5 miles per hour."
+    },
+    "35307": {
+      "name": "De Queiroz's Spiny-tailed Iguana",
+      "fact": "Also called the Roatán spiny-tailed iguana, it lives only on the Honduran island of Roatán."
+    },
+    "35342": {
+      "name": "Green Iguana",
+      "fact": "A large, mostly plant-eating lizard of the treetops, it ranges from southern Brazil and Paraguay north to Mexico and the Caribbean."
     },
     "35347": {
       "name": "Marine Iguana",
@@ -1230,6 +1282,10 @@
       "name": "Tenerife Lizard",
       "fact": "A fruit, flower and nectar eater, it's a major pollinator and seed disperser, and sometimes a nuisance in vineyards and orchards."
     },
+    "36052": {
+      "name": "Blue-throated Keeled Lizard",
+      "fact": "Males get their bright blue throats in the mating season, and at up to 10 inches long it's the biggest Algyroides lizard."
+    },
     "36080": {
       "name": "Zebra-tailed Lizard",
       "fact": "In the hottest part of the day, it may stand on two legs, then switch to the other two in a kind of dance."
@@ -1265,6 +1321,10 @@
       "name": "Green Anole",
       "fact": "Its ancestors crossed the sea from Cuba to the southern United States, a rare case of an island lizard colonizing a mainland."
     },
+    "36570": {
+      "name": "Allison's Anole",
+      "fact": "Also called the blue-headed anole, it's often seen on palm trunks in Cuba and on Honduras's Bay Islands."
+    },
     "36643": {
       "name": "Amazon Green Anole",
       "fact": "",
@@ -1272,7 +1332,7 @@
     },
     "38008": {
       "name": "Common Sun Skink",
-      "fact": "First spotted in Taiwan in 1992, it has spread through the island's western lowlands but its poor cold tolerance keeps it below 500 meters."
+      "fact": "First spotted in Taiwan in 1992, it has spread through the island's western lowlands but its poor cold tolerance keeps it below about 1,600 feet."
     },
     "38066": {
       "name": "Karasburg Tree Skink",
@@ -1382,12 +1442,12 @@
     },
     "41720": {
       "name": "Bearded Seal",
-      "fact": "In the breeding season males sing a long, warbling trill that ends in a moan and can be heard over 30 km away underwater.",
+      "fact": "In the breeding season males sing a long, warbling trill that ends in a moan and can be heard over 18 miles away underwater.",
       "wiki": "https://en.wikipedia.org/wiki/Bearded_seal"
     },
     "41752": {
       "name": "Long-nosed Fur Seal",
-      "fact": "It dives deeper and longer than any other fur seal, with males reaching about 380 meters for around 15 minutes."
+      "fact": "It dives deeper and longer than any other fur seal, with males reaching about 1,250 feet for around 15 minutes."
     },
     "41761": {
       "name": "South American Sea Lion",
@@ -1472,7 +1532,7 @@
     },
     "42283": {
       "name": "Springbok",
-      "fact": "During droughts, millions of migrating springbok once formed herds hundreds of kilometers long that could take several days to pass a town.",
+      "fact": "During droughts, millions of migrating springbok once formed herds over a hundred miles long that could take several days to pass a town.",
       "wiki": "https://en.wikipedia.org/wiki/Springbok"
     },
     "42308": {
@@ -1530,7 +1590,7 @@
     },
     "43009": {
       "name": "Bare-nosed Wombat",
-      "fact": "Besides leaving cube-shaped dung, it digs burrows up to 20 meters long that echidnas, wallabies, birds and even koalas also use.",
+      "fact": "Besides leaving cube-shaped dung, it digs burrows up to 65 feet long that echidnas, wallabies, birds and even koalas also use.",
       "wiki": "https://en.wikipedia.org/wiki/Common_wombat"
     },
     "43048": {
@@ -1573,7 +1633,7 @@
     },
     "43410": {
       "name": "Black-faced Spider Monkey",
-      "fact": "Almost thumbless, with a gripping tail up to a meter long, it moves through the trees with an agility only Asia's gibbons can match.",
+      "fact": "Almost thumbless, with a gripping tail up to about 3 feet long, it moves through the trees with an agility only Asia's gibbons can match.",
       "wiki": "https://en.wikipedia.org/wiki/Peruvian_spider_monkey"
     },
     "43426": {
@@ -1590,6 +1650,10 @@
       "name": "Formosan Rock Macaque",
       "fact": "Taiwan's only native primate apart from people, it screams when outsiders come near its troop.",
       "wiki": "https://en.wikipedia.org/wiki/Formosan_rock_macaque"
+    },
+    "43459": {
+      "name": "Long-tailed Macaque",
+      "fact": "Also called the crab-eating macaque, it has been treated as a crop pest, a sacred temple animal and a laboratory monkey."
     },
     "43460": {
       "name": "Rhesus Macaque",
@@ -1756,7 +1820,7 @@
     },
     "49761": {
       "name": "White Peacock",
-      "fact": "Males stake out a territory about 15 meters across that holds caterpillar food plants and aggressively defend it from other insects."
+      "fact": "Males stake out a territory about 50 feet across that holds caterpillar food plants and aggressively defend it from other insects."
     },
     "50238": {
       "name": "Carpet Python",
@@ -2009,6 +2073,10 @@
       "name": "Magpie Moth",
       "fact": "Research on this moth, which comes in many different forms, is what first revealed sex-linked traits."
     },
+    "62345": {
+      "name": "Asian Common Toad",
+      "fact": "It grows to about 8 inches long, breeds in the monsoon, and its young appear in big numbers after the rains."
+    },
     "62393": {
       "name": "Jonah Crab",
       "fact": "Fishermen once threw it back as a pest that stole bait from lobster traps, but US landings topped 17 million pounds in 2014.",
@@ -2138,7 +2206,7 @@
     },
     "68618": {
       "name": "China Rockfish",
-      "fact": "Living up to 79 years, it rarely strays more than 10 meters from its crevice, sometimes shared with a giant Pacific octopus."
+      "fact": "Living up to 79 years, it rarely strays more than about 30 feet from its crevice, sometimes shared with a giant Pacific octopus."
     },
     "69838": {
       "name": "Lion's Mane Jelly",
@@ -2161,13 +2229,17 @@
       "name": "Eastern Tree Frog",
       "fact": "Inside the Chernobyl exclusion zone, these tree frogs are much darker on the back, perhaps because the disaster's radiation favored dark skin."
     },
+    "71212": {
+      "name": "Hermann's Tortoise",
+      "fact": "Its tail ends in a horny spike, and adult males have longer, thicker tails with bigger spurs than females."
+    },
     "72486": {
       "name": "Egyptian Goose",
       "fact": "A regular in ancient Egyptian art, it's been introduced to Europe and the United States as an ornamental bird."
     },
     "72504": {
       "name": "Eastern Spot-billed Duck",
-      "fact": "Since the early 1900s its range in Japan and the Russian Far East has spread over 500 kilometers north, possibly because of global warming.",
+      "fact": "Since the early 1900s its range in Japan and the Russian Far East has spread over 300 miles north, possibly because of global warming.",
       "wiki": "https://en.wikipedia.org/wiki/Eastern_spot-billed_duck"
     },
     "72541": {
@@ -2177,7 +2249,7 @@
     },
     "72542": {
       "name": "Itatiaia Spinetail",
-      "fact": "Named for the Serra do Itatiaia, it usually lives above the tree line, from 1,850 to 2,800 meters up.",
+      "fact": "Named for the Serra do Itatiaia, it usually lives above the tree line, from about 6,100 to 9,200 feet up.",
       "wiki": "https://en.wikipedia.org/wiki/Itatiaia_spinetail"
     },
     "72936": {
@@ -2209,7 +2281,7 @@
     },
     "73921": {
       "name": "Andalusian wall lizard",
-      "fact": "Swiss botanist Henri Vaucher is honored in its scientific name, and it lives from sea level up to 3,100 meters."
+      "fact": "Swiss botanist Henri Vaucher is honored in its scientific name, and it lives from sea level up to about 10,200 feet."
     },
     "73972": {
       "name": "Ocellated Lizard",
@@ -2247,7 +2319,7 @@
     },
     "81543": {
       "name": "Florida Ivory Millipede",
-      "fact": "Native to Florida and southern Alabama, Georgia and South Carolina, its females grow up to 90 millimeters long."
+      "fact": "Native to Florida and southern Alabama, Georgia and South Carolina, its females grow up to about 3.5 inches long."
     },
     "81645": {
       "name": "Eastern White Slippersnail",
@@ -2284,7 +2356,7 @@
     },
     "83089": {
       "name": "Megalodacne heros",
-      "fact": "Up to 23 millimeters long, it's the largest pleasing fungus beetle across its range in eastern North America."
+      "fact": "Up to nearly an inch long, it's the largest pleasing fungus beetle across its range in eastern North America."
     },
     "83290": {
       "name": "Moorish Idol",
@@ -2342,6 +2414,11 @@
       "wiki": "https://en.wikipedia.org/wiki/Three-striped_butterflyfish",
       "why": "Its Wikipedia article gives only its range, the depths and reefs it lives on and its maximum length."
     },
+    "98519": {
+      "name": "Dapple Coris",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its name and when it was first described."
+    },
     "99684": {
       "name": "European Edible Sea Urchin",
       "fact": "Its name esculentus means edible, but its white gonads, the part that's eaten, make it less prized than urchins with orange ones."
@@ -2382,6 +2459,10 @@
       "fact": "Neurothemis, the first word of its scientific name, pairs the Greek for 'vein' with Themis, the goddess of divine law and order.",
       "wiki": "https://en.wikipedia.org/wiki/Neurothemis"
     },
+    "107008": {
+      "name": "Pied Paddy Skimmer",
+      "fact": "This small dragonfly is found across south and southeast Asia, from Nepal and Sri Lanka to China and Vietnam."
+    },
     "107655": {
       "name": "Boreal Snaketail",
       "fact": "Rated secure worldwide, it's critically imperiled in New York, with pollution and dammed waterways among its main threats."
@@ -2415,6 +2496,10 @@
       "name": "Brown Amur Goby",
       "fact": "Guarding eggs under a rock for up to two weeks without feeding, a worn-out male may end up eating them."
     },
+    "112568": {
+      "name": "Rivulated Rabbitfish",
+      "fact": "Native to the Red Sea and western Indian Ocean, it has colonized the Mediterranean through the Suez Canal."
+    },
     "113517": {
       "name": "Island Darter",
       "fact": "",
@@ -2427,7 +2512,7 @@
     },
     "114568": {
       "name": "Bornean Keeled Pit Viper",
-      "fact": "Females can reach 96 cm, more than twice a male's maximum of 46 cm, and give birth to live young."
+      "fact": "Females can reach 38 inches, more than twice a male's maximum of 18 inches, and give birth to live young."
     },
     "114871": {
       "name": "Canary Red Admiral",
@@ -2458,7 +2543,7 @@
     },
     "116523": {
       "name": "Gharial",
-      "fact": "The pot-shaped knob on a male's snout, the ghara behind its name, lets him make a hiss that can be heard 75 meters away.",
+      "fact": "The pot-shaped knob on a male's snout, the ghara behind its name, lets him make a hiss that can be heard 250 feet away.",
       "wiki": "https://en.wikipedia.org/wiki/Gharial"
     },
     "116570": {
@@ -2511,6 +2596,10 @@
       "name": "Red Milkweed Beetle",
       "fact": "When startled it makes a shrill noise, but it purrs when interacting with another beetle."
     },
+    "118708": {
+      "name": "Bucchich's Goby",
+      "fact": "Much of what was published about it turned out to describe the incognito goby, a lookalike only named in 2016."
+    },
     "118832": {
       "name": "Northern Acorn Barnacle",
       "fact": "Its larvae can survive weeks embedded in sea ice and only attach themselves once they've found another barnacle of their own kind."
@@ -2541,7 +2630,7 @@
     },
     "121989": {
       "name": "Garden Bumble Bee",
-      "fact": "Its tongue runs about 15 millimeters, so long that it often flies with it sticking out while gathering nectar."
+      "fact": "Its tongue runs more than half an inch, so long that it often flies with it sticking out while gathering nectar."
     },
     "122174": {
       "name": "Mottled Seahare",
@@ -2554,6 +2643,10 @@
     "122515": {
       "name": "Jack Jumper Ant",
       "fact": "Known for jumping long distances, this ant has just one pair of chromosomes."
+    },
+    "123100": {
+      "name": "Christmas Island Red Crab",
+      "fact": "About 43.7 million adults once lived on Christmas Island, but introduced yellow crazy ants are thought to have killed 10 to 15 million."
     },
     "123346": {
       "name": "Yellowstripe Goatfish",
@@ -2580,7 +2673,7 @@
     },
     "123628": {
       "name": "Silver-washed Fritillary",
-      "fact": "Unusually for a butterfly, the female lays her eggs in tree bark a meter or two up, close to the violets her caterpillars eat.",
+      "fact": "Unusually for a butterfly, the female lays her eggs in tree bark 3 to 6 feet up, close to the violets her caterpillars eat.",
       "wiki": "https://en.wikipedia.org/wiki/Silver-washed_fritillary"
     },
     "123920": {
@@ -2616,6 +2709,11 @@
       "name": "Common Field Grasshopper",
       "fact": "An interested female answers a male's song with a similar one, and the two can trade songs until they mate or she loses interest."
     },
+    "127703": {
+      "name": "Asian Blue Swimming Crab",
+      "fact": "Males are bright blue with white spots, and both sexes swim well on a pair of flattened, paddle-shaped back legs.",
+      "wiki": "https://en.wikipedia.org/wiki/Portunus_pelagicus"
+    },
     "130079": {
       "name": "Indian Milkweed Bug",
       "fact": "Its Latin name may come from the Panduri, an infantry unit of the Habsburg monarchy, though that was never confirmed."
@@ -2647,7 +2745,7 @@
     },
     "132319": {
       "name": "Mottled Grasshopper",
-      "fact": "Found from the British Isles east to Siberia and south to Morocco, it lives from sea level up to about 2,500 meters."
+      "fact": "Found from the British Isles east to Siberia and south to Morocco, it lives from sea level up to about 8,200 feet."
     },
     "132892": {
       "name": "Egyptian Bird Grasshopper",
@@ -2663,7 +2761,7 @@
     },
     "143291": {
       "name": "Ash-black Slug",
-      "fact": "The world's largest land slug can grow past 30 centimeters, but it mostly eats mushrooms and algae and isn't considered a pest."
+      "fact": "The world's largest land slug can grow past a foot long, but it mostly eats mushrooms and algae and isn't considered a pest."
     },
     "143853": {
       "name": "Black-billed Magpie",
@@ -2718,6 +2816,10 @@
       "name": "Boreal Chickadee",
       "fact": "Pairs stay together year round and may mate for life, stashing winter food in caches spread across different trees."
     },
+    "144849": {
+      "name": "Eurasian Blue Tit",
+      "fact": "An acrobat of oak woods, it can hang upside down from the outermost twigs of trees and shrubs while it feeds."
+    },
     "144910": {
       "name": "Brown-eared Bulbul",
       "fact": "One author described its song as 'one of the most unattractive noises made by any bird'.",
@@ -2732,6 +2834,10 @@
       "fact": "The Sema Nagas won't eat this bird because they believe it's the reincarnation of a human.",
       "wiki": "https://en.wikipedia.org/wiki/Indian_pied_myna"
     },
+    "145146": {
+      "name": "Purple-rumped Sunbird",
+      "fact": "Found only on the Indian subcontinent, it can hover briefly but usually perches to sip nectar from flowers."
+    },
     "145153": {
       "name": "Golden-winged Sunbird",
       "fact": "Females that stray into a bronzy sunbird's territory may beg by quivering their wings and fanning their tails, and the bronzy lets them feed."
@@ -2742,7 +2848,7 @@
     },
     "145240": {
       "name": "Blackpoll Warbler",
-      "fact": "About the weight of a ballpoint pen, it flies nonstop over open water for an average of 2,500 kilometers each fall."
+      "fact": "About the weight of a ballpoint pen, it flies nonstop over open water for an average of 1,550 miles each fall."
     },
     "145245": {
       "name": "Yellow-rumped Warbler",
@@ -2757,6 +2863,10 @@
       "name": "Rufous-tailed Weaver",
       "fact": "Tanzania is the only country where it breeds, though wandering birds sometimes turn up in Kenya.",
       "wiki": "https://en.wikipedia.org/wiki/Rufous-tailed_weaver"
+    },
+    "145641": {
+      "name": "Three-spotted Grass Yellow",
+      "fact": "Its name comes from the three marks in the cell on the underside of each forewing."
     },
     "145642": {
       "name": "Pale Grass Blue",
@@ -2795,7 +2905,7 @@
     },
     "155403": {
       "name": "Judolia instabilis",
-      "fact": "Colors vary from black with yellow spots to all black, and it can be anywhere from 6 to 15 millimeters long."
+      "fact": "Colors vary from black with yellow spots to all black, and it can be anywhere from a quarter inch to over half an inch long."
     },
     "155504": {
       "name": "Blue Skimmer",
@@ -2845,6 +2955,11 @@
       "name": "Ecuadorian Hermit Crab",
       "fact": "After nine hours with one food, it prefers foods that smell different for the next six, like a person bored with the same meal.",
       "wiki": "https://en.wikipedia.org/wiki/Ecuadorian_hermit_crab"
+    },
+    "196809": {
+      "name": "White Four Ring",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its name and that it lives in Sri Lanka and India."
     },
     "197809": {
       "name": "Cliff Chipmunk",
@@ -2945,6 +3060,10 @@
       "name": "Peppery Furrow Shell",
       "fact": "Star-shaped marks on the surface give away where it's buried, and if fish nibble its siphons, they grow back in a few days."
     },
+    "211055": {
+      "name": "Mediterranean Slant-faced Grasshopper",
+      "fact": "Also known as the cone-headed or nosed grasshopper, it's found across southern and central Europe."
+    },
     "213110": {
       "name": "Langton's Forester",
       "fact": "Males have eight white spots and females six, and the caterpillars feed on fireweed and related plants."
@@ -3002,12 +3121,12 @@
     },
     "233598": {
       "name": "Arctic Fox",
-      "fact": "A yearling female tagged on Svalbard crossed the polar ice to Greenland and on to Canada, covering 3,506 km in 76 days.",
+      "fact": "A yearling female tagged on Svalbard crossed the polar ice to Greenland and on to Canada, covering 2,179 miles in 76 days.",
       "wiki": "https://en.wikipedia.org/wiki/Arctic_fox"
     },
     "244276": {
       "name": "New Zealand Fantail",
-      "fact": "Not shy around people, it often flits within a few meters of them to catch insects stirred up by their walking or digging.",
+      "fact": "Not shy around people, it often flits within a few yards of them to catch insects stirred up by their walking or digging.",
       "wiki": "https://en.wikipedia.org/wiki/New_Zealand_fantail"
     },
     "245924": {
@@ -3063,6 +3182,10 @@
       "fact": "Broad, downward-facing fins let it climb waterfalls and dam sluices, and young fish netted as whitebait can scramble up and out of buckets.",
       "wiki": "https://en.wikipedia.org/wiki/Climbing_galaxias"
     },
+    "324726": {
+      "name": "Spotted Lanternfly",
+      "fact": "A planthopper from China and Vietnam, it has spread to Japan, South Korea and the US, and its favorite host is the tree of heaven."
+    },
     "324831": {
       "name": "Smoky Wainscot",
       "fact": "Hard to tell for certain from similar wainscots, it has buff forewings with a dark streak near the base and gray hindwings edged white."
@@ -3087,6 +3210,10 @@
       "name": "Jewelweed Leaf-miner Fly",
       "fact": "Larvae mine the leaves of Himalayan balsam, and adults have a yellow forehead and yellow bands on the thorax."
     },
+    "337045": {
+      "name": "Italian Wall Lizard",
+      "fact": "The most abundant lizard in southern Italy, it has been introduced to Spain, Turkey and the United States."
+    },
     "337496": {
       "name": "Four-spined Spiny Orbweaver",
       "fact": "Unlike most of its spiny relatives, it has just four spines, lacking the usual third pair on the back edge of its abdomen."
@@ -3110,6 +3237,10 @@
       "name": "Common Slowworm",
       "fact": "Possibly the longest-lived lizard, it lives about 30 years in the wild, and one male lived at least 54 years at Copenhagen Zoo."
     },
+    "343249": {
+      "name": "Red Sea Anemonefish",
+      "fact": "Also called the two-banded anemonefish, it feeds on algae and zooplankton, like the other clownfish in its genus."
+    },
     "343588": {
       "name": "Hidden Hermit Crab",
       "fact": "Olive green with dark-tipped legs and a bigger left claw, it often loses out to a close relative when competing for shells."
@@ -3117,6 +3248,11 @@
     "348016": {
       "name": "Rufous-legged Grasshopper",
       "fact": "Wide black spots mark its slender hind thighs, and young hoppers pass through about five stages before they grow wings."
+    },
+    "349097": {
+      "name": "Argiope modesta",
+      "fact": "",
+      "why": "Wikipedia has no article on it."
     },
     "349178": {
       "name": "pot-hole urchin",
@@ -3136,6 +3272,10 @@
       "name": "Armored Stink Beetle",
       "fact": "This desert stink beetle of the dry western United States and Mexico has spurs on all of its legs."
     },
+    "359362": {
+      "name": "Red Sea Goatfish",
+      "fact": "Once found only in the Red Sea and Gulf of Aden, it has turned up in the Mediterranean since 2012."
+    },
     "360024": {
       "name": "Copper Chafer",
       "fact": "It lives on pollen until summer, then switches to fruit like apples, and the high-carb fruit lets it travel longer."
@@ -3148,6 +3288,10 @@
     "362610": {
       "name": "Common Halfband",
       "fact": "Often confused with Simosyrphus grandicornis, Australia's other most common hoverfly, it's told apart by its all-black thorax."
+    },
+    "363759": {
+      "name": "Broad-handed Carpenter Bee",
+      "fact": "One of the largest bees in the world, this shiny black bee bores long nesting tunnels in dead wood and rafters."
     },
     "363775": {
       "name": "Banded Wedge Shell",
@@ -3177,7 +3321,7 @@
     },
     "372251": {
       "name": "Florida Woods Cockroach",
-      "fact": "When alarmed, adults can shoot a foul-smelling spray up to a meter, which is why it's also called the Florida skunk roach.",
+      "fact": "When alarmed, adults can shoot a foul-smelling spray up to 3 feet, which is why it's also called the Florida skunk roach.",
       "wiki": "https://en.wikipedia.org/wiki/Florida_woods_cockroach"
     },
     "387556": {
@@ -3203,7 +3347,7 @@
     },
     "399839": {
       "name": "Mountain Clubmoss",
-      "fact": "Upright and conifer-like, this clubmoss grows up to 10 cm tall and can look bright orange in cold conditions."
+      "fact": "Upright and conifer-like, this clubmoss grows up to 4 inches tall and can look bright orange in cold conditions."
     },
     "410365": {
       "name": "Maui's copper",
@@ -3260,6 +3404,10 @@
       "name": "Lapland Bumble Bee",
       "fact": "Many specimens collected as this taiga and tundra bee turn out to be other bumblebees, so its exact range is still unclear."
     },
+    "447311": {
+      "name": "Fossor Coquina",
+      "fact": "A small saltwater clam of the US East Coast as far north as New York, it was once taken for a duller variable coquina."
+    },
     "451072": {
       "name": "Common piddock",
       "fact": "Pliny told of it glowing in the mouths of people who ate it, and it's been known to bore into hard gneiss."
@@ -3289,6 +3437,11 @@
     "465767": {
       "name": "Common Digging Grasshopper",
       "fact": "A band-winged grasshopper, it turns up across three continents: Europe, Africa and Asia."
+    },
+    "465796": {
+      "name": "Common Maplet",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family and that it lives in Southeast Asia."
     },
     "467422": {
       "name": "Lophyra flexuosa",
@@ -3401,6 +3554,11 @@
       "name": "Yellow-throated Honeyeater",
       "fact": "Endemic to Tasmania, it collects hair for its nest straight from live animals, including horses, dogs and people."
     },
+    "509455": {
+      "name": "Schmidt's Marbled Bush-cricket",
+      "fact": "",
+      "why": "Wikipedia has no article on it."
+    },
     "510166": {
       "name": "Blueberry Hermit Crab",
       "fact": "Blue to purple with pale eyestalks, it chirps at a high pitch by rapidly beating the tip of its body inside its shell."
@@ -3449,6 +3607,10 @@
       "name": "Chestnut-cheeked Starling",
       "fact": "It breeds in Japan, Sakhalin and the Kuril Islands, then heads south to spend winter in Taiwan, the Philippines and northern Borneo."
     },
+    "547515": {
+      "name": "giant false-leaf katydid",
+      "fact": "One of the world's largest crickets and grasshoppers, it has a 9-inch wingspan, and the male sings a bird-like chirp at night."
+    },
     "556687": {
       "name": "Chameleon Grasshopper",
       "fact": "Most grasshoppers stay passive or chirp to settle disputes, but this one is known among entomologists for frequent, escalated physical fights.",
@@ -3457,6 +3619,11 @@
     "567360": {
       "name": "Yellow-banded Pinktoe Tarantula",
       "fact": "Often mistaken for Avicularia juruensis, it has brighter yellow leg rings, and an antifungal peptide in its venom was named juruin after the mix-up."
+    },
+    "567703": {
+      "name": "Gargano Marbled Bush-cricket",
+      "fact": "",
+      "why": "Wikipedia has no article on it."
     },
     "568268": {
       "name": "Phimenes curvatus",
@@ -3479,7 +3646,7 @@
     },
     "619598": {
       "name": "Japanese Angelfish",
-      "fact": "Females turn into males when they reach 12.7 cm long, and the switch takes 20 to 39 days to finish.",
+      "fact": "Females turn into males when they reach 5 inches long, and the switch takes 20 to 39 days to finish.",
       "wiki": "https://en.wikipedia.org/wiki/Japanese_angelfish"
     },
     "681171": {
@@ -3577,6 +3744,10 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its family, who named it, its island range and a note that adults come to light."
     },
+    "904333": {
+      "name": "Batik Golden Web Spider",
+      "fact": "Females dwarf the males, as in other golden orb-weavers, and it's most often found in gardens and on mangrove edges."
+    },
     "904339": {
       "name": "Redleg Orbweaver",
       "fact": "Strong enough to snag the occasional bird or bat, its web is spun from yellow silk that shines like gold in sunlight."
@@ -3615,6 +3786,10 @@
       "name": "Warbling White-eye",
       "fact": "In Japan it's called mejiro, meaning \"white eye,\" and it shows up often in Japanese art and was once kept as a cage bird."
     },
+    "1017167": {
+      "name": "Spiny Starfish",
+      "fact": "Each of its five slender arms carries three rows of whitish, often purple-tipped spines, and it can grow to 28 inches."
+    },
     "1021509": {
       "name": "Gray Buckeye",
       "fact": "Its wing eyespots distract predators just like the common buckeye's, and until 2018 it was counted as part of that species."
@@ -3641,6 +3816,10 @@
       "name": "Inland Hooded Snake",
       "fact": "A solid glossy black hood covers the top of its head and nape, set against a brick-red back and white belly."
     },
+    "1130843": {
+      "name": "Christmas Island Blue Crab",
+      "fact": "Found only near fresh water on Christmas Island, it was first recorded in 1900 but only recognized as its own species in 2012."
+    },
     "1144216": {
       "name": "Long-nosed Swamp Fly",
       "fact": "Adults show a striped thorax and sawtooth yellow spots on the abdomen, and the larvae live in water."
@@ -3662,9 +3841,17 @@
       "name": "Wahlberg’s Striped Skink",
       "fact": "The Wahlberg in its name was Johan August Wahlberg, a Swedish naturalist, and this skink gives birth to live young."
     },
+    "1236206": {
+      "name": "Megalobulimus dryades",
+      "fact": "This big Atlantic Forest land snail, with a shell up to nearly 5 inches long, was only described in 2021."
+    },
     "1242736": {
       "name": "Purple Olive Snail",
       "fact": "Native Californians have made beads from its shell for at least 9,000 years, and such beads have been found as far inland as Idaho."
+    },
+    "1289446": {
+      "name": "Dark-fronted Babbler",
+      "fact": "Small chestnut-brown birds with a black cap, they forage in flocks in the forest undergrowth, calling constantly."
     },
     "1289591": {
       "name": "Imperial Shag",
@@ -3673,7 +3860,7 @@
     },
     "1289600": {
       "name": "Magellanic Cormorant",
-      "fact": "Feeding close to shore along kelp beds, it typically dives only about 5 meters, leaving deeper water further out to the imperial shag.",
+      "fact": "Feeding close to shore along kelp beds, it typically dives only about 16 feet, leaving deeper water further out to the imperial shag.",
       "wiki": "https://en.wikipedia.org/wiki/Rock_shag"
     },
     "1289601": {
@@ -3694,13 +3881,18 @@
       "fact": "On Jicarón Island, male capuchins took up a fad of kidnapping baby howler monkeys and carrying them around on their backs.",
       "wiki": "https://en.wikipedia.org/wiki/Panamanian_white-faced_capuchin"
     },
+    "1409635": {
+      "name": "Allodahlia coriacea",
+      "fact": "",
+      "why": "Wikipedia has no article on it."
+    },
     "1422071": {
       "name": "three spot skipper",
-      "fact": "The caterpillars eat four kinds of Lepidosperma as well as Phlebocarya ciliata, and adults have a wingspan of about 35 millimeters."
+      "fact": "The caterpillars eat four kinds of Lepidosperma as well as Phlebocarya ciliata, and adults have a wingspan of about 1.4 inches."
     },
     "1424115": {
       "name": "Southern Crested Guineafowl",
-      "fact": "A courting male may run several meters to the hen to present her with a particular morsel.",
+      "fact": "A courting male may run several yards to the hen to present her with a particular morsel.",
       "wiki": "https://en.wikipedia.org/wiki/Southern_crested_guinea_fowl"
     },
     "1424710": {
@@ -3742,6 +3934,11 @@
       "name": "Double-crested Cormorant",
       "fact": "The auritum in its scientific name comes from the Latin for 'eared', after the same breeding crests above its eyes that make it double-crested."
     },
+    "1455248": {
+      "name": "Huron Skipper",
+      "fact": "",
+      "why": "Its Wikipedia article says only that it was split from the sachem as a species of its own in 2022."
+    },
     "1455918": {
       "name": "Spotted Dove",
       "fact": "Watch for the white-spotted black collar on the back and sides of its neck, and the explosive flutter when it takes off from the ground."
@@ -3765,7 +3962,7 @@
     },
     "1505007": {
       "name": "Ornate Sunbird",
-      "fact": "Using grass, moss, lichens and spider webs, the female builds a hanging nest up to 60 cm long with a hooded side entrance."
+      "fact": "Using grass, moss, lichens and spider webs, the female builds a hanging nest up to 2 feet long with a hooded side entrance."
     },
     "1505779": {
       "name": "Plumed Egret",
@@ -3822,7 +4019,7 @@
     },
     "1641936": {
       "name": "Ecuadorian Squirrel Monkey",
-      "fact": "At 34 to 44 cm, its tail is longer than its head and body put together.",
+      "fact": "At 13 to 17 inches, its tail is longer than its head and body put together.",
       "wiki": "https://en.wikipedia.org/wiki/Ecuadorian_squirrel_monkey"
     },
     "1651488": {

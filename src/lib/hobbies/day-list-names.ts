@@ -18,6 +18,7 @@ const PLACE_PHRASES = [
   "Canary Islands",
   "Cape May",
   "Central American",
+  "Christmas Island",
   "Costa Rican",
   "Death Valley",
   "Great Basin",
@@ -33,6 +34,7 @@ const PLACE_PHRASES = [
   "Old World",
   "Puerto Rican",
   "Puget Sound",
+  "Red Sea",
   "Rocky Mountain",
   "Salish Sea",
   "Santa Catarina",
@@ -61,7 +63,7 @@ const PLACE_WORDS = new Set(
     // Europe.
     "Aegean Andalusian Balearic Corsican Cretan Cyprus Cypriot Dalmatian Danube Iberian " +
     "Icelandic Italian Lapland Madeira Manx Mytilene Pyrenean Roman Sardinian Scottish " +
-    "Sicilian Spanish Swedish Swiss Tenerife Canarian " +
+    "Sicilian Spanish Swedish Swiss Tenerife Canarian Gargano " +
     // Africa and the Indian Ocean.
     "Abyssinian Angolan Barbary Cape Congo Damara Egyptian Ethiopian Gaboon Kalahari Karoo " +
     "Karasburg Kenyan Maasai Madagascar Malagasy Mascarene Mozambique Mwanza Namaqua Namib " +
@@ -76,7 +78,7 @@ const PLACE_WORDS = new Set(
     "Centralian Fijian Hawaiian Otway Papuan Queensland Samoan Tasmanian Tongan " +
     // North America.
     "Alaska Alaskan Aleutian Appalachian Arizona Bahama Banff Bering Bermuda California " +
-    "Californian Canada Canadian Carolina Cascade Cascades Chihuahuan Colorado Columbia " +
+    "Californian Canada Canadian Carolina Cascade Cascades Chihuahuan Colorado Columbia Huron " +
     "Columbian Cuban Dungeness Florida Gila Gulf Hispaniolan Hudsonian Idaho Jamaican " +
     "Labrador Louisiana Mexican Mojave Monterey Newfoundland Olympic Oregon Ozark Panamint " +
     "Salish Shenandoah Sinaloa Sonoran Texas Uinta Utah Virginia Washington Wyoming " +

@@ -502,8 +502,9 @@ The puzzles after Narrow nature share three files, so they look and behave like 
   visitor's own midnight, today's round, saved progress, More rounds and the share line. A
   puzzle's list starts at its launch day (`epoch`): list 1 is that day's round, and rounds added to
   the end of a set before the list reaches them leave every earlier day as it was, so a set can
-  grow without changing anyone's today (Narrow nature's modulo can't, which is why it holds back
-  new places). More rounds come from a pool kept apart from the daily set, so they never spoil a
+  grow without changing anyone's today (Narrow nature took today's day number modulo its set's
+  size until November 2026, which meant holding new places back, and now counts from its own
+  `EPOCH` with `dailyRound` like the rest). More rounds come from a pool kept apart from the daily set, so they never spoil a
   future day.
 
 ### One day on Earth
@@ -1398,13 +1399,13 @@ for the answer.
   `putImageData`. Dark mode (`html.dark`) gets the night palette. The page has no header, so no
   theme toggle: it follows what the visitor picked elsewhere on the site, or their device.
 - **Each species is a ring.** A species draws a ring round the pin as far out as half its sightings
-  are from the place, the same distance its card gives ("within 2,400 km"), so the rings shrink
+  are from the place, the same distance its card gives ("within 1,500 mi"), so the rings shrink
   from the first species to the last and show how much each one narrowed it down. The ring is a
   real distance on the globe (`rasterRing`), so near the poles it stretches the way the map does.
   Before there's a pin the rings follow the mouse a hair behind, like a hand lens, and on touch
   they wait in the middle of the map. The newest ring is twice as thick with a faint tint inside,
   a card under the mouse thickens its own ring, and the readout says "Half its sightings within
-  2,400 km" for the newest one (on a phone, the strip over the cards). A ring too small to see at
+  1,500 mi" for the newest one (on a phone, the strip over the cards). A ring too small to see at
   the current zoom shows as a 2-pixel dot.
 - **Ring colours come from the photos.** As a round opens, its six photos are read at 64px and
   their strongest colours matched to a set of six saturated colours that read on both palettes and
@@ -1462,9 +1463,9 @@ for the answer.
   map as the camera frames the pin and the place together (`CAMERA_MS`, 820ms). Then a dotted line
   runs out from the pin towards the place with the distance ticking up in a small tag at its head,
   and the rings ride its head, the wider ones a beat behind. The line runs quickly at first and
-  slows into its end, so you don't know where it stops until it does: on a guess under 400 km the
-  last tenth of the way takes more than a third of its 1.5s, and the tag crawls through its last
-  few km. The line goes the short way round, so a pin in Hawaii reaches Japan off one side of the
+  slows into its end, so you don't know where it stops until it does: on a guess under 250 miles
+  the last tenth of the way takes more than a third of its 1.5s, and the tag crawls through its
+  last few miles. The line goes the short way round, so a pin in Hawaii reaches Japan off one side of the
   map and back in at the other. A close guess then gets a held beat (0.7s, or 1.15s from inside the
   place): the world darkens towards the map's ink in three stepped bands round a pool of light on
   the pin and the place, the rings drift into the place's middle, and the boundary inks in from
@@ -1473,24 +1474,54 @@ for the answer.
   the pin gives, the tag turns the result's colour and the coordinates print a character at a time.
   Only then does the place's name go up on the map and the verdict come down from the top in its
   colour ("Spot on" amber, "Near enough" green, "Right part of the world" yellow, "Not quite"
-  orange, "Wrong side of the planet" red, the same bands as the share squares, with "1,240 km off"
+  orange, "Wrong side of the planet" red, the same bands as the share squares, with "770 mi off"
   under it). On a close guess the verdict's words land on the banner like a stamp. The score
   counts up from zero, most of it at once and the last digits slowly, never passing its total, and
   the postcard rises from the bottom with the six species' thumbs dropping into it 55ms apart. A
-  guess further than 1,500 km gets no hold and no flash: the line runs, the rings settle, the
+  guess 1,000 miles or more off gets no hold and no flash: the line runs, the rings settle, the
   boundary inks in and the finder closes in. All the timings are in `revealPlan`
   ([day-list-reveal.ts](../src/lib/hobbies/day-list-reveal.ts)), taken from how Krillion slows its
   depth counter into the last few metres, Farflung holds and flashes the map in a rarity's colour,
   and Plain's climb eases into its number (2026-11-27). The camera keeps the answer inside the room
   the verdict and the postcard leave (`room()`), so nothing laid over the map covers the pin, the
   line or the place. Taps on the map do nothing while it plays.
+- **Miles, not km.** The game is played in the US, so every distance a visitor reads is in miles
+  (2026-11-28): the reach on each card and in the readout, the rings' tags, the tape on the line,
+  the verdict's "770 mi off", the postcard and the share text. The data, the scoring and the
+  reveal's pacing stay in km inside and convert only where a number is shown
+  ([src/lib/units.ts](../src/lib/units.ts)). A reach is rounded up to two figures in miles
+  (`reachMiles`), so "half within" stays true, and its ring is drawn at exactly that many miles,
+  so the ring and the card agree. The verdict bands are round miles and `tierFor` scores exactly
+  them: inside the place is spot on, under 250 miles near enough, under 1,000 the right part of the
+  world, under 3,000 not quite, and anything further the wrong side of the planet. They used to be
+  400, 1,500 and 5,000 km, so a tier's feel is the same and only its edge moved a little. The
+  facts on the full list are in feet, miles and inches, converted with judgment ("up to 4.5 meters
+  tall" became "up to 15 feet tall", "a meter or two up" became "3 to 6 feet up"), and `day-list.test.ts` fails on any km, m, cm, mm, kg or
+  °C in the page's markup, the strings the engine writes, or the data's names and facts.
+- **Sounds.** Short chiptune cues from the shared
+  [puzzle-sound.ts](../src/lib/hobbies/puzzle-sound.ts), played on Web Audio, so there's no file
+  to fetch. The first press anywhere on the game wakes the audio, since browsers only start it
+  inside a gesture. A dropped pin lands with a blip, and each month key blips a step higher through
+  the year. Show the next one spends its points with a coin going out, and the card turning up
+  gets a blip a step higher for each card along. Tapping a card already showing blips too. Lock it
+  in goes ka-chunk. Then the answer: a tick for each new figure on the tape as the line runs,
+  pitched up as it closes in and ending higher the closer the guess. A close guess hums through its
+  held beat (`holdSound`, for the plan's hold). The hit sounds as the finder locks on and the map
+  flashes, from a flat drop for the wrong side of the planet up to a fanfare for spot on. A thump
+  lands with the verdict banner, or with its words as they stamp onto it on a close guess, and soft
+  ticks follow the score as it counts up. Next list and switching lists whoosh, and the tenth More
+  list of the day ends on a jingle. The speaker key beside How to play mutes them for all five
+  puzzles at once (`puzzle-sound` in localStorage). Under reduced motion the answer plays only the
+  hit, with no tape or count ticks, and a finished round restored on load plays nothing. On an
+  iPhone set to silent they stay silent.
 - **The postcard is the result.** It has the six species (the ones you didn't use greyed), the
   place, its region and month, how many species you used, and where the points came from: the
   distance, the month ("You said March", or "November, spot on") and the total. Today's list offers
   "Play more lists" and "Copy result", which copies "Narrow nature list 25, November 15", a square
   per species (a book for each one read), one for the distance and one for the month, the numbers,
-  then `trumanbrown.com/hobbies/narrow-nature`. The list number is today's place in the daily set,
-  so two people a time zone apart can tell they played the same list. On a phone the button says
+  then `trumanbrown.com/hobbies/narrow-nature`. The list number counts the days since list 1
+  (`EPOCH`, October 22, 2026, see "Today's list" under More lists), so two people a time zone
+  apart can tell they played the same list. On a phone the button says
   "Share result" and opens the share sheet with the same text. More lists offers "Next list" and
   "Today's list" instead. Both have "See the place" (its iNaturalist page) and "The full list".
 - **The full list is a sheet.** "The full list" opens a dialog over the map with every species: its
@@ -1629,18 +1660,38 @@ restarts.
 
 ### More lists
 
+**Today's list.** The daily list plays its rounds in order from list 1's day (`EPOCH`, October 22,
+2026): `dailyRound` in [puzzle-daily.ts](../src/lib/hobbies/puzzle-daily.ts) gives today's list
+number and round, by the visitor's own midnight. Until November 2026 today's round was the day
+number modulo the set's size, which put list 1 on that same day for the 39 rounds then in the set,
+so every day up to the change plays and numbers exactly as it did. What changed is what happens
+next: a round added to the end waits its turn instead of moving everyone's today, so the set can
+grow without a midnight release, as long as the new rounds land before the last one's day. With 49
+rounds that's December 9, 2026: on December 10 the list goes back to list 1's round unless more
+have been added by then. The ten added on 2026-11-28 play from November 30 (Singapore, Cape May,
+Krk, Ras Mohammed, Sinharaja, Christmas Island, Intervales, Roatán, Xishuangbanna, Corfu). 78 more
+daily places are chosen and queued in `scripts/day-list-places.json`, in the order they'll play,
+and `--append` builds them onto the end. Crocker Range, held back since November 24, is out: it
+borders Kinabalu, which is queued, and fails the spacing check.
+
 **Ten a day, from their own places.** More lists deals from
-[day-list-extra.json](../src/lib/hobbies/day-list-extra.json), 68 places that the daily rotation
+[day-list-extra.json](../src/lib/hobbies/day-list-extra.json), a set of places the daily list
 never uses, so playing extras can't spoil a future daily list. The builder refuses to write if the
-two sets share a place, and a test checks it too. The cap is ten a browser a day (`EXTRA_PER_DAY`):
-the pool is finite, so without one a keen player would run through it in an afternoon and start
-seeing repeats. The data is a dynamic import, so the daily page doesn't download it until More
-lists is opened.
+two sets share a place or a place sits within 100 km of one in the other set, and a test checks
+both. The cap is ten a browser a day (`EXTRA_PER_DAY`, the shared `MORE_PER_DAY`): the pool is
+finite, so without one a keen player would run through it in an afternoon and start seeing
+repeats. It has 68 places, so a keen player meets a list again after a week. 143 more are chosen,
+labelled and queued in `scripts/day-list-places.json` for `--append --extra`. The data is a
+dynamic import, so the daily page doesn't download it until More lists is opened.
 
 **What it remembers.** `localStorage` key `day-list-extra-v1` holds today's played places and
 scores, every place this browser has ever started (`seen`), and the round in progress. A new list
-is a place not yet seen. Once all 68 have been played it goes back to the one started longest ago.
-The count resets at the date change; a list left half-played carries over as the next day's first.
+is a place not yet seen, picked at random. Once all of them have been played it goes back to the
+one started longest ago. It keys everything by place id rather than by its place in the file, so a
+rebuild that adds places keeps what a browser has seen. That's why it keeps its own `readExtra` and
+`pickExtra` rather than the other puzzles' `readMore` and `pickMore`, which key by round index:
+moving to them would need a migration of every saved game for no change a player would see. The
+count resets at the date change; a list left half-played carries over as the next day's first.
 Today's list (`day-list-v2`) now remembers a round in progress as well, so a reload can't wipe how
 many species you've seen. Older saves from before that, which were only ever written at lock-in,
 still read as finished.
@@ -1694,7 +1745,17 @@ The puzzle is aimed at people who know the species, so the builder is strict abo
   abbreviation, or joined with a dash. A species without a written fact gets the first sentence of
   its Wikipedia summary that isn't taxonomy, if that's 25 words or fewer, and the build lists it so
   one gets written. iNaturalist returns article URLs with raw spaces in the title, which do not
-  resolve, so the builder normalises them.
+  resolve, so the builder normalises them. More lists show a species' written fact where it has
+  one and no fact line otherwise, never a summary nobody checked: the pool is too big to write
+  and check a fact for every species in it. Facts are in US units (see "Miles, not km" above).
+- **Places keep their distance.** A More list within 100 km of a daily place would give the daily
+  one away, since their local species are the same animals, and two places in one set within 40 km
+  of each other would read as the same list. The builder skips a place that close and refuses to
+  write a set that breaks it, and `day-list.test.ts` checks every pair. Four pairs picked by hand
+  before the check stay as they were: Pacific Rim and Olympic, the Biebrza marshes and Bialowieza,
+  Ngorongoro and the Serengeti, Zion and the Grand Canyon. A boundary also has to be a place: no
+  wider than 20 degrees or taller than 15, since a pin anywhere in the box scores as exact.
+  Svalbard's box, which takes in the sea out to Jan Mayen, is the one older exception.
 - **Photos are openly licensed only.** The builder walks `default_photo` then `taxon_photos` until it
   finds an acceptable licence, because the best-known species often have an all-rights-reserved lead
   image. The photographer and licence travel with the photo and are credited in the full list's
@@ -1743,28 +1804,43 @@ The puzzle is aimed at people who know the species, so the builder is strict abo
 **Rebuilding the puzzles.**
 
 ```bash
-npm run build:day-list                       # daily set
-npm run build:day-list -- --extra            # More lists set
-npm run build:day-list -- --retag [--extra]  # refresh the labels only, same species
-npm run build:day-list -- --facts [--extra]  # refresh the facts and links only, same species
+npm run build:day-list -- --append                    # new daily places onto the end
+npm run build:day-list -- --append --extra            # new More lists places
+npm run build:day-list -- --append --extra --batch 20 # the next 20 new places, then write
+npm run build:day-list -- --retag [--extra]           # refresh the labels only, same species
+npm run build:day-list -- --facts [--extra]           # refresh the facts and links only, same species
+npm run build:day-list -- --photos [--extra]          # swap photos listed in day-list-photos.json
 ```
 
-A full build takes around an hour per set: the script throttles to one request a second, and it
-tries up to eight candidates per band so a species without a usable photo costs a request rather
-than a whole round. Measuring reach costs 20 requests a place (the place, its species, their
-worldwide counts and the 17 rings), and those counts are cached in `.cache/day-list/` for a week,
-so a rebuild to retune the bands only pays for photos and labels. Failed calls retry with a
-widening pause, because a build is well over a thousand requests and a dropped socket is a matter
-of when rather than if. It refuses to write a set with fewer than ten rounds. Rebuilding the daily
-set changes the rounds people are partway through, so do it near midnight. A daily place marked
-`hold: true` is skipped: the four the old 120,000-record rule left out (Sinharaja, Kinabalu,
-Crocker Range, Komodo) would build now, and a new daily round moves everyone's today, so they join
-in a rebuild that ships close to midnight. The five More lists places that rule left out (Yasuní,
-Bwindi, Taman Negara, Bako and the Daintree) went straight in, since a More list is dealt at random
-and nobody's today depends on the set's size. `--retag` keeps every round's species and only
-relabels native, introduced and endemic, so it's safe to run any time (about ten minutes for both
-sets). `--facts` does the same for the facts and their links, from `day-list-facts.json`. After a
-full build, write a fact for each species the build lists as missing, then run `--facts`.
+The places are in [scripts/day-list-places.json](../scripts/day-list-places.json): `daily` in
+the order the days play them, `extra` for More lists, each an iNaturalist place id, its busiest
+month, a label and a region. `--append` keeps every round already in a set where it is and builds
+only the places that aren't in it yet, onto the end, which is how the daily list grows without
+changing a day anyone has played. Don't run a daily build without it: that rebuilds every round,
+and its species can change under people partway through. `--batch N` stops after N new places
+and writes, so a long build lands in pieces.
+
+Each place costs about 24 requests: the place, its species that month, their worldwide counts, the
+17 rings, the candidates' taxa thirty to a request, and three for the native, introduced and
+endemic labels. Every response is cached by its URL in `.cache/day-list/http/`, every taxon in
+`.cache/day-list/taxa/` and every place's reach counts in `.cache/day-list/`, all for a week, so a
+rerun, a retune of the bands or a build in batches only pays for what's new. Requests start at
+least 1.1 s apart, a few in flight at once. iNaturalist's cap is per network (100 a minute, and it
+asks for 60), so when another builder shares the connection, `INAT_GAP_MS=3000` keeps the two
+under it, and on a 429 the gap widens and a call gets up to twelve tries. A dropped socket gets
+six, with a widening pause.
+
+The build refuses a place whose boundary is wider than 20 degrees or taller than 15 (a pin
+anywhere in the box scores as exact), one within 100 km of a place in the other set or 40 km of
+one in its own (four pairs picked by hand before that check stay, `SPACED_BY_HAND`), and one with
+fewer than 30 species with two records that month, before it spends the ring counts. It refuses
+to write a set with fewer than ten rounds, or one where any two places break the spacing. The log
+lists every place it skipped and why, and notes rounds that open narrow.
+
+`--retag` keeps every round's species and only relabels native, introduced and endemic, so it's
+safe to run any time. `--facts` does the same for the facts and their links, from
+`day-list-facts.json`. After a daily build, write a fact for each species the build lists as
+missing, then run `--facts`.
 
 **No runtime API calls.** Puzzle data ships as JSON, the terrain ships as same-origin tiles, and
 photos load straight from the iNaturalist CDNs already allow-listed in `img-src`, so the island costs

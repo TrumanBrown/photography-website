@@ -9,9 +9,9 @@
  *
  * It prints a table, including the month with the most research-grade records
  * (the month a round should use) and the size of the place's bounding box.
- * Paste the winners into PLACES (daily) or EXTRA_PLACES (More lists) in
- * build-day-list.mjs. The two sets must never share a place: an extra list
- * would otherwise spoil a future daily one.
+ * Add the winners to `daily` or `extra` in scripts/day-list-places.json, with
+ * a label and a region. The two sets must never share a place, or sit within
+ * 100 km of each other: an extra list would otherwise spoil a daily one.
  */
 const UA = {
   "User-Agent": "trumanbrown.com day-list builder (+https://trumanbrown.com)",
@@ -167,11 +167,45 @@ async function getJson(url) {
   return null;
 }
 
+// Words iNaturalist's place names put in their own language ("Parque Nacional
+// Manuel Antonio"), so an English name finds nothing until they're dropped.
+const GENERIC =
+  /\b(national natural park|national park and preserve|national park|national nature reserve|national reserve|biosphere reserve|wildlife sanctuary|wildlife reserve|ecological reserve|biological reserve|state park|state forest|provincial park|natural park|nature reserve|nature park|park|reserve)\b/gi;
+const fold = (s) =>
+  s
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+/**
+ * The place a name finds. Half of 1,292 English names found nothing (2026-11-28),
+ * so a miss tries again on the bare name and takes the result that has every
+ * word of it, a park over an admin area. That second try finds wrong places
+ * too (Kos found Kosovo), so read the display name it prints before keeping it.
+ */
 async function resolve(name) {
-  const data = await getJson(
-    `https://api.inaturalist.org/v1/places/autocomplete?q=${encodeURIComponent(name)}`,
-  );
-  return (data?.results || [])[0] || null;
+  const url = (q) =>
+    `https://api.inaturalist.org/v1/places/autocomplete?q=${encodeURIComponent(q)}&per_page=10`;
+  const first = (await getJson(url(name)))?.results || [];
+  if (first.length) return first[0];
+  await sleep(1100);
+  const bare = name.replace(/,.*$/, "").replace(GENERIC, "").trim();
+  const words = fold(bare)
+    .split(/[\s'-]+/)
+    .filter((w) => w.length > 2);
+  const found = (await getJson(url(bare)))?.results || [];
+  const scored = found
+    .map((p) => {
+      const d = fold(`${p.name} ${p.display_name}`);
+      if (!words.every((w) => d.includes(w))) return null;
+      const parkish = /parque|park|reserva|nacional|national|biosfera/.test(
+        fold(p.name),
+      );
+      return { p, score: (parkish ? 3 : 0) - (p.admin_level != null ? 2 : 0) };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score);
+  return scored[0]?.p || null;
 }
 
 async function counts(placeId, params = {}) {
