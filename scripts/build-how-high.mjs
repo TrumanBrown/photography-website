@@ -262,7 +262,14 @@ async function busiestMonth(spot) {
 }
 
 async function speciesHere(spot, month) {
-  if (LOCAL) {
+  // The local copy holds only records with an open photo, so a spot it
+  // shows fewer than six animals at asks the API once instead.
+  const local = LOCAL
+    ? Object.entries(HERE[spot.id]?.species[month] ?? {}).filter(
+        ([id, n]) => n >= 2 && !SKIP_TAXA.has(Number(id)),
+      )
+    : [];
+  if (local.length >= 6) {
     const counts = Object.entries(localHere(spot).species[month] ?? {})
       .map(([id, n]) => ({ id: Number(id), count: n }))
       .filter((r) => r.count >= 2 && !SKIP_TAXA.has(r.id))
@@ -422,13 +429,14 @@ async function localHeights(spot, month, ids) {
   if (LOCAL) {
     const f = join(LDIR, "near", `${spot.id}.json`);
     const near = readJson(f, null);
-    if (!near?.[month]) throw new Error(`no local points for month ${month}`);
     const want = new Set(ids);
-    pts = near[month]
+    pts = (near?.[month] ?? [])
       .filter(([id]) => want.has(id))
       .map(([, lat, lon]) => ({ lat, lon }));
+    // Too few for the check to mean anything: ask the API once.
+    if (pts.length < 10) pts = null;
   }
-  const j = LOCAL
+  const j = pts
     ? null
     : await api(
         V2 +

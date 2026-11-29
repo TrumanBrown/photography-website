@@ -1229,6 +1229,28 @@ another host, but its search order isn't random: the first 600 records of a
 yellow-bellied marmot put its band 500 to 1,000 m lower than iNaturalist's
 random sample, so the bands stay with iNaturalist.
 
+**The local copy (`--local`).** Since 2026-11-29 the builder reads
+iNaturalist's own open-data release instead of its observation searches, from
+a DuckDB copy in `~/.cache/puzzles/inat-open` (see its README). One scan of
+all 290 million records (27 seconds) finds every research-grade record within
+2 km of each queued spot; from it come each spot's busiest month, the animals
+there that month (sub-species counted with their species) and the six's own
+records for the local-height check. A species' band takes a random 200 of its
+research-grade records accurate to 1 km from the same copy (about 30 ms a
+species), thinned and measured exactly as before. A species whose lead photo
+isn't openly licensed takes the biggest CC0, CC BY or CC BY-SA first photo of
+a research-grade record from the copy's photos table, leaving out two
+photographers who sign every photo. Names and lead photos still come from the
+API, thirty taxa a request, and a spot the copy shows with fewer than six
+animals, or fewer than ten local records for the six, asks the API once.
+The copy holds only records with an openly licensed photo, so its counts are
+lower bounds: "at least two records" still holds, and a band drawn from it is
+a sample of the same records the API would sample from. Obscured records
+carry their public, randomized position there (the API search left them out),
+which can blur a rare animal's band by a few miles of position. The scripts
+that write the inputs are in `scripts-local/hh-local/` (gitignored), with a
+README; the builder reads them from `~/.cache/puzzles/how-high/local/`.
+
 **Sources and licences.** iNaturalist records (research grade; the photos'
 own licences, credited in the result's closed "Photos and data" footnote with
 links to each photo). AWS Terrain Tiles, credited as their
