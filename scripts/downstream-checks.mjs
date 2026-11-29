@@ -456,15 +456,19 @@ export function gaugeCheck(
     // on a stretch the card calls the river only confirms, never contradicts.
     if (/\b(LAKE|RESERVOIR|POND)\b/.test(gw)) continue;
     // And the river's own gauge in its reservoir (or just below the dam)
-    // confirms the river the card has on either side of the lake.
-    const i = S.indexOf(here);
-    if (
-      here &&
-      /\b(LAKE|RESERVOIR|POND)\b/.test(here.n) &&
-      [S[i - 1], S[i + 1]].some((s) => s && same.includes(s))
-    ) {
-      same.find((s) => s === S[i - 1] || s === S[i + 1]).seen.push(g);
-      continue;
+    // confirms the river the card has on either side of the lake, or of a
+    // chain of lakes on it (Truman Reservoir, Lake of the Ozarks, the Osage).
+    const isLk = (x) => x && /\b(LAKE|RESERVOIR|POND)\b/.test(x.n);
+    if (isLk(here)) {
+      let a = S.indexOf(here);
+      let z = a;
+      while (isLk(S[a - 1])) a--;
+      while (isLk(S[z + 1])) z++;
+      const side = [S[a - 1], S[z + 1]].find((x) => x && same.includes(x));
+      if (side) {
+        side.seen.push(g);
+        continue;
+      }
     }
     problems.push(
       `gauge ${g.id} "${g.name}" at ${g.at.toFixed(1)} km names ${same[0].name}, but the card has ${here?.name ?? "nothing"} there`,

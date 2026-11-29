@@ -1950,7 +1950,7 @@ this one.
   the very end counts as its river (the Skagit's Freshwater Slough). A name GNIS has restored in a
   Native language goes beside the one on the maps and gauges: "General Creek (dukMéʔem wáťa)".
 - Heights are USGS 3DEP at the drop, from the Elevation Point Query Service, shown to the nearest
-  10 feet. GNIS stopped publishing elevations in its downloads (the 2026 national file has no
+  10 feet, or to the foot under 50 feet so a spot near sea level doesn't read 0. GNIS stopped publishing elevations in its downloads (the 2026 national file has no
   elevation columns), so there's no GNIS feet figure to show instead.
 - Spots beyond the first 16 come from GNIS's 2026 national file (DomesticNames) and Wikidata: a
   summit, a pass, a lake or reservoir, or a town of at least 2,500 people, each with an English

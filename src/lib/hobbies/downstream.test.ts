@@ -81,7 +81,10 @@ describe("the built rounds", () => {
     for (const r of everyRound) {
       expect(r.place, r.id).toBeTruthy();
       expect(r.region, r.id).toBeTruthy();
-      expect(Math.abs(r.heightFt % 10), r.id).toBe(0);
+      // To the nearest 10 ft, or to the foot under 50 ft.
+      if (Math.abs(r.heightFt) >= 50)
+        expect(Math.abs(r.heightFt % 10), r.id).toBe(0);
+      expect(Number.isInteger(r.heightFt), r.id).toBe(true);
       expect(r.heightFt, r.id).toBeGreaterThan(-300);
       expect(["sea", "sink"]).toContain(r.end.kind);
       expect(r.end.sea, r.id).toBeTruthy();
@@ -131,7 +134,15 @@ describe("the built rounds", () => {
   it("name every water after the first, in the order the drop reaches them", () => {
     for (const r of everyRound) {
       const names = r.waters.map((w) => w.name);
-      expect(new Set(names).size, r.id).toBe(names.length);
+      // A river comes back only below a lake on it (the American River
+      // below Lake Natoma).
+      names.forEach((nm, i) => {
+        if (names.indexOf(nm) === i) return;
+        expect(names[i - 1], `${r.id} ${nm}`).toMatch(
+          /^Lake\b|\b(Lake|Reservoir|Pond)$/,
+        );
+        expect(names[i - 1], `${r.id} ${nm}`).not.toBe(nm);
+      });
       for (let i = 1; i < r.waters.length; i++)
         expect(r.waters[i].km, r.id).toBeGreaterThanOrEqual(r.waters[i - 1].km);
       const first = r.runs.findIndex(([, nm]) => nm);
@@ -204,14 +215,24 @@ describe("the built rounds", () => {
     const notes = everyRound.filter((r) => r.note);
     expect(notes.map((r) => r.id)).toContain("chicago");
     expect(notes.map((r) => r.id)).toContain("tioga");
-    // A closed basin that's dry most years says so (DIVERTED in the builder).
+    // A closed basin that's dry most years says so (DIVERTED in the builder),
+    // and so does a river that reaches its basin only in rare floods.
     for (const r of everyRound)
       if (
         /^(Sevier Lake|Humboldt Sink|Carson Sink|Badwater Basin)$/.test(
           r.end.sea,
-        )
+        ) ||
+        (r.end.sea === "Salton Sea" &&
+          r.waters.some((w) => w.name === "Whitewater River"))
       )
         expect(r.note, r.id).toBeTruthy();
+    // A reservoir a note names is on the card (Schoharie Reservoir).
+    for (const r of notes)
+      for (const m of r.note!.matchAll(/\b([A-Z]\w+ Reservoir)\b/g))
+        expect(
+          r.waters.map((w) => w.name),
+          r.id,
+        ).toContain(m[1]);
     for (const r of notes) {
       expect(r.note!.split(/\s+/).length, r.id).toBeLessThanOrEqual(35);
       expect(r.note, r.id).not.toMatch(/[\u2014\u2013;!]|\s-\s/);

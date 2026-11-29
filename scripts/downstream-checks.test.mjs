@@ -124,6 +124,27 @@ describe("the gauge check on reservoirs", () => {
   });
 });
 
+describe("the gauge check on a chain of lakes", () => {
+  it("takes the river's gauge below one dam as the river past the next lake", () => {
+    const r = gaugeCheck(
+      [
+        { name: "Harry S Truman Reservoir", from: 0, to: 65 },
+        { name: "Lake of the Ozarks", from: 65, to: 215 },
+        { name: "Osage River", from: 215, to: 345 },
+      ],
+      [
+        {
+          id: "a",
+          name: "Osage R. bl Harry S Truman Dam at Warsaw, MO",
+          at: 64,
+        },
+      ],
+      { needKm: 500 },
+    );
+    expect(r.problems).toEqual([]);
+  });
+});
+
 describe("the way down from a pass", () => {
   // A saddle 50 m a cell: ridges rise north and south, the ground falls
   // east and west, and the pass's GNIS point sits a little up the west side.

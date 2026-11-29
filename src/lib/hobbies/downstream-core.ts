@@ -23,7 +23,7 @@ export interface Round {
   place: string;
   region: string;
   drop: [number, number];
-  /** 3DEP at the drop, to the nearest 10 ft. */
+  /** 3DEP at the drop, to the nearest 10 ft (to the foot under 50 ft). */
   heightFt: number;
   end: {
     /** "sea" reaches salt water; "sink" ends in a lake with no outlet. */

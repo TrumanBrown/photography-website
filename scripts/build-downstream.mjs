@@ -905,6 +905,11 @@ async function buildRound(round, log, ctx) {
       name = lk.name;
       id = lk.id;
       from = `lake to its outlet (${lk.from})`;
+    } else if (lk?.name && !lk.isArea && SHOWN_LAKES().has(lk.id)) {
+      // A reservoir a card note names (Schoharie Reservoir) is on the card.
+      name = lk.name;
+      id = lk.id;
+      from = `lake a note names (${lk.from})`;
     } else if (lk?.name && round.asLake?.includes(lk.name)) {
       // A natural lake the river's own name runs through (Lake Tahoe).
       name = lk.name;
@@ -1056,14 +1061,61 @@ async function buildRound(round, log, ctx) {
     // A stream's name on a path through a reservoir that isn't where that
     // stream ends is a drowned creek's (Little Beaverdam Creek in Hartwell
     // Lake, the Feather's forks in Lake Oroville): it's the lake.
-    for (const r of runsOf()) {
+    const runsD = runsOf();
+    for (let i = 0; i < runsD.length; i++) {
+      const r = runsD[i];
       const w = r.items[0].l.a.wbareacomi;
       let lk = w > 0 ? lakeName.get(w) : null;
       if (!r.name || !lk || (lk.isArea && lk.name) || r.name === lk.name)
         continue;
-      if (!r.items.every((n) => n.l.a.wbareacomi === w)) continue;
+      // A drop a kilometre or more out in its own lake starts in the lake,
+      // on a river's drowned channel or not (the Pit River arm of Shasta
+      // Lake, the South Fork American's in Folsom Lake), down to the dam.
+      let ownLake =
+        round.spot?.kind === "lake" &&
+        lk.id === round.spot.gnis &&
+        !runsD.slice(0, i).some((x) => x.name);
+      let cut = r.items.length - 1;
+      if (ownLake) {
+        cut = r.items.findLastIndex((n) => n.l.a.wbareacomi === w);
+        // and the dam's connector, up to where the river's own name resumes
+        while (
+          cut + 1 < r.items.length &&
+          (r.items[cut + 1].l.a.gnis_name || "").trim() !== r.name
+        )
+          cut++;
+        const inLake = r.items
+          .slice(0, cut + 1)
+          .reduce((t, n) => t + (Number(n.l.a.lengthkm) || 0), 0);
+        if (inLake < 1) {
+          ownLake = false;
+          cut = r.items.length - 1;
+        }
+      }
+      if (!ownLake && !r.items.every((n) => n.l.a.wbareacomi === w)) continue;
+      // A creek whose GNIS mouth is where the card ends it is that creek,
+      // unless the stream before it ended where this one starts, in the
+      // lake (Castle Lake Creek into Lake Siskiyou, where NHDPlus follows
+      // Scott Camp Creek's drowned channel).
       const own = mouthOf(r.id);
-      if (own && km(own, endOf(r)) <= 2) continue;
+      const startOf = r.items[0].l.coords[0];
+      const before = runsD[i - 1];
+      // (Short ones only: the South River's last 3.6 km in Jackson Lake is
+      // the lake, the Snake's 94 km through its reservoirs from the Palouse
+      // is still the Snake.)
+      const entered =
+        ownLake ||
+        (r.len < 5 &&
+          before &&
+          mouthOf(before.id) &&
+          km(mouthOf(before.id), startOf) <= 0.5);
+      if (
+        !entered &&
+        own &&
+        km(own, endOf(r)) <= 2 &&
+        km(own, endOf(r)) < km(own, startOf)
+      )
+        continue;
       // NHDPlus leaves some reservoirs' parts unnamed; NHD high resolution
       // names the lake there.
       if (!lk.name) {
@@ -1073,11 +1125,139 @@ async function buildRound(round, log, ctx) {
           continue;
         lk = { name: hr.name, id: hr.id };
       }
-      relabel(
-        r,
-        { name: lk.name, id: lk.id },
-        "a drowned stream's name in a lake",
+      if (cut === r.items.length - 1)
+        relabel(
+          r,
+          { name: lk.name, id: lk.id },
+          "a drowned stream's name in a lake",
+        );
+      else {
+        log.push(
+          `  ${r.name} at ${r.from.toFixed(1)} km counted as ${lk.name} to the dam: the spot's own lake`,
+        );
+        // GNIS's own spelling (NHDPlus has "Lake Chillisquauqe").
+        lk = { ...lk, name: ctx.gnis.get(lk.id)?.name ?? lk.name };
+        for (const n of r.items.slice(0, cut + 1)) {
+          n.name = lk.name;
+          n.id = lk.id;
+          n.from = `${n.from}; the spot's own lake`;
+        }
+      }
+      // And the lake goes on to its outlet.
+      for (
+        let k = named.indexOf(r.items[cut]) + 1;
+        k < named.length && named[k].l.a.wbareacomi === w;
+        k++
+      ) {
+        named[k].name = lk.name;
+        named[k].id = lk.id;
+        named[k].from = `${named[k].from}; lake to its outlet`;
+      }
+    }
+  }
+  // A chain of lakes NHDPlus draws as one waterbody, or a lake's name run on
+  // past its dam over the next one (Lower Richardson Lake over
+  // Mooselookmeguntic, Truman Reservoir over Lake of the Ozarks): NHD high
+  // resolution's lake at each flowline's middle names it, and a flowline
+  // with no lake there takes its own stream's name. Each lake ends at its
+  // own outlet.
+  for (const r of runsOf()) {
+    const lk = r.items[0].lake;
+    if (!r.name || !lk?.name || r.name !== lk.name || lk.isArea) continue;
+    if (r.len < 2) continue;
+    const hrs = [];
+    for (const n of r.items)
+      hrs.push(await hrLake(n.l.coords[Math.floor(n.l.coords.length / 2)]));
+    const isLk = (h) => h && /LakePond|Reservoir/.test(h.ftype);
+    // Only where NHD high resolution has this lake too: a lake it merely
+    // names differently (Vandalia Lake, "Vandalia Municipal Reservoir")
+    // stays as GNIS has it.
+    if (!hrs.some((h) => isLk(h) && h.name === r.name)) continue;
+    const lastLake = hrs.findLastIndex(isLk);
+    // Each flowline's name: the lake NHD high resolution has at its middle;
+    // between lakes (a dam, a narrows) the lake it's leaving; past the last
+    // lake, its own stream's name.
+    const tag = r.items.map((n, i) => {
+      // GNIS's ID for this lake under another name is this lake.
+      if (isLk(hrs[i]) && hrs[i].id && hrs[i].id === lk.id)
+        return { name: r.name, id: lk.id };
+      if (isLk(hrs[i])) return { name: hrs[i].name, id: hrs[i].id };
+      const own = (n.l.a.gnis_name || "").trim();
+      if (i > lastLake && own)
+        return { name: own, id: Number(n.l.a.gnis_id) || null, river: true };
+      return null;
+    });
+    for (let i = 0; i <= lastLake; i++)
+      if (!tag[i]) {
+        const k = tag.slice(0, i).findLastIndex(Boolean);
+        tag[i] = k >= 0 ? tag[k] : tag.slice(i).find(Boolean);
+      }
+    // Past the last lake, an unnamed stretch takes the water before it: the
+    // last lake's to its outlet (Lake Candlewood's, not Squantz Pond's).
+    for (let i = lastLake + 1; i < tag.length; i++) tag[i] ??= tag[i - 1];
+    // A lake under 2 km of the route is NHD high resolution's shoreline
+    // meeting the path, not a lake the drop crosses (the corner of
+    // Cupsuptic Lake where the Rangeley River comes into Mooselookmeguntic,
+    // Lake Natoma's head at Folsom Dam): it goes to the lake beside it. The
+    // run's own lake stays, however short (Squantz Pond).
+    for (let pass = 0; pass < 5; pass++) {
+      const segs = [];
+      tag.forEach((t, i) => {
+        if (!segs.length || segs.at(-1).t.name !== t.name)
+          segs.push({ t, from: i, to: i, len: 0 });
+        segs.at(-1).to = i;
+        segs.at(-1).len += Number(r.items[i].l.a.lengthkm) || 0;
+      });
+      const k = segs.findIndex(
+        (g) => !g.t.river && g.t.name !== r.name && g.len < 2,
       );
+      if (k < 0) break;
+      const into = (segs[k - 1] ?? segs[k + 1]).t;
+      for (let i = segs[k].from; i <= segs[k].to; i++) tag[i] = into;
+    }
+    r.items.forEach((n, i) => {
+      if (tag[i].name === n.name) return;
+      n.name = tag[i].name;
+      n.id = tag[i].id;
+      n.from = `${n.from}; NHD high resolution's lake there, or none`;
+    });
+    const names = [...new Set(r.items.map((n) => n.name))];
+    if (names.length > 1)
+      log.push(
+        `  ${r.name} at ${r.from.toFixed(1)} km split: ${names.join(", ")}`,
+      );
+  }
+  // A stream row NHD high resolution draws inside the lake beside it is that
+  // lake's arm (Summit Creek's last stretch in Crescent Lake, the American
+  // River from Folsom Dam into Lake Natoma). Flowline by flowline from the
+  // lake's side, and never the first water, the creek the drop runs down to
+  // its lake.
+  {
+    const lakeLike = (nm) => /^Lake\b|\b(Lake|Reservoir|Pond)$/.test(nm ?? "");
+    const runs = runsOf();
+    for (let i = 1; i < runs.length; i++) {
+      const r = runs[i];
+      if (!r.name || lakeLike(r.name) || r.len >= 5) continue;
+      if (!runs.slice(0, i).some((x) => x.name)) continue;
+      for (const [lake, items] of [
+        [runs[i + 1], [...r.items].reverse()],
+        [runs[i - 1], r.items],
+      ]) {
+        if (!lake?.name || !lakeLike(lake.name)) continue;
+        for (const n of items) {
+          if (n.name !== r.name) break;
+          const h = await hrLake(n.l.coords[Math.floor(n.l.coords.length / 2)]);
+          if (h?.name !== lake.name) break;
+          n.name = lake.name;
+          n.id = lake.id;
+          n.from = `${n.from}; NHD high resolution's ${lake.name} there`;
+        }
+      }
+      const left = r.items.filter((n) => n.name === r.name).length;
+      if (left < r.items.length)
+        log.push(
+          `  ${r.name} at ${r.from.toFixed(1)} km: ${r.items.length - left} of ${r.items.length} flowlines in the lake beside it`,
+        );
     }
   }
   // Below the Head of Passes the Mississippi splits into its passes; NHDPlus
@@ -1269,15 +1449,21 @@ async function buildRound(round, log, ctx) {
   }
 
   // The waters in order, each with the km where the drop first reaches it.
-  const waters = [];
-  for (let i = 1; i < pts.length; i++) {
-    const nm = pts[i].name;
-    if (!nm || waters.some((w) => w.name === nm)) continue;
-    waters.push({ name: nm, km: Math.round(pts[i - 1].km * 10) / 10 });
-  }
+  // A river comes back on the card after a lake on it (the American River
+  // below Lake Natoma); otherwise a water is listed once.
   const isLake = (nm) =>
     /^Lake\b|\b(Lake|Reservoir|Pond|Sound|Bay|Sea)$/.test(nm) &&
     !/\b(River|Canal|Creek|Fork)\b/.test(nm);
+  const waters = [];
+  let was = null;
+  for (let i = 1; i < pts.length; i++) {
+    const nm = pts[i].name;
+    if (!nm || nm === was) continue;
+    was = nm;
+    const back = waters.at(-1) && isLake(waters.at(-1).name) && !isLake(nm);
+    if (waters.some((w) => w.name === nm) && !back) continue;
+    waters.push({ name: nm, km: Math.round(pts[i - 1].km * 10) / 10 });
+  }
   const streams = waters.filter((w) => !isLake(w.name));
   const firstStream = streams[0];
   const bigRiver = streams.at(-1);
@@ -1376,7 +1562,12 @@ async function buildRound(round, log, ctx) {
       place: round.place,
       region: round.region,
       drop: round.drop,
-      heightFt: Math.round((heightM * FT_PER_M) / 10) * 10,
+      // To the nearest 10 ft, or to the foot near sea level (Elizabeth City
+      // is 3 ft, not 0).
+      heightFt:
+        Math.abs(heightM * FT_PER_M) < 50
+          ? Math.round(heightM * FT_PER_M)
+          : Math.round((heightM * FT_PER_M) / 10) * 10,
       end: {
         ...round.end,
         lon: Math.round(end[0] * 1e4) / 1e4,
@@ -1523,6 +1714,7 @@ const DIVERTED = [
   // The city's water ends at New York Harbor too, where the Hudson does.
   {
     gnis: [962851],
+    shown: true,
     why: [
       {
         url: `${WIKI}Rondout_Reservoir`,
@@ -1533,6 +1725,7 @@ const DIVERTED = [
   },
   {
     gnis: [964601],
+    shown: true,
     why: [
       {
         url: `${WIKI}Schoharie_Reservoir`,
@@ -1543,6 +1736,7 @@ const DIVERTED = [
   },
   {
     gnis: [942641],
+    shown: true,
     why: [
       {
         url: `${WIKI}Ashokan_Reservoir`,
@@ -1584,7 +1778,9 @@ const DIVERTED = [
     note: "Los Angeles still takes water from Lee Vining Creek for its aqueduct, but a 1994 state order keeps the creek flowing into Mono Lake, so the drop ends there.",
   },
   {
-    gnis: [267199, 260769],
+    // Grant Lake only: Walker and Parker Creeks join Rush Creek below it.
+    gnis: [260769],
+    shown: true,
     why: [
       {
         url: `${WIKI}Rush_Creek_(Mono_County,_California)`,
@@ -1605,6 +1801,34 @@ const DIVERTED = [
     note: "About a third of the Truckee is taken at Derby Dam to farms in the Lahontan Valley. The rest of it ends in Pyramid Lake.",
   },
   // Closed basins that are dry most years: the drop gets there in a wet one.
+  {
+    gnis: [274486],
+    why: [
+      {
+        url: `${WIKI}Whitewater_River_(California)`,
+        says: "the Whitewater River often flows above ground in the upper canyon of the San Bernardino Mountains",
+      },
+      {
+        url: `${WIKI}Whitewater_River_(California)`,
+        says: "During rare floods, surface water may reach the endorheic basin of the Salton Sea, below sea level.",
+      },
+    ],
+    note: "The Whitewater often runs on the surface in its upper canyon, but its water reaches the Salton Sea in rare floods.",
+  },
+  {
+    sink: "Honey Lake",
+    why: [
+      {
+        url: `${WIKI}Susan_River_(California)`,
+        says: "to intermittent Honey Lake",
+      },
+      {
+        url: `${WIKI}Susan_River_(California)`,
+        says: "is extensively modified by a complicated system of canals and levees for irrigation",
+      },
+    ],
+    note: "Below Litchfield the Susan River runs through canals and levees built for irrigation, and Honey Lake comes and goes.",
+  },
   {
     sink: "Sevier Lake",
     why: [
@@ -1681,6 +1905,11 @@ const DIVERTED = [
     drop: "the Santa Ana River goes into spreading grounds in Anaheim except in wet seasons",
   },
 ];
+
+/** The reservoirs a card note names, which the card lists too. */
+let shown = null;
+const SHOWN_LAKES = () =>
+  (shown ??= new Set(DIVERTED.filter((d) => d.shown).flatMap((d) => d.gnis)));
 
 /** Checks every quote DIVERTED rests on, against today's article. */
 async function verifyDiverted() {
@@ -2050,13 +2279,27 @@ async function checkRound(b, round, ctx) {
   // NHD high resolution names along the same stretch.
   {
     const named = b.stretches.filter((t) => t.name);
+    // NHDPlus's lakes, and the ones NHD high resolution named in a chain.
     const lakeNames = new Set(b.lakesOn.map((l) => l.name).filter(Boolean));
+    for (const [nm, f] of feature)
+      if (
+        /^(Lake|Reservoir)$/.test(f.cls) &&
+        /^Lake\b|\b(Lake|Reservoir|Pond)$/.test(nm)
+      )
+        lakeNames.add(nm);
     const lastStream = named.findLast((t) => !lakeNames.has(t.name))?.name;
     for (const [nm, f] of feature) {
       const mine = named.filter((t) => t.name === nm);
       if (lakeNames.has(nm)) {
         const hr = await hrLakeNames(mine.flatMap((t) => t.pts));
-        if (!hr.includes(nm))
+        // Wisconsin's flowages carry a number in NHD high resolution
+        // ("Lake Dubay 4890" for GNIS's Lake Du Bay).
+        const bare = (x) =>
+          x
+            .toLowerCase()
+            .replace(/\s+\d+$/, "")
+            .replace(/[^a-z]/g, "");
+        if (!hr.some((x) => bare(x) === bare(nm)))
           problems.push(
             `NHD high resolution calls the lake at ${mine[0].from.toFixed(1)} km ${hr.length ? hr.join(" or ") : "nothing"}, not ${nm}`,
           );
@@ -2084,6 +2327,10 @@ async function checkRound(b, round, ctx) {
               cum.findIndex((d) => d >= at),
             );
             const names = await hrStreamsAt(path[i]);
+            if (process.env.DS_DEBUG)
+              notes.push(
+                `HR at ${path[i]} for ${nm}: ${names.join(", ") || "none"}`,
+              );
             if (!names.length) continue;
             if (names.includes(nm) || names.includes(f.name)) agree++;
             else for (const x of names) other.set(x, (other.get(x) ?? 0) + 1);
@@ -2113,9 +2360,14 @@ async function checkRound(b, round, ctx) {
   if ([...rename].some(([a, z]) => a !== z)) {
     const to = (n) => (n ? (rename.get(n) ?? n) : n);
     for (const w of r.waters) w.name = to(w.name);
+    // Two rows that a rename made one water are one row.
+    r.waters = r.waters.filter(
+      (w, i, a) => i === 0 || a[i - 1].name !== w.name,
+    );
     r.firstStream = r.waters.find((w) => w.name === to(r.firstStream?.name));
     if (r.lastClue.kind === "river") r.lastClue.name = to(r.lastClue.name);
     for (const run of r.runs) run[1] = to(run[1]);
+    r.runs = r.runs.filter((run, i, a) => i === 0 || a[i - 1][1] !== run[1]);
     for (const s of b.stretches) s.name = to(s.name);
   }
 
@@ -2325,6 +2577,17 @@ async function checkRound(b, round, ctx) {
         notes.push(
           `Wikidata's mouth for ${lastRun.name} is ${near.f.name}, but its article doesn't say it flows into it`,
         );
+    } else if (near) {
+      // A fork with no article of its own (the South Fork Skagit): the bay's
+      // article has to say its river empties into it.
+      const river = lastRun.name.replace(
+        /^(North|South|East|West|Middle) Fork /,
+        "",
+      );
+      const text = await wikiText(near.f.name);
+      const r = river.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (new RegExp(`${r}[^.]{0,80}\\b(empt|flows|drains|enters)`).test(text))
+        bay = near.f.name;
     }
   }
   if (bay && HEADLINE_BAYS[bay] && auto?.kind === "sea" && !round.end) {
@@ -2651,6 +2914,14 @@ async function main() {
     [...dailyIn, ...moreIn].map((r) => r.spot?.wiki).filter(Boolean),
   );
   if (process.argv.includes("--repair")) return repairSpots(ctx, spots);
+  // `--round <id>`: build and check one planned round, with its log.
+  if (process.argv.includes("--round")) {
+    const id = process.argv[process.argv.indexOf("--round") + 1];
+    const round = [...dailyIn, ...moreIn].find((r) => r.id === id);
+    if (!round) throw new Error(`no round ${id}`);
+    await buildChecked(round, ctx);
+    return;
+  }
   // `--descend <GNIS ID>`: the ways down from a pass, for a hand round.
   if (process.argv.includes("--descend")) {
     const g = ctx.gnis.get(
@@ -2803,7 +3074,7 @@ function writeRepair(L, built, checkOf) {
     L(`| ${k} | ${t.daily} | ${t.more} |`);
   L();
   L(
-    "Rules that fix a card instead of leaving the round out: a lake on the card keeps its name to its outlet (the Truckee starts at Tahoe City); a stretch under 3 km that ends at the previous stream's GNIS mouth, or a drowned channel in a reservoir, is the stream before it (the Allegheny between the Monongahela and the Ohio, Little Beaverdam Creek in Hartwell Lake); a stream's name kept past its GNIS mouth becomes the next water from that water's GNIS source (Santa Ysabel Creek into the San Dieguito River); a delta slough at the very end is the river; and a name GNIS has restored in a Native language goes beside the one on the maps (General Creek (dukMéʔem wáťa)).",
+    "Rules that fix a card instead of leaving the round out: a lake on the card keeps its name to its outlet (the Truckee starts at Tahoe City); a stretch under 3 km that ends at the previous stream's GNIS mouth, or a drowned channel in a reservoir, is the stream before it (the Allegheny between the Monongahela and the Ohio, Little Beaverdam Creek in Hartwell Lake); a stream's name kept past its GNIS mouth becomes the next water from that water's GNIS source (Santa Ysabel Creek into the San Dieguito River); a delta slough at the very end is the river; a name GNIS has restored in a Native language goes beside the one on the maps (General Creek (dukMéʔem wáťa)); a lake row ends at its own outlet, by NHD high resolution's lake at each flowline, so a chain of lakes gets a row each (Mooselookmeguntic, Upper and Lower Richardson Lakes); a river comes back on the card after a lake on it (the American River below Lake Natoma); and a reservoir a card note names is on the card (Schoharie Reservoir).",
   );
   L();
   if (notes.size) {
@@ -3009,6 +3280,9 @@ function writeReport(built) {
     "- A second independent audit of 2026-11-28 drew its own 143 rounds (Python's random seed 7319, plus every closed basin and every round the build log notes) and scanned the whole file. It found 30 rounds to fix, most of them by rule: water diverted out of the basin with nothing on the card, a river that usually dries up first, rows for water the drop never flows through (the Allegheny between the Monongahela and the Ohio, a drowned creek's mouth in a lake, a stream's name kept past its mouth), the Truckee starting in the middle of Lake Tahoe, Narragansett Bay called the Atlantic, and pass drops up the flank of the next peak. Each became a rule for every round (below, and \"The second audit's rules\").",
   );
   L(
+    '- A third independent audit drew another 143 (seed 4417, every note, every pass, and its own scans of every lake row against NHD high resolution) and found 13 to fix: lake names run over the next lake by the rule that a lake keeps its name to its outlet, the American River left off below Lake Natoma because a water could only be listed once, a drowned creek mouth in Lake Siskiyou, the Whitewater River\'s rare floods with no note, and Hunter Mountain\'s card leaving out the reservoir its note names. Each became a rule. The search for diversions missed the Whitewater because it looked for words like dry and diverted, not "rare floods"; it now also looks for rare floods, intermittent water and "may reach", and every closed basin\'s last river was read again.',
+  );
+  L(
     "- Every failure reason in the build log, to find checks that were too strict (a gauge at a confluence filed on the river below it, a reservoir's gauge at its dam, GNIS renumbering a river, GNIS's own name for the Atchafalaya's lower course) or too loose (a GNIS Civil feature like \"City of Seattle\" for a town, a historical lake).",
   );
   L(
@@ -3040,9 +3314,6 @@ function writeReport(built) {
   );
   L(
     "- NHDPlus V2 dates from 2012: a dam removed since (the Elwha's, on launch day's Hurricane Hill) or a channel moved can still be in it.",
-  );
-  L(
-    "- Red River drops follow the Atchafalaya, NHDPlus's main path below the Old River structures, and the card says so; a player could argue for the Mississippi.",
   );
   L(
     "- Only the first 16 have a hand-written fact. The rest have none rather than an unchecked one.",
