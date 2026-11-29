@@ -1,128 +1,562 @@
 {
   "built": "2026-11-28",
-  "version": "v2",
+  "version": "v3",
   "epoch": "2026-11-28",
   "layer": "VIIRS_NOAA20_CorrectedReflectance_TrueColor",
   "credit": "NASA EOSDIS GIBS / Worldview",
   "frames": {
     "2023": [
-      "2023-01-01",
-      "2023-01-08",
-      "2023-01-15",
-      "2023-01-22",
-      "2023-01-29",
-      "2023-02-05",
-      "2023-02-12",
-      "2023-02-19",
-      "2023-02-26",
-      "2023-03-05",
-      "2023-03-12",
-      "2023-03-19",
-      "2023-03-26",
-      "2023-04-02",
-      "2023-04-09",
-      "2023-04-16",
-      "2023-04-23",
-      "2023-04-30",
-      "2023-05-07",
-      "2023-05-14",
-      "2023-05-21",
-      "2023-05-28",
-      "2023-06-04",
-      "2023-06-11",
-      "2023-06-18",
-      "2023-06-25",
-      "2023-07-02",
-      "2023-07-09",
-      "2023-07-16",
-      "2023-07-23",
-      "2023-07-30",
-      "2023-08-06",
-      "2023-08-13",
-      "2023-08-20",
-      "2023-08-27",
-      "2023-09-03",
-      "2023-09-10",
-      "2023-09-17",
-      "2023-09-24",
-      "2023-10-02",
-      "2023-10-16",
-      "2023-10-30",
-      "2023-11-05",
-      "2023-11-12",
-      "2023-11-19",
-      "2023-11-26",
-      "2023-12-03",
-      "2023-12-10",
-      "2023-12-17",
-      "2023-12-24",
-      "2023-12-30"
+      {
+        "date": "2023-01-01",
+        "l": "c7300cae4504",
+        "s": "0d5ebfb64d4c"
+      },
+      {
+        "date": "2023-01-08",
+        "l": "6559584107e5",
+        "s": "ff3820314006"
+      },
+      {
+        "date": "2023-01-15",
+        "l": "e2b73f6944b8",
+        "s": "658b70c34412"
+      },
+      {
+        "date": "2023-01-22",
+        "l": "4ba4589a4214",
+        "s": "67d5ca50fadc"
+      },
+      {
+        "date": "2023-01-29",
+        "l": "36897f7a83e4",
+        "s": "c92b9550a70e"
+      },
+      {
+        "date": "2023-02-05",
+        "l": "c6d612c0e095",
+        "s": "08b7c1e63cbd"
+      },
+      {
+        "date": "2023-02-12",
+        "l": "a69c34352358",
+        "s": "6abacb90a132"
+      },
+      {
+        "date": "2023-02-19",
+        "l": "b74e6b3ddeb9",
+        "s": "ac8ad7d60b9b"
+      },
+      {
+        "date": "2023-02-26",
+        "l": "512a5ca50904",
+        "s": "25fb3cbfe773"
+      },
+      {
+        "date": "2023-03-05",
+        "l": "65e0214ce085",
+        "s": "17c1a98d7ea1"
+      },
+      {
+        "date": "2023-03-12",
+        "l": "bc1e8ef5ad82",
+        "s": "3bf3e8a8e281"
+      },
+      {
+        "date": "2023-03-19",
+        "l": "04525b3c27ad",
+        "s": "7c678a84ab91"
+      },
+      {
+        "date": "2023-03-26",
+        "l": "7d083fa6c9ee",
+        "s": "417487565dbf"
+      },
+      {
+        "date": "2023-04-02",
+        "l": "160b70c9a392",
+        "s": "1f9abacfbffa"
+      },
+      {
+        "date": "2023-04-09",
+        "l": "88ec171e9d5d",
+        "s": "ef8d158cd2f0"
+      },
+      {
+        "date": "2023-04-16",
+        "l": "5aedf21def65",
+        "s": "60484f8a8c96"
+      },
+      {
+        "date": "2023-04-23",
+        "l": "c08e40b6e153",
+        "s": "02add8942e5e"
+      },
+      {
+        "date": "2023-04-30",
+        "l": "c329c5e08350",
+        "s": "9fbc5a1ecb3a"
+      },
+      {
+        "date": "2023-05-07",
+        "l": "8439d37e4a30",
+        "s": "8dce2f6cccc7"
+      },
+      {
+        "date": "2023-05-14",
+        "l": "b4ad3c5ad6bd",
+        "s": "2bda1c37f5d9"
+      },
+      {
+        "date": "2023-05-21",
+        "l": "a218dcbc02d5",
+        "s": "2f3a0f17e980"
+      },
+      {
+        "date": "2023-05-28",
+        "l": "974f6a7ec140",
+        "s": "64f4d6e7bd84"
+      },
+      {
+        "date": "2023-06-04",
+        "l": "834672a57646",
+        "s": "06024065f63f"
+      },
+      {
+        "date": "2023-06-11",
+        "l": "4bea4dc6c789",
+        "s": "365d0a99e85c"
+      },
+      {
+        "date": "2023-06-18",
+        "l": "b99ea9490154",
+        "s": "357c57f99f53"
+      },
+      {
+        "date": "2023-06-25",
+        "l": "d0d034822b67",
+        "s": "d81ec85b7fb5"
+      },
+      {
+        "date": "2023-07-02",
+        "l": "4446eb9106a5",
+        "s": "48de28d3b87d"
+      },
+      {
+        "date": "2023-07-09",
+        "l": "b80ea958d849",
+        "s": "d7f8fd642685"
+      },
+      {
+        "date": "2023-07-16",
+        "l": "1d036dc94b98",
+        "s": "de7ba16ead95"
+      },
+      {
+        "date": "2023-07-23",
+        "l": "b6faada6d42a",
+        "s": "5e23c73abb41"
+      },
+      {
+        "date": "2023-07-30",
+        "l": "2b3be66023b6",
+        "s": "bc2234e89df0"
+      },
+      {
+        "date": "2023-08-06",
+        "l": "61fc58f214e1",
+        "s": "01a27f58634f"
+      },
+      {
+        "date": "2023-08-13",
+        "l": "6a8eb742ae62",
+        "s": "d98b47649a62"
+      },
+      {
+        "date": "2023-08-20",
+        "l": "b859d998c580",
+        "s": "518dcfb9d8d1"
+      },
+      {
+        "date": "2023-08-27",
+        "l": "019e26e0a1ee",
+        "s": "61a2844ca7c3"
+      },
+      {
+        "date": "2023-09-03",
+        "l": "90bdb98a7f1f",
+        "s": "0d6b83e65069"
+      },
+      {
+        "date": "2023-09-10",
+        "l": "4516a37d5c6f",
+        "s": "f6ef09aa2dd0"
+      },
+      {
+        "date": "2023-09-17",
+        "l": "7c3201f4e228",
+        "s": "e4065bc81a04"
+      },
+      {
+        "date": "2023-09-24",
+        "l": "89ba03083752",
+        "s": "b8396859a55f"
+      },
+      {
+        "date": "2023-10-02",
+        "l": "d06c2500b4f8",
+        "s": "d9bef5471b5b"
+      },
+      {
+        "date": "2023-10-16",
+        "l": "9af4eebc0d67",
+        "s": "813f61b47b07"
+      },
+      {
+        "date": "2023-10-30",
+        "l": "1a9507e1a79e",
+        "s": "203d012b0331"
+      },
+      {
+        "date": "2023-11-05",
+        "l": "a96913457c73",
+        "s": "c5d88a619aa1"
+      },
+      {
+        "date": "2023-11-12",
+        "l": "4d6f3de23540",
+        "s": "fa6c8e0f1ad2"
+      },
+      {
+        "date": "2023-11-19",
+        "l": "3feda902910e",
+        "s": "681e2b53fc57"
+      },
+      {
+        "date": "2023-11-26",
+        "l": "abe018485962",
+        "s": "91b9918aa8a0"
+      },
+      {
+        "date": "2023-12-03",
+        "l": "9f00e6b215d2",
+        "s": "6330dc8c5599"
+      },
+      {
+        "date": "2023-12-10",
+        "l": "db8dc80d8a74",
+        "s": "3eebdbbca6fe"
+      },
+      {
+        "date": "2023-12-17",
+        "l": "804fc58d5942",
+        "s": "77d96618fb1b"
+      },
+      {
+        "date": "2023-12-24",
+        "l": "468a52e0f829",
+        "s": "98986626e629"
+      },
+      {
+        "date": "2023-12-30",
+        "l": "05f4547bbe48",
+        "s": "f6a57a41bea0"
+      }
     ],
     "2024": [
-      "2024-01-01",
-      "2024-01-08",
-      "2024-01-15",
-      "2024-01-22",
-      "2024-01-29",
-      "2024-02-06",
-      "2024-02-12",
-      "2024-02-19",
-      "2024-02-26",
-      "2024-03-04",
-      "2024-03-11",
-      "2024-03-18",
-      "2024-03-25",
-      "2024-04-01",
-      "2024-04-09",
-      "2024-04-15",
-      "2024-04-22",
-      "2024-04-29",
-      "2024-05-06",
-      "2024-05-13",
-      "2024-05-20",
-      "2024-05-27",
-      "2024-06-03",
-      "2024-06-10",
-      "2024-06-17",
-      "2024-06-24",
-      "2024-07-01",
-      "2024-07-08",
-      "2024-07-15",
-      "2024-07-22",
-      "2024-07-29",
-      "2024-08-05",
-      "2024-08-12",
-      "2024-08-19",
-      "2024-08-26",
-      "2024-09-02",
-      "2024-09-09",
-      "2024-09-17",
-      "2024-09-23",
-      "2024-09-30",
-      "2024-10-07",
-      "2024-10-14",
-      "2024-10-21",
-      "2024-10-28",
-      "2024-11-04",
-      "2024-11-11",
-      "2024-11-18",
-      "2024-11-25",
-      "2024-12-02",
-      "2024-12-09",
-      "2024-12-16",
-      "2024-12-23",
-      "2024-12-31"
+      {
+        "date": "2024-01-01",
+        "l": "9f00d37292f2",
+        "s": "339bddcd39fc"
+      },
+      {
+        "date": "2024-01-08",
+        "l": "d5467d0d5600",
+        "s": "e66b3241ec84"
+      },
+      {
+        "date": "2024-01-15",
+        "l": "b116b5f596c3",
+        "s": "2934cd64a1eb"
+      },
+      {
+        "date": "2024-01-22",
+        "l": "3d4813fa96cc",
+        "s": "52868f458189"
+      },
+      {
+        "date": "2024-01-29",
+        "l": "fd99fbe045ca",
+        "s": "5dc92ab8d0c2"
+      },
+      {
+        "date": "2024-02-06",
+        "l": "7b174e095b41",
+        "s": "e5b609f9a1c5"
+      },
+      {
+        "date": "2024-02-12",
+        "l": "8c3383c8ef6a",
+        "s": "7712256ec794"
+      },
+      {
+        "date": "2024-02-19",
+        "l": "fb3e71033a8a",
+        "s": "4ea91ba5a5e8"
+      },
+      {
+        "date": "2024-02-26",
+        "l": "3df4c1d2ea1c",
+        "s": "44a62f44fb2e"
+      },
+      {
+        "date": "2024-03-04",
+        "l": "9cefe26c7123",
+        "s": "5be320403f7f"
+      },
+      {
+        "date": "2024-03-11",
+        "l": "6ff07fbdbd0b",
+        "s": "51ef2cab6c1b"
+      },
+      {
+        "date": "2024-03-18",
+        "l": "ee524c90128a",
+        "s": "ba1b6e90b828"
+      },
+      {
+        "date": "2024-03-25",
+        "l": "4c7f51489e1b",
+        "s": "e0cf964f7290"
+      },
+      {
+        "date": "2024-04-01",
+        "l": "bd7696448b27",
+        "s": "341e06484451"
+      },
+      {
+        "date": "2024-04-09",
+        "l": "c0e54ae6ce66",
+        "s": "f42c0d7f62a2"
+      },
+      {
+        "date": "2024-04-15",
+        "l": "5a715bde8a16",
+        "s": "0b7b7d1218f4"
+      },
+      {
+        "date": "2024-04-22",
+        "l": "9237c4559af9",
+        "s": "9d16b61052f7"
+      },
+      {
+        "date": "2024-04-29",
+        "l": "6d085dd76c2e",
+        "s": "ae4cabd1b020"
+      },
+      {
+        "date": "2024-05-06",
+        "l": "84fe97a20bd1",
+        "s": "8f8f2622295c"
+      },
+      {
+        "date": "2024-05-13",
+        "l": "634161c21e61",
+        "s": "46b80fae810e"
+      },
+      {
+        "date": "2024-05-20",
+        "l": "6d76ec4e5693",
+        "s": "bb0749972732"
+      },
+      {
+        "date": "2024-05-27",
+        "l": "99834f93f589",
+        "s": "7bc2c7cdfbb9"
+      },
+      {
+        "date": "2024-06-03",
+        "l": "fb08d4fb3c05",
+        "s": "2ed1b5560c19"
+      },
+      {
+        "date": "2024-06-10",
+        "l": "75ea3f751576",
+        "s": "f77fb2da28d4"
+      },
+      {
+        "date": "2024-06-17",
+        "l": "214f4a20ff21",
+        "s": "97cc9efdee52"
+      },
+      {
+        "date": "2024-06-24",
+        "l": "d7ac7ddf455d",
+        "s": "8c9edb88ab26"
+      },
+      {
+        "date": "2024-07-01",
+        "l": "805a20f91062",
+        "s": "58e7426649f4"
+      },
+      {
+        "date": "2024-07-08",
+        "l": "18a944f6cf5d",
+        "s": "2d84c9897140"
+      },
+      {
+        "date": "2024-07-15",
+        "l": "5f79d2b8575e",
+        "s": "e6b810b1e536"
+      },
+      {
+        "date": "2024-07-22",
+        "l": "5a25a9c6d066",
+        "s": "56b8db607194"
+      },
+      {
+        "date": "2024-07-29",
+        "l": "b6036c9d04ed",
+        "s": "5b489436e591"
+      },
+      {
+        "date": "2024-08-05",
+        "l": "b152ebd7c3ed",
+        "s": "0e925b875386"
+      },
+      {
+        "date": "2024-08-12",
+        "l": "9e02283162f8",
+        "s": "0cbc38695e11"
+      },
+      {
+        "date": "2024-08-19",
+        "l": "789705914cd9",
+        "s": "b1ee9d86840d"
+      },
+      {
+        "date": "2024-08-26",
+        "l": "2318676b3147",
+        "s": "41e5977dccfa"
+      },
+      {
+        "date": "2024-09-02",
+        "l": "218c59155381",
+        "s": "eb9636973cc5"
+      },
+      {
+        "date": "2024-09-09",
+        "l": "fa31a933490c",
+        "s": "1ca93aca63f7"
+      },
+      {
+        "date": "2024-09-17",
+        "l": "cac4535df4ae",
+        "s": "388d95b9efe8"
+      },
+      {
+        "date": "2024-09-23",
+        "l": "d2b626ebb5d1",
+        "s": "e622c5b2a0e0"
+      },
+      {
+        "date": "2024-09-30",
+        "l": "296c18badaae",
+        "s": "c65d6dc637e9"
+      },
+      {
+        "date": "2024-10-07",
+        "l": "1e4fefc2f0f4",
+        "s": "aa91fda4ace3"
+      },
+      {
+        "date": "2024-10-14",
+        "l": "7b5bb92d5f5a",
+        "s": "7b402b9e596c"
+      },
+      {
+        "date": "2024-10-21",
+        "l": "dac513580e06",
+        "s": "85b88325f98b"
+      },
+      {
+        "date": "2024-10-28",
+        "l": "d25f4247a32c",
+        "s": "0e9df5a98863"
+      },
+      {
+        "date": "2024-11-04",
+        "l": "11b60d7b16d2",
+        "s": "81b81f204216"
+      },
+      {
+        "date": "2024-11-11",
+        "l": "d32ad30f9caa",
+        "s": "82c7bb3437fc"
+      },
+      {
+        "date": "2024-11-18",
+        "l": "9400258ce623",
+        "s": "58d9f8278f68"
+      },
+      {
+        "date": "2024-11-25",
+        "l": "84685173e742",
+        "s": "5d1d7f6c3e70"
+      },
+      {
+        "date": "2024-12-02",
+        "l": "781002c51fb7",
+        "s": "5eba881731b4"
+      },
+      {
+        "date": "2024-12-09",
+        "l": "8251b2d7a69b",
+        "s": "526e44db27d3"
+      },
+      {
+        "date": "2024-12-16",
+        "l": "64d9bd02d06f",
+        "s": "5cbc2f34d09a"
+      },
+      {
+        "date": "2024-12-23",
+        "l": "7a3ef16b1689",
+        "s": "82d39e459b9c"
+      },
+      {
+        "date": "2024-12-31",
+        "l": "726a79003a13",
+        "s": "c8d65be2754b"
+      }
     ]
   },
   "howto": [
-    "2025-03-21",
-    "2025-06-21",
-    "2025-09-22",
-    "2025-12-21"
+    {
+      "date": "2025-03-21",
+      "id": "620005d9db5b"
+    },
+    {
+      "date": "2025-06-21",
+      "id": "94c3a0b2942b"
+    },
+    {
+      "date": "2025-09-22",
+      "id": "42696d812333"
+    },
+    {
+      "date": "2025-12-21",
+      "id": "b6ab44afe376"
+    }
   ],
   "rounds": [
     {
       "date": "2023-09-19",
+      "pics": [
+        "eba530b85298",
+        "4a585c7bce06",
+        "241d66286960",
+        "254ebfbcd046"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -167,6 +601,12 @@
     },
     {
       "date": "2024-01-15",
+      "pics": [
+        "4fd0f5fb5b15",
+        "bba4c6a88e77",
+        "dc0a937f642f",
+        "341077a3af8a"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -206,6 +646,12 @@
     },
     {
       "date": "2024-07-01",
+      "pics": [
+        "03283c98b1fc",
+        "59f27e1f107e",
+        "1a1cab10bc35",
+        "a48ecce34d1b"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -250,6 +696,12 @@
     },
     {
       "date": "2023-03-22",
+      "pics": [
+        "c7f1ded07c11",
+        "a1a0b5fd5e24",
+        "2ff7f77ba64d",
+        "7eec1dbce954"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -289,6 +741,12 @@
     },
     {
       "date": "2024-10-09",
+      "pics": [
+        "917c74ee0afb",
+        "3617dde3cf11",
+        "4eb86b263cda",
+        "1e01fe69aa12"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -328,6 +786,12 @@
     },
     {
       "date": "2023-05-14",
+      "pics": [
+        "e9a857655b2d",
+        "00628e785de5",
+        "5f5a6a6d54fd",
+        "5f4dfcd08e37"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -372,6 +836,12 @@
     },
     {
       "date": "2024-12-21",
+      "pics": [
+        "36aafc53767c",
+        "cb9b2f5dd7dc",
+        "7132341ea259",
+        "6a0b81b8a87b"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -411,6 +881,12 @@
     },
     {
       "date": "2023-06-07",
+      "pics": [
+        "5b76cf343091",
+        "3a2ce84d6b04",
+        "8230eb856d33",
+        "170e32bff29d"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -455,6 +931,12 @@
     },
     {
       "date": "2024-03-14",
+      "pics": [
+        "d383a5d3aa48",
+        "c9a9a68fef9b",
+        "23ac3f58d1f6",
+        "c312864f125d"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -499,6 +981,12 @@
     },
     {
       "date": "2024-11-19",
+      "pics": [
+        "455f6b2b2a02",
+        "997569887847",
+        "d514b1f2e3c7",
+        "811a9955f035"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -543,6 +1031,12 @@
     },
     {
       "date": "2023-02-21",
+      "pics": [
+        "ccc88fca6909",
+        "15b11bce089a",
+        "433125e8f978",
+        "029b6c33264e"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -587,6 +1081,12 @@
     },
     {
       "date": "2024-08-15",
+      "pics": [
+        "29be8e372aae",
+        "58141d77d657",
+        "100faeb2d4cd",
+        "e6044902264e"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -626,6 +1126,12 @@
     },
     {
       "date": "2024-04-24",
+      "pics": [
+        "d63d62635f65",
+        "040f486934a3",
+        "cb1494b10f35",
+        "e6e9d3c300da"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -665,6 +1171,12 @@
     },
     {
       "date": "2023-11-02",
+      "pics": [
+        "c59118b12bd4",
+        "7283ae68fc65",
+        "33a195b196f1",
+        "56e9bad64ee3"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -704,6 +1216,12 @@
     },
     {
       "date": "2024-06-20",
+      "pics": [
+        "186c78dad4b7",
+        "cba4d7135496",
+        "0103c40ab1f8",
+        "e4f8f3595149"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -743,6 +1261,12 @@
     },
     {
       "date": "2024-01-02",
+      "pics": [
+        "904395a461c9",
+        "b0cdf4ae997e",
+        "77f2aa84ae18",
+        "93a5544c2918"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -774,8 +1298,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.43 million sq mi and was shrinking by about 66,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-02)",
+          "text": "Antarctic sea ice covered 2.43 million sq mi and was shrinking by about 66,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-02); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -787,6 +1311,12 @@
     },
     {
       "date": "2024-04-18",
+      "pics": [
+        "0f5e32dffad5",
+        "5be202231f34",
+        "512505ecf227",
+        "356d6b515b11"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -818,8 +1348,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.44 million sq mi and was growing by about 44,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-04-18)",
+          "text": "Antarctic sea ice covered 2.44 million sq mi and was growing by about 44,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-04-18); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -831,6 +1361,12 @@
     },
     {
       "date": "2023-08-07",
+      "pics": [
+        "11e60a2e5967",
+        "b3a10b0d77ed",
+        "8e9a4328b7a4",
+        "fbe780098c69"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -862,19 +1398,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.47 million sq mi and was shrinking by about 38,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-07)",
+          "text": "Arctic sea ice covered 2.47 million sq mi and was shrinking by about 38,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-07); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Pacific close-up is centered on Tropical Storm Khanun, with 65 mph winds. Hurricane Dora was also out, with winds up to 140 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Khanun (2023207N09141) at 2023-08-07 06:00 UTC; US agency one-minute winds",
+          "text": "The western Pacific close-up is centered on Tropical Storm Khanun, with 65 mph winds. Two other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Khanun (2023207N09141) at 2023-08-07 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-12-05",
+      "pics": [
+        "ace2603e609b",
+        "73795e00946d",
+        "4aaa08d242e5",
+        "6dcdef89da70"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -906,19 +1448,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.31 million sq mi and was shrinking by about 104,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-05)",
+          "text": "Antarctic sea ice covered 4.31 million sq mi and was shrinking by about 104,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-05); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The Bay of Bengal close-up is centered on Cyclone Michaung, with 60 mph winds. Cyclone Jasper was also out, with winds up to 65 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Michaung (2023334N08088) at 2023-12-05 09:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Michaung (2023334N08088) at 2023-12-05 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-03-11",
+      "pics": [
+        "c4c42a68e32f",
+        "59e395cf7559",
+        "1a5983bef66b",
+        "1691307d0368"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -950,19 +1498,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 896,000 sq mi and was growing by about 25,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-03-11)",
+          "text": "Antarctic sea ice covered 896,000 sq mi and was growing by about 25,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-03-11); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Freddy, with 110 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-03-11 12:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-03-11 12:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-06-28",
+      "pics": [
+        "8e7fa444a950",
+        "b58bbe19628c",
+        "1acf3d192647",
+        "fbdb3a4543a1"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -994,19 +1548,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.90 million sq mi and was shrinking by about 47,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-06-28)",
+          "text": "Arctic sea ice covered 3.90 million sq mi and was shrinking by about 47,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-06-28); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The eastern Pacific close-up is centered on Hurricane Adrian, a category 1 with 80 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Adrian (2023179N15256) at 2023-06-28 21:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Adrian (2023179N15256) at 2023-06-28 21:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-10-20",
+      "pics": [
+        "b7cd47093dff",
+        "c226d77b0ca5",
+        "93ec1da12fd1",
+        "c6209050e57a"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1038,19 +1598,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.30 million sq mi and was growing by about 62,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-20)",
+          "text": "Arctic sea ice covered 2.30 million sq mi and was growing by about 62,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-20); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Atlantic close-up is centered on Hurricane Oscar, a category 1 with 85 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Oscar (2024293N21294) at 2024-10-20 18:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Oscar (2024293N21294) at 2024-10-20 18:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-02-01",
+      "pics": [
+        "443a1af15fd2",
+        "235516739f28",
+        "04f38b84e9a4",
+        "dc8762ff419f"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1082,8 +1648,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 897,000 sq mi and was shrinking by about 16,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-01)",
+          "text": "Antarctic sea ice covered 897,000 sq mi and was shrinking by about 16,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-01); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1095,6 +1661,12 @@
     },
     {
       "date": "2023-05-23",
+      "pics": [
+        "c15125406be3",
+        "a80c95b3269d",
+        "70c172b7b345",
+        "fd962fedb37b"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1126,19 +1698,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.45 million sq mi and was growing by about 41,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-23)",
+          "text": "Antarctic sea ice covered 3.45 million sq mi and was growing by about 41,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-23); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Mawar, with 145 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Mawar (2023138N05151) at 2023-05-23 03:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Mawar (2023138N05151) at 2023-05-23 03:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-09-04",
+      "pics": [
+        "5f80cc332be8",
+        "052cceb7b6e0",
+        "7b175fa589f6",
+        "0a0e9e0d70fd"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1170,19 +1748,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.67 million sq mi and was shrinking by about 7,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-04)",
+          "text": "Arctic sea ice covered 1.67 million sq mi and was shrinking by about 7,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-04); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Pacific close-up is centered on Typhoon Yagi, with 100 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Yagi (2024244N09137) at 2024-09-04 06:00 UTC; US agency one-minute winds",
+          "text": "The western Pacific close-up is centered on Typhoon Yagi, with 100 mph winds. Tropical Storm Leepi was also out, with winds up to 40 mph.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Yagi (2024244N09137) at 2024-09-04 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-12-27",
+      "pics": [
+        "9f4e9bdbcca4",
+        "430b6bec515a",
+        "627f941ef6ef",
+        "9c0748a1bea8"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1214,8 +1798,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.85 million sq mi and was shrinking by about 58,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-27)",
+          "text": "Antarctic sea ice covered 2.85 million sq mi and was shrinking by about 58,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-27); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1227,6 +1811,12 @@
     },
     {
       "date": "2023-04-15",
+      "pics": [
+        "4fdf7f57c41c",
+        "b19da530a19e",
+        "93099c3db8ad",
+        "d14de1c7eb02"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1258,8 +1848,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.06 million sq mi and was growing by about 31,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-15)",
+          "text": "Antarctic sea ice covered 2.06 million sq mi and was growing by about 31,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-15); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1271,6 +1861,12 @@
     },
     {
       "date": "2024-07-28",
+      "pics": [
+        "ab88e3c59eaf",
+        "842c976daa56",
+        "cf1b6aa44093",
+        "34b1fc72e9b0"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1302,8 +1898,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.56 million sq mi and was shrinking by about 38,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-07-28)",
+          "text": "Arctic sea ice covered 2.56 million sq mi and was shrinking by about 38,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-07-28); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1315,6 +1911,12 @@
     },
     {
       "date": "2024-11-15",
+      "pics": [
+        "5e0595624d05",
+        "0c76369e76aa",
+        "9ad265b53a6e",
+        "94e44866b72c"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1346,19 +1948,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.49 million sq mi and was growing by about 28,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-15)",
+          "text": "Arctic sea ice covered 3.49 million sq mi and was growing by about 28,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-15); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Pacific close-up is centered on Typhoon Man-yi, with 105 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Man-yi (2024313N10169) at 2024-11-15 06:00 UTC; US agency one-minute winds",
+          "text": "The western Pacific close-up is centered on Typhoon Man-yi, with 105 mph winds. Three other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Man-yi (2024313N10169) at 2024-11-15 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-03-01",
+      "pics": [
+        "08964c4bda4e",
+        "8f84976e04a7",
+        "591e93811042",
+        "d77fb403322c"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1390,8 +1998,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 911,000 sq mi and was growing by about 19,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-03-01)",
+          "text": "Antarctic sea ice covered 911,000 sq mi and was growing by about 19,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-03-01); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1403,6 +2011,12 @@
     },
     {
       "date": "2024-06-16",
+      "pics": [
+        "a2ef2672c19d",
+        "63d0aacdb34e",
+        "677a7b6f61c6",
+        "94fd46027144"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1434,8 +2048,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.54 million sq mi and was growing by about 38,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-06-16)",
+          "text": "Antarctic sea ice covered 4.54 million sq mi and was growing by about 38,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-06-16); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1447,6 +2061,12 @@
     },
     {
       "date": "2024-10-03",
+      "pics": [
+        "ecd34cf7076a",
+        "646a32720bda",
+        "b391624df062",
+        "ab91535c466c"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1478,19 +2098,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.80 million sq mi and was growing by about 18,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-03)",
+          "text": "Arctic sea ice covered 1.80 million sq mi and was growing by about 18,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-03); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The central Atlantic close-up is centered on Hurricane Kirk, a category 4 with 130 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Kirk (2024274N14328) at 2024-10-03 15:00 UTC; US agency one-minute winds",
+          "text": "The central Atlantic close-up is centered on Hurricane Kirk, a category 4 with 130 mph winds. Three other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Kirk (2024274N14328) at 2024-10-03 15:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-01-23",
+      "pics": [
+        "e1ea42f2afb5",
+        "17209ca12509",
+        "70cb9c388dbe",
+        "3b7123bcc5d4"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1522,8 +2148,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.13 million sq mi and was shrinking by about 24,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-01-23)",
+          "text": "Antarctic sea ice covered 1.13 million sq mi and was shrinking by about 24,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-01-23); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1535,6 +2161,12 @@
     },
     {
       "date": "2024-05-09",
+      "pics": [
+        "ef4adce9fb0e",
+        "f935d0f5249b",
+        "91d620b3a244",
+        "d03d8eb23e69"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1566,8 +2198,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.31 million sq mi and was growing by about 44,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-05-09)",
+          "text": "Antarctic sea ice covered 3.31 million sq mi and was growing by about 44,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-05-09); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1579,6 +2211,12 @@
     },
     {
       "date": "2023-08-27",
+      "pics": [
+        "7fb401de92be",
+        "8686ee5f914d",
+        "aac37b7c7463",
+        "d6eac319acb9"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1610,19 +2248,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.85 million sq mi and was shrinking by about 17,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-27)",
+          "text": "Arctic sea ice covered 1.85 million sq mi and was shrinking by about 17,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-27); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Saola, with 125 mph winds. Four other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Saola (2023234N18128) at 2023-08-27 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Saola (2023234N18128) at 2023-08-27 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-12-16",
+      "pics": [
+        "d20f118308f6",
+        "d55ae7d3a80e",
+        "b793a5593409",
+        "845c857bce8f"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1654,8 +2298,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.44 million sq mi and was shrinking by about 59,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-16)",
+          "text": "Antarctic sea ice covered 3.44 million sq mi and was shrinking by about 59,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-16); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1667,6 +2311,12 @@
     },
     {
       "date": "2023-04-06",
+      "pics": [
+        "6fa65699f469",
+        "8f4653900b77",
+        "ded5efa402e3",
+        "5b8c66554f2a"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1698,8 +2348,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.77 million sq mi and was growing by about 33,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-06)",
+          "text": "Antarctic sea ice covered 1.77 million sq mi and was growing by about 33,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-06); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1711,6 +2361,12 @@
     },
     {
       "date": "2023-07-20",
+      "pics": [
+        "f94cbcfb6bea",
+        "560c2894d403",
+        "c3b2d78c96d4",
+        "13d7714e5af7"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1742,8 +2398,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.09 million sq mi and was shrinking by about 40,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-20)",
+          "text": "Arctic sea ice covered 3.09 million sq mi and was shrinking by about 40,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-20); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1755,6 +2411,12 @@
     },
     {
       "date": "2024-11-07",
+      "pics": [
+        "359b42ad8964",
+        "d309151abef4",
+        "b87513d11412",
+        "a1a663704889"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1786,19 +2448,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.21 million sq mi and was growing by about 46,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-07)",
+          "text": "Arctic sea ice covered 3.21 million sq mi and was growing by about 46,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-07); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Yinxing, with 150 mph winds. Hurricane Rafael was also out, with winds up to 110 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Yinxing (2024307N06143) at 2024-11-07 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Yinxing (2024307N06143) at 2024-11-07 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-02-17",
+      "pics": [
+        "1a203b43d768",
+        "99772c2b11b9",
+        "503a5b887a6e",
+        "8988a8209614"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1830,19 +2498,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice was 3 days from its smallest of 2024, covering 795,000 sq mi.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-02-17)",
+          "text": "Antarctic sea ice was 3 days before its smallest of 2024, covering 795,000 sq mi.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-02-17), and the year's smallest and biggest five-day average",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Djoungou, with 90 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Djoungou (2024044S14066) at 2024-02-17 09:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Djoungou (2024044S14066) at 2024-02-17 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-06-12",
+      "pics": [
+        "c77cd406d2dd",
+        "dce5d3de892c",
+        "07c6419c5aeb",
+        "463ab6dc8abb"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1874,19 +2548,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 4.43 million sq mi and was shrinking by about 26,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-06-12)",
+          "text": "Arctic sea ice covered 4.43 million sq mi and was shrinking by about 26,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-06-12); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The Arabian Sea close-up is centered on Cyclone Biparjoy, with 105 mph winds. Tropical Storm Guchol was also out, with winds up to 60 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Biparjoy (2023156N10067) at 2023-06-12 09:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Biparjoy (2023156N10067) at 2023-06-12 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-09-26",
+      "pics": [
+        "560aba2b18d7",
+        "1c31c2bc1d04",
+        "edceea23efbe",
+        "f5fb94a842f9"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1918,19 +2598,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.72 million sq mi and was growing by about 12,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-26)",
+          "text": "Arctic sea ice covered 1.72 million sq mi and was growing by about 12,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-26); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The Gulf of Mexico close-up is centered on Hurricane Helene, a category 3 with 120 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Helene (2024268N17278) at 2024-09-26 18:00 UTC; US agency one-minute winds",
+          "text": "The Gulf of Mexico close-up is centered on Hurricane Helene, a category 3 with 120 mph winds. Four other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Helene (2024268N17278) at 2024-09-26 18:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-01-10",
+      "pics": [
+        "d4581d0d2dc5",
+        "57e58ead5008",
+        "927b1e8c8aec",
+        "d0587fcd31a2"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -1962,8 +2648,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.48 million sq mi and was shrinking by about 39,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-01-10)",
+          "text": "Antarctic sea ice covered 1.48 million sq mi and was shrinking by about 39,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-01-10); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -1975,6 +2661,12 @@
     },
     {
       "date": "2023-05-05",
+      "pics": [
+        "ded3792022b4",
+        "8d1f88e2b6f7",
+        "6ebc3d18677e",
+        "d7705514d0ff"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2006,8 +2698,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.76 million sq mi and was growing by about 40,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-05)",
+          "text": "Antarctic sea ice covered 2.76 million sq mi and was growing by about 40,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-05); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2019,6 +2711,12 @@
     },
     {
       "date": "2024-08-19",
+      "pics": [
+        "9d850a8d48c0",
+        "ac802e8af6c7",
+        "b24557f78546",
+        "a062bab0c0ce"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2050,8 +2748,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.93 million sq mi and was shrinking by about 30,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-08-19)",
+          "text": "Arctic sea ice covered 1.93 million sq mi and was shrinking by about 30,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-08-19); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2063,6 +2761,12 @@
     },
     {
       "date": "2023-12-07",
+      "pics": [
+        "15bf0a580995",
+        "ee4348f8dcb4",
+        "45e76d1d3367",
+        "e372090b3a2d"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2094,19 +2798,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.12 million sq mi and was shrinking by about 94,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-07)",
+          "text": "Antarctic sea ice covered 4.12 million sq mi and was shrinking by about 94,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-07); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The Northeast Australia close-up is centered on Cyclone Jasper, with 105 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Jasper (2023337S08165) at 2023-12-07 03:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Jasper (2023337S08165) at 2023-12-07 03:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-03-28",
+      "pics": [
+        "edab7a4810c4",
+        "de45420e5450",
+        "4d3f1861a193",
+        "889cc2b8176d"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2138,8 +2848,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.43 million sq mi and was growing by about 41,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-03-28)",
+          "text": "Antarctic sea ice covered 1.43 million sq mi and was growing by about 41,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-03-28); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2151,6 +2861,12 @@
     },
     {
       "date": "2023-07-11",
+      "pics": [
+        "241e4237e658",
+        "8719e814bcdd",
+        "c8ddf2145479",
+        "97f9387b5b08"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2182,8 +2898,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.44 million sq mi and was shrinking by about 29,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-11)",
+          "text": "Arctic sea ice covered 3.44 million sq mi and was shrinking by about 29,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-11); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2195,6 +2911,12 @@
     },
     {
       "date": "2024-10-28",
+      "pics": [
+        "381d37c906ed",
+        "aacb8dbf7afb",
+        "462975c3e076",
+        "1726b103cef9"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2226,19 +2948,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.80 million sq mi and was growing by about 49,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-28)",
+          "text": "Arctic sea ice covered 2.80 million sq mi and was growing by about 49,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-28); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Tropical Storm Kong-rey, with 70 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Kong-rey (2024298N13150) at 2024-10-28 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Kong-rey (2024298N13150) at 2024-10-28 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-02-12",
+      "pics": [
+        "18dc04d8906b",
+        "cbd7185db1dc",
+        "b50f13a4edca",
+        "889aa55676bf"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2270,19 +2998,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 774,000 sq mi and was shrinking by about 9,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-12)",
+          "text": "Antarctic sea ice covered 774,000 sq mi and was shrinking by about 9,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-12); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The southern Indian Ocean close-up is centered on Cyclone Freddy, with 115 mph winds. Cyclone Dingani was also out, with winds up to 90 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-02-12 06:00 UTC; US agency one-minute winds",
+          "text": "The southern Indian Ocean close-up is centered on Cyclone Freddy, with 115 mph winds. Two other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-02-12 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-06-02",
+      "pics": [
+        "7f26610abba6",
+        "48eee85f5ce3",
+        "1d21eb916d6d",
+        "3f37ca62599c"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2314,8 +3048,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.11 million sq mi and was growing by about 25,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-06-02)",
+          "text": "Antarctic sea ice covered 4.11 million sq mi and was growing by about 25,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-06-02); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2327,6 +3061,12 @@
     },
     {
       "date": "2024-09-14",
+      "pics": [
+        "08c9d41c8087",
+        "591b46604a56",
+        "9034bd98bf31",
+        "bf953e1b6a25"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2358,19 +3098,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice was 2 days from its biggest of 2024, covering 6.65 million sq mi.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-09-14)",
+          "text": "Antarctic sea ice was 2 days before its biggest of 2024, covering 6.65 million sq mi.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-09-14), and the year's smallest and biggest five-day average",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Tropical Storm Bebinca, with 65 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Bebinca (2024253N11148) at 2024-09-14 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Bebinca (2024253N11148) at 2024-09-14 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-01-05",
+      "pics": [
+        "427296c366cb",
+        "98bede1b17fb",
+        "3f472b300d3f",
+        "bf09be9fe3b5"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2402,8 +3148,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.71 million sq mi and was shrinking by about 51,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-01-05)",
+          "text": "Antarctic sea ice covered 1.71 million sq mi and was shrinking by about 51,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-01-05); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2415,6 +3161,12 @@
     },
     {
       "date": "2023-04-29",
+      "pics": [
+        "a97e67e35f3e",
+        "fdc45c77b28e",
+        "51cf50ee3d49",
+        "2e667760f456"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2446,8 +3198,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.53 million sq mi and was growing by about 38,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-29)",
+          "text": "Antarctic sea ice covered 2.53 million sq mi and was growing by about 38,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-29); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2459,6 +3211,12 @@
     },
     {
       "date": "2023-08-09",
+      "pics": [
+        "3e47a25cab17",
+        "36021ebd83a9",
+        "adc2b9170b3c",
+        "8d6c7116575f"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2490,19 +3248,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.40 million sq mi and was shrinking by about 33,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-09)",
+          "text": "Arctic sea ice covered 2.40 million sq mi and was shrinking by about 33,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-09); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Tropical Storm Khanun, with 65 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Khanun (2023207N09141) at 2023-08-09 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Khanun (2023207N09141) at 2023-08-09 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-12-06",
+      "pics": [
+        "71407778880d",
+        "503c4c634cc9",
+        "2a5f3ce33f94",
+        "0d007f6422fd"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2534,19 +3298,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.21 million sq mi and was shrinking by about 99,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-06)",
+          "text": "Antarctic sea ice covered 4.21 million sq mi and was shrinking by about 99,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-06); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The Northeast Australia close-up is centered on Cyclone Jasper, with 75 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Jasper (2023337S08165) at 2023-12-06 03:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Jasper (2023337S08165) at 2023-12-06 03:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-03-10",
+      "pics": [
+        "2dc09c46ef16",
+        "8f3049370d22",
+        "6ff84a6ed441",
+        "01d133e56570"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2578,19 +3348,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 870,000 sq mi and was growing by about 27,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-03-10)",
+          "text": "Antarctic sea ice covered 870,000 sq mi and was growing by about 27,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-03-10); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Freddy, with 85 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-03-10 12:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-03-10 12:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-07-06",
+      "pics": [
+        "a6ee7d76a44a",
+        "1a5b3066f315",
+        "e7ab1f102182",
+        "fdce1eb87c0b"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2622,8 +3398,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.58 million sq mi and was shrinking by about 30,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-06)",
+          "text": "Arctic sea ice covered 3.58 million sq mi and was shrinking by about 30,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-06); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2635,6 +3411,12 @@
     },
     {
       "date": "2024-10-22",
+      "pics": [
+        "a491e6980ea2",
+        "f87252f6cef4",
+        "faf6ece54d3c",
+        "b4987c3d6b2b"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2666,19 +3448,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.43 million sq mi and was growing by about 63,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-22)",
+          "text": "Arctic sea ice covered 2.43 million sq mi and was growing by about 63,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-22); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The eastern Pacific close-up is centered on Hurricane Kristy, a category 1 with 75 mph winds. Tropical Storm Trami was also out, with winds up to 60 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Kristy (2024296N13260) at 2024-10-22 21:00 UTC; US agency one-minute winds",
+          "text": "The eastern Pacific close-up is centered on Hurricane Kristy, a category 1 with 75 mph winds. Two other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Kristy (2024296N13260) at 2024-10-22 21:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-02-03",
+      "pics": [
+        "fd0a7c5746fd",
+        "112392e8c34f",
+        "845fae38564d",
+        "fe3142101a87"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2710,8 +3498,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 871,000 sq mi and was shrinking by about 13,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-03)",
+          "text": "Antarctic sea ice covered 871,000 sq mi and was shrinking by about 13,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-03); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2723,6 +3511,12 @@
     },
     {
       "date": "2023-05-26",
+      "pics": [
+        "09cc25d561bb",
+        "d7ea33d74ac8",
+        "e6037d69564c",
+        "f28d1c9a1834"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2754,19 +3548,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.57 million sq mi and was growing by about 33,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-26)",
+          "text": "Antarctic sea ice covered 3.57 million sq mi and was growing by about 33,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-26); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Mawar, with 190 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Mawar (2023138N05151) at 2023-05-26 03:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Mawar (2023138N05151) at 2023-05-26 03:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-09-08",
+      "pics": [
+        "3660bc6d8fff",
+        "3969dccf7f47",
+        "0da138ac824d",
+        "42979061ee23"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2798,19 +3598,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice was 1 day from its biggest of 2023, covering 6.58 million sq mi.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-09-08)",
+          "text": "Antarctic sea ice was a day before its biggest of 2023, covering 6.58 million sq mi.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-09-08), and the year's smallest and biggest five-day average",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Atlantic close-up is centered on Hurricane Lee, a category 4 with 145 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Lee (2023249N12320) at 2023-09-08 18:00 UTC; US agency one-minute winds",
+          "text": "The western Atlantic close-up is centered on Hurricane Lee, a category 4 with 145 mph winds. Three other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Lee (2023249N12320) at 2023-09-08 18:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-12-29",
+      "pics": [
+        "8f6661496cb2",
+        "db2b6681739d",
+        "b310382b5d5a",
+        "ab6752f3b5c4"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2842,8 +3648,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.72 million sq mi and was shrinking by about 67,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-29)",
+          "text": "Antarctic sea ice covered 2.72 million sq mi and was shrinking by about 67,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-29); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2855,6 +3661,12 @@
     },
     {
       "date": "2024-04-17",
+      "pics": [
+        "d2a1f7e8ead3",
+        "f0e80ec75921",
+        "32ca3222b8b4",
+        "3e340e918ee8"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2886,8 +3698,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.40 million sq mi and was growing by about 44,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-04-17)",
+          "text": "Antarctic sea ice covered 2.40 million sq mi and was growing by about 44,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-04-17); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -2899,6 +3711,12 @@
     },
     {
       "date": "2023-08-01",
+      "pics": [
+        "d320505f5b18",
+        "ff45cbdef6a0",
+        "12ae43d44a6a",
+        "3abd2f8f8bdd"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2930,19 +3748,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.68 million sq mi and was shrinking by about 32,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-01)",
+          "text": "Arctic sea ice covered 2.68 million sq mi and was shrinking by about 32,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-01); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Khanun, with 145 mph winds. Tropical Storm Dora was also out, with winds up to 70 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Khanun (2023207N09141) at 2023-08-01 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Khanun (2023207N09141) at 2023-08-01 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-11-14",
+      "pics": [
+        "db4b5baad796",
+        "1cca61d4e158",
+        "deccb800dd94",
+        "734ecb1743ee"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -2974,19 +3798,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.47 million sq mi and was growing by about 29,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-14)",
+          "text": "Arctic sea ice covered 3.47 million sq mi and was growing by about 29,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-14); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Pacific close-up is centered on Typhoon Usagi, with 115 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Usagi (2024314N07151) at 2024-11-14 06:00 UTC; US agency one-minute winds",
+          "text": "The western Pacific close-up is centered on Typhoon Usagi, with 115 mph winds. Four other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Usagi (2024314N07151) at 2024-11-14 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-03-05",
+      "pics": [
+        "8ae40d937d5f",
+        "506826b056e7",
+        "4aa1a8d1bae7",
+        "19067eb3147c"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3018,12 +3848,12 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice was 1 day from its biggest of 2023, covering 5.64 million sq mi.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-03-05)",
+          "text": "Arctic sea ice was a day before its biggest of 2023, covering 5.64 million sq mi.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-03-05), and the year's smallest and biggest five-day average",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The Gulf of St. Lawrence had about 59,000 sq mi of ice, up from 15,000 sq mi a month before.",
+          "text": "The Gulf of St. Lawrence region had about 59,000 sq mi of ice, up from 15,000 sq mi a month before.",
           "source": "NSIDC Sea Ice Index, version 4, regional daily extent, five-day average: St-Lawrence (2023-03-05 and 2023-02-03)",
           "url": "https://nsidc.org/data/g02135/versions/4"
         }
@@ -3031,6 +3861,12 @@
     },
     {
       "date": "2023-06-25",
+      "pics": [
+        "bbcbf30822a8",
+        "ade791aaf538",
+        "4985f0816447",
+        "623e444454c4"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3062,8 +3898,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 4.03 million sq mi and was shrinking by about 41,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-06-25)",
+          "text": "Arctic sea ice covered 4.03 million sq mi and was shrinking by about 41,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-06-25); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -3075,6 +3911,12 @@
     },
     {
       "date": "2024-10-04",
+      "pics": [
+        "5f7ec1e8fb34",
+        "1cbf0a2aa01d",
+        "5ca54964cbca",
+        "8c032a7e18f9"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3106,19 +3948,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.83 million sq mi and was growing by about 18,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-04)",
+          "text": "Arctic sea ice covered 1.83 million sq mi and was growing by about 18,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-04); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The central Atlantic close-up is centered on Hurricane Kirk, a category 4 with 130 mph winds. Tropical Storm Leslie was also out, with winds up to 70 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Kirk (2024274N14328) at 2024-10-04 18:00 UTC; US agency one-minute winds",
+          "text": "The central Atlantic close-up is centered on Hurricane Kirk, a category 4 with 130 mph winds. Two other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Kirk (2024274N14328) at 2024-10-04 18:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-01-26",
+      "pics": [
+        "8ccf474199a1",
+        "2add8402ea1e",
+        "5a6a927de4cf",
+        "eeab0610b949"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3150,19 +3998,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.18 million sq mi and was shrinking by about 30,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-26)",
+          "text": "Antarctic sea ice covered 1.18 million sq mi and was shrinking by about 30,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-26); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Anggrek, with 120 mph winds. Cyclone Candice was also out, with winds up to 60 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Anggrek (2024012S09093) at 2024-01-26 09:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Anggrek (2024012S09093) at 2024-01-26 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-05-18",
+      "pics": [
+        "206fa9504fad",
+        "c5a4f6535764",
+        "4a1bc074d4df",
+        "2a0b0fa6117e"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3194,8 +4048,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.27 million sq mi and was growing by about 30,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-18)",
+          "text": "Antarctic sea ice covered 3.27 million sq mi and was growing by about 30,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-18); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -3207,6 +4061,12 @@
     },
     {
       "date": "2023-08-30",
+      "pics": [
+        "d5a9e24b20a1",
+        "5ddab15fa464",
+        "b4ebba108909",
+        "7f69fd6966e6"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3238,19 +4098,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.81 million sq mi and was shrinking by about 15,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-30)",
+          "text": "Arctic sea ice covered 1.81 million sq mi and was shrinking by about 15,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-30); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Pacific close-up is centered on Typhoon Saola, with 150 mph winds. Three other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Saola (2023234N18128) at 2023-08-30 06:00 UTC; US agency one-minute winds",
+          "text": "The western Pacific close-up is centered on Typhoon Saola, with 150 mph winds. Four other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Saola (2023234N18128) at 2023-08-30 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-12-18",
+      "pics": [
+        "8accb86bac31",
+        "76fcbf035e7d",
+        "262338c90c98",
+        "3fa86adf3fd0"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3282,8 +4148,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.34 million sq mi and was shrinking by about 58,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-18)",
+          "text": "Antarctic sea ice covered 3.34 million sq mi and was shrinking by about 58,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-18); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -3295,6 +4161,12 @@
     },
     {
       "date": "2023-04-09",
+      "pics": [
+        "b65f80415f88",
+        "9c3e6c9c5f23",
+        "541cbf54742b",
+        "31d649d38cce"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3326,8 +4198,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.86 million sq mi and was growing by about 31,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-09)",
+          "text": "Antarctic sea ice covered 1.86 million sq mi and was growing by about 31,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-09); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -3339,6 +4211,12 @@
     },
     {
       "date": "2023-07-23",
+      "pics": [
+        "2c275616e800",
+        "ec6dd10a5750",
+        "fd9e63c82a05",
+        "75a161822b1c"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3370,19 +4248,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.96 million sq mi and was shrinking by about 37,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-23)",
+          "text": "Arctic sea ice covered 2.96 million sq mi and was shrinking by about 37,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-23); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Doksuri, with 75 mph winds. Hurricane Don was also out, with winds up to 75 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Doksuri (2023201N13134) at 2023-07-23 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Doksuri (2023201N13134) at 2023-07-23 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-11-10",
+      "pics": [
+        "a7f33d141cb7",
+        "c5c2e4365446",
+        "74664ad285b9",
+        "3ea65b7930ab"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3414,19 +4298,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.32 million sq mi and was growing by about 38,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-10)",
+          "text": "Arctic sea ice covered 3.32 million sq mi and was growing by about 38,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-10); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Pacific close-up is centered on Typhoon Yinxing, with 105 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Yinxing (2024307N06143) at 2024-11-10 06:00 UTC; US agency one-minute winds",
+          "text": "The western Pacific close-up is centered on Typhoon Yinxing, with 105 mph winds. Three other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Yinxing (2024307N06143) at 2024-11-10 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-02-25",
+      "pics": [
+        "e88d2044238f",
+        "b1be3abe36ae",
+        "b57e2c6850ab",
+        "b3638ddf698f"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3459,7 +4349,7 @@
         },
         {
           "text": "Antarctic sea ice covered 721,000 sq mi and was barely changing.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-25)",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-25); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -3471,6 +4361,12 @@
     },
     {
       "date": "2023-06-15",
+      "pics": [
+        "80df30027fca",
+        "2d9b3037f5a0",
+        "b33dcccc1fe3",
+        "1cbf2dbb275e"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3502,8 +4398,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.20 million sq mi and was growing by about 27,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-06-15)",
+          "text": "Antarctic sea ice covered 4.20 million sq mi and was growing by about 27,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-06-15); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -3515,6 +4411,12 @@
     },
     {
       "date": "2024-09-27",
+      "pics": [
+        "cdea77b65ac9",
+        "21f9dd252d75",
+        "d93814b63d96",
+        "810deec57c33"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3546,19 +4448,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.73 million sq mi and was growing by about 10,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-27)",
+          "text": "Arctic sea ice covered 1.73 million sq mi and was growing by about 10,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-27); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The central Atlantic close-up is centered on Hurricane Isaac, a category 1 with 80 mph winds. Three other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Isaac (2024269N39302) at 2024-09-27 15:00 UTC; US agency one-minute winds",
+          "text": "The central Atlantic close-up is centered on Hurricane Isaac, a category 1 with 80 mph winds. Four other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Isaac (2024269N39302) at 2024-09-27 15:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-01-19",
+      "pics": [
+        "bb2c98215ac0",
+        "bf3d1e6a13b7",
+        "639897f10d3d",
+        "06c9983e494e"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3590,19 +4498,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.43 million sq mi and was shrinking by about 48,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-19)",
+          "text": "Antarctic sea ice covered 1.43 million sq mi and was shrinking by about 48,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-19); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Anggrek, with 75 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Anggrek (2024012S09093) at 2024-01-19 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Anggrek (2024012S09093) at 2024-01-19 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-05-08",
+      "pics": [
+        "6c556c62d5af",
+        "78e6df361be8",
+        "f90246a14ea4",
+        "5bca87ee35bb"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3634,8 +4548,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.89 million sq mi and was growing by about 42,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-08)",
+          "text": "Antarctic sea ice covered 2.89 million sq mi and was growing by about 42,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-08); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -3647,6 +4561,12 @@
     },
     {
       "date": "2024-08-20",
+      "pics": [
+        "f821b05f0c56",
+        "3f9a242daee0",
+        "b5dad9b22e53",
+        "282edb4bfa2a"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3678,8 +4598,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.90 million sq mi and was shrinking by about 28,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-08-20)",
+          "text": "Arctic sea ice covered 1.90 million sq mi and was shrinking by about 28,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-08-20); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -3691,6 +4611,12 @@
     },
     {
       "date": "2023-12-10",
+      "pics": [
+        "a4adbe8297ba",
+        "b63cd878470e",
+        "d8e528eacdfd",
+        "a9b303f15719"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3722,19 +4648,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.86 million sq mi and was shrinking by about 82,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-10)",
+          "text": "Antarctic sea ice covered 3.86 million sq mi and was shrinking by about 82,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-10); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The Northeast Australia close-up is centered on Cyclone Jasper, with 70 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Jasper (2023337S08165) at 2023-12-10 03:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Jasper (2023337S08165) at 2023-12-10 03:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-03-31",
+      "pics": [
+        "ffcc95154e00",
+        "95edf9f4c113",
+        "8ca9630e8fb3",
+        "993ccec4eedc"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3766,19 +4698,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.53 million sq mi and was growing by about 39,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-03-31)",
+          "text": "Antarctic sea ice covered 1.53 million sq mi and was growing by about 39,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-03-31); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Herman, with 145 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Herman (2023087S10096) at 2023-03-31 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Herman (2023087S10096) at 2023-03-31 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-07-14",
+      "pics": [
+        "7d23beda8c07",
+        "6b9314ebf37d",
+        "5b204ca04baf",
+        "6b6a84b13d0d"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3810,19 +4748,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.34 million sq mi and was shrinking by about 40,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-14)",
+          "text": "Arctic sea ice covered 3.34 million sq mi and was shrinking by about 40,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-14); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The eastern Pacific close-up is centered on Hurricane Calvin, a category 3 with 120 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Calvin (2023191N10262) at 2023-07-14 21:00 UTC; US agency one-minute winds",
+          "text": "The eastern Pacific close-up is centered on Hurricane Calvin, a category 3 with 120 mph winds. Subtropical Storm Don was also out, with winds up to 50 mph.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Calvin (2023191N10262) at 2023-07-14 21:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-11-05",
+      "pics": [
+        "9abf4e29afe8",
+        "328b969643f0",
+        "b00b08e2e739",
+        "2f64951e0d32"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3854,19 +4798,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.11 million sq mi and was growing by about 45,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-05)",
+          "text": "Arctic sea ice covered 3.11 million sq mi and was growing by about 45,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-05); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Yinxing, with 90 mph winds. Hurricane Rafael was also out, with winds up to 75 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Yinxing (2024307N06143) at 2024-11-05 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Yinxing (2024307N06143) at 2024-11-05 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-02-15",
+      "pics": [
+        "422be525a712",
+        "b74ec3e6720c",
+        "2008689312ac",
+        "0d700f5eb728"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3898,19 +4848,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 751,000 sq mi and was shrinking by about 6,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-15)",
+          "text": "Antarctic sea ice covered 751,000 sq mi and was shrinking by about 6,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-15); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Freddy, with 150 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-02-15 09:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-02-15 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-06-01",
+      "pics": [
+        "c8cf7ebe3c2e",
+        "d85fc4b98144",
+        "74751da869da",
+        "a9013c531dcf"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3942,8 +4898,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.08 million sq mi and was growing by about 24,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-06-01)",
+          "text": "Antarctic sea ice covered 4.08 million sq mi and was growing by about 24,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-06-01); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -3955,6 +4911,12 @@
     },
     {
       "date": "2024-09-23",
+      "pics": [
+        "d41a278d6d81",
+        "0d6d2a7c5633",
+        "6b8b8f89b32c",
+        "76b1439d264f"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -3986,19 +4948,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.68 million sq mi and was growing by about 9,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-23)",
+          "text": "Arctic sea ice covered 1.68 million sq mi and was growing by about 9,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-23); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The eastern Pacific close-up is centered on Hurricane John, a category 2 with 105 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, John (2024267N14261) at 2024-09-23 21:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, John (2024267N14261) at 2024-09-23 21:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-01-08",
+      "pics": [
+        "1b113f6cb528",
+        "258b704644ca",
+        "f7580f917984",
+        "39f9d9db1918"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4030,8 +4998,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.56 million sq mi and was shrinking by about 45,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-01-08)",
+          "text": "Antarctic sea ice covered 1.56 million sq mi and was shrinking by about 45,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-01-08); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -4043,6 +5011,12 @@
     },
     {
       "date": "2024-04-28",
+      "pics": [
+        "0faba3e52068",
+        "466013a359a9",
+        "57e8ac2b1dab",
+        "116f0b2c4502"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4074,8 +5048,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.88 million sq mi and was growing by about 44,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-04-28)",
+          "text": "Antarctic sea ice covered 2.88 million sq mi and was growing by about 44,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-04-28); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -4087,6 +5061,12 @@
     },
     {
       "date": "2023-08-12",
+      "pics": [
+        "3e79ea6368cd",
+        "f8b50622dc5e",
+        "902f8f60fba8",
+        "0c1f5432c024"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4118,19 +5098,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.32 million sq mi and was shrinking by about 36,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-12)",
+          "text": "Arctic sea ice covered 2.32 million sq mi and was shrinking by about 36,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-12); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Lan, with 90 mph winds. Hurricane Dora was also out, with winds up to 120 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Lan (2023218N25145) at 2023-08-12 03:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Lan (2023218N25145) at 2023-08-12 03:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-12-08",
+      "pics": [
+        "53417bd289db",
+        "fe44f6111a57",
+        "c6f464af8854",
+        "7d95ca85f0fa"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4162,19 +5148,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.03 million sq mi and was shrinking by about 89,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-08)",
+          "text": "Antarctic sea ice covered 4.03 million sq mi and was shrinking by about 89,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-08); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The Northeast Australia close-up is centered on Cyclone Jasper, with 135 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Jasper (2023337S08165) at 2023-12-08 03:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Jasper (2023337S08165) at 2023-12-08 03:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-03-26",
+      "pics": [
+        "475d6fdf7b4c",
+        "8d5415df437c",
+        "600622bbf315",
+        "eb69c67b55a0"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4206,19 +5198,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.37 million sq mi and was growing by about 34,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-03-26)",
+          "text": "Antarctic sea ice covered 1.37 million sq mi and was growing by about 34,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-03-26); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Gamane, with 65 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Gamane (2024082S08054) at 2024-03-26 09:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Gamane (2024082S08054) at 2024-03-26 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-07-07",
+      "pics": [
+        "3f8d7cb2620a",
+        "5d10b5409564",
+        "b2434f03fc9a",
+        "b35c3651161c"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4250,8 +5248,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.55 million sq mi and was shrinking by about 28,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-07)",
+          "text": "Arctic sea ice covered 3.55 million sq mi and was shrinking by about 28,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-07); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -4263,6 +5261,12 @@
     },
     {
       "date": "2024-10-23",
+      "pics": [
+        "6cca3ce32804",
+        "e997f09d5bee",
+        "220cedd790e1",
+        "1b7657ca727c"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4294,19 +5298,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.49 million sq mi and was growing by about 64,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-23)",
+          "text": "Arctic sea ice covered 2.49 million sq mi and was growing by about 64,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-23); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The eastern Pacific close-up is centered on Hurricane Kristy, a category 4 with 150 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Kristy (2024296N13260) at 2024-10-23 21:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Kristy (2024296N13260) at 2024-10-23 21:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-02-07",
+      "pics": [
+        "d08c1dd0e24a",
+        "65528357b0f9",
+        "136ecfc7ec5f",
+        "549aa72ce784"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4338,19 +5348,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 821,000 sq mi and was shrinking by about 10,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-07)",
+          "text": "Antarctic sea ice covered 821,000 sq mi and was shrinking by about 10,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-07); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The Northwest Australia close-up is centered on Cyclone Freddy, with 85 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-02-07 06:00 UTC; US agency one-minute winds",
+          "text": "The Northwest Australia close-up is centered on Cyclone Freddy, with 85 mph winds. Cyclone Gabrielle was also out, with winds up to 45 mph.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-02-07 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-05-28",
+      "pics": [
+        "ea140afe0730",
+        "8bee3374f77c",
+        "aa363a8c12e6",
+        "53bdba8f904d"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4382,19 +5398,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.62 million sq mi and was growing by about 29,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-28)",
+          "text": "Antarctic sea ice covered 3.62 million sq mi and was growing by about 29,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-28); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Mawar, with 120 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Mawar (2023138N05151) at 2023-05-28 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Mawar (2023138N05151) at 2023-05-28 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-09-11",
+      "pics": [
+        "4089e8ca4ece",
+        "4f4799664ce2",
+        "b27386c797f3",
+        "574e97503b7e"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4426,19 +5448,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice was 2 days past its biggest of 2023, covering 6.58 million sq mi.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-09-11)",
+          "text": "Antarctic sea ice was 2 days after its biggest of 2023, covering 6.58 million sq mi.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-09-11), and the year's smallest and biggest five-day average",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Atlantic close-up is centered on Hurricane Lee, a category 3 with 115 mph winds. Hurricane Margot was also out, with winds up to 80 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Lee (2023249N12320) at 2023-09-11 18:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Lee (2023249N12320) at 2023-09-11 18:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-01-01",
+      "pics": [
+        "33dc609fec07",
+        "f923b9591905",
+        "780e72423d7c",
+        "7d6457e1a3d5"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4470,19 +5498,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.50 million sq mi and was shrinking by about 67,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-01)",
+          "text": "Antarctic sea ice covered 2.50 million sq mi and was shrinking by about 67,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-01); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Alvaro, with 75 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Alvaro (2023364S19035) at 2024-01-01 12:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Alvaro (2023364S19035) at 2024-01-01 12:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-04-20",
+      "pics": [
+        "7cc8d675b483",
+        "30cac2689653",
+        "b8038992ef3a",
+        "f3cfc50eb8c2"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4514,8 +5548,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.53 million sq mi and was growing by about 45,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-04-20)",
+          "text": "Antarctic sea ice covered 2.53 million sq mi and was growing by about 45,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-04-20); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -4527,6 +5561,12 @@
     },
     {
       "date": "2023-08-04",
+      "pics": [
+        "83c770a4b555",
+        "fc1799666564",
+        "16e2c7440b58",
+        "16ae8b4d5902"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4558,19 +5598,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.60 million sq mi and was shrinking by about 35,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-04)",
+          "text": "Arctic sea ice covered 2.60 million sq mi and was shrinking by about 35,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-08-04); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Tropical Storm Khanun, with 70 mph winds. Hurricane Dora was also out, with winds up to 140 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Khanun (2023207N09141) at 2023-08-04 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Khanun (2023207N09141) at 2023-08-04 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-11-18",
+      "pics": [
+        "8836a1f3fee1",
+        "53bdc2b1c2ba",
+        "90d5f34fa03c",
+        "b2a6bd16b33e"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4602,19 +5648,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 5.54 million sq mi and was shrinking by about 48,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-11-18)",
+          "text": "Antarctic sea ice covered 5.54 million sq mi and was shrinking by about 48,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-11-18); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Pacific close-up is centered on Tropical Storm Man-yi, with 65 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Man-yi (2024313N10169) at 2024-11-18 06:00 UTC; US agency one-minute winds",
+          "text": "The western Pacific close-up is centered on Tropical Storm Man-yi, with 65 mph winds. Cyclone Bheki was also out, with winds up to 115 mph.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Man-yi (2024313N10169) at 2024-11-18 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-03-08",
+      "pics": [
+        "5d481228c34f",
+        "47fc06b0e168",
+        "924166d8ce8b",
+        "e29c04432d35"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4646,19 +5698,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice was 2 days past its biggest of 2023, covering 5.64 million sq mi.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-03-08)",
+          "text": "Arctic sea ice was 2 days after its biggest of 2023, covering 5.64 million sq mi.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-03-08), and the year's smallest and biggest five-day average",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Freddy, with 85 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-03-08 12:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-03-08 12:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-06-27",
+      "pics": [
+        "09a88ceff5ad",
+        "069ffde38894",
+        "d5ac7b0eb5b3",
+        "4a8627a06d70"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4690,8 +5748,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.96 million sq mi and was shrinking by about 45,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-06-27)",
+          "text": "Arctic sea ice covered 3.96 million sq mi and was shrinking by about 45,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-06-27); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -4703,6 +5761,12 @@
     },
     {
       "date": "2024-10-19",
+      "pics": [
+        "ec5c54ca9b0e",
+        "833df8fe8149",
+        "ab8ca40921ab",
+        "5be0d22035a4"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4734,19 +5798,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.23 million sq mi and was growing by about 59,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-19)",
+          "text": "Arctic sea ice covered 2.23 million sq mi and was growing by about 59,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-19); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Atlantic close-up is centered on Hurricane Oscar, a category 1 with 80 mph winds. Tropical Storm Nadine was also out, with winds up to 60 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Oscar (2024293N21294) at 2024-10-19 18:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Oscar (2024293N21294) at 2024-10-19 18:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-01-29",
+      "pics": [
+        "67d6262046cc",
+        "c68c317b6a06",
+        "9c3f9ff7989c",
+        "49c0ffcda8d3"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4778,19 +5848,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.09 million sq mi and was shrinking by about 33,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-29)",
+          "text": "Antarctic sea ice covered 1.09 million sq mi and was shrinking by about 33,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-29); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Anggrek, with 130 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Anggrek (2024012S09093) at 2024-01-29 09:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Anggrek (2024012S09093) at 2024-01-29 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-05-20",
+      "pics": [
+        "db87c502d323",
+        "019b55260a22",
+        "dbcee4b06e40",
+        "550ef669770c"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4822,8 +5898,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.33 million sq mi and was growing by about 35,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-20)",
+          "text": "Antarctic sea ice covered 3.33 million sq mi and was growing by about 35,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-20); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -4835,6 +5911,12 @@
     },
     {
       "date": "2023-09-01",
+      "pics": [
+        "53eed88964b3",
+        "dc1b907c8873",
+        "2573ba69eb00",
+        "8338031d14d3"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4866,19 +5948,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.78 million sq mi and was shrinking by about 14,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-09-01)",
+          "text": "Arctic sea ice covered 1.78 million sq mi and was shrinking by about 14,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-09-01); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Pacific close-up is centered on Typhoon Saola, with 130 mph winds. Four other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Saola (2023234N18128) at 2023-09-01 06:00 UTC; US agency one-minute winds",
+          "text": "The western Pacific close-up is centered on Typhoon Saola, with 130 mph winds. Five other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Saola (2023234N18128) at 2023-09-01 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-12-26",
+      "pics": [
+        "24648ff462df",
+        "cc9291cf73c5",
+        "2a29a57cf654",
+        "ee76a9987064"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4910,8 +5998,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.90 million sq mi and was shrinking by about 55,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-26)",
+          "text": "Antarctic sea ice covered 2.90 million sq mi and was shrinking by about 55,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-26); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -4923,6 +6011,12 @@
     },
     {
       "date": "2023-04-12",
+      "pics": [
+        "aa2af3356e8c",
+        "2542e308b38c",
+        "49ec3c61593b",
+        "dc0366328525"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4954,19 +6048,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.96 million sq mi and was growing by about 33,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-12)",
+          "text": "Antarctic sea ice covered 1.96 million sq mi and was growing by about 33,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-12); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The Northwest Australia close-up is centered on Cyclone Ilsa, with 85 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Ilsa (2023096S07135) at 2023-04-12 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Ilsa (2023096S07135) at 2023-04-12 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-07-26",
+      "pics": [
+        "609602e3837a",
+        "4e28dd510bdc",
+        "2769073be284",
+        "5b2dec502e05"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -4998,19 +6098,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.87 million sq mi and was shrinking by about 28,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-26)",
+          "text": "Arctic sea ice covered 2.87 million sq mi and was shrinking by about 28,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-26); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Doksuri, with 115 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Doksuri (2023201N13134) at 2023-07-26 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Doksuri (2023201N13134) at 2023-07-26 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-11-13",
+      "pics": [
+        "a9a640b8afa5",
+        "27984aec447e",
+        "19a89a6e60bb",
+        "a315870ef23a"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5042,19 +6148,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.43 million sq mi and was growing by about 30,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-13)",
+          "text": "Arctic sea ice covered 3.43 million sq mi and was growing by about 30,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-13); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Pacific close-up is centered on Typhoon Usagi, with 100 mph winds. Tropical Storm Toraji was also out, with winds up to 45 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Usagi (2024314N07151) at 2024-11-13 06:00 UTC; US agency one-minute winds",
+          "text": "The western Pacific close-up is centered on Typhoon Usagi, with 100 mph winds. Two other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Usagi (2024314N07151) at 2024-11-13 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-02-27",
+      "pics": [
+        "ffd9e9fc04a3",
+        "48cb8a151d4b",
+        "9117f61231dc",
+        "4ceafbc557b9"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5086,12 +6198,12 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 727,000 sq mi and was growing by about 3,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-27)",
+          "text": "Antarctic sea ice covered 727,000 sq mi and was growing by about 3,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-27); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The Gulf of St. Lawrence had about 46,000 sq mi of ice, up from 20,000 sq mi a month before.",
+          "text": "The Gulf of St. Lawrence region had about 46,000 sq mi of ice, up from 20,000 sq mi a month before.",
           "source": "NSIDC Sea Ice Index, version 4, regional daily extent, five-day average: St-Lawrence (2023-02-27 and 2023-01-28)",
           "url": "https://nsidc.org/data/g02135/versions/4"
         }
@@ -5099,6 +6211,12 @@
     },
     {
       "date": "2023-06-17",
+      "pics": [
+        "1ab8bfb500ec",
+        "5f33d22dda70",
+        "eb699387f865",
+        "f8a01eacc093"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5130,8 +6248,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.26 million sq mi and was growing by about 31,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-06-17)",
+          "text": "Antarctic sea ice covered 4.26 million sq mi and was growing by about 31,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-06-17); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -5143,6 +6261,12 @@
     },
     {
       "date": "2024-09-30",
+      "pics": [
+        "16c7403995b7",
+        "aa0cb0fcddc0",
+        "55f5a53e4738",
+        "652cce948eac"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5174,19 +6298,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.76 million sq mi and was growing by about 12,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-30)",
+          "text": "Arctic sea ice covered 1.76 million sq mi and was growing by about 12,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-30); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The western Pacific close-up is centered on Typhoon Krathon, with 145 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Krathon (2024270N24128) at 2024-09-30 06:00 UTC; US agency one-minute winds",
+          "text": "The western Pacific close-up is centered on Typhoon Krathon, with 145 mph winds. Three other named storms were active that day.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Krathon (2024270N24128) at 2024-09-30 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-01-20",
+      "pics": [
+        "95916c050012",
+        "e1ed9db603a5",
+        "e8e40fedeeca",
+        "4a5ae35e5bef"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5218,19 +6348,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.38 million sq mi and was shrinking by about 44,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-20)",
+          "text": "Antarctic sea ice covered 1.38 million sq mi and was shrinking by about 44,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-01-20); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Anggrek, with 80 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Anggrek (2024012S09093) at 2024-01-20 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Anggrek (2024012S09093) at 2024-01-20 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-05-10",
+      "pics": [
+        "9457e24d9e6b",
+        "bd7e743e4e9a",
+        "e8d69d241ee7",
+        "7632f2802274"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5262,8 +6398,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.97 million sq mi and was growing by about 44,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-10)",
+          "text": "Antarctic sea ice covered 2.97 million sq mi and was growing by about 44,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-10); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -5275,6 +6411,12 @@
     },
     {
       "date": "2024-08-23",
+      "pics": [
+        "ed3d2754b036",
+        "a67008cc5e99",
+        "e1f3b712a579",
+        "ef50eb482650"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5306,19 +6448,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.84 million sq mi and was shrinking by about 18,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-08-23)",
+          "text": "Arctic sea ice covered 1.84 million sq mi and was shrinking by about 18,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-08-23); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The eastern Pacific close-up is centered on Hurricane Gilma, a category 2 with 105 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Gilma (2024231N14251) at 2024-08-23 21:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Gilma (2024231N14251) at 2024-08-23 21:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-12-13",
+      "pics": [
+        "f30450c3f66b",
+        "9a636a8d76c1",
+        "77ca1a982316",
+        "cbdd4ae0653e"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5350,19 +6498,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.63 million sq mi and was shrinking by about 69,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-13)",
+          "text": "Antarctic sea ice covered 3.63 million sq mi and was shrinking by about 69,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-13); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The Northeast Australia close-up is centered on Cyclone Jasper, with 60 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Jasper (2023337S08165) at 2023-12-13 03:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Jasper (2023337S08165) at 2023-12-13 03:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-04-03",
+      "pics": [
+        "88781d715df7",
+        "b4292cf63fbe",
+        "a1cae8ed5563",
+        "ff9ce5757b9b"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5394,12 +6548,12 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.66 million sq mi and was growing by about 39,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-03)",
+          "text": "Antarctic sea ice covered 1.66 million sq mi and was growing by about 39,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-04-03); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The Gulf of St. Lawrence had about 26,000 sq mi of ice, down from 60,000 sq mi a month before.",
+          "text": "The Gulf of St. Lawrence region had about 26,000 sq mi of ice, down from 60,000 sq mi a month before.",
           "source": "NSIDC Sea Ice Index, version 4, regional daily extent, five-day average: St-Lawrence (2023-04-03 and 2023-03-04)",
           "url": "https://nsidc.org/data/g02135/versions/4"
         }
@@ -5407,6 +6561,12 @@
     },
     {
       "date": "2023-07-17",
+      "pics": [
+        "b1b9e92d2de4",
+        "a1f604822634",
+        "8c48b2e873d8",
+        "3e948718ab45"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5438,19 +6598,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.20 million sq mi and was shrinking by about 41,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-17)",
+          "text": "Arctic sea ice covered 3.20 million sq mi and was shrinking by about 41,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-07-17); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Talim, with 90 mph winds. Tropical Storm Calvin was also out, with winds up to 65 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Talim (2023194N16123) at 2023-07-17 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Talim (2023194N16123) at 2023-07-17 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-11-06",
+      "pics": [
+        "48934d3afb76",
+        "f86147269219",
+        "2e661a0e3569",
+        "2bfa595729db"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5482,19 +6648,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.16 million sq mi and was growing by about 46,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-06)",
+          "text": "Arctic sea ice covered 3.16 million sq mi and was growing by about 46,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-11-06); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Typhoon Yinxing, with 115 mph winds. Hurricane Rafael was also out, with winds up to 115 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Yinxing (2024307N06143) at 2024-11-06 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Yinxing (2024307N06143) at 2024-11-06 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-02-17",
+      "pics": [
+        "de2e8bd18692",
+        "b980f1831b2a",
+        "c9e1f2c5715f",
+        "49a7bb759e62"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5526,19 +6698,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 744,000 sq mi and was shrinking by about 5,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-17)",
+          "text": "Antarctic sea ice covered 744,000 sq mi and was shrinking by about 5,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-17); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Freddy, with 140 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-02-17 09:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Freddy (2023036S12117) at 2023-02-17 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-06-11",
+      "pics": [
+        "7d369385abdd",
+        "97c800c87680",
+        "e18e8ed8fd62",
+        "a184544e8b3c"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5570,19 +6748,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.11 million sq mi and was growing by about 24,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-06-11)",
+          "text": "Antarctic sea ice covered 4.11 million sq mi and was growing by about 24,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-06-11); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The Arabian Sea close-up is centered on Cyclone Biparjoy, with 105 mph winds. Typhoon Guchol was also out, with winds up to 85 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Biparjoy (2023156N10067) at 2023-06-11 09:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Biparjoy (2023156N10067) at 2023-06-11 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-09-25",
+      "pics": [
+        "682cc29bfba2",
+        "5e5ba6990e9a",
+        "a02662018746",
+        "80edcebe6283"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5614,19 +6798,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.70 million sq mi and was growing by about 11,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-25)",
+          "text": "Arctic sea ice covered 1.70 million sq mi and was growing by about 11,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-09-25); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The Gulf of Mexico close-up is centered on Hurricane Helene, a category 1 with 80 mph winds. Three other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Helene (2024268N17278) at 2024-09-25 18:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Helene (2024268N17278) at 2024-09-25 18:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-01-11",
+      "pics": [
+        "3edab2aa5557",
+        "25c5f79f5944",
+        "31f45199c2e1",
+        "2b98d44b2cd9"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5658,8 +6848,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.44 million sq mi and was shrinking by about 34,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-01-11)",
+          "text": "Antarctic sea ice covered 1.44 million sq mi and was shrinking by about 34,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-01-11); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -5671,6 +6861,12 @@
     },
     {
       "date": "2023-05-02",
+      "pics": [
+        "1f2a3c0a36ff",
+        "ebe3a9988447",
+        "c7eee2f5272e",
+        "f5f576f13756"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5702,8 +6898,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 2.64 million sq mi and was growing by about 39,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-02)",
+          "text": "Antarctic sea ice covered 2.64 million sq mi and was growing by about 39,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-02); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -5715,6 +6911,12 @@
     },
     {
       "date": "2024-08-11",
+      "pics": [
+        "0c5ae5d6b741",
+        "69244c202663",
+        "ca81c2f74db0",
+        "19a15aaf850e"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5746,8 +6948,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.11 million sq mi and was shrinking by about 23,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-08-11)",
+          "text": "Arctic sea ice covered 2.11 million sq mi and was shrinking by about 23,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-08-11); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -5759,6 +6961,12 @@
     },
     {
       "date": "2023-12-04",
+      "pics": [
+        "bc9d3b821a8e",
+        "6fea748da55f",
+        "79e31a48c1ea",
+        "ebbc8689a817"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5790,19 +6998,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 4.43 million sq mi and was shrinking by about 107,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-04)",
+          "text": "Antarctic sea ice covered 4.43 million sq mi and was shrinking by about 107,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-12-04); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
-          "text": "The Bay of Bengal close-up is centered on Cyclone Michaung, with 65 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Michaung (2023334N08088) at 2023-12-04 09:00 UTC; US agency one-minute winds",
+          "text": "The Bay of Bengal close-up is centered on Cyclone Michaung, with 65 mph winds. Cyclone Jasper was also out, with winds up to 40 mph.",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Michaung (2023334N08088) at 2023-12-04 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-03-27",
+      "pics": [
+        "ad28206f0a76",
+        "efec7d5120c1",
+        "71e0fc7c5135",
+        "13c5cf9149e2"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5834,19 +7048,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 1.40 million sq mi and was growing by about 36,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-03-27)",
+          "text": "Antarctic sea ice covered 1.40 million sq mi and was growing by about 36,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2024-03-27); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The southern Indian Ocean close-up is centered on Cyclone Gamane, with 80 mph winds.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Gamane (2024082S08054) at 2024-03-27 09:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Gamane (2024082S08054) at 2024-03-27 09:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2024-07-07",
+      "pics": [
+        "e47e7e20442b",
+        "ed6b410cbd07",
+        "83f3235c1852",
+        "6d0941adaa6e"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5878,8 +7098,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 3.58 million sq mi and was shrinking by about 48,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-07-07)",
+          "text": "Arctic sea ice covered 3.58 million sq mi and was shrinking by about 48,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-07-07); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -5891,6 +7111,12 @@
     },
     {
       "date": "2024-10-26",
+      "pics": [
+        "446cba9bb82a",
+        "2c8ab308acd8",
+        "d91659e719ef",
+        "0bd7bf0c6914"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5922,19 +7148,25 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 2.68 million sq mi and was growing by about 60,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-26)",
+          "text": "Arctic sea ice covered 2.68 million sq mi and was growing by about 60,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2024-10-26); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Pacific close-up is centered on Tropical Storm Trami, with 70 mph winds. Two other named storms were active that day.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Trami (2024293N13141) at 2024-10-26 06:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Trami (2024293N13141) at 2024-10-26 06:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]
     },
     {
       "date": "2023-02-09",
+      "pics": [
+        "fa8d6a06dd3d",
+        "e5a07a3e77e3",
+        "af5d8057a342",
+        "6d547000a226"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -5966,8 +7198,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 805,000 sq mi and was shrinking by about 9,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-09)",
+          "text": "Antarctic sea ice covered 805,000 sq mi and was shrinking by about 9,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-02-09); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -5979,6 +7211,12 @@
     },
     {
       "date": "2023-05-31",
+      "pics": [
+        "e7f0b6684cc1",
+        "5c92bacf9595",
+        "c76d097cec2f",
+        "719bf48217ef"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -6010,8 +7248,8 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Antarctic sea ice covered 3.72 million sq mi and was growing by about 37,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-31)",
+          "text": "Antarctic sea ice covered 3.72 million sq mi and was growing by about 37,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Antarctic extent, five-day average (2023-05-31); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
@@ -6023,6 +7261,12 @@
     },
     {
       "date": "2023-09-14",
+      "pics": [
+        "57c961f0df42",
+        "a3a8b481d63e",
+        "eb638fa83907",
+        "a429c9803f73"
+      ],
       "clues": [
         {
           "label": "Both poles",
@@ -6054,13 +7298,13 @@
           "url": "https://www.astropixels.com/ephemeris/soleq2001.html"
         },
         {
-          "text": "Arctic sea ice covered 1.65 million sq mi and was shrinking by about 7,000 sq mi a day.",
-          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-09-14)",
+          "text": "Arctic sea ice covered 1.65 million sq mi and was shrinking by about 7,000 sq mi a day that week.",
+          "source": "NSIDC Sea Ice Index, version 4, daily Arctic extent, five-day average (2023-09-14); the rate is the five-day average's change from three days before to three days after, per day",
           "url": "https://nsidc.org/data/g02135/versions/4"
         },
         {
           "text": "The western Atlantic close-up is centered on Hurricane Lee, a category 1 with 85 mph winds. Hurricane Margot was also out, with winds up to 85 mph.",
-          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Lee (2023249N12320) at 2023-09-14 18:00 UTC; US agency one-minute winds",
+          "source": "NOAA NCEI, IBTrACS v04r01 best tracks, Lee (2023249N12320) at 2023-09-14 18:00 UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included",
           "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
         }
       ]

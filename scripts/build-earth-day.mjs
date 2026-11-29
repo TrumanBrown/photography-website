@@ -69,11 +69,13 @@
  *                                             the site's Blob container at
  *                                             hobby-media/earth-day/<MORE_VERSION>/
  *
- * Each folder has day/<date>.avif (the whole Earth), day/<date>-c<n>.avif
- * (the close-ups), frames/<date>-{l,s}.avif (one picture a week of each
- * year a round falls in, 512 and 320 wide) and, for the daily set,
- * howto/<date>.avif. Both are served immutable, so bump the version
- * whenever a picture changes. The build refuses to write if the two sets
+ * Each folder has day/ (each round's whole Earth and three close-ups),
+ * frames/ (one picture a week of each year a round falls in, 512 and 320
+ * wide) and, for the daily set, howto/. Every file is named by an opaque
+ * id (`picId`: 12 hex of a salted hash of its date and kind), so a picture
+ * opened on its own, or seen in the network tab, doesn't say its date; the
+ * ids are in the rounds' data. Both folders are served immutable, so bump
+ * the version whenever a picture changes. The build refuses to write if the two sets
  * share a day, or if the daily pictures pass the puzzle's share of the
  * deploy (20 MB, 1,500 files).
  */
@@ -91,6 +93,7 @@ import {
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import {
@@ -103,6 +106,7 @@ import {
   gapShare,
   iceNote,
   iceRegionsOn,
+  namedOn,
   noteProblems,
   parseEspenak,
   parseExtentCsv,
@@ -121,9 +125,14 @@ import {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 /** The daily set's pictures in public/. */
-const VERSION = "v2";
-/** The More pool's pictures; MORE_VERSION in earth-day-rules.ts must match. */
-const MORE_VERSION = "v1";
+const VERSION = "v3";
+/**
+ * The More pool's pictures; MORE_VERSION in earth-day-rules.ts and
+ * scripts/upload-earth-day.mjs must match.
+ */
+const MORE_VERSION = "v2";
+/** Salts the picture ids. Changing it renames every picture: bump both versions. */
+const PIC_SALT = "one day on earth: no peeking";
 const LAYER = "VIIRS_NOAA20_CorrectedReflectance_TrueColor";
 const CREDIT = "NASA EOSDIS GIBS / Worldview";
 const UA =
@@ -469,7 +478,7 @@ async function planDay(date, src) {
   if (ice) notes.push(ice);
   notes.push(
     place.kind === "storm"
-      ? stormNote(place.s, place.label, named)
+      ? stormNote(place.s, place.label, namedOn(date, src.storms))
       : regionNote(place.r, date),
   );
   for (const n of notes) {
@@ -792,6 +801,16 @@ function weigh(dir) {
   return { bytes, files };
 }
 
+/**
+ * A picture's file name: 12 hex of a salted hash of its date and kind
+ * ("earth", "c1" to "c3", "frame-l", "frame-s", "howto").
+ */
+const picId = (date, kind) =>
+  createHash("sha256")
+    .update(`${PIC_SALT}|${date}|${kind}`)
+    .digest("hex")
+    .slice(0, 12);
+
 /** A year's weekly pictures from January 1, each the cleanest day within four. */
 async function frames(year, out) {
   const list = [];
@@ -812,19 +831,21 @@ async function frames(year, out) {
       console.warn(`  frames ${want}: left out, no clean day within four`);
       continue;
     }
+    const l = picId(best.date, "frame-l");
+    const sm = picId(best.date, "frame-s");
     await encode(
       best.buf,
-      join(out, "frames", `${best.date}-l.avif`),
+      join(out, "frames", `${l}.avif`),
       FL,
       `globe ${best.date}`,
     );
     await encode(
       best.buf,
-      join(out, "frames", `${best.date}-s.avif`),
+      join(out, "frames", `${sm}.avif`),
       FS,
       `globe ${best.date}`,
     );
-    list.push(best.date);
+    list.push({ date: best.date, l, s: sm });
   }
   return list;
 }
@@ -833,7 +854,7 @@ async function render(r, out) {
   const date = r.date;
   await encode(
     await globe(date),
-    join(out, "day", `${date}.avif`),
+    join(out, "day", `${picId(date, "earth")}.avif`),
     PIC,
     `globe ${date}`,
   );
@@ -842,12 +863,19 @@ async function render(r, out) {
     const buf = c.view === "poles" ? await poles(date) : await box(c.box, date);
     const what =
       c.view === "poles" ? `poles ${date}` : `box ${c.box.join(",")} ${date}`;
-    await encode(buf, join(out, "day", `${date}-c${i + 1}.avif`), PIC, what);
+    await encode(
+      buf,
+      join(out, "day", `${picId(date, `c${i + 1}`)}.avif`),
+      PIC,
+      what,
+    );
   }
 }
 
 const slim = (r) => ({
   date: r.date,
+  // The whole Earth's picture, then each close-up's, by id.
+  pics: ["earth", "c1", "c2", "c3"].map((k) => picId(r.date, k)),
   clues: r.clues.map((c) =>
     c.view === "poles"
       ? { label: c.label, view: "poles" }
@@ -889,16 +917,19 @@ async function buildDaily(src, source) {
   ].sort();
   const fr = {};
   for (const y of years) fr[y] = await frames(y, PUB);
+  const howto = [];
   for (const date of source.howto) {
     const g = await checkGlobe(date);
     if (g.gap > GAP_OK)
       throw new Error(`How to play ${date} has missing swaths`);
+    const id = picId(date, "howto");
     await encode(
       g.buf,
-      join(PUB, "howto", `${date}.avif`),
+      join(PUB, "howto", `${id}.avif`),
       HOWTO,
       `globe ${date}`,
     );
+    howto.push({ date, id });
   }
   await settle();
   // Older versions in public/ are dead weight once this one is written.
@@ -921,7 +952,7 @@ async function buildDaily(src, source) {
         layer: LAYER,
         credit: CREDIT,
         frames: fr,
-        howto: source.howto,
+        howto,
         rounds: rounds.map(slim),
       },
       null,

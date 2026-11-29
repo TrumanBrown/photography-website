@@ -361,14 +361,31 @@ describe("the built rounds", () => {
     }
   });
 
+  it("names no picture by its date: every file is an opaque id", () => {
+    const ids: string[] = [];
+    for (const set of [data, pool]) {
+      for (const r of set.rounds) ids.push(...r.pics);
+      for (const year of Object.values(set.frames))
+        for (const f of year) ids.push(f.l, f.s);
+    }
+    for (const h of data.howto) ids.push(h.id);
+    expect(ids.filter((id) => !/^[0-9a-f]{12}$/.test(id))).toEqual([]);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const r of [...data.rounds, ...pool.rounds])
+      expect(r.pics).toHaveLength(4);
+    const P = paths(MORE_BLOB);
+    expect(P.pic(pool.rounds[0], 0)).toMatch(
+      /^https:\/\/[^/]+\/hobby-media\/earth-day\/v2\/day\/[0-9a-f]{12}\.avif$/,
+    );
+  });
+
   it("has every daily picture it names, from NASA only", () => {
     expect(data.credit).toBe("NASA EOSDIS GIBS / Worldview");
     expect(data.layer).toBe("VIIRS_NOAA20_CorrectedReflectance_TrueColor");
     const P = paths(dailyBase(data.version));
     const files: string[] = [];
     for (const r of data.rounds) {
-      files.push(P.day(r.date));
-      r.clues.forEach((_, i) => files.push(P.clue(r.date, i + 1)));
+      for (let n = 0; n < 4; n++) files.push(P.pic(r, n));
       expect(data.frames[r.date.slice(0, 4)]?.length).toBeGreaterThan(40);
     }
     for (const year of Object.values(data.frames))
@@ -386,8 +403,7 @@ describe("the built rounds", () => {
     const P = paths(out);
     const files: string[] = [];
     for (const r of pool.rounds) {
-      files.push(P.day(r.date));
-      r.clues.forEach((_, i) => files.push(P.clue(r.date, i + 1)));
+      for (let n = 0; n < 4; n++) files.push(P.pic(r, n));
       expect(pool.frames[r.date.slice(0, 4)]?.length).toBeGreaterThan(40);
     }
     for (const year of Object.values(pool.frames))
@@ -399,6 +415,6 @@ describe("the built rounds", () => {
     const years = new Set(
       [...data.rounds, ...pool.rounds].map((r) => r.date.slice(0, 4)),
     );
-    expect(data.howto.filter((h) => years.has(h.slice(0, 4)))).toEqual([]);
+    expect(data.howto.filter((h) => years.has(h.date.slice(0, 4)))).toEqual([]);
   });
 });

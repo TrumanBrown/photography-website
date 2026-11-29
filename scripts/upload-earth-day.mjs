@@ -24,7 +24,7 @@ import { BlobServiceClient } from "@azure/storage-blob";
 import { DefaultAzureCredential } from "@azure/identity";
 
 /** MORE_VERSION in the builder and earth-day-rules.ts; bump all three together. */
-const MORE_VERSION = "v1";
+const MORE_VERSION = "v2";
 const CONTAINER = "hobby-media";
 const PREFIX = `earth-day/${MORE_VERSION}/`;
 const SOURCE = join(homedir(), ".cache/puzzles/earth-day/out", MORE_VERSION);

@@ -570,27 +570,38 @@ Every picture ships as one AVIF, 576 x 288 at quality 56 (effort 2, which looked
 7 at a thirtieth of the time), about 28 KB, half the old WebP pair: a laptop's view draws 400 to 570
 pixels across and a phone's about 250, and at those sizes the two read the same in side-by-side
 crops. Each year a round falls in has one picture a week from January 1 for the answer's scrub
-(`frames/<date>-l.avif` 512 x 256 and `-s` 320 x 160, quality 45). The page asks for a close-up's
-picture only once it's bought, and loads the scrub's weeks nearest your guess first (nearest the
-answer would tell anyone watching the network what it is).
+(512 x 256 and 320 x 160, quality 45). The page asks for a close-up's picture only once it's
+bought, and loads the scrub's weeks nearest your guess first (nearest the answer would tell anyone
+watching the network what it is).
 
-- Today's day plays from `public/earth-day/v2/`: 756 pictures, 15.8 MB, inside the puzzle's 20 MB
+No picture is named by its date. Until 2026-11-28 they were (`day/2024-04-18.avif`), so opening
+the whole Earth's tile in a new tab, or the network tab, showed the answer before the guess. Every
+file is now named by an opaque id (`picId` in the builder: the first 12 hex of a SHA-256 of a fixed
+salt, the date and the kind of picture, `earth`, `c1` to `c3`, `frame-l`, `frame-s` or `howto`),
+and only the rounds' data maps a round to its ids (`pics`, the whole Earth first, then the close-ups;
+`frames` as `{ date, l, s }`; `howto` as `{ date, id }`). The salt is in the public repo, so this
+stops a peek, not someone set on reading the bundle, which holds the dates anyway. Renaming the
+pictures meant new versions: `public/earth-day/v3/` and `hobby-media/earth-day/v2/`.
+
+- Today's day plays from `public/earth-day/v3/`: 756 pictures, 15.7 MB, inside the puzzle's 20 MB
   and 1,500 files. The builder refuses to write past that, and deletes older versions.
 - More days plays from the site's public Blob container,
-  `https://<blobHost>/hobby-media/earth-day/v1/` (`MORE_BLOB` in earth-day-rules.ts, built from
+  `https://<blobHost>/hobby-media/earth-day/v2/` (`MORE_BLOB` in earth-day-rules.ts, built from
   `blobHost` in site.config.ts; the host is already in the CSP's `img-src`). The builder writes the
-  pool's pictures outside the repo, to `~/.cache/puzzles/earth-day/out/v1/`, with the same names,
+  pool's pictures outside the repo, to `~/.cache/puzzles/earth-day/out/v2/`, with the same names,
   and `AZURE_STORAGE_ACCOUNT=<account> node scripts/upload-earth-day.mjs` uploads them from there
   with immutable caching, skipping any already uploaded at the same size (`--dry-run` counts
   them; it signs in with your `az login`). The build never deletes them: it only removes
   blobs from the private `incoming` container. On the dev server
-  (`import.meta.env.DEV`) the page reads `/earth-day-more/v1/` instead: link the builder's folder
+  (`import.meta.env.DEV`) the page reads `/earth-day-more/v2/` instead: link the builder's folder
   in with `ln -s ~/.cache/puzzles/earth-day/out public/earth-day-more` (gitignored). Every picture
   loads with `crossOrigin = "anonymous"`, since the view reads its pixels for the dark and the
   flash and a canvas can't read a Blob picture without CORS.
 
 Both folders are served immutable, so bump `VERSION` (daily) or `MORE_VERSION` (More, in the
-builder and in earth-day-rules.ts together) whenever a picture changes. NASA imagery has no
+builder, earth-day-rules.ts and scripts/upload-earth-day.mjs together) whenever a picture changes.
+The first More pictures, named by date, are still in `hobby-media/earth-day/v1/`; nothing reads
+them now. NASA imagery has no
 copyright; the card's Sources footnote and How to play credit "NASA EOSDIS GIBS / Worldview".
 The black round the poles is where the sun was too low when the satellite passed, and the pale
 stripes over the oceans are sunglint along each orbit.
@@ -632,15 +643,27 @@ source and a link:
 - The sea ice: NSIDC's Sea Ice Index version 4, daily extent and its five-day average. Within three
   days of a year's smallest or biggest five-day average it says so ("Arctic sea ice was at its
   smallest of 2023 that day, 1.64 million sq mi on NSIDC's five-day average"); otherwise how much
-  ice there was and how fast it was growing or shrinking, for whichever hemisphere was changing
-  faster for its size. The computed minimums and maximums land on the days NSIDC announced (2023
+  ice there was and how fast it was growing or shrinking that week ("growing by about 28,000 sq mi
+  a day that week": the five-day average's change from three days before to three days after, per
+  day, which the source line says, since NSIDC's own one-day change can differ by a quarter), for
+  whichever hemisphere was changing faster for its size. The computed minimums and maximums land on the days NSIDC announced (2023
   Arctic minimum September 19, 2023 Antarctic minimum February 21, 2024 Arctic maximum March 14).
 - The telling place: a storm, with its kind, name, Saffir-Simpson category (Atlantic and east
   Pacific) and one-minute winds from the US agencies in mph, and how many other named storms were
   active ("The Gulf of Mexico close-up is centered on Hurricane Ian, a category 4 with 150 mph
   winds. Two other named storms were active that day."), from IBTrACS v04r01 with the storm's id
   and the hour used; or a sea's ice against a month before ("Hudson Bay had about 270,000 sq mi of
-  ice, down from 454,000 sq mi a month before"), from NSIDC's regional five-day extent.
+  ice, down from 454,000 sq mi a month before"), from NSIDC's regional five-day extent. The Gulf of
+  St. Lawrence is "the Gulf of St. Lawrence region", since NSIDC's region reaches past the Gulf and
+  its ice can be more than the Gulf's own area.
+- The other named storms (`namedOn`): every storm IBTrACS has tropical or subtropical at 34 knots or
+  more, by the US agency's wind or the WMO agency's, at any time that UTC day, provisional tracks
+  included, and the source line says so. Until 2026-11-28 the count took each storm as it was at the
+  satellite's pass and read only final tracks, so a storm that had gone extratropical by its pass
+  hour (Franklin, September 1, 2023), or one whose track was still provisional (Bheki, November 14,
+  2024), was left out: the independent audit found 84 of 509 storm rounds undercounting. One other
+  storm is named, with its highest wind that day ("Subtropical Storm Debby" when it was never
+  tropical).
 
 Areas are in square miles and winds in mph, converted with the factors in `src/lib/units.ts`.
 Every note goes through `noteProblems` before a day is picked: no metric unit, no dash or

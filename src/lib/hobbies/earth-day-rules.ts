@@ -193,8 +193,27 @@ export interface Note {
 
 export interface Round {
   date: string;
+  /**
+   * The round's pictures by id, the whole Earth first, then each close-up.
+   * Files are named by these, never by the date, so a picture opened on
+   * its own doesn't give the answer away.
+   */
+  pics: string[];
   clues: Clue[];
   notes: Note[];
+}
+
+/** One of a year's weekly pictures for the scrub: its day, and each size's id. */
+export interface Week {
+  date: string;
+  l: string;
+  s: string;
+}
+
+/** A How to play picture: its day, for the month it shows, and its id. */
+export interface HowTo {
+  date: string;
+  id: string;
 }
 
 export interface EarthData {
@@ -204,8 +223,8 @@ export interface EarthData {
   layer: string;
   credit: string;
   /** Each year's weekly pictures, by the day each was taken. */
-  frames: Record<string, string[]>;
-  howto: string[];
+  frames: Record<string, Week[]>;
+  howto: HowTo[];
   rounds: Round[];
 }
 
@@ -213,7 +232,7 @@ export interface EarthData {
 export interface EarthMore {
   built: string;
   version: string;
-  frames: Record<string, string[]>;
+  frames: Record<string, Week[]>;
   rounds: Round[];
 }
 
@@ -223,9 +242,10 @@ export type Size = "l" | "s";
  * The More pool's pictures. The builder writes them outside the repo, to
  * ~/.cache/puzzles/earth-day/out/<version>/, and they're uploaded with the
  * same names to the site's public Blob container with immutable caching.
- * Bump the version with MORE_VERSION in the builder and in scripts/upload-earth-day.mjs when a picture changes.
+ * Bump the version with MORE_VERSION in the builder and in
+ * scripts/upload-earth-day.mjs when a picture changes.
  */
-export const MORE_VERSION = "v1";
+export const MORE_VERSION = "v2";
 export const MORE_BLOB = `https://${siteConfig.blobHost}/hobby-media/earth-day/${MORE_VERSION}`;
 /** On the dev server: the builder's output linked into public/ (gitignored). */
 export const MORE_LOCAL = `/earth-day-more/${MORE_VERSION}`;
@@ -234,12 +254,14 @@ export const MORE_BASE = import.meta.env.DEV ? MORE_LOCAL : MORE_BLOB;
 /** The daily set's pictures, same-origin in public/earth-day/<version>/. */
 export const dailyBase = (version: string): string => `/earth-day/${version}`;
 
-/** Where each picture lives under a set's base, as the builder writes them. */
+/**
+ * Where each picture lives under a set's base, as the builder writes them,
+ * by id: `pic(round, 0)` is the whole Earth, 1 to 3 the close-ups.
+ */
 export const paths = (base: string) => ({
-  day: (date: string) => `${base}/day/${date}.avif`,
-  clue: (date: string, n: number) => `${base}/day/${date}-c${n}.avif`,
-  frame: (date: string, size: Size) => `${base}/frames/${date}-${size}.avif`,
-  howto: (date: string) => `${base}/howto/${date}.avif`,
+  pic: (r: Round, n: number) => `${base}/day/${r.pics[n]}.avif`,
+  frame: (f: Week, size: Size) => `${base}/frames/${f[size]}.avif`,
+  howto: (h: HowTo) => `${base}/howto/${h.id}.avif`,
 });
 
 /**

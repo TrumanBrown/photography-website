@@ -297,13 +297,22 @@ export const csvFields = (line) => line.split(",");
  * The fields of one IBTrACS v04r01 record the builder keeps, or null for a
  * record it doesn't (not a final best track, no name, no US agency wind).
  */
+/** Track types the builder reads: final best tracks and provisional ones, not spurs. */
+const TRACKS = new Set(["main", "PROVISIONAL", "US-PROVISIONAL"]);
+
 export function stormRecord(f, col) {
-  if (f[col.TRACK_TYPE] !== "main") return null;
+  const track = f[col.TRACK_TYPE];
+  if (!TRACKS.has(track)) return null;
   const name = f[col.NAME].trim();
   if (!name || name === "NOT_NAMED" || name === "UNNAMED") return null;
-  const wind = Number(f[col.USA_WIND]);
-  if (!f[col.USA_WIND].trim() || !Number.isFinite(wind)) return null;
+  const num = (k) => (f[col[k]]?.trim() ? Number(f[col[k]]) : null);
+  const usa = num("USA_WIND");
+  const wmo = num("WMO_WIND");
+  if (usa === null && wmo === null) return null;
   return {
+    track,
+    // The WMO agency's wind (often ten-minute), for counting the day's storms.
+    wmo,
     sid: f[col.SID],
     name: name.split(":")[0],
     basin: f[col.BASIN],
@@ -311,7 +320,8 @@ export function stormRecord(f, col) {
     time: Date.parse(`${f[col.ISO_TIME].replace(" ", "T")}Z`),
     lat: Number(f[col.LAT]),
     lon: Number(f[col.LON]),
-    wind,
+    // US agency one-minute wind, or null where only the WMO agency reports.
+    wind: usa,
     sshs: Number(f[col.USA_SSHS]),
     nature: f[col.NATURE],
     land: Number(f[col.DIST2LAND]),
@@ -349,6 +359,8 @@ export function stormsOn(date, records) {
   const t1 = t0 + DAY_MS;
   const bySid = new Map();
   for (const r of records) {
+    // The close-up's storm: final best tracks with US agency winds only.
+    if (r.track !== "main" || r.wind === null) continue;
     if (r.time < t0 - 6 * 3600e3 || r.time > t1 + 6 * 3600e3) continue;
     if (!bySid.has(r.sid)) bySid.set(r.sid, []);
     bySid.get(r.sid).push(r);
@@ -390,6 +402,42 @@ export function stormsOn(date, records) {
 }
 
 /**
+ * Every named storm active on `date` (UTC), for the note's count of the
+ * others: a storm counts if any IBTrACS record that UTC day has it tropical
+ * or subtropical at 34 knots or more, by the US agency's wind or the WMO
+ * agency's, provisional tracks included. Each comes with the day's highest
+ * wind (the US agency's where there is one) and whether it was only ever
+ * subtropical that day.
+ */
+export function namedOn(date, records) {
+  const t0 = msOf(date);
+  const t1 = t0 + DAY_MS;
+  const out = new Map();
+  for (const r of records) {
+    if (r.time < t0 || r.time >= t1) continue;
+    const kt = Math.max(r.wind ?? 0, r.wmo ?? 0);
+    if ((r.nature !== "TS" && r.nature !== "SS") || kt < 34) continue;
+    const s = out.get(r.sid) ?? {
+      sid: r.sid,
+      name: stormName(r.name),
+      basin: r.basin,
+      usa: 0,
+      wmo: 0,
+      tropical: false,
+    };
+    s.usa = Math.max(s.usa, r.wind ?? 0);
+    s.wmo = Math.max(s.wmo, r.wmo ?? 0);
+    if (r.nature === "TS") s.tropical = true;
+    out.set(r.sid, s);
+  }
+  // The wind that made it count: the US agency's where it reached 34 knots.
+  return [...out.values()].map((s) => ({
+    ...s,
+    peak: s.usa >= 34 ? s.usa : s.wmo,
+  }));
+}
+
+/**
  * The close-up's name for a storm's part of the world, from IBTrACS's own
  * basin and sub-basin for the record (and its longitude where a basin is
  * big), so the label says nothing the data doesn't.
@@ -417,6 +465,7 @@ export function stormPlace(s) {
         ? "Northwest Australia"
         : "The southern Indian Ocean";
     case "SP":
+      if (s.sub === "EA" && s.lon <= 142) return "Northern Australia";
       return s.sub === "EA" && s.lon <= 160
         ? "Northeast Australia"
         : "The South Pacific";
@@ -791,8 +840,8 @@ export function iceNote(date, ice) {
     text =
       pick.off === 0
         ? `${pick.name} sea ice was at its ${pick.word} of ${year} that day, ${area} on NSIDC's five-day average.`
-        : `${pick.name} sea ice was ${Math.abs(pick.off)} ${Math.abs(pick.off) === 1 ? "day" : "days"} ${
-            pick.off < 0 ? "from" : "past"
+        : `${pick.name} sea ice was ${Math.abs(pick.off) === 1 ? "a day" : `${Math.abs(pick.off)} days`} ${
+            pick.off < 0 ? "before" : "after"
           } its ${pick.word} of ${year}, covering ${area}.`;
   } else {
     const rate = Math.abs(pick.s) * SQMI_PER_KM2;
@@ -801,11 +850,14 @@ export function iceNote(date, ice) {
         ? `${pick.name} sea ice covered ${area} and was barely changing.`
         : `${pick.name} sea ice covered ${area} and was ${
             pick.s > 0 ? "growing" : "shrinking"
-          } by about ${(Math.round(rate / 1000) * 1000).toLocaleString("en-US")} sq mi a day.`;
+          } by about ${(Math.round(rate / 1000) * 1000).toLocaleString("en-US")} sq mi a day that week.`;
   }
   return {
     text,
-    source: `NSIDC Sea Ice Index, version 4, daily ${pick.name} extent, five-day average (${date})`,
+    source:
+      pick.kind === "trend"
+        ? `NSIDC Sea Ice Index, version 4, daily ${pick.name} extent, five-day average (${date}); the rate is the five-day average's change from three days before to three days after, per day`
+        : `NSIDC Sea Ice Index, version 4, daily ${pick.name} extent, five-day average (${date}), and the year's smallest and biggest five-day average`,
     url: ICE_URL,
   };
 }
@@ -830,7 +882,10 @@ export function stormNote(s, label, all) {
   let text = main;
   if (others.length === 1) {
     const o = others[0];
-    text = `${main} ${stormKind(o.basin, o.peak)} ${o.name} was also out, with winds up to ${mph(o.peak)} mph.`;
+    const kindOf = o.tropical
+      ? stormKind(o.basin, o.peak)
+      : "Subtropical Storm";
+    text = `${main} ${kindOf} ${o.name} was also out, with winds up to ${mph(o.peak)} mph.`;
     if (words(text) > 30)
       text = `${main} One other named storm was active that day.`;
   } else if (others.length > 1) {
@@ -839,7 +894,7 @@ export function stormNote(s, label, all) {
   }
   return {
     text,
-    source: `NOAA NCEI, IBTrACS v04r01 best tracks, ${s.name} (${s.sid}) at ${s.time} UTC; US agency one-minute winds`,
+    source: `NOAA NCEI, IBTrACS v04r01 best tracks, ${s.name} (${s.sid}) at ${s.time} UTC, US agency one-minute winds; other named storms counted if IBTrACS has them tropical or subtropical at 34 knots or more (US or WMO agency winds) at any time that UTC day, provisional tracks included`,
     url: STORM_URL,
   };
 }
@@ -848,7 +903,12 @@ export function stormNote(s, label, all) {
 export function regionNote(r, date) {
   const now = areaText(r.now);
   const then = areaText(r.before);
-  const name = r.label.replace(/^The /, "the ");
+  // NSIDC's Gulf of St. Lawrence region reaches past the Gulf, so its ice can
+  // be more than the Gulf's own area: the note says region.
+  const name =
+    r.region === "St-Lawrence"
+      ? "the Gulf of St. Lawrence region"
+      : r.label.replace(/^The /, "the ");
   const lead = name.charAt(0).toUpperCase() + name.slice(1);
   return {
     text:

@@ -8,6 +8,7 @@ import {
   iceNote,
   msOf,
   mph,
+  namedOn,
   nearestEvent,
   noteProblems,
   overpassHour,
@@ -117,7 +118,7 @@ describe("sea ice", () => {
       "Arctic sea ice was at its smallest of 2021 that day, 1.93 million sq mi on NSIDC's five-day average.",
     );
     expect(iceNote("2021-06-01", { N, S })?.text).toMatch(
-      /^Arctic sea ice covered [\d.]+ million sq mi and was shrinking by about [\d,]+ sq mi a day\.$/,
+      /^Arctic sea ice covered [\d.]+ million sq mi and was shrinking by about [\d,]+ sq mi a day that week\.$/,
     );
   });
 
@@ -135,6 +136,20 @@ describe("sea ice", () => {
     expect(n.text).toBe(
       "Hudson Bay had about 270,000 sq mi of ice, down from 452,000 sq mi a month before.",
     );
+    // NSIDC's St. Lawrence region is bigger than the Gulf itself.
+    const g = regionNote(
+      {
+        label: "The Gulf of St. Lawrence",
+        region: "St-Lawrence",
+        now: 270e3,
+        before: 150e3,
+        change: 0.4,
+      },
+      "2019-03-01",
+    );
+    expect(g.text).toBe(
+      "The Gulf of St. Lawrence region had about 104,000 sq mi of ice, up from 58,000 sq mi a month before.",
+    );
   });
 });
 
@@ -151,6 +166,7 @@ describe("storms", () => {
     sshs: wind >= 113 ? 4 : 3,
     nature: "TS",
     land: 0,
+    track: "main",
     ...extra,
   });
 
@@ -176,6 +192,9 @@ describe("storms", () => {
     expect(stormPlace({ basin: "SP", sub: "EA", lon: 150 })).toBe(
       "Northeast Australia",
     );
+    expect(stormPlace({ basin: "SP", sub: "EA", lon: 138 })).toBe(
+      "Northern Australia",
+    );
     expect(stormBox({ lat: 15.4, lon: 175 })).toBeNull();
     expect(stormBox({ lat: 15.4, lon: 130.6 })).toEqual([5, 111, 25, 151]);
     // A small storm gets a closer look: Oscar's outer isobar was 60 nmi.
@@ -193,13 +212,63 @@ describe("storms", () => {
     };
     const others = [
       s,
-      { sid: "x", name: "Orlene", basin: "EP", wind: 40, peak: 45 },
+      { sid: "x", name: "Orlene", basin: "EP", peak: 45, tropical: true },
     ];
     const n = stormNote(s, "The Gulf of Mexico", others);
     expect(n.text).toBe(
       "The Gulf of Mexico close-up is centered on Hurricane Ian, a category 4 with 150 mph winds. Tropical Storm Orlene was also out, with winds up to 50 mph.",
     );
     expect(noteProblems(n.text)).toEqual([]);
+    expect(n.source).toMatch(
+      /34 knots or more .* at any time that UTC day, provisional tracks included/,
+    );
+  });
+
+  it("counts every storm named and at 34 knots at any time that UTC day", () => {
+    const day = msOf("2024-11-14");
+    const r = (sid, name, h, nature, wind, wmo, track = "main") => ({
+      sid,
+      name,
+      basin: "SI",
+      time: day + h * 3600e3,
+      nature,
+      wind,
+      wmo,
+      track,
+    });
+    const records = [
+      // Tropical at its peak, extratropical by the satellite's pass.
+      r("a", "FRANKLIN", 0, "TS", 75, 70),
+      r("a", "FRANKLIN", 18, "ET", 65, 60),
+      // A provisional track with only the WMO agency's wind.
+      r("b", "BHEKI", 6, "TS", null, 40, "US-PROVISIONAL"),
+      // Subtropical only.
+      r("c", "DEBBY", 12, "SS", 35, 35),
+      // Never 34 knots that day.
+      r("d", "WEAK", 12, "TS", 30, 30),
+      // 34 knots, but the day before.
+      r("e", "GONE", -3, "TS", 40, 40),
+    ];
+    const named = namedOn("2024-11-14", records);
+    expect(named.map((s) => [s.name, s.peak, s.tropical])).toEqual([
+      ["Franklin", 75, true],
+      ["Bheki", 40, true],
+      ["Debby", 35, false],
+    ]);
+    const main = {
+      ...records[0],
+      sid: "z",
+      name: "Usagi",
+      basin: "WP",
+      wind: 100,
+      time: "2024-11-14 06:00",
+    };
+    expect(stormNote(main, "The western Pacific", named).text).toBe(
+      "The western Pacific close-up is centered on Typhoon Usagi, with 115 mph winds. Three other named storms were active that day.",
+    );
+    expect(stormNote(main, "The western Pacific", [named[2]]).text).toBe(
+      "The western Pacific close-up is centered on Typhoon Usagi, with 115 mph winds. Subtropical Storm Debby was also out, with winds up to 40 mph.",
+    );
   });
 });
 

@@ -100,6 +100,7 @@ import {
   type Round,
   type Saved,
   type Size,
+  type Week,
 } from "./earth-day-rules";
 
 const data = DATA as EarthData;
@@ -244,7 +245,9 @@ export function initEarthDay(root: HTMLElement): void {
   let round: Round = data.rounds[index];
   let answerDay = dayIndex(round.date);
   let year = round.date.slice(0, 4);
-  let frames: string[] = data.frames[year] ?? [];
+  /** The answer year's weekly pictures, by day, and each one's ids. */
+  let frames: string[] = [];
+  let frameIds = new Map<string, Week>();
   /** Bumps whenever a round is put on the board, so an older answer stops. */
   let gen = 0;
 
@@ -598,9 +601,9 @@ export function initEarthDay(root: HTMLElement): void {
   const tmp = document.createElement("canvas");
   function viewSrc(): string {
     const z = size();
-    if (S.frame) return pics.frame(S.frame, z);
-    if (S.shown === 0) return pics.day(round.date);
-    return pics.clue(round.date, S.shown);
+    const f = S.frame ? frameIds.get(S.frame) : undefined;
+    if (f) return pics.frame(f, z);
+    return pics.pic(round, S.shown);
   }
 
   function drawView(): void {
@@ -734,11 +737,7 @@ export function initEarthDay(root: HTMLElement): void {
       const open = i === 0 || i <= S.used || S.done;
       const im = b.querySelector("img");
       if (!im) return;
-      const want = open
-        ? i === 0
-          ? pics.day(round.date)
-          : pics.clue(round.date, i)
-        : "";
+      const want = open ? pics.pic(round, i) : "";
       if (want && im.getAttribute("src") !== want) im.src = want;
       if (!want) im.removeAttribute("src");
     });
@@ -1154,8 +1153,10 @@ export function initEarthDay(root: HTMLElement): void {
     let i = 0;
     const next = () => {
       if (mine !== gen) return;
-      for (let j = 0; j < 6 && i < order.length; j++, i++)
-        img(pics.frame(order[i], z));
+      for (let j = 0; j < 6 && i < order.length; j++, i++) {
+        const f = frameIds.get(order[i]);
+        if (f) img(pics.frame(f, z));
+      }
       if (i < order.length) setTimeout(next, 80);
     };
     next();
@@ -1391,7 +1392,8 @@ export function initEarthDay(root: HTMLElement): void {
       a.headK = k;
       a.head = a.g - a.s * k;
       const fr = frameFor(frames, a.head);
-      const src = fr ? pics.frame(fr, size()) : null;
+      const fe = fr ? frameIds.get(fr) : undefined;
+      const src = fe ? pics.frame(fe, size()) : null;
       if (fr && src && ok(img(src)) && S.frame !== fr) {
         S.frame = fr;
         drawView();
@@ -1509,8 +1511,9 @@ export function initEarthDay(root: HTMLElement): void {
     syncMonths();
     const z = size();
     const start = frameFor(frames, a.g);
-    if (start) {
-      const im = img(pics.frame(start, z));
+    const startPic = start ? frameIds.get(start) : undefined;
+    if (start && startPic) {
+      const im = img(pics.frame(startPic, z));
       await Promise.race([im.ready, wait(350)]);
       if (stale()) return;
       if (ok(im)) S.frame = start;
@@ -1831,12 +1834,13 @@ export function initEarthDay(root: HTMLElement): void {
   function openHow(): void {
     el.sheet.hidden = false;
     el.how.setAttribute("aria-expanded", "true");
-    el.howCredit.textContent = `Pictures: ${data.credit}, VIIRS on NOAA-20. The four above are from ${data.howto[0].slice(0, 4)}, a year no round uses.`;
+    el.howCredit.textContent = `Pictures: ${data.credit}, VIIRS on NOAA-20. The four above are from ${data.howto[0].date.slice(0, 4)}, a year no round uses.`;
     el.howFace.style.backgroundImage = `url("${dailyPics.howto(data.howto[1] ?? data.howto[0])}")`;
     let k = 0;
     const draw = () => {
-      const date = data.howto[k % data.howto.length];
-      const im = img(dailyPics.howto(date));
+      const h = data.howto[k % data.howto.length];
+      const date = h.date;
+      const im = img(dailyPics.howto(h));
       const ctx = el.howGlobe.getContext("2d");
       void im.ready.then(() => {
         if (!ctx || !ok(im)) return;
@@ -1963,7 +1967,7 @@ export function initEarthDay(root: HTMLElement): void {
   function loadRound(
     r: Round,
     setPics: typeof pics,
-    setFrames: string[],
+    setFrames: Week[],
     saved: Saved | null,
   ): void {
     gen++;
@@ -1974,7 +1978,8 @@ export function initEarthDay(root: HTMLElement): void {
     pics = setPics;
     answerDay = dayIndex(r.date);
     year = r.date.slice(0, 4);
-    frames = setFrames;
+    frames = setFrames.map((f) => f.date);
+    frameIds = new Map(setFrames.map((f) => [f.date, f]));
     Object.assign(S, {
       used: saved?.used ?? 0,
       shown: 0,
@@ -2011,7 +2016,7 @@ export function initEarthDay(root: HTMLElement): void {
     el.worth.getAnimations?.().forEach((a) => a.cancel());
     el.worth.textContent = count(CAPS[S.used]);
     el.worth.dataset.value = String(CAPS[S.used]);
-    img(pics.day(r.date));
+    img(pics.pic(r, 0));
     syncMeta();
     buildTiles();
     layout();
