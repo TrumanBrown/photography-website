@@ -1288,14 +1288,17 @@ Colorado's passes) were given a high point and built, and a high spot that
 the copy shows with fewer than six animals asks the API once. Above 2,500 m
 the builder looks 24 animals deep and may measure ten new ones, since the
 alpine animals whose bands sit near the spot come lower in the counts than
-lowland generalists. Summits mostly fail: the tiles round off a sharp top by
+lowland generalists. A queued spot that failed can block a better place within
+5 km, so a few failed summits were taken off the list for the busy passes
+beside them (Fall River and Milner passes on Trail Ridge Road, Mirror Lake in
+the Uintas). Summits mostly fail: the tiles round off a sharp top by
 more than 50 m, and the animals recorded near one live lower down.
 
 The daily set then took 105 of the checked rounds after the launch fortnight
 (`scripts-local/hh-daily.mjs`: well-known places first, spread over heights
 and the world, about half in the US, none within 60 km of another daily
 spot), 120 in all, 11 of them above 10,000 ft. More spots holds as many of
-the rest as its high rounds allow (149 with 12 high on 2026-11-29) and stays
+the rest as its high rounds allow (174 with 16 high on 2026-11-29) and stays
 hidden until it reaches 400 (`moreReady`, written by the builder). To grow
 it:
 

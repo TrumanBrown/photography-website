@@ -4039,18 +4039,6 @@
       "kind": "summit"
     },
     {
-      "id": "piquillacta",
-      "name": "Piquillacta",
-      "region": "Cusco Department, Peru",
-      "state": "Cusco Department",
-      "country": "Peru",
-      "lat": -13.61667,
-      "lon": -71.71472,
-      "place": "Q2665757",
-      "peak": "Q18345719",
-      "kind": "site"
-    },
-    {
       "id": "arequipa",
       "name": "Arequipa",
       "region": "Arequipa Department, Peru",
@@ -4238,18 +4226,6 @@
       "lon": 121.109,
       "place": "Q4843216",
       "peak": "Q5209875",
-      "kind": "summit"
-    },
-    {
-      "id": "hehuanshan",
-      "name": "Hehuanshan",
-      "region": "Nantou County, Taiwan",
-      "state": "Nantou County",
-      "country": "Taiwan",
-      "lat": 24.18139,
-      "lon": 121.28139,
-      "place": "Q714379",
-      "peak": "Q10942220",
       "kind": "summit"
     },
     {
@@ -9269,18 +9245,6 @@
       "kind": "summit"
     },
     {
-      "id": "little-tahoma-peak",
-      "name": "Little Tahoma Peak",
-      "region": "Mount Rainier National Park, Washington",
-      "state": "Washington",
-      "country": "United States",
-      "lat": 46.8496,
-      "lon": -121.712,
-      "place": "Q1367080",
-      "peak": "Q194057",
-      "kind": "summit"
-    },
-    {
       "id": "dege-peak",
       "name": "Dege Peak",
       "region": "Mount Rainier Wilderness, Washington",
@@ -11702,18 +11666,6 @@
       "kind": "town"
     },
     {
-      "id": "bald-mountain",
-      "name": "Bald Mountain",
-      "region": "Wasatch–Cache National Forest, Utah",
-      "state": "Utah",
-      "country": "United States",
-      "lat": 40.6988,
-      "lon": -110.902,
-      "place": "Q804733",
-      "peak": "Q5686360",
-      "kind": "summit"
-    },
-    {
       "id": "prescott-valley",
       "name": "Prescott Valley",
       "region": "Arizona",
@@ -12922,18 +12874,6 @@
       "kind": "town"
     },
     {
-      "id": "specimen-mountain",
-      "name": "Specimen Mountain",
-      "region": "Rocky Mountain National Park, Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 40.4447,
-      "lon": -105.809,
-      "place": "Q14685105",
-      "peak": "Q5430083",
-      "kind": "summit"
-    },
-    {
       "id": "mount-ida",
       "name": "Mount Ida",
       "region": "Colorado",
@@ -13662,18 +13602,6 @@
       "place": "Q1740357",
       "peak": "Q740336",
       "kind": "town"
-    },
-    {
-      "id": "mount-audubon",
-      "name": "Mount Audubon",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 40.0989,
-      "lon": -105.616,
-      "place": "Q14684973",
-      "peak": "Q1317383",
-      "kind": "summit"
     },
     {
       "id": "ward",
@@ -15296,18 +15224,6 @@
       "kind": "summit"
     },
     {
-      "id": "mount-silliman",
-      "name": "Mount Silliman",
-      "region": "Sequoia-Kings Canyon Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 36.64328,
-      "lon": -118.69649,
-      "place": "Q22078023",
-      "peak": "Q6921611",
-      "kind": "summit"
-    },
-    {
       "id": "mount-harwood",
       "name": "Mount Harwood",
       "region": "California",
@@ -16872,6 +16788,102 @@
       "place": "Q8557526",
       "peak": "Q2122147",
       "kind": "pass"
+    },
+    {
+      "id": "fall-river-pass",
+      "name": "Fall River Pass",
+      "region": "Rocky Mountain National Park, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.44054,
+      "lon": -105.75473,
+      "place": "Q5432083",
+      "peak": "Q1317383",
+      "kind": "pass"
+    },
+    {
+      "id": "milner-pass",
+      "name": "Milner Pass",
+      "region": "Rocky Mountain National Park, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.4197,
+      "lon": -105.811,
+      "place": "Q6860217",
+      "peak": "Q1317383",
+      "kind": "pass"
+    },
+    {
+      "id": "choquepuquio",
+      "name": "Choquepuquio",
+      "region": "Cusco Department, Peru",
+      "state": "Cusco Department",
+      "country": "Peru",
+      "lat": -13.61944,
+      "lon": -71.72222,
+      "place": "Q5103701",
+      "peak": "Q18345719",
+      "kind": "site"
+    },
+    {
+      "id": "wuling-mountain-pass",
+      "name": "Wuling Pass",
+      "region": "Nantou County, Taiwan",
+      "state": "Nantou County",
+      "country": "Taiwan",
+      "lat": 24.13722,
+      "lon": 121.27581,
+      "place": "Q11124165",
+      "peak": "Q10942220",
+      "kind": "pass"
+    },
+    {
+      "id": "pawnee-pass-indian-peaks",
+      "name": "Pawnee Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.0758,
+      "lon": -105.635,
+      "place": "Q14685048",
+      "peak": "Q1317383",
+      "kind": "pass"
+    },
+    {
+      "id": "silliman-pass",
+      "name": "Silliman Pass",
+      "region": "Kings Canyon National Park, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.6625,
+      "lon": -118.70667,
+      "place": "Q22078057",
+      "peak": "Q49050081",
+      "kind": "pass"
+    },
+    {
+      "id": "camp-muir",
+      "name": "Camp Muir",
+      "region": "Mount Rainier National Park, Washington",
+      "state": "Washington",
+      "country": "United States",
+      "lat": 46.83553,
+      "lon": -121.73291,
+      "place": "Q1029885",
+      "peak": "Q194057",
+      "kind": "site"
+    },
+    {
+      "id": "mirror-lake-utah",
+      "name": "Mirror Lake",
+      "region": "Utah",
+      "state": "Utah",
+      "country": "United States",
+      "lat": 40.70459,
+      "lon": -110.88819,
+      "place": "Q6874581",
+      "peak": "Q49053470",
+      "kind": "lake"
     }
   ]
 }

@@ -690,7 +690,8 @@
     "439223757": "Dusky rattlesnake: a name in the bottom-right corner",
     "423231260": "Transvolcanic alligator lizard: half hidden behind grass",
     "603807519": "Gray-crested tit: dark and backlit",
-    "603807488": "Gray-crested tit: hidden among leaves against the sky"
+    "603807488": "Gray-crested tit: hidden among leaves against the sky",
+    "300668056": "American three-toed woodpecker: dim and blurred behind branches"
   },
   "checked": {
     "171346610": "2026-11-28, launch set",
@@ -1977,7 +1978,10 @@
     "348289700": "2026-11-29, ten a day (local copy)",
     "44388438": "2026-11-29, ten a day (local copy)",
     "564006": "2026-11-29, ten a day (local copy)",
-    "423232264": "2026-11-29, ten a day (local copy)"
+    "423232264": "2026-11-29, ten a day (local copy)",
+    "139148782": "2026-11-29, ten a day (local copy)",
+    "432036": "2026-11-29, ten a day (local copy)",
+    "390162074": "2026-11-29, ten a day (local copy)"
   },
   "skipTaxa": [121026, 144831, 148030]
 }
