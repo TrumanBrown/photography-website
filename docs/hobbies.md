@@ -956,7 +956,12 @@ in the page's words or the data's, and the two files' weight.
 each pool (never in the middle, so nobody's today moves) and checks everything again. New
 species bring new photos: `npm run build:out-of-place -- --photos` lists the ones still to be
 checked, and the build won't write until each is in `out-of-place-photos.json` as checked or
-skipped. New places go in `scripts/out-of-place-candidates.mjs`, then `node
+skipped. When Narrow nature adds daily lists, a place Out of place uses can become one of
+them, and the test that keeps the two apart fails. `npm run build:out-of-place -- --repair
+--check` sends each stowaway that calls such a place home to its next-best home, deals a hand
+played at one again in the same slot under the same rules, and leaves every other hand as it
+was (2026-11-29: 42 re-homed, 21 dealt again). It stops rather than touch the first fourteen
+days. New places go in `scripts/out-of-place-candidates.mjs`, then `node
 scripts/resolve-out-of-place-places.mjs`. Then run `npx vitest run
 src/lib/hobbies/out-of-place.test.ts`.
 

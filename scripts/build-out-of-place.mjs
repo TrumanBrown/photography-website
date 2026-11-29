@@ -7,6 +7,10 @@
  *                                              check every hand, write
  *   npm run build:out-of-place -- --days=120 --more=400
  *   npm run build:out-of-place -- --check      check and write, add nothing
+ *   npm run build:out-of-place -- --repair --check
+ *                                              re-home or re-deal hands that
+ *                                              use a new Narrow nature daily
+ *                                              place, then check and write
  *   npm run build:out-of-place -- --photos     list the photos still to be
  *                                              checked by eye (see below)
  *
@@ -1504,6 +1508,147 @@ function noteDailyStows() {
       DAILY_STOW.get(h.s).push(at);
     }
   }
+}
+
+/**
+ * Narrow nature's daily lists grow, and a place Out of place already uses can
+ * become one of them (ten more lists on 2026-11-29 took six). `--repair`
+ * moves a stowaway that calls such a place home to its next-best home, and
+ * deals a hand played at one again in its own slot, under the same rules, so
+ * the rest of the plan stays as it was. The first fourteen days, picked by
+ * hand, are never touched: the build stops instead.
+ */
+const repaired = { rehomed: 0, redealt: 0 };
+
+/** Usage as `tally` has it, but for dealing slot `i` in the middle of a pool. */
+function tallyAround(sets, i) {
+  const t = tally(sets);
+  t.stowLast = new Map();
+  for (const k of [i - 1, i + 1])
+    for (const h of sets[k] ?? []) t.stowLast.set(h.s, i - 1);
+  t.localLast = new Map();
+  sets.forEach((set, k) => {
+    if (Math.abs(k - i) > LOCAL_GAP) return;
+    for (const h of set) for (const id of h.l) t.localLast.set(id, i);
+  });
+  return t;
+}
+
+async function dealSlot(pool, sets, i, j, was) {
+  const set = sets[i];
+  const others = set.filter((_, k) => k !== j);
+  const t = tallyAround(
+    sets.map((s, k) => (k === i ? others : s)),
+    i,
+  );
+  const inSet = new Set(others.flatMap((h) => h.o));
+  for (const k of [i - 1, i + 1])
+    for (const h of sets[k] ?? []) if (pool === "daily") inSet.add(h.s);
+  const placesInSet = others.map((h) => PLACES.get(h.p));
+  const usesOf = (pid) =>
+    sets.flatMap((s, k) => (s.some((h) => h.p === pid) ? [k] : []));
+  const free = (p) =>
+    p.pool === pool &&
+    usesOf(p.id).length < PLACE_USES[pool] &&
+    usesOf(p.id).every((k) => Math.abs(k - i) > PLACE_GAP[pool]) &&
+    !others.some((h) => h.h === p.id) &&
+    !placesInSet.some((q) => q.id === p.id || km(q.at, p.at) < SET_SPREAD_KM);
+  const cont = PLACES.get(was.p)?.continent;
+  const options = [...PLACES.values()]
+    .filter(free)
+    .sort(
+      (a, b) =>
+        (a.continent === cont ? 0 : 1) - (b.continent === cont ? 0 : 1) ||
+        usesOf(a.id).length - usesOf(b.id).length ||
+        hash(a.id, i) - hash(b.id, i),
+    );
+  if (!options.length)
+    console.log(`  ${pool} ${i + 1}.${j + 1}: no place free`);
+  for (const p of options) {
+    const avoid = new Set([
+      p.id,
+      ...placesInSet.map((q) => q.id),
+      ...NN_DAILY_IDS,
+    ]);
+    for (const m of [...p.surveyed].sort((a, b) => a - b)) {
+      if (!(await reachable(p))) break;
+      const hand = await dealHand(
+        pool,
+        p,
+        m,
+        t,
+        i,
+        inSet,
+        avoid,
+        new Set(others.map((x) => x.h)),
+      );
+      if (!hand) continue;
+      // A daily stowaway can't be a More stowaway within CROSS_KM, either way.
+      if (
+        pool === "daily" &&
+        plan.more
+          .flat()
+          .some(
+            (x) =>
+              x.s === hand.s &&
+              PLACES.has(x.p) &&
+              km(PLACES.get(x.p).at, p.at) < CROSS_KM,
+          )
+      )
+        continue;
+      return {
+        ...hand,
+        o: shuffle(
+          [...hand.l, hand.s],
+          (i * PER_DAY + j) * 7919 + (pool === "more" ? 31 : 17),
+        ),
+      };
+    }
+  }
+  return null;
+}
+
+if (flag("repair")) {
+  for (const pool of ["daily", "more"]) {
+    if (pool === "more") noteDailyStows();
+    const sets = plan[pool];
+    for (const [i, set] of sets.entries()) {
+      for (const [j, h] of set.entries()) {
+        const redeal = NN_DAILY_IDS.has(h.p);
+        if (!redeal && !NN_DAILY_IDS.has(h.h)) continue;
+        if (pool === "daily" && i < 14)
+          throw new Error(`daily ${i + 1}.${j + 1} was picked by hand`);
+        if (!redeal) {
+          const ps = new Set(set.map((x) => x.p));
+          const taken = new Set(set.filter((x) => x !== h).map((x) => x.h));
+          let homes = homesOf(h.s, new Set([...ps, ...NN_DAILY_IDS]));
+          if (homes.length && taken.has(homes[0].pid)) {
+            const alt = homes.find(
+              (x) => !taken.has(x.pid) && x.n * 2 >= homes[0].n,
+            );
+            if (alt) homes = [alt];
+          }
+          if (homes.length && PLACES.has(homes[0].pid)) {
+            h.h = homes[0].pid;
+            h.hm = homes[0].m;
+            repaired.rehomed++;
+            continue;
+          }
+        }
+        const hand = await dealSlot(pool, sets, i, j, h);
+        if (!hand) throw new Error(`${pool} ${i + 1}.${j + 1}: no hand fits`);
+        set[j] = hand;
+        repaired.redealt++;
+        console.log(
+          `  ${pool} ${i + 1}.${j + 1}: ${PLACES.get(hand.p).name}, was ${h.p}`,
+        );
+      }
+    }
+  }
+  writeFileSync(PLAN_FILE, `${JSON.stringify(plan)}\n`);
+  console.log(
+    `Repaired: ${repaired.rehomed} hands re-homed, ${repaired.redealt} dealt again`,
+  );
 }
 
 if (!CHECK_ONLY && !PHOTO_LIST) {
