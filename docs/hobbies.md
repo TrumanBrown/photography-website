@@ -922,7 +922,9 @@ sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
 - **Photos.** One per species, the same wherever it shows, and a hand only deals species whose
   photo has been checked by eye: Narrow nature's, or one listed as checked in
   `out-of-place-photos.json`. A Narrow nature photo in that file's skip list is replaced too:
-  a second audit (2026-11-28) found 20 of them with a name, a date stamp or a hand on them.
+  a second audit (2026-11-28) found 20 of them with a name, a date stamp or a hand on them,
+  and a look at every photo both pools deal, whole and with its top and bottom fifths near full
+  size, found 22 more (faint signatures in corners, a hand, an aquarium, a specimen on white).
   Any other is the species' iNaturalist default photo or one of its other taxon photos, from
   the open-data bucket under CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA (never ND, never all
   rights reserved). When none of those will do, a photo picked by hand from the species'
