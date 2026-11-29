@@ -187,10 +187,14 @@ const ftypeOf = (code) =>
 // ArcGIS answers in the case the fields were asked in, or its own.
 const attr = (a, k) => a[k.toUpperCase()] ?? a[k.toLowerCase()];
 
-/** The NHD high-resolution GNIS name of the lake under a point, if any. */
-async function hrLake(c) {
+/**
+ * The NHD high-resolution GNIS name of the lake under a point, if any, or
+ * within `m` metres of it (a narrow lake the 1:100,000 route runs beside).
+ */
+async function hrLake(c, m = 0) {
+  const near = m ? `&distance=${m}&units=esriSRUnit_Meter` : "";
   const res = await get(
-    `${NHD_HR}/12/query?geometry=${c[0]},${c[1]}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=gnis_name,gnis_id,ftype,areasqkm&returnGeometry=false&f=json`,
+    `${NHD_HR}/12/query?geometry=${c[0]},${c[1]}&geometryType=esriGeometryPoint&inSR=4326${near}&spatialRel=esriSpatialRelIntersects&outFields=gnis_name,gnis_id,ftype,areasqkm&returnGeometry=false&f=json`,
   );
   const f = (res.features || [])
     .map((x) => x.attributes)
@@ -1249,6 +1253,35 @@ async function buildRound(round, log, ctx) {
         return { name: own, id: Number(n.l.a.gnis_id) || null, river: true };
       return null;
     });
+    // A gap of a kilometre or more between two lakes, on a stream with
+    // its own name and no lake within 100 m, is that stream (the
+    // Housatonic from Shepaug Dam down to Lake Zoar).
+    for (let i = 0; i <= lastLake; i++) {
+      if (tag[i]) continue;
+      let j = i;
+      while (j + 1 <= lastLake && !tag[j + 1]) j++;
+      const gap = r.items.slice(i, j + 1);
+      const own = gap.map((n) => (n.l.a.gnis_name || "").trim()).find(Boolean);
+      const len = gap.reduce((t, n) => t + (Number(n.l.a.lengthkm) || 0), 0);
+      let river = !!own && i > 0 && len >= 1;
+      for (const n of river ? gap : []) {
+        const c = n.l.coords;
+        if (isLk(await hrLake(c[c.length >> 1], 100))) {
+          river = false;
+          break;
+        }
+      }
+      if (river) {
+        const g = gap.find((n) => (n.l.a.gnis_name || "").trim() === own);
+        for (let k = i; k <= j; k++)
+          tag[k] = {
+            name: own,
+            id: Number(g.l.a.gnis_id) || null,
+            river: true,
+          };
+        hit("A lake row ends at its own outlet, a row for each lake", round);
+      }
+    }
     for (let i = 0; i <= lastLake; i++)
       if (!tag[i]) {
         const k = tag.slice(0, i).findLastIndex(Boolean);
@@ -1291,39 +1324,85 @@ async function buildRound(round, log, ctx) {
     if (names.length > 1)
       hit("A lake row ends at its own outlet, a row for each lake", round);
   }
-  // A stream row NHD high resolution draws inside the lake beside it is that
-  // lake's arm (Summit Creek's last stretch in Crescent Lake, the American
-  // River from Folsom Dam into Lake Natoma). Flowline by flowline from the
-  // lake's side, and never the first water, the creek the drop runs down to
-  // its lake.
+  // Where a lake starts and ends comes from NHD high resolution's outline,
+  // not NHDPlus's marks, which miss parts of some lakes (the Pit River arm
+  // of Shasta Lake, upper Tenkiller Ferry Lake). Flowline by flowline, by
+  // the lake at each one's middle.
   {
     const lakeLike = (nm) => /^Lake\b|\b(Lake|Reservoir|Pond)$/.test(nm ?? "");
-    const runs = runsOf();
-    for (let i = 1; i < runs.length; i++) {
-      const r = runs[i];
-      if (!r.name || lakeLike(r.name) || r.len >= 5) continue;
-      if (!runs.slice(0, i).some((x) => x.name)) continue;
-      for (const [lake, items] of [
-        [runs[i + 1], [...r.items].reverse()],
-        [runs[i - 1], r.items],
-      ]) {
-        if (!lake?.name || !lakeLike(lake.name)) continue;
-        for (const n of items) {
-          if (n.name !== r.name) break;
-          const h = await hrLake(n.l.coords[Math.floor(n.l.coords.length / 2)]);
-          if (h?.name !== lake.name) break;
+    const isLk = (h) => h && /LakePond|Reservoir/.test(h.ftype);
+    const bare = (x) =>
+      (x ?? "")
+        .toLowerCase()
+        .replace(/\s+\d+$/, "")
+        .replace(/[^a-z]/g, "");
+    const lakeAt = async (n) => {
+      const c = n.l.coords;
+      return hrLake(c[c.length >> 1]);
+    };
+    const same = (h, lake) =>
+      isLk(h) &&
+      ((h.id && h.id === lake.id) || bare(h.name) === bare(lake.name));
+    // A drop more than half a mile out in its own lake starts with that
+    // lake, in GNIS's spelling (Lake Talquin, Lake Entiat, Leesville Lake).
+    const spot =
+      round.spot?.kind === "lake" && round.spot.gnis
+        ? { id: round.spot.gnis, name: ctx?.gnis?.get(round.spot.gnis)?.name }
+        : null;
+    if (spot?.name) {
+      const mine = [];
+      for (const n of named) {
+        if (!same(await lakeAt(n), spot)) break;
+        mine.push(n);
+      }
+      const len = mine.reduce((t, n) => t + (Number(n.l.a.lengthkm) || 0), 0);
+      if (len >= 1 && mine.some((n) => n.name !== spot.name)) {
+        for (const n of mine) {
+          n.name = spot.name;
+          n.id = spot.id;
+          n.from = `${n.from}; the spot's own lake (NHD high resolution)`;
+        }
+        hit("A drop out in its own lake starts with that lake", round);
+        log.push(
+          `  the first ${len.toFixed(1)} km are ${spot.name}, the spot's own lake`,
+        );
+      }
+    }
+    // Each lake row then grows up and down the route as far as NHD high
+    // resolution has that lake, over the river's name (Shasta Lake up the
+    // Pit River arm, Tenkiller Ferry Lake down to its dam, the American
+    // River from Folsom Dam into Lake Natoma). It never takes the first
+    // water's first flowline, the creek the drop starts down.
+    const first = named.find((n) => n.name);
+    for (const r of runsOf()) {
+      if (!r.name || !lakeLike(r.name)) continue;
+      const lake = { name: r.name, id: r.id };
+      const at = named.indexOf(r.items[0]);
+      const to = named.indexOf(r.items.at(-1));
+      let grew = 0;
+      for (const [from, step] of [
+        [at - 1, -1],
+        [to + 1, 1],
+      ])
+        for (let k = from; k >= 0 && k < named.length; k += step) {
+          const n = named[k];
+          if (n === first || n.name === r.name) break;
+          if (lakeLike(n.name)) break;
+          if (!same(await lakeAt(n), lake)) break;
           n.name = lake.name;
           n.id = lake.id;
           n.from = `${n.from}; NHD high resolution's ${lake.name} there`;
+          grew += Number(n.l.a.lengthkm) || 0;
         }
-      }
-      const left = r.items.filter((n) => n.name === r.name).length;
-      if (left < r.items.length)
-        hit("A stream row inside the lake beside it is the lake", round);
-      if (left < r.items.length)
-        log.push(
-          `  ${r.name} at ${r.from.toFixed(1)} km: ${r.items.length - left} of ${r.items.length} flowlines in the lake beside it`,
+      if (grew > 0) {
+        hit(
+          "A lake row runs as far as NHD high resolution has the lake",
+          round,
         );
+        log.push(
+          `  ${r.name} grew ${grew.toFixed(1)} km to NHD high resolution's outline`,
+        );
+      }
     }
   }
   // Below the Head of Passes the Mississippi splits into its passes; NHDPlus
@@ -3121,25 +3200,25 @@ function writeThird(L, built) {
   const setOf = new Map(built.map((x) => [x.round.id, x.set]));
   const what = {
     "A lake row ends at its own outlet, a row for each lake":
-      "Lower Richardson Lake no longer runs over Mooselookmeguntic and Upper Richardson, Truman Reservoir over Lake of the Ozarks, Squantz Pond over Lake Candlewood or Lake Lillinonah over Lake Zoar. The next lake gets its own row",
+      "Lower Richardson Lake no longer runs over Mooselookmeguntic and Upper Richardson, Truman Reservoir over Lake of the Ozarks, Squantz Pond over Lake Candlewood or Lake Lillinonah over Lake Zoar. The next lake gets its own row, and a river of a kilometre or more between two lakes gets its own (the Housatonic from Shepaug Dam to Lake Zoar)",
     "A river comes back on the card below a lake on it":
       "Schoharie Creek below Schoharie Reservoir, the Wanaque River below Wanaque Reservoir. Before, the river was left off below the lake",
     "A drowned stream's name in a lake is the lake":
       "Takes off a stream's row that is really a drowned channel the drop meets inside a lake: Scott Camp Creek in Lake Siskiyou, the South River's last 2 miles in Jackson Lake",
-    "A stream row inside the lake beside it is the lake":
-      "Takes off the American River from Folsom Dam into Lake Natoma, and the end of Summit Creek in Crescent Lake. The American River now shows once, below Lake Natoma",
+    "A lake row runs as far as NHD high resolution has the lake":
+      "Where a lake starts and ends comes from NHD high resolution's outline at each flowline, not NHDPlus's marks, which miss parts of some lakes (the fourth audit). Shasta Lake now starts about 20 miles further up the Pit River arm, Tenkiller Ferry Lake runs to its dam, and the American River from Folsom Dam into Lake Natoma is the lake, so the river shows once, below it",
     "A stream that ends out in a reservoir ends where it enters":
       "Adds the reservoir the stream flows into: Folsom Lake on Pyramid Peak's card, Shasta Lake below the Pit River, Umbagog Lake below the Rapid River, Leesville Lake, Prineville Reservoir, Rollins Reservoir",
     "A drop out in its own lake starts with that lake":
-      "A drop more than half a mile out in a reservoir starts with the reservoir, not the river's name through it: Shasta Lake instead of the Pit River, Lake Austin instead of the Colorado",
+      "A drop more than half a mile out in its own lake, by NHD high resolution's outline, starts with that lake, not the river's name through it: Shasta Lake instead of the Pit River, Lake Austin instead of the Colorado, Lake Talquin, Lake Entiat and Leesville Lake",
     "A reservoir a card note names is on the card":
       "Adds Schoharie Reservoir to Hunter Mountain's card, and Schoharie and Rondout Reservoirs to their own",
   };
   const near = built.filter((x) => Math.abs(x.rec.heightFt) < 50);
-  L("## The third audit's rules");
+  L("## The third and fourth audits' rules");
   L();
   L(
-    `The third audit's findings are rules for every round too. None of them leaves a round out: all ${built.filter((x) => x.set === "daily").length} days and ${built.filter((x) => x.set === "more").length} More drops pass under them, each day where it was. What each rule changed, in rounds:`,
+    `The third and fourth audits' findings are rules for every round too. None of them leaves a round out: all ${built.filter((x) => x.set === "daily").length} days and ${built.filter((x) => x.set === "more").length} More drops pass under them, each day where it was. What each rule changed, in rounds:`,
   );
   L();
   L("| Rule | Days | More drops | What it changed |");
@@ -3158,8 +3237,22 @@ function writeThird(L, built) {
   );
   L();
   L(
-    "The audit's NHD high resolution scan timed out on about 90 points. It was run again on every lake row and every stream row under 3 miles between two others (477 rows), through the builder's cached fetch with retries and one request at a time per host: none failed. Under the lake rows the names agree, apart from Vandalia Lake (NHD high resolution says Vandalia Municipal Reservoir, GNIS and Wikipedia Vandalia Lake) and Elk Peak's Redfish Lake Creek, which runs through Redfish Lake with no row for it. Of the 31 stream rows whose middle has only another name within 200 ft, nearly all are short rows at a confluence, where the creek's name is at the row's start and the bigger river's at its end (Dixie Creek, Spring River, The Cutoff, Wills Creek). Still open: Lassen Peak's Deer Creek past its mouth (audit 2), South Fork Rock Creek on Marys Peak, which NHD high resolution calls Rock Creek, the last mile of Summit Creek in Crescent Lake, and first creeks whose last stretch is a lake's drowned arm (Mount Shasta's Cold Creek, Scottsboro's Roseberry Creek).",
+    "The third audit's NHD high resolution scan timed out on about 90 points. It was run again on every lake row and every stream row under 3 miles between two others (477 rows), through the builder's cached fetch with retries and one request at a time per host: none failed. Of the 31 stream rows whose middle has only another name within 200 ft, nearly all are short rows at a confluence, where the creek's name is at the row's start and the bigger river's at its end (Dixie Creek, Spring River, The Cutoff, Wills Creek). The fourth audit checked the rest by hand and found them right: Lassen Peak's half-mile Deer Creek, South Fork Rock Creek on Marys Peak, Summit Creek into Crescent Lake, and the creeks whose last few hundred feet are inside a lake (Mount Shasta's Cold Creek, Scottsboro's Roseberry Creek).",
   );
+  L();
+  L("Still open after the fourth audit, none of them a wrong answer:");
+  L();
+  for (const x of [
+    "Lake rows that run a mile or two past where NHD high resolution ends the lake, into the next one: Lake Austin to 8 mi (Tom Miller Dam is at 6.4), Upper Richardson Lake, North Twin Lake. The outline only grows a lake row, it doesn't trim one.",
+    "Reservoirs a river runs through with no row of their own, so cards differ: Shasta Lake on the Sacramento cards (Castle Lake, Mount Shasta, Lake Siskiyou), Lake Lillinonah and Lake Zoar on Pond Mountain, Dexter Reservoir under Lookout Point, Monksville Reservoir, Aziscohos Lake on Parmachenee, Big Cliff, Rocky Gorge, Pond in the River and Redfish Lake.",
+    "Names a player may know differently: Lake Candlewood is GNIS's name, but the gauges, Wikipedia and Connecticut say Candlewood Lake. Vandalia Lake is Vandalia Municipal Reservoir in NHD high resolution.",
+    "The Whitewater note opens with the upper canyon, which the valley drops (Palm Springs, Cathedral City, Palm Desert) never see.",
+    "Goshen and Mona Reservoirs: NHD high resolution calls the route above Utah Lake Currant Creek to about 4.9 mi and Pinyon Creek only for the last half mile.",
+    "El Capitan Lake and Lake Hodges are drinking-water reservoirs held below their spillways, with no note.",
+    "Tidal Basin reads -1 ft (3DEP -0.9 ft) for water at about sea level.",
+    "Two lake spots only just count as out in their lake: Peace Valley Reservoir (about 0.75 mi) and Lake Siskiyou (0.5 mi).",
+  ])
+    L(`- ${x}`);
   L();
 }
 
@@ -3405,6 +3498,9 @@ function writeReport(built) {
   );
   L(
     '- A third independent audit drew another 143 (seed 4417, every note, every pass, and its own scans of every lake row against NHD high resolution) and found 13 to fix: lake names run over the next lake by the rule that a lake keeps its name to its outlet, the American River left off below Lake Natoma because a water could only be listed once, a drowned creek mouth in Lake Siskiyou, the Whitewater River\'s rare floods with no note, and Hunter Mountain\'s card leaving out the reservoir its note names. Each became a rule. The search for diversions missed the Whitewater because it looked for words like dry and diverted, not "rare floods"; it now also looks for rare floods, intermittent water and "may reach", and every closed basin\'s last river was read again.',
+  );
+  L(
+    "- A fourth independent audit checked the 103 changed rounds, walked every lake spot's route against NHD high resolution's outline, and tested all 590 drops for one inside a lake its card doesn't start with. It found 10 to fix, from one cause: the lake rules trusted NHDPlus's marks for which flowlines are in a lake, and those miss parts of some lakes (the Pit River arm of Shasta Lake, upper Tenkiller Ferry Lake, five reservoir spots). Lakes now start and end by NHD high resolution's outline.",
   );
   L(
     "- Every failure reason in the build log, to find checks that were too strict (a gauge at a confluence filed on the river below it, a reservoir's gauge at its dam, GNIS renumbering a river, GNIS's own name for the Atchafalaya's lower course) or too loose (a GNIS Civil feature like \"City of Seattle\" for a town, a historical lake).",

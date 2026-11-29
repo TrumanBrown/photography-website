@@ -1949,15 +1949,20 @@ this one.
   water (Santa Ysabel Creek for the first 4 miles of the San Dieguito River). A delta slough at
   the very end counts as its river (the Skagit's Freshwater Slough). A name GNIS has restored in a
   Native language goes beside the one on the maps and gauges: "General Creek (dukMéʔem wáťa)".
-- Lakes follow the third audit's rules (2026-11-29). A lake row ends at its own outlet, by NHD
-  high resolution's lake at the middle of each flowline, so a chain of lakes gets a row each
-  (Mooselookmeguntic, Upper and Lower Richardson Lakes, then Umbagog). A stream that ends out in
+- Lakes follow the third and fourth audits' rules (2026-11-29). Where a lake starts and ends
+  comes from NHD high resolution's outline, by the lake at the middle of each flowline, not from
+  NHDPlus's marks, which miss parts of some lakes: a lake row grows up and down the route as far
+  as the outline has that lake (Shasta Lake up the Pit River arm, Tenkiller Ferry Lake to its
+  dam). A lake row ends at its own outlet, so a chain of lakes gets a row each (Mooselookmeguntic,
+  Upper and Lower Richardson Lakes, then Umbagog), and a named river of a kilometre or more
+  between two lakes gets its own (the Housatonic from Shepaug Dam to Lake Zoar). A stream that ends out in
   a reservoir ends where it enters it, if NHD high resolution has the reservoir there too (the
   South Fork American into Folsom Lake, the Pit River into Shasta Lake). A stream row the drop
   meets inside a lake, or one NHD high resolution draws inside the lake beside it, is the lake
   (Scott Camp Creek in Lake Siskiyou, the American River from Folsom Dam into Lake Natoma), but
-  never the card's first water. A drop more than half a mile out in its own lake starts with that
-  lake, in GNIS's spelling (Shasta Lake, not the Pit River's drowned channel). A river comes back
+  never the card's first water. A drop more than half a mile out in its own lake, by the same
+  outline, starts with that lake, in GNIS's spelling (Shasta Lake, not the Pit River's drowned
+  channel; Lake Talquin, not the Ochlockonee). A river comes back
   on the card below a lake on it (Schoharie Creek below Schoharie Reservoir), and a reservoir a
   card note names is on the card. The build log says each time a rule moved a name, and
   [docs/downstream-data.md](downstream-data.md) counts the rounds each rule changed.
