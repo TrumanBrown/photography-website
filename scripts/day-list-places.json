@@ -337,18 +337,6 @@
       "region": "Castile and León, Spain"
     },
     {
-      "id": 68688,
-      "month": 11,
-      "label": "Brownsberg",
-      "region": "Suriname"
-    },
-    {
-      "id": 65580,
-      "month": 12,
-      "label": "Pilanesberg National Park",
-      "region": "South Africa"
-    },
-    {
       "id": 127291,
       "month": 7,
       "label": "Cusuco National Park",
@@ -2029,6 +2017,18 @@
       "month": 6,
       "label": "Shennongjia",
       "region": "Hubei, China"
+    },
+    {
+      "id": 68688,
+      "month": 11,
+      "label": "Brownsberg",
+      "region": "Suriname"
+    },
+    {
+      "id": 65580,
+      "month": 12,
+      "label": "Pilanesberg National Park",
+      "region": "South Africa"
     }
   ]
 }

@@ -97,10 +97,20 @@
       "name": "White-fronted Bee-eater",
       "fact": "Colonies average 200 birds, organized in clans where about half the non-breeders help relatives dig nests, incubate eggs and feed chicks."
     },
+    "2269": {
+      "name": "Lilac-breasted Roller",
+      "fact": "In the breeding season the male climbs as high as about 470 feet, then swoops and dives down with harsh, discordant cries.",
+      "wiki": "https://en.wikipedia.org/wiki/Coracias_caudatus"
+    },
     "2328": {
       "name": "Gray-headed Kingfisher",
       "fact": "It guards its nest hole in a steep riverbank by repeatedly dive-bombing foraging monitor lizards.",
       "wiki": "https://en.wikipedia.org/wiki/Grey-headed_kingfisher"
+    },
+    "2346": {
+      "name": "Brown-hooded Kingfisher",
+      "fact": "This kingfisher lives in woodland, scrubland, forest edges and suburban areas, and is about 9 inches long with a brown head.",
+      "wiki": "https://en.wikipedia.org/wiki/Halcyon_albiventris"
     },
     "2413": {
       "name": "Laughing Kookaburra",
@@ -124,6 +134,11 @@
       "fact": "The Ainu traditionally hear its call as a saying: 'turtle dove ploughs, grandmother draws water, wife cooks, little master eats'.",
       "wiki": "https://en.wikipedia.org/wiki/Oriental_turtle_dove"
     },
+    "2988": {
+      "name": "Red-eyed Dove",
+      "fact": "Common across sub-Saharan Africa, it has a dark mauve-pink to wine-red neck and breast below a pale bluish gray forehead.",
+      "wiki": "https://en.wikipedia.org/wiki/Streptopelia_semitorquata"
+    },
     "3033": {
       "name": "Stock Dove",
       "fact": "A hole-nester in old trees, it's also been found nesting in rabbit burrows, ruins, cliff cracks and nest boxes."
@@ -141,6 +156,11 @@
       "name": "White-winged Dove",
       "fact": "North America's only game bird that's also a migratory pollinator, it leans heavily on saguaro nectar and fruit where the cactus grows.",
       "wiki": "https://en.wikipedia.org/wiki/White-winged_dove"
+    },
+    "3544": {
+      "name": "Inca Dove",
+      "fact": "Its gray-brown feathers look like scales, and its wings make a quiet, distinctive rattle as it takes off.",
+      "wiki": "https://en.wikipedia.org/wiki/Columbina_inca"
     },
     "3652": {
       "name": "Namaqua Dove",
@@ -522,6 +542,11 @@
       "fact": "The Maasai name for it, ol-korrok, comes from the sound of its harsh karh-karh-karh call.",
       "wiki": "https://en.wikipedia.org/wiki/Pied_crow"
     },
+    "8070": {
+      "name": "Palau Flycatcher",
+      "fact": "Found only on Palau, it goes by many names, from mangrove flycatcher to rufous-faced flycatcher and Palau broadbill.",
+      "wiki": "https://en.wikipedia.org/wiki/Myiagra_erythrops"
+    },
     "8088": {
       "name": "Eurasian Jay",
       "fact": "Eurasian jays were the main planters of European oaks before commercial planting, with one bird able to spread over a thousand acorns a year."
@@ -736,6 +761,11 @@
     "12716": {
       "name": "Eurasian Blackbird",
       "fact": "Its name dates from when 'bird' meant a small bird and crows were 'fowl,' making it the only common black 'bird' in the British Isles."
+    },
+    "12720": {
+      "name": "Clay-colored Thrush",
+      "fact": "The national bird of Costa Rica, where it is known as the yigüirro, it is spreading fast in South Texas.",
+      "wiki": "https://en.wikipedia.org/wiki/Turdus_grayi"
     },
     "12727": {
       "name": "American Robin",
@@ -1045,6 +1075,11 @@
       "name": "Taiwan Common Toad",
       "fact": "In one study, toads from a temperate area could breed all year, but subtropical ones bred only in the cooler months, September to March."
     },
+    "21861": {
+      "name": "African Red Toad",
+      "fact": "Also called the split-skin toad, it lives in places from dry savanna and marshes to farmland, towns, canals and ditches.",
+      "wiki": "https://en.wikipedia.org/wiki/Schismaderma_carens"
+    },
     "22075": {
       "name": "Painted Trilling Frog",
       "fact": "When threatened, it sometimes rears up on all its legs and inflates its body to look bigger to predators."
@@ -1067,6 +1102,11 @@
       "fact": "Sensing food nearby, it often twitches a toe to lure the prey within easy reach of its tongue.",
       "wiki": "https://en.wikipedia.org/wiki/Pacific_tree_frog"
     },
+    "24390": {
+      "name": "Copan brook frog",
+      "fact": "Its species name refers to markings that resemble growths on crustose lichens, and females grow only about 1.5 inches long.",
+      "wiki": "https://en.wikipedia.org/wiki/Duellmanohyla_soralia"
+    },
     "24495": {
       "name": "European Fire-Bellied Toad",
       "fact": "When threatened it lifts its arms, sometimes flipping over, to flash its black-mottled red belly and warn predators it's toxic."
@@ -1085,6 +1125,11 @@
       "name": "Saltwater Crocodile",
       "fact": "Its broad body had early observers taking it for an alligator, which is why northern Australia's Alligator Rivers carry the wrong reptile's name.",
       "wiki": "https://en.wikipedia.org/wiki/Saltwater_crocodile"
+    },
+    "26074": {
+      "name": "Morelet's Crocodile",
+      "fact": "Found only on the Atlantic side of Mexico, Belize and Guatemala, this crocodile usually grows to about 10 feet long.",
+      "wiki": "https://en.wikipedia.org/wiki/Crocodylus_moreletii"
     },
     "26079": {
       "name": "Freshwater Crocodile",
@@ -1220,6 +1265,11 @@
       "fact": "Smaller ones can sprint about 33 to 66 feet across water without sinking, opening flaps on their hind feet for extra surface area.",
       "wiki": "https://en.wikipedia.org/wiki/Brown_basilisk"
     },
+    "33376": {
+      "name": "Flat-tailed House Gecko",
+      "fact": "Flaps of skin along its body, tail and thighs let this house gecko glide, much like the flying geckos.",
+      "wiki": "https://en.wikipedia.org/wiki/Hemidactylus_platyurus"
+    },
     "34033": {
       "name": "Ornate Day Gecko",
       "fact": "In 2014 five of these geckos were sent to space for a microgravity breeding test, and died after their heating system failed.",
@@ -1339,6 +1389,11 @@
       "fact": "The Trachylepis in its scientific name means 'rough-scaled', since most Trachylepis skinks have faint ridges on smooth-looking back scales.",
       "wiki": "https://en.wikipedia.org/wiki/Trachylepis"
     },
+    "38302": {
+      "name": "Emerald Tree Skink",
+      "fact": "Usually bright lime green with large black eyes rimmed in yellow, it grows to about 8.5 to 10 inches long.",
+      "wiki": "https://en.wikipedia.org/wiki/Lamprolepis_smaragdina"
+    },
     "38382": {
       "name": "Bojer's Skink",
       "fact": "Invasive Asian house shrews helped drive its decline, and the Mauritian Wildlife Foundation has since eradicated them from its habitat.",
@@ -1379,6 +1434,11 @@
       "name": "Pond Slider",
       "fact": "The 'slider' in its name comes from how basking groups scramble off logs and shoot back into the water when they sense danger.",
       "wiki": "https://en.wikipedia.org/wiki/Pond_slider"
+    },
+    "39783": {
+      "name": "Mesoamerican Slider",
+      "fact": "This turtle ranges from southeastern Mexico to northwestern Colombia, with three new subspecies described as recently as 2010.",
+      "wiki": "https://en.wikipedia.org/wiki/Trachemys_venusta"
     },
     "39814": {
       "name": "Common Box Turtle",
@@ -1425,6 +1485,11 @@
       "name": "American Black Bear",
       "fact": "In experiments, black bears learned to tell colors apart faster than chimpanzees and just as fast as domestic dogs.",
       "wiki": "https://en.wikipedia.org/wiki/American_black_bear"
+    },
+    "41655": {
+      "name": "Sun Bear",
+      "fact": "The smallest and most tree-dwelling of bears, it sunbathes or sleeps up to about 23 feet above the ground.",
+      "wiki": "https://en.wikipedia.org/wiki/Helarctos_malayanus"
     },
     "41663": {
       "name": "Common Raccoon",
@@ -1545,10 +1610,20 @@
       "fact": "When scared, it repeats a shrill whistle, and in the rainy season female herds band together, often around 50 strong, for safety.",
       "wiki": "https://en.wikipedia.org/wiki/Puku"
     },
+    "42328": {
+      "name": "Waterbuck",
+      "fact": "Only males grow the long horns, which curve back and then forward and can reach 39 inches.",
+      "wiki": "https://en.wikipedia.org/wiki/Kobus_ellipsiprymnus"
+    },
     "42329": {
       "name": "Lechwe",
       "fact": "Coated in a water-repellent substance, its legs let it run fast through the knee-deep water it uses for protection from predators.",
       "wiki": "https://en.wikipedia.org/wiki/Lechwe"
+    },
+    "42339": {
+      "name": "Greater Kudu",
+      "fact": "Its name, kudu, comes from the Khoikhoi language, and it is sparse across much of its wide range in eastern and southern Africa.",
+      "wiki": "https://en.wikipedia.org/wiki/Tragelaphus_strepsiceros"
     },
     "42342": {
       "name": "Nyala",
@@ -1664,6 +1739,11 @@
       "name": "Blue Monkey",
       "fact": "It often teams up with red-tailed monkeys for extra protection, and the two species even groom each other.",
       "wiki": "https://en.wikipedia.org/wiki/Blue_monkey"
+    },
+    "43494": {
+      "name": "Dusky Leaf Monkey",
+      "fact": "Also called the spectacled langur, it splits into smaller groups by day to forage for leaves and fruit in tropical forest.",
+      "wiki": "https://en.wikipedia.org/wiki/Trachypithecus_obscurus"
     },
     "43502": {
       "name": "Maroon Leaf Monkey",
@@ -1792,6 +1872,11 @@
       "name": "Convergent Lady Beetle",
       "fact": "In the western United States, it may spend up to nine months dormant in large groups in mountain valleys."
     },
+    "49001": {
+      "name": "Common Lancehead",
+      "fact": "Also known as the fer-de-lance, this highly venomous pit viper lives in the tropical lowlands of northern South America east of the Andes.",
+      "wiki": "https://en.wikipedia.org/wiki/Bothrops_atrox"
+    },
     "49133": {
       "name": "Red Admiral",
       "fact": "Unusually calm, it often lets people get very close and will even land on them to use as a perch."
@@ -1821,6 +1906,11 @@
     "49761": {
       "name": "White Peacock",
       "fact": "Males stake out a territory about 50 feet across that holds caterpillar food plants and aggressively defend it from other insects."
+    },
+    "49920": {
+      "name": "California Tortoiseshell",
+      "fact": "Its numbers explode in some years into massive swarms across the Sierra Nevada, and ravens commonly prey on them in those outbreak years.",
+      "wiki": "https://en.wikipedia.org/wiki/Nymphalis_californica"
     },
     "50238": {
       "name": "Carpet Python",
@@ -1968,6 +2058,11 @@
       "name": "Common Blue",
       "fact": "Females are usually brown, but colder temperatures while they develop make them bluer, and in Ireland and Scotland their upperwings can be mostly blue.",
       "wiki": "https://en.wikipedia.org/wiki/Common_blue"
+    },
+    "55653": {
+      "name": "Meadow Brown",
+      "fact": "Females carry a tawny patch the males lack, and the males are far more active, ranging widely while females fly less.",
+      "wiki": "https://en.wikipedia.org/wiki/Maniola_jurtina"
     },
     "55655": {
       "name": "Small Copper",
@@ -2208,6 +2303,11 @@
       "name": "China Rockfish",
       "fact": "Living up to 79 years, it rarely strays more than about 33 feet from its crevice, sometimes shared with a giant Pacific octopus."
     },
+    "69830": {
+      "name": "Papuan Spotted Jelly",
+      "fact": "It hosts photosynthetic algae in its tissues, and populations isolated in marine lakes in prehistory lost their ability to sting.",
+      "wiki": "https://en.wikipedia.org/wiki/Mastigias_papua"
+    },
     "69838": {
       "name": "Lion's Mane Jelly",
       "fact": "Detached tentacles can sting for up to 25 days, and in 2010 one broken-up jellyfish is thought to have stung about 150 beachgoers.",
@@ -2228,6 +2328,11 @@
     "70647": {
       "name": "Eastern Tree Frog",
       "fact": "Inside the Chernobyl exclusion zone, these tree frogs are much darker on the back, perhaps because the disaster's radiation favored dark skin."
+    },
+    "70958": {
+      "name": "Black-spotted Rock Skipper",
+      "fact": "",
+      "why": "It has no English Wikipedia article."
     },
     "71212": {
       "name": "Hermann's Tortoise",
@@ -2334,6 +2439,11 @@
       "fact": "Like the variable checkerspot, its caterpillars feed on plants such as snowberry, then go dormant over winter and pupate in spring.",
       "wiki": "https://en.wikipedia.org/wiki/Variable_checkerspot"
     },
+    "81744": {
+      "name": "Red Postman",
+      "fact": "When they mate, males pass females an anti-aphrodisiac, and the caterpillars feed on passion flower vines.",
+      "wiki": "https://en.wikipedia.org/wiki/Heliconius_erato"
+    },
     "82003": {
       "name": "Black Slug",
       "fact": "Native to Europe, it's invasive in Australia, Canada, Alaska and the Pacific Northwest, and it eats crops as well as rotting matter."
@@ -2377,6 +2487,11 @@
     "83958": {
       "name": "California Oak Moth",
       "fact": "Its black, yellow-striped caterpillars feed openly by day on oaks, possibly protected by the trees' own defensive chemistry."
+    },
+    "84459": {
+      "name": "Striped Forest Whiptail",
+      "fact": "It commonly nests communally, and a recent study found eggs incubated together took up less water and hatched larger young.",
+      "wiki": "https://en.wikipedia.org/wiki/Kentropyx_calcarata"
     },
     "84662": {
       "name": "Northern Azure",
@@ -2438,6 +2553,11 @@
     "101053": {
       "name": "Banded Killifish",
       "fact": "Females show thin, crisp black bars while males have fainter, closer-set silvery ones, so the bands tell the sexes apart."
+    },
+    "102814": {
+      "name": "Giraffe Seahorse",
+      "fact": "Males carry the eggs in a brood pouch and give birth to live young, and adults grow to only about 4 inches.",
+      "wiki": "https://en.wikipedia.org/wiki/Hippocampus_camelopardalis"
     },
     "104548": {
       "name": "Frosted Whiteface",
@@ -2505,6 +2625,11 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its family, its range on the Canary Islands and Madeira, its habitat types and a note that it may be a subspecies of the common darter."
     },
+    "114294": {
+      "name": "Speckled Rock Skink",
+      "fact": "It basks in the sun by day, hibernates in colder regions and gives birth to live young.",
+      "wiki": "https://en.wikipedia.org/wiki/Trachylepis_punctatissima"
+    },
     "114466": {
       "name": "Crimson Marsh Glider",
       "fact": "Males are crimson with a violet tinge and even have crimson wing veins, while females are olive and reddish brown.",
@@ -2531,6 +2656,16 @@
       "name": "Plateau Fence Lizard",
       "fact": "A long metallic blue patch runs along each side of its belly, with another on each side of its throat.",
       "wiki": "https://en.wikipedia.org/wiki/Plateau_fence_lizard"
+    },
+    "116380": {
+      "name": "Vestal",
+      "fact": "A pink or mahogany stripe crosses its cream wings diagonally, and it is found across Europe, Africa and Asia, and even in Chile and Argentina.",
+      "wiki": "https://en.wikipedia.org/wiki/Rhodometra_sacraria"
+    },
+    "116430": {
+      "name": "Ghost Anole",
+      "fact": "In the group this anole belongs to, female throat fans vary in color from region to region while males' stay the same.",
+      "wiki": "https://en.wikipedia.org/wiki/Anolis_lemurinus"
     },
     "116453": {
       "name": "Many-scaled Anole",
@@ -2579,6 +2714,11 @@
     "117370": {
       "name": "Small Wood-Nymph",
       "fact": "In western North America adults fly from June to August in a single generation, and the caterpillars eat grasses."
+    },
+    "117374": {
+      "name": "Juba Skipper",
+      "fact": "With two generations a year, adults fly from April to June and again from August to October, sipping nectar from flowers like rabbitbrush.",
+      "wiki": "https://en.wikipedia.org/wiki/Hesperia_juba"
     },
     "117650": {
       "name": "Blue Mussel",
@@ -2859,6 +2999,11 @@
       "name": "Pine Siskin",
       "fact": "Heavily streaked and drab, though about one bird in a hundred is a green morph that looks more like a Eurasian siskin."
     },
+    "145308": {
+      "name": "Lesser Goldfinch",
+      "fact": "The males' backs range from green in western North America to black from Texas south to northern South America.",
+      "wiki": "https://en.wikipedia.org/wiki/Spinus_psaltria"
+    },
     "145332": {
       "name": "Rufous-tailed Weaver",
       "fact": "Tanzania is the only country where it breeds, though wandering birds sometimes turn up in Kenya.",
@@ -2928,6 +3073,11 @@
       "fact": "Only active for a few months each year, adults head back underground to hibernate between late July and mid-August.",
       "wiki": "https://en.wikipedia.org/wiki/Uinta_ground_squirrel"
     },
+    "179995": {
+      "name": "Belding's Ground Squirrel",
+      "fact": "Also called pot gut, sage rat or picket-pin, it is often found in California's meadows at 6,500 to 11,800 feet.",
+      "wiki": "https://en.wikipedia.org/wiki/Urocitellus_beldingi"
+    },
     "179998": {
       "name": "Columbian Ground Squirrel",
       "fact": "Nicknamed 'seven sleepers' for their long hibernation, they greet each other by touching mouths and noses, which looks a lot like kissing.",
@@ -2955,6 +3105,11 @@
       "name": "Ecuadorian Hermit Crab",
       "fact": "After nine hours with one food, it prefers foods that smell different for the next six, like a person bored with the same meal.",
       "wiki": "https://en.wikipedia.org/wiki/Ecuadorian_hermit_crab"
+    },
+    "196673": {
+      "name": "Pinktoe Tarantula",
+      "fact": "Young ones have pinkish bodies and dark feet, and the colors reverse by adulthood at four to five years old.",
+      "wiki": "https://en.wikipedia.org/wiki/Avicularia_avicularia"
     },
     "196809": {
       "name": "White Four Ring",
@@ -3000,6 +3155,11 @@
     "202263": {
       "name": "Asian Magpie Moth",
       "fact": "This day-flying moth ranges from India all the way to Samoa, and its caterpillars have been recorded on Brassica plants."
+    },
+    "203057": {
+      "name": "Moellenkampi Beetle",
+      "fact": "Unlike its close relatives, this rhinoceros beetle seems to live only on Borneo, where males reach about 4.3 inches.",
+      "wiki": "https://en.wikipedia.org/wiki/Chalcosoma_moellenkampi"
     },
     "203153": {
       "name": "Great Tit",
@@ -3138,6 +3298,12 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its family and its range."
     },
+    "254874": {
+      "name": "Melongena bispinosa",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family and who described it.",
+      "wiki": "https://en.wikipedia.org/wiki/Melongena_bispinosa"
+    },
     "257122": {
       "name": "Faithful Beauty",
       "fact": "Nicknamed the Uncle Sam moth, it's a day flier with white-dotted black forewings edged in red and hindwings fading from blue to black."
@@ -3182,6 +3348,11 @@
       "fact": "Broad, downward-facing fins let it climb waterfalls and dam sluices, and young fish netted as whitebait can scramble up and out of buckets.",
       "wiki": "https://en.wikipedia.org/wiki/Climbing_galaxias"
     },
+    "324447": {
+      "name": "Brown Pansy",
+      "fact": "Also called the chocolate pansy, brown soldier or chocolate argus, this butterfly ranges from Southeast Asia and Indonesia to Australia.",
+      "wiki": "https://en.wikipedia.org/wiki/Junonia_hedonia"
+    },
     "324726": {
       "name": "Spotted Lanternfly",
       "fact": "A planthopper from China and Vietnam, it has spread to Japan, South Korea and the US, and its favorite host is the tree of heaven."
@@ -3197,6 +3368,11 @@
     "330438": {
       "name": "Subtropical Lady",
       "fact": "Also called the western painted lady, it ranges from the mountains of Colombia down to Patagonia, and is even found on Easter Island."
+    },
+    "332372": {
+      "name": "Goldback Damsel",
+      "fact": "",
+      "why": "It has no English Wikipedia article."
     },
     "334019": {
       "name": "Dewy Ringlet",
@@ -3244,6 +3420,11 @@
     "343588": {
       "name": "Hidden Hermit Crab",
       "fact": "Olive green with dark-tipped legs and a bigger left claw, it often loses out to a close relative when competing for shells."
+    },
+    "343981": {
+      "name": "Segmented blenny",
+      "fact": "A combtooth blenny of the western central Pacific, it reaches about 4.3 inches and turns up now and then in the aquarium trade.",
+      "wiki": "https://en.wikipedia.org/wiki/Salarias_segmentatus"
     },
     "348016": {
       "name": "Rufous-legged Grasshopper",
@@ -3382,6 +3563,12 @@
       "name": "Stripe-tailed Scorpion",
       "fact": "Brownish-tan stripes along its tail set it apart from the Arizona bark scorpion, and its venom isn't considered dangerous to people."
     },
+    "424861": {
+      "name": "Guadarrama Wall Lizard",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family and the two countries it lives in.",
+      "wiki": "https://en.wikipedia.org/wiki/Podarcis_guadarramae"
+    },
     "425206": {
       "name": "African Hermit Spider",
       "fact": "This African spider has a foothold in Brazil, Colombia and Paraguay too, probably brought over by people in the late 1800s or earlier.",
@@ -3470,6 +3657,11 @@
       "fact": "",
       "why": "It has no English Wikipedia article, and the Copris article only says the genus has more than 250 tunnelling species found almost worldwide."
     },
+    "472078": {
+      "name": "Collared Kingfisher",
+      "fact": "Also called the mangrove kingfisher, it ranges from the Red Sea across southern Asia to Melanesia.",
+      "wiki": "https://en.wikipedia.org/wiki/Todiramphus_chloris"
+    },
     "472766": {
       "name": "Eurasian Kestrel",
       "fact": "An old name for it is windhover, from its habit of hovering in the air, and kestrels were once used to keep pigeons away."
@@ -3495,6 +3687,11 @@
       "name": "Leptura annularis",
       "fact": "",
       "why": "Its Wikipedia article gives only its family and who described it."
+    },
+    "485365": {
+      "name": "Indochinese Roller",
+      "fact": "It meets the Indian roller in a narrow strip of northeast India, where the two interbreed, and ranges east through Southeast Asia.",
+      "wiki": "https://en.wikipedia.org/wiki/Indochinese_roller"
     },
     "485402": {
       "name": "Naked Green Sea Urchin",
@@ -3528,6 +3725,11 @@
     "492519": {
       "name": "North Island Robin",
       "fact": "Mates raid each other's food caches, and a robin is less likely to stash food while its partner is around."
+    },
+    "495935": {
+      "name": "Lluciapomaresius stalii",
+      "fact": "",
+      "why": "It has no English Wikipedia article."
     },
     "499399": {
       "name": "Short-winged Rice Grasshopper",
@@ -3581,6 +3783,11 @@
       "name": "Culpeo",
       "fact": "The Selk'nam people of Tierra del Fuego domesticated it, producing the Fuegian dog, which died out around the turn of the 20th century."
     },
+    "517052": {
+      "name": "Garman's Toad",
+      "fact": "Females outgrow males at up to about 4.5 inches, and the toads north and south of Tanzania may turn out to be separate species.",
+      "wiki": "https://en.wikipedia.org/wiki/Sclerophrys_garmani"
+    },
     "517053": {
       "name": "Guttural Toad",
       "fact": "After about 75 days as tadpoles, young toads can leave the ponds in such numbers that they carpet the ground."
@@ -3593,6 +3800,17 @@
     "518869": {
       "name": "Spiny-legged Stingless bee",
       "fact": "Unable to sting, it defends the nest by tangling itself in a person's hair, buzzing loudly and crawling into their ears and nose."
+    },
+    "519427": {
+      "name": "White-faced Saki",
+      "fact": "It sleeps 49 to 66 feet up in leafy trees for shelter from weather and flying predators.",
+      "wiki": "https://en.wikipedia.org/wiki/White-faced_saki"
+    },
+    "539326": {
+      "name": "Gualaco Scaly Anole",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family and that it lives in Honduras.",
+      "wiki": "https://en.wikipedia.org/wiki/Anolis_mccraniei"
     },
     "540190": {
       "name": "Island Fence Lizard",
@@ -3610,6 +3828,11 @@
     "547515": {
       "name": "giant false-leaf katydid",
       "fact": "One of the world's largest crickets and grasshoppers, it has a 9-inch wingspan, and the male sings a bird-like chirp at night."
+    },
+    "553572": {
+      "name": "Transvaal Thicktail Scorpion",
+      "fact": "Its pincers are thin but its tail is thick, and it rests in a shallow burrow under rocks by day, coming out at night.",
+      "wiki": "https://en.wikipedia.org/wiki/Parabuthus_transvaalicus"
     },
     "556687": {
       "name": "Chameleon Grasshopper",
@@ -3634,6 +3857,11 @@
       "name": "Tropical Boubou",
       "fact": "Its bou, hou and boubou calls give it its name, and pairs duet so fast they sound like one bird.",
       "wiki": "https://en.wikipedia.org/wiki/Tropical_boubou"
+    },
+    "604224": {
+      "name": "Streak-eared Bulbul",
+      "fact": "This fruit-eating bulbul lives in moist lowland forest from Thailand and the northern Malay Peninsula to southern Indochina.",
+      "wiki": "https://en.wikipedia.org/wiki/Streak-eared_bulbul"
     },
     "605066": {
       "name": "Cape Protea Chafer",
@@ -3733,6 +3961,11 @@
     "827413": {
       "name": "Morelet's Seedeater",
       "fact": "Meant to honor the collector Morelet, its scientific name came out misspelled as morelleti, and naming rules say the typo stays."
+    },
+    "862156": {
+      "name": "Idaea speciosa",
+      "fact": "",
+      "why": "It has no English Wikipedia article."
     },
     "874749": {
       "name": "Yellow-legged Pachyiulus",
@@ -3982,6 +4215,11 @@
       "name": "Maasai Giraffe",
       "fact": "Tanzania's national animal, it has jagged, leaf-like blotches that run all the way from its hooves to its head.",
       "wiki": "https://en.wikipedia.org/wiki/Masai_giraffe"
+    },
+    "1550620": {
+      "name": "Common White-legged Quadrate Toktokkie",
+      "fact": "",
+      "why": "It has no English Wikipedia article."
     },
     "1551487": {
       "name": "Flying Crab",

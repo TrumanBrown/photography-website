@@ -95,6 +95,11 @@
       "name": "Sigaus piliferus",
       "label": "Found only in North Island mountains",
       "source": "Sigaus piliferus is restricted to alpine and sub-alpine habitats in North Island New Zealand."
+    },
+    "7320:8070": {
+      "name": "Palau Flycatcher",
+      "label": "Found nowhere else",
+      "source": "The Palau flycatcher (Myiagra erythrops) is a species of bird in the family Monarchidae. It is endemic to Palau."
     }
   }
 }

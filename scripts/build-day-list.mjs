@@ -62,8 +62,10 @@
  *                                               the set and build only the new
  *                                               places, N at a time, onto the end
  */
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -125,6 +127,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let gap = THROTTLE;
 let nextTurn = 0;
 let fine = 0;
+/** Requests that reached iNaturalist this run, and 429s in a row. */
+let calls = 0;
+let refusals = 0;
 async function turn() {
   const now = Date.now();
   const at = Math.max(now, nextTurn);
@@ -218,8 +223,16 @@ async function api(path, params = {}, attempt = 1) {
   }
   try {
     await turn();
+    calls++;
     const res = await fetch(url, { headers: UA });
+    if (res.status !== 429) refusals = 0;
     if (res.status === 429) {
+      // Three in a row means the network's cap is spent: stop rather than
+      // wait it out, and let the next run start from the cache (2026-11-29).
+      if (++refusals >= 3) {
+        console.error(`Three 429s in a row after ${calls} requests; stopping.`);
+        process.exit(2);
+      }
       slowDown();
       console.error(
         `429 from iNaturalist on ${path}, now ${gap} ms between requests`,
@@ -486,6 +499,49 @@ const NEAR_SHARE = 0.8;
 /** The fewest species with two local records a place can make a round from. */
 const MIN_CANDIDATES = 30;
 
+/**
+ * INAT_OPEN=1 reads the world and ring counts from the local copy of
+ * iNaturalist's open data (~/.cache/puzzles/inat-open, or the folder it
+ * names) through scripts/day-list-rings.py, one taxon at a time, instead of
+ * 18 species_counts calls a place. It holds only records with an openly
+ * licensed photo, so its counts are lower bounds, but reach is a share of a
+ * species' own records and reads the same. The species list and the labels
+ * still come from the API. Queries take the folder's lock, one at a time
+ * across every builder on the machine, capped at 2 GB (2026-11-29).
+ */
+const INAT_OPEN = process.env.INAT_OPEN
+  ? process.env.INAT_OPEN === "1"
+    ? join(homedir(), ".cache/puzzles/inat-open")
+    : process.env.INAT_OPEN
+  : "";
+function localRings(centre, ids) {
+  const run = spawnSync(
+    "flock",
+    [
+      join(INAT_OPEN, ".lock"),
+      "python3",
+      join(root, "scripts/day-list-rings.py"),
+      join(INAT_OPEN, "inat.duckdb"),
+      String(centre.lat),
+      String(centre.lng),
+      ids.join(","),
+      RINGS.join(","),
+    ],
+    {
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+      env: {
+        ...process.env,
+        PYTHONPATH: join(homedir(), ".cache/puzzles/pylib"),
+      },
+    },
+  );
+  if (run.status !== 0) {
+    throw new Error(`local ring counts failed: ${run.stderr.slice(-300)}`);
+  }
+  return JSON.parse(run.stdout);
+}
+
 /** Research-grade counts for these taxa, by id, with any extra filter. */
 async function countsFor(ids, extra = {}) {
   const data = await api("observations/species_counts", {
@@ -574,6 +630,25 @@ async function survey(entry) {
   }
 
   const ids = candidates.map((c) => c.id);
+  if (INAT_OPEN) {
+    const local = localRings(centre, ids);
+    const fresh = {
+      fetched: new Date().toISOString(),
+      rings: RINGS,
+      ringsFrom: "inat-open",
+      place: {
+        display_name: place.display_name,
+        bounding_box_geojson: place.bounding_box_geojson,
+      },
+      centre,
+      candidates,
+      world: local.world,
+      counts: local.counts,
+    };
+    mkdirSync(CACHE_DIR, { recursive: true });
+    writeFileSync(file, JSON.stringify(fresh));
+    return measure(fresh);
+  }
   const world = ids.length ? await countsFor(ids) : {};
   const rings = [];
   for (const radius of RINGS) {
@@ -1206,6 +1281,6 @@ const payload = {
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, `${JSON.stringify(payload, null, 2)}\n`);
 console.log(
-  `\nWrote ${OUT} with ${all.length} rounds (${rounds.length} new, ${entries.length - rounds.length} skipped).`,
+  `\nWrote ${OUT} with ${all.length} rounds (${rounds.length} new, ${entries.length - rounds.length} skipped), ${calls} requests to iNaturalist.`,
 );
 reportUnwritten(all);
