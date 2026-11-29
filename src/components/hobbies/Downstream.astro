@@ -50,7 +50,30 @@ const { title = "Downstream" } = Astro.props;
       <p class="dl-px25 ds-rules">
         1 raindrop <i>·</i> where does it reach the sea?
       </p>
-      <p class="dl-px15 ds-day" data-ds-day></p>
+      <div class="ds-modes-row">
+        <div
+          class="ds-modes"
+          role="radiogroup"
+          aria-label="Which drop"
+          data-ds-modes
+        >
+          <button
+            type="button"
+            role="radio"
+            aria-checked="true"
+            class="dl-key dl-tab"
+            data-value="daily">Today's drop</button
+          >
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            class="dl-key dl-tab"
+            data-value="more">More drops</button
+          >
+        </div>
+        <p class="dl-px15 ds-day" data-ds-day></p>
+      </div>
     </header>
 
     <div class="dl-panel ds-how" id="ds-how" data-ds-howpanel hidden>
@@ -79,7 +102,8 @@ const { title = "Downstream" } = Astro.props;
         place for free. Tap the coast where you think it reaches the sea, or
         press It never gets there if it ends in a lake with no outlet. Each clue
         draws more of its river and lowers the most you can score. You get one
-        guess, and everyone gets the same drop each day.
+        guess. Today's drop is the same for everyone. More drops gives you ten
+        others a day.
       </p>
       <button type="button" class="dl-key dl-key-small" data-ds-how-close
         >Back to the map</button
@@ -89,6 +113,7 @@ const { title = "Downstream" } = Astro.props;
     <div class="dl-panel ds-score">
       <span class="dl-px15 ds-up">Up to</span>
       <span class="dl-px25 ds-num" data-ds-worth>5,000</span>
+      <span class="dl-px15 ds-count" data-ds-count hidden></span>
     </div>
 
     <div class="ds-zoom" role="group" aria-label="Zoom">
@@ -148,6 +173,7 @@ const { title = "Downstream" } = Astro.props;
         <ol class="ds-route" data-ds-route></ol>
         <p class="ds-fact" data-ds-fact></p>
         <dl class="ds-points" data-ds-points></dl>
+        <p class="dl-px15 ds-more-total" data-ds-more-total hidden></p>
         <details class="ds-src">
           <summary class="dl-px15">Where the rivers come from</summary>
           <p class="ds-note" data-ds-note hidden></p>
@@ -155,26 +181,22 @@ const { title = "Downstream" } = Astro.props;
             Every route is the US Geological Survey's own downstream path from
             the spot, along its NHDPlus river lines, with names from its
             Geographic Names Information System and heights from its 3D
-            Elevation Program. Lengths are measured along those lines, which
-            follow every bend at 1:100,000, so some run longer than the lengths
-            in books. Lakes are from Natural Earth. All public domain.
+            Elevation Program. Each one is checked against the USGS stream
+            gauges along it, and every name against GNIS. Lengths are measured
+            along those lines, which follow every bend at 1:100,000, so some run
+            longer than the lengths in books. Lakes are from Natural Earth. All
+            public domain.
           </p>
-          <p>
+          <p data-ds-fact-line>
             The fact: <a data-ds-fact-src target="_blank" rel="noopener"></a>
           </p>
         </details>
       </div>
-      <div class="ds-card-keys">
-        <button type="button" class="dl-key dl-key-small" data-ds-copy
-          >Copy result</button
-        >
-        <button
-          type="button"
-          class="dl-key dl-key-amber dl-key-small"
-          data-ds-route-key>Whole river</button
-        >
-      </div>
+      <div class="ds-card-keys" data-ds-card-keys></div>
     </article>
+    <button type="button" class="dl-key dl-key-small ds-whole" data-ds-whole
+      >Whole river</button
+    >
   </div>
   <p class="dl-sr" aria-live="polite" data-ds-announce></p>
 </div>
@@ -239,11 +261,32 @@ const { title = "Downstream" } = Astro.props;
     color: var(--amber);
     padding: 0 2px;
   }
+  .ds-modes-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .ds-modes {
+    display: flex;
+    gap: 10px;
+  }
+  /* The tabs press like keys; the underline the shared tabs slide along has
+     no place here. */
+  .ds-modes > .utabs-bar {
+    display: none;
+  }
   .ds-day {
-    margin: 5px 0 0 2px;
+    margin: 0 0 4px;
     font-size: 18px;
     line-height: 1;
+    white-space: nowrap;
     color: var(--dim);
+  }
+  /* More drops loading: the board can't be played yet, and looks it. */
+  .ds.ds-loading .ds-foot {
+    opacity: 0.55;
+    pointer-events: none;
   }
   .ds.ds-done .ds-title {
     translate: 0 calc(-100% - 40px);
@@ -277,6 +320,13 @@ const { title = "Downstream" } = Astro.props;
   }
   .ds.ds-card-up .ds-score {
     display: none;
+  }
+  /* Which More drop this is, on a phone, where the title's date line is
+     hidden; the title says it on bigger screens. */
+  .ds-count {
+    display: none;
+    font-size: 15px;
+    color: var(--dim);
   }
 
   /* ---------- How to play ---------- */
@@ -873,6 +923,12 @@ const { title = "Downstream" } = Astro.props;
     color: var(--amber);
     text-shadow: 2px 2px 0 var(--drop);
   }
+  .ds-more-total {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.1;
+    color: var(--amber);
+  }
   .ds-card-keys {
     display: flex;
     flex: none;
@@ -907,6 +963,12 @@ const { title = "Downstream" } = Astro.props;
 
   .ds .dl-banner span {
     white-space: nowrap;
+  }
+
+  /* On a phone held upright the card's keys need the room: Whole river
+     waits top right on the map instead. */
+  .ds-whole {
+    display: none;
   }
 
   /* ---------- Big screens: the panels grow with the screen ---------- */
@@ -974,6 +1036,19 @@ const { title = "Downstream" } = Astro.props;
     .ds-day {
       display: none;
     }
+    .ds-modes-row {
+      margin-top: 8px;
+      gap: 8px;
+    }
+    .ds-modes {
+      gap: 8px;
+    }
+    .ds-modes .dl-tab {
+      height: 24px;
+      padding: 0 7px 2px;
+      font-size: 16px;
+      --k-drop: 3px;
+    }
     .ds-back-word {
       display: none;
     }
@@ -988,6 +1063,13 @@ const { title = "Downstream" } = Astro.props;
     }
     .ds-num {
       font-size: 34px;
+    }
+    .ds-count:not([hidden]) {
+      display: block;
+    }
+    .ds-more-total {
+      order: 2;
+      font-size: 16px;
     }
     .ds-how-steps {
       gap: 8px;
@@ -1199,7 +1281,18 @@ const { title = "Downstream" } = Astro.props;
     .ds-card-keys .dl-key-small {
       flex: 1 1 0;
       height: 38px;
+      padding: 0 8px 2px;
       font-size: 20px;
+    }
+    .ds-card-keys [data-ds-route-key] {
+      display: none;
+    }
+    .ds.ds-card-up .ds-whole {
+      display: inline-flex;
+      position: absolute;
+      z-index: 5;
+      top: calc(var(--edge) + 3px);
+      right: calc(var(--edge) + 3px);
     }
     /* The score before the river list, so a short phone shows it without
        scrolling the card. */
@@ -1227,25 +1320,40 @@ const { title = "Downstream" } = Astro.props;
     }
   }
 
+  /* A short phone keeps the map: the rules line goes (How to play has it). */
+  @media (max-width: 979px) and (max-height: 600px) {
+    .ds-rules {
+      display: none;
+    }
+  }
+
   /* ---------- A phone on its side ---------- */
   /* Too short for the stacked foot: the free clue, the clues and the two
      guess keys go in a column down the right, the title is one line, and
      the map takes the rest. The answer card docks on the right too. */
   @media (max-height: 520px) and (min-aspect-ratio: 4/3) {
     .ds-title {
-      grid-template-columns: auto auto;
+      grid-template-columns: auto auto auto;
       align-items: center;
       column-gap: 10px;
     }
     .ds-trow {
       grid-row: 1;
+      grid-column: 1;
     }
     .ds-title h1 {
+      grid-row: 1;
+      grid-column: 2;
       margin-top: 0;
       font-size: 26px;
     }
     .ds-rules {
       display: none;
+    }
+    .ds-title .ds-modes-row {
+      grid-row: 1;
+      grid-column: 3;
+      margin-top: 0;
     }
     .ds-foot {
       left: auto;
@@ -1318,6 +1426,15 @@ const { title = "Downstream" } = Astro.props;
     }
     .ds .dl-banner {
       top: 0;
+    }
+    .ds-card-keys {
+      flex-wrap: wrap;
+    }
+    .ds-card-keys [data-ds-route-key] {
+      display: inline-flex;
+    }
+    .ds.ds-card-up .ds-whole {
+      display: none;
     }
   }
 

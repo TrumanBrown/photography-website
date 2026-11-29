@@ -1874,153 +1874,292 @@ the title screen's Jersey 15 and 25 faces (`public/fonts/`) for this page.
 
 A raindrop lands on a real spot. Where does it reach the sea? You tap the coast where you think it
 comes out, or press "It never gets there", because some basins drain to no ocean. The free clue is
-the spot's height and its name. Three clues cost points, each narrower than the last: the first
-stream it runs into with the first 30 km of its path drawn, the first 160 km, then the last river,
-the one it ends in. Lock it in and the drop runs down its own river while the camera widens to
-follow it, the tape at its head naming the water it's in and ticking up the km. A close guess
-holds, flashes and stamps, like Narrow nature's. The card lists the waters in order with the km
-where the drop reaches each, the mouth, the length, a checked fact and the points.
+the spot's height in feet and its name. Three clues cost points, each narrower than the last: the
+first stream it runs into with the first 20 miles of its path drawn, the first 100 miles, then the
+last river, the one it ends in. Lock it in and the drop runs down its own river while the camera
+widens to follow it, the tape at its head naming the water it's in and ticking up the miles. A close
+guess holds, flashes and stamps, like Narrow nature's, with the shared chiptune cues
+([puzzle-sound.ts](../src/lib/hobbies/puzzle-sound.ts)). The card lists the waters in order with
+the mile where the drop reaches each, the mouth, the length, a checked fact on the first 16 rounds,
+and the points. Today's drop is the same for everyone; More drops deals up to ten more a day per
+browser from a pool the daily list never uses.
 
 Truman, seeing the mock (2026-11-28): "down stream this might be your best idea. but absolutely
 make sure your sources are correct and the routes are correct. i think this one could become
-popular." So accuracy is the whole job, and every round's checks are in the table below.
+popular." So accuracy is the whole job. The first 16 rounds were checked by hand and then by an
+independent audit (the table below). Since 2026-11-28 the builder runs the audit's checks itself on
+every round, and leaves out any round they can't confirm: the counts, what each check rejected and
+a sample for the next audit are in [downstream-data.md](downstream-data.md).
 
 **Files**
 
 - [src/components/hobbies/Downstream.astro](../src/components/hobbies/Downstream.astro): the
-  markup (title panel with the back key and How to play, the score, the zoom keys, the free clue,
-  the clue keys, It never gets there and Lock it in, the answer card) and a namespaced
-  `<style is:global>` under `ds-`. It imports the shared look,
-  [src/styles/pixel-game.css](../src/styles/pixel-game.css).
+  markup (title panel with the back key, How to play, the sound key and the Today's drop and More
+  drops keys, the score, the zoom keys, the free clue, the clue keys, It never gets there and Lock
+  it in, the answer card) and a namespaced `<style is:global>` under `ds-`. It imports the shared
+  look, [src/styles/pixel-game.css](../src/styles/pixel-game.css).
 - [src/lib/hobbies/downstream.ts](../src/lib/hobbies/downstream.ts): `initDownstream(root)`, bound
   through `data-ds-*`. The map (`pixelMap`), the lakes it fills in, the drop's fall and splash, the
-  clues, the pin, saved progress, the reveal and the card.
+  clues, the pin, both sets and their saved progress (`loadRound` puts any round on the board),
+  the reveal with its sounds, and the card.
 - [src/lib/hobbies/downstream-core.ts](../src/lib/hobbies/downstream-core.ts): the pure parts.
-  Today's round (`todays`, on `dailyRound` from `puzzle-daily.ts`), where the drop is a given
-  distance down (`pointAt`, `waterAt`), the clues (`cluesFor`), scoring (`scoreGuess`, `tierOf`,
-  `accuracy`, `errorKm`), the share lines and saved progress. Tested in
+  Today's round (`todays`, on `dailyRound` from `puzzle-daily.ts`), unpacking the data
+  (`unpackSet`), where the drop is a given distance down (`pointAt`, `waterAt`), the clues
+  (`cluesFor`), scoring in miles (`scoreGuess`, `tierOf`, `accuracy`, `errorMiles`), the share
+  lines and saved progress (`readSaved`, `readCurrent`). Tested in
   [downstream.test.ts](../src/lib/hobbies/downstream.test.ts), which also reads the built data.
-- [src/lib/hobbies/downstream.json](../src/lib/hobbies/downstream.json): the rounds and the lakes
-  (generated, about 220 KB, loaded with the page's script).
+- [src/lib/hobbies/downstream.json](../src/lib/hobbies/downstream.json): today's drops and the
+  lakes they need, loaded with the page's script.
+  [downstream-more.json](../src/lib/hobbies/downstream-more.json): More drops and the lakes they
+  add, a separate chunk loaded only when More drops opens. Both generated.
 - [scripts/build-downstream.mjs](../scripts/build-downstream.mjs): the builder, `npm run
-build:downstream`.
+build:downstream`, with the first 16 rounds written by hand in `ROUNDS`.
+  [scripts/downstream-spots.json](../scripts/downstream-spots.json): every other round's spot, in
+  the order today's drops play them, then the More drops pool, written by the builder's `--spots`
+  stage. [downstream-checks.mjs](../scripts/downstream-checks.mjs) (the checks' pure parts, tested
+  in `downstream-checks.test.mjs`), [downstream-spots.mjs](../scripts/downstream-spots.mjs)
+  (candidates from Wikidata and GNIS) and [downstream-fetch.mjs](../scripts/downstream-fetch.mjs)
+  (the cache and the pacing).
 
 The page's root has the classes `dl ds`. Every state class is `ds-` (`ds-done`, `ds-card-up`,
-`ds-phone`), never Narrow nature's `is-phone` or `is-done`: Astro bundles DayList.astro's global
-styles into every hobby page, so its `.dl.is-phone ...` rules would reach this one.
+`ds-phone`, `ds-loading`), never Narrow nature's `is-phone` or `is-done`: Astro bundles
+DayList.astro's global styles into every hobby page, so its `.dl.is-phone ...` rules would reach
+this one.
 
-**The data and its sources.** Everything is public domain.
+**The data and its sources.** Everything is public domain or CC0.
 
-- The route is the USGS NLDI's downstream main path over NHDPlus V2 (`comid/position` for the
-  catchment under the spot, then `navigation/DM/flowlines`), with each flowline's GNIS name,
-  length, hydrologic sequence and lake from the USGS wmadata geoserver. The drop runs straight to
-  the nearest point of its catchment's flowline first (under 2.1 km on every round).
+- The route is the USGS NLDI's downstream main path over NHDPlus V2 (`navigation/DM/flowlines`
+  from the catchment under the spot, which the USGS geoserver's catchment polygons give), with
+  each flowline's GNIS name and ID, length, hydrologic sequence and lake from the same geoserver.
+  The drop runs straight to the nearest point of its catchment's flowline first.
 - Names NHDPlus V2 leaves blank come from its lake (Lake Sammamish), or from the USGS NHD high
   resolution service at that spot (Lake Seminole, the Lake Washington Ship Canal, the lower
-  American River). A name NHDPlus gets wrong is fixed in the round's `rename` with the reason
-  beside it. The build log lists every name that didn't come straight from NHDPlus.
-- Heights are USGS 3DEP at the spot, from the Elevation Point Query Service.
+  American River). A flowline NHDPlus names wrongly is fixed in `RENAMES`, by COMID, with the
+  reason beside it, and the fix applies to every route through it (the South Branch Chicago River,
+  the lower Lee Vining Creek). The build log lists every name that didn't come straight from
+  NHDPlus.
+- Heights are USGS 3DEP at the drop, from the Elevation Point Query Service, shown to the nearest
+  10 feet. GNIS stopped publishing elevations in its downloads (the 2026 national file has no
+  elevation columns), so there's no GNIS feet figure to show instead.
+- Spots beyond the first 16 come from GNIS's 2026 national file (DomesticNames) and Wikidata: a
+  summit, a pass, a lake or reservoir, or a town of at least 2,500 people, each with an English
+  Wikipedia article. Parks aren't in GNIS's current names file, so Grant Park stays the only park.
 - The relief tiles have no inland water, so lakes come from Natural Earth's 1:10m lakes and its
-  North America supplement: big ones anywhere near a route and smaller ones close to one, drawn in
-  the sea's colours with its shallow rim and sandy shore. A closed basin's lake outline also scores
-  a pin dropped inside it.
+  North America supplement: big ones near a route and smaller ones close to one, drawn in the
+  sea's colours with its shallow rim and sandy shore. A closed basin's lake outline also scores a
+  pin dropped inside it; four closed basins are dry beds Natural Earth doesn't draw (Humboldt Sink,
+  Carson Sink, Sevier Lake, Badwater Basin), and those score on the river's end alone.
 - Lengths are NHDPlus's own flowline lengths (`LENGTHKM`), which follow every bend at 1:100,000.
-  The vertices are scaled to them, so the tape and the card agree. Published lengths are often
+  Each flowline's length is spread along its own vertices, so the tape and the card agree, and a
+  vertex is the same distance down on every route through it. Published lengths are often
   measured on smaller-scale maps and come out shorter for a river that meanders (the Bear, the
-  South Fork New), so each round is checked against published figures, segment by segment where
-  river miles exist.
+  South Fork New); the first 16 rounds were checked against them segment by segment.
 - The Gulf of Mexico is named the way Wikipedia and international maps name it. Since February
   2025 USGS and its Geographic Names Information System call it the Gulf of America (USGS news,
   "As directed by the President, the Gulf of America enters the USGS official place names
   database").
 - Facts are one sentence of 12 to 25 words from the source in the round's `factUrl` (Wikipedia, or
-  the National Park Service for Mount Rainier's rivers), checked against the article. The test
-  holds them to site-copy's Species facts rule.
+  the National Park Service for Mount Rainier's rivers), checked against the article, on the first
+  16 rounds only. The other rounds have no fact rather than an unchecked one. The test holds them
+  to site-copy's Species facts rule.
+- What a player reads is in miles and feet. Data and scoring stay in km inside and convert at
+  display through [src/lib/units.ts](../src/lib/units.ts).
 
-Every response is cached in `.cache/downstream/`, so a rebuild is offline. The build fails on a
-gap in a route, a route that doesn't end at a terminal flowline, or water left unnamed after the
-first named stream. A route that leaves the US isn't allowed: NHDPlus stops at the border, and the
-mock's Triple Divide Peak north face, traced across Canada to Hudson Bay along Natural Earth's
-rivers, was left out rather than shipped on data that can't be checked segment by segment. (Canada's
-National Hydro Network would do it; its work units are large downloads, a job for later.)
+Every response is cached in `~/.cache/puzzles/downstream/` (or `$DOWNSTREAM_CACHE`), outside the
+repo, so a rebuild is offline and survives a fresh checkout. `api.water.usgs.gov` (the NLDI and
+the geoserver behind api.data.gov) allows 3,600 requests an hour from an address without a key
+and answers 429 with a Retry-After once they're spent. Its count differs from one of its servers
+to the next (a 429 asking for a 37-minute wait came while a fresh connection had 2,600 requests
+left), so the builder keeps requests there 1.3 seconds apart and tries a 429 again after half a
+minute, whatever the Retry-After says. Flowline and lake attributes are kept by COMID
+across routes, since routes share their lower rivers, and queries too long for a URL are posted:
+the geoserver answers 403 to a URL much over 1,400 characters, and to a negative catchment
+FEATUREID (a sink catchment with no flowline).
 
-**Picking a round.** A round needs a spot whose catchment is clearly on one side of its divide (the
-NLDI says which), a route NHDPlus covers to the end, every water named, a length that agrees with
-published figures, and an answer that surprises. The set has continental and triple divides
-(Triple Divide Peak, Two Ocean Pass, Hyak, Echo Summit both sides, Tioga Pass, Atlanta), four
-closed basins (Great Salt Lake, Mono Lake, Pyramid Lake, the Salton Sea), Chicago's reversed
-river, and five Washington spots, since Truman lives near Seattle. Divides a few metres apart:
-Tioga Pass itself drains west down the Dana Fork to the Tuolumne, 0.5 km from this round's spot,
-which drains to Mono Lake; Echo Summit's two sides end in Pyramid Lake and San Francisco Bay;
-Piedmont Park, 5 km north of Grant Park, drains to the Gulf of Mexico. No two days in a row end in
-the same water, and the test checks it. List 1 plays on `epoch` (2026-11-28) and the list counts
-up from there (`dailyRound`), so rounds added to the end leave every earlier day as it was. There
-are no More rounds: every checked round is a daily one.
+**The automatic checks.** The audit of the first 16 rounds (2026-11-28) checked each by hand
+against sources the builder didn't use. The builder now runs those checks on every round
+(`checkRound`, with the pure parts in `downstream-checks.mjs`), and a round that fails one is left
+out of a new batch; a round already in a set that fails one stops the build, so nothing ships
+unconfirmed:
+
+- Gauges: every USGS gauge on the route (NLDI `navigation/DM/nwissite`), whose names USGS field
+  offices wrote, has to name a water the card has at that point, give or take 12 km at a
+  confluence (30 km for a reservoir's or a mouth's gauge). A gauge naming a reservoir NHDPlus runs
+  the river's name through only confirms. Every stream stretch of 30 km or more, and the last
+  river, needs a gauge with its name.
+- Names: each water's GNIS ID has to be in GNIS's current national file, of a water class, with
+  the card's name; where NHDPlus V2 (from 2012) carries an older name, the card takes GNIS's. A
+  name GNIS marks "(historical)" is left out.
+- Places (`mouthCheck`): a stream's GNIS point is its mouth, so the route has to leave each stream
+  within 8 km of it, or reach a lake within 8 km of it (a mouth now under a reservoir); the last
+  stream only has to pass within 30 km, since the route runs on to the sea's edge down a pass or a
+  bay. This catches a water NHDPlus gave the wrong GNIS ID ("North Fork" with an ID from West
+  Virginia on a Virginia card), a drowned fork a reservoir's path is named for, and a route that
+  takes another channel. A canal's or a bay's GNIS point isn't a mouth, so they're skipped.
+- Lake names: each lake on the card has to be among the NHD high resolution lakes its stretch of
+  the route crosses. NHDPlus V2 put a nearby pond's GNIS name on some big lakes (Moosehead Lake is
+  "Frog Pond", Long Lake by Bridgton is "Stevens Pond", Blue Marsh Lake is "Fox Lake").
+- The spot: a summit or a pass names the side the drop is on ("north side", the compass point
+  from the GNIS point to the drop, within a sector and a half), 250 m to 1.6 km from the GNIS
+  point; a town's drop is within 2 km of its GNIS point and a lake's within 500 m; and Wikipedia's
+  coordinates for the place (Wikidata P625) have to agree with GNIS's.
+- Divides: when the drop is within 200 m of its catchment's edge, points 200 m round it have to
+  reach the same end, and the NLDI raindrop trace (the 30 m flow direction grid) has to reach the
+  same stream.
+- The end: a route to the sea ends within 8 km of Natural Earth's coastline, never in the Great
+  Lakes, never within 1.5 km of the Canadian or Mexican border at any vertex, and not in Lake
+  Pontchartrain or the Straits of Florida. A route that ends inland has to end in a closed basin
+  the builder knows (`SINKS`), each with a sentence from Wikipedia saying it has no outlet, which
+  the build checks is still in the article.
+- The mouth: Wikidata's mouth for the last river (P403) has to be the card's sea, part of it, the
+  ocean it's part of, or a bay Wikipedia places within 30 km of where NHDPlus ends the river.
+- Canals: a route through a canal or a pipe is left out, unless it's the river's own channel
+  under its own name (through a dam, or the Whitewater's stormwater channel) or a canal in
+  `CANALS` (the Chicago Sanitary and Ship Canal, the Lake Washington Ship Canal). So is a card
+  with a ditch, a drain, a lateral, a diversion, a ship channel or another canal on it, whatever
+  NHDPlus calls its channel.
+- Lakes: a lake's drop has to reach the lake or its outlet within 0.6 km. A pond with no stream
+  out (Walden Pond) isn't on the river network, so NHDPlus's nearest stream would be a guess.
+- Gaps, a route that doesn't end at a terminal flowline, water left unnamed after the first named
+  stream (a short unnamed connector takes the name before it, and an unnamed pool between two
+  stretches of one river under 15 km takes the river's), no height from 3DEP, a route under 7 miles
+  (too short for two clues) and a route more than six times the straight line.
+- Where GNIS has renumbered a water since NHDPlus V2, the same name of a water class with its GNIS
+  point within 15 km of where the water ends on the route counts as the same feature. GNIS's own
+  name for a river's lower course ("Lower Atchafalaya River") is counted as the river, as the
+  gauges and Wikidata call it.
+
+The first 16 were written before the checks. Where a check can't see what the audit did, the
+round says so in its `waive`: Issaquah's last 4 miles (no gauge on the Lake Washington Ship Canal,
+and a canal has no mouth on Wikidata), with the GNIS IDs the audit matched, and the Lakes of the
+Clouds, too small for NHDPlus, whose drop runs 1.2 km to the Ammonoosuc (Wikipedia: one branch is
+the lakes' outlet). A waiver that no longer matches a failure stops the build.
+
+**Picking the rounds.** The first 16 were picked by hand: continental and triple divides (Triple
+Divide Peak, Two Ocean Pass, Hyak, Echo Summit both sides, Tioga Pass, Atlanta), four closed basins
+(Great Salt Lake, Mono Lake, Pyramid Lake, the Salton Sea), Chicago's reversed river, and five
+Washington spots, since Truman lives near Seattle. Divides a few metres apart: Tioga Pass itself
+drains west down the Dana Fork to the Tuolumne, 0.5 km from this round's spot, which drains to
+Mono Lake; Echo Summit's two sides end in Pyramid Lake and San Francisco Bay; Piedmont Park, 5 km
+north of Grant Park, drains to the Gulf of Mexico.
+
+Every other round comes from `npm run build:downstream -- --spots <stage>`:
+
+1. `screen`: the candidates (above), the best known of each kind in every half-degree cell, each
+   with its drop (on a town or a lake at its GNIS point, 600 m down each side of a summit or a
+   pass), its catchment from the geoserver (25 points to a request) and where its network ends.
+   Endings that can't make a round (the Great Lakes, the borders, inland outside a known closed
+   basin) are left out here, before any route is built.
+2. `route <n>`: builds and checks the next `n` candidates in full, twelve at a time, interleaving
+   the seas so a batch is a mix, and a summit or a pass takes the side that ends somewhere rarer.
+   Results go to `results.jsonl` in the cache, so a stage picks up where it stopped.
+3. `assign --daily <n> --more <n>`: checks every passing candidate again with today's rules (all
+   cached), keeps one drop a GNIS feature and none within 3 km of another, and appends them to
+   `scripts/downstream-spots.json`: today's drops after the last day already planned, each ending
+   in a different water from the day before and in another state where it can, with the seas in
+   proportion, and the rest to More drops.
+
+Then `npm run build:downstream` builds both sets from the hand rounds and the spots file (all
+cached), runs every check again, refuses to write if the two sets share a spot or two days in a
+row end in the same water, and `--report` writes [downstream-data.md](downstream-data.md). List 1
+plays on `epoch` (2026-11-28) and the list counts up from there (`dailyRound`), so rounds added to
+the end leave every earlier day as it was.
+
+**More drops.** Up to ten more a day per browser (`MORE_PER_DAY`), dealt from
+`downstream-more.json`, a pool the daily list never uses, so an extra can't spoil a future day.
+`pickMore` takes today's shuffle of the pool (`dayOrder`) and deals the first drop this browser
+has never started; once it has started them all, the one it started longest ago. The pool is a
+dynamic import, so the daily page doesn't download it until More drops is opened. The title has
+two keys, "Today's drop" and "More drops" (a radio group with `initUnderlineTabs`), and the date
+line beside them says "Drop 3 of 10 today" on More drops (on a phone, the score panel says "3 of
+10"). The answer card offers "Play more drops" on today's drop, "Next drop" on an extra until the
+tenth, which shows the day's total and "Today's drop". Extras have no share. A link to
+`/hobbies/downstream/#more-drops` opens straight onto More drops.
 
 **The clues.** "First stream" names the first named stream (a lake doesn't count) and draws the
-first 30 km; "First 160 km" draws that much more. On a short route each stretch is a share of it
-instead (a fifth and 45%), so the drawing never reaches the end. The last clue names the last
-river, or, when that's the first stream again (Tioga Pass), says how far the drop runs. Each clue
-lowers the most you can score from 5,000 to 4,000, 3,000 and 2,000; the price pops off the key it
-bought and the score ticks down. Only the longest stretch drawn keeps its km tag, so a tag never
-sits on the line drawn past it.
+first 20 miles; "First 100 mi" draws that much more. On a short route each stretch is a share of
+it instead (a fifth and 45%, rounded to whole miles a player reads easily: 1 to 10, then 15, 20,
+30), so the drawing never reaches the end, and the map draws exactly the miles the key says. The
+last clue names the last river, or, when that's the first stream again (Tioga Pass), says how far
+the drop runs. Each clue lowers the most you can score from 5,000 to 4,000, 3,000 and 2,000; the
+price pops off the key it bought and the score ticks down. Only the longest stretch drawn keeps
+its tag, so a tag never sits on the line drawn past it.
 
 **Scoring.** A pin is scored on its distance from the mouth, or from a closed basin's lake (0
-anywhere inside it): spot on within 30 km, near enough within 120, wrong mouth within 400, wrong
-coast within 1,500, and wrong sea past that, the tiers that set the reveal's pace
-(`planForTier`) and the share square. The cap keeps all of its points within 30 km and
-`exp(-(km - 30) / 200)` of them past that. "It never gets there" scores the full cap on a closed
-basin and nothing on a round that reaches the sea.
+anywhere inside it), in whole miles, the same number the verdict prints: spot on within 20 miles,
+near enough within 75, wrong mouth within 250, wrong coast within 1,000, and wrong sea past that,
+the tiers that set the reveal's pace (`planForTier`) and the share square. The cap keeps all of its
+points within 20 miles and `exp(-(miles - 20) / 125)` of them past that. "It never gets there"
+scores the full cap on a closed basin and nothing on a round that reaches the sea.
 
 **The reveal.** Lock it in slides the title up and the foot down, presses the pin, and frames the
 drop. The drop then runs down its river as a water-coloured trail outlined in ink, the camera
 widening a little behind it so the trip so far stays in view, your pin joining the frame near the
-end. The tape beside the drop counts the km and names the water it's in, and the run crawls into
-its last stretch on a close guess (`crawl` from `day-list-reveal.ts`). A guess under 400 km holds
+end. The tape beside the drop counts the miles and names the water it's in, and the run crawls into
+its last stretch on a close guess (`crawl` from `day-list-reveal.ts`). A guess under 250 miles holds
 while the map darkens round the mouth and the pin, then the finder slams onto the mouth, the map
 flashes in the tier's colour and ripples run out. Only then does the verdict drop in from the top,
 the dotted line run from your pin to the mouth, and the card slide in with the score counting up.
 Under reduced motion, or for a finished round restored on load, the answer is drawn at once. The
 camera keeps clear of the verdict and the card (`roomAnswer`), and "Whole river" reframes it.
 
+**Sounds.** The shared cues from [puzzle-sound.ts](../src/lib/hobbies/puzzle-sound.ts): the first
+touch or key wakes the sound (`unlockSound`), a pin dropped or moved and It never gets there
+pressed blip (`pickSound`, `unpickSound` when it's taken back), a clue bought is a coin going out
+(`buySound`), Lock it in is a ka-chunk (`lockSound`), the tape ticks as it runs and rises as it
+closes in (`tickSound`), a close guess hums through the hold (`holdSound`), the finder's lock plays
+the tier's hit (`hitSound`), the banner thumps as it lands (`stampSound`), the score ticks softly as
+it counts, the next drop whooshes in (`nextSound`), and the day's tenth More drop ends on a jingle
+(`doneSound`). Under reduced motion the answer plays only the hit; a round restored on load plays
+nothing. The pixel speaker beside How to play mutes them (`soundKey`), remembered for every
+puzzle.
+
 **The phone layout.** Under 980 px wide the map fills the screen at half resolution (2 px map
 pixels), keeps at least 1.6:1 and runs past both sides on a tall phone, and everything sits over
-it: a small title with the back arrow and How to play, the score top right, and docked at the foot
-the free clue on one line, the three clue keys in a row and the two guess keys, so Lock it in never
-leaves the screen. The camera frames the drop and the clues in the room between them
+it: a small title with the back arrow, How to play, the sound key and the two set keys, the score
+top right, and docked at the foot the free clue on one line, the three clue keys in a row and the
+two guess keys, so Lock it in never leaves the screen. A phone under 600 px tall drops the rules
+line (How to play has it). The camera frames the drop and the clues in the room between them
 (`roomPlay`). At the answer the card docks at the foot (at most 56% of the screen, the score above
-the river list and the keys pinned to its bottom) and the map takes the rest. A phone on its side
-(520 px tall or less, wider than 4:3) puts the free clue, the clues and the guess keys in a column
-down the right and docks the card on the right. Checked in WebKit at 375x548, 390x664, 393x660,
-430x740 and 740x340 with touch, and in Chromium at 1280x800, 1440x900, 1920x1080 and 2560x1440, in
-both themes, with reduced motion, from the keyboard and on a reload partway through and after the
-answer.
+the river list and the keys pinned to its bottom), Whole river waits top right on the map so the
+card's two keys have the room, and the map takes the rest. A phone on its side (520 px tall or
+less, wider than 4:3) puts the title on one line, the free clue, the clues and the guess keys in a
+column down the right and docks the card on the right with all three keys. Checked in WebKit at
+375x548, 390x664, 393x660, 430x740 and 740x340 with touch, and in Chromium at 1280x800,
+1440x900, 1920x1080 and 2560x1440, in both themes, with reduced motion, from the keyboard, on a
+reload partway through and after the answer, and through More drops to the tenth.
 
 **Keyboard and screen readers.** The map is a `role="application"` with arrow keys to move the
 pin and Enter to lock it in. A clue read from the keyboard moves focus to the next clue. Locking
 in moves focus to the card's heading and a polite live region reads the verdict, the mouth, the
 length and the score. Escape closes How to play.
 
-**Saved progress.** `downstream-v1` in localStorage keeps the day, the clues read, the pin or "It
-never gets there", and whether the round is done. A reload restores the clues and the guess, and a
-finished round comes back drawn, without moving focus or announcing again.
+**Saved progress.** `downstream-v1` in localStorage keeps today's drop: the day, the clues read,
+the pin or "It never gets there", and whether the round is done. `downstream-more-v1` keeps More
+drops: today's played drops and scores, every drop this browser has ever started (`seen`, from
+`readMore` in `puzzle-daily.ts`) and the drop in progress. A reload restores the clues and the
+guess, and a finished round comes back drawn, without moving focus, announcing or playing a sound.
+A More drop left half-played carries over as the next day's first.
 
 **Share.** "Copy result" (on a phone, "Share result" and the share sheet) copies "Downstream 3,
 November 30", a drop for each clue read and a white square for each left, the result's square,
-the distance or "Said it never gets there", the clues and the score, then
-`trumanbrown.com/hobbies/downstream`.
+the distance in miles or "Said it never gets there", the clues and the score, then
+`trumanbrown.com/hobbies/downstream`. Only today's drop has it.
 
 **Adding rounds.** Probe a spot with `npm run build:downstream -- --probe <lon>,<lat>`, which
-prints the waters with their km, the lakes and anything renamed. Pick one that's clearly on its
-side of the divide, add it to the end of `ROUNDS` in the builder (place, region, the mouth as its
-river's Wikipedia infobox names it, a fact and its source), run `npm run build:downstream`, read
-the log, check its lengths against published figures and add a row to the table below, then run
+prints the waters with their km, the lakes, anything renamed and every check. To grow the sets,
+run the `--spots` stages above, then `npm run build:downstream -- --report` and
 `npx vitest run src/lib/hobbies/downstream.test.ts`. Add rounds to the end only, never in the
-middle, so no one's today changes.
+middle, so no one's today changes. `ROUNDS` holds the 16 launch rounds and is closed, since the
+spots file's days follow them: a round picked by hand goes at the end of the spots file's `daily`
+list, in the same shape, and passes the same checks.
 
 ### The rounds and their checks (2026-11-28)
 
-The waters are NHDPlus's names in order, with the km where the drop reaches each. A segment
+These are the 16 launch rounds as they were checked by hand, in km as the sources give them; the
+card shows them in miles. Since the move to per-flowline lengths a water's km can differ from the
+table by a tenth or two. The waters are NHDPlus's names in order, with the km where the drop
+reaches each. A segment
 counts as agreeing when it's within 10% of the published figure; anything further off is
 explained under the table. "Ends" is the mouth as the river's Wikipedia article names it. Lakes
 are the NHDPlus waterbodies the route runs through, named from NHDPlus or NHD high resolution,

@@ -3,10 +3,15 @@
  * real spot, and you tap the coast where it reaches the sea, or say it never
  * does. Three clues draw more of its river, each lowering the most you can
  * score. Lock it in and the drop runs down its own river, the camera widening
- * to follow it, the tape naming the water it's in and ticking up the km; a
- * close guess holds, flashes and stamps (revealPlan's pacing, through
+ * to follow it, the tape naming the water it's in and ticking up the miles;
+ * a close guess holds, flashes and stamps (revealPlan's pacing, through
  * planForTier). The card lists the waters in order, the mouth, the length, a
- * checked fact and the points.
+ * checked fact where there is one and the points.
+ *
+ * Today's drop is the same for everyone; More drops deals up to ten more a
+ * day per browser from a pool the daily rotation never uses
+ * (downstream-more.json, loaded only when More drops is opened). Short chiptune
+ * cues (puzzle-sound.ts) play on picks, clues, the lock and the answer.
  *
  * Built on the daily puzzles' shared pixel world (pixel-game.ts). The rounds
  * and their sources are scripts/build-downstream.mjs; the pure parts are
@@ -14,7 +19,6 @@
  */
 import {
   clamp,
-  count,
   darken,
   dotted,
   drawPinMotion,
@@ -47,36 +51,69 @@ import {
 } from "./day-list-reveal";
 import { createPinMotion } from "./pin-drop";
 import {
+  MORE_PER_DAY,
   dayNumber,
+  dayOrder,
+  pickMore,
+  readMore,
   readStore,
   shareText,
   sharesNatively,
   shortDate,
+  startMore,
   writeStore,
+  type MoreState,
 } from "./puzzle-daily";
+import {
+  buySound,
+  doneSound,
+  hitSound,
+  holdSound,
+  lockSound,
+  nextSound,
+  pickSound,
+  soundKey,
+  stampSound,
+  tickSound,
+  unlockSound,
+  unpickSound,
+  stopHold,
+} from "./puzzle-sound";
 import {
   CAPS,
   CLUES,
   cluesFor,
-  kmText,
+  miText,
   pointAt,
+  readCurrent,
   readSaved,
   scoreGuess,
   shareLines,
   theSea,
   todays,
+  unpackSet,
   waterAt,
+  type Clue,
   type Data,
+  type Lake,
   type LonLat,
+  type MoreData,
+  type Progress,
   type Result,
   type Round,
 } from "./downstream-core";
-import { prefersReducedMotion } from "../motion";
+import { count } from "../units";
+import { initUnderlineTabs, prefersReducedMotion } from "../motion";
 import { covered, whenUncovered } from "../covered";
 import built from "./downstream.json";
 
 const STORE = "downstream-v1";
+const MORE_STORE = "downstream-more-v1";
 const SHARE_URL = "trumanbrown.com/hobbies/downstream";
+
+type Mode = "daily" | "more";
+/** More drops in storage: the shared More state and the drop in progress. */
+type MoreSaved = MoreState & { current: ({ i: number } & Progress) | null };
 
 /** Water's colours, for the drop and its trail. */
 const WATER: Record<"day" | "night", { a: RGB; h: RGB }> = {
@@ -117,11 +154,13 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
   const announce = q("[data-ds-announce]");
   const howBtn = q<HTMLButtonElement>("[data-ds-how]");
   const howPanel = q("[data-ds-howpanel]");
-  const copyBtn = q<HTMLButtonElement>("[data-ds-copy]");
-  const routeBtn = q<HTMLButtonElement>("[data-ds-route-key]");
+  const cardKeys = q("[data-ds-card-keys]");
+  const moreTotal = q("[data-ds-more-total]");
+  const modes = q("[data-ds-modes]");
+  const trow = q(".ds-trow");
 
-  const data = built as unknown as Data;
-  const LAKES = data.lakes;
+  const data: Data = unpackSet(built as unknown as Data);
+  let LAKES: Lake[] = data.lakes;
   const reduced = () => prefersReducedMotion();
   const phone = () => innerWidth < 760 || innerHeight < 521;
   // Phones and tablets stack the hand and dock the card at the foot.
@@ -130,10 +169,21 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
 
   const day = dayNumber();
   const { list, index } = todays(data, day);
-  const round: Round = data.rounds[index];
-  const clues = cluesFor(round);
-  const dropPt = { lon: round.drop[0], lat: round.drop[1] };
-  const endPt = { lon: round.end.lon, lat: round.end.lat };
+  const daily: Round = data.rounds[index];
+
+  // The round on the board, and which set it's from. Everything below reads
+  // these, so loadRound() can put another round on the same board.
+  let mode: Mode = "daily";
+  let round: Round = daily;
+  let clues: Clue[] = cluesFor(round);
+  let dropPt: LonLat = { lon: round.drop[0], lat: round.drop[1] };
+  let endPt: LonLat = { lon: round.end.lon, lat: round.end.lat };
+  // Bumped on every new round, so a tween or a reveal from the last one
+  // stops touching the board.
+  let gen = 0;
+  // More drops: the pool once it's loaded, and this browser's state.
+  let pool: Round[] | null = null;
+  let more: MoreSaved = { ...readMore(null, day), current: null };
 
   let pin: LonLat | null = null;
   let never = false;
@@ -261,7 +311,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     const wm = g.map;
     const v = wm.view;
     const { W, H } = f;
-    const key = `${W}x${H}:${v.k}:${v.cu}:${v.cv}`;
+    const key = `${LAKES.length}:${W}x${H}:${v.k}:${v.cu}:${v.cv}`;
     if (lakeKey === key && lakeMask) return lakeMask;
     const mask =
       lakeMask && lakeMask.length === W * H
@@ -519,14 +569,14 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
   function showTape(): void {
     tape = document.createElement("span");
     tape.className = "dl-tape dl-px15 ds-tape";
-    tape.innerHTML = "<span>0 km</span><small></small>";
+    tape.innerHTML = "<span>0 mi</span><small></small>";
     labels.append(tape);
     placeTape();
   }
   function placeTape(): void {
     if (!tape || !ans) return;
     const k = ans.head;
-    (tape.firstChild as HTMLElement).textContent = `${count(k)} km`;
+    (tape.firstChild as HTMLElement).textContent = miText(k);
     const nm = waterAt(round, k);
     const small = tape.lastChild as HTMLElement;
     if (small.textContent !== (nm ?? "")) small.textContent = nm ?? "";
@@ -623,7 +673,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
         `up to ${count(CAPS[i + 1])}`;
       b.setAttribute(
         "aria-label",
-        `Show the ${c.key.toLowerCase()}. Lowers the most you can score to ${count(CAPS[i + 1])}.`,
+        `Show the ${c.key.toLowerCase().replace(/ mi$/, " miles")}. Lowers the most you can score to ${count(CAPS[i + 1])}.`,
       );
       b.disabled = i !== 0;
       b.addEventListener("click", () => buy(i));
@@ -701,6 +751,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
   function drawClue(i: number, animate: boolean): Promise<void> {
     const c = clues[i];
     if (!c.km) return Promise.resolve();
+    const g = gen;
     const from = clue.shown;
     clue.to = Math.max(clue.to, c.km);
     const box = atLeast(boxOf(0, c.km), i === 0 ? 0.12 : 0.3);
@@ -720,12 +771,13 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     const grow = tween(
       animate ? 820 : 0,
       (k) => {
+        if (g !== gen) return;
         clue.shown = from + (c.km - from) * k;
         m.redraw();
       },
       easeInOut,
     );
-    tag(kmText(c.km), "km", () => {
+    tag(`${count(round.clueMi[i])} mi`, "km", () => {
       // Only the longest stretch drawn keeps its tag, so a tag never sits
       // on the line drawn past it.
       if (clue.shown < c.km - 0.01 || clue.to > c.km + 0.01 || done)
@@ -740,6 +792,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
       return { lon: e.lon, lat: e.lat, ux: dx / len, uy: dy / len };
     });
     return Promise.all([fit, grow]).then(() => {
+      if (g !== gen) return;
       clue.shown = Math.max(clue.shown, c.km);
       m.redraw();
     });
@@ -750,13 +803,17 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     busyClue = true;
     read = i + 1;
     save();
+    buySound();
     const li = openCard(i, true);
     pop(li, "\u22121,000");
     void setWorth(CAPS[read], true);
     const c = clues[i];
-    announce.textContent = `${c.label}: ${c.name}${c.km ? `, ${kmText(c.km)} drawn on the map` : ""}. Up to ${count(CAPS[read])} points.`;
+    const drawn =
+      i < 2 ? `, ${count(round.clueMi[i])} miles drawn on the map` : "";
+    announce.textContent = `${c.label}: ${c.name}${drawn}. Up to ${count(CAPS[read])} points.`;
+    const g = gen;
     void drawClue(i, true).then(() => {
-      busyClue = false;
+      if (g === gen) busyClue = false;
     });
   }
 
@@ -775,6 +832,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
       )
         pins.tapNear(next);
       else pins.drop(next, was);
+      pickSound(was ? 1 : 0);
     } else pins.slide(next);
     if (never) setNever(false);
     lockBtn.disabled = false;
@@ -796,6 +854,8 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
   neverBtn.addEventListener("click", () => {
     if (done) return;
     setNever(!never);
+    if (never) pickSound(2);
+    else unpickSound();
     announce.textContent = never
       ? "Your guess: it never reaches the sea."
       : "Guess cleared. Tap the coast.";
@@ -849,6 +909,17 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     );
   });
 
+  // Browsers only start audio inside a gesture: the first touch or key wakes
+  // the sound for the rest of the visit.
+  let woke = false;
+  const wake = () => {
+    if (woke) return;
+    woke = true;
+    unlockSound();
+  };
+  root.addEventListener("pointerdown", wake);
+  root.addEventListener("keydown", wake);
+
   // Every key presses the moment it's touched, not on release.
   root.addEventListener("pointerdown", (e) => {
     const k = (e.target as Element).closest<HTMLButtonElement>(".dl-key");
@@ -887,15 +958,25 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
 
   /* ------------------------------------------------------------ saving */
 
-  function save(): void {
-    writeStore(STORE, {
-      day,
-      read,
-      pin: pin ? [pin.lon, pin.lat] : null,
-      never,
-      done,
-    });
+  function progress(): Progress {
+    return { read, pin: pin ? [pin.lon, pin.lat] : null, never, done };
   }
+  function save(): void {
+    if (mode === "daily") {
+      writeStore(STORE, { day, ...progress() });
+      return;
+    }
+    if (!more.current) return;
+    more.current = { ...more.current, ...progress() };
+    writeStore(MORE_STORE, more);
+  }
+  /** Which of today's ten this More drop is, from 1. */
+  const moreN = () =>
+    more.current
+      ? Math.max(1, more.played.indexOf(more.current.i) + 1)
+      : more.played.length;
+  const morePoints = () =>
+    Object.values(more.scores).reduce((a, b) => a + (Number(b) || 0), 0);
 
   /* ------------------------------------------------------------ the answer */
 
@@ -906,43 +987,78 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
   function fillCard(res: Result): void {
     const sink = round.end.kind === "sink";
     q("[data-ds-card-kicker]").textContent =
-      `Downstream ${list} \u00b7 ${shortDate()}`;
+      mode === "daily"
+        ? `Downstream ${list} \u00b7 ${shortDate()}`
+        : `More drops \u00b7 ${moreN()} of ${MORE_PER_DAY}`;
     q("[data-ds-card-sea]").textContent = round.end.sea;
     q("[data-ds-card-at]").textContent = round.end.at;
     q("[data-ds-card-len]").textContent = sink
-      ? `${kmText(round.totalKm)} to ${theSea(round.end.sea)}`
-      : `${kmText(round.totalKm)} to the sea`;
+      ? `${miText(round.totalKm)} to ${theSea(round.end.sea)}`
+      : `${miText(round.totalKm)} to the sea`;
     const route = q("[data-ds-route]");
     route.innerHTML = "";
     const row = (km: number, name: string, end = false) => {
       const li = document.createElement("li");
       if (end) li.className = "is-end";
       li.innerHTML = `<span class="km"></span><span class="dot"></span><span class="nm"></span>`;
-      li.children[0].textContent = kmText(km);
+      li.children[0].textContent = miText(km);
       li.children[2].textContent = name;
       route.append(li);
     };
     for (const w of round.waters) row(w.km, w.name);
     row(round.totalKm, round.end.sea, true);
-    q("[data-ds-fact]").textContent = round.fact;
+    const fact = q("[data-ds-fact]");
+    fact.textContent = round.fact ?? "";
+    fact.hidden = !round.fact;
     const note = q("[data-ds-note]");
     note.textContent = round.note ?? "";
     note.hidden = !round.note;
-    const src = q<HTMLAnchorElement>("[data-ds-fact-src]");
-    src.href = round.factUrl;
-    src.textContent = round.factUrl.includes("wikipedia.org")
-      ? `Wikipedia, ${decodeURIComponent(round.factUrl.split("/wiki/")[1]).replace(/_/g, " ")}`
-      : "National Park Service";
+    const srcLine = q("[data-ds-fact-line]");
+    srcLine.hidden = !round.factUrl;
+    if (round.factUrl) {
+      const src = q<HTMLAnchorElement>("[data-ds-fact-src]");
+      src.href = round.factUrl;
+      src.textContent = round.factUrl.includes("wikipedia.org")
+        ? `Wikipedia, ${decodeURIComponent(round.factUrl.split("/wiki/")[1]).replace(/_/g, " ")}`
+        : "National Park Service";
+    }
     const guess = never
       ? "It never gets there"
       : res.err === 0
         ? res.off
-        : `${count(res.err ?? 0)} km off`;
+        : `${count(res.err ?? 0)} mi off`;
     const pts = q("[data-ds-points]");
     pts.innerHTML = `<dt>Clues read</dt><dd></dd><dt>Your guess</dt><dd></dd><dt class="is-total">Score</dt><dd class="is-total" data-ds-total>0</dd>`;
     pts.children[1].textContent = `${read} of ${CLUES} \u00b7 up to ${count(res.cap)}`;
     pts.children[3].textContent = `${guess} \u00b7 \u00d7${Math.round(res.acc * 100)}%`;
-    copyBtn.textContent = sharesNatively() ? "Share result" : "Copy result";
+    fillKeys();
+  }
+
+  /**
+   * The way on from the answer, since the title and its keys have gone:
+   * today's drop offers More drops and its share; a More drop offers the next
+   * one until the tenth, then the day's total and today's drop.
+   */
+  function fillKeys(): void {
+    const key = (data: string, text: string, amber = false) =>
+      `<button type="button" class="dl-key dl-key-small${amber ? " dl-key-amber" : ""}" data-ds-${data}>${text}</button>`;
+    const whole = key("route-key", "Whole river");
+    let total = "";
+    if (mode === "daily") {
+      const share = sharesNatively() ? "Share result" : "Copy result";
+      cardKeys.innerHTML =
+        key("to-more", "Play more drops", true) + key("copy", share) + whole;
+    } else if (more.played.length < MORE_PER_DAY) {
+      cardKeys.innerHTML =
+        key("next", "Next drop", true) +
+        key("to-daily", "Today's drop") +
+        whole;
+    } else {
+      total = `That's all ten for today, ${count(morePoints())} points. Ten more turn up tomorrow`;
+      cardKeys.innerHTML = key("to-daily", "Today's drop", true) + whole;
+    }
+    moreTotal.textContent = total;
+    moreTotal.hidden = !total;
   }
 
   function showBanner(res: Result, plan: RevealPlan, animate: boolean): void {
@@ -954,6 +1070,11 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     el.children[1].textContent = res.off;
     ui.append(el);
     if (!animate || reduced()) return;
+    // The thump as it lands, at the bottom of its drop.
+    const g = gen;
+    window.setTimeout(() => {
+      if (g === gen) stampSound();
+    }, 120);
     el.animate(
       [
         { transform: "translateY(-110%)" },
@@ -1006,14 +1127,17 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
       { duration: 320, easing: "steps(8, end)" },
     );
     const ms = Math.min(plan.count, 500 + res.score / 4);
+    const g = gen;
     return wait(200).then(() =>
       tween(
         ms,
         (k) => {
+          if (g !== gen) return;
           const v = res.score * countEase(plan, k);
-          total.textContent = count(
-            k >= 1 ? res.score : Math.floor(v / 10) * 10,
-          );
+          const text = count(k >= 1 ? res.score : Math.floor(v / 10) * 10);
+          if (text !== total.textContent && res.score > 0)
+            tickSound(0.6 + 0.4 * k, true);
+          total.textContent = text;
         },
         (k) => {
           const steps = Math.max(6, Math.round(ms / 40));
@@ -1033,13 +1157,19 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
 
   async function lock(restored = false): Promise<void> {
     if (done || (!pin && !never)) return;
+    const g = gen;
+    const live = () => g === gen;
     done = true;
+    const res = result();
+    if (mode === "more" && more.current)
+      more.scores[String(more.current.i)] = res.score;
     save();
     root.classList.add("ds-done");
     setHow(false);
     clearTags();
-    const res = result();
     const plan = planForTier(res.tier);
+    // The tenth More drop of the day ends the day's set.
+    const lastOfDay = mode === "more" && more.played.length >= MORE_PER_DAY;
     ans = {
       res,
       plan,
@@ -1055,14 +1185,18 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     card.hidden = false;
     card.style.visibility = "hidden";
     const say = () => {
-      announce.textContent = `${res.verdict}. ${never ? "" : `${res.off}. `}It reaches ${theSea(round.end.sea)} ${round.end.at}, ${kmText(round.totalKm)} from the drop. ${count(res.score)} points.`;
+      const off = res.off.replace(/ mi off$/, " miles off");
+      announce.textContent = `${res.verdict}. ${never ? "" : `${off}. `}It reaches ${theSea(round.end.sea)} ${round.end.at}, ${miText(round.totalKm).replace(/ mi$/, " miles")} from the drop. ${count(res.score)} points.`;
     };
     // Lock it in has gone, so the keyboard carries on from the card.
     const focusCard = () =>
       q<HTMLElement>("[data-ds-card-sea]").focus({ preventScroll: true });
 
     if (restored || reduced()) {
+      // A restored round plays nothing; under reduced motion only the hit.
+      if (!restored) hitSound(res.tier);
       await m.fit(finalBox(), { animate: false, room: roomAnswer() });
+      if (!live()) return;
       ans.head = round.totalKm;
       ans.findT = ans.lockT = ans.lineT = 1;
       showBanner(res, plan, false);
@@ -1070,33 +1204,44 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
       if (!restored) {
         say();
         focusCard();
+        if (lastOfDay) doneSound();
       }
       m.redraw();
       return;
     }
 
+    lockSound();
     if (pin) pins.press(0);
     m.redraw();
     await wait(160);
+    if (!live()) return;
     const total = round.totalKm;
     const look = total * 0.12;
     const span = total < 200 ? 0.05 : 0.15;
     const startBox = atLeast(boxOf(0, look, [dropPt]), span);
     await m.fit(startBox, { animate: true, ms: 420, room: roomAnswer() });
+    if (!live()) return;
     showTape();
 
     // The run: the drop follows its river, the camera widening to keep the
-    // whole trip so far in view, and your pin joining it near the end.
+    // whole trip so far in view, and your pin joining it near the end. The
+    // tape ticks as it counts, closer in pitch and further apart as it
+    // crawls into the end.
     const RUN = dur(1900 + 320 * res.tier);
     let cur = startBox;
     let last = now();
     const t0 = last;
+    let nextTick = 0;
     await new Promise<void>((resolve) => {
       const step = (t: number) => {
-        if (!ans) return resolve();
+        if (!ans || !live()) return resolve();
         const k = Math.min(1, (t - t0) / RUN);
         const e = crawl(k, plan.crawl);
         ans.head = total * e;
+        if (t >= nextTick && k < 1) {
+          tickSound(e);
+          nextTick = t + 28 + 110 * e * e;
+        }
         const withPin = e > 0.72 ? [dropPt, pin] : [dropPt];
         const target = atLeast(
           boxOf(0, Math.min(total, ans.head + look), withPin),
@@ -1117,6 +1262,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
       };
       requestAnimationFrame(step);
     });
+    if (!live() || !ans) return;
     ans.head = total;
 
     const settle = m.fit(finalBox(), {
@@ -1125,33 +1271,37 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
       room: roomAnswer(),
     });
     if (plan.hold > 0) {
+      holdSound(plan.hold);
       await Promise.all([
         settle,
         tween(
           plan.hold,
           (k) => {
-            if (ans) ans.dim = plan.dim * k;
+            if (ans && live()) ans.dim = plan.dim * k;
             m.redraw();
           },
           (k) => k * k,
         ),
       ]);
     } else await settle;
+    if (!live()) return stopHold();
     await tween(
       plan.slam,
       (k) => {
-        if (ans) ans.findT = k;
+        if (ans && live()) ans.findT = k;
         m.redraw();
       },
       (k) => k,
     );
+    if (!live() || !ans) return stopHold();
     ans.hitAt = now();
+    hitSound(res.tier);
     if (plan.flash && tape) tape.dataset.tier = String(res.tier);
     if (plan.hold > 0)
       void tween(
         320,
         (k) => {
-          if (ans) ans.dim = plan.dim * (1 - k);
+          if (ans && live()) ans.dim = plan.dim * (1 - k);
           m.redraw();
         },
         (k) => Math.round(k * 4) / 4,
@@ -1161,7 +1311,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
       ? tween(
           360,
           (k) => {
-            if (ans) ans.lineT = k;
+            if (ans && live()) ans.lineT = k;
             m.redraw();
           },
           (k) => Math.round(k * 8) / 8,
@@ -1170,11 +1320,12 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     await tween(
       plan.stamp ? 280 : 220,
       (k) => {
-        if (ans) ans.lockT = k;
+        if (ans && live()) ans.lockT = k;
         m.redraw();
       },
       (k) => k,
     );
+    if (!live()) return;
     // Only now, with the map showing where, does the name go up.
     showBanner(res, plan, true);
     if (tape) {
@@ -1190,12 +1341,16 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     say();
     await lineDone;
     await wait(140);
+    if (!live()) return;
+    // The card shows as it starts sliding in, so it can take focus then.
+    const shown = showCard(res, plan, true);
     focusCard();
-    await showCard(res, plan, true);
+    await shown;
+    if (live() && lastOfDay) doneSound();
   }
   lockBtn.addEventListener("click", () => void lock());
 
-  copyBtn.addEventListener("click", async () => {
+  async function share(btn: HTMLButtonElement): Promise<void> {
     const res = result();
     const label = sharesNatively() ? "Share result" : "Copy result";
     const text = shareText(
@@ -1220,71 +1375,226 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     } catch {
       ok = false;
     }
-    copyBtn.textContent = ok ? "Copied" : "Couldn't copy";
+    btn.textContent = ok ? "Copied" : "Couldn't copy";
     window.setTimeout(() => {
-      copyBtn.textContent = label;
+      btn.textContent = label;
     }, 1800);
-  });
-  routeBtn.addEventListener("click", () => {
+  }
+  const wholeRiver = () =>
     void m.fit(finalBox(), {
       animate: !reduced(),
       ms: 420,
       room: roomAnswer(),
     });
+  q("[data-ds-whole]").addEventListener("click", wholeRiver);
+  cardKeys.addEventListener("click", (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>("button");
+    if (!b) return;
+    if (b.matches("[data-ds-copy]")) void share(b);
+    else if (b.matches("[data-ds-route-key]")) wholeRiver();
+    else if (b.matches("[data-ds-to-more]")) {
+      nextSound();
+      void setMode("more", true);
+    } else if (b.matches("[data-ds-to-daily]")) {
+      nextSound();
+      void setMode("daily", true);
+    } else if (b.matches("[data-ds-next]")) {
+      nextSound();
+      dealMore();
+    }
   });
 
   /* ------------------------------------------------------------ the round */
 
-  dayEl.textContent = `Downstream ${list} \u00b7 ${shortDate()}`;
-  q("[data-ds-height]").textContent = `${count(round.heightM)} m`;
-  q("[data-ds-place]").textContent = round.place;
-  q("[data-ds-region]").textContent = round.region;
-  buildHand();
-  worth.textContent = count(CAPS[0]);
+  /** The date line: today's list and date, or how far into More drops. */
+  function syncMeta(): void {
+    dayEl.textContent =
+      mode === "daily"
+        ? `Downstream ${list} \u00b7 ${shortDate()}`
+        : `Drop ${moreN()} of ${MORE_PER_DAY} today`;
+    const n = q("[data-ds-count]");
+    n.textContent = mode === "more" ? `${moreN()} of ${MORE_PER_DAY}` : "";
+    n.hidden = mode !== "more";
+  }
+
+  /** Puts a round on the board, as far along as `saved` says. */
+  async function loadRound(next: Round, saved: Progress | null): Promise<void> {
+    gen++;
+    const g = gen;
+    stopHold();
+    round = next;
+    clues = cluesFor(round);
+    dropPt = { lon: round.drop[0], lat: round.drop[1] };
+    endPt = { lon: round.end.lon, lat: round.end.lat };
+    pin = null;
+    never = false;
+    read = 0;
+    done = false;
+    ans = null;
+    busyClue = false;
+    clue.shown = clue.to = 0;
+    pins.clear();
+    clearTags();
+    tape?.remove();
+    tape = null;
+    ui.querySelectorAll(".dl-banner").forEach((el) => el.remove());
+    root.classList.remove("ds-done", "ds-card-up");
+    card.hidden = true;
+    card.style.visibility = "";
+    neverBtn.setAttribute("aria-pressed", "false");
+    lockBtn.disabled = true;
+    syncMeta();
+    q("[data-ds-height]").textContent = `${count(round.heightFt)} ft`;
+    q("[data-ds-place]").textContent = round.place;
+    q("[data-ds-region]").textContent = round.region;
+    buildHand();
+    worth.textContent = count(CAPS[0]);
+    sizeMap();
+    const d = round.drop;
+    await m.fit(
+      { w: d[0] - 3.4, e: d[0] + 3.4, s: d[1] - 2.1, n: d[1] + 2.1 },
+      { animate: false, room: roomPlay() },
+    );
+    if (g !== gen) return;
+
+    if (saved) {
+      for (let i = 0; i < saved.read; i++) {
+        read = i + 1;
+        openCard(i, false);
+        if (clues[i].km) {
+          clue.to = clue.shown = Math.max(clue.shown, clues[i].km);
+          await drawClue(i, false);
+          if (g !== gen) return;
+        }
+      }
+      worth.textContent = count(CAPS[read]);
+      if (saved.pin) {
+        pin = { lon: saved.pin[0], lat: saved.pin[1] };
+        lockBtn.disabled = false;
+      }
+      if (saved.never) setNever(true);
+      if (saved.done) {
+        await lock(true);
+        return;
+      }
+    }
+    tag(`${count(round.heightFt)} ft`, "", () => {
+      if (!reduced() && now() - fallAt < FALL_MS + 60) return null;
+      return { lon: d[0], lat: d[1], dx: 14, dy: -26 };
+    });
+    announce.textContent = `A raindrop lands at ${round.place}, ${round.region}, ${count(round.heightFt)} feet up. Where does it reach the sea?`;
+    await uncovered;
+    if (g !== gen) return;
+    fallAt = now();
+    m.redraw();
+  }
+
+  /** Resolves once the hobby scene that opened the page has gone. */
+  const uncovered = new Promise<void>((resolve) => {
+    if (covered()) whenUncovered(resolve);
+    else resolve();
+  });
+
+  /** Deals the next More drop: one this browser has never started, if any. */
+  function dealMore(): boolean {
+    if (!pool) return false;
+    const i = pickMore(dayOrder(pool.length, day), more);
+    if (i == null) return false;
+    more = { ...startMore(more, i), current: null };
+    more.played = [...more.played, i];
+    more.current = { i, read: 0, pin: null, never: false, done: false };
+    writeStore(MORE_STORE, more);
+    void loadRound(pool[i], null);
+    return true;
+  }
+
+  /** The keys in the title say which set this is, and so does the URL. */
+  function showMode(next: Mode, fromUser: boolean): void {
+    modes
+      .querySelectorAll<HTMLElement>('[role="radio"]')
+      .forEach((o) =>
+        o.setAttribute("aria-checked", String(o.dataset.value === next)),
+      );
+    if (fromUser)
+      history.replaceState(
+        history.state,
+        "",
+        `${location.pathname}${location.search}${next === "more" ? "#more-drops" : ""}`,
+      );
+  }
+
+  // The set asked for last; `mode` changes only once its round is on the
+  // board, so the two differ while More drops loads.
+  let wanted: Mode = "daily";
+  async function setMode(next: Mode, fromUser: boolean): Promise<void> {
+    wanted = next;
+    showMode(next, fromUser);
+    if (next === "daily") {
+      mode = "daily";
+      root.classList.remove("ds-loading");
+      await loadRound(daily, readSaved(readStore(STORE), day));
+      return;
+    }
+    if (!pool) {
+      root.classList.add("ds-loading");
+      dayEl.textContent = "Loading more drops...";
+      try {
+        const extra: MoreData = unpackSet(
+          (await import("./downstream-more.json"))
+            .default as unknown as MoreData,
+        );
+        if (!extra.rounds.length) throw new Error("no More drops");
+        pool = extra.rounds;
+        LAKES = [...data.lakes, ...extra.lakes];
+      } catch {
+        root.classList.remove("ds-loading");
+        if (wanted !== "more") return;
+        // Today's drop is always there. A pool that won't load is usually a
+        // deploy that replaced it, so a reload fixes it.
+        await setMode("daily", fromUser);
+        dayEl.textContent =
+          "More drops didn't load. Reload the page to try again.";
+        return;
+      }
+      root.classList.remove("ds-loading");
+      if (wanted !== "more") return;
+    }
+    mode = "more";
+    const raw = readStore(MORE_STORE);
+    const state = readMore(raw, day);
+    let current = readCurrent(raw, pool.length);
+    // A drop left half-played carries over as the day's first.
+    if (current && (raw as MoreSaved).day !== day) {
+      if (current.done) current = null;
+      else state.played = [current.i];
+    }
+    more = { ...state, current };
+    if (current) await loadRound(pool[current.i], current);
+    else if (more.played.length < MORE_PER_DAY) dealMore();
+    else {
+      // Ten played but none to show, which only a cleared or edited store
+      // can cause. Today's drop is still there to play.
+      await setMode("daily", false);
+      dayEl.textContent = "That's all ten more drops for today";
+    }
+  }
+
+  initUnderlineTabs(modes);
+  modes.addEventListener("utabs:change", (event) => {
+    const value = (event as CustomEvent<string>).detail;
+    const next: Mode = value === "more" ? "more" : "daily";
+    if (next === wanted) return;
+    nextSound();
+    void setMode(next, true);
+  });
+
+  // The mute key sits beside How to play.
+  trow.append(soundKey("dl-key dl-key-small"));
 
   // Fonts first, so the panels have their real sizes before the camera
   // frames anything.
   await (document.fonts ? document.fonts.ready : Promise.resolve());
-  sizeMap();
-  const d = round.drop;
-  await m.fit(
-    { w: d[0] - 3.4, e: d[0] + 3.4, s: d[1] - 2.1, n: d[1] + 2.1 },
-    { animate: false, room: roomPlay() },
-  );
-
-  const saved = readSaved(readStore(STORE), day);
-  if (saved) {
-    for (let i = 0; i < saved.read; i++) {
-      read = i + 1;
-      openCard(i, false);
-      if (clues[i].km) {
-        clue.to = clue.shown = Math.max(clue.shown, clues[i].km);
-        await drawClue(i, false);
-      }
-    }
-    worth.textContent = count(CAPS[read]);
-    if (saved.pin) {
-      pin = { lon: saved.pin[0], lat: saved.pin[1] };
-      lockBtn.disabled = false;
-    }
-    if (saved.never) setNever(true);
-    if (saved.done) {
-      await lock(true);
-      return;
-    }
-  }
-  tag(`${count(round.heightM)} m`, "", () => {
-    if (!reduced() && now() - fallAt < FALL_MS + 60) return null;
-    return { lon: d[0], lat: d[1], dx: 14, dy: -26 };
-  });
-  announce.textContent = `A raindrop lands at ${round.place}, ${round.region}, ${count(round.heightM)} metres up. Where does it reach the sea?`;
-  // The drop falls once the opening scene, if any, has gone.
-  const start = () => {
-    fallAt = now();
-    m.redraw();
-  };
-  if (covered()) whenUncovered(start);
-  else start();
+  await setMode(location.hash === "#more-drops" ? "more" : "daily", false);
 
   addEventListener("resize", () => {
     sizeMap();
@@ -1294,6 +1604,20 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
   // For the checks in Playwright: where a place is on screen, and the round.
   (window as unknown as { __ds: unknown }).__ds = {
     round: () => round,
+    mode: () => mode,
+    /** Any round on the board by id, to look at it (it saves nothing). */
+    async load(id: string) {
+      let r = data.rounds.find((x) => x.id === id);
+      if (!r) {
+        if (!pool) await setMode("more", false);
+        r = pool?.find((x) => x.id === id);
+      }
+      if (!r) return false;
+      more = { ...more, current: null };
+      mode = "more";
+      await loadRound(r, null);
+      return true;
+    },
     show(lon: number, lat: number) {
       const box = boxOf(0, 0, [dropPt, { lon, lat }]);
       return m.fit(atLeast(box, 0.3), { animate: false, room: roomPlay() });

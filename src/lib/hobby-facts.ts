@@ -39,7 +39,7 @@ export function hobbyFacts(entry: Hobby): string | undefined {
         ? "New spot every day · 10 more a day"
         : "New spot every day";
     case "downstream":
-      return "New drop every day";
+      return "New drop every day · 10 more a day";
   }
   if (dayList) return "New list every day · 10 more a day";
   return undefined;
