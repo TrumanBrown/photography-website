@@ -238,7 +238,9 @@ function localHere(spot) {
 /* --------------------------------------------------------- iNaturalist */
 
 async function busiestMonth(spot) {
-  if (LOCAL) {
+  // Too few local records to tell the months apart: ask the API once.
+  const seen = HERE[spot.id]?.months.reduce((a, b) => a + b, 0) ?? 0;
+  if (LOCAL && seen >= 50) {
     const m = localHere(spot).months;
     let best = 1;
     for (let i = 2; i <= 12; i++) if (m[i] > m[best]) best = i;
@@ -489,8 +491,10 @@ async function photoFor(taxonId) {
         url: `https://inaturalist-open-data.s3.amazonaws.com/photos/${p.id}/medium.${p.ext}`,
         attribution: `(c) ${p.by}, some rights reserved (${p.license.replace("-", " ")})`,
       }))
-      .find(usable);
-    return { photo: photo ?? null, wiki: NAMES[taxonId]?.wiki ?? null };
+      .filter(usable);
+    // One photo per species everywhere: one already passed by eye first.
+    const pick = photo.find((p) => PHOTOS.checked[String(p.id)]) ?? photo[0];
+    return { photo: pick ?? null, wiki: NAMES[taxonId]?.wiki ?? null };
   }
   const j = await api(V1 + "taxa/" + taxonId);
   const t = j.results[0];
@@ -689,6 +693,17 @@ function choose(cands, height) {
   }
   return out.sort((a, b) => b.width - a.width);
 }
+
+/**
+ * Names as the page may print them: Wikidata's en and em dashes become
+ * hyphens (Wasatch–Cache National Forest), and a semicolon a comma, so a
+ * place name can't break site-copy's punctuation rules and drop a spot.
+ */
+const plain = (t) =>
+  t
+    .replace(/\s*[\u2013\u2014]\s*/g, "-")
+    .replace(/;/g, ",")
+    .replace(/!/g, "");
 
 /** Words in a place's name that say what kind of place, not which. */
 const GENERIC = new Set(
@@ -957,8 +972,8 @@ async function buildRound(spot, built) {
   return {
     round: {
       id: spot.id,
-      name: spot.name,
-      region: spot.region,
+      name: plain(spot.name),
+      region: plain(spot.region),
       lat: spot.lat,
       lon: spot.lon,
       sea: Boolean(spot.sea),
@@ -967,7 +982,7 @@ async function buildRound(spot, built) {
       tile,
       pub: { unit: pub.unit, name: pub.name, src: pub.src },
       peak: {
-        name: spot.peakName ?? peakW.name,
+        name: plain(spot.peakName ?? peakW.name),
         ft: peakF.ft,
         m: peakF.m,
         unit: peakF.unit,

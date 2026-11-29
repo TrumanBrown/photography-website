@@ -217,6 +217,1261 @@
       "peak": "Q7920222",
       "state": "California",
       "launch": true
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "region": "Japan",
+      "country": "Japan",
+      "lat": 35.68944,
+      "lon": 139.69167,
+      "place": "Q1490",
+      "peak": "Q11557455",
+      "kind": "town"
+    },
+    {
+      "id": "flagstaff",
+      "name": "Flagstaff",
+      "region": "Arizona",
+      "state": "Arizona",
+      "country": "United States",
+      "lat": 35.19917,
+      "lon": -111.63111,
+      "place": "Q79842",
+      "peak": "Q1239004",
+      "kind": "town"
+    },
+    {
+      "id": "melbourne",
+      "name": "Melbourne",
+      "region": "Victoria, Australia",
+      "state": "Victoria",
+      "country": "Australia",
+      "lat": -37.81417,
+      "lon": 144.96306,
+      "place": "Q3141",
+      "peak": "Q5295502",
+      "kind": "town"
+    },
+    {
+      "id": "mexico-city",
+      "name": "Mexico City",
+      "region": "Mexico",
+      "country": "Mexico",
+      "lat": 19.35377,
+      "lon": -99.13589,
+      "place": "Q1489",
+      "peak": "Q3505665",
+      "kind": "town"
+    },
+    {
+      "id": "new-york-city",
+      "name": "New York City",
+      "region": "New York",
+      "state": "New York",
+      "country": "United States",
+      "lat": 40.71278,
+      "lon": -74.00611,
+      "place": "Q60",
+      "peak": "Q5577260",
+      "kind": "town"
+    },
+    {
+      "id": "windhoek",
+      "name": "Windhoek",
+      "region": "Khomas Region, Namibia",
+      "state": "Khomas Region",
+      "country": "Namibia",
+      "lat": -22.57,
+      "lon": 17.08361,
+      "place": "Q3935",
+      "peak": "Q1943758",
+      "kind": "town"
+    },
+    {
+      "id": "canberra",
+      "name": "Canberra",
+      "region": "Australian Capital Territory, Australia",
+      "state": "Australian Capital Territory",
+      "country": "Australia",
+      "lat": -35.29306,
+      "lon": 149.12694,
+      "place": "Q3114",
+      "peak": "Q8537027",
+      "kind": "town"
+    },
+    {
+      "id": "la-paz",
+      "name": "La Paz",
+      "region": "La Paz Department, Bolivia",
+      "state": "La Paz Department",
+      "country": "Bolivia",
+      "lat": -16.49583,
+      "lon": -68.13333,
+      "place": "Q1491",
+      "peak": "Q18359089",
+      "kind": "town"
+    },
+    {
+      "id": "honolulu",
+      "name": "Honolulu",
+      "region": "Hawaii",
+      "state": "Hawaii",
+      "country": "United States",
+      "lat": 21.30472,
+      "lon": -157.85722,
+      "place": "Q18094",
+      "peak": "Q7683805",
+      "kind": "town"
+    },
+    {
+      "id": "sucre",
+      "name": "Sucre",
+      "region": "Chuquisaca Department, Bolivia",
+      "state": "Chuquisaca Department",
+      "country": "Bolivia",
+      "lat": -19.0475,
+      "lon": -65.26,
+      "place": "Q2907",
+      "peak": "Q21806941",
+      "kind": "town"
+    },
+    {
+      "id": "sao-paulo",
+      "name": "São Paulo",
+      "region": "Brazil",
+      "country": "Brazil",
+      "lat": -23.55039,
+      "lon": -46.63395,
+      "place": "Q174",
+      "peak": "Q2500246",
+      "kind": "town"
+    },
+    {
+      "id": "aguascalientes-city",
+      "name": "Aguascalientes City",
+      "region": "Aguascalientes, Mexico",
+      "state": "Aguascalientes",
+      "country": "Mexico",
+      "lat": 21.88083,
+      "lon": -102.29611,
+      "place": "Q200805",
+      "peak": "Q27788219",
+      "kind": "town"
+    },
+    {
+      "id": "tucson",
+      "name": "Tucson",
+      "region": "Arizona",
+      "state": "Arizona",
+      "country": "United States",
+      "lat": 32.22167,
+      "lon": -110.92639,
+      "place": "Q18575",
+      "peak": "Q7784201",
+      "kind": "town"
+    },
+    {
+      "id": "guanajuato",
+      "name": "Guanajuato",
+      "region": "Mexico",
+      "country": "Mexico",
+      "lat": 21.01778,
+      "lon": -101.25667,
+      "place": "Q61306",
+      "peak": "Q99075402",
+      "kind": "town"
+    },
+    {
+      "id": "graz",
+      "name": "Graz",
+      "region": "Styria, Austria",
+      "state": "Styria",
+      "country": "Austria",
+      "lat": 47.07083,
+      "lon": 15.43861,
+      "place": "Q13298",
+      "peak": "Q1750156",
+      "kind": "town"
+    },
+    {
+      "id": "san-cristobal-de-las-casas",
+      "name": "San Cristóbal de Las Casas",
+      "region": "Chiapas, Mexico",
+      "state": "Chiapas",
+      "country": "Mexico",
+      "lat": 16.73702,
+      "lon": -92.63756,
+      "place": "Q524894",
+      "peak": "Q31450321",
+      "kind": "town"
+    },
+    {
+      "id": "orlando",
+      "name": "Orlando",
+      "region": "Florida",
+      "state": "Florida",
+      "country": "United States",
+      "lat": 28.53361,
+      "lon": -81.38667,
+      "place": "Q49233",
+      "peak": "Q7635010",
+      "kind": "town"
+    },
+    {
+      "id": "ambato",
+      "name": "Ambato",
+      "region": "Tungurahua Province, Ecuador",
+      "state": "Tungurahua Province",
+      "country": "Ecuador",
+      "lat": -1.24222,
+      "lon": -78.62889,
+      "place": "Q210161",
+      "peak": "Q14081",
+      "kind": "town"
+    },
+    {
+      "id": "montpellier",
+      "name": "Montpellier",
+      "region": "Occitania, France",
+      "state": "Occitania",
+      "country": "France",
+      "lat": 43.61092,
+      "lon": 3.87723,
+      "place": "Q6441",
+      "peak": "Q1307926",
+      "kind": "town"
+    },
+    {
+      "id": "stelvio-pass",
+      "name": "Stelvio Pass",
+      "region": "Stelvio National Park, Italy",
+      "state": "Lombardy",
+      "country": "Italy",
+      "lat": 46.53,
+      "lon": 10.454,
+      "place": "Q1334855",
+      "peak": "Q650695",
+      "kind": "pass"
+    },
+    {
+      "id": "palo-alto",
+      "name": "Palo Alto",
+      "region": "California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.44444,
+      "lon": -122.16,
+      "place": "Q47265",
+      "peak": "Q4921338",
+      "kind": "town"
+    },
+    {
+      "id": "patscherkofel",
+      "name": "Patscherkofel",
+      "region": "Tyrol, Austria",
+      "state": "Tyrol",
+      "country": "Austria",
+      "lat": 47.20861,
+      "lon": 11.46056,
+      "place": "Q695264",
+      "peak": "Q360824",
+      "kind": "summit"
+    },
+    {
+      "id": "tijuana",
+      "name": "Tijuana",
+      "region": "Baja California, Mexico",
+      "state": "Baja California",
+      "country": "Mexico",
+      "lat": 32.53645,
+      "lon": -117.03715,
+      "place": "Q124739",
+      "peak": "Q20537228",
+      "kind": "town"
+    },
+    {
+      "id": "panajachel",
+      "name": "Panajachel",
+      "region": "Sololá Department, Guatemala",
+      "state": "Sololá Department",
+      "country": "Guatemala",
+      "lat": 14.73605,
+      "lon": -91.15584,
+      "place": "Q1634223",
+      "peak": "Q377571",
+      "kind": "town"
+    },
+    {
+      "id": "montpelier",
+      "name": "Montpelier",
+      "region": "Vermont",
+      "state": "Vermont",
+      "country": "United States",
+      "lat": 44.26586,
+      "lon": -72.57174,
+      "place": "Q26426",
+      "peak": "Q6923096",
+      "kind": "town"
+    },
+    {
+      "id": "copacabana",
+      "name": "Copacabana",
+      "region": "La Paz Department, Bolivia",
+      "state": "La Paz Department",
+      "country": "Bolivia",
+      "lat": -16.16556,
+      "lon": -69.08556,
+      "place": "Q114211",
+      "peak": "Q5763064",
+      "kind": "town"
+    },
+    {
+      "id": "san-jose",
+      "name": "San José",
+      "region": "San José Province, Costa Rica",
+      "state": "San José Province",
+      "country": "Costa Rica",
+      "lat": 9.93274,
+      "lon": -84.07961,
+      "place": "Q3070",
+      "peak": "Q809647",
+      "kind": "town"
+    },
+    {
+      "id": "la-barillette",
+      "name": "La Barillette",
+      "region": "Canton of Vaud, Switzerland",
+      "state": "Canton of Vaud",
+      "country": "Switzerland",
+      "lat": 46.43005,
+      "lon": 6.1245,
+      "place": "Q3206454",
+      "peak": "Q675628",
+      "kind": "summit"
+    },
+    {
+      "id": "long-beach",
+      "name": "Long Beach",
+      "region": "California",
+      "state": "California",
+      "country": "United States",
+      "lat": 33.76806,
+      "lon": -118.19556,
+      "place": "Q16739",
+      "peak": "Q7512690",
+      "kind": "town"
+    },
+    {
+      "id": "fellhorn",
+      "name": "Fellhorn",
+      "region": "Vorarlberg, Germany",
+      "state": "Vorarlberg",
+      "country": "Germany",
+      "lat": 47.35056,
+      "lon": 10.2175,
+      "place": "Q554414",
+      "peak": "Q671067",
+      "kind": "summit"
+    },
+    {
+      "id": "porto",
+      "name": "Porto",
+      "region": "Porto District, Portugal",
+      "state": "Porto District",
+      "country": "Portugal",
+      "lat": 41.15,
+      "lon": -8.61083,
+      "place": "Q36433",
+      "peak": "Q31798349",
+      "kind": "town"
+    },
+    {
+      "id": "punta-marguareis",
+      "name": "Punta Marguareis",
+      "region": "Parco naturale della Alta Valle Pesio e Tanaro, Italy",
+      "state": "Piedmont",
+      "country": "Italy",
+      "lat": 44.17333,
+      "lon": 7.68444,
+      "place": "Q1767616",
+      "peak": "Q1611921",
+      "kind": "summit"
+    },
+    {
+      "id": "charlotte",
+      "name": "Charlotte",
+      "region": "North Carolina",
+      "state": "North Carolina",
+      "country": "United States",
+      "lat": 35.22694,
+      "lon": -80.84333,
+      "place": "Q16565",
+      "peak": "Q5189181",
+      "kind": "town"
+    },
+    {
+      "id": "pisac",
+      "name": "Písac",
+      "region": "Cusco Department, Peru",
+      "state": "Cusco Department",
+      "country": "Peru",
+      "lat": -13.4213,
+      "lon": -71.8505,
+      "place": "Q950398",
+      "peak": "Q17782891",
+      "kind": "town"
+    },
+    {
+      "id": "valencia",
+      "name": "Valencia",
+      "region": "Valencian Community, Spain",
+      "state": "Valencian Community",
+      "country": "Spain",
+      "lat": 39.47,
+      "lon": -0.37639,
+      "place": "Q8818",
+      "peak": "Q11937202",
+      "kind": "town"
+    },
+    {
+      "id": "conococha-lake",
+      "name": "Conococha Lake",
+      "region": "Áncash Department, Peru",
+      "state": "Áncash Department",
+      "country": "Peru",
+      "lat": -10.12778,
+      "lon": -77.28333,
+      "place": "Q1800526",
+      "peak": "Q25053035",
+      "kind": "lake"
+    },
+    {
+      "id": "providence",
+      "name": "Providence",
+      "region": "Rhode Island",
+      "state": "Rhode Island",
+      "country": "United States",
+      "lat": 41.82399,
+      "lon": -71.41283,
+      "place": "Q18383",
+      "peak": "Q956395",
+      "kind": "town"
+    },
+    {
+      "id": "lake-tragadero",
+      "name": "Lake Tragadero",
+      "region": "Junín Department, Peru",
+      "state": "Junín Department",
+      "country": "Peru",
+      "lat": -11.76417,
+      "lon": -75.54167,
+      "place": "Q6478144",
+      "peak": "Q25208214",
+      "kind": "lake"
+    },
+    {
+      "id": "cardiff",
+      "name": "Cardiff",
+      "region": "Wales, United Kingdom",
+      "state": "Wales",
+      "country": "United Kingdom",
+      "lat": 51.48167,
+      "lon": -3.17917,
+      "place": "Q10690",
+      "peak": "Q5057280",
+      "kind": "town"
+    },
+    {
+      "id": "socoroma",
+      "name": "Socoroma",
+      "region": "Arica y Parinacota Region, Chile",
+      "state": "Arica y Parinacota Region",
+      "country": "Chile",
+      "lat": -18.2636,
+      "lon": -69.6023,
+      "place": "Q7553059",
+      "peak": "Q931485",
+      "kind": "town"
+    },
+    {
+      "id": "el-paso",
+      "name": "El Paso",
+      "region": "Texas",
+      "state": "Texas",
+      "country": "United States",
+      "lat": 31.75917,
+      "lon": -106.48861,
+      "place": "Q16562",
+      "peak": "Q7055443",
+      "kind": "town"
+    },
+    {
+      "id": "fort-collins",
+      "name": "Fort Collins",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.56667,
+      "lon": -105.08333,
+      "place": "Q490732",
+      "peak": "Q8518702",
+      "kind": "town"
+    },
+    {
+      "id": "nice",
+      "name": "Nice",
+      "region": "Provence-Alpes-Côte d'Azur, France",
+      "state": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "lat": 43.70194,
+      "lon": 7.26833,
+      "place": "Q33959",
+      "peak": "Q3861609",
+      "kind": "town"
+    },
+    {
+      "id": "provo",
+      "name": "Provo",
+      "region": "Utah",
+      "state": "Utah",
+      "country": "United States",
+      "lat": 40.23389,
+      "lon": -111.65861,
+      "place": "Q23443",
+      "peak": "Q129705",
+      "kind": "town"
+    },
+    {
+      "id": "monterrey",
+      "name": "Monterrey",
+      "region": "Nuevo León, Mexico",
+      "state": "Nuevo León",
+      "country": "Mexico",
+      "lat": 25.68444,
+      "lon": -100.31806,
+      "place": "Q81033",
+      "peak": "Q63435533",
+      "kind": "town"
+    },
+    {
+      "id": "mount-rushmore",
+      "name": "Mount Rushmore",
+      "region": "Mount Rushmore National Memorial, South Dakota",
+      "state": "South Dakota",
+      "country": "United States",
+      "lat": 43.87889,
+      "lon": -103.45917,
+      "place": "Q83497",
+      "peak": "Q4876503",
+      "kind": "summit"
+    },
+    {
+      "id": "san-salvador",
+      "name": "San Salvador",
+      "region": "San Salvador Department, El Salvador",
+      "state": "San Salvador Department",
+      "country": "El Salvador",
+      "lat": 13.6976,
+      "lon": -89.19116,
+      "place": "Q3110",
+      "peak": "Q2577068",
+      "kind": "town"
+    },
+    {
+      "id": "prescott",
+      "name": "Prescott",
+      "region": "Arizona",
+      "state": "Arizona",
+      "country": "United States",
+      "lat": 34.54002,
+      "lon": -112.4685,
+      "place": "Q79931",
+      "peak": "Q6924259",
+      "kind": "town"
+    },
+    {
+      "id": "karlsruhe",
+      "name": "Karlsruhe",
+      "region": "Baden-Württemberg, Germany",
+      "state": "Baden-Württemberg",
+      "country": "Germany",
+      "lat": 49.01667,
+      "lon": 8.4,
+      "place": "Q1040",
+      "peak": "Q826805",
+      "kind": "town"
+    },
+    {
+      "id": "rio-rancho",
+      "name": "Rio Rancho",
+      "region": "New Mexico",
+      "state": "New Mexico",
+      "country": "United States",
+      "lat": 35.23338,
+      "lon": -106.66447,
+      "place": "Q33555",
+      "peak": "Q7943471",
+      "kind": "town"
+    },
+    {
+      "id": "cairns",
+      "name": "Cairns",
+      "region": "Queensland, Australia",
+      "state": "Queensland",
+      "country": "Australia",
+      "lat": -16.92556,
+      "lon": 145.77528,
+      "place": "Q189133",
+      "peak": "Q7963854",
+      "kind": "town"
+    },
+    {
+      "id": "centennial",
+      "name": "Centennial",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.59639,
+      "lon": -104.84389,
+      "place": "Q387322",
+      "peak": "Q4894686",
+      "kind": "town"
+    },
+    {
+      "id": "plymouth",
+      "name": "Plymouth",
+      "region": "England, United Kingdom",
+      "state": "England",
+      "country": "United Kingdom",
+      "lat": 50.37139,
+      "lon": -4.14222,
+      "place": "Q43382",
+      "peak": "Q15199311",
+      "kind": "town"
+    },
+    {
+      "id": "patagonia",
+      "name": "Patagonia",
+      "region": "Arizona",
+      "state": "Arizona",
+      "country": "United States",
+      "lat": 31.54167,
+      "lon": -110.75333,
+      "place": "Q1024689",
+      "peak": "Q287008",
+      "kind": "town"
+    },
+    {
+      "id": "newcastle",
+      "name": "Newcastle",
+      "region": "New South Wales, Australia",
+      "state": "New South Wales",
+      "country": "Australia",
+      "lat": -32.91667,
+      "lon": 151.75,
+      "place": "Q57278",
+      "peak": "Q21965712",
+      "kind": "town"
+    },
+    {
+      "id": "aspen",
+      "name": "Aspen",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.19222,
+      "lon": -106.82444,
+      "place": "Q205842",
+      "peak": "Q5050217",
+      "kind": "town"
+    },
+    {
+      "id": "vitry-sur-seine",
+      "name": "Vitry-sur-Seine",
+      "region": "Île-de-France, France",
+      "state": "Île-de-France",
+      "country": "France",
+      "lat": 48.7875,
+      "lon": 2.39278,
+      "place": "Q72248",
+      "peak": "Q529385",
+      "kind": "town"
+    },
+    {
+      "id": "centerville",
+      "name": "Centerville",
+      "region": "Utah",
+      "state": "Utah",
+      "country": "United States",
+      "lat": 40.92694,
+      "lon": -111.88,
+      "place": "Q483235",
+      "peak": "Q8525796",
+      "kind": "town"
+    },
+    {
+      "id": "nanaimo",
+      "name": "Nanaimo",
+      "region": "British Columbia, Canada",
+      "state": "British Columbia",
+      "country": "Canada",
+      "lat": 49.16417,
+      "lon": -123.93639,
+      "place": "Q16461",
+      "peak": "Q8529368",
+      "kind": "town"
+    },
+    {
+      "id": "durango",
+      "name": "Durango",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 37.2753,
+      "lon": -107.88,
+      "place": "Q1012665",
+      "peak": "Q49074728",
+      "kind": "town"
+    },
+    {
+      "id": "ramat-gan",
+      "name": "Ramat Gan",
+      "region": "Tel Aviv District, Israel",
+      "state": "Tel Aviv District",
+      "country": "Israel",
+      "lat": 32.07001,
+      "lon": 34.82354,
+      "place": "Q192807",
+      "peak": "Q126164404",
+      "kind": "town"
+    },
+    {
+      "id": "moab",
+      "name": "Moab",
+      "region": "Utah",
+      "state": "Utah",
+      "country": "United States",
+      "lat": 38.5725,
+      "lon": -109.54972,
+      "place": "Q130134",
+      "peak": "Q56279451",
+      "kind": "town"
+    },
+    {
+      "id": "bucaramanga",
+      "name": "Bucaramanga",
+      "region": "Santander Department, Colombia",
+      "state": "Santander Department",
+      "country": "Colombia",
+      "lat": 7.11861,
+      "lon": -73.11611,
+      "place": "Q243766",
+      "peak": "Q23706207",
+      "kind": "town"
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine",
+      "region": "Texas",
+      "state": "Texas",
+      "country": "United States",
+      "lat": 30.36083,
+      "lon": -103.66556,
+      "place": "Q661540",
+      "peak": "Q31522388",
+      "kind": "town"
+    },
+    {
+      "id": "kelowna",
+      "name": "Kelowna",
+      "region": "British Columbia, Canada",
+      "state": "British Columbia",
+      "country": "Canada",
+      "lat": 49.8801,
+      "lon": -119.4436,
+      "place": "Q232226",
+      "peak": "Q8530169",
+      "kind": "town"
+    },
+    {
+      "id": "grand-canyon-village",
+      "name": "Grand Canyon Village",
+      "region": "Grand Canyon National Park, Arizona",
+      "state": "Arizona",
+      "country": "United States",
+      "lat": 36.05333,
+      "lon": -112.13944,
+      "place": "Q182273",
+      "peak": "Q49008664",
+      "kind": "town"
+    },
+    {
+      "id": "wageningen",
+      "name": "Wageningen",
+      "region": "Gelderland, Netherlands",
+      "state": "Gelderland",
+      "country": "Netherlands",
+      "lat": 51.96444,
+      "lon": 5.66306,
+      "place": "Q1305",
+      "peak": "Q2155881",
+      "kind": "town"
+    },
+    {
+      "id": "ouray",
+      "name": "Ouray",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 38.0233,
+      "lon": -107.672,
+      "place": "Q1759444",
+      "peak": "Q495794",
+      "kind": "town"
+    },
+    {
+      "id": "kralendijk",
+      "name": "Kralendijk",
+      "region": "Netherlands",
+      "country": "Netherlands",
+      "lat": 12.15083,
+      "lon": -68.27667,
+      "place": "Q331584",
+      "peak": "Q21806631",
+      "kind": "town"
+    },
+    {
+      "id": "grand-lake",
+      "name": "Grand Lake",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.2506,
+      "lon": -105.824,
+      "place": "Q2275147",
+      "peak": "Q1317383",
+      "kind": "town"
+    },
+    {
+      "id": "lorrach",
+      "name": "Lörrach",
+      "region": "Baden-Württemberg, Germany",
+      "state": "Baden-Württemberg",
+      "country": "Germany",
+      "lat": 47.61556,
+      "lon": 7.66139,
+      "place": "Q6855",
+      "peak": "Q25630",
+      "kind": "town"
+    },
+    {
+      "id": "greer",
+      "name": "Greer",
+      "region": "Arizona",
+      "state": "Arizona",
+      "country": "United States",
+      "lat": 34.01,
+      "lon": -109.45861,
+      "place": "Q3476638",
+      "peak": "Q6919585",
+      "kind": "town"
+    },
+    {
+      "id": "coslada",
+      "name": "Coslada",
+      "region": "Community of Madrid, Spain",
+      "state": "Community of Madrid",
+      "country": "Spain",
+      "lat": 40.42611,
+      "lon": -3.565,
+      "place": "Q164197",
+      "peak": "Q24003581",
+      "kind": "town"
+    },
+    {
+      "id": "brian-head",
+      "name": "Brian Head",
+      "region": "Utah",
+      "state": "Utah",
+      "country": "United States",
+      "lat": 37.69889,
+      "lon": -112.84472,
+      "place": "Q483153",
+      "peak": "Q4964000",
+      "kind": "town"
+    },
+    {
+      "id": "markham",
+      "name": "Markham",
+      "region": "Ontario, Canada",
+      "state": "Ontario",
+      "country": "Canada",
+      "lat": 43.8833,
+      "lon": -79.25,
+      "place": "Q44016",
+      "peak": "Q3323706",
+      "kind": "town"
+    },
+    {
+      "id": "cloudcroft-observatory",
+      "name": "Cloudcroft Observatory",
+      "region": "Lincoln National Forest, New Mexico",
+      "state": "New Mexico",
+      "country": "United States",
+      "lat": 32.9795,
+      "lon": -105.7336,
+      "place": "Q1102634",
+      "peak": "Q5053019",
+      "kind": "site"
+    },
+    {
+      "id": "coazze",
+      "name": "Coazze",
+      "region": "Piedmont, Italy",
+      "state": "Piedmont",
+      "country": "Italy",
+      "lat": 45.05219,
+      "lon": 7.2979,
+      "place": "Q9298",
+      "peak": "Q3925723",
+      "kind": "town"
+    },
+    {
+      "id": "isa-lake",
+      "name": "Isa Lake",
+      "region": "Yellowstone National Park, Wyoming",
+      "state": "Wyoming",
+      "country": "United States",
+      "lat": 44.44077,
+      "lon": -110.7191,
+      "place": "Q3154720",
+      "peak": "Q944906",
+      "kind": "lake"
+    },
+    {
+      "id": "romagnese",
+      "name": "Romagnese",
+      "region": "Lombardy, Italy",
+      "state": "Lombardy",
+      "country": "Italy",
+      "lat": 44.83333,
+      "lon": 9.33333,
+      "place": "Q40965",
+      "peak": "Q1106893",
+      "kind": "town"
+    },
+    {
+      "id": "fox-park",
+      "name": "Fox Park",
+      "region": "Wyoming",
+      "state": "Wyoming",
+      "country": "United States",
+      "lat": 41.0794,
+      "lon": -106.152,
+      "place": "Q13634862",
+      "peak": "Q49039670",
+      "kind": "town"
+    },
+    {
+      "id": "guisando",
+      "name": "Guisando",
+      "region": "Castile and León, Spain",
+      "state": "Castile and León",
+      "country": "Spain",
+      "lat": 40.22167,
+      "lon": -5.13972,
+      "place": "Q1450130",
+      "peak": "Q203353",
+      "kind": "town"
+    },
+    {
+      "id": "mount-howard",
+      "name": "Mount Howard",
+      "region": "Oregon",
+      "state": "Oregon",
+      "country": "United States",
+      "lat": 45.261,
+      "lon": -117.179,
+      "place": "Q6921341",
+      "peak": "Q7396563",
+      "kind": "summit"
+    },
+    {
+      "id": "arona",
+      "name": "Arona",
+      "region": "Canary Islands, Spain",
+      "state": "Canary Islands",
+      "country": "Spain",
+      "lat": 28.09962,
+      "lon": -16.68091,
+      "place": "Q698246",
+      "peak": "Q38954",
+      "kind": "town"
+    },
+    {
+      "id": "monarch-pass",
+      "name": "Monarch Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 38.4967,
+      "lon": -106.325,
+      "place": "Q6898021",
+      "peak": "Q8522694",
+      "kind": "pass"
+    },
+    {
+      "id": "vegas-del-genil",
+      "name": "Vegas del Genil",
+      "region": "Andalusia, Spain",
+      "state": "Andalusia",
+      "country": "Spain",
+      "lat": 37.17167,
+      "lon": -3.6675,
+      "place": "Q618377",
+      "peak": "Q2452034",
+      "kind": "town"
+    },
+    {
+      "id": "olympia",
+      "name": "Olympia",
+      "region": "Washington",
+      "state": "Washington",
+      "country": "United States",
+      "lat": 47.0425,
+      "lon": -122.89306,
+      "place": "Q42735",
+      "peak": "Q6488761",
+      "kind": "town"
+    },
+    {
+      "id": "grazalema",
+      "name": "Grazalema",
+      "region": "Andalusia, Spain",
+      "state": "Andalusia",
+      "country": "Spain",
+      "lat": 36.75864,
+      "lon": -5.36924,
+      "place": "Q832949",
+      "peak": "Q5646224",
+      "kind": "town"
+    },
+    {
+      "id": "scottsdale",
+      "name": "Scottsdale",
+      "region": "Arizona",
+      "state": "Arizona",
+      "country": "United States",
+      "lat": 33.49306,
+      "lon": -111.92611,
+      "place": "Q49221",
+      "peak": "Q6801022",
+      "kind": "town"
+    },
+    {
+      "id": "sitka",
+      "name": "Sitka",
+      "region": "Alaska",
+      "state": "Alaska",
+      "country": "United States",
+      "lat": 57.05333,
+      "lon": -135.33472,
+      "place": "Q79804",
+      "peak": "Q7157807",
+      "kind": "town"
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside",
+      "region": "California",
+      "state": "California",
+      "country": "United States",
+      "lat": 33.98222,
+      "lon": -117.3725,
+      "place": "Q49243",
+      "peak": "Q4951563",
+      "kind": "town"
+    },
+    {
+      "id": "watertown",
+      "name": "Watertown",
+      "region": "Massachusetts",
+      "state": "Massachusetts",
+      "country": "United States",
+      "lat": 42.37083,
+      "lon": -71.18333,
+      "place": "Q54172",
+      "peak": "Q7046092",
+      "kind": "town"
+    },
+    {
+      "id": "arcata",
+      "name": "Arcata",
+      "region": "California",
+      "state": "California",
+      "country": "United States",
+      "lat": 40.86639,
+      "lon": -124.08278,
+      "place": "Q631752",
+      "peak": "Q49075073",
+      "kind": "town"
+    },
+    {
+      "id": "carlsbad",
+      "name": "Carlsbad",
+      "region": "California",
+      "state": "California",
+      "country": "United States",
+      "lat": 33.15827,
+      "lon": -117.351,
+      "place": "Q491099",
+      "peak": "Q5299861",
+      "kind": "town"
+    },
+    {
+      "id": "decatur",
+      "name": "Decatur",
+      "region": "Georgia",
+      "state": "Georgia",
+      "country": "United States",
+      "lat": 33.7714,
+      "lon": -84.2978,
+      "place": "Q986200",
+      "peak": "Q609700",
+      "kind": "town"
+    },
+    {
+      "id": "greenbelt",
+      "name": "Greenbelt",
+      "region": "Maryland",
+      "state": "Maryland",
+      "country": "United States",
+      "lat": 38.99467,
+      "lon": -76.8854,
+      "place": "Q755877",
+      "peak": "Q31550862",
+      "kind": "town"
+    },
+    {
+      "id": "newark-delaware",
+      "name": "Newark",
+      "region": "Delaware",
+      "state": "Delaware",
+      "country": "United States",
+      "lat": 39.68333,
+      "lon": -75.75,
+      "place": "Q506586",
+      "peak": "Q6072585",
+      "kind": "town"
+    },
+    {
+      "id": "hoover",
+      "name": "Hoover",
+      "region": "Alabama",
+      "state": "Alabama",
+      "country": "United States",
+      "lat": 33.38611,
+      "lon": -86.80556,
+      "place": "Q79950",
+      "peak": "Q7460303",
+      "kind": "town"
+    },
+    {
+      "id": "west-sacramento",
+      "name": "West Sacramento",
+      "region": "California",
+      "state": "California",
+      "country": "United States",
+      "lat": 38.57111,
+      "lon": -121.53917,
+      "place": "Q983600",
+      "peak": "Q5045711",
+      "kind": "town"
+    },
+    {
+      "id": "isla-vista",
+      "name": "Isla Vista",
+      "region": "California",
+      "state": "California",
+      "country": "United States",
+      "lat": 34.41472,
+      "lon": -119.86056,
+      "place": "Q1674054",
+      "peak": "Q18154622",
+      "kind": "town"
+    },
+    {
+      "id": "boerne",
+      "name": "Boerne",
+      "region": "Texas",
+      "state": "Texas",
+      "country": "United States",
+      "lat": 29.79445,
+      "lon": -98.73148,
+      "place": "Q890296",
+      "peak": "Q31696740",
+      "kind": "town"
+    },
+    {
+      "id": "lahaina",
+      "name": "Lahaina",
+      "region": "Hawaii",
+      "state": "Hawaii",
+      "country": "United States",
+      "lat": 20.88611,
+      "lon": -156.67472,
+      "place": "Q1012971",
+      "peak": "Q2225973",
+      "kind": "town"
+    },
+    {
+      "id": "mill-creek",
+      "name": "Mill Creek",
+      "region": "Washington",
+      "state": "Washington",
+      "country": "United States",
+      "lat": 47.86167,
+      "lon": -122.20444,
+      "place": "Q1508016",
+      "peak": "Q30607686",
+      "kind": "town"
+    },
+    {
+      "id": "north-haven",
+      "name": "North Haven",
+      "region": "Connecticut",
+      "state": "Connecticut",
+      "country": "United States",
+      "lat": 41.39093,
+      "lon": -72.85954,
+      "place": "Q754769",
+      "peak": "Q3486619",
+      "kind": "town"
+    },
+    {
+      "id": "paradise-nevada",
+      "name": "Paradise",
+      "region": "Nevada",
+      "state": "Nevada",
+      "country": "United States",
+      "lat": 36.08194,
+      "lon": -115.12472,
+      "place": "Q984542",
+      "peak": "Q4921333",
+      "kind": "town"
+    },
+    {
+      "id": "morongo-valley",
+      "name": "Morongo Valley",
+      "region": "California",
+      "state": "California",
+      "country": "United States",
+      "lat": 34.05528,
+      "lon": -116.58222,
+      "place": "Q609184",
+      "peak": "Q3364408",
+      "kind": "town"
     }
   ],
   "more": [
@@ -266,18 +1521,6 @@
       "lon": -122.25,
       "place": "Q17042",
       "peak": "Q7371144",
-      "kind": "town"
-    },
-    {
-      "id": "palo-alto",
-      "name": "Palo Alto",
-      "region": "California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.44444,
-      "lon": -122.16,
-      "place": "Q47265",
-      "peak": "Q4921338",
       "kind": "town"
     },
     {
@@ -446,30 +1689,6 @@
       "lon": -3.70333,
       "place": "Q2807",
       "peak": "Q24003581",
-      "kind": "town"
-    },
-    {
-      "id": "coslada",
-      "name": "Coslada",
-      "region": "Community of Madrid, Spain",
-      "state": "Community of Madrid",
-      "country": "Spain",
-      "lat": 40.42611,
-      "lon": -3.565,
-      "place": "Q164197",
-      "peak": "Q24003581",
-      "kind": "town"
-    },
-    {
-      "id": "valencia",
-      "name": "Valencia",
-      "region": "Valencian Community, Spain",
-      "state": "Valencian Community",
-      "country": "Spain",
-      "lat": 39.47,
-      "lon": -0.37639,
-      "place": "Q8818",
-      "peak": "Q11937202",
       "kind": "town"
     },
     {
@@ -725,18 +1944,6 @@
       "kind": "town"
     },
     {
-      "id": "fort-collins",
-      "name": "Fort Collins",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 40.56667,
-      "lon": -105.08333,
-      "place": "Q490732",
-      "peak": "Q8518702",
-      "kind": "town"
-    },
-    {
       "id": "westminster",
       "name": "Westminster",
       "region": "Colorado",
@@ -869,18 +2076,6 @@
       "kind": "town"
     },
     {
-      "id": "romagnese",
-      "name": "Romagnese",
-      "region": "Lombardy, Italy",
-      "state": "Lombardy",
-      "country": "Italy",
-      "lat": 44.83333,
-      "lon": 9.33333,
-      "place": "Q40965",
-      "peak": "Q1106893",
-      "kind": "town"
-    },
-    {
       "id": "garniga-terme",
       "name": "Garniga Terme",
       "region": "Trentino-South Tyrol, Italy",
@@ -941,18 +2136,6 @@
       "kind": "town"
     },
     {
-      "id": "vitry-sur-seine",
-      "name": "Vitry-sur-Seine",
-      "region": "Île-de-France, France",
-      "state": "Île-de-France",
-      "country": "France",
-      "lat": 48.7875,
-      "lon": 2.39278,
-      "place": "Q72248",
-      "peak": "Q529385",
-      "kind": "town"
-    },
-    {
       "id": "canigo",
       "name": "Canigó",
       "region": "Occitania, France",
@@ -975,18 +2158,6 @@
       "place": "Q1307926",
       "peak": "Q16665180",
       "kind": "summit"
-    },
-    {
-      "id": "montpellier",
-      "name": "Montpellier",
-      "region": "Occitania, France",
-      "state": "Occitania",
-      "country": "France",
-      "lat": 43.61092,
-      "lon": 3.87723,
-      "place": "Q6441",
-      "peak": "Q1307926",
-      "kind": "town"
     },
     {
       "id": "villeurbanne",
@@ -1072,18 +2243,6 @@
       "kind": "pass"
     },
     {
-      "id": "nice",
-      "name": "Nice",
-      "region": "Provence-Alpes-Côte d'Azur, France",
-      "state": "Provence-Alpes-Côte d'Azur",
-      "country": "France",
-      "lat": 43.70194,
-      "lon": 7.26833,
-      "place": "Q33959",
-      "peak": "Q3861609",
-      "kind": "town"
-    },
-    {
       "id": "taylorsville",
       "name": "Taylorsville",
       "region": "Utah",
@@ -1105,18 +2264,6 @@
       "lon": -111.88333,
       "place": "Q23337",
       "peak": "Q49041322",
-      "kind": "town"
-    },
-    {
-      "id": "centerville",
-      "name": "Centerville",
-      "region": "Utah",
-      "state": "Utah",
-      "country": "United States",
-      "lat": 40.92694,
-      "lon": -111.88,
-      "place": "Q483235",
-      "peak": "Q8525796",
       "kind": "town"
     },
     {
@@ -1216,18 +2363,6 @@
       "kind": "town"
     },
     {
-      "id": "provo",
-      "name": "Provo",
-      "region": "Utah",
-      "state": "Utah",
-      "country": "United States",
-      "lat": 40.23389,
-      "lon": -111.65861,
-      "place": "Q23443",
-      "peak": "Q129705",
-      "kind": "town"
-    },
-    {
       "id": "whitehorse",
       "name": "Whitehorse",
       "region": "Yukon, Canada",
@@ -1237,18 +2372,6 @@
       "lon": -135.05583,
       "place": "Q2055",
       "peak": "Q5983999",
-      "kind": "town"
-    },
-    {
-      "id": "nanaimo",
-      "name": "Nanaimo",
-      "region": "British Columbia, Canada",
-      "state": "British Columbia",
-      "country": "Canada",
-      "lat": 49.16417,
-      "lon": -123.93639,
-      "place": "Q16461",
-      "peak": "Q8529368",
       "kind": "town"
     },
     {
@@ -1312,18 +2435,6 @@
       "kind": "town"
     },
     {
-      "id": "kelowna",
-      "name": "Kelowna",
-      "region": "British Columbia, Canada",
-      "state": "British Columbia",
-      "country": "Canada",
-      "lat": 49.8801,
-      "lon": -119.4436,
-      "place": "Q232226",
-      "peak": "Q8530169",
-      "kind": "town"
-    },
-    {
       "id": "sulphur-mountain",
       "name": "Sulphur Mountain",
       "region": "Banff National Park, Canada",
@@ -1334,18 +2445,6 @@
       "place": "Q842987",
       "peak": "Q3321679",
       "kind": "summit"
-    },
-    {
-      "id": "markham",
-      "name": "Markham",
-      "region": "Ontario, Canada",
-      "state": "Ontario",
-      "country": "Canada",
-      "lat": 43.8833,
-      "lon": -79.25,
-      "place": "Q44016",
-      "peak": "Q3323706",
-      "kind": "town"
     },
     {
       "id": "laval",
@@ -1515,30 +2614,6 @@
       "kind": "town"
     },
     {
-      "id": "grand-canyon-village",
-      "name": "Grand Canyon Village",
-      "region": "Grand Canyon National Park, Arizona",
-      "state": "Arizona",
-      "country": "United States",
-      "lat": 36.05333,
-      "lon": -112.13944,
-      "place": "Q182273",
-      "peak": "Q49008664",
-      "kind": "town"
-    },
-    {
-      "id": "scottsdale",
-      "name": "Scottsdale",
-      "region": "Arizona",
-      "state": "Arizona",
-      "country": "United States",
-      "lat": 33.49306,
-      "lon": -111.92611,
-      "place": "Q49221",
-      "peak": "Q6801022",
-      "kind": "town"
-    },
-    {
       "id": "gilbert",
       "name": "Gilbert",
       "region": "Arizona",
@@ -1548,18 +2623,6 @@
       "lon": -111.78917,
       "place": "Q51684",
       "peak": "Q6922100",
-      "kind": "town"
-    },
-    {
-      "id": "flagstaff",
-      "name": "Flagstaff",
-      "region": "Arizona",
-      "state": "Arizona",
-      "country": "United States",
-      "lat": 35.19917,
-      "lon": -111.63111,
-      "place": "Q79842",
-      "peak": "Q1239004",
       "kind": "town"
     },
     {
@@ -1611,18 +2674,6 @@
       "kind": "summit"
     },
     {
-      "id": "tucson",
-      "name": "Tucson",
-      "region": "Arizona",
-      "state": "Arizona",
-      "country": "United States",
-      "lat": 32.22167,
-      "lon": -110.92639,
-      "place": "Q18575",
-      "peak": "Q7784201",
-      "kind": "town"
-    },
-    {
       "id": "mount-hopkins",
       "name": "Mount Hopkins",
       "region": "Arizona",
@@ -1633,18 +2684,6 @@
       "place": "Q1428087",
       "peak": "Q287008",
       "kind": "summit"
-    },
-    {
-      "id": "patagonia",
-      "name": "Patagonia",
-      "region": "Arizona",
-      "state": "Arizona",
-      "country": "United States",
-      "lat": 31.54167,
-      "lon": -110.75333,
-      "place": "Q1024689",
-      "peak": "Q287008",
-      "kind": "town"
     },
     {
       "id": "tanque-verde",
@@ -1668,18 +2707,6 @@
       "lon": 138.6,
       "place": "Q5112",
       "peak": "Q4976162",
-      "kind": "town"
-    },
-    {
-      "id": "melbourne",
-      "name": "Melbourne",
-      "region": "Victoria, Australia",
-      "state": "Victoria",
-      "country": "Australia",
-      "lat": -37.81417,
-      "lon": 144.96306,
-      "place": "Q3141",
-      "peak": "Q5295502",
       "kind": "town"
     },
     {
@@ -1707,18 +2734,6 @@
       "kind": "town"
     },
     {
-      "id": "cairns",
-      "name": "Cairns",
-      "region": "Queensland, Australia",
-      "state": "Queensland",
-      "country": "Australia",
-      "lat": -16.92556,
-      "lon": 145.77528,
-      "place": "Q189133",
-      "peak": "Q7963854",
-      "kind": "town"
-    },
-    {
       "id": "hobart",
       "name": "Hobart",
       "region": "Tasmania, Australia",
@@ -1728,30 +2743,6 @@
       "lon": 147.31667,
       "place": "Q40191",
       "peak": "Q204552",
-      "kind": "town"
-    },
-    {
-      "id": "canberra",
-      "name": "Canberra",
-      "region": "Australian Capital Territory, Australia",
-      "state": "Australian Capital Territory",
-      "country": "Australia",
-      "lat": -35.29306,
-      "lon": 149.12694,
-      "place": "Q3114",
-      "peak": "Q8537027",
-      "kind": "town"
-    },
-    {
-      "id": "newcastle",
-      "name": "Newcastle",
-      "region": "New South Wales, Australia",
-      "state": "New South Wales",
-      "country": "Australia",
-      "lat": -32.91667,
-      "lon": 151.75,
-      "place": "Q57278",
-      "peak": "Q21965712",
       "kind": "town"
     },
     {
@@ -1803,30 +2794,6 @@
       "kind": "town"
     },
     {
-      "id": "tijuana",
-      "name": "Tijuana",
-      "region": "Baja California, Mexico",
-      "state": "Baja California",
-      "country": "Mexico",
-      "lat": 32.53645,
-      "lon": -117.03715,
-      "place": "Q124739",
-      "peak": "Q20537228",
-      "kind": "town"
-    },
-    {
-      "id": "aguascalientes-city",
-      "name": "Aguascalientes City",
-      "region": "Aguascalientes, Mexico",
-      "state": "Aguascalientes",
-      "country": "Mexico",
-      "lat": 21.88083,
-      "lon": -102.29611,
-      "place": "Q200805",
-      "peak": "Q27788219",
-      "kind": "town"
-    },
-    {
       "id": "leon-de-los-aldama",
       "name": "León de Los Aldama",
       "region": "Guanajuato, Mexico",
@@ -1836,29 +2803,6 @@
       "lon": -101.68333,
       "place": "Q189128",
       "peak": "Q99089984",
-      "kind": "town"
-    },
-    {
-      "id": "guanajuato",
-      "name": "Guanajuato",
-      "region": "Mexico",
-      "country": "Mexico",
-      "lat": 21.01778,
-      "lon": -101.25667,
-      "place": "Q61306",
-      "peak": "Q99075402",
-      "kind": "town"
-    },
-    {
-      "id": "monterrey",
-      "name": "Monterrey",
-      "region": "Nuevo León, Mexico",
-      "state": "Nuevo León",
-      "country": "Mexico",
-      "lat": 25.68444,
-      "lon": -100.31806,
-      "place": "Q81033",
-      "peak": "Q63435533",
       "kind": "town"
     },
     {
@@ -1883,17 +2827,6 @@
       "place": "Q521559",
       "peak": "Q3505665",
       "kind": "summit"
-    },
-    {
-      "id": "mexico-city",
-      "name": "Mexico City",
-      "region": "Mexico",
-      "country": "Mexico",
-      "lat": 19.35377,
-      "lon": -99.13589,
-      "place": "Q1489",
-      "peak": "Q3505665",
-      "kind": "town"
     },
     {
       "id": "cerro-del-chiquihuite",
@@ -1929,18 +2862,6 @@
       "lon": -98.9357,
       "place": "Q783395",
       "peak": "Q5763414",
-      "kind": "town"
-    },
-    {
-      "id": "san-cristobal-de-las-casas",
-      "name": "San Cristóbal de Las Casas",
-      "region": "Chiapas, Mexico",
-      "state": "Chiapas",
-      "country": "Mexico",
-      "lat": 16.73702,
-      "lon": -92.63756,
-      "place": "Q524894",
-      "peak": "Q31450321",
       "kind": "town"
     },
     {
@@ -1988,18 +2909,6 @@
       "lat": 35.0222,
       "lon": -106.684,
       "place": "Q611587",
-      "peak": "Q7943471",
-      "kind": "town"
-    },
-    {
-      "id": "rio-rancho",
-      "name": "Rio Rancho",
-      "region": "New Mexico",
-      "state": "New Mexico",
-      "country": "United States",
-      "lat": 35.23338,
-      "lon": -106.66447,
-      "place": "Q33555",
       "peak": "Q7943471",
       "kind": "town"
     },
@@ -2074,18 +2983,6 @@
       "place": "Q2141414",
       "peak": "Q7419501",
       "kind": "town"
-    },
-    {
-      "id": "cloudcroft-observatory",
-      "name": "Cloudcroft Observatory",
-      "region": "Lincoln National Forest, New Mexico",
-      "state": "New Mexico",
-      "country": "United States",
-      "lat": 32.9795,
-      "lon": -105.7336,
-      "place": "Q1102634",
-      "peak": "Q5053019",
-      "kind": "site"
     },
     {
       "id": "kai-shan",
@@ -2267,18 +3164,6 @@
       "kind": "summit"
     },
     {
-      "id": "patscherkofel",
-      "name": "Patscherkofel",
-      "region": "Tyrol, Austria",
-      "state": "Tyrol",
-      "country": "Austria",
-      "lat": 47.20861,
-      "lon": 11.46056,
-      "place": "Q695264",
-      "peak": "Q360824",
-      "kind": "summit"
-    },
-    {
       "id": "glungezer",
       "name": "Glungezer",
       "region": "Tyrol, Austria",
@@ -2337,18 +3222,6 @@
       "place": "Q120493",
       "peak": "Q671614",
       "kind": "summit"
-    },
-    {
-      "id": "graz",
-      "name": "Graz",
-      "region": "Styria, Austria",
-      "state": "Styria",
-      "country": "Austria",
-      "lat": 47.07083,
-      "lon": 15.43861,
-      "place": "Q13298",
-      "peak": "Q1750156",
-      "kind": "town"
     },
     {
       "id": "gleichenberger-kogel",
@@ -2507,18 +3380,6 @@
       "kind": "town"
     },
     {
-      "id": "charlotte",
-      "name": "Charlotte",
-      "region": "North Carolina",
-      "state": "North Carolina",
-      "country": "United States",
-      "lat": 35.22694,
-      "lon": -80.84333,
-      "place": "Q16565",
-      "peak": "Q5189181",
-      "kind": "town"
-    },
-    {
       "id": "brasilia",
       "name": "Brasília",
       "region": "Federal District, Brazil",
@@ -2563,17 +3424,6 @@
       "lat": -23.60194,
       "lon": -46.75278,
       "place": "Q841231",
-      "peak": "Q2500246",
-      "kind": "town"
-    },
-    {
-      "id": "sao-paulo",
-      "name": "São Paulo",
-      "region": "Brazil",
-      "country": "Brazil",
-      "lat": -23.55039,
-      "lon": -46.63395,
-      "place": "Q174",
       "peak": "Q2500246",
       "kind": "town"
     },
@@ -2659,18 +3509,6 @@
       "lon": -43.17889,
       "place": "Q189043",
       "peak": "Q2066362",
-      "kind": "town"
-    },
-    {
-      "id": "la-paz",
-      "name": "La Paz",
-      "region": "La Paz Department, Bolivia",
-      "state": "La Paz Department",
-      "country": "Bolivia",
-      "lat": -16.49583,
-      "lon": -68.13333,
-      "place": "Q1491",
-      "peak": "Q18359089",
       "kind": "town"
     },
     {
@@ -2983,18 +3821,6 @@
       "lon": -79.00448,
       "place": "Q54886",
       "peak": "Q110143722",
-      "kind": "town"
-    },
-    {
-      "id": "ambato",
-      "name": "Ambato",
-      "region": "Tungurahua Province, Ecuador",
-      "state": "Tungurahua Province",
-      "country": "Ecuador",
-      "lat": -1.24222,
-      "lon": -78.62889,
-      "place": "Q210161",
-      "peak": "Q14081",
       "kind": "town"
     },
     {
@@ -3345,18 +4171,6 @@
       "kind": "town"
     },
     {
-      "id": "paradise-nevada",
-      "name": "Paradise",
-      "region": "Nevada",
-      "state": "Nevada",
-      "country": "United States",
-      "lat": 36.08194,
-      "lon": -115.12472,
-      "place": "Q984542",
-      "peak": "Q4921333",
-      "kind": "town"
-    },
-    {
       "id": "whitney",
       "name": "Whitney",
       "region": "Nevada",
@@ -3568,18 +4382,6 @@
       "kind": "summit"
     },
     {
-      "id": "san-jose",
-      "name": "San José",
-      "region": "San José Province, Costa Rica",
-      "state": "San José Province",
-      "country": "Costa Rica",
-      "lat": 9.93274,
-      "lon": -84.07961,
-      "place": "Q3070",
-      "peak": "Q809647",
-      "kind": "town"
-    },
-    {
       "id": "cartago",
       "name": "Cartago",
       "region": "Cartago Province, Costa Rica",
@@ -3612,18 +4414,6 @@
       "lon": -123.06472,
       "place": "Q1203794",
       "peak": "Q22428134",
-      "kind": "town"
-    },
-    {
-      "id": "olympia",
-      "name": "Olympia",
-      "region": "Washington",
-      "state": "Washington",
-      "country": "United States",
-      "lat": 47.0425,
-      "lon": -122.89306,
-      "place": "Q42735",
-      "peak": "Q6488761",
       "kind": "town"
     },
     {
@@ -3683,18 +4473,6 @@
       "lat": 47.77167,
       "lon": -122.20444,
       "place": "Q303046",
-      "peak": "Q30607686",
-      "kind": "town"
-    },
-    {
-      "id": "mill-creek",
-      "name": "Mill Creek",
-      "region": "Washington",
-      "state": "Washington",
-      "country": "United States",
-      "lat": 47.86167,
-      "lon": -122.20444,
-      "place": "Q1508016",
       "peak": "Q30607686",
       "kind": "town"
     },
@@ -4010,18 +4788,6 @@
       "kind": "town"
     },
     {
-      "id": "greenbelt",
-      "name": "Greenbelt",
-      "region": "Maryland",
-      "state": "Maryland",
-      "country": "United States",
-      "lat": 38.99467,
-      "lon": -76.8854,
-      "place": "Q755877",
-      "peak": "Q31550862",
-      "kind": "town"
-    },
-    {
       "id": "glenarden",
       "name": "Glenarden",
       "region": "Maryland",
@@ -4118,18 +4884,6 @@
       "kind": "town"
     },
     {
-      "id": "bucaramanga",
-      "name": "Bucaramanga",
-      "region": "Santander Department, Colombia",
-      "state": "Santander Department",
-      "country": "Colombia",
-      "lat": 7.11861,
-      "lon": -73.11611,
-      "place": "Q243766",
-      "peak": "Q23706207",
-      "kind": "town"
-    },
-    {
       "id": "volcan-san-pedro",
       "name": "Volcán San Pedro",
       "region": "Sololá Department, Guatemala",
@@ -4164,18 +4918,6 @@
       "place": "Q377571",
       "peak": "Q338192",
       "kind": "summit"
-    },
-    {
-      "id": "panajachel",
-      "name": "Panajachel",
-      "region": "Sololá Department, Guatemala",
-      "state": "Sololá Department",
-      "country": "Guatemala",
-      "lat": 14.73605,
-      "lon": -91.15584,
-      "place": "Q1634223",
-      "peak": "Q377571",
-      "kind": "town"
     },
     {
       "id": "antigua-guatemala",
@@ -4417,18 +5159,6 @@
       "kind": "town"
     },
     {
-      "id": "plymouth",
-      "name": "Plymouth",
-      "region": "England, United Kingdom",
-      "state": "England",
-      "country": "United Kingdom",
-      "lat": 50.37139,
-      "lon": -4.14222,
-      "place": "Q43382",
-      "peak": "Q15199311",
-      "kind": "town"
-    },
-    {
       "id": "edinburgh",
       "name": "Edinburgh",
       "region": "Scotland, United Kingdom",
@@ -4438,18 +5168,6 @@
       "lon": -3.18917,
       "place": "Q23436",
       "peak": "Q19309268",
-      "kind": "town"
-    },
-    {
-      "id": "cardiff",
-      "name": "Cardiff",
-      "region": "Wales, United Kingdom",
-      "state": "Wales",
-      "country": "United Kingdom",
-      "lat": 51.48167,
-      "lon": -3.17917,
-      "place": "Q10690",
-      "peak": "Q5057280",
       "kind": "town"
     },
     {
@@ -4498,18 +5216,6 @@
       "lon": -71.5903,
       "place": "Q945957",
       "peak": "Q5189086",
-      "kind": "town"
-    },
-    {
-      "id": "watertown",
-      "name": "Watertown",
-      "region": "Massachusetts",
-      "state": "Massachusetts",
-      "country": "United States",
-      "lat": 42.37083,
-      "lon": -71.18333,
-      "place": "Q54172",
-      "peak": "Q7046092",
       "kind": "town"
     },
     {
@@ -4643,29 +5349,6 @@
       "place": "Q127968",
       "peak": "Q733132",
       "kind": "pass"
-    },
-    {
-      "id": "kralendijk",
-      "name": "Kralendijk",
-      "region": "Netherlands",
-      "country": "Netherlands",
-      "lat": 12.15083,
-      "lon": -68.27667,
-      "place": "Q331584",
-      "peak": "Q21806631",
-      "kind": "town"
-    },
-    {
-      "id": "wageningen",
-      "name": "Wageningen",
-      "region": "Gelderland, Netherlands",
-      "state": "Gelderland",
-      "country": "Netherlands",
-      "lat": 51.96444,
-      "lon": 5.66306,
-      "place": "Q1305",
-      "peak": "Q2155881",
-      "kind": "town"
     },
     {
       "id": "ubbergen",
@@ -4824,18 +5507,6 @@
       "kind": "town"
     },
     {
-      "id": "ramat-gan",
-      "name": "Ramat Gan",
-      "region": "Tel Aviv District, Israel",
-      "state": "Tel Aviv District",
-      "country": "Israel",
-      "lat": 32.07001,
-      "lon": 34.82354,
-      "place": "Q192807",
-      "peak": "Q126164404",
-      "kind": "town"
-    },
-    {
       "id": "petah-tikva",
       "name": "Petah Tikva",
       "region": "Central District, Israel",
@@ -4919,18 +5590,6 @@
       "kind": "summit"
     },
     {
-      "id": "el-paso",
-      "name": "El Paso",
-      "region": "Texas",
-      "state": "Texas",
-      "country": "United States",
-      "lat": 31.75917,
-      "lon": -106.48861,
-      "place": "Q16562",
-      "peak": "Q7055443",
-      "kind": "town"
-    },
-    {
       "id": "socorro",
       "name": "Socorro",
       "region": "Texas",
@@ -4967,18 +5626,6 @@
       "kind": "town"
     },
     {
-      "id": "alpine",
-      "name": "Alpine",
-      "region": "Texas",
-      "state": "Texas",
-      "country": "United States",
-      "lat": 30.36083,
-      "lon": -103.66556,
-      "place": "Q661540",
-      "peak": "Q31522388",
-      "kind": "town"
-    },
-    {
       "id": "wright-mountain",
       "name": "Wright Mountain",
       "region": "Texas",
@@ -4989,18 +5636,6 @@
       "place": "Q31593865",
       "peak": "Q3724770",
       "kind": "summit"
-    },
-    {
-      "id": "boerne",
-      "name": "Boerne",
-      "region": "Texas",
-      "state": "Texas",
-      "country": "United States",
-      "lat": 29.79445,
-      "lon": -98.73148,
-      "place": "Q890296",
-      "peak": "Q31696740",
-      "kind": "town"
     },
     {
       "id": "helotes",
@@ -5110,30 +5745,6 @@
       "kind": "town"
     },
     {
-      "id": "san-salvador",
-      "name": "San Salvador",
-      "region": "San Salvador Department, El Salvador",
-      "state": "San Salvador Department",
-      "country": "El Salvador",
-      "lat": 13.6976,
-      "lon": -89.19116,
-      "place": "Q3110",
-      "peak": "Q2577068",
-      "kind": "town"
-    },
-    {
-      "id": "honolulu",
-      "name": "Honolulu",
-      "region": "Hawaii",
-      "state": "Hawaii",
-      "country": "United States",
-      "lat": 21.30472,
-      "lon": -157.85722,
-      "place": "Q18094",
-      "peak": "Q7683805",
-      "kind": "town"
-    },
-    {
       "id": "tantalus",
       "name": "Tantalus",
       "region": "Hawaii",
@@ -5167,18 +5778,6 @@
       "lon": -157.72528,
       "place": "Q1855219",
       "peak": "Q7683805",
-      "kind": "town"
-    },
-    {
-      "id": "lahaina",
-      "name": "Lahaina",
-      "region": "Hawaii",
-      "state": "Hawaii",
-      "country": "United States",
-      "lat": 20.88611,
-      "lon": -156.67472,
-      "place": "Q1012971",
-      "peak": "Q2225973",
       "kind": "town"
     },
     {
@@ -5299,18 +5898,6 @@
       "place": "Q753098",
       "peak": "Q1024",
       "kind": "summit"
-    },
-    {
-      "id": "new-york-city",
-      "name": "New York City",
-      "region": "New York",
-      "state": "New York",
-      "country": "United States",
-      "lat": 40.71278,
-      "lon": -74.00611,
-      "place": "Q60",
-      "peak": "Q5577260",
-      "kind": "town"
     },
     {
       "id": "seneca-village",
@@ -5516,17 +6103,6 @@
       "kind": "town"
     },
     {
-      "id": "tokyo",
-      "name": "Tokyo",
-      "region": "Japan",
-      "country": "Japan",
-      "lat": 35.68944,
-      "lon": 139.69167,
-      "place": "Q1490",
-      "peak": "Q11557455",
-      "kind": "town"
-    },
-    {
       "id": "tokyo-japan",
       "name": "Tokyo",
       "region": "Japan",
@@ -5562,18 +6138,6 @@
       "kind": "town"
     },
     {
-      "id": "decatur",
-      "name": "Decatur",
-      "region": "Georgia",
-      "state": "Georgia",
-      "country": "United States",
-      "lat": 33.7714,
-      "lon": -84.2978,
-      "place": "Q986200",
-      "peak": "Q609700",
-      "kind": "town"
-    },
-    {
       "id": "watkinsville",
       "name": "Watkinsville",
       "region": "Georgia",
@@ -5596,18 +6160,6 @@
       "place": "Q9580033",
       "peak": "Q473169",
       "kind": "summit"
-    },
-    {
-      "id": "porto",
-      "name": "Porto",
-      "region": "Porto District, Portugal",
-      "state": "Porto District",
-      "country": "Portugal",
-      "lat": 41.15,
-      "lon": -8.61083,
-      "place": "Q36433",
-      "peak": "Q31798349",
-      "kind": "town"
     },
     {
       "id": "seoul",
@@ -5653,18 +6205,6 @@
       "lat": 28.66139,
       "lon": -81.39194,
       "place": "Q434355",
-      "peak": "Q7635010",
-      "kind": "town"
-    },
-    {
-      "id": "orlando",
-      "name": "Orlando",
-      "region": "Florida",
-      "state": "Florida",
-      "country": "United States",
-      "lat": 28.53361,
-      "lon": -81.38667,
-      "place": "Q49233",
       "peak": "Q7635010",
       "kind": "town"
     },
@@ -5859,18 +6399,6 @@
       "kind": "town"
     },
     {
-      "id": "mount-howard",
-      "name": "Mount Howard",
-      "region": "Oregon",
-      "state": "Oregon",
-      "country": "United States",
-      "lat": 45.261,
-      "lon": -117.179,
-      "place": "Q6921341",
-      "peak": "Q7396563",
-      "kind": "summit"
-    },
-    {
       "id": "dublin",
       "name": "Dublin",
       "region": "Dublin City, Ireland",
@@ -5880,18 +6408,6 @@
       "lon": -6.26028,
       "place": "Q1761",
       "peak": "Q3477671",
-      "kind": "town"
-    },
-    {
-      "id": "windhoek",
-      "name": "Windhoek",
-      "region": "Khomas Region, Namibia",
-      "state": "Khomas Region",
-      "country": "Namibia",
-      "lat": -22.57,
-      "lon": 17.08361,
-      "place": "Q3935",
-      "peak": "Q1943758",
       "kind": "town"
     },
     {
@@ -5915,18 +6431,6 @@
       "lat": 41.39778,
       "lon": -72.92167,
       "place": "Q755271",
-      "peak": "Q3486619",
-      "kind": "town"
-    },
-    {
-      "id": "north-haven",
-      "name": "North Haven",
-      "region": "Connecticut",
-      "state": "Connecticut",
-      "country": "United States",
-      "lat": 41.39093,
-      "lon": -72.85954,
-      "place": "Q754769",
       "peak": "Q3486619",
       "kind": "town"
     },
@@ -5966,18 +6470,6 @@
       "kind": "town"
     },
     {
-      "id": "montpelier",
-      "name": "Montpelier",
-      "region": "Vermont",
-      "state": "Vermont",
-      "country": "United States",
-      "lat": 44.26586,
-      "lon": -72.57174,
-      "place": "Q26426",
-      "peak": "Q6923096",
-      "kind": "town"
-    },
-    {
       "id": "barre",
       "name": "Barre",
       "region": "Vermont",
@@ -6010,18 +6502,6 @@
       "lon": 98.98333,
       "place": "Q52028",
       "peak": "Q669271",
-      "kind": "town"
-    },
-    {
-      "id": "newark-delaware",
-      "name": "Newark",
-      "region": "Delaware",
-      "state": "Delaware",
-      "country": "United States",
-      "lat": 39.68333,
-      "lon": -75.75,
-      "place": "Q506586",
-      "peak": "Q6072585",
       "kind": "town"
     },
     {
@@ -6082,18 +6562,6 @@
       "lon": -86.80815,
       "place": "Q79700",
       "peak": "Q7304624",
-      "kind": "town"
-    },
-    {
-      "id": "hoover",
-      "name": "Hoover",
-      "region": "Alabama",
-      "state": "Alabama",
-      "country": "United States",
-      "lat": 33.38611,
-      "lon": -86.80556,
-      "place": "Q79950",
-      "peak": "Q7460303",
       "kind": "town"
     },
     {
@@ -6202,18 +6670,6 @@
       "lon": -149.89361,
       "place": "Q39450",
       "peak": "Q7256644",
-      "kind": "town"
-    },
-    {
-      "id": "sitka",
-      "name": "Sitka",
-      "region": "Alaska",
-      "state": "Alaska",
-      "country": "United States",
-      "lat": 57.05333,
-      "lon": -135.33472,
-      "place": "Q79804",
-      "peak": "Q7157807",
       "kind": "town"
     },
     {
@@ -6395,30 +6851,6 @@
       "kind": "town"
     },
     {
-      "id": "mount-rushmore",
-      "name": "Mount Rushmore",
-      "region": "Mount Rushmore National Memorial, South Dakota",
-      "state": "South Dakota",
-      "country": "United States",
-      "lat": 43.87889,
-      "lon": -103.45917,
-      "place": "Q83497",
-      "peak": "Q4876503",
-      "kind": "summit"
-    },
-    {
-      "id": "providence",
-      "name": "Providence",
-      "region": "Rhode Island",
-      "state": "Rhode Island",
-      "country": "United States",
-      "lat": 41.82399,
-      "lon": -71.41283,
-      "place": "Q18383",
-      "peak": "Q956395",
-      "kind": "town"
-    },
-    {
       "id": "san-juan",
       "name": "San Juan",
       "region": "Puerto Rico",
@@ -6465,18 +6897,6 @@
       "place": "Q5188973",
       "peak": "Q289542",
       "kind": "summit"
-    },
-    {
-      "id": "arcata",
-      "name": "Arcata",
-      "region": "California",
-      "state": "California",
-      "country": "United States",
-      "lat": 40.86639,
-      "lon": -124.08278,
-      "place": "Q631752",
-      "peak": "Q49075073",
-      "kind": "town"
     },
     {
       "id": "el-granada",
@@ -6611,18 +7031,6 @@
       "kind": "town"
     },
     {
-      "id": "guisando",
-      "name": "Guisando",
-      "region": "Castile and León, Spain",
-      "state": "Castile and León",
-      "country": "Spain",
-      "lat": 40.22167,
-      "lon": -5.13972,
-      "place": "Q1450130",
-      "peak": "Q203353",
-      "kind": "town"
-    },
-    {
       "id": "mostoles",
       "name": "Móstoles",
       "region": "Community of Madrid, Spain",
@@ -6752,18 +7160,6 @@
       "place": "Q15470",
       "peak": "Q6904469",
       "kind": "town"
-    },
-    {
-      "id": "la-barillette",
-      "name": "La Barillette",
-      "region": "Canton of Vaud, Switzerland",
-      "state": "Canton of Vaud",
-      "country": "Switzerland",
-      "lat": 46.43005,
-      "lon": 6.1245,
-      "place": "Q3206454",
-      "peak": "Q675628",
-      "kind": "summit"
     },
     {
       "id": "chaumont",
@@ -7006,18 +7402,6 @@
       "kind": "town"
     },
     {
-      "id": "centennial",
-      "name": "Centennial",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 39.59639,
-      "lon": -104.84389,
-      "place": "Q387322",
-      "peak": "Q4894686",
-      "kind": "town"
-    },
-    {
       "id": "security-widefield",
       "name": "Security-Widefield",
       "region": "Colorado",
@@ -7075,18 +7459,6 @@
       "lon": 7.22382,
       "place": "Q9004",
       "peak": "Q4014819",
-      "kind": "town"
-    },
-    {
-      "id": "coazze",
-      "name": "Coazze",
-      "region": "Piedmont, Italy",
-      "state": "Piedmont",
-      "country": "Italy",
-      "lat": 45.05219,
-      "lon": 7.2979,
-      "place": "Q9298",
-      "peak": "Q3925723",
       "kind": "town"
     },
     {
@@ -7461,18 +7833,6 @@
       "kind": "town"
     },
     {
-      "id": "moab",
-      "name": "Moab",
-      "region": "Utah",
-      "state": "Utah",
-      "country": "United States",
-      "lat": 38.5725,
-      "lon": -109.54972,
-      "place": "Q130134",
-      "peak": "Q56279451",
-      "kind": "town"
-    },
-    {
       "id": "mount-washington",
       "name": "Mount Washington",
       "region": "British Columbia, Canada",
@@ -7629,18 +7989,6 @@
       "kind": "town"
     },
     {
-      "id": "lorrach",
-      "name": "Lörrach",
-      "region": "Baden-Württemberg, Germany",
-      "state": "Baden-Württemberg",
-      "country": "Germany",
-      "lat": 47.61556,
-      "lon": 7.66139,
-      "place": "Q6855",
-      "peak": "Q25630",
-      "kind": "town"
-    },
-    {
       "id": "rosskopf",
       "name": "Rosskopf",
       "region": "Baden-Württemberg, Germany",
@@ -7651,18 +7999,6 @@
       "place": "Q402832",
       "peak": "Q316401",
       "kind": "summit"
-    },
-    {
-      "id": "karlsruhe",
-      "name": "Karlsruhe",
-      "region": "Baden-Württemberg, Germany",
-      "state": "Baden-Württemberg",
-      "country": "Germany",
-      "lat": 49.01667,
-      "lon": 8.4,
-      "place": "Q1040",
-      "peak": "Q826805",
-      "kind": "town"
     },
     {
       "id": "obere-gottesackerwande",
@@ -7687,18 +8023,6 @@
       "place": "Q1707",
       "peak": "Q3428",
       "kind": "town"
-    },
-    {
-      "id": "fellhorn",
-      "name": "Fellhorn",
-      "region": "Vorarlberg, Germany",
-      "state": "Vorarlberg",
-      "country": "Germany",
-      "lat": 47.35056,
-      "lon": 10.2175,
-      "place": "Q554414",
-      "peak": "Q671067",
-      "kind": "summit"
     },
     {
       "id": "hohe-kisten",
@@ -7759,18 +8083,6 @@
       "place": "Q247353",
       "peak": "Q451104",
       "kind": "lake"
-    },
-    {
-      "id": "prescott",
-      "name": "Prescott",
-      "region": "Arizona",
-      "state": "Arizona",
-      "country": "United States",
-      "lat": 34.54002,
-      "lon": -112.4685,
-      "place": "Q79931",
-      "peak": "Q6924259",
-      "kind": "town"
     },
     {
       "id": "cottonwood",
@@ -8729,18 +9041,6 @@
       "kind": "site"
     },
     {
-      "id": "isa-lake",
-      "name": "Isa Lake",
-      "region": "Yellowstone National Park, Wyoming",
-      "state": "Wyoming",
-      "country": "United States",
-      "lat": 44.44077,
-      "lon": -110.7191,
-      "place": "Q3154720",
-      "peak": "Q944906",
-      "kind": "lake"
-    },
-    {
       "id": "shoshone-lake",
       "name": "Shoshone Lake",
       "region": "Yellowstone National Park, Wyoming",
@@ -9122,18 +9422,6 @@
       "lon": -122.10028,
       "place": "Q2090576",
       "peak": "Q6919722",
-      "kind": "town"
-    },
-    {
-      "id": "isla-vista",
-      "name": "Isla Vista",
-      "region": "California",
-      "state": "California",
-      "country": "United States",
-      "lat": 34.41472,
-      "lon": -119.86056,
-      "place": "Q1674054",
-      "peak": "Q18154622",
       "kind": "town"
     },
     {
@@ -9770,18 +10058,6 @@
       "place": "Q97974279",
       "peak": "Q3906039",
       "kind": "summit"
-    },
-    {
-      "id": "stelvio-pass",
-      "name": "Stelvio Pass",
-      "region": "Stelvio National Park, Italy",
-      "state": "Lombardy",
-      "country": "Italy",
-      "lat": 46.53,
-      "lon": 10.454,
-      "place": "Q1334855",
-      "peak": "Q650695",
-      "kind": "pass"
     },
     {
       "id": "mount-grappa",
@@ -10623,18 +10899,6 @@
       "kind": "town"
     },
     {
-      "id": "long-beach",
-      "name": "Long Beach",
-      "region": "California",
-      "state": "California",
-      "country": "United States",
-      "lat": 33.76806,
-      "lon": -118.19556,
-      "place": "Q16739",
-      "peak": "Q7512690",
-      "kind": "town"
-    },
-    {
       "id": "lakewood-california",
       "name": "Lakewood",
       "region": "California",
@@ -10716,18 +10980,6 @@
       "lon": -3.67306,
       "place": "Q55486",
       "peak": "Q1478880",
-      "kind": "town"
-    },
-    {
-      "id": "vegas-del-genil",
-      "name": "Vegas del Genil",
-      "region": "Andalusia, Spain",
-      "state": "Andalusia",
-      "country": "Spain",
-      "lat": 37.17167,
-      "lon": -3.6675,
-      "place": "Q618377",
-      "peak": "Q2452034",
       "kind": "town"
     },
     {
@@ -10983,18 +11235,6 @@
       "kind": "town"
     },
     {
-      "id": "durango",
-      "name": "Durango",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 37.2753,
-      "lon": -107.88,
-      "place": "Q1012665",
-      "peak": "Q49074728",
-      "kind": "town"
-    },
-    {
       "id": "sprague-lake",
       "name": "Sprague Lake",
       "region": "Rocky Mountain National Park, Colorado",
@@ -11209,18 +11449,6 @@
       "place": "Q1140360",
       "peak": "Q3939361",
       "kind": "site"
-    },
-    {
-      "id": "punta-marguareis",
-      "name": "Punta Marguareis",
-      "region": "Parco naturale della Alta Valle Pesio e Tanaro, Italy",
-      "state": "Piedmont",
-      "country": "Italy",
-      "lat": 44.17333,
-      "lon": 7.68444,
-      "place": "Q1767616",
-      "peak": "Q1611921",
-      "kind": "summit"
     },
     {
       "id": "mont-mars",
@@ -11570,18 +11798,6 @@
       "kind": "summit"
     },
     {
-      "id": "greer",
-      "name": "Greer",
-      "region": "Arizona",
-      "state": "Arizona",
-      "country": "United States",
-      "lat": 34.01,
-      "lon": -109.45861,
-      "place": "Q3476638",
-      "peak": "Q6919585",
-      "kind": "town"
-    },
-    {
       "id": "pajaro-dunes",
       "name": "Pajaro Dunes",
       "region": "California",
@@ -11591,18 +11807,6 @@
       "lon": -121.806,
       "place": "Q2046533",
       "peak": "Q49053490",
-      "kind": "town"
-    },
-    {
-      "id": "west-sacramento",
-      "name": "West Sacramento",
-      "region": "California",
-      "state": "California",
-      "country": "United States",
-      "lat": 38.57111,
-      "lon": -121.53917,
-      "place": "Q983600",
-      "peak": "Q5045711",
       "kind": "town"
     },
     {
@@ -11746,18 +11950,6 @@
       "lat": 28.35627,
       "lon": -16.77981,
       "place": "Q770882",
-      "peak": "Q38954",
-      "kind": "town"
-    },
-    {
-      "id": "arona",
-      "name": "Arona",
-      "region": "Canary Islands, Spain",
-      "state": "Canary Islands",
-      "country": "Spain",
-      "lat": 28.09962,
-      "lon": -16.68091,
-      "place": "Q698246",
       "peak": "Q38954",
       "kind": "town"
     },
@@ -12442,18 +12634,6 @@
       "kind": "town"
     },
     {
-      "id": "grazalema",
-      "name": "Grazalema",
-      "region": "Andalusia, Spain",
-      "state": "Andalusia",
-      "country": "Spain",
-      "lat": 36.75864,
-      "lon": -5.36924,
-      "place": "Q832949",
-      "peak": "Q5646224",
-      "kind": "town"
-    },
-    {
       "id": "san-martin-de-la-vega-del-alberche",
       "name": "San Martín de la Vega del Alberche",
       "region": "Castile and León, Spain",
@@ -12728,18 +12908,6 @@
       "place": "Q258684",
       "peak": "Q15132",
       "kind": "summit"
-    },
-    {
-      "id": "aspen",
-      "name": "Aspen",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 39.19222,
-      "lon": -106.82444,
-      "place": "Q205842",
-      "peak": "Q5050217",
-      "kind": "town"
     },
     {
       "id": "blue-river",
@@ -13196,18 +13364,6 @@
       "kind": "town"
     },
     {
-      "id": "ouray",
-      "name": "Ouray",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 38.0233,
-      "lon": -107.672,
-      "place": "Q1759444",
-      "peak": "Q495794",
-      "kind": "town"
-    },
-    {
       "id": "gothic-mountain",
       "name": "Gothic Mountain",
       "region": "Colorado",
@@ -13424,18 +13580,6 @@
       "kind": "town"
     },
     {
-      "id": "riverside",
-      "name": "Riverside",
-      "region": "California",
-      "state": "California",
-      "country": "United States",
-      "lat": 33.98222,
-      "lon": -117.3725,
-      "place": "Q49243",
-      "peak": "Q4951563",
-      "kind": "town"
-    },
-    {
       "id": "escondido",
       "name": "Escondido",
       "region": "California",
@@ -13517,18 +13661,6 @@
       "lon": -105.98724,
       "place": "Q1740357",
       "peak": "Q740336",
-      "kind": "town"
-    },
-    {
-      "id": "grand-lake",
-      "name": "Grand Lake",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 40.2506,
-      "lon": -105.824,
-      "place": "Q2275147",
-      "peak": "Q1317383",
       "kind": "town"
     },
     {
@@ -14024,18 +14156,6 @@
       "kind": "town"
     },
     {
-      "id": "carlsbad",
-      "name": "Carlsbad",
-      "region": "California",
-      "state": "California",
-      "country": "United States",
-      "lat": 33.15827,
-      "lon": -117.351,
-      "place": "Q491099",
-      "peak": "Q5299861",
-      "kind": "town"
-    },
-    {
       "id": "indian-wells",
       "name": "Indian Wells",
       "region": "California",
@@ -14202,18 +14322,6 @@
       "place": "Q4951563",
       "peak": "Q8524849",
       "kind": "summit"
-    },
-    {
-      "id": "morongo-valley",
-      "name": "Morongo Valley",
-      "region": "California",
-      "state": "California",
-      "country": "United States",
-      "lat": 34.05528,
-      "lon": -116.58222,
-      "place": "Q609184",
-      "peak": "Q3364408",
-      "kind": "town"
     },
     {
       "id": "black-mountain",
@@ -15426,6 +15534,830 @@
       "place": "Q8558450",
       "peak": "Q3364408",
       "kind": "pass"
+    },
+    {
+      "id": "lhasa",
+      "name": "Lhasa",
+      "region": "Tibet Autonomous Region, China",
+      "state": "Tibet Autonomous Region",
+      "country": "China",
+      "lat": 29.64576,
+      "lon": 91.14082,
+      "place": "Q5869",
+      "peak": "Q3321855",
+      "kind": "town"
+    },
+    {
+      "id": "lake-junin",
+      "name": "Lake Junín",
+      "region": "Junin National Reservation, Peru",
+      "state": "Junín Department",
+      "country": "Peru",
+      "lat": -11.0201,
+      "lon": -76.1075,
+      "place": "Q941342",
+      "peak": "Q104836703",
+      "kind": "lake"
+    },
+    {
+      "id": "chungara-lake",
+      "name": "Chungará Lake",
+      "region": "Arica y Parinacota Region, Chile",
+      "state": "Arica y Parinacota Region",
+      "country": "Chile",
+      "lat": -18.2425,
+      "lon": -69.1525,
+      "place": "Q287760",
+      "peak": "Q255010",
+      "kind": "lake"
+    },
+    {
+      "id": "leh",
+      "name": "Leh",
+      "region": "Ladakh, India",
+      "state": "Ladakh",
+      "country": "India",
+      "lat": 34.16417,
+      "lon": 77.58472,
+      "place": "Q230818",
+      "peak": "Q1507962",
+      "kind": "town"
+    },
+    {
+      "id": "chacaltaya",
+      "name": "Chacaltaya",
+      "region": "La Paz Department, Bolivia",
+      "state": "La Paz Department",
+      "country": "Bolivia",
+      "lat": -16.35333,
+      "lon": -68.13139,
+      "place": "Q774941",
+      "peak": "Q18350033",
+      "kind": "summit"
+    },
+    {
+      "id": "cotacotani-lake",
+      "name": "Cotacotani Lake",
+      "region": "Arica y Parinacota Region, Chile",
+      "state": "Arica y Parinacota Region",
+      "country": "Chile",
+      "lat": -18.1879,
+      "lon": -69.2218,
+      "place": "Q1651089",
+      "peak": "Q255010",
+      "kind": "lake"
+    },
+    {
+      "id": "yunguyo",
+      "name": "Yunguyo",
+      "region": "Puno Department, Peru",
+      "state": "Puno Department",
+      "country": "Peru",
+      "lat": -16.24418,
+      "lon": -69.09276,
+      "place": "Q2306609",
+      "peak": "Q5763064",
+      "kind": "town"
+    },
+    {
+      "id": "hoosier-pass",
+      "name": "Hoosier Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.3617,
+      "lon": -106.062,
+      "place": "Q5898603",
+      "peak": "Q502645",
+      "kind": "pass"
+    },
+    {
+      "id": "oruro",
+      "name": "Oruro",
+      "region": "Oruro Department, Bolivia",
+      "state": "Oruro Department",
+      "country": "Bolivia",
+      "lat": -17.96667,
+      "lon": -67.11667,
+      "place": "Q35246",
+      "peak": "Q20622487",
+      "kind": "town"
+    },
+    {
+      "id": "solvay-hut",
+      "name": "Solvay Hut",
+      "region": "Canton of Valais, Switzerland",
+      "state": "Canton of Valais",
+      "country": "Switzerland",
+      "lat": 45.97875,
+      "lon": 7.66292,
+      "place": "Q870458",
+      "peak": "Q673716",
+      "kind": "site"
+    },
+    {
+      "id": "laguna-colorada",
+      "name": "Laguna Colorada",
+      "region": "Eduardo Abaroa Andean Fauna National Reserve, Bolivia",
+      "state": "Potosí Department",
+      "country": "Bolivia",
+      "lat": -22.19861,
+      "lon": -67.78111,
+      "place": "Q1327873",
+      "peak": "Q25239280",
+      "kind": "lake"
+    },
+    {
+      "id": "tengboche",
+      "name": "Tengboche",
+      "region": "Koshi Province, Nepal",
+      "state": "Koshi Province",
+      "country": "Nepal",
+      "lat": 27.83611,
+      "lon": 86.76389,
+      "place": "Q1660709",
+      "peak": "Q1526943",
+      "kind": "town"
+    },
+    {
+      "id": "kearsarge-pass",
+      "name": "Kearsarge Pass",
+      "region": "Kings Canyon National Park, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.7726,
+      "lon": -118.376,
+      "place": "Q6382250",
+      "peak": "Q822964",
+      "kind": "pass"
+    },
+    {
+      "id": "lake-otun",
+      "name": "Lake Otún",
+      "region": "Los Nevados National Natural Park, Colombia",
+      "state": "Risaralda Department",
+      "country": "Colombia",
+      "lat": 4.77583,
+      "lon": -75.41472,
+      "place": "Q2734155",
+      "peak": "Q2956713",
+      "kind": "lake"
+    },
+    {
+      "id": "bishop-pass",
+      "name": "Bishop Pass",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.11472,
+      "lon": -118.54472,
+      "place": "Q43081177",
+      "peak": "Q4327485",
+      "kind": "pass"
+    },
+    {
+      "id": "independence-pass",
+      "name": "Independence Pass",
+      "region": "San Isabel National Forest, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.1081,
+      "lon": -106.564,
+      "place": "Q1394723",
+      "peak": "Q657225",
+      "kind": "pass"
+    },
+    {
+      "id": "chivay",
+      "name": "Chivay",
+      "region": "Arequipa Department, Peru",
+      "state": "Arequipa Department",
+      "country": "Peru",
+      "lat": -15.63333,
+      "lon": -71.6,
+      "place": "Q2351933",
+      "peak": "Q578777",
+      "kind": "town"
+    },
+    {
+      "id": "potosi",
+      "name": "Potosí",
+      "region": "Potosí Department, Bolivia",
+      "state": "Potosí Department",
+      "country": "Bolivia",
+      "lat": -19.58917,
+      "lon": -65.75333,
+      "place": "Q35045",
+      "peak": "Q5068568",
+      "kind": "town"
+    },
+    {
+      "id": "laguna-hedionda",
+      "name": "Laguna Hedionda",
+      "region": "Bolivia",
+      "country": "Bolivia",
+      "lat": -21.56965,
+      "lon": -68.04871,
+      "place": "Q2448710",
+      "peak": "Q21805206",
+      "kind": "lake"
+    },
+    {
+      "id": "viacha",
+      "name": "Viacha",
+      "region": "La Paz Department, Bolivia",
+      "state": "La Paz Department",
+      "country": "Bolivia",
+      "lat": -16.63333,
+      "lon": -68.28333,
+      "place": "Q1002035",
+      "peak": "Q21798472",
+      "kind": "town"
+    },
+    {
+      "id": "rogers-pass-colorado",
+      "name": "Rogers Pass (Colorado)",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.8708,
+      "lon": -105.696,
+      "place": "Q14685083",
+      "peak": "Q2054108",
+      "kind": "pass"
+    },
+    {
+      "id": "cottonwood-pass",
+      "name": "Cottonwood Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 38.8279,
+      "lon": -106.409,
+      "place": "Q2998613",
+      "peak": "Q4245165",
+      "kind": "pass"
+    },
+    {
+      "id": "halfmoon-pass",
+      "name": "Halfmoon Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.0144,
+      "lon": -105.678,
+      "place": "Q14684556",
+      "peak": "Q7053957",
+      "kind": "pass"
+    },
+    {
+      "id": "taglang-la",
+      "name": "Taglang La",
+      "region": "Ladakh, India",
+      "state": "Ladakh",
+      "country": "India",
+      "lat": 33.5075,
+      "lon": 77.77,
+      "place": "Q729667",
+      "peak": "Q1723714",
+      "kind": "pass"
+    },
+    {
+      "id": "manang",
+      "name": "Manang",
+      "region": "Gandaki Province, Nepal",
+      "state": "Gandaki Province",
+      "country": "Nepal",
+      "lat": 28.66667,
+      "lon": 84.02222,
+      "place": "Q735686",
+      "peak": "Q449534",
+      "kind": "town"
+    },
+    {
+      "id": "forester-pass",
+      "name": "Forester Pass",
+      "region": "Kings Canyon National Park, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.6941,
+      "lon": -118.37204,
+      "place": "Q3077180",
+      "peak": "Q822964",
+      "kind": "pass"
+    },
+    {
+      "id": "jones-pass-colorado",
+      "name": "Jones Pass (Colorado)",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.7736,
+      "lon": -105.889,
+      "place": "Q14684666",
+      "peak": "Q2803733",
+      "kind": "pass"
+    },
+    {
+      "id": "ganda-la",
+      "name": "Ganda La",
+      "region": "India",
+      "country": "India",
+      "lat": 34.04167,
+      "lon": 77.3625,
+      "place": "Q5520561",
+      "peak": "Q1507962",
+      "kind": "pass"
+    },
+    {
+      "id": "changla-pass",
+      "name": "Changla Pass",
+      "region": "India",
+      "country": "India",
+      "lat": 34.05,
+      "lon": 77.93333,
+      "place": "Q866534",
+      "peak": "Q6963448",
+      "kind": "pass"
+    },
+    {
+      "id": "ranipauwa",
+      "name": "Ranipauwa",
+      "region": "Gandaki Province, Nepal",
+      "state": "Gandaki Province",
+      "country": "Nepal",
+      "lat": 28.81556,
+      "lon": 83.86333,
+      "place": "Q16691137",
+      "peak": "Q134513933",
+      "kind": "town"
+    },
+    {
+      "id": "laguna-69",
+      "name": "Laguna 69",
+      "region": "Huascarán National Park, Peru",
+      "state": "Áncash Department",
+      "country": "Peru",
+      "lat": -9.00972,
+      "lon": -77.61222,
+      "place": "Q13190477",
+      "peak": "Q1632785",
+      "kind": "lake"
+    },
+    {
+      "id": "hagerman-pass",
+      "name": "Hagerman Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.265,
+      "lon": -106.484,
+      "place": "Q5638629",
+      "peak": "Q1788964",
+      "kind": "pass"
+    },
+    {
+      "id": "muir-pass",
+      "name": "Muir Pass",
+      "region": "Kings Canyon National Park, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.1117,
+      "lon": -118.671,
+      "place": "Q6933160",
+      "peak": "Q4327485",
+      "kind": "pass"
+    },
+    {
+      "id": "kokomo-pass",
+      "name": "Kokomo Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.4286,
+      "lon": -106.227,
+      "place": "Q14684867",
+      "peak": "Q2122147",
+      "kind": "pass"
+    },
+    {
+      "id": "rohtang-pass",
+      "name": "Rohtang Pass",
+      "region": "Himachal Pradesh, India",
+      "state": "Himachal Pradesh",
+      "country": "India",
+      "lat": 32.37139,
+      "lon": 77.24639,
+      "place": "Q633415",
+      "peak": "Q20191081",
+      "kind": "pass"
+    },
+    {
+      "id": "pinchot-pass",
+      "name": "Pinchot Pass",
+      "region": "Sequoia-Kings Canyon Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.93636,
+      "lon": -118.41241,
+      "place": "Q113549124",
+      "peak": "Q4437980",
+      "kind": "pass"
+    },
+    {
+      "id": "samedan",
+      "name": "Samedan",
+      "region": "Canton of the Grisons, Switzerland",
+      "state": "Canton of the Grisons",
+      "country": "Switzerland",
+      "lat": 46.53361,
+      "lon": 9.87194,
+      "place": "Q69085",
+      "peak": "Q15132",
+      "kind": "town"
+    },
+    {
+      "id": "col-de-l-iseran",
+      "name": "Col de l'Iseran",
+      "region": "Auvergne-Rhône-Alpes, France",
+      "state": "Auvergne-Rhône-Alpes",
+      "country": "France",
+      "lat": 45.41694,
+      "lon": 7.03083,
+      "place": "Q547474",
+      "peak": "Q3939361",
+      "kind": "pass"
+    },
+    {
+      "id": "cuicocha",
+      "name": "Cuicocha",
+      "region": "Cotacachi Cayapas Ecological Reserve, Ecuador",
+      "state": "Imbabura Province",
+      "country": "Ecuador",
+      "lat": 0.30056,
+      "lon": -78.36278,
+      "place": "Q1143300",
+      "peak": "Q1136571",
+      "kind": "lake"
+    },
+    {
+      "id": "kings-canyon-national-park",
+      "name": "Kings Canyon National Park",
+      "region": "California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.78928,
+      "lon": -118.67286,
+      "place": "Q936623",
+      "peak": "Q6919846",
+      "kind": "town"
+    },
+    {
+      "id": "sunspot",
+      "name": "Sunspot",
+      "region": "Lincoln National Forest, New Mexico",
+      "state": "New Mexico",
+      "country": "United States",
+      "lat": 32.791,
+      "lon": -105.818,
+      "place": "Q6273462",
+      "peak": "Q5053019",
+      "kind": "town"
+    },
+    {
+      "id": "st-mary-s",
+      "name": "St. Mary's",
+      "region": "Arapaho National Forest, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.8203,
+      "lon": -105.649,
+      "place": "Q2364236",
+      "peak": "Q2803733",
+      "kind": "town"
+    },
+    {
+      "id": "silverton",
+      "name": "Silverton",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 37.8125,
+      "lon": -107.66306,
+      "place": "Q679125",
+      "peak": "Q5647436",
+      "kind": "town"
+    },
+    {
+      "id": "sonora-pass",
+      "name": "Sonora Pass",
+      "region": "Stanislaus National Forest, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 38.3278,
+      "lon": -119.636,
+      "place": "Q3490687",
+      "peak": "Q6510805",
+      "kind": "pass"
+    },
+    {
+      "id": "huaraz",
+      "name": "Huaraz",
+      "region": "Áncash Department, Peru",
+      "state": "Áncash Department",
+      "country": "Peru",
+      "lat": -9.53333,
+      "lon": -77.53333,
+      "place": "Q793809",
+      "peak": "Q2489456",
+      "kind": "town"
+    },
+    {
+      "id": "chiaming-lake",
+      "name": "Chiaming Lake",
+      "region": "Taitung County, Taiwan",
+      "state": "Taitung County",
+      "country": "Taiwan",
+      "lat": 23.2929,
+      "lon": 121.034,
+      "place": "Q10924029",
+      "peak": "Q500275",
+      "kind": "lake"
+    },
+    {
+      "id": "molas-pass",
+      "name": "Molas Pass",
+      "region": "San Juan National Forest, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 37.7378,
+      "lon": -107.698,
+      "place": "Q731551",
+      "peak": "Q6920656",
+      "kind": "pass"
+    },
+    {
+      "id": "dzuluk",
+      "name": "Dzuluk",
+      "region": "India",
+      "country": "India",
+      "lat": 27.25099,
+      "lon": 88.77502,
+      "place": "Q28173156",
+      "peak": "Q21154924",
+      "kind": "town"
+    },
+    {
+      "id": "berthoud-pass",
+      "name": "Berthoud Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.7978,
+      "lon": -105.777,
+      "place": "Q828162",
+      "peak": "Q2803733",
+      "kind": "pass"
+    },
+    {
+      "id": "middleton",
+      "name": "Middleton",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 37.855,
+      "lon": -107.57222,
+      "place": "Q6841968",
+      "peak": "Q5647436",
+      "kind": "town"
+    },
+    {
+      "id": "paintbrush-divide",
+      "name": "Paintbrush Divide",
+      "region": "Grand Teton National Park, Wyoming",
+      "state": "Wyoming",
+      "country": "United States",
+      "lat": 43.7931,
+      "lon": -110.818,
+      "place": "Q7124991",
+      "peak": "Q2078034",
+      "kind": "pass"
+    },
+    {
+      "id": "machachi",
+      "name": "Machachi",
+      "region": "Pichincha Province, Ecuador",
+      "state": "Pichincha Province",
+      "country": "Ecuador",
+      "lat": -0.51,
+      "lon": -78.57,
+      "place": "Q6723341",
+      "peak": "Q181476",
+      "kind": "town"
+    },
+    {
+      "id": "timber-gap",
+      "name": "Timber Gap",
+      "region": "John Krebs Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.46827,
+      "lon": -118.59926,
+      "place": "Q118080223",
+      "peak": "Q6921611",
+      "kind": "pass"
+    },
+    {
+      "id": "kebler-pass",
+      "name": "Kebler Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 38.84972,
+      "lon": -107.10028,
+      "place": "Q6382418",
+      "peak": "Q7836717",
+      "kind": "pass"
+    },
+    {
+      "id": "vogelsang-pass",
+      "name": "Vogelsang Pass",
+      "region": "Yosemite National Park, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.77972,
+      "lon": -119.34083,
+      "place": "Q115805998",
+      "peak": "Q2753855",
+      "kind": "pass"
+    },
+    {
+      "id": "paso-internacional-los-libertadores",
+      "name": "Paso Internacional Los Libertadores",
+      "region": "Mendoza Province, Chile",
+      "state": "Mendoza Province",
+      "country": "Chile",
+      "lat": -32.82724,
+      "lon": -70.09213,
+      "place": "Q1541569",
+      "peak": "Q39739",
+      "kind": "pass"
+    },
+    {
+      "id": "wolf-creek-pass",
+      "name": "Wolf Creek Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 37.4833,
+      "lon": -106.803,
+      "place": "Q8029827",
+      "peak": "Q7637850",
+      "kind": "pass"
+    },
+    {
+      "id": "antofagasta-de-la-sierra",
+      "name": "Antofagasta de la Sierra",
+      "region": "Catamarca Province, Argentina",
+      "state": "Catamarca Province",
+      "country": "Argentina",
+      "lat": -26.05944,
+      "lon": -67.40639,
+      "place": "Q2536371",
+      "peak": "Q21845462",
+      "kind": "town"
+    },
+    {
+      "id": "kagbeni",
+      "name": "Kagbeni",
+      "region": "Gandaki Province, Nepal",
+      "state": "Gandaki Province",
+      "country": "Nepal",
+      "lat": 28.83667,
+      "lon": 83.78306,
+      "place": "Q7239055",
+      "peak": "Q31652811",
+      "kind": "town"
+    },
+    {
+      "id": "tarata",
+      "name": "Tarata",
+      "region": "Cochabamba Department, Bolivia",
+      "state": "Cochabamba Department",
+      "country": "Bolivia",
+      "lat": -17.61139,
+      "lon": -66.02333,
+      "place": "Q1016289",
+      "peak": "Q21798881",
+      "kind": "town"
+    },
+    {
+      "id": "quinua",
+      "name": "Quinua",
+      "region": "Ayacucho Department, Peru",
+      "state": "Ayacucho Department",
+      "country": "Peru",
+      "lat": -13.04899,
+      "lon": -74.13934,
+      "place": "Q2093702",
+      "peak": "Q15271914",
+      "kind": "town"
+    },
+    {
+      "id": "cameron-pass",
+      "name": "Cameron Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.5208,
+      "lon": -105.893,
+      "place": "Q5026338",
+      "peak": "Q5430083",
+      "kind": "pass"
+    },
+    {
+      "id": "lizard-head-pass",
+      "name": "Lizard Head Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 37.8117,
+      "lon": -107.908,
+      "place": "Q6660502",
+      "peak": "Q6924620",
+      "kind": "pass"
+    },
+    {
+      "id": "piute-pass",
+      "name": "Piute Pass",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.2391,
+      "lon": -118.684,
+      "place": "Q104833860",
+      "peak": "Q4327485",
+      "kind": "pass"
+    },
+    {
+      "id": "togwotee-pass",
+      "name": "Togwotee Pass",
+      "region": "Wyoming",
+      "state": "Wyoming",
+      "country": "United States",
+      "lat": 43.75,
+      "lon": -110.08,
+      "place": "Q2438814",
+      "peak": "Q38466086",
+      "kind": "pass"
+    },
+    {
+      "id": "kaweah-gap",
+      "name": "Kaweah Gap",
+      "region": "Sequoia-Kings Canyon Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.55735,
+      "lon": -118.55093,
+      "place": "Q8558283",
+      "peak": "Q235539",
+      "kind": "pass"
+    },
+    {
+      "id": "mischabel-hut",
+      "name": "Mischabel Hut",
+      "region": "Canton of Valais, Switzerland",
+      "state": "Canton of Valais",
+      "country": "Switzerland",
+      "lat": 46.10936,
+      "lon": 7.88903,
+      "place": "Q684237",
+      "peak": "Q15117",
+      "kind": "site"
+    },
+    {
+      "id": "powder-river-pass",
+      "name": "Powder River Pass",
+      "region": "Wyoming",
+      "state": "Wyoming",
+      "country": "United States",
+      "lat": 44.14972,
+      "lon": -107.07944,
+      "place": "Q7235996",
+      "peak": "Q18208130",
+      "kind": "pass"
+    },
+    {
+      "id": "tincup",
+      "name": "Tincup",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 38.7544,
+      "lon": -106.478,
+      "place": "Q14685125",
+      "peak": "Q4245165",
+      "kind": "town"
     }
   ]
 }

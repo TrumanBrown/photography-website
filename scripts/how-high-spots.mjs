@@ -286,8 +286,11 @@ async function peaks(limit) {
   const prev = existsSync(file("peaks.json")) ? read("peaks.json") : [];
   const done = new Map(prev.map((c) => [c.qid, c]));
   let n = 0;
+  // HOW_HIGH_ONLY=Q1,Q2 looks up only these places (the high ones, say).
+  const only = process.env.HOW_HIGH_ONLY?.split(",");
   for (const c of ranked(read("tiles.json"))) {
     if (n >= limit) break;
+    if (only && !only.includes(c.qid)) continue;
     if (done.has(c.qid)) continue;
     let chosen = null;
     for (const km of [25, 40]) {
@@ -352,7 +355,10 @@ function ranked(cs) {
  * apart from peaks.json, so the two stages can run side by side).
  */
 async function regions() {
-  const cs = read("peaks.json").filter((c) => c.peak);
+  const only = process.env.HOW_HIGH_ONLY?.split(",");
+  const cs = read("peaks.json").filter(
+    (c) => c.peak && (!only || only.includes(c.qid)),
+  );
   const out = existsSync(file("regions.json")) ? read("regions.json") : {};
   const level1 = new Map();
   async function isFirstLevel(qid) {
