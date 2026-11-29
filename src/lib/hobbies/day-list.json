@@ -115,7 +115,8 @@
           "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/122532228/medium.jpg",
           "by": "Radd Icenoggle",
           "licence": "CC BY-NC",
-          "photoSource": "https://www.inaturalist.org/photos/122532228"
+          "photoSource": "https://www.inaturalist.org/photos/122532228",
+          "endemicLabel": "Found only on the Olympic Peninsula"
         }
       ]
     },
@@ -408,7 +409,7 @@
           "global": 107957,
           "local": 913,
           "reach": 517,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "When water starts to freeze, it pokes its snout through the surface to breathe above the ice and can stay that way for days.",
           "wiki": "https://en.wikipedia.org/wiki/American_alligator",
           "rank": "",
@@ -442,7 +443,7 @@
           "global": 10291,
           "local": 184,
           "reach": 231,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Known for sometimes laying its eggs in alligator nest mounds, it has a red-tinged belly and two toothlike cusps on its upper beak.",
           "wiki": "https://en.wikipedia.org/wiki/Florida_red-bellied_cooter",
           "rank": "",
@@ -559,7 +560,7 @@
           "global": 4799,
           "local": 480,
           "reach": 112,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Only active for a few months each year, adults head back underground to hibernate between late July and mid-August.",
           "wiki": "https://en.wikipedia.org/wiki/Uinta_ground_squirrel",
           "rank": "",
@@ -893,7 +894,7 @@
           "global": 32253,
           "local": 50,
           "reach": 449,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "It twitches to throw off attacking fire ants before fleeing, and in some regions it has evolved longer legs to escape them.",
           "wiki": "https://en.wikipedia.org/wiki/Eastern_fence_lizard",
           "rank": "",
@@ -927,7 +928,7 @@
           "global": 5002,
           "local": 110,
           "reach": 84,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Bright yellow to orange, it has two black lines along its back that usually break into dots around the middle of its long tail.",
           "wiki": "https://en.wikipedia.org/wiki/Blue_Ridge_two-lined_salamander",
           "rank": "",
@@ -1161,7 +1162,7 @@
           "global": 17754,
           "local": 171,
           "reach": 53,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "With no shell and a bright, banana-like color, it's protected by toxic slime that numbs the mouth of anything that eats it.",
           "wiki": "https://en.wikipedia.org/wiki/Ariolimax_buttoni",
           "rank": "",
@@ -1227,7 +1228,7 @@
           "global": 6879,
           "local": 25,
           "reach": 187,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Its toes are less webbed than a typical goose's, an adaptation for walking on the cooled lava of its volcanic home.",
           "wiki": "https://en.wikipedia.org/wiki/Nene_(bird)",
           "rank": "",
@@ -1261,7 +1262,7 @@
           "global": 1635,
           "local": 8,
           "reach": 105,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Its song has been likened to whistles, balls dropping into water, balloons rubbing together and the squeak of a rusty hinge.",
           "wiki": "https://en.wikipedia.org/wiki/ʻIʻiwi",
           "rank": "",
@@ -1278,7 +1279,7 @@
           "global": 201,
           "local": 2,
           "reach": 25,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "This Hawaiian moth lives on six of the islands and nowhere else, and its caterpillars feed on plants such as Metrosideros and Pipturus.",
           "wiki": "https://en.wikipedia.org/wiki/Eupithecia_monticolens",
           "rank": "",
@@ -1519,7 +1520,8 @@
           "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/212403469/medium.jpeg",
           "by": "Jason Cooper",
           "licence": "CC BY-NC",
-          "photoSource": "https://www.inaturalist.org/photos/212403469"
+          "photoSource": "https://www.inaturalist.org/photos/212403469",
+          "endemicLabel": "Found nowhere else"
         }
       ]
     },
@@ -2614,7 +2616,7 @@
           "global": 6030,
           "local": 116,
           "reach": 961,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "During droughts, millions of migrating springbok once formed herds over a hundred miles long that could take several days to pass a town.",
           "wiki": "https://en.wikipedia.org/wiki/Springbok",
           "rank": "",
@@ -2872,7 +2874,8 @@
           "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/13708445/medium.jpeg",
           "by": "Nicolas Küffer",
           "licence": "CC BY-NC",
-          "photoSource": "https://www.inaturalist.org/photos/13708445"
+          "photoSource": "https://www.inaturalist.org/photos/13708445",
+          "endemicLabel": "Native only here"
         },
         {
           "id": 43617,
@@ -2889,7 +2892,8 @@
           "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/25492/medium.jpg",
           "by": "Tambako The Jaguar",
           "licence": "CC BY-ND",
-          "photoSource": "https://www.inaturalist.org/photos/25492"
+          "photoSource": "https://www.inaturalist.org/photos/25492",
+          "endemicLabel": "Found nowhere else"
         },
         {
           "id": 34042,
@@ -2923,7 +2927,8 @@
           "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/19892/medium.jpg",
           "by": "Fred Albrecht",
           "licence": "CC BY-NC-ND",
-          "photoSource": "https://www.inaturalist.org/photos/19892"
+          "photoSource": "https://www.inaturalist.org/photos/19892",
+          "endemicLabel": "Found nowhere else"
         }
       ]
     },
@@ -4193,7 +4198,8 @@
           "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/26491720/medium.jpeg",
           "by": "shoko noiman, bazı hakları saklıdır (CC BY-NC), yükleyen: shoko noiman",
           "licence": "CC BY-NC",
-          "photoSource": "https://www.inaturalist.org/photos/26491720"
+          "photoSource": "https://www.inaturalist.org/photos/26491720",
+          "endemicLabel": "Found nowhere else"
         },
         {
           "id": 40872,
@@ -4210,7 +4216,8 @@
           "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/452660836/medium.jpg",
           "by": "no rights reserved",
           "licence": "CC0",
-          "photoSource": "https://www.inaturalist.org/photos/452660836"
+          "photoSource": "https://www.inaturalist.org/photos/452660836",
+          "endemicLabel": "Found only here and on the Iwo Islands"
         }
       ]
     },
@@ -4269,7 +4276,7 @@
           "global": 1919,
           "local": 3,
           "reach": 705,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "A slender snout sets it apart from the saltwater crocodile, and it can live where its bigger relative can't, like above Kakadu's escarpment.",
           "wiki": "https://en.wikipedia.org/wiki/Freshwater_crocodile",
           "rank": "",
@@ -4320,7 +4327,7 @@
           "global": 181,
           "local": 22,
           "reach": 86,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Once lumped in with the Kimberley's short-eared rock-wallaby, it's smaller and darker, with brighter limbs and bolder stripes on its head and flanks.",
           "wiki": "https://en.wikipedia.org/wiki/Eastern_short-eared_rock-wallaby",
           "rank": "",
@@ -4386,7 +4393,7 @@
           "global": 46856,
           "local": 2,
           "reach": 692,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Males pluck yellow petals and show them to females, sometimes in other territories and even outside the breeding season.",
           "wiki": "https://en.wikipedia.org/wiki/Superb_fairywren",
           "rank": "",
@@ -4420,7 +4427,7 @@
           "global": 4591,
           "local": 40,
           "reach": 137,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "It's been reported standing upright to yank up clumps of grass and throw them against its chest, possibly as a signal.",
           "wiki": "https://en.wikipedia.org/wiki/Thylogale_billardierii",
           "rank": "",
@@ -4437,7 +4444,7 @@
           "global": 2192,
           "local": 4,
           "reach": 96,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Tasmania's early explorers heard its far-carrying screeches at night before they ever saw one, and nicknamed it 'Beelzebub's pup'.",
           "wiki": "https://en.wikipedia.org/wiki/Tasmanian_devil",
           "rank": "",
@@ -4486,7 +4493,7 @@
           "global": 48925,
           "local": 44,
           "reach": 1206,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Its eucalyptus diet is low in nutrition and toxic enough to deter most other mammals, and it sleeps up to twenty hours a day.",
           "wiki": "https://en.wikipedia.org/wiki/Phascolarctos_cinereus",
           "rank": "",
@@ -4503,7 +4510,7 @@
           "global": 31140,
           "local": 8,
           "reach": 572,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "In the breeding season, females often raid other rosellas' nests and destroy the eggs, the most common reason an egg fails to hatch.",
           "wiki": "https://en.wikipedia.org/wiki/Crimson_rosella",
           "rank": "",
@@ -4520,7 +4527,7 @@
           "global": 24247,
           "local": 9,
           "reach": 302,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Climate change has it emerging ten days earlier in the year than it did 65 years ago.",
           "wiki": "https://en.wikipedia.org/wiki/Heteronympha_merope",
           "rank": "",
@@ -4537,7 +4544,7 @@
           "global": 9173,
           "local": 5,
           "reach": 187,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Often confused with Simosyrphus grandicornis, Australia's other most common hoverfly, it's told apart by its all-black thorax.",
           "wiki": "https://en.wikipedia.org/wiki/Melangyna_viridiceps",
           "rank": "",
@@ -4561,7 +4568,8 @@
           "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/8236172/medium.jpg",
           "by": "Reiner Richter",
           "licence": "CC BY-NC-SA",
-          "photoSource": "https://www.inaturalist.org/photos/8236172"
+          "photoSource": "https://www.inaturalist.org/photos/8236172",
+          "endemicLabel": "Found only in the Otway Ranges"
         }
       ]
     },
@@ -5022,7 +5030,7 @@
           "global": 57,
           "local": 3,
           "reach": 100,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "",
           "wiki": "https://en.wikipedia.org/wiki/Coris_variegata",
           "rank": "",
@@ -5356,7 +5364,7 @@
           "global": 3071,
           "local": 2,
           "reach": 181,
-          "standing": "endemic",
+          "standing": "native",
           "fact": "Found only in Brazil, it's almost all green, and many in São Paulo state carry a blue color mutation.",
           "wiki": "https://en.wikipedia.org/wiki/Brotogeris_tirica",
           "rank": "",
@@ -5497,7 +5505,8 @@
           "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/13152853/medium.jpg",
           "by": "Drriss & Marrionn",
           "licence": "CC BY-NC-SA",
-          "photoSource": "https://www.inaturalist.org/photos/13152853"
+          "photoSource": "https://www.inaturalist.org/photos/13152853",
+          "endemicLabel": "Found nowhere else"
         }
       ]
     },

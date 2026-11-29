@@ -14,13 +14,16 @@
  *  - Locations are real iNaturalist places with published boundaries, not
  *    arbitrary circles. The answer names the place and links to it.
  *  - Every clue is a research-grade record from that place in that month.
- *  - Each species is labelled native / introduced / endemic *for that place*,
+ *  - Each species is labelled native / introduced *for that place*,
  *    taken from iNaturalist's own establishment means. This matters: a
  *    Buff-tailed Bumble Bee in Tasmania is introduced, and presenting it as a
  *    native indicator would be wrong. iNaturalist flags each record against
  *    every place that contains it, and a stray listing somewhere (a user-made
  *    place that calls Mallards introduced) shouldn't outvote the rest. So the
  *    label goes with the majority of the place's own flagged records.
+ *  - Endemic ("Found nowhere else") comes only from day-list-endemics.json,
+ *    checked by hand against each article and the place's boundary, because
+ *    iNaturalist's endemic flag means a whole country or state.
  *  - Facts come from day-list-facts.json, one sentence per species written
  *    from its Wikipedia article, and ship with the article link so a player
  *    can check them. A species without one gets the first sentence of its
@@ -51,6 +54,9 @@
  *                                               links only, same species
  *   npm run build:day-list -- --photos [--extra] swap any photo listed in
  *                                               day-list-photos.json, same species
+ *   npm run build:day-list -- --endemics [--extra] label endemic only what
+ *                                               day-list-endemics.json lists,
+ *                                               no network
  *   npm run build:day-list -- --append [--extra] [--batch N]
  *                                               keep every round already in
  *                                               the set and build only the new
@@ -66,6 +72,7 @@ const EXTRA = process.argv.includes("--extra");
 const RETAG = process.argv.includes("--retag");
 const FACTS = process.argv.includes("--facts");
 const PHOTOS = process.argv.includes("--photos");
+const ENDEMICS_ONLY = process.argv.includes("--endemics");
 const APPEND = process.argv.includes("--append");
 const BATCH = (() => {
   const i = process.argv.indexOf("--batch");
@@ -91,6 +98,10 @@ const SKIPPED = JSON.parse(
 ).skip;
 /** "https://.../photos/64197228/medium.jpg" -> "64197228". */
 const photoId = (url) => (/\/photos\/(\d+)\//.exec(url) || [])[1] || "";
+/** Species checked by hand as living nowhere else, by "placeId:taxonId". */
+const ENDEMICS = JSON.parse(
+  readFileSync(join(root, "src/lib/hobbies/day-list-endemics.json"), "utf8"),
+).endemic;
 
 /** Responses and counts are cached so a rerun doesn't cost another hour. */
 const CACHE_DIR = join(root, ".cache/day-list");
@@ -404,36 +415,35 @@ async function flaggedCounts(placeId, ids, flag) {
   return counts;
 }
 
-/**
- * Share of a taxon's research-grade records, worldwide, flagged endemic.
- * A listing on one island can call a widespread species endemic because of a
- * local subspecies: Grey Wagtail on Madeira, Eurasian Kestrel on the Canaries.
- * Their worldwide share is 1-2%. Real endemics sit between 66% (Red-necked
- * Wallaby, which has been introduced abroad) and 100% (Olympic Marmot).
- */
-async function endemicShare(id) {
-  const all = await api("observations", {
-    taxon_id: String(id),
-    quality_grade: "research",
-    per_page: "0",
-  });
-  const flagged = await api("observations", {
-    taxon_id: String(id),
-    quality_grade: "research",
-    endemic: "true",
-    per_page: "0",
-  });
-  return all.total_results ? flagged.total_results / all.total_results : 0;
+/** The hand-checked endemics entry for a species at a place, or undefined. */
+const endemicAt = (placeId, id) => ENDEMICS[`${placeId}:${id}`];
+
+/** Give each clue its endemic label from day-list-endemics.json, or none. */
+function labelEndemics(placeId, clues) {
+  for (const clue of clues) {
+    const entry = endemicAt(placeId, clue.id);
+    if (entry) {
+      clue.standing = "endemic";
+      clue.endemicLabel = entry.label;
+    } else {
+      if (clue.standing === "endemic") clue.standing = "native";
+      delete clue.endemicLabel;
+    }
+  }
 }
 
 /**
- * Native, introduced or endemic for each taxon, by majority of the place's
- * own flagged records. 175 native Mallard records in the Danube Delta outvote
- * the 3 that a stray listing calls introduced; all 11 Kookaburra records at
- * Cradle Mountain are introduced, because Tasmania lists them that way. An
- * endemic label also has to hold worldwide (see endemicShare).
+ * Native or introduced for each taxon, by majority of the place's own flagged
+ * records. 175 native Mallard records in the Danube Delta outvote the 3 that
+ * a stray listing calls introduced; all 11 Kookaburra records at Cradle
+ * Mountain are introduced, because Tasmania lists them that way.
+ *
+ * Endemic comes only from day-list-endemics.json. iNaturalist flags a species
+ * endemic to a whole country or state, so its flag called the koala and the
+ * American alligator found nowhere else, wrong on 72 of 91 cards (2026-11-28).
+ * Its flag is printed as a hint of what to check by hand.
  */
-async function standings(placeId, ids) {
+async function standings(placeId, ids, label = placeId) {
   const introduced = await flaggedCounts(placeId, ids, "introduced");
   const native = await flaggedCounts(placeId, ids, "native");
   const endemic = await flaggedCounts(placeId, ids, "endemic");
@@ -442,11 +452,16 @@ async function standings(placeId, ids) {
     const i = introduced.get(id) || 0;
     const n = native.get(id) || 0;
     const e = endemic.get(id) || 0;
-    let label = i > n ? "introduced" : "native";
-    if (label === "native" && e > 0 && e * 2 >= n) {
-      label = (await endemicShare(id)) >= 0.5 ? "endemic" : "native";
+    if (endemicAt(placeId, id)) {
+      out.set(id, "endemic");
+      continue;
     }
-    out.set(id, label);
+    if (i <= n && e > 0 && e * 2 >= n) {
+      console.log(
+        `  ${label}: iNaturalist flags taxon ${id} endemic here. Check its article and the place before adding it to day-list-endemics.json.`,
+      );
+    }
+    out.set(id, i > n ? "introduced" : "native");
   }
   return out;
 }
@@ -845,7 +860,7 @@ if (RETAG) {
   let changed = 0;
   for (const round of set.rounds) {
     const ids = round.clues.map((c) => c.id);
-    const labels = await standings(round.placeId, ids);
+    const labels = await standings(round.placeId, ids, round.name);
     for (const clue of round.clues) {
       const next = labels.get(clue.id) || "native";
       if (next !== clue.standing) {
@@ -854,6 +869,31 @@ if (RETAG) {
         changed++;
       }
     }
+    labelEndemics(round.placeId, round.clues);
+  }
+  writeFileSync(OUT, `${JSON.stringify(set, null, 2)}\n`);
+  console.log(`\nRelabelled ${changed} species in ${OUT}.`);
+  process.exit(0);
+}
+
+/**
+ * --endemics: keep everything else, and label endemic only the species
+ * day-list-endemics.json lists for that place. No network, so it's the way
+ * to apply a hand-checked addition.
+ */
+if (ENDEMICS_ONLY) {
+  const set = JSON.parse(readFileSync(OUT, "utf8"));
+  let changed = 0;
+  for (const round of set.rounds) {
+    const before = round.clues.map((c) => `${c.standing}:${c.endemicLabel}`);
+    labelEndemics(round.placeId, round.clues);
+    round.clues.forEach((c, j) => {
+      if (before[j] === `${c.standing}:${c.endemicLabel}`) return;
+      console.log(
+        `${round.name}: ${c.name} -> ${c.endemicLabel || c.standing}`,
+      );
+      changed++;
+    });
   }
   writeFileSync(OUT, `${JSON.stringify(set, null, 2)}\n`);
   console.log(`\nRelabelled ${changed} species in ${OUT}.`);
@@ -1092,8 +1132,10 @@ for (const entry of entries) {
   const labels = await standings(
     entry.id,
     enriched.map((c) => c.id),
+    entry.label,
   );
   for (const clue of enriched) clue.standing = labels.get(clue.id) || "native";
+  labelEndemics(entry.id, enriched);
   for (const clue of enriched) onBoard.add(clue.id);
 
   rounds.push({

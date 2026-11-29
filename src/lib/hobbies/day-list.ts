@@ -127,8 +127,13 @@ interface Clue {
    * November 2026; either way the card shows `global` instead.
    */
   reach?: number | null;
-  /** Standing at this place, by majority of the place's flagged records. */
+  /**
+   * Standing at this place: native or introduced by majority of the place's
+   * flagged records, endemic only where day-list-endemics.json says so.
+   */
   standing: "native" | "introduced" | "endemic";
+  /** What an endemic card says, from day-list-endemics.json. */
+  endemicLabel?: string;
   fact: string;
   wiki: string;
   /** IUCN or regional conservation rank, where iNaturalist publishes one. */
@@ -478,11 +483,17 @@ export function shareText(result: {
   ].join("\n");
 }
 
-const STANDING_LABEL: Record<Clue["standing"], string> = {
-  native: "",
-  introduced: "Introduced here",
-  endemic: "Found nowhere else",
-};
+/**
+ * The line under a species in the full list. An endemic card says only what
+ * day-list-endemics.json checked by hand, never iNaturalist's flag.
+ */
+export function standingLabel(
+  clue: Pick<Clue, "standing" | "endemicLabel">,
+): string {
+  if (clue.standing === "introduced") return "Introduced here";
+  if (clue.standing === "endemic") return clue.endemicLabel ?? "";
+  return "";
+}
 
 const IPA = "ˈˌːəæɑɪʊŋʃʒθðɔɛʌɒɜɐɾʔ";
 const IPA_IN_BRACKETS = new RegExp(
@@ -3616,7 +3627,7 @@ export function initDayList(root: HTMLElement): void {
     rollSlot.innerHTML = round.clues
       .map((clue, j) => {
         const name = escapeHtml(speciesName(clue.name));
-        const status = [STANDING_LABEL[clue.standing], clue.rank]
+        const status = [standingLabel(clue), clue.rank]
           .filter(Boolean)
           .map(escapeHtml)
           .join(" &middot; ");

@@ -1525,8 +1525,9 @@ for the answer.
   "Share result" and opens the share sheet with the same text. More lists offers "Next list" and
   "Today's list" instead. Both have "See the place" (its iNaturalist page) and "The full list".
 - **The full list is a sheet.** "The full list" opens a dialog over the map with every species: its
-  photo, names, "Introduced here" or "Found nowhere else" where one applies, how often it was seen
-  there that month and worldwide, links to Wikipedia and iNaturalist, and a one-sentence fact (see
+  photo, names, "Introduced here" or "Found nowhere else" where one applies (the second only for
+  species checked by hand, see the accuracy rules), how often it was seen there that month and
+  worldwide, links to Wikipedia and iNaturalist, and a one-sentence fact (see
   the accuracy rules). Under them are a note on what the distances mean and where the data comes
   from, and the photo credits in a closed `<details>`. The credits list only the photos you've seen
   (`photoCredits`), which is all six once the answer is down. CC BY and CC BY-NC are still met,
@@ -1719,16 +1720,23 @@ The puzzle is aimed at people who know the species, so the builder is strict abo
   ahead of plants inside every band, a round allows at most two botanical clues, and plants only go
   in the three widest bands (500 km and up), because the last lines are the ones that give the
   place away.
-- **Species are labelled native, introduced or endemic for that place**, from iNaturalist's own
+- **Species are labelled native or introduced for that place**, from iNaturalist's own
   establishment means. The Laughing Kookaburra on the Cradle Mountain list, for one, is introduced
   to Tasmania, and presenting it as a native indicator would be wrong. iNaturalist flags
   each record against every place that contains it, so one stray listing can mislabel a species: a
   user-made place called Mallards introduced, which tagged them introduced in the Danube Delta,
   Iceland and four other rounds. So the label goes with the majority of the place's own flagged
-  records (175 native Mallard records in the Danube Delta against 3 introduced). An endemic label
-  also has to hold worldwide: at least half the species' records anywhere must be flagged endemic.
-  That drops island listings of a local subspecies, like Grey Wagtail on Madeira (2% worldwide),
-  and keeps real endemics, which run from 66% (Red-necked Wallaby, introduced abroad) to 100%.
+  records (175 native Mallard records in the Danube Delta against 3 introduced).
+- **"Found nowhere else" is checked by hand.** iNaturalist flags a species endemic to a whole
+  country or state, so its flag put the label on the koala at the Great Otway, the American
+  alligator in the Everglades and 70 more cards: an audit on 2026-11-28 found it wrong on 72 of the
+  91 cards that carried it. A card now says a species lives nowhere else only when
+  `src/lib/hobbies/day-list-endemics.json` lists it for that place, each entry with the sentence
+  from its Wikipedia article that backs it. A species that lives a little beyond the place gets a
+  label that names its real range instead: "Found only on the Olympic Peninsula", "Found only on
+  the Channel Islands", "Native only here" for one introduced abroad. 19 cards carry one. The
+  builder prints iNaturalist's endemic flag as a hint of what to check, and a test fails if any
+  card says it lives nowhere else without an entry.
 - **Facts are written by hand from Wikipedia** and ship with the article link so they can be
   checked. Each is one sentence of 12 to 25 words that leads with something about the animal, the
   site's rule for species facts. Until November 2026 the builder kept the first 230 characters of
@@ -1821,8 +1829,8 @@ and its species can change under people partway through. `--batch N` stops after
 and writes, so a long build lands in pieces.
 
 Each place costs about 24 requests: the place, its species that month, their worldwide counts, the
-17 rings, the candidates' taxa thirty to a request, and three for the native, introduced and
-endemic labels. Every response is cached by its URL in `.cache/day-list/http/`, every taxon in
+17 rings, the candidates' taxa thirty to a request, and three for the native and introduced labels
+and the endemic hint. Every response is cached by its URL in `.cache/day-list/http/`, every taxon in
 `.cache/day-list/taxa/` and every place's reach counts in `.cache/day-list/`, all for a week, so a
 rerun, a retune of the bands or a build in batches only pays for what's new. Requests start at
 least 1.1 s apart, a few in flight at once. iNaturalist's cap is per network (100 a minute, and it
@@ -1838,7 +1846,8 @@ to write a set with fewer than ten rounds, or one where any two places break the
 lists every place it skipped and why, and notes rounds that open narrow.
 
 `--retag` keeps every round's species and only relabels native, introduced and endemic, so it's
-safe to run any time. `--facts` does the same for the facts and their links, from
+safe to run any time. `--endemics` relabels endemic from `day-list-endemics.json` alone, with no
+network, which is how a hand-checked addition goes in. `--facts` does the same for the facts and their links, from
 `day-list-facts.json`. After a daily build, write a fact for each species the build lists as
 missing, then run `--facts`.
 

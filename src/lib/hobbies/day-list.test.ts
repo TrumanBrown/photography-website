@@ -14,6 +14,7 @@ import {
   reachMiles,
   scoreGuess,
   shareText,
+  standingLabel,
   tidyFact,
   verdictFor,
   type Round,
@@ -26,6 +27,7 @@ import puzzles from "./day-list.json";
 import extras from "./day-list-extra.json";
 import facts from "./day-list-facts.json";
 import photos from "./day-list-photos.json";
+import endemics from "./day-list-endemics.json";
 
 const daily = puzzles.rounds as Round[];
 const extra = extras.rounds as Round[];
@@ -155,6 +157,26 @@ describe("the two puzzle sets", () => {
         .map((c) => `${c.name} (${round.name})`),
     );
     expect(used).toEqual([]);
+  });
+
+  // iNaturalist flags a species endemic to a whole country or state, so its
+  // flag put "Found nowhere else" on the koala at the Great Otway and the
+  // alligator in the Everglades: wrong on 72 of 91 cards (2026-11-28).
+  it("say a species lives nowhere else only where it was checked by hand", () => {
+    const checked = endemics.endemic as Record<string, { label: string }>;
+    const wrong = [...daily, ...extra].flatMap((round) =>
+      round.clues
+        .filter((c) => {
+          const entry = checked[`${round.placeId}:${c.id}`];
+          const shown = standingLabel(c);
+          if (entry) return c.standing !== "endemic" || shown !== entry.label;
+          return (
+            c.standing === "endemic" || (shown && shown !== "Introduced here")
+          );
+        })
+        .map((c) => `${c.name} (${round.name}): ${standingLabel(c)}`),
+    );
+    expect(wrong).toEqual([]);
   });
 });
 

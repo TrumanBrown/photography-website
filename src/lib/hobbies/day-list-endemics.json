@@ -1,0 +1,100 @@
+{
+  "about": "The only species Narrow nature says live nowhere else, by \"placeId:taxonId\", each checked by hand against its Wikipedia article and the round's iNaturalist place (2026-11-28). iNaturalist flags a species endemic to a whole country or state, so its flag was wrong on 72 of the 91 cards that carried the label. scripts/build-day-list.mjs labels a species endemic only when it's listed here, and the card shows the entry's label. A species that lives a little beyond the place gets a label that names its real range. Add one only after reading its article and the place's boundary.",
+  "endemic": {
+    "69094:46093": {
+      "name": "Olympic Marmot",
+      "label": "Found only on the Olympic Peninsula",
+      "source": "Olympic marmots are native to the Olympic Mountains in the Olympic Peninsula of Washington state. About 90% of Olympic marmots' total habitat is located in Olympic National Park."
+    },
+    "66300:228083": {
+      "name": "Banff Springs Snail",
+      "label": "Found nowhere else",
+      "source": "first identified in 1926 in the nine sulphurous hot springs of Sulphur Mountain in Banff National Park, Alberta, Canada, and has been found nowhere else."
+    },
+    "7783:43617": {
+      "name": "Ring-tailed Lemur",
+      "label": "Found nowhere else",
+      "source": "Like all lemurs, it is endemic to the island of Madagascar."
+    },
+    "7783:33016": {
+      "name": "Carpet Chameleon",
+      "label": "Found nowhere else",
+      "source": "a species of chameleon that is endemic to eastern Madagascar."
+    },
+    "186468:17534": {
+      "name": "Bonin White-eye",
+      "label": "Found nowhere else",
+      "source": "a small species of songbird endemic to the Bonin Islands (Ogasawara Islands) of Japan."
+    },
+    "186468:40872": {
+      "name": "Bonin Flying-fox",
+      "label": "Found only here and on the Iwo Islands",
+      "source": "It is endemic to four islands (Chichijima, Hahajima, North Iwo Jima, and South Iwo Jima) of the Bonin Islands group, Japan."
+    },
+    "141083:114956": {
+      "name": "Otway Black Snail",
+      "label": "Found only in the Otway Ranges",
+      "source": "endemic to the Otway Ranges. The national park covers much of the ranges, not all of them."
+    },
+    "31499:35307": {
+      "name": "De Queiroz's Spiny-tailed Iguana",
+      "label": "Found nowhere else",
+      "source": "It is endemic to Honduras, on the island of Roatán in the Caribbean."
+    },
+    "4504:49336": {
+      "name": "Death Valley Pupfish",
+      "label": "Found nowhere else",
+      "source": "found only in Death Valley National Park, California, United States."
+    },
+    "9012:27136": {
+      "name": "Shenandoah Salamander",
+      "label": "Found nowhere else",
+      "source": "a small, terrestrial salamander found exclusively in Shenandoah National Park in Virginia."
+    },
+    "108268:35995": {
+      "name": "Tenerife Lizard",
+      "label": "Found nowhere else",
+      "source": "The species is native to the Canary Islands of Tenerife and La Palma. The round's place is the province of Santa Cruz de Tenerife, which holds both."
+    },
+    "7291:35474": {
+      "name": "Madeira Lizard",
+      "label": "Native only here",
+      "source": "The species is endemic to the Madeira Archipelago, Portugal. In the Azores, this lizard has become naturalized after an involuntary introduction."
+    },
+    "7095:35700": {
+      "name": "Cretan Wall Lizard",
+      "label": "Found nowhere else",
+      "source": "a species of lacertid lizard endemic to Crete (including its satellite islands)."
+    },
+    "8357:34033": {
+      "name": "Ornate Day Gecko",
+      "label": "Found nowhere else",
+      "source": "This species is found on Mauritius, Round Island, Île aux Aigrettes and Coin de Mire."
+    },
+    "8357:38382": {
+      "name": "Bojer's Skink",
+      "label": "Found nowhere else",
+      "source": "The species is endemic to Mauritius including some of its offshore islands."
+    },
+    "7783:33004": {
+      "name": "Panther Chameleon",
+      "label": "Native only here",
+      "source": "found in the eastern and northern parts of Madagascar in a tropical forest biome. Additionally, it has been introduced to Réunion and Mauritius, as well as the state of Florida within the United States."
+    },
+    "3157:42077": {
+      "name": "Island Fox",
+      "label": "Found only on the Channel Islands",
+      "source": "a small fox species that is endemic to six of the eight Channel Islands of California. Three of the six lie outside the national park."
+    },
+    "68640:116453": {
+      "name": "Many-scaled Anole",
+      "label": "Found only around the Golfo Dulce",
+      "source": "a lizard endemic to the Gulf of Dulce area of Costa Rica. Corcovado is on the Osa Peninsula, on the gulf."
+    },
+    "131030:397173": {
+      "name": "Sigaus piliferus",
+      "label": "Found only in North Island mountains",
+      "source": "Sigaus piliferus is restricted to alpine and sub-alpine habitats in North Island New Zealand."
+    }
+  }
+}
