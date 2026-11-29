@@ -1024,7 +1024,7 @@ const { title = "Out of place" } = Astro.props;
   .op-rows li {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 8px;
+    gap: 4px 12px;
     padding: 8px 10px 9px;
     background: var(--drop);
     box-shadow: inset 0 4px 0 var(--tier);
@@ -1048,8 +1048,13 @@ const { title = "Out of place" } = Astro.props;
     font-weight: 400;
     font-size: 22px;
     line-height: 1;
-    hyphens: auto;
-    overflow-wrap: break-word;
+  }
+  /* Set by fitNames on a name still too wide at 13 px, or a place line too
+     wide at 13. WebKit breaks inside words beside a hyphen under
+     break-word, so it's never on by default. */
+  .op-rows b.op-break,
+  .op-rows small.op-break {
+    overflow-wrap: anywhere;
   }
   .op-rows small {
     display: block;
@@ -1292,6 +1297,7 @@ const { title = "Out of place" } = Astro.props;
   .op.op-short .op-rows li {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
+    padding: 6px 6px 7px;
   }
   .op.op-short .op-rows em {
     grid-column: 1;

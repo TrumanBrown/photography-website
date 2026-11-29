@@ -1878,6 +1878,8 @@ export function initOutOfPlace(root: HTMLElement): void {
       `<span class="dl-sr" data-op-copied aria-live="polite"></span></div></div>` +
       `<details class="op-credits"><summary>Photos and sources</summary><p class="op-lead">Every local is a research-grade iNaturalist record from that place and month, at least two of each. Each stowaway was checked against iNaturalist for records near the place in any month. Terrain and borders from Natural Earth.</p><p>${sources.join("<br>")}</p><p>${credits.join("<br>")}</p></details>`;
     finalEl!.hidden = false;
+    fitNames();
+    void document.fonts?.ready.then(fitNames);
     finalEl!
       .querySelectorAll<HTMLElement>("[data-op-to]")
       .forEach((b) =>
@@ -2062,11 +2064,47 @@ export function initOutOfPlace(root: HTMLElement): void {
     m.redraw();
   }
 
+  /**
+   * A result row's name keeps its size unless one of its words is wider than
+   * the column beside the score ("Australasian" at 1280). Then that name
+   * steps down a pixel at a time to 13 px, and only past that may a word
+   * break. The place lines are already 13 px, so a place word too wide
+   * ("Xishuangbanna") breaks rather than running into the next row.
+   */
+  function tooWide(el: HTMLElement): boolean {
+    if (el.scrollWidth > el.clientWidth) return true;
+    // scrollWidth rounds, so a line over by under a pixel needs the text's own box.
+    const text = document.createRange();
+    text.selectNodeContents(el);
+    const right = el.getBoundingClientRect().right;
+    return [...text.getClientRects()].some((r) => r.right > right);
+  }
+  function fitNames(): void {
+    if (!finalEl || finalEl.hidden) return;
+    for (const b of finalEl.querySelectorAll<HTMLElement>(".op-rows b")) {
+      b.style.removeProperty("font-size");
+      b.classList.remove("op-break");
+      let size = parseFloat(getComputedStyle(b).fontSize);
+      while (tooWide(b) && size > 13) {
+        size -= 1;
+        b.style.fontSize = `${size}px`;
+      }
+      b.classList.toggle("op-break", tooWide(b));
+    }
+    for (const line of finalEl.querySelectorAll<HTMLElement>(
+      ".op-rows small",
+    )) {
+      line.classList.remove("op-break");
+      line.classList.toggle("op-break", tooWide(line));
+    }
+  }
+
   let resizeTimer = 0;
   addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       layout(root.classList.contains("is-docked"));
+      fitNames();
       if (H?.frame && H.over) {
         H.room = room();
         void m.fit(H.frame, { animate: false, room: H.room });
