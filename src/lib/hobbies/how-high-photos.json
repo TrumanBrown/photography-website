@@ -1,5 +1,5 @@
 {
-  "about": "How high's clue photos, by iNaturalist photo id. `checked` lists every photo the sets use, each looked at by eye on a contact sheet (and read by OCR for writing) before it shipped, with when. `skip` lists photos turned down, each with why: writing on the photo, an animal you can't see, a hand, or one that doesn't look like its kind. `skipTaxa` are species whose openly licensed photos all failed. scripts/build-how-high.mjs never uses a skipped photo, nor one in Narrow nature's list (day-list-photos.json), and how-high.test.ts fails on a photo that isn't checked. The first eighteen were turned down for the mock, the next thirty when the launch set was built (both 2026-11-28). `skipTaxa` also holds animals kept by people that the name filter misses: the llama (121026) and the donkey (148030), 2026-11-29.",
+  "about": "How high's clue photos, by iNaturalist photo id. `checked` lists every photo the sets use, each looked at by eye on a contact sheet (and read by OCR for writing) before it shipped, with when. `skip` lists photos turned down, each with why: writing on the photo, an animal you can't see, a hand, or one that doesn't look like its kind. `skipTaxa` are species whose openly licensed photos all failed. scripts/build-how-high.mjs never uses a skipped photo, nor one in Narrow nature's list (day-list-photos.json), and how-high.test.ts fails on a photo that isn't checked. The first eighteen were turned down for the mock, the next thirty when the launch set was built (both 2026-11-28). `skipTaxa` also holds animals kept by people that the name filter misses: the llama (121026) and the donkey (148030), 2026-11-29; and the gray-crested tit (144831), whose first three open photos were dark or hidden.",
   "skip": {
     "764404": "Desert cottontail: the rabbit can't be seen in the brush",
     "448450499": "Anna's hummingbird: the photo shows an owl",
@@ -688,7 +688,9 @@
     "164719971": "Dusky rattlesnake: hidden in grass",
     "190792785": "Transvolcanic alligator lizard: a camera name and date on the photo",
     "439223757": "Dusky rattlesnake: a name in the bottom-right corner",
-    "423231260": "Transvolcanic alligator lizard: half hidden behind grass"
+    "423231260": "Transvolcanic alligator lizard: half hidden behind grass",
+    "603807519": "Gray-crested tit: dark and backlit",
+    "603807488": "Gray-crested tit: hidden among leaves against the sky"
   },
   "checked": {
     "171346610": "2026-11-28, launch set",
@@ -1977,5 +1979,5 @@
     "564006": "2026-11-29, ten a day (local copy)",
     "423232264": "2026-11-29, ten a day (local copy)"
   },
-  "skipTaxa": [121026, 148030]
+  "skipTaxa": [121026, 144831, 148030]
 }

@@ -1295,7 +1295,7 @@ The daily set then took 105 of the checked rounds after the launch fortnight
 (`scripts-local/hh-daily.mjs`: well-known places first, spread over heights
 and the world, about half in the US, none within 60 km of another daily
 spot), 120 in all, 11 of them above 10,000 ft. More spots holds as many of
-the rest as its high rounds allow (112 with 9 high on 2026-11-29) and stays
+the rest as its high rounds allow (149 with 12 high on 2026-11-29) and stays
 hidden until it reaches 400 (`moreReady`, written by the builder). To grow
 it:
 
