@@ -12,7 +12,7 @@
  * you're going to do the zoom in, make sure to do it cleanly"):
  *
  * 1. On the same mountain, a marker runs from your flag to the true height,
- *    its tape crawling into the last metres; a close guess holds while the
+ *    its tape crawling into the last feet; a close guess holds while the
  *    mountain darkens round both, then the hit flashes in the tier's colour
  *    and the verdict drops in (./day-list-reveal via planForTier).
  * 2. The made-up mountain goes away completely, the real land through the
@@ -22,14 +22,22 @@
  *    a caption saying what the drawing is, the named high point with its
  *    height, and your flag's height as a dotted line across.
  *
+ * Today's spot is the same for everyone (./how-high.json). More spots deals
+ * up to ten more a day per browser from ./how-high-more.json, a pool the
+ * daily rotation never uses, loaded only when More spots is opened.
+ *
+ * Every number a player reads is in feet (src/lib/units.ts); the drawing
+ * stays in metres, the unit of the terrain tiles the land comes from.
+ *
  * Built on the daily puzzles' shared pixel world (./pixel-game,
- * ./puzzle-daily, src/styles/pixel-game.css). The rounds are built by
- * scripts/build-how-high.mjs into ./how-high.json; photos load from the
- * iNaturalist open-data bucket, so a play makes no API calls.
+ * ./puzzle-daily, ./puzzle-sound, src/styles/pixel-game.css). The rounds are
+ * built by scripts/build-how-high.mjs; photos load from the iNaturalist
+ * open-data bucket, so a play makes no API calls.
  *
  * Mounted by src/components/hobbies/HowHigh.astro via [data-hh-*] hooks.
  */
-import { prefersReducedMotion, rollTo } from "../motion";
+import { initUnderlineTabs, prefersReducedMotion, rollTo } from "../motion";
+import { feetToMetres, metresToFeet } from "../units";
 import { outlined, px, shade, sprite, type Frame } from "./day-list-pixel";
 import {
   countEase,
@@ -56,14 +64,38 @@ import {
 } from "./pixel-game";
 import { createPinMotion } from "./pin-drop";
 import {
+  MORE_PER_DAY,
   dayNumber,
+  dayOrder,
+  pickMore,
+  readMore,
   readStore,
   sharesNatively,
+  startMore,
   writeStore,
+  type MoreState,
 } from "./puzzle-daily";
 import {
+  buySound,
+  doneSound,
+  hitSound,
+  holdSound,
+  lockSound,
+  nextSound,
+  pickSound,
+  soundKey,
+  stampSound,
+  stopHold,
+  tickSound,
+  unlockSound,
+  unpickSound,
+  type SoundTier,
+} from "./puzzle-sound";
+import {
+  FLAG_BIG,
   FLAG_MAX,
   FLAG_MIN,
+  FLAG_STEP,
   GAUGE_HIGH,
   GAUGE_LOW,
   PER_CARD,
@@ -72,9 +104,13 @@ import {
   bandText,
   capFor,
   caption,
+  feetText,
   landView,
-  metres,
+  minorStep,
+  offText,
   overlap,
+  progressOf,
+  readOldProgress,
   readProgress,
   scoreFor,
   shareText,
@@ -83,8 +119,10 @@ import {
   tierFor,
   todaysRound,
   viewAt,
+  type Progress,
   type View,
 } from "./how-high-game";
+import { nameParts, type NamePart } from "./day-list-names";
 import {
   flankX,
   grain,
@@ -99,10 +137,24 @@ import {
 import data from "./how-high.json";
 import { siteConfig } from "../../../site.config";
 
+/** A species as the sets store it, once for every round it's in. */
+export interface SpeciesData {
+  name: string;
+  sci: string;
+  group: string;
+  /** Where the middle half of its sightings are, metres. */
+  band: number[];
+  /** Its iNaturalist photo id, and the file's extension. */
+  photo: number;
+  ext: string;
+  by: string;
+  licence: string;
+}
+/** A species as a card shows it. */
 interface Species {
   id: number;
   name: string;
-  parts: { text: string; hidden?: boolean }[];
+  parts: NamePart[];
   sci: string;
   group: string;
   band: number[];
@@ -115,41 +167,80 @@ export interface Round {
   id: string;
   name: string;
   region: string;
-  country: string;
   lat: number;
   lon: number;
   sea: boolean;
   month: number;
-  monthName: string;
-  height: number;
-  published: {
-    m: number;
-    as: string;
-    name: string;
-    source: string;
-    wiki: string | null;
-  } | null;
-  local: { from: number; to: number; n: number };
-  peak: { name: string; m: number; source: string; wiki: string | null };
-  profile: {
-    bearing: number;
-    from: string;
-    to: string;
-    half: number;
-    heights: number[];
-    peakAt: number;
-    peakTile: number;
-  };
-  species: Species[];
+  /** The answer: the spot's published height, in feet. */
+  ft: number;
+  /** The terrain tiles' height at the spot, metres. */
+  tile: number;
+  /** Where the published figure comes from, and whether it's published in feet. */
+  pub: { unit: "ft" | "m"; name: string; src: string };
+  peak: { name: string; ft: number; m: number; unit: "ft" | "m"; src: string };
+  /** The land through the spot: its ends, miles either side, the high point's place (-1 to 1) and heights in metres. */
+  land: { from: string; to: string; mi: number; at: number; h: number[] };
+  /** The six, by taxon id, widest band first. */
+  six: number[];
+}
+export interface RoundSet {
+  species: Record<string, SpeciesData>;
+  rounds: Round[];
 }
 
-const DATA = data as unknown as {
+const DATA = data as unknown as RoundSet & {
   epoch: string;
   radiusKm: number;
+  /** More spots shows once its pool is full enough (the builder decides). */
+  moreReady: boolean;
   attribution: string[];
-  rounds: Round[];
 };
-const STORE = "how-high-v1";
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+/** Today's spot, with its flag in feet. */
+const STORE = "how-high-v2";
+/** The launch day's saves, with the flag in metres. */
+const OLD_STORE = "how-high-v1";
+/** More spots: today's count and scores, every round ever started, the one in play. */
+const MORE_STORE = "how-high-more-v1";
+const MORE_HASH = "#more-spots";
+
+/** The six cards for a round, from its set's species table. */
+export function cardsFor(set: RoundSet, round: Round): Species[] {
+  return round.six.map((id) => {
+    const s = set.species[String(id)];
+    return {
+      id,
+      name: s.name,
+      parts: nameParts(s.name),
+      sci: s.sci,
+      group: s.group,
+      band: s.band,
+      photo: `https://inaturalist-open-data.s3.amazonaws.com/photos/${s.photo}/medium.${s.ext}`,
+      by: s.by,
+      licence: s.licence,
+      photoSource: `https://www.inaturalist.org/photos/${s.photo}`,
+    };
+  });
+}
+
+type Mode = "daily" | "more";
+interface MoreSave extends MoreState {
+  /** The More round in play: its index in the pool and how far it's got. */
+  current?: { i: number } & Progress;
+}
 const SHARE_URL = `${siteConfig.domain}/hobbies/how-high`;
 /** Under this width, or narrow and short, the phone layout. */
 const PHONE_BELOW = 760;
@@ -185,6 +276,15 @@ const ms = (n: number) => (prefersReducedMotion() ? 0 : n);
 const sleep = (n: number) => new Promise<void>((r) => setTimeout(r, ms(n)));
 const hidden = (sp: Species) =>
   sp.parts.map((p) => (p.hidden ? "(a place)" : p.text)).join("");
+/** The six were all recorded within 2 km of the spot, which is 1.24 miles. */
+const NEAR = "a mile and a quarter";
+/** Who published a height, by its link. */
+function sourceName(src: string): string {
+  if (src.includes("nps.gov")) return "the National Park Service";
+  if (src.includes("fs.usda.gov")) return "the Forest Service";
+  if (src.includes("wikipedia.org")) return "Wikipedia";
+  return "Wikidata";
+}
 
 interface Geo {
   s: number;
@@ -252,6 +352,8 @@ export function initHowHigh(root: HTMLElement): void {
   const howKey = q<HTMLButtonElement>("[data-hh-how]");
   const howPanel = q<HTMLElement>("[data-hh-howpanel]");
   const howClose = q<HTMLButtonElement>("[data-hh-howclose]");
+  const modes = q<HTMLElement>("[data-hh-modes]");
+  const soundSlot = q<HTMLElement>("[data-hh-sound]");
   const nudges = Array.from(
     root.querySelectorAll<HTMLButtonElement>("[data-hh-nudge]"),
   );
@@ -282,8 +384,20 @@ export function initHowHigh(root: HTMLElement): void {
 
   const day = dayNumber();
   const { list, index } = todaysRound(day, DATA.epoch, DATA.rounds.length);
-  const round = DATA.rounds[index];
+  const daily = DATA.rounds[index];
+  const dailyCards = cardsFor(DATA, daily);
+  let round = daily;
+  let cards = dailyCards;
+  let mode: Mode = "daily";
+  /** More spots' pool, once it's loaded, and this browser's record of it. */
+  let pool: RoundSet | null = null;
+  let more: MoreSave = readMoreSave();
+  /** The More round on the board, by its index in the pool. */
+  let moreAt = -1;
   const today = new Date();
+  /** The answer in metres, where the drawing needs it. */
+  const trueM = () => feetToMetres(round.ft);
+  const guessM = () => (guess == null ? 0 : feetToMetres(guess));
 
   let shown = 1;
   let guess: number | null = null;
@@ -331,7 +445,7 @@ export function initHowHigh(root: HTMLElement): void {
     // land more room.
     root.classList.toggle(
       "hh-tight",
-      phone && !short && (root.clientHeight || innerHeight) < 600,
+      phone && (short || (root.clientHeight || innerHeight) < 600),
     );
     const r = root.getBoundingClientRect();
     const st = stageEl!.getBoundingClientRect();
@@ -401,7 +515,7 @@ export function initHowHigh(root: HTMLElement): void {
     return Math.round((G!.a + G!.b) / 2);
   }
   function peakX(): number {
-    const k = (round.profile.peakAt + 1) / 2;
+    const k = (round.land.at + 1) / 2;
     return Math.round(G!.a + (G!.b - G!.a) * k);
   }
 
@@ -461,12 +575,16 @@ export function initHowHigh(root: HTMLElement): void {
     rect(f, g.x0, top, g.sx1, bot, c.strip);
     rect(f, g.sx1 - 1, top, g.sx1, bot, c.rim);
     const step = tickStep(view, (g.bot - g.top) * g.u);
-    const minor = step / (step === 200 ? 2 : 5) || step;
-    const first = Math.ceil(view.lo / minor) * minor;
-    for (let h = first; h <= view.hi; h += minor) {
-      const y = Math.round(yOf(h));
+    const minor = minorStep(step);
+    const lastFt = metresToFeet(view.hi);
+    for (
+      let ft = Math.ceil(metresToFeet(view.lo) / minor) * minor;
+      ft <= lastFt;
+      ft += minor
+    ) {
+      const y = Math.round(yOf(feetToMetres(ft)));
       if (y < top || y > bot) continue;
-      const big = Math.abs(h % step) < 1e-6;
+      const big = Math.abs(ft % step) < 1e-6;
       const w = big ? 3 : 1;
       rect(
         f,
@@ -474,12 +592,12 @@ export function initHowHigh(root: HTMLElement): void {
         y,
         g.laneX - 1,
         y + 1,
-        h === 0 ? c.amber : big ? c.snow : c.tick,
+        ft === 0 ? c.amber : big ? c.snow : c.tick,
       );
     }
     let busy = false;
     const bands: number[][] = [];
-    round.species.forEach((sp, i) => {
+    cards.forEach((sp, i) => {
       if (!(i < shown || done)) return;
       const k = prefersReducedMotion()
         ? 1
@@ -518,7 +636,7 @@ export function initHowHigh(root: HTMLElement): void {
   function drawPickGuides(f: Frame): void {
     const i = hover ?? picked;
     if (i == null || done || !(i < shown)) return;
-    const sp = round.species[i];
+    const sp = cards[i];
     const col = laneCols[i];
     for (const h of sp.band) {
       const y = Math.round(yOf(h));
@@ -624,7 +742,7 @@ export function initHowHigh(root: HTMLElement): void {
       }
       if (a.landT > 0) {
         const reach = g.a + Math.round((g.b - g.a) * a.landT);
-        paintLand(f, gauge(), round.profile.heights, g.a, g.b, {
+        paintLand(f, gauge(), round.land.h, g.a, g.b, {
           sea: round.sea,
           dark: isDark(),
           land: P.land,
@@ -635,10 +753,10 @@ export function initHowHigh(root: HTMLElement): void {
     busy = drawStrip(f, t) || busy;
     drawPickGuides(f);
     const standing = !a || a.goneT <= 0;
-    const fp = guess != null && standing ? flankAt(guess) : null;
+    const fp = guess != null && standing ? flankAt(guessM()) : null;
     if (a) busy = drawAnswer(f, t, fp) || busy;
     if (fp && guess != null) {
-      guide(f, guess, C().amber, fp.x);
+      guide(f, guessM(), C().amber, fp.x);
       drawFlag(f, fp.x, fp.y, t);
       busy = drawPlants(f, t) || busy;
       if (t - flutterAt < 520 || plants.length) busy = true;
@@ -713,7 +831,7 @@ export function initHowHigh(root: HTMLElement): void {
     }
     if (!standing && guess != null) {
       // Your flag's height, as a dotted line across the real land.
-      guide(f, guess, c.amber, g.b, 3);
+      guide(f, guessM(), c.amber, g.b, 3);
     }
     if (a.lineT > 0) {
       // The true height, inked across from the gauge to the spot.
@@ -803,8 +921,8 @@ export function initHowHigh(root: HTMLElement): void {
 
   /** The high point's height where the land draws it: the profile's top near it. */
   function peakHeightOnLand(): number {
-    const H = round.profile.heights;
-    const i = Math.round(((round.profile.peakAt + 1) / 2) * (H.length - 1));
+    const H = round.land.h;
+    const i = Math.round(((round.land.at + 1) / 2) * (H.length - 1));
     let best = H[clamp(i, 0, H.length - 1)];
     for (let k = Math.max(0, i - 3); k <= Math.min(H.length - 1, i + 3); k++)
       best = Math.max(best, H[k]);
@@ -827,14 +945,18 @@ export function initHowHigh(root: HTMLElement): void {
     labels!.querySelectorAll(".hh-tick").forEach((n) => n.remove());
     const u = g.u;
     const step = tickStep(view, (g.bot - g.top) * u);
-    const first = Math.ceil(view.lo / step) * step;
-    for (let h = first; h <= view.hi; h += step) {
-      const y = yOf(h);
+    const lastFt = metresToFeet(view.hi);
+    for (
+      let ft = Math.ceil(metresToFeet(view.lo) / step) * step;
+      ft <= lastFt;
+      ft += step
+    ) {
+      const y = yOf(feetToMetres(ft));
       if (y < g.top - 2 || y > g.bot + 2) continue;
       const el = document.createElement("span");
-      el.className = `hh-tick dl-px15${h === 0 ? " is-sea" : ""}`;
+      el.className = `hh-tick dl-px15${ft === 0 ? " is-sea" : ""}`;
       el.textContent =
-        h === 0 ? "0" : (h < 0 ? "\u2212" : "") + count(Math.abs(h));
+        ft === 0 ? "0" : (ft < 0 ? "\u2212" : "") + count(Math.abs(ft));
       labels!.append(el);
       const x = (g.laneX - 5) * u - el.offsetWidth - 1;
       const yy = Math.round(y) * u - el.offsetHeight / 2;
@@ -842,7 +964,7 @@ export function initHowHigh(root: HTMLElement): void {
     }
     const unit = document.createElement("span");
     unit.className = "hh-tick is-unit dl-px15";
-    unit.textContent = "m";
+    unit.textContent = "ft";
     labels!.append(unit);
     unit.style.transform = `translate(${Math.round((g.laneX - 5) * u - unit.offsetWidth - 1)}px,${Math.round((g.top - 4) * u - unit.offsetHeight - 2)}px)`;
   }
@@ -870,7 +992,7 @@ export function initHowHigh(root: HTMLElement): void {
       return;
     }
     const el = tag("flag", "hh-flagtag dl-px15");
-    el.textContent = metres(guess);
+    el.textContent = feetText(guess);
     const u = g.u;
     const w = el.offsetWidth;
     const h = el.offsetHeight;
@@ -879,10 +1001,10 @@ export function initHowHigh(root: HTMLElement): void {
     if (ans && ans.goneT > 0) {
       // The end of the dotted line, at the land's right edge.
       x = g.b * u - w - 4;
-      y = Math.round(yOf(guess)) * u - h - 4;
+      y = Math.round(yOf(guessM())) * u - h - 4;
       el.dataset.side = "line";
     } else {
-      const p = flankAt(guess);
+      const p = flankAt(guessM());
       const tall = phone ? 11 : 13;
       x = p.x * u - 10 - w;
       if (x < g.sx1 * u + 14) x = (p.x + 9) * u + 6;
@@ -897,7 +1019,18 @@ export function initHowHigh(root: HTMLElement): void {
     const el = tags.tape;
     const head = headH(t);
     if (!el || head == null || !G) return;
-    el.textContent = metres(head);
+    // The tape reads in feet, to 10 ft, and ticks each time it changes:
+    // fast while it runs, slower as it crawls into the answer.
+    const ftNow = Math.round(metresToFeet(head) / 10) * 10;
+    const text = feetText(ftNow);
+    if (el.textContent !== text) {
+      el.textContent = text;
+      const a = ans;
+      if (a && !prefersReducedMotion() && !a.hitAt) {
+        const span = Math.abs(a.to - a.from) || 1;
+        tickSound(1 - Math.abs(a.to - head) / span);
+      }
+    }
     const u = G.u;
     const m = flankAt(head);
     const y = clamp(
@@ -930,15 +1063,11 @@ export function initHowHigh(root: HTMLElement): void {
     const g = G!;
     const u = g.u;
     const cap = tag("caption", "hh-caption dl-px15");
-    cap.textContent = caption(
-      round.profile.half,
-      round.profile.from,
-      round.profile.to,
-    );
+    cap.textContent = caption(round.land.mi, round.land.from, round.land.to);
     const place = tag("place", "dl-place dl-px25 hh-placetag");
-    place.innerHTML = `${esc(round.name)}<small class="dl-px15">${metres(round.height)}</small>`;
+    place.innerHTML = `${esc(round.name)}<small class="dl-px15">${feetText(round.ft)}</small>`;
     const peak = tag("peak", "hh-peaktag dl-px15");
-    peak.innerHTML = `${esc(round.peak.name)} <b>${metres(round.peak.m)}</b>`;
+    peak.innerHTML = `${esc(round.peak.name)} <b>${feetText(round.peak.ft)}</b>`;
     peak.hidden = false;
     const used: Box[] = [];
     const box = (el: HTMLElement, x: number, y: number): Box => ({
@@ -970,7 +1099,7 @@ export function initHowHigh(root: HTMLElement): void {
     // The two markers drawn on the land, in CSS pixels: neither label may
     // cover either.
     const sx = spotX();
-    const sy = Math.round(yOf(round.height));
+    const sy = Math.round(yOf(trueM()));
     const spotBox: Box = {
       x0: (sx - 1) * u,
       y0: (sy - 7) * u,
@@ -986,8 +1115,8 @@ export function initHowHigh(root: HTMLElement): void {
       y1: ky * u,
     };
     const markers = [spotBox, peakBox];
-    const flagY = guess != null ? yOf(guess) * u : null;
-    const trueY = yOf(round.height) * u;
+    const flagY = guess != null ? yOf(guessM()) * u : null;
+    const trueY = yOf(trueM()) * u;
     /** How far a box's nearest edge is from a point. */
     const gapTo = (b: Box, x: number, y: number) =>
       Math.hypot(
@@ -1114,7 +1243,7 @@ export function initHowHigh(root: HTMLElement): void {
     `<span class="hh-n dl-px15" aria-hidden="true">${i + 1}</span>`;
 
   function face(i: number): string {
-    const sp = round.species[i];
+    const sp = cards[i];
     const label = `${done ? sp.name : hidden(sp)}. Half its sightings between ${bandText(sp.band).replace(" to ", " and ")}.`;
     return (
       `<button type="button" class="hh-face" data-hh-face="${i}" aria-label="${esc(label)}">` +
@@ -1143,7 +1272,7 @@ export function initHowHigh(root: HTMLElement): void {
   }
   function renderHand(): void {
     tray!.innerHTML = "";
-    round.species.forEach((_, i) => {
+    cards.forEach((_, i) => {
       const li = document.createElement("li");
       fillSlot(li, i);
       tray!.append(li);
@@ -1153,7 +1282,7 @@ export function initHowHigh(root: HTMLElement): void {
   const pickIndex = () => picked ?? (phone ? shown - 1 : null);
   function syncPick(): void {
     const i = pickIndex() ?? shown - 1;
-    const sp = round.species[i];
+    const sp = cards[i];
     pickEl!.innerHTML =
       `<span class="hh-pick-name">${i + 1}. ${nameHtml(sp, done)}</span>` +
       `<span class="hh-pick-band"><small>Half its sightings </small>${bandText(sp.band)}</span>`;
@@ -1198,7 +1327,7 @@ export function initHowHigh(root: HTMLElement): void {
   }
 
   function showNext(e?: Event): void {
-    if (done || shown >= round.species.length) return;
+    if (done || shown >= cards.length) return;
     if (e instanceof KeyboardEvent && e.repeat) return;
     const i = shown;
     const li = tray!.children[i] as HTMLElement;
@@ -1214,9 +1343,10 @@ export function initHowHigh(root: HTMLElement): void {
       syncPick();
       kick();
       popOff(li, PER_CARD);
+      buySound();
       rollTo(worth!, capFor(shown), { ms: ms(380) });
       persist();
-      const sp = round.species[i];
+      const sp = cards[i];
       announce!.textContent = `${hidden(sp)}. Half its sightings between ${bandText(sp.band).replace(" to ", " and ")}. Up to ${count(capFor(shown))} points now.`;
       if (keyHadFocus) {
         const more = tray!.querySelector<HTMLElement>("[data-hh-more]");
@@ -1250,7 +1380,10 @@ export function initHowHigh(root: HTMLElement): void {
     const fc = target.closest<HTMLElement>("[data-hh-face]");
     if (fc) {
       const i = Number(fc.dataset.hhFace);
-      picked = picked === i && !phone ? null : i;
+      const off = picked === i && !phone;
+      picked = off ? null : i;
+      if (off) unpickSound();
+      else pickSound(i);
       syncPick();
       kick();
     }
@@ -1289,17 +1422,18 @@ export function initHowHigh(root: HTMLElement): void {
 
   /* ---------------------------------------------------------- the flag */
 
-  function setGuess(h: number, how: "plant" | "drag" | "key"): void {
+  /** Puts the flag at `ft` feet. */
+  function setGuess(ft: number, how: "plant" | "drag" | "key"): void {
     if (done || !G) return;
-    const v = snapFlag(h);
+    const v = snapFlag(ft);
     const first = guess == null;
     if (v === guess && !first) return;
     const was = guess;
     guess = v;
     const t = performance.now();
     if (how === "plant" || first) {
-      const p = flankAt(v);
-      if (first || was == null || Math.abs(v - was) > 60 || how === "plant")
+      const p = flankAt(feetToMetres(v));
+      if (first || was == null || Math.abs(v - was) > 200 || how === "plant")
         plants.push({
           t0: t,
           x: p.x,
@@ -1309,7 +1443,7 @@ export function initHowHigh(root: HTMLElement): void {
     } else flutterAt = t;
     lockBtn!.disabled = false;
     gaugeEl!.setAttribute("aria-valuenow", String(v));
-    gaugeEl!.setAttribute("aria-valuetext", metres(v));
+    gaugeEl!.setAttribute("aria-valuetext", feetText(v));
     syncTag();
     persistSoon();
     kick();
@@ -1325,9 +1459,10 @@ export function initHowHigh(root: HTMLElement): void {
   gaugeEl.addEventListener("keydown", () => gaugeEl.classList.add("is-kbd"));
 
   let dragging = false;
+  /** The height in feet under the pointer, on the guessing mountain's scale. */
   const heightAt = (e: PointerEvent) => {
     const r = root.getBoundingClientRect();
-    return gaugeH(baseGauge(), (e.clientY - r.top) * G!.s);
+    return metresToFeet(gaugeH(baseGauge(), (e.clientY - r.top) * G!.s));
   };
   gaugeEl.addEventListener("pointerdown", (e) => {
     if (done || e.button > 0 || !G) return;
@@ -1345,15 +1480,15 @@ export function initHowHigh(root: HTMLElement): void {
   gaugeEl.addEventListener("pointercancel", endDrag);
   gaugeEl.addEventListener("keydown", (e) => {
     if (done) return;
-    const step = e.shiftKey ? 100 : 10;
+    const step = e.shiftKey ? FLAG_BIG : FLAG_STEP;
     const base = guess ?? 0;
     let to: number | null = null;
     if (e.key === "ArrowUp" || e.key === "ArrowRight")
       to = guess == null ? 0 : base + step;
     else if (e.key === "ArrowDown" || e.key === "ArrowLeft")
       to = guess == null ? 0 : base - step;
-    else if (e.key === "PageUp") to = base + 100;
-    else if (e.key === "PageDown") to = base - 100;
+    else if (e.key === "PageUp") to = base + FLAG_BIG;
+    else if (e.key === "PageDown") to = base - FLAG_BIG;
     else if (e.key === "Home") to = FLAG_MIN;
     else if (e.key === "End") to = FLAG_MAX;
     else if (e.key === "Enter" && guess != null) {
@@ -1366,7 +1501,7 @@ export function initHowHigh(root: HTMLElement): void {
     setGuess(to, guess == null ? "plant" : "key");
   });
 
-  // The arrow keys under the gauge: one press is 10 m; held, they run faster.
+  // The arrow keys under the gauge: one press is 50 ft; held, they run faster.
   for (const btn of nudges) {
     let timer = 0;
     let n = 0;
@@ -1407,7 +1542,42 @@ export function initHowHigh(root: HTMLElement): void {
   /* --------------------------------------------------------- saving */
 
   function persist(): void {
-    writeStore(STORE, { day, shown, guess, done });
+    if (mode === "daily") writeStore(STORE, { day, shown, guess, done });
+    else if (moreAt >= 0) {
+      more.current = { i: moreAt, shown, guess, done };
+      writeStore(MORE_STORE, more);
+    }
+  }
+
+  /**
+   * More spots from storage. Today's count resets when the day turns; a
+   * round left half-played carries over as the next day's first.
+   */
+  function readMoreSave(): MoreSave {
+    const raw = readStore(MORE_STORE);
+    const s: MoreSave = readMore(raw, day);
+    const cur =
+      raw && typeof raw === "object"
+        ? (raw as { current?: unknown; day?: unknown }).current
+        : null;
+    if (cur && typeof cur === "object") {
+      const c = cur as Record<string, unknown>;
+      const p = progressOf(c);
+      const i = Number(c.i);
+      const sameDay = (raw as { day?: unknown }).day === day;
+      if (p && Number.isInteger(i) && i >= 0 && (sameDay || !p.done)) {
+        s.current = { i, ...p };
+        if (!s.played.includes(i)) s.played = [...s.played, i];
+      }
+    }
+    return s;
+  }
+
+  function readDailySave(): Progress | null {
+    return (
+      readProgress(readStore(STORE), day) ??
+      readOldProgress(readStore(OLD_STORE), day)
+    );
   }
   let saveTimer = 0;
   function persistSoon(): void {
@@ -1423,9 +1593,13 @@ export function initHowHigh(root: HTMLElement): void {
       d,
       (k) => {
         if (mine !== gen) return;
-        worth!.textContent = count(
+        const text = count(
           k >= 1 ? to : Math.floor((to * countEase(plan, k)) / 10) * 10,
         );
+        if (worth!.textContent !== text) {
+          worth!.textContent = text;
+          tickSound(0.6 + 0.4 * k, true);
+        }
       },
       (k) => {
         const steps = Math.max(6, Math.round(d / 40));
@@ -1438,9 +1612,10 @@ export function initHowHigh(root: HTMLElement): void {
     const el = document.createElement("div");
     el.className = "dl-banner";
     el.dataset.tier = String(a.tier);
-    el.innerHTML = `<b class="dl-px25">${VERDICTS[a.tier]}</b><span class="dl-px15">${a.off ? `${metres(a.off)} off` : "Right on the height"}</span>`;
+    el.innerHTML = `<b class="dl-px25">${VERDICTS[a.tier]}</b><span class="dl-px15">${offText(a.off)}</span>`;
     ui!.append(el);
     if (!animate) return;
+    stampSound();
     el.animate(
       [
         { transform: "translateY(-110%)" },
@@ -1467,9 +1642,9 @@ export function initHowHigh(root: HTMLElement): void {
   }
 
   function zoomTo(): View {
-    const keep = [round.height, peakHeightOnLand()];
-    if (guess != null) keep.push(guess);
-    return landView(round.profile.heights, keep);
+    const keep = [trueM(), peakHeightOnLand()];
+    if (guess != null) keep.push(guessM());
+    return landView(round.land.h, keep);
   }
 
   function settle(a: Answer): void {
@@ -1491,13 +1666,15 @@ export function initHowHigh(root: HTMLElement): void {
     // The keyboard's ring round the stage would frame the answer: drop it.
     gaugeEl!.classList.remove("is-kbd");
     for (const b of nudges) b.disabled = true;
-    const off = Math.abs(guess - round.height);
+    const off = Math.abs(guess - round.ft);
     const tier = tierFor(off);
     const plan = planForTier(tier);
     const score = scoreFor(shown, off);
+    if (mode === "more" && moreAt >= 0) more.scores[String(moreAt)] = score;
+    const lastOfDay = mode === "more" && !canDeal();
     const a: Answer = {
-      from: guess,
-      to: round.height,
+      from: guessM(),
+      to: trueM(),
       off,
       tier,
       plan,
@@ -1521,9 +1698,11 @@ export function initHowHigh(root: HTMLElement): void {
     hover = null;
     renderHand();
     const say = () => {
-      announce!.textContent = `${VERDICTS[tier]}. ${round.name}, ${round.region}, ${metres(round.height)}. You were ${metres(off)} off. ${count(score)} points.`;
+      announce!.textContent = `${VERDICTS[tier]}. ${round.name}, ${round.region}, ${feetText(round.ft)}. You were ${feetText(off)} off. ${count(score)} points.`;
     };
     if (!animate || prefersReducedMotion()) {
+      // A round restored on load plays nothing; reduced motion only the hit.
+      if (animate) hitSound(tier as SoundTier);
       settle(a);
       showBanner(a, false);
       buildPost();
@@ -1541,6 +1720,7 @@ export function initHowHigh(root: HTMLElement): void {
       return;
     }
     a.pressUntil = performance.now() + 220;
+    lockSound();
     kick();
     await sleep(240);
     if (gone()) return;
@@ -1570,6 +1750,7 @@ export function initHowHigh(root: HTMLElement): void {
       );
     if (plan.hold > 0) {
       const ink = Math.min(320, plan.hold);
+      holdSound(plan.hold + plan.slam);
       await Promise.all([
         tween(
           plan.hold,
@@ -1588,6 +1769,7 @@ export function initHowHigh(root: HTMLElement): void {
     }
     if (gone()) return;
     a.hitAt = performance.now();
+    hitSound(tier as SoundTier);
     if (plan.flash && tags.tape) tags.tape.dataset.tier = String(tier);
     if (plan.hold > 0) {
       a.pressUntil = performance.now() + 160;
@@ -1683,6 +1865,7 @@ export function initHowHigh(root: HTMLElement): void {
     showPost(true);
     upEl!.textContent = "Score";
     await countUp(score, Math.min(plan.count, 500 + score / 4), plan);
+    if (!gone() && lastOfDay) doneSound();
   }
 
   function labelsIn(): void {
@@ -1718,27 +1901,47 @@ export function initHowHigh(root: HTMLElement): void {
   const miniPins = createPinMotion();
   const miniAt = { lon: round.lon, lat: round.lat };
 
+  /** Whether another More spot can be dealt today. */
+  const canDeal = () =>
+    !!pool &&
+    more.played.length < MORE_PER_DAY &&
+    pickMore(dayOrder(pool.rounds.length, day), more) != null;
+
+  /** Today's More spots so far, or the day's total once they're all played. */
+  function moreRow(): string {
+    const played = more.played.length;
+    const points = Object.values(more.scores).reduce((a, b) => a + b, 0);
+    return !canDeal()
+      ? `That's all ten for today, ${count(points)} points. Ten more turn up tomorrow`
+      : `${played} of ${MORE_PER_DAY} played today &middot; ${count(points)} points`;
+  }
+
   function buildPost(): void {
     const a = ans!;
     const acc = Math.round(accuracy(a.off) * 100);
     const share = sharesNatively() ? "Share result" : "Copy result";
+    const flag = guess ?? 0;
+    // The title panel and its keys are away once the answer is up, so the
+    // card carries the way on to the other spots.
+    const acts =
+      mode === "daily"
+        ? `${DATA.moreReady ? `<button type="button" class="dl-key dl-key-amber" data-hh-to-more>Play more spots</button>` : ""}` +
+          `<button type="button" class="dl-key${DATA.moreReady ? "" : " dl-key-amber"}" data-hh-copy>${share}</button>`
+        : `${canDeal() ? `<button type="button" class="dl-key dl-key-amber" data-hh-next>Next spot</button>` : ""}` +
+          `<button type="button" class="dl-key" data-hh-to-daily>Today's spot</button>`;
     cardEl!.innerHTML =
-      `<div class="hh-card-head"><h2 class="dl-px25" id="hh-post-place">${esc(round.name)}</h2><span class="dl-px15">${esc(round.region)} &middot; ${esc(round.monthName)}</span></div>` +
+      `<div class="hh-card-head"><h2 class="dl-px25" id="hh-post-place">${esc(round.name)}</h2><span class="dl-px15">${esc(round.region)} &middot; ${MONTHS[round.month - 1]}</span></div>` +
       `<dl class="hh-nums dl-px15">` +
-      `<div><dt>True height</dt><dd>${metres(round.height)}</dd></div>` +
-      `<div><dt>Your flag</dt><dd>${metres(a.from)}</dd></div>` +
-      `<div class="is-off" data-tier="${a.tier}"><dt>Off by</dt><dd>${metres(a.off)}</dd></div></dl>` +
+      `<div><dt>True height</dt><dd>${feetText(round.ft)}</dd></div>` +
+      `<div><dt>Your flag</dt><dd>${feetText(flag)}</dd></div>` +
+      `<div class="is-off" data-tier="${a.tier}"><dt>Off by</dt><dd>${feetText(a.off)}</dd></div></dl>` +
       `<dl class="hh-points dl-px15">` +
       `<dt>${shown} of 6 animals</dt><dd class="hh-op"></dd><dd>up to ${count(capFor(shown))}</dd>` +
-      `<dt>${metres(a.off)} off</dt><dd class="hh-op">&times;</dd><dd>${acc}%</dd>` +
+      `<dt>${feetText(a.off)} off</dt><dd class="hh-op">&times;</dd><dd>${acc}%</dd>` +
       `<dt class="hh-tot">Score</dt><dd class="hh-op"></dd><dd class="hh-tot">${count(a.score)}</dd></dl>` +
-      `<div class="hh-acts"><button type="button" class="dl-key dl-key-amber" data-hh-copy>${share}</button>` +
-      `<a class="dl-key" href="/hobbies/">Things to try</a></div>` +
-      `<p class="hh-tomorrow dl-px15">A new spot tomorrow.</p>` +
+      `<div class="hh-acts">${acts}<a class="dl-key" href="/hobbies/">Things to try</a></div>` +
+      `<p class="hh-tomorrow dl-px15">${mode === "daily" ? "A new spot tomorrow." : moreRow()}</p>` +
       creditsHtml();
-    cardEl!
-      .querySelector("[data-hh-copy]")
-      ?.addEventListener("click", (e) => void copyResult(e));
   }
 
   /** The result in its place but not yet seen, so the layout can count it. */
@@ -1765,25 +1968,35 @@ export function initHowHigh(root: HTMLElement): void {
   }
 
   function creditsHtml(): string {
-    const rows = round.species
+    const rows = cards
       .map(
         (sp) =>
           `<li>${esc(sp.name)}: ${esc(sp.by)} (${esc(sp.licence)}), <a href="${esc(sp.photoSource)}" target="_blank" rel="noopener">photo</a></li>`,
       )
       .join("");
-    const pub = round.published
-      ? ` ${esc(round.published.name)} is published at ${metres(round.published.m)} (<a href="${esc(round.published.source)}" target="_blank" rel="noopener">${round.published.source.includes("wikipedia") ? "Wikipedia" : "Wikidata"}</a>), and the tiles put the spot at ${metres(round.height)}.`
-      : "";
+    const link = (src: string) =>
+      `<a href="${esc(src)}" target="_blank" rel="noopener">${sourceName(src)}</a>`;
+    const tiles = feetText(Math.round(metresToFeet(round.tile) / 10) * 10);
+    const pub =
+      round.pub.unit === "ft"
+        ? ` ${esc(round.pub.name)} is published at ${feetText(round.ft)} (${link(round.pub.src)}), and the tiles put the spot at ${tiles}.`
+        : ` ${esc(round.pub.name)}'s height is published in metres (${link(round.pub.src)}), ${feetText(round.ft)} to the nearest 10 ft, and the tiles put the spot at ${tiles}.`;
+    const peak =
+      round.peak.unit === "ft"
+        ? `The high point's height is from ${link(round.peak.src)}.`
+        : `The high point's height is from ${link(round.peak.src)}, converted from metres to the nearest 10 ft.`;
     return (
       `<details class="hh-credits"><summary class="dl-px15">Photos and data</summary><ol>${rows}</ol>` +
-      `<p>Sightings: iNaturalist research-grade records with open coordinates accurate to 1 km, thinned to one per 0.1 degree square so a busy spot counts once. Each card's band is the middle half of their heights. The six were all recorded within ${DATA.radiusKm} km of the spot in ${esc(round.monthName)}.${pub}</p>` +
+      `<p>Sightings: iNaturalist research-grade records with open coordinates accurate to within two thirds of a mile, thinned to one per 0.1 degree square so a busy spot counts once. Each card's band is the middle half of their heights. The six were all recorded within ${NEAR} of the spot in ${MONTHS[round.month - 1]}.${pub}</p>` +
       `<p>Heights from AWS Terrain Tiles (Mapzen's terrarium tiles). ${DATA.attribution.map(esc).join(". ")}.</p>` +
-      `<p>The high point's height is from <a href="${esc(round.peak.source)}" target="_blank" rel="noopener">Wikidata</a>. The mountain you plant the flag on is made up, but its heights are true to the gauge. Map: Natural Earth.</p></details>`
+      `<p>${peak} The mountain you plant the flag on is made up, but its heights are true to the gauge. Map: Natural Earth.</p></details>`
     );
   }
 
   async function copyResult(e: Event): Promise<void> {
-    const btn = e.currentTarget as HTMLButtonElement;
+    const btn = (e.target as Element).closest<HTMLButtonElement>(
+      "[data-hh-copy]",
+    )!;
     press(btn);
     const text = shareText({
       list,
@@ -2024,32 +2237,209 @@ export function initHowHigh(root: HTMLElement): void {
       howRaf = requestAnimationFrame(howLoop);
   }
 
+  /* ------------------------------------------------- the two modes */
+
+  /** The line beside the title: today's number and date, or how far through More spots. */
+  function syncMeta(): void {
+    if (mode === "daily") {
+      listEl!.textContent = `${list} \u00b7 ${new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric" }).format(today)}`;
+      return;
+    }
+    const n = Math.max(1, more.played.indexOf(moreAt) + 1);
+    listEl!.textContent = `Spot ${n} of ${MORE_PER_DAY} today`;
+  }
+
+  /** Puts a round on the board, as far along as `p` says. */
+  function load(next: Round, list: Species[], p: Progress | null): void {
+    gen++;
+    stopHold();
+    round = next;
+    cards = list;
+    shown = p?.shown ?? 1;
+    guess = p?.guess ?? null;
+    done = false;
+    picked = null;
+    hover = null;
+    lanes = cards.map(() => -1e9);
+    plants = [];
+    ans = null;
+    view = { lo: GAUGE_LOW, hi: GAUGE_HIGH };
+    target = null;
+    for (const k of Object.keys(tags)) dropTag(k);
+    labels!.querySelectorAll(".hh-leader").forEach((n) => n.remove());
+    ui!.querySelectorAll(".dl-banner").forEach((n) => n.remove());
+    root.classList.remove("hh-done", "hh-answer");
+    root.classList.toggle("hh-more", mode === "more");
+    post!.hidden = true;
+    post!.style.visibility = "";
+    cardEl!.innerHTML = "";
+    gaugeEl!.removeAttribute("aria-disabled");
+    for (const b of nudges) b.disabled = false;
+    lockBtn!.disabled = guess == null;
+    upEl!.textContent = "Up to";
+    worth!.dataset.value = String(capFor(shown));
+    worth!.textContent = count(capFor(shown));
+    miniAt.lon = round.lon;
+    miniAt.lat = round.lat;
+    renderHand();
+    syncMeta();
+    layout();
+    if (guess != null) {
+      gaugeEl!.setAttribute("aria-valuenow", String(guess));
+      gaugeEl!.setAttribute("aria-valuetext", feetText(guess));
+    } else {
+      gaugeEl!.removeAttribute("aria-valuenow");
+      gaugeEl!.setAttribute("aria-valuetext", "No flag yet");
+    }
+    syncTag();
+    if (p?.done) void lock(false);
+    kick();
+  }
+
+  /** Deals the next More spot, if today's ten aren't used up. */
+  function dealMore(sound: boolean): void {
+    if (!pool) return;
+    const i = pickMore(dayOrder(pool.rounds.length, day), more);
+    if (i == null) return;
+    more = startMore(more, i);
+    more.played = [...more.played, i];
+    more.current = { i, shown: 1, guess: null, done: false };
+    writeStore(MORE_STORE, more);
+    moreAt = i;
+    if (sound) nextSound();
+    load(pool.rounds[i], cardsFor(pool, pool.rounds[i]), more.current);
+  }
+
+  /** The keys and the URL say which spot this is. */
+  function showMode(next: Mode, fromUser: boolean): void {
+    modes
+      ?.querySelectorAll<HTMLElement>('[role="radio"]')
+      .forEach((o) =>
+        o.setAttribute("aria-checked", String(o.dataset.value === next)),
+      );
+    if (fromUser)
+      history.replaceState(
+        history.state,
+        "",
+        `${location.pathname}${location.search}${next === "more" ? MORE_HASH : ""}`,
+      );
+  }
+
+  /** While More spots loads, the board can't be played: a flag then would be saved to the wrong spot. */
+  function setBusy(busy: boolean): void {
+    tray!.inert = busy;
+    gaugeEl!.inert = busy;
+    lockBtn!.inert = busy;
+    for (const b of nudges) b.inert = busy;
+    root.classList.toggle("hh-loading", busy);
+  }
+
+  // The mode asked for last; `mode` changes once that mode's round is on
+  // the board, so the two differ while More spots loads.
+  let wanted: Mode = "daily";
+  let switching = 0;
+
+  async function setMode(next: Mode, fromUser: boolean): Promise<void> {
+    const ticket = ++switching;
+    wanted = next;
+    showMode(next, fromUser);
+    if (next === "daily") {
+      setBusy(false);
+      mode = "daily";
+      moreAt = -1;
+      if (fromUser) nextSound();
+      load(daily, dailyCards, readDailySave());
+      return;
+    }
+    if (!pool) {
+      setBusy(true);
+      listEl!.textContent = "Loading more spots...";
+      try {
+        const m = await import("./how-high-more.json");
+        pool = m.default as unknown as RoundSet;
+      } catch {
+        if (ticket !== switching) return;
+        // Back to today's spot, which is always there. A pool that won't
+        // load is usually a deploy that replaced it, so a reload fixes it.
+        await setMode("daily", fromUser);
+        listEl!.textContent =
+          "More spots didn't load. Reload the page to try again.";
+        return;
+      }
+      if (ticket !== switching) return;
+      setBusy(false);
+    }
+    mode = "more";
+    more = readMoreSave();
+    const cur = more.current;
+    if (cur && pool.rounds[cur.i]) {
+      moreAt = cur.i;
+      if (fromUser) nextSound();
+      load(pool.rounds[cur.i], cardsFor(pool, pool.rounds[cur.i]), cur);
+    } else if (canDeal()) dealMore(fromUser);
+    else {
+      // Ten played but none to show, which only a cleared or edited store
+      // can cause. Today's spot is still there to play.
+      await setMode("daily", false);
+      listEl!.textContent = "That's all ten more spots for today";
+    }
+  }
+
+  // Until More spots has a full pool, the page is today's spot alone.
+  if (!DATA.moreReady)
+    root
+      .querySelectorAll<HTMLElement>("[data-hh-modes],[data-hh-more-note]")
+      .forEach((el) => (el.hidden = true));
+  if (modes && DATA.moreReady) {
+    initUnderlineTabs(modes);
+    modes.addEventListener("utabs:change", (e) => {
+      const v = (e as CustomEvent<string>).detail;
+      const next: Mode = v === "more" ? "more" : "daily";
+      if (next !== wanted) void setMode(next, true);
+    });
+  }
+
+  cardEl.addEventListener("click", (e) => {
+    const t = e.target as Element;
+    const key = t.closest<HTMLElement>(
+      "[data-hh-copy],[data-hh-to-more],[data-hh-next],[data-hh-to-daily]",
+    );
+    if (!key) return;
+    const keyboard = (e as MouseEvent).detail === 0;
+    const after = () => {
+      if (keyboard)
+        setTimeout(
+          () => tray!.querySelector<HTMLElement>("[data-hh-more]")?.focus(),
+          ms(300),
+        );
+    };
+    if (key.matches("[data-hh-copy]")) void copyResult(e);
+    else if (key.matches("[data-hh-to-more]"))
+      void setMode("more", true).then(after);
+    else if (key.matches("[data-hh-to-daily]"))
+      void setMode("daily", true).then(after);
+    else if (key.matches("[data-hh-next]")) {
+      press(key);
+      dealMore(true);
+      after();
+    }
+  });
+
   /* -------------------------------------------------------------- go */
 
   lockBtn.addEventListener("click", () => void lock());
+  // Browsers only start sound inside a gesture.
+  root.addEventListener("pointerdown", unlockSound, { capture: true });
+  root.addEventListener("keydown", unlockSound, { capture: true });
+  if (soundSlot)
+    soundSlot.replaceWith(soundKey("dl-key dl-key-small hh-soundkey"));
   readColours();
-  listEl.textContent = `${list} \u00b7 ${new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric" }).format(today)}`;
   gaugeEl.setAttribute("aria-valuemin", String(FLAG_MIN));
   gaugeEl.setAttribute("aria-valuemax", String(FLAG_MAX));
-  gaugeEl.setAttribute("aria-valuetext", "No flag yet");
-
-  const saved = readProgress(readStore(STORE), day);
-  if (saved) {
-    shown = saved.shown;
-    guess = saved.guess;
-  }
-  lanes = round.species.map(() => -1e9);
-  renderHand();
-  worth.dataset.value = String(capFor(shown));
-  worth.textContent = count(capFor(shown));
-  layout();
-  if (guess != null) {
-    lockBtn.disabled = false;
-    gaugeEl.setAttribute("aria-valuenow", String(guess));
-    gaugeEl.setAttribute("aria-valuetext", metres(guess));
-    syncTag();
-  }
-  if (saved?.done) void lock(false);
+  void setMode(
+    DATA.moreReady && location.hash === MORE_HASH ? "more" : "daily",
+    false,
+  );
 
   let lastPhone = phone;
   const ro = new ResizeObserver(() => {

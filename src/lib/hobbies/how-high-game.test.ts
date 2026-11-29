@@ -2,15 +2,17 @@ import { describe, expect, it } from "vitest";
 import {
   FLAG_MAX,
   FLAG_MIN,
+  TIER_FT,
   accuracy,
+  bandFeet,
   bandText,
   capFor,
   caption,
+  feetText,
   landView,
-  metres,
   overlap,
+  readOldProgress,
   readProgress,
-  roundH,
   scoreFor,
   shareText,
   snapFlag,
@@ -22,11 +24,12 @@ import {
 import { dayOf } from "./puzzle-daily";
 
 describe("tierFor", () => {
-  it("bands the miss in metres, the same either side", () => {
-    expect([0, 50, 51, 250, 251, 700, 701, 1500, 1501].map(tierFor)).toEqual([
-      4, 4, 3, 3, 2, 2, 1, 1, 0,
-    ]);
-    expect(tierFor(-120)).toBe(3);
+  it("bands the miss in the round feet How to play names, the same either side", () => {
+    expect(TIER_FT).toEqual([150, 800, 2500, 5000]);
+    expect(
+      [0, 150, 151, 800, 801, 2500, 2501, 5000, 5001].map(tierFor),
+    ).toEqual([4, 4, 3, 3, 2, 2, 1, 1, 0]);
+    expect(tierFor(-400)).toBe(3);
   });
 });
 
@@ -37,31 +40,35 @@ describe("scoring", () => {
     expect(capFor(0)).toBe(5000);
   });
 
-  it("keeps the whole cap within 50 m and eases off after", () => {
-    expect(accuracy(50)).toBe(1);
-    expect(accuracy(950)).toBeCloseTo(Math.exp(-1), 6);
+  it("keeps the whole cap within 150 ft and eases off after", () => {
+    expect(accuracy(150)).toBe(1);
+    expect(accuracy(151)).toBeLessThan(1);
+    expect(accuracy(3150)).toBeCloseTo(Math.exp(-1), 6);
     expect(scoreFor(1, 0)).toBe(5000);
-    expect(scoreFor(4, 149)).toBe(3140);
-    expect(scoreFor(6, 5000) % 10).toBe(0);
+    expect(scoreFor(4, 450)).toBe(3170);
+    expect(scoreFor(6, 15000) % 10).toBe(0);
   });
 });
 
 describe("heights as the page prints them", () => {
-  it("rounds to 10 m under 1,000 m and to 50 m above", () => {
-    expect(roundH(87)).toBe(90);
-    expect(roundH(1878)).toBe(1900);
-    expect(bandText([87, 1878])).toBe("90 to 1,900 m");
+  it("prints bands in feet, to 50 ft under 1,000 ft and to 100 ft above", () => {
+    expect(bandFeet(89)).toBe(300);
+    expect(bandFeet(1904)).toBe(6200);
+    expect(bandText([89, 1904])).toBe("300 to 6,200 ft");
+    expect(bandText([-60, 0])).toBe("\u2212200 to 0 ft");
   });
 
   it("writes below sea level with a minus sign", () => {
-    expect(metres(-58)).toBe("\u221258 m");
-    expect(metres(1651)).toBe("1,651 m");
+    expect(feetText(-190)).toBe("\u2212190 ft");
+    expect(feetText(14410)).toBe("14,410 ft");
   });
 
-  it("keeps the flag on the gauge in 10 m steps", () => {
-    expect(snapFlag(1234)).toBe(1230);
-    expect(snapFlag(-9000)).toBe(FLAG_MIN);
-    expect(snapFlag(9000)).toBe(FLAG_MAX);
+  it("keeps the flag on the gauge in 50 ft steps", () => {
+    expect(snapFlag(1234)).toBe(1250);
+    expect(snapFlag(1220)).toBe(1200);
+    expect(snapFlag(-90000)).toBe(FLAG_MIN);
+    expect(snapFlag(90000)).toBe(FLAG_MAX);
+    expect(FLAG_MIN).toBe(-1000);
   });
 });
 
@@ -100,10 +107,16 @@ describe("readProgress", () => {
       readProgress({ day, shown: 3, guess: 1234, done: false }, day),
     ).toEqual({
       shown: 3,
-      guess: 1230,
+      guess: 1250,
       done: false,
     });
     expect(readProgress({ day: day - 1, shown: 3 }, day)).toBeNull();
+  });
+
+  it("reads a flag saved in metres before the page went to feet", () => {
+    expect(
+      readOldProgress({ day, shown: 2, guess: 1650, done: true }, day),
+    ).toEqual({ shown: 2, guess: 5400, done: true });
   });
 
   it("never counts a round as locked in without a flag", () => {
@@ -123,9 +136,9 @@ describe("shareText", () => {
   const text = shareText({
     list: 3,
     date: new Date(2026, 10, 30),
-    off: 149,
+    off: 450,
     shown: 4,
-    score: 3140,
+    score: 3170,
     url: "trumanbrown.com/hobbies/how-high",
   });
   it("names the list and day first and ends with where to play", () => {
@@ -137,7 +150,7 @@ describe("shareText", () => {
     expect(text).toContain(
       "\u{1F4D6}\u{1F4D6}\u{1F4D6}\u{1F4D6}\u2B1C\u2B1C \u{1F7E9}",
     );
-    expect(text).toContain("149 m off \u00b7 4/6 animals \u00b7 3,140");
+    expect(text).toContain("450 ft off \u00b7 4/6 animals \u00b7 3,170");
   });
 });
 
@@ -176,13 +189,14 @@ describe("the zoom to the land", () => {
   });
 
   it("labels the gauge more finely as it zooms in", () => {
-    expect(tickStep({ lo: -400, hi: 6400 }, 640)).toBe(1000);
-    expect(tickStep({ lo: 1000, hi: 2000 }, 640)).toBe(100);
+    expect(tickStep({ lo: -396, hi: 6401 }, 640)).toBe(2000);
+    expect(tickStep({ lo: 1000, hi: 2000 }, 640)).toBe(500);
+    expect(tickStep({ lo: 1000, hi: 1200 }, 640)).toBe(100);
   });
 
   it("says what the drawing is", () => {
-    expect(caption(12, "west", "east")).toBe(
-      "The land 12 km either side, west to east",
+    expect(caption(6, "west", "east")).toBe(
+      "The land 6 miles either side, west to east",
     );
   });
 });

@@ -1,7 +1,12 @@
 /**
- * How high's rules as pure functions: the points, the tiers in metres, how
- * heights print, the round of the day, saved progress, the share text and the
+ * How high's rules as pure functions: the points, the tiers, how heights
+ * print, the round of the day, saved progress, the share text and the
  * camera's zoom from the whole gauge to the real land. how-high.ts plays them.
+ *
+ * Everything a player reads is in feet, and the score is measured in the
+ * same round feet How to play names (within 150 ft keeps every point). The
+ * drawing stays in metres, the unit of the terrain tiles and the bands, and
+ * converts through src/lib/units.ts.
  */
 import { TIER_SQUARE } from "./pixel-game";
 import {
@@ -10,17 +15,27 @@ import {
   readDay,
   shareText as dailyShare,
 } from "./puzzle-daily";
+import { count, feetOf, feetToMetres, metresToFeet } from "../units";
 
 /** The most a round can score, with the first card free. */
 export const MAX_SCORE = 5000;
 /** What each card after the first costs. */
 export const PER_CARD = 500;
-/** Where the flag can go, in metres. */
-export const FLAG_MIN = -300;
-export const FLAG_MAX = 6300;
-/** The gauge as the guessing mountain draws it. */
-export const GAUGE_LOW = -400;
-export const GAUGE_HIGH = 6400;
+/** The flag moves in steps of this many feet. */
+export const FLAG_STEP = 50;
+/** A big step: Shift with an arrow, Page Up and Page Down. */
+export const FLAG_BIG = 500;
+/** Where the flag can go, in feet: the guessing mountain's salt pan to its summit. */
+export const FLAG_MIN = -1000;
+export const FLAG_MAX = 20500;
+/** The gauge as the guessing mountain draws it, in metres. */
+export const GAUGE_LOW = feetToMetres(-1300);
+export const GAUGE_HIGH = feetToMetres(21000);
+
+/** A flag this close keeps every point. */
+export const FULL_WITHIN = 150;
+/** Past that, the points ease off over about this many feet. */
+const EASE = 3000;
 
 export type Tier = 0 | 1 | 2 | 3 | 4;
 
@@ -33,10 +48,21 @@ export const VERDICTS = [
   "Spot on",
 ] as const;
 
-/** Spot on within 50 m, near enough within 250, the right life zone within 700, not quite within 1,500. */
+/** Each tier's reach in feet: spot on, near enough, right life zone, not quite. */
+export const TIER_FT = [150, 800, 2500, 5000] as const;
+
+/** The tier for a miss of `off` feet. */
 export function tierFor(off: number): Tier {
-  const m = Math.abs(off);
-  return m <= 50 ? 4 : m <= 250 ? 3 : m <= 700 ? 2 : m <= 1500 ? 1 : 0;
+  const f = Math.abs(off);
+  return f <= TIER_FT[0]
+    ? 4
+    : f <= TIER_FT[1]
+      ? 3
+      : f <= TIER_FT[2]
+        ? 2
+        : f <= TIER_FT[3]
+          ? 1
+          : 0;
 }
 
 /** The most you can score after seeing `shown` cards. */
@@ -45,10 +71,10 @@ export function capFor(shown: number): number {
   return MAX_SCORE - PER_CARD * (n - 1);
 }
 
-/** How much of the cap a guess keeps: all of it within 50 m, then easing off. */
+/** How much of the cap a miss of `off` feet keeps: all of it within 150 ft, then easing off. */
 export function accuracy(off: number): number {
-  const m = Math.abs(off);
-  return m <= 50 ? 1 : Math.exp(-(m - 50) / 900);
+  const f = Math.abs(off);
+  return f <= FULL_WITHIN ? 1 : Math.exp(-(f - FULL_WITHIN) / EASE);
 }
 
 /** The score, to the nearest 10. */
@@ -56,28 +82,28 @@ export function scoreFor(shown: number, off: number): number {
   return Math.round((capFor(shown) * accuracy(off)) / 10) * 10;
 }
 
-/** Heights as the cards print them: to 10 m under 1,000 m, to 50 m above. */
-export function roundH(v: number): number {
-  return Math.abs(v) < 1000 ? Math.round(v / 10) * 10 : Math.round(v / 50) * 50;
+/** "5,400 ft", with a real minus sign below sea level. */
+export function feetText(ft: number): string {
+  return `${count(Math.round(ft))} ft`;
 }
 
-const NUM = new Intl.NumberFormat("en-US");
-/** "1,800 m", with a real minus sign below sea level. */
-export function metres(v: number): string {
-  const r = Math.round(v);
-  return (r < 0 ? "\u2212" : "") + NUM.format(Math.abs(r)) + " m";
+/** A band's end in feet as a card prints it: to 50 ft under 1,000 ft, to 100 ft above. */
+export function bandFeet(m: number): number {
+  const ft = metresToFeet(m);
+  const step = Math.abs(ft) < 1000 ? 50 : 100;
+  const r = Math.round(ft / step) * step;
+  return Object.is(r, -0) ? 0 : r;
 }
-/** A band as a card prints it: "90 to 1,900 m". */
+
+/** A band (in metres) as a card prints it: "400 to 4,600 ft". */
 export function bandText(band: readonly [number, number] | number[]): string {
-  const a = roundH(band[0]);
-  const b = roundH(band[1]);
-  const n = (v: number) => (v < 0 ? "\u2212" : "") + NUM.format(Math.abs(v));
-  return `${n(a)} to ${n(b)} m`;
+  return `${count(bandFeet(band[0]))} to ${count(bandFeet(band[1]))} ft`;
 }
 
-/** The flag's height, snapped to 10 m and kept on the gauge. */
-export function snapFlag(h: number): number {
-  return Math.min(FLAG_MAX, Math.max(FLAG_MIN, Math.round(h / 10) * 10));
+/** The flag's height in feet, snapped to the step and kept on the gauge. */
+export function snapFlag(ft: number): number {
+  const v = Math.round(ft / FLAG_STEP) * FLAG_STEP;
+  return Math.min(FLAG_MAX, Math.max(FLAG_MIN, Object.is(v, -0) ? 0 : v));
 }
 
 /** Where every shown band overlaps, or null when two of them don't. */
@@ -103,25 +129,46 @@ export function todaysRound(
   return dailyRound(day, dayOf(epoch), count);
 }
 
-/** Where a round stands, as saved for today. */
+/** Where a round stands, as saved. The flag is in feet. */
 export interface Progress {
   shown: number;
   guess: number | null;
   done: boolean;
 }
 
+/** A saved round's progress, or null for a broken one. */
+export function progressOf(s: Record<string, unknown>): Progress | null {
+  const shown = Number(s.shown);
+  if (!Number.isInteger(shown) || shown < 1 || shown > 6) return null;
+  const guess =
+    typeof s.guess === "number" && Number.isFinite(s.guess)
+      ? snapFlag(s.guess)
+      : null;
+  const done = s.done === true && guess != null;
+  return { shown, guess, done };
+}
+
 /** Today's saved progress, or null for another day's or a broken save. */
 export function readProgress(raw: unknown, day: number): Progress | null {
-  return readDay(raw, day, (s) => {
-    const shown = Number(s.shown);
-    if (!Number.isInteger(shown) || shown < 1 || shown > 6) return null;
-    const guess =
-      typeof s.guess === "number" && Number.isFinite(s.guess)
-        ? snapFlag(s.guess)
-        : null;
-    const done = s.done === true && guess != null;
-    return { shown, guess, done };
-  });
+  return readDay(raw, day, progressOf);
+}
+
+/**
+ * Progress saved before the page went to feet (`how-high-v1`, launch day
+ * only), with its flag in metres, read as feet.
+ */
+export function readOldProgress(raw: unknown, day: number): Progress | null {
+  return readDay(raw, day, (s) =>
+    progressOf({
+      ...s,
+      guess: typeof s.guess === "number" ? feetOf(s.guess as number) : s.guess,
+    }),
+  );
+}
+
+/** "120 ft off" or "Right on the height". */
+export function offText(off: number): string {
+  return off ? `${feetText(Math.abs(off))} off` : "Right on the height";
 }
 
 /** The daily result to paste: the list, a book per card read, the tier, the numbers, the link. */
@@ -142,7 +189,7 @@ export function shareText(r: {
     r.date,
     [
       `${read} ${TIER_SQUARE[tierFor(off)]}`,
-      `${off ? `${NUM.format(off)} m off` : "right on the height"} \u00b7 ${r.shown}/6 animals \u00b7 ${NUM.format(r.score)}`,
+      `${off ? `${feetText(off)} off` : "right on the height"} \u00b7 ${r.shown}/6 animals \u00b7 ${count(r.score)}`,
     ],
     r.url,
   );
@@ -200,15 +247,22 @@ export function viewAt(a: View, b: View, k: number, steps = 24): View {
   return { lo: mid - span / 2, hi: mid + span / 2 };
 }
 
-/** The tick step for a view: the smallest whose labels are `gap` px apart. */
+/**
+ * The tick step in feet for a view (in metres): the smallest whose labels
+ * are `gap` px apart.
+ */
 export function tickStep(view: View, pxTall: number, gap = 52): number {
-  const perM = pxTall / (view.hi - view.lo);
-  for (const step of [100, 200, 500, 1000, 2000])
-    if (step * perM >= gap) return step;
-  return 2000;
+  const perFt = pxTall / metresToFeet(view.hi - view.lo);
+  for (const step of [100, 200, 500, 1000, 2000, 5000])
+    if (step * perFt >= gap) return step;
+  return 5000;
 }
 
-/** "Southwest to northeast", for the caption under the land. */
-export function caption(half: number, from: string, to: string): string {
-  return `The land ${NUM.format(half)} km either side, ${from} to ${to}`;
+/** Minor ticks between the labelled ones. */
+export const minorStep = (step: number): number =>
+  step / (step === 200 || step === 2000 ? 2 : 5);
+
+/** "The land 6 miles either side, north to south", for the caption over the land. */
+export function caption(mi: number, from: string, to: string): string {
+  return `The land ${count(mi)} miles either side, ${from} to ${to}`;
 }

@@ -38,13 +38,37 @@ const { title = "How high" } = Astro.props;
       <p class="dl-px15 hh-rules">
         6 animals <i>·</i> 1 spot <i>·</i> 1 month <i>·</i> how high is it?
       </p>
-      <button
-        type="button"
-        class="dl-key dl-key-small hh-howkey"
-        data-hh-how
-        aria-expanded="false"
-        aria-controls="hh-how">How to play</button
-      >
+      <div class="hh-keys">
+        <div
+          class="hh-modes"
+          role="radiogroup"
+          aria-label="Which spot"
+          data-hh-modes
+        >
+          <button
+            type="button"
+            role="radio"
+            aria-checked="true"
+            class="dl-key dl-key-small dl-tab hh-tab"
+            data-value="daily">Today's spot</button
+          >
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            class="dl-key dl-key-small dl-tab hh-tab"
+            data-value="more">More spots</button
+          >
+        </div>
+        <button
+          type="button"
+          class="dl-key dl-key-small hh-howkey"
+          data-hh-how
+          aria-expanded="false"
+          aria-controls="hh-how">How to play</button
+        >
+        <span data-hh-sound></span>
+      </div>
     </header>
     <div class="dl-panel hh-score">
       <span class="dl-px15 hh-up" data-hh-up>Up to</span>
@@ -59,7 +83,7 @@ const { title = "How high" } = Astro.props;
       tabindex="0"
       role="slider"
       data-hh-gauge
-      aria-label="Height gauge on the mountain. Drag the flag or tap a height. Arrow keys move it 10 m, Page Up and Page Down 100 m, Enter locks it in."
+      aria-label="Height gauge on the mountain. Drag the flag or tap a height. Arrow keys move it 50 ft, Page Up and Page Down 500 ft, Enter locks it in."
       aria-orientation="vertical"
     >
     </div>
@@ -71,8 +95,8 @@ const { title = "How high" } = Astro.props;
       <button
         type="button"
         class="dl-key hh-nudge"
-        data-hh-nudge="-10"
-        aria-label="Lower the flag 10 m"
+        data-hh-nudge="-50"
+        aria-label="Lower the flag 50 ft"
         ><span aria-hidden="true">▼</span></button
       >
       <button
@@ -84,8 +108,8 @@ const { title = "How high" } = Astro.props;
       <button
         type="button"
         class="dl-key hh-nudge"
-        data-hh-nudge="10"
-        aria-label="Raise the flag 10 m"
+        data-hh-nudge="50"
+        aria-label="Raise the flag 50 ft"
         ><span aria-hidden="true">▲</span></button
       >
     </div>
@@ -122,10 +146,15 @@ const { title = "How high" } = Astro.props;
         </li>
       </ol>
       <p>
-        All six were seen within 2 km of one spot in the same month. Each card
-        adds a bar to the gauge: the middle half of that animal's sightings, by
-        height. Every card after the first costs 500 points, and the closer your
-        flag, the more you keep. Today's spot is the same for everyone.
+        All six were seen within a mile and a quarter of one spot in the same
+        month. Each card adds a bar to the gauge: the middle half of that
+        animal's sightings, by height. Every card after the first costs 500
+        points. A flag within 150 ft keeps them all, and the further off it is,
+        the fewer you keep. Today's spot is the same for everyone.<span
+          data-hh-more-note
+        >
+          More spots gives you ten others a day.</span
+        >
       </p>
       <button type="button" class="dl-key dl-key-small" data-hh-howclose
         >Back to the mountain</button
@@ -824,6 +853,16 @@ const { title = "How high" } = Astro.props;
   .hh.hh-done:not(.hh-phone) .hh-title {
     visibility: hidden;
   }
+  /* On a phone the verdict banner takes the title's place; the card below
+     carries the way on. */
+  .hh.hh-phone.hh-done .hh-title {
+    visibility: hidden;
+  }
+  /* A phone on its side: the card rises over the score's corner, and says
+     the score itself. */
+  .hh.hh-short.hh-answer .hh-score {
+    visibility: hidden;
+  }
   /* The hand steps up to a row of small cards over the result. */
   .hh.hh-done:not(.hh-phone) .hh-tray {
     flex: none;
@@ -838,9 +877,11 @@ const { title = "How high" } = Astro.props;
   .hh.hh-done:not(.hh-phone) .hh-band {
     display: none;
   }
+  /* Names on the small cards stay at the smallest size the page uses. */
   .hh.hh-done:not(.hh-phone) .hh-name {
-    height: 34px;
-    font-size: calc(11 * var(--hud-b));
+    height: 36px;
+    font-size: 13px;
+    line-height: 1.1;
   }
 
   /* ---------- Phone (the script sets .hh-phone from the screen; .is-phone would
@@ -884,11 +925,7 @@ const { title = "How high" } = Astro.props;
   }
 
   .hh.hh-phone .hh-title h1 {
-    font-size: 30px;
-  }
-
-  .hh.hh-phone .hh-list {
-    display: none;
+    font-size: 27px;
   }
 
   .hh.hh-phone .hh-rules {
@@ -1282,6 +1319,12 @@ const { title = "How high" } = Astro.props;
   .hh.hh-phone .hh-tomorrow {
     display: none;
   }
+  /* On More spots the line under the keys is the day's count and total. */
+  .hh.hh-phone.hh-more .hh-tomorrow {
+    display: block;
+    margin: 0;
+    font-size: 15px;
+  }
   .hh.hh-tight .hh-mini {
     display: none;
   }
@@ -1305,7 +1348,8 @@ const { title = "How high" } = Astro.props;
   }
 
   /* The title: back to Things to try, the name and today's number, the
-     rules line, How to play beside them. */
+     rules line, then a row of keys: today's spot or more, How to play and
+     the sound. */
   .hh-title .dl-back {
     grid-column: 1 / 3;
     grid-row: 1;
@@ -1316,15 +1360,101 @@ const { title = "How high" } = Astro.props;
   .hh-rules {
     grid-row: 3;
   }
-  .hh-title .hh-howkey {
-    grid-row: 2 / 4;
-  }
-  /* A phone's title is one row: back, the name, How to play. The rules
-     line waits in How to play. */
-  .hh.hh-phone .hh-title {
-    grid-template-columns: auto auto auto;
+  .hh-keys {
+    grid-column: 1 / 3;
+    grid-row: 4;
+    display: flex;
     align-items: center;
-    column-gap: 8px;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .hh-modes {
+    display: flex;
+    gap: 10px;
+  }
+  /* The keys press; the underline the shared tabs slide along has no place here. */
+  .hh-modes > .utabs-bar {
+    display: none;
+  }
+  .hh .hh-modes[hidden],
+  .hh [data-hh-more-note][hidden] {
+    display: none !important;
+  }
+  .hh-keys .hh-howkey {
+    margin-left: 8px;
+  }
+  .hh.hh-loading .hh-tray,
+  .hh.hh-loading .hh-foot {
+    opacity: 0.5;
+  }
+  /* A phone's title is two rows: back, the name and How to play, then
+     today's spot or more, the date and the sound. The rules line waits in
+     How to play, and the score sits on the first row's right. */
+  .hh.hh-phone .hh-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 7px;
+    row-gap: 4px;
+  }
+  .hh.hh-phone .hh-title::after {
+    content: "";
+    flex-basis: 100%;
+    order: 4;
+  }
+  .hh.hh-phone .hh-title-top,
+  .hh.hh-phone .hh-keys {
+    display: contents;
+  }
+  .hh.hh-phone .hh-title .dl-back {
+    order: 1;
+  }
+  .hh.hh-phone .hh-title h1 {
+    order: 2;
+  }
+  .hh.hh-phone .hh-title .hh-howkey {
+    order: 3;
+    margin-left: 2px;
+  }
+  .hh.hh-phone .hh-modes {
+    order: 5;
+    gap: 7px;
+  }
+  .hh.hh-phone .hh-list {
+    order: 6;
+    font-size: 14px;
+    margin: 0 0 3px 2px;
+  }
+  .hh.hh-phone .hh-title .pz-sound {
+    order: 7;
+    margin-left: auto;
+    width: 28px;
+    padding: 0 0 2px;
+  }
+  .hh.hh-phone .hh-title .dl-key {
+    height: 26px;
+    padding: 0 7px 2px;
+    font-size: 17px;
+    margin-bottom: 3px;
+    --k-drop: 3px;
+  }
+  /* Standing on a phone, the title takes the width and the score one line
+     on its first row's right. */
+  .hh.hh-phone:not(.hh-short) .hh-title {
+    justify-self: stretch;
+  }
+  .hh.hh-phone:not(.hh-short) .hh-score {
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 5px 6px 0 0;
+    padding: 2px 6px 3px;
+    background: none;
+    box-shadow: none;
+  }
+  .hh.hh-phone:not(.hh-short) .hh-num {
+    font-size: 28px;
   }
   .hh.hh-phone .hh-title .dl-back {
     grid-column: 1;
@@ -1342,10 +1472,6 @@ const { title = "How high" } = Astro.props;
   }
   .hh.hh-phone .hh-title-top {
     grid-column: 2;
-    grid-row: 1;
-  }
-  .hh.hh-phone .hh-title .hh-howkey {
-    grid-column: 3;
     grid-row: 1;
   }
   .hh.hh-phone .hh-rules {

@@ -4,6 +4,7 @@ import { SPECIES as HERP_SPECIES } from "@/lib/hobbies/herping-species";
 import { SPECIES as TIDEPOOL_SPECIES } from "@/lib/hobbies/tidepool-species";
 import { BEACHES as TIDEPOOL_BEACHES } from "@/lib/hobbies/tidepool-beaches";
 import fishingWaters from "@/lib/hobbies/fishing-waters.json";
+import howHigh from "@/lib/hobbies/how-high.json";
 
 type Hobby = CollectionEntry<"hobbies">;
 
@@ -34,7 +35,9 @@ export function hobbyFacts(entry: Hobby): string | undefined {
     case "out-of-place":
       return "New set every day · 5 hands";
     case "how-high":
-      return "New spot every day";
+      return howHigh.moreReady
+        ? "New spot every day · 10 more a day"
+        : "New spot every day";
     case "downstream":
       return "New drop every day";
   }
