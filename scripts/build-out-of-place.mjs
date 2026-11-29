@@ -57,7 +57,8 @@
  *
  * Photos: one per species, the same everywhere it appears. A species
  * Narrow nature uses keeps Narrow nature's photo, checked by eye for writing
- * (narrow-nature lesson 13). Any other photo has to be listed as checked in
+ * (narrow-nature lesson 13), unless out-of-place-photos.json's skip list turns
+ * it away. Any other photo has to be listed as checked in
  * src/lib/hobbies/out-of-place-photos.json, after OCR on its top and bottom
  * fifths and a look at it on a contact sheet, or the build won't write. A
  * photo with writing on it, or a scene that points somewhere, goes in that
@@ -156,6 +157,8 @@ const SET_SPREAD_KM = 300;
  * out is.
  */
 const CROSS_KM = 1500;
+/** At most this many locals brought to the place by people. */
+const INTRO_MAX = 2;
 
 /** Too everywhere, or not wild: never a local or a stowaway. */
 const NEVER = new Set(
@@ -404,9 +407,17 @@ const byOf = (photo) =>
     .replace(/,?\s*uploaded by.*$/i, "")
     .trim() || "Unknown";
 
-/** The photos a species could use, in order, each with whether it's allowed. */
+/**
+ * The photos a species could use, in order, each with whether it's allowed:
+ * its default, its other taxon photos, then any picked from its observations
+ * by hand (the photo file's `extra`) when none of those would do.
+ */
 function photoOptions(t) {
-  const list = [t.photo, ...(t.more ?? [])].filter(Boolean);
+  const list = [
+    t.photo,
+    ...(t.more ?? []),
+    ...(PHOTOS.extra?.[t.id] ?? []),
+  ].filter(Boolean);
   const seen = new Set();
   const out = [];
   for (const p of list) {
@@ -430,12 +441,22 @@ function photoOptions(t) {
 }
 
 /**
- * A species' photo: Narrow nature's if it has one, else the first checked
- * photo, else the first one waiting to be checked (pending).
+ * Narrow nature's photo for a species, unless it's in Out of place's own skip
+ * list: the second audit (2026-11-28) found 19 of them with writing on or an
+ * animal in a hand.
+ */
+const nnSkipped = (id) => {
+  const nn = NN_POOL.get(id);
+  return Boolean(nn && PHOTOS.skip[photoIdOf(nn.photo)]);
+};
+
+/**
+ * A species' photo: Narrow nature's if it has one that isn't skipped, else
+ * the first checked photo, else the first one waiting to be checked (pending).
  */
 function photoFor(id) {
   const nn = NN_POOL.get(id);
-  if (nn) {
+  if (nn && !nnSkipped(id)) {
     return {
       id: photoIdOf(nn.photo),
       url: nn.photo,
@@ -897,13 +918,16 @@ async function morePhotos(ids) {
   const want = ids
     .filter((id) => {
       const t = TAXA.get(id);
-      return t && !t.more && !NN_POOL.has(id);
+      // A Narrow nature species no survey here met is looked up from scratch.
+      if (!t) return nnSkipped(id);
+      return !t.more && (!NN_POOL.has(id) || nnSkipped(id));
     })
     .sort((a, b) => a - b);
   for (let i = 0; i < want.length; i += 30) {
     const chunk = want.slice(i, i + 30);
     const data = await api(`taxa/${chunk.join(",")}`, { locale: "en" });
     for (const r of data.results || []) {
+      register(r);
       const t = TAXA.get(r.id);
       if (t) t.more = (r.taxon_photos || []).map((tp) => tp.photo);
     }
@@ -919,16 +943,34 @@ async function morePhotos(ids) {
 // only when the default was turned away on a contact sheet: one call each.
 // Only worth asking when new photos may be dealt: another photo would need
 // checking before it could be used.
-for (const t of candidates) {
-  if (
-    NEW_PHOTOS &&
-    !NN_POOL.has(t.id) &&
-    PHOTOS.skip[String(t.photo?.id)] &&
-    !t.more
-  )
-    await morePhotos([t.id]);
-  if (!t.more) t.more = [];
+// A Narrow nature photo turned away always needs them, so the species can
+// keep a checked photo of its own.
+// So does a species already in the plan whose own photo was turned away
+// later, and the plan's species count even when a hand-picked day holds one
+// that's no longer among the candidates.
+{
+  const planned = JSON.parse(readFileSync(PLAN_FILE, "utf8"));
+  const inPlan = [...planned.daily, ...planned.more].flat().flatMap((h) => h.o);
+  await morePhotos([
+    ...new Set([
+      ...candidates
+        .filter(
+          (t) =>
+            nnSkipped(t.id) ||
+            (NEW_PHOTOS &&
+              !NN_POOL.has(t.id) &&
+              PHOTOS.skip[String(t.photo?.id)]),
+        )
+        .map((t) => t.id),
+      ...inPlan.filter(
+        (id) =>
+          nnSkipped(id) ||
+          (!NN_POOL.has(id) && PHOTOS.skip[String(TAXA.get(id)?.photo?.id)]),
+      ),
+    ]),
+  ]);
 }
+for (const t of candidates) if (!t.more) t.more = [];
 
 /* ------------------------------------------------------------ evidence */
 
@@ -1317,7 +1359,8 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
       if (pick.includes(x)) continue;
       if ((kinds.get(x.tx.iconic) ?? 0) >= 3) continue;
       if ((fams.get(familyOf(x.tx)) ?? 0) >= 2) continue;
-      if (standingOf(p.id, x.id) === "introduced" && intro >= 2) continue;
+      if (standingOf(p.id, x.id) === "introduced" && intro >= INTRO_MAX)
+        continue;
       if (
         genusOf(x.tx) === genusOf(c.s) &&
         pick.some((y) => genusOf(y.tx) === genusOf(c.s))
@@ -1537,6 +1580,9 @@ async function checkHand(pool, h, label) {
     if (n < LOCAL_MIN)
       problems.push(`${label}: local ${id} has ${n} records at ${p.name}`);
   }
+  const brought = h.l.filter((id) => stand.get(id) === "introduced").length;
+  if (brought > INTRO_MAX)
+    problems.push(`${label}: ${brought} locals were brought to ${p.name}`);
   const home = PLACES.get(h.h);
   if (!home) return problems.push(`${label}: home ${h.h} isn't in the list`);
   if (h.h === h.p) problems.push(`${label}: home is the place`);

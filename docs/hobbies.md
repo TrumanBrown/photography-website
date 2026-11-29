@@ -921,9 +921,12 @@ sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
   against LibreOffice's English dictionaries, is left out rather than shown wrongly.
 - **Photos.** One per species, the same wherever it shows, and a hand only deals species whose
   photo has been checked by eye: Narrow nature's, or one listed as checked in
-  `out-of-place-photos.json`. Any other is the species' iNaturalist default photo, from the
-  open-data bucket under CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA (never ND, never all
-  rights reserved). Each was read by OCR on its top and bottom fifths (narrow-nature lesson 13's
+  `out-of-place-photos.json`. A Narrow nature photo in that file's skip list is replaced too:
+  a second audit (2026-11-28) found 20 of them with a name, a date stamp or a hand on them.
+  Any other is the species' iNaturalist default photo or one of its other taxon photos, from
+  the open-data bucket under CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA (never ND, never all
+  rights reserved). When none of those will do, a photo picked by hand from the species'
+  observations goes in the file's `extra` list, with its licence and credit. Each was read by OCR on its top and bottom fifths (narrow-nature lesson 13's
   recipe), and then looked at on dense review sheets: the whole photo small beside its top and
   bottom fifths near full size, 48 to a sheet. Photos with writing on them, a hand holding the
   animal, a kill or a captive-looking setting are listed there too, with why, and the species
