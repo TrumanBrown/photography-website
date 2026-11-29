@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   compass,
   bearing,
+  descents,
   gaugeCheck,
   gaugeWater,
   mouthCheck,
@@ -104,6 +105,54 @@ describe("the gauge check on reservoirs", () => {
       { needKm: 500 },
     );
     expect(r.problems).toEqual([]);
+  });
+
+  it("takes the river's own gauge in its reservoir as the river", () => {
+    // The card keeps Lake Lillinonah to its dam; USGS names its gauge in the
+    // lake for the Housatonic, the river on either side.
+    const r = gaugeCheck(
+      [
+        { name: "Shepaug River", from: 0, to: 30 },
+        { name: "Lake Lillinonah", from: 30, to: 60 },
+        { name: "Housatonic River", from: 60, to: 140 },
+      ],
+      [{ id: "a", name: "HOUSATONIC R NR ROCKY GLEN CT", at: 40 }],
+      { needKm: 500 },
+    );
+    expect(r.problems).toEqual([]);
+    expect(r.confirmed).toContain("Housatonic River");
+  });
+});
+
+describe("the way down from a pass", () => {
+  // A saddle 50 m a cell: ridges rise north and south, the ground falls
+  // east and west, and the pass's GNIS point sits a little up the west side.
+  const n = 31;
+  const c = 15;
+  const h = Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      const [y, x] = [(i - c) * 50, (j - c) * 50];
+      return 1000 + 0.0004 * y * y - 0.0003 * x * x - 0.05 * x;
+    }),
+  );
+
+  it("finds both sides that fall away, and goes down each", () => {
+    const ways = descents(h, 0.05);
+    expect(ways.map((w) => compass(w.bearing)).sort()).toEqual([
+      "east",
+      "west",
+    ]);
+    for (const w of ways) {
+      expect(w.fall).toBeGreaterThan(50);
+      expect(w.km).toBeCloseTo(0.6, 1);
+    }
+  });
+
+  it("finds no way down from a summit", () => {
+    const top = h.map((row, i) =>
+      row.map((_, j) => 1000 - Math.hypot(i - c, j - c) * 10),
+    );
+    expect(descents(top, 0.05)).toEqual([]);
   });
 });
 

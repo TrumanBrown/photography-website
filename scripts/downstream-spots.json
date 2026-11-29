@@ -201,7 +201,7 @@
    "end": {
     "kind": "sea",
     "sea": "Massachusetts Bay",
-    "at": "at the mouth of the Monatiquot River, Massachusetts"
+    "at": "in the Weymouth Fore River, Massachusetts"
    }
   },
   {
@@ -226,7 +226,7 @@
    "end": {
     "kind": "sea",
     "sea": "Salish Sea",
-    "at": "at the mouth of the Nooksack River, Washington"
+    "at": "in Bellingham Bay, Washington"
    }
   },
   {
@@ -234,11 +234,9 @@
    "place": "Fredonyer Pass, east side",
    "region": "California",
    "drop": [
-    -120.86038,
-    40.35961
+    -120.860383,
+    40.360699
    ],
-   "comid": 20295879,
-   "margin": 0.5385689514279752,
    "spot": {
     "gnis": 260357,
     "kind": "pass",
@@ -307,28 +305,29 @@
    }
   },
   {
-   "id": "junipero-serra-peak-east-side-california",
-   "place": "Junipero Serra Peak, east side",
+   "id": "mount-dana-north-side-california",
+   "place": "Mount Dana, north side",
    "region": "California",
    "drop": [
-    -121.41237,
-    36.14565
+    -119.22125,
+    37.90511
    ],
-   "comid": 8203889,
-   "margin": 0.4840034025069857,
+   "comid": 20287324,
+   "margin": 0.325536092156779,
    "spot": {
-    "gnis": 271844,
+    "gnis": 1655123,
     "kind": "summit",
     "wd": [
-     -121.419008333,
-     36.145605555
+     -119.221,
+     37.8999
     ],
-    "wiki": "Junipero Serra Peak"
+    "wiki": "Mount Dana"
    },
+   "sink": "Mono Lake",
    "end": {
-    "kind": "sea",
-    "sea": "Monterey Bay",
-    "at": "at the mouth of the Salinas River, California"
+    "kind": "sink",
+    "sea": "Mono Lake",
+    "at": "at the foot of Lee Vining Creek, and no further"
    }
   },
   {
@@ -858,28 +857,28 @@
    }
   },
   {
-   "id": "cannonsville-reservoir-new-york",
-   "place": "Cannonsville Reservoir",
-   "region": "New York",
+   "id": "the-brothers-east-side-washington",
+   "place": "The Brothers, east side",
+   "region": "Washington",
    "drop": [
-    -75.3255455,
-    42.0830719
+    -123.13257,
+    47.65372
    ],
-   "comid": 2614124,
-   "margin": 0.10284285290829512,
+   "comid": 24287838,
+   "margin": 0.5371300580154447,
    "spot": {
-    "gnis": 945783,
-    "kind": "lake",
+    "gnis": 1527026,
+    "kind": "summit",
     "wd": [
-     -75.3238,
-     42.0883
+     -123.140575,
+     47.6537193
     ],
-    "wiki": "Cannonsville Reservoir"
+    "wiki": "The Brothers (Olympic Mountains)"
    },
    "end": {
     "kind": "sea",
-    "sea": "Delaware Bay",
-    "at": "at the mouth of the Delaware River, Delaware"
+    "sea": "Puget Sound",
+    "at": "at the mouth of the Hamma Hamma River, Washington"
    }
   },
   {
@@ -1059,28 +1058,28 @@
    }
   },
   {
-   "id": "paso-robles-california",
-   "place": "Paso Robles",
-   "region": "California",
+   "id": "desolation-peak-east-side-washington",
+   "place": "Desolation Peak, east side",
+   "region": "Washington",
    "drop": [
-    -120.6910043,
-    35.6266369
+    -121.00834,
+    48.91132
    ],
-   "comid": 8212843,
-   "margin": 0.6931331099793793,
+   "comid": 24255581,
+   "margin": 0.1337931916159164,
    "spot": {
-    "gnis": 254139,
-    "kind": "town",
+    "gnis": 1518686,
+    "kind": "summit",
     "wd": [
-     -120.66,
-     35.63
+     -121.016,
+     48.9112
     ],
-    "wiki": "Paso Robles, California"
+    "wiki": "Desolation Peak (Washington)"
    },
    "end": {
     "kind": "sea",
-    "sea": "Monterey Bay",
-    "at": "at the mouth of the Salinas River, California"
+    "sea": "Puget Sound",
+    "at": "at the mouth of the South Fork Skagit River, Washington"
    }
   },
   {
@@ -1557,7 +1556,7 @@
    "end": {
     "kind": "sea",
     "sea": "Pacific Ocean",
-    "at": "at the mouth of Ballona Creek, California"
+    "at": "in Santa Monica Bay, California"
    }
   },
   {
@@ -1607,7 +1606,7 @@
    "end": {
     "kind": "sea",
     "sea": "Gulf of Maine",
-    "at": "at the mouth of the Saco River, Maine"
+    "at": "in Saco Bay, Maine"
    }
   },
   {
@@ -1686,28 +1685,28 @@
    }
   },
   {
-   "id": "camelback-mountain-north-side-pennsylvania",
-   "place": "Camelback Mountain, north side",
-   "region": "Pennsylvania",
+   "id": "eldorado-peak-east-side-washington",
+   "place": "Eldorado Peak, east side",
+   "region": "Washington",
    "drop": [
-    -75.35213,
-    41.04773
+    -121.12613,
+    48.53762
    ],
-   "comid": 4153290,
-   "margin": 0.5942891727494511,
+   "comid": 24256249,
+   "margin": 0.5299435876833368,
    "spot": {
-    "gnis": 1170962,
+    "gnis": 1519242,
     "kind": "summit",
     "wd": [
-     -75.3458,
-     41.0419
+     -121.134,
+     48.5374
     ],
-    "wiki": "Camelback Mountain (Big Pocono)"
+    "wiki": "Eldorado Peak"
    },
    "end": {
     "kind": "sea",
-    "sea": "Delaware Bay",
-    "at": "at the mouth of the Delaware River, Delaware"
+    "sea": "Puget Sound",
+    "at": "at the mouth of the South Fork Skagit River, Washington"
    }
   },
   {
@@ -1862,28 +1861,28 @@
    }
   },
   {
-   "id": "atascadero-california",
-   "place": "Atascadero",
-   "region": "California",
+   "id": "bandera-mountain-east-side-washington",
+   "place": "Bandera Mountain, east side",
+   "region": "Washington",
    "drop": [
-    -120.6707255,
-    35.4894169
+    -121.52991,
+    47.41541
    ],
-   "comid": 8213339,
-   "margin": 0.7817253353966266,
+   "comid": 23971615,
+   "margin": 0.26117084275087976,
    "spot": {
-    "gnis": 1660277,
-    "kind": "town",
+    "gnis": 1516116,
+    "kind": "summit",
     "wd": [
-     -120.6725,
-     35.484166666
+     -121.5378797,
+     47.4154095
     ],
-    "wiki": "Atascadero, California"
+    "wiki": "Bandera Mountain"
    },
    "end": {
     "kind": "sea",
-    "sea": "Monterey Bay",
-    "at": "at the mouth of the Salinas River, California"
+    "sea": "Puget Sound",
+    "at": "in Possession Sound, Washington"
    }
   },
   {
@@ -2184,7 +2183,7 @@
    },
    "end": {
     "kind": "sea",
-    "sea": "Atlantic Ocean",
+    "sea": "Narragansett Bay",
     "at": "at the mouth of the Providence River, Rhode Island"
    }
   },
@@ -2264,29 +2263,28 @@
    }
   },
   {
-   "id": "donner-pass-east-side-california",
-   "place": "Donner Pass, east side",
-   "region": "California",
+   "id": "tiger-mountain-east-side-washington",
+   "place": "Tiger Mountain, east side",
+   "region": "Washington",
    "drop": [
-    -120.32157,
-    39.31907
+    -121.93911,
+    47.48832
    ],
-   "comid": 8933894,
-   "margin": 0.15037543440178602,
+   "comid": 23971405,
+   "margin": 0.3158812644811579,
    "spot": {
-    "gnis": 259475,
-    "kind": "pass",
+    "gnis": 1527215,
+    "kind": "summit",
     "wd": [
-     -120.321389,
-     39.315833
+     -121.947,
+     47.4881
     ],
-    "wiki": "Donner Pass"
+    "wiki": "Tiger Mountain (Washington)"
    },
-   "sink": "Pyramid Lake",
    "end": {
-    "kind": "sink",
-    "sea": "Pyramid Lake",
-    "at": "at the foot of the Truckee River, and no further"
+    "kind": "sea",
+    "sea": "Puget Sound",
+    "at": "in Possession Sound, Washington"
    }
   },
   {
@@ -2435,7 +2433,7 @@
    },
    "end": {
     "kind": "sea",
-    "sea": "Atlantic Ocean",
+    "sea": "Narragansett Bay",
     "at": "at the mouth of the Providence River, Rhode Island"
    }
   },
@@ -2612,7 +2610,7 @@
    "end": {
     "kind": "sea",
     "sea": "Puget Sound",
-    "at": "at the mouth of the Big Quilcene River, Washington"
+    "at": "in Quilcene Bay, Washington"
    }
   },
   {
@@ -2842,28 +2840,28 @@
    }
   },
   {
-   "id": "greenfield-california",
-   "place": "Greenfield",
+   "id": "castle-lake-california",
+   "place": "Castle Lake",
    "region": "California",
    "drop": [
-    -121.2438138,
-    36.3207998
+    -122.3832539,
+    41.2272937
    ],
-   "comid": 948060378,
-   "margin": 0.12603364593750255,
+   "comid": 7965347,
+   "margin": 0.3689173546937797,
    "spot": {
-    "gnis": 1660698,
-    "kind": "town",
+    "gnis": 220688,
+    "kind": "lake",
     "wd": [
-     -121.243888888,
-     36.320833333
+     -122.383789,
+     41.227039
     ],
-    "wiki": "Greenfield, California"
+    "wiki": "Castle Lake (California)"
    },
    "end": {
     "kind": "sea",
-    "sea": "Monterey Bay",
-    "at": "at the mouth of the Salinas River, California"
+    "sea": "San Francisco Bay",
+    "at": "where the Sacramento ends, in Suisun Bay"
    }
   },
   {
@@ -2888,7 +2886,7 @@
    "end": {
     "kind": "sea",
     "sea": "Gulf of Maine",
-    "at": "at the mouth of the Saco River, Maine"
+    "at": "in Saco Bay, Maine"
    }
   },
   {
@@ -3290,7 +3288,7 @@
    "end": {
     "kind": "sea",
     "sea": "Puget Sound",
-    "at": "at the mouth of the Snohomish River, Washington"
+    "at": "in Possession Sound, Washington"
    }
   },
   {
@@ -3344,28 +3342,28 @@
    }
   },
   {
-   "id": "kinston-north-carolina",
-   "place": "Kinston",
-   "region": "North Carolina",
+   "id": "mount-index-east-side-washington",
+   "place": "Mount Index, east side",
+   "region": "Washington",
    "drop": [
-    -77.5816353,
-    35.2626635
+    -121.57235,
+    47.77431
    ],
-   "comid": 11238979,
-   "margin": 0.15775308763539658,
+   "comid": 23964803,
+   "margin": 0.2782167725943098,
    "spot": {
-    "gnis": 988015,
-    "kind": "town",
+    "gnis": 1521160,
+    "kind": "summit",
     "wd": [
-     -77.585,
-     35.270555555
+     -121.5803688,
+     47.7743124
     ],
-    "wiki": "Kinston, North Carolina"
+    "wiki": "Mount Index"
    },
    "end": {
     "kind": "sea",
-    "sea": "Pamlico Sound",
-    "at": "at the mouth of the Neuse River, North Carolina"
+    "sea": "Puget Sound",
+    "at": "in Possession Sound, Washington"
    }
   },
   {
@@ -3395,28 +3393,28 @@
    }
   },
   {
-   "id": "mckenzie-pass-south-side-oregon",
-   "place": "McKenzie Pass, south side",
-   "region": "Oregon",
+   "id": "denny-mountain-east-side-washington",
+   "place": "Denny Mountain, east side",
+   "region": "Washington",
    "drop": [
-    -121.80977,
-    44.25441
+    -121.436,
+    47.43896
    ],
-   "comid": 23774893,
-   "margin": 0.6438766861597438,
+   "comid": 23970337,
+   "margin": 0.25751936058788033,
    "spot": {
-    "gnis": 1145999,
-    "kind": "pass",
+    "gnis": 1531437,
+    "kind": "summit",
     "wd": [
-     -121.809152777,
-     44.260088888
+     -121.4439673,
+     47.4389642
     ],
-    "wiki": "McKenzie Pass"
+    "wiki": "Denny Mountain"
    },
    "end": {
     "kind": "sea",
-    "sea": "Pacific Ocean",
-    "at": "at the mouth of the Columbia, by Astoria"
+    "sea": "Puget Sound",
+    "at": "in Possession Sound, Washington"
    }
   },
   {
@@ -3620,28 +3618,29 @@
    }
   },
   {
-   "id": "lolo-pass-east-side-idaho",
-   "place": "Lolo Pass, east side",
-   "region": "Idaho",
+   "id": "castle-peak-east-side-california",
+   "place": "Castle Peak, east side",
+   "region": "California",
    "drop": [
-    -114.57199,
-    46.6352
+    -120.34477,
+    39.36615
    ],
-   "comid": 23590350,
-   "margin": 0.1543322482376086,
+   "comid": 8933764,
+   "margin": 0.32319770535482367,
    "spot": {
-    "gnis": 385986,
-    "kind": "pass",
+    "gnis": 258063,
+    "kind": "summit",
     "wd": [
-     -114.5803,
-     46.6354
+     -120.349,
+     39.3655
     ],
-    "wiki": "Lolo Pass (Idaho–Montana)"
+    "wiki": "Castle Peak (California)"
    },
+   "sink": "Pyramid Lake",
    "end": {
-    "kind": "sea",
-    "sea": "Pacific Ocean",
-    "at": "at the mouth of the Columbia, by Astoria"
+    "kind": "sink",
+    "sea": "Pyramid Lake",
+    "at": "at the foot of the Truckee River, and no further"
    }
   },
   {
@@ -3993,7 +3992,7 @@
    "end": {
     "kind": "sea",
     "sea": "Puget Sound",
-    "at": "at the mouth of the Snohomish River, Washington"
+    "at": "in Possession Sound, Washington"
    }
   },
   {
@@ -4226,31 +4225,6 @@
    }
   },
   {
-   "id": "red-rock-pass-east-side-idaho",
-   "place": "Red Rock Pass, east side",
-   "region": "Idaho",
-   "drop": [
-    -111.516,
-    44.59881
-   ],
-   "comid": 24460860,
-   "margin": 0.2432236644994648,
-   "spot": {
-    "gnis": 389237,
-    "kind": "pass",
-    "wd": [
-     -111.524,
-     44.5989
-    ],
-    "wiki": "Red Rock Pass (Montana)"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Pacific Ocean",
-    "at": "at the mouth of the Columbia, by Astoria"
-   }
-  },
-  {
    "id": "athens-georgia",
    "place": "Athens",
    "region": "Georgia",
@@ -4298,32 +4272,6 @@
     "kind": "sea",
     "sea": "Chesapeake Bay",
     "at": "at the mouth of the Susquehanna River, Maryland"
-   }
-  },
-  {
-   "id": "castle-peak-east-side-california",
-   "place": "Castle Peak, east side",
-   "region": "California",
-   "drop": [
-    -120.34477,
-    39.36615
-   ],
-   "comid": 8933764,
-   "margin": 0.32319770535482367,
-   "spot": {
-    "gnis": 258063,
-    "kind": "summit",
-    "wd": [
-     -120.349,
-     39.3655
-    ],
-    "wiki": "Castle Peak (California)"
-   },
-   "sink": "Pyramid Lake",
-   "end": {
-    "kind": "sink",
-    "sea": "Pyramid Lake",
-    "at": "at the foot of the Truckee River, and no further"
    }
   },
   {
@@ -4399,31 +4347,6 @@
     "kind": "sea",
     "sea": "Chesapeake Bay",
     "at": "at the mouth of the Susquehanna River, Maryland"
-   }
-  },
-  {
-   "id": "bandera-mountain-east-side-washington",
-   "place": "Bandera Mountain, east side",
-   "region": "Washington",
-   "drop": [
-    -121.52991,
-    47.41541
-   ],
-   "comid": 23971615,
-   "margin": 0.26117084275087976,
-   "spot": {
-    "gnis": 1516116,
-    "kind": "summit",
-    "wd": [
-     -121.5378797,
-     47.4154095
-    ],
-    "wiki": "Bandera Mountain"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Puget Sound",
-    "at": "at the mouth of the Snohomish River, Washington"
    }
   },
   {
@@ -4657,11 +4580,9 @@
    "place": "Skinners Gap, east side",
    "region": "West Virginia",
    "drop": [
-    -77.98718,
-    39.55287
+    -77.987175,
+    39.551247
    ],
-   "comid": 5891624,
-   "margin": 0.5484993844666897,
    "spot": {
     "gnis": 1727517,
     "kind": "pass",
@@ -5256,65 +5177,13 @@
    }
   },
   {
-   "id": "lake-san-antonio-california",
-   "place": "Lake San Antonio",
-   "region": "California",
-   "drop": [
-    -120.9011529,
-    35.8082364
-   ],
-   "comid": 8212919,
-   "margin": 0.5893075381975611,
-   "spot": {
-    "gnis": 254200,
-    "kind": "lake",
-    "wd": [
-     -120.968061111,
-     35.850380555
-    ],
-    "wiki": "Lake San Antonio"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Monterey Bay",
-    "at": "at the mouth of the Salinas River, California"
-   }
-  },
-  {
-   "id": "granite-peak-east-side-california",
-   "place": "Granite Peak, east side",
-   "region": "California",
-   "drop": [
-    -122.8656,
-    40.90986
-   ],
-   "comid": 8245566,
-   "margin": 0.42432965951930607,
-   "spot": {
-    "gnis": 260761,
-    "kind": "summit",
-    "wd": [
-     -122.872,
-     40.9101
-    ],
-    "wiki": "Granite Peak (Trinity County, California)"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Pacific Ocean",
-    "at": "at the mouth of the Klamath River, California"
-   }
-  },
-  {
-   "id": "lost-pass-east-side-washington",
-   "place": "Lost Pass, east side",
+   "id": "lost-pass-southeast-side-washington",
+   "place": "Lost Pass, southeast side",
    "region": "Washington",
    "drop": [
-    -123.33354,
-    47.80676
+    -123.335145,
+    47.802415
    ],
-   "comid": 24287012,
-   "margin": 0.4664177017579998,
    "spot": {
     "gnis": 1522502,
     "kind": "pass",
@@ -5456,40 +5325,13 @@
    }
   },
   {
-   "id": "cone-peak-east-side-california",
-   "place": "Cone Peak, east side",
-   "region": "California",
-   "drop": [
-    -121.48954,
-    36.05202
-   ],
-   "comid": 8204367,
-   "margin": 0.3213668241077775,
-   "spot": {
-    "gnis": 270577,
-    "kind": "summit",
-    "wd": [
-     -121.496388888,
-     36.051944444
-    ],
-    "wiki": "Cone Peak"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Monterey Bay",
-    "at": "at the mouth of the Salinas River, California"
-   }
-  },
-  {
    "id": "gray-wolf-pass-north-side-washington",
    "place": "Gray Wolf Pass, north side",
    "region": "Washington",
    "drop": [
-    -123.27101,
-    47.82468
+    -123.270205,
+    47.824684
    ],
-   "comid": 23997452,
-   "margin": 0.5654735691558453,
    "spot": {
     "gnis": 1520272,
     "kind": "pass",
@@ -5606,15 +5448,13 @@
    }
   },
   {
-   "id": "ibex-pass-east-side-california",
-   "place": "Ibex Pass, east side",
+   "id": "ibex-pass-north-side-california",
+   "place": "Ibex Pass, north side",
    "region": "California",
    "drop": [
-    -116.33088,
-    35.79635
+    -116.338191,
+    35.801781
    ],
-   "comid": 948090703,
-   "margin": 0.20400164999954418,
    "spot": {
     "gnis": 243763,
     "kind": "pass",
@@ -6008,15 +5848,13 @@
    }
   },
   {
-   "id": "grafton-notch-east-side-maine",
-   "place": "Grafton Notch, east side",
+   "id": "grafton-notch-south-side-maine",
+   "place": "Grafton Notch, south side",
    "region": "Maine",
    "drop": [
-    -70.94028,
-    44.59339
+    -70.945582,
+    44.587964
    ],
-   "comid": 6710045,
-   "margin": 0.5353063626882214,
    "spot": {
     "gnis": 567019,
     "kind": "pass",
@@ -6108,15 +5946,13 @@
    }
   },
   {
-   "id": "barlow-pass-south-side-oregon",
-   "place": "Barlow Pass, south side",
+   "id": "barlow-pass-southeast-side-oregon",
+   "place": "Barlow Pass, southeast side",
    "region": "Oregon",
    "drop": [
-    -121.68535,
-    45.27719
+    -121.679992,
+    45.279362
    ],
-   "comid": 23720409,
-   "margin": 0.22261843713518223,
    "spot": {
     "gnis": 1137526,
     "kind": "pass",
@@ -6130,32 +5966,6 @@
     "kind": "sea",
     "sea": "Pacific Ocean",
     "at": "at the mouth of the Columbia, by Astoria"
-   }
-  },
-  {
-   "id": "emigrant-pass-east-side-nevada",
-   "place": "Emigrant Pass, east side",
-   "region": "Nevada",
-   "drop": [
-    -116.26659,
-    40.65519
-   ],
-   "comid": 10782788,
-   "margin": 0.11884807994692424,
-   "spot": {
-    "gnis": 840349,
-    "kind": "pass",
-    "wd": [
-     -116.274,
-     40.6553
-    ],
-    "wiki": "Emigrant Pass (Nevada)"
-   },
-   "sink": "Humboldt Sink",
-   "end": {
-    "kind": "sink",
-    "sea": "Humboldt Sink",
-    "at": "at the foot of the Humboldt River, and no further"
    }
   },
   {
@@ -6210,65 +6020,13 @@
    }
   },
   {
-   "id": "desolation-peak-east-side-washington",
-   "place": "Desolation Peak, east side",
-   "region": "Washington",
-   "drop": [
-    -121.00834,
-    48.91132
-   ],
-   "comid": 24255581,
-   "margin": 0.1337931916159164,
-   "spot": {
-    "gnis": 1518686,
-    "kind": "summit",
-    "wd": [
-     -121.016,
-     48.9112
-    ],
-    "wiki": "Desolation Peak (Washington)"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Puget Sound",
-    "at": "at the mouth of the Freshwater Slough, Washington"
-   }
-  },
-  {
-   "id": "slover-mountain-east-side-california",
-   "place": "Slover Mountain, east side",
-   "region": "California",
-   "drop": [
-    -117.33498,
-    34.06525
-   ],
-   "comid": 22556234,
-   "margin": 0.45611235516535903,
-   "spot": {
-    "gnis": 1661456,
-    "kind": "summit",
-    "wd": [
-     -117.342,
-     34.0649
-    ],
-    "wiki": "Slover Mountain"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Pacific Ocean",
-    "at": "at the mouth of the Santa Ana River, California"
-   }
-  },
-  {
-   "id": "fishers-gap-east-side-virginia",
-   "place": "Fishers Gap, east side",
+   "id": "fishers-gap-southeast-side-virginia",
+   "place": "Fishers Gap, southeast side",
    "region": "Virginia",
    "drop": [
-    -78.41395,
-    38.53346
+    -78.415328,
+    38.529659
    ],
-   "comid": 8465881,
-   "margin": 0.4941087862136514,
    "spot": {
     "gnis": 1466607,
     "kind": "pass",
@@ -6332,7 +6090,7 @@
    "end": {
     "kind": "sea",
     "sea": "Puget Sound",
-    "at": "at the mouth of the Nisqually River, Washington"
+    "at": "in Nisqually Reach, Washington"
    }
   },
   {
@@ -6407,7 +6165,7 @@
    "end": {
     "kind": "sea",
     "sea": "Pacific Ocean",
-    "at": "at the mouth of the Wilson River, Oregon"
+    "at": "in Tillamook Bay, Oregon"
    }
   },
   {
@@ -6584,31 +6342,6 @@
     "kind": "sink",
     "sea": "Pyramid Lake",
     "at": "at the foot of the Truckee River, and no further"
-   }
-  },
-  {
-   "id": "denny-mountain-east-side-washington",
-   "place": "Denny Mountain, east side",
-   "region": "Washington",
-   "drop": [
-    -121.436,
-    47.43896
-   ],
-   "comid": 23970337,
-   "margin": 0.25751936058788033,
-   "spot": {
-    "gnis": 1531437,
-    "kind": "summit",
-    "wd": [
-     -121.4439673,
-     47.4389642
-    ],
-    "wiki": "Denny Mountain"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Puget Sound",
-    "at": "at the mouth of the Snohomish River, Washington"
    }
   },
   {
@@ -6863,31 +6596,6 @@
    }
   },
   {
-   "id": "lake-nacimiento-california",
-   "place": "Lake Nacimiento",
-   "region": "California",
-   "drop": [
-    -120.9690011,
-    35.7441924
-   ],
-   "comid": 8212937,
-   "margin": 0.6235814201247365,
-   "spot": {
-    "gnis": 255655,
-    "kind": "lake",
-    "wd": [
-     -120.96085,
-     35.74345
-    ],
-    "wiki": "Lake Nacimiento"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Monterey Bay",
-    "at": "at the mouth of the Salinas River, California"
-   }
-  },
-  {
    "id": "hawks-nest-east-side-new-york",
    "place": "Hawks Nest, east side",
    "region": "New York",
@@ -7014,15 +6722,13 @@
    }
   },
   {
-   "id": "mono-pass-east-side-california",
-   "place": "Mono Pass, east side",
+   "id": "mono-pass-southeast-side-california",
+   "place": "Mono Pass, southeast side",
    "region": "California",
    "drop": [
-    -119.20666,
-    37.85521
+    -119.210752,
+    37.853578
    ],
-   "comid": 20287700,
-   "margin": 0.17521649612689374,
    "spot": {
     "gnis": 263752,
     "kind": "pass",
@@ -7037,31 +6743,6 @@
     "kind": "sink",
     "sea": "Mono Lake",
     "at": "at the foot of Rush Creek, and no further"
-   }
-  },
-  {
-   "id": "columbia-heights-east-side-oregon",
-   "place": "Columbia Heights, east side",
-   "region": "Oregon",
-   "drop": [
-    -118.38866,
-    45.92805
-   ],
-   "comid": 23638540,
-   "margin": 0.6029155418949365,
-   "spot": {
-    "gnis": 1638192,
-    "kind": "summit",
-    "wd": [
-     -118.397,
-     45.929
-    ],
-    "wiki": "Columbia Heights (Oregon)"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Pacific Ocean",
-    "at": "at the mouth of the Columbia, by Astoria"
    }
   },
   {
@@ -7111,7 +6792,7 @@
    "end": {
     "kind": "sea",
     "sea": "Puget Sound",
-    "at": "at the mouth of the Snohomish River, Washington"
+    "at": "in Possession Sound, Washington"
    }
   },
   {
@@ -7119,11 +6800,9 @@
    "place": "New Market Gap, east side",
    "region": "Virginia",
    "drop": [
-    -78.60534,
-    38.6429
+    -78.605336,
+    38.640726
    ],
-   "comid": 5906845,
-   "margin": 0.5741348766489978,
    "spot": {
     "gnis": 1485851,
     "kind": "pass",
@@ -7187,31 +6866,6 @@
     "kind": "sea",
     "sea": "Chesapeake Bay",
     "at": "at the mouth of the Patuxent River, Maryland"
-   }
-  },
-  {
-   "id": "strasburg-virginia",
-   "place": "Strasburg",
-   "region": "Virginia",
-   "drop": [
-    -78.358616,
-    38.9887199
-   ],
-   "comid": 8441353,
-   "margin": 0.4120898784947909,
-   "spot": {
-    "gnis": 1487663,
-    "kind": "town",
-    "wd": [
-     -78.3586,
-     38.9906
-    ],
-    "wiki": "Strasburg, Virginia"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Chesapeake Bay",
-    "at": "at the mouth of the Potomac River, Maryland"
    }
   },
   {
@@ -7286,7 +6940,7 @@
    "end": {
     "kind": "sea",
     "sea": "Gulf of Mexico",
-    "at": "through Sabine Pass, Louisiana"
+    "at": "through Sabine Pass, between Texas and Louisiana"
    }
   },
   {
@@ -7365,15 +7019,13 @@
    }
   },
   {
-   "id": "stevens-pass-south-side-washington",
-   "place": "Stevens Pass, south side",
+   "id": "stevens-pass-northeast-side-washington",
+   "place": "Stevens Pass, northeast side",
    "region": "Washington",
    "drop": [
-    -121.08593,
-    47.7408
+    -121.081925,
+    47.751649
    ],
-   "comid": 23963341,
-   "margin": 0.35889446015467663,
    "spot": {
     "gnis": 1526553,
     "kind": "pass",
@@ -7385,8 +7037,8 @@
    },
    "end": {
     "kind": "sea",
-    "sea": "Puget Sound",
-    "at": "at the mouth of the Snohomish River, Washington"
+    "sea": "Pacific Ocean",
+    "at": "at the mouth of the Columbia, by Astoria"
    }
   },
   {
@@ -7768,31 +7420,6 @@
    }
   },
   {
-   "id": "the-brothers-east-side-washington",
-   "place": "The Brothers, east side",
-   "region": "Washington",
-   "drop": [
-    -123.13257,
-    47.65372
-   ],
-   "comid": 24287838,
-   "margin": 0.5371300580154447,
-   "spot": {
-    "gnis": 1527026,
-    "kind": "summit",
-    "wd": [
-     -123.140575,
-     47.6537193
-    ],
-    "wiki": "The Brothers (Olympic Mountains)"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Puget Sound",
-    "at": "at the mouth of the Hamma Hamma River, Washington"
-   }
-  },
-  {
    "id": "peace-valley-reservoir-pennsylvania",
    "place": "Peace Valley Reservoir",
    "region": "Pennsylvania",
@@ -7893,15 +7520,13 @@
    }
   },
   {
-   "id": "grand-pass-south-side-washington",
-   "place": "Grand Pass, south side",
+   "id": "grand-pass-southeast-side-washington",
+   "place": "Grand Pass, southeast side",
    "region": "Washington",
    "drop": [
-    -123.35546,
-    47.86022
+    -123.349029,
+    47.861305
    ],
-   "comid": 23997440,
-   "margin": 0.4187991605141781,
    "spot": {
     "gnis": 1520194,
     "kind": "pass",
@@ -8069,31 +7694,6 @@
    }
   },
   {
-   "id": "delhi-new-york",
-   "place": "Delhi",
-   "region": "New York",
-   "drop": [
-    -74.9159946,
-    42.2781401
-   ],
-   "comid": 2612822,
-   "margin": 0.5112523439652801,
-   "spot": {
-    "gnis": 948275,
-    "kind": "town",
-    "wd": [
-     -74.925277777,
-     42.274166666
-    ],
-    "wiki": "Delhi, New York"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Delaware Bay",
-    "at": "at the mouth of the Delaware River, Delaware"
-   }
-  },
-  {
    "id": "heber-city-utah",
    "place": "Heber City",
    "region": "Utah",
@@ -8220,15 +7820,13 @@
    }
   },
   {
-   "id": "naches-pass-west-side-washington",
-   "place": "Naches Pass, west side",
+   "id": "naches-pass-south-side-washington",
+   "place": "Naches Pass, south side",
    "region": "Washington",
    "drop": [
-    -121.38745,
-    47.08706
+    -121.377161,
+    47.08163
    ],
-   "comid": 23981889,
-   "margin": 0.36583430734499434,
    "spot": {
     "gnis": 1523550,
     "kind": "pass",
@@ -8240,8 +7838,8 @@
    },
    "end": {
     "kind": "sea",
-    "sea": "Puget Sound",
-    "at": "in Commencement Bay, Tacoma"
+    "sea": "Pacific Ocean",
+    "at": "at the mouth of the Columbia, by Astoria"
    }
   },
   {
@@ -8266,7 +7864,7 @@
    "end": {
     "kind": "sea",
     "sea": "Puget Sound",
-    "at": "at the mouth of the Snohomish River, Washington"
+    "at": "in Possession Sound, Washington"
    }
   },
   {
@@ -8345,31 +7943,6 @@
    }
   },
   {
-   "id": "indianola-mississippi",
-   "place": "Indianola",
-   "region": "Mississippi",
-   "drop": [
-    -90.6550917,
-    33.4509513
-   ],
-   "comid": 17962805,
-   "margin": 0.35331588804715686,
-   "spot": {
-    "gnis": 671704,
-    "kind": "town",
-    "wd": [
-     -90.650833333,
-     33.452777777
-    ],
-    "wiki": "Indianola, Mississippi"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Gulf of Mexico",
-    "at": "past the Head of Passes, below Venice, Louisiana"
-   }
-  },
-  {
    "id": "oneonta-new-york",
    "place": "Oneonta",
    "region": "New York",
@@ -8392,31 +7965,6 @@
     "kind": "sea",
     "sea": "Chesapeake Bay",
     "at": "at the mouth of the Susquehanna River, Maryland"
-   }
-  },
-  {
-   "id": "tiger-mountain-east-side-washington",
-   "place": "Tiger Mountain, east side",
-   "region": "Washington",
-   "drop": [
-    -121.93911,
-    47.48832
-   ],
-   "comid": 23971405,
-   "margin": 0.3158812644811579,
-   "spot": {
-    "gnis": 1527215,
-    "kind": "summit",
-    "wd": [
-     -121.947,
-     47.4881
-    ],
-    "wiki": "Tiger Mountain (Washington)"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Puget Sound",
-    "at": "at the mouth of the Snohomish River, Washington"
    }
   },
   {
@@ -8467,32 +8015,6 @@
     "kind": "sea",
     "sea": "Chesapeake Bay",
     "at": "at the mouth of the Susquehanna River, Maryland"
-   }
-  },
-  {
-   "id": "bald-mountain-pass-west-side-utah",
-   "place": "Bald Mountain Pass, west side",
-   "region": "Utah",
-   "drop": [
-    -110.90506,
-    40.68828
-   ],
-   "comid": 10374998,
-   "margin": 0.24392257485943655,
-   "spot": {
-    "gnis": 1454591,
-    "kind": "pass",
-    "wd": [
-     -110.898,
-     40.6883
-    ],
-    "wiki": "Bald Mountain Pass"
-   },
-   "sink": "Great Salt Lake",
-   "end": {
-    "kind": "sink",
-    "sea": "Great Salt Lake",
-    "at": "at the foot of the Jordan River, and no further"
    }
   },
   {
@@ -9606,11 +9128,9 @@
    "place": "Eldorado Pass, south side",
    "region": "Oregon",
    "drop": [
-    -118.08576,
-    44.33279
+    -118.087269,
+    44.333876
    ],
-   "comid": 24155068,
-   "margin": 0.5840717298611836,
    "spot": {
     "gnis": 1141724,
     "kind": "pass",
@@ -9879,15 +9399,13 @@
    }
   },
   {
-   "id": "swift-run-gap-east-side-virginia",
-   "place": "Swift Run Gap, east side",
+   "id": "swift-run-gap-southeast-side-virginia",
+   "place": "Swift Run Gap, southeast side",
    "region": "Virginia",
    "drop": [
-    -78.53814,
-    38.35707
+    -78.539514,
+    38.353274
    ],
-   "comid": 8566387,
-   "margin": 0.5270253502173006,
    "spot": {
     "gnis": 1475392,
     "kind": "pass",
@@ -9955,15 +9473,13 @@
    }
   },
   {
-   "id": "ashby-gap-east-side-virginia",
-   "place": "Ashby Gap, east side",
+   "id": "ashby-gap-southeast-side-virginia",
+   "place": "Ashby Gap, southeast side",
    "region": "Virginia",
    "drop": [
-    -77.955,
-    39.01344
+    -77.957779,
+    39.0091
    ],
-   "comid": 4506968,
-   "margin": 0.2815922069257441,
    "spot": {
     "gnis": 1462588,
     "kind": "pass",
@@ -9980,40 +9496,13 @@
    }
   },
   {
-   "id": "eldorado-peak-east-side-washington",
-   "place": "Eldorado Peak, east side",
-   "region": "Washington",
-   "drop": [
-    -121.12613,
-    48.53762
-   ],
-   "comid": 24256249,
-   "margin": 0.5299435876833368,
-   "spot": {
-    "gnis": 1519242,
-    "kind": "summit",
-    "wd": [
-     -121.134,
-     48.5374
-    ],
-    "wiki": "Eldorado Peak"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Puget Sound",
-    "at": "at the mouth of the Freshwater Slough, Washington"
-   }
-  },
-  {
-   "id": "emigrant-pass-east-side-oregon",
-   "place": "Emigrant Pass, east side",
+   "id": "emigrant-pass-south-side-oregon",
+   "place": "Emigrant Pass, south side",
    "region": "Oregon",
    "drop": [
-    -122.13178,
-    43.46679
+    -122.138459,
+    43.464077
    ],
-   "comid": 23706332,
-   "margin": 0.33897689894945937,
    "spot": {
     "gnis": 1141860,
     "kind": "pass",
@@ -10356,31 +9845,6 @@
    }
   },
   {
-   "id": "panoche-pass-north-side-california",
-   "place": "Panoche Pass, north side",
-   "region": "California",
-   "drop": [
-    -121.01408,
-    36.63344
-   ],
-   "comid": 17664409,
-   "margin": 0.3987100459267918,
-   "spot": {
-    "gnis": 230286,
-    "kind": "pass",
-    "wd": [
-     -121.014,
-     36.6281
-    ],
-    "wiki": "Panoche Pass"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Monterey Bay",
-    "at": "at the mouth of the Pajaro River, California"
-   }
-  },
-  {
    "id": "frog-mountain-east-side-alabama",
    "place": "Frog Mountain, east side",
    "region": "Alabama",
@@ -10611,10 +10075,8 @@
    "region": "Utah",
    "drop": [
     -111.54782,
-    40.60634
+    40.605255
    ],
-   "comid": 10374234,
-   "margin": 0.3888226631537714,
    "spot": {
     "gnis": 1454758,
     "kind": "pass",
@@ -10782,15 +10244,13 @@
    }
   },
   {
-   "id": "lolo-pass-east-side-oregon",
-   "place": "Lolo Pass, east side",
+   "id": "lolo-pass-northeast-side-oregon",
+   "place": "Lolo Pass, northeast side",
    "region": "Oregon",
    "drop": [
-    -121.78823,
-    45.42678
+    -121.791303,
+    45.431126
    ],
-   "comid": 24504396,
-   "margin": 0.437948747119371,
    "spot": {
     "gnis": 1145348,
     "kind": "pass",
@@ -10807,15 +10267,13 @@
    }
   },
   {
-   "id": "siskiyou-pass-south-side-oregon",
-   "place": "Siskiyou Pass, south side",
+   "id": "siskiyou-pass-southwest-side-oregon",
+   "place": "Siskiyou Pass, southwest side",
    "region": "Oregon",
    "drop": [
-    -122.60281,
-    42.04499
+    -122.608612,
+    42.046616
    ],
-   "comid": 359073,
-   "margin": 0.7375181786696262,
    "spot": {
     "gnis": 1127005,
     "kind": "pass",
@@ -10857,15 +10315,13 @@
    }
   },
   {
-   "id": "cascade-pass-north-side-washington",
-   "place": "Cascade Pass, north side",
+   "id": "cascade-pass-northwest-side-washington",
+   "place": "Cascade Pass, northwest side",
    "region": "Washington",
    "drop": [
-    -121.06011,
-    48.47333
+    -121.066616,
+    48.471702
    ],
-   "comid": 24255107,
-   "margin": 0.2426359213416841,
    "spot": {
     "gnis": 1517449,
     "kind": "pass",
@@ -10878,7 +10334,7 @@
    "end": {
     "kind": "sea",
     "sea": "Puget Sound",
-    "at": "at the mouth of the Freshwater Slough, Washington"
+    "at": "at the mouth of the South Fork Skagit River, Washington"
    }
   },
   {
@@ -11129,7 +10585,7 @@
    "end": {
     "kind": "sea",
     "sea": "Atlantic Ocean",
-    "at": "at the mouth of the Great Pee Dee River, South Carolina"
+    "at": "in Winyah Bay, South Carolina"
    }
   },
   {
@@ -11738,107 +11194,6 @@
    }
   },
   {
-   "id": "carmans-notch-south-side-new-york",
-   "place": "Carmans Notch, south side",
-   "region": "New York",
-   "drop": [
-    -74.71127,
-    42.30855
-   ],
-   "comid": 2612932,
-   "margin": 0.5551166673835397,
-   "spot": {
-    "gnis": 945856,
-    "kind": "pass",
-    "wd": [
-     -74.711388888,
-     42.313888888
-    ],
-    "wiki": "Carmans Notch"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Delaware Bay",
-    "at": "at the mouth of the Delaware River, Delaware"
-   }
-  },
-  {
-   "id": "donohue-pass-east-side-california",
-   "place": "Donohue Pass, east side",
-   "region": "California",
-   "drop": [
-    -119.24166,
-    37.76021
-   ],
-   "comid": 20287608,
-   "margin": 0.46086974222110305,
-   "spot": {
-    "gnis": 259479,
-    "kind": "pass",
-    "wd": [
-     -119.249,
-     37.7603
-    ],
-    "wiki": "Donohue Pass"
-   },
-   "sink": "Mono Lake",
-   "end": {
-    "kind": "sink",
-    "sea": "Mono Lake",
-    "at": "at the foot of Rush Creek, and no further"
-   }
-  },
-  {
-   "id": "big-bear-city-california",
-   "place": "Big Bear City",
-   "region": "California",
-   "drop": [
-    -116.84503,
-    34.2611183
-   ],
-   "comid": 22558600,
-   "margin": 0.5807869709258684,
-   "spot": {
-    "gnis": 1660331,
-    "kind": "town",
-    "wd": [
-     -116.844722222,
-     34.262777777
-    ],
-    "wiki": "Big Bear City, California"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Pacific Ocean",
-    "at": "at the mouth of the Santa Ana River, California"
-   }
-  },
-  {
-   "id": "castle-lake-california",
-   "place": "Castle Lake",
-   "region": "California",
-   "drop": [
-    -122.3832539,
-    41.2272937
-   ],
-   "comid": 7965347,
-   "margin": 0.3689173546937797,
-   "spot": {
-    "gnis": 220688,
-    "kind": "lake",
-    "wd": [
-     -122.383789,
-     41.227039
-    ],
-    "wiki": "Castle Lake (California)"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "San Francisco Bay",
-    "at": "where the Sacramento ends, in Suisun Bay"
-   }
-  },
-  {
    "id": "bartow-florida",
    "place": "Bartow",
    "region": "Florida",
@@ -12086,7 +11441,7 @@
    "end": {
     "kind": "sea",
     "sea": "Gulf of Maine",
-    "at": "at the mouth of the Saco River, Maine"
+    "at": "in Saco Bay, Maine"
    }
   },
   {
@@ -12094,11 +11449,9 @@
    "place": "Sherburne Pass, east side",
    "region": "Vermont",
    "drop": [
-    -72.82543,
-    43.66368
+    -72.825431,
+    43.664221
    ],
-   "comid": 6088755,
-   "margin": 0.5999282776952094,
    "spot": {
     "gnis": 1461396,
     "kind": "pass",
@@ -12161,7 +11514,7 @@
    "end": {
     "kind": "sea",
     "sea": "Gulf of Mexico",
-    "at": "through Sabine Pass, Louisiana"
+    "at": "through Sabine Pass, between Texas and Louisiana"
    }
   },
   {
@@ -12490,31 +11843,6 @@
    }
   },
   {
-   "id": "lake-redstone-wisconsin",
-   "place": "Lake Redstone",
-   "region": "Wisconsin",
-   "drop": [
-    -90.0924995,
-    43.6066637
-   ],
-   "comid": 13653606,
-   "margin": 0.812406329510988,
-   "spot": {
-    "gnis": 1572166,
-    "kind": "lake",
-    "wd": [
-     -90.088055555,
-     43.586944444
-    ],
-    "wiki": "Lake Redstone"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Gulf of Mexico",
-    "at": "past the Head of Passes, below Venice, Louisiana"
-   }
-  },
-  {
    "id": "lake-siskiyou-california",
    "place": "Lake Siskiyou",
    "region": "California",
@@ -12590,15 +11918,13 @@
    }
   },
   {
-   "id": "hecker-pass-east-side-california",
-   "place": "Hecker Pass, east side",
+   "id": "hecker-pass-southwest-side-california",
+   "place": "Hecker Pass, southwest side",
    "region": "California",
    "drop": [
-    -121.71042,
-    36.99439
+    -121.72122,
+    36.989511
    ],
-   "comid": 17662849,
-   "margin": 0.14419361567009922,
    "spot": {
     "gnis": 225111,
     "kind": "pass",
@@ -12763,31 +12089,6 @@
     "kind": "sea",
     "sea": "Pacific Ocean",
     "at": "at the mouth of the Klamath River, California"
-   }
-  },
-  {
-   "id": "barlow-pass-east-side-washington",
-   "place": "Barlow Pass, east side",
-   "region": "Washington",
-   "drop": [
-    -121.43594,
-    48.0265
-   ],
-   "comid": 24264967,
-   "margin": 0.5569965282474477,
-   "spot": {
-    "gnis": 1516141,
-    "kind": "pass",
-    "wd": [
-     -121.444,
-     48.0264
-    ],
-    "wiki": "Barlow Pass (Washington)"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Puget Sound",
-    "at": "at the mouth of the Freshwater Slough, Washington"
    }
   },
   {
@@ -13068,31 +12369,6 @@
    }
   },
   {
-   "id": "mount-index-east-side-washington",
-   "place": "Mount Index, east side",
-   "region": "Washington",
-   "drop": [
-    -121.57235,
-    47.77431
-   ],
-   "comid": 23964803,
-   "margin": 0.2782167725943098,
-   "spot": {
-    "gnis": 1521160,
-    "kind": "summit",
-    "wd": [
-     -121.5803688,
-     47.7743124
-    ],
-    "wiki": "Mount Index"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Puget Sound",
-    "at": "at the mouth of the Snohomish River, Washington"
-   }
-  },
-  {
    "id": "chapel-hill-north-carolina",
    "place": "Chapel Hill",
    "region": "North Carolina",
@@ -13294,15 +12570,13 @@
    }
   },
   {
-   "id": "middlebury-gap-east-side-vermont",
-   "place": "Middlebury Gap, east side",
+   "id": "middlebury-gap-south-side-vermont",
+   "place": "Middlebury Gap, south side",
    "region": "Vermont",
    "drop": [
-    -72.94179,
-    43.93645
+    -72.947033,
+    43.931026
    ],
-   "comid": 6083597,
-   "margin": 0.48461282861226995,
    "spot": {
     "gnis": 1461148,
     "kind": "pass",
@@ -13344,15 +12618,13 @@
    }
   },
   {
-   "id": "granville-notch-east-side-vermont",
-   "place": "Granville Notch, east side",
+   "id": "granville-notch-southwest-side-vermont",
+   "place": "Granville Notch, southwest side",
    "region": "Vermont",
    "drop": [
-    -72.82456,
-    44.03228
+    -72.835055,
+    44.027944
    ],
-   "comid": 6082785,
-   "margin": 0.18813794956199428,
    "spot": {
     "gnis": 1460926,
     "kind": "pass",
@@ -13767,7 +13039,7 @@
    },
    "end": {
     "kind": "sea",
-    "sea": "Atlantic Ocean",
+    "sea": "Narragansett Bay",
     "at": "at the mouth of the Providence River, Rhode Island"
    }
   },
@@ -13944,19 +13216,17 @@
    "end": {
     "kind": "sea",
     "sea": "San Francisco Bay",
-    "at": "at the mouth of Sonoma Creek, California"
+    "at": "in San Pablo Bay, California"
    }
   },
   {
-   "id": "cameron-pass-south-side-colorado",
-   "place": "Cameron Pass, south side",
+   "id": "cameron-pass-southeast-side-colorado",
+   "place": "Cameron Pass, southeast side",
    "region": "Colorado",
    "drop": [
-    -105.89251,
-    40.51539
+    -105.888968,
+    40.515389
    ],
-   "comid": 15998922,
-   "margin": 0.528096276994796,
    "spot": {
     "gnis": 177252,
     "kind": "pass",
@@ -14103,11 +13373,9 @@
    "place": "Blue Mountain Summit, east side",
    "region": "Oregon",
    "drop": [
-    -118.34265,
-    44.54821
+    -118.342654,
+    44.546586
    ],
-   "comid": 24201405,
-   "margin": 0.10418965799357227,
    "spot": {
     "gnis": 1138323,
     "kind": "pass",
@@ -14221,31 +13489,6 @@
     "kind": "sea",
     "sea": "Delaware Bay",
     "at": "at the mouth of the Delaware River, Delaware"
-   }
-  },
-  {
-   "id": "cuesta-pass-north-side-california",
-   "place": "Cuesta Pass, north side",
-   "region": "California",
-   "drop": [
-    -120.631,
-    35.35429
-   ],
-   "comid": 8213623,
-   "margin": 0.5277833048737653,
-   "spot": {
-    "gnis": 241160,
-    "kind": "pass",
-    "wd": [
-     -120.631111111,
-     35.348888888
-    ],
-    "wiki": "Cuesta Pass"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Monterey Bay",
-    "at": "at the mouth of the Salinas River, California"
    }
   },
   {
@@ -14600,15 +13843,13 @@
    }
   },
   {
-   "id": "mount-rose-summit-east-side-nevada",
-   "place": "Mount Rose Summit, east side",
+   "id": "mount-rose-summit-north-side-nevada",
+   "place": "Mount Rose Summit, north side",
    "region": "Nevada",
    "drop": [
-    -119.88961,
-    39.31324
+    -119.897275,
+    39.318669
    ],
-   "comid": 8935384,
-   "margin": 0.3325851546540479,
    "spot": {
     "gnis": 860663,
     "kind": "pass",
@@ -14723,31 +13964,6 @@
     "kind": "sea",
     "sea": "Chesapeake Bay",
     "at": "at the mouth of the Susquehanna River, Maryland"
-   }
-  },
-  {
-   "id": "tierra-redonda-mountain-east-side-california",
-   "place": "Tierra Redonda Mountain, east side",
-   "region": "California",
-   "drop": [
-    -120.97937,
-    35.77109
-   ],
-   "comid": 8211701,
-   "margin": 0.10139576503261995,
-   "spot": {
-    "gnis": 250487,
-    "kind": "summit",
-    "wd": [
-     -120.986,
-     35.771
-    ],
-    "wiki": "Tierra Redonda Mountain"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Monterey Bay",
-    "at": "at the mouth of the Salinas River, California"
    }
   },
   {
@@ -14931,11 +14147,9 @@
    "place": "Deception Pass, north side",
    "region": "Washington",
    "drop": [
-    -121.14065,
-    47.59971
+    -121.140652,
+    47.599706
    ],
-   "comid": 23964621,
-   "margin": 0.46267011548005477,
    "spot": {
     "gnis": 1518568,
     "kind": "pass",
@@ -14948,33 +14162,7 @@
    "end": {
     "kind": "sea",
     "sea": "Puget Sound",
-    "at": "at the mouth of the Snohomish River, Washington"
-   }
-  },
-  {
-   "id": "mount-dana-north-side-california",
-   "place": "Mount Dana, north side",
-   "region": "California",
-   "drop": [
-    -119.22125,
-    37.90511
-   ],
-   "comid": 20287324,
-   "margin": 0.325536092156779,
-   "spot": {
-    "gnis": 1655123,
-    "kind": "summit",
-    "wd": [
-     -119.221,
-     37.8999
-    ],
-    "wiki": "Mount Dana"
-   },
-   "sink": "Mono Lake",
-   "end": {
-    "kind": "sink",
-    "sea": "Mono Lake",
-    "at": "at the foot of Lee Vining Creek, and no further"
+    "at": "in Possession Sound, Washington"
    }
   },
   {
@@ -15000,31 +14188,6 @@
     "kind": "sea",
     "sea": "Long Island Sound",
     "at": "at Old Saybrook, Connecticut"
-   }
-  },
-  {
-   "id": "tower-mountain-east-side-new-york",
-   "place": "Tower Mountain, east side",
-   "region": "New York",
-   "drop": [
-    -75.21943,
-    42.10391
-   ],
-   "comid": 2613754,
-   "margin": 0.22052354938846538,
-   "spot": {
-    "gnis": 967692,
-    "kind": "summit",
-    "wd": [
-     -75.226111111,
-     42.109444444
-    ],
-    "wiki": "Tower Mountain (New York)"
-   },
-   "end": {
-    "kind": "sea",
-    "sea": "Delaware Bay",
-    "at": "at the mouth of the Delaware River, Delaware"
    }
   },
   {
@@ -15100,32 +14263,6 @@
     "kind": "sea",
     "sea": "Gulf of Maine",
     "at": "at the mouth of the Kennebec River, Maine"
-   }
-  },
-  {
-   "id": "arc-dome-south-side-nevada",
-   "place": "Arc Dome, south side",
-   "region": "Nevada",
-   "drop": [
-    -117.35286,
-    38.827
-   ],
-   "comid": 11179191,
-   "margin": 0.2926988274040298,
-   "spot": {
-    "gnis": 858740,
-    "kind": "summit",
-    "wd": [
-     -117.353036111,
-     38.832663888
-    ],
-    "wiki": "Arc Dome"
-   },
-   "sink": "Humboldt Sink",
-   "end": {
-    "kind": "sink",
-    "sea": "Humboldt Sink",
-    "at": "at the foot of the Humboldt River, and no further"
    }
   },
   {

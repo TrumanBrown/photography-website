@@ -101,27 +101,32 @@ describe("the built rounds", () => {
     }
   });
 
-  it("run from the drop to the mouth without a jump, with km growing", () => {
-    for (const r of everyRound) {
-      const n = r.path.length / 3;
-      expect(r.path.length % 3, r.id).toBe(0);
-      expect(at(r, 0).lon).toBeCloseTo(r.drop[0], 3);
-      expect(at(r, 0).lat).toBeCloseTo(r.drop[1], 3);
-      expect(at(r, n - 1).lon).toBeCloseTo(r.end.lon, 3);
-      expect(at(r, n - 1).lat).toBeCloseTo(r.end.lat, 3);
-      expect(Math.abs(at(r, n - 1).km - r.totalKm), r.id).toBeLessThan(1);
-      for (let i = 1; i < n; i++) {
-        const a = at(r, i - 1);
-        const b = at(r, i);
-        expect(b.km, `${r.id} vertex ${i}`).toBeGreaterThanOrEqual(a.km);
-        // A straight step between vertices is never longer than the river
-        // between them, give or take the rounding.
-        expect(km(a, b), `${r.id} vertex ${i}`).toBeLessThanOrEqual(
-          b.km - a.km + 0.2,
-        );
+  // Every vertex of 590 rounds: slow on a busy machine.
+  it(
+    "run from the drop to the mouth without a jump, with km growing",
+    { timeout: 60_000 },
+    () => {
+      for (const r of everyRound) {
+        const n = r.path.length / 3;
+        expect(r.path.length % 3, r.id).toBe(0);
+        expect(at(r, 0).lon).toBeCloseTo(r.drop[0], 3);
+        expect(at(r, 0).lat).toBeCloseTo(r.drop[1], 3);
+        expect(at(r, n - 1).lon).toBeCloseTo(r.end.lon, 3);
+        expect(at(r, n - 1).lat).toBeCloseTo(r.end.lat, 3);
+        expect(Math.abs(at(r, n - 1).km - r.totalKm), r.id).toBeLessThan(1);
+        for (let i = 1; i < n; i++) {
+          const a = at(r, i - 1);
+          const b = at(r, i);
+          expect(b.km, `${r.id} vertex ${i}`).toBeGreaterThanOrEqual(a.km);
+          // A straight step between vertices is never longer than the river
+          // between them, give or take the rounding.
+          expect(km(a, b), `${r.id} vertex ${i}`).toBeLessThanOrEqual(
+            b.km - a.km + 0.2,
+          );
+        }
       }
-    }
-  });
+    },
+  );
 
   it("name every water after the first, in the order the drop reaches them", () => {
     for (const r of everyRound) {
@@ -197,7 +202,16 @@ describe("the built rounds", () => {
 
   it("keep each note on why an answer stands short and plain", () => {
     const notes = everyRound.filter((r) => r.note);
-    expect(notes.map((r) => r.id).sort()).toEqual(["chicago", "tioga"]);
+    expect(notes.map((r) => r.id)).toContain("chicago");
+    expect(notes.map((r) => r.id)).toContain("tioga");
+    // A closed basin that's dry most years says so (DIVERTED in the builder).
+    for (const r of everyRound)
+      if (
+        /^(Sevier Lake|Humboldt Sink|Carson Sink|Badwater Basin)$/.test(
+          r.end.sea,
+        )
+      )
+        expect(r.note, r.id).toBeTruthy();
     for (const r of notes) {
       expect(r.note!.split(/\s+/).length, r.id).toBeLessThanOrEqual(35);
       expect(r.note, r.id).not.toMatch(/[\u2014\u2013;!]|\s-\s/);

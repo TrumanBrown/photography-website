@@ -31,7 +31,12 @@ export const fetched = { n: 0 };
 // a Retry-After once they're spent. Its count runs ahead of ours (a second a
 // request still met a ten-minute 429), so requests there share one slot 1.3
 // seconds apart. Other hosts get a short pause.
-const GAP = { "api.water.usgs.gov": 1300 };
+const GAP = {
+  "api.water.usgs.gov": 1300,
+  "hydro.nationalmap.gov": 120,
+  "elevation.nationalmap.gov": 150,
+  "en.wikipedia.org": 100,
+};
 // Each request books the next slot on its host, so requests made side by
 // side still keep the gap.
 const nextAt = new Map();

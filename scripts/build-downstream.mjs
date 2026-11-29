@@ -80,6 +80,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CACHE, get, getPost, postJson, fetched } from "./downstream-fetch.mjs";
 import {
+  compass,
+  descents,
   gaugeCheck,
   inPolygon,
   mouthCheck,
@@ -216,6 +218,80 @@ async function hrChannel(c) {
     .filter((x) => x.name);
   const names = new Set(named.map((x) => x.name));
   return names.size === 1 ? named[0] : null;
+}
+
+/** 3DEP's height at a point, in metres (EPQS). */
+async function heightAt([lon, lat]) {
+  const h = await get(
+    `https://epqs.nationalmap.gov/v1/json?x=${lon}&y=${lat}&units=Meters&wkid=4326&includeDate=false`,
+  );
+  return Number(h.value);
+}
+
+const DEM =
+  "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/getSamples";
+
+/**
+ * The ways down from a pass's GNIS point, on a 1.2 km grid of 3DEP heights
+ * 60 m apart, each with the point where its steepest path down ends.
+ */
+async function passDescents(pt) {
+  const n = 21;
+  const step = 0.06;
+  const c = (n - 1) / 2;
+  const grid = [];
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < n; j++)
+      grid.push([
+        +(
+          pt[0] +
+          ((j - c) * step) / (111.32 * Math.cos((pt[1] * Math.PI) / 180))
+        ).toFixed(6),
+        +(pt[1] + ((i - c) * step) / 110.57).toFixed(6),
+      ]);
+  const h = Array.from({ length: n }, () => new Array(n).fill(NaN));
+  // In pieces: the ImageServer times out (502) on a request much bigger.
+  const PIECE = 150;
+  for (let k = 0; k < grid.length; k += PIECE) {
+    const res = await getPost(
+      DEM,
+      new URLSearchParams({
+        geometry: JSON.stringify({
+          points: grid.slice(k, k + PIECE),
+          spatialReference: { wkid: 4326 },
+        }),
+        geometryType: "esriGeometryMultipoint",
+        returnFirstValueOnly: "true",
+        f: "json",
+      }),
+    );
+    if (!res.samples)
+      throw new Error(`3DEP samples: ${JSON.stringify(res).slice(0, 200)}`);
+    for (const s of res.samples) {
+      const v = Number(s.value);
+      const at = k + s.locationId;
+      h[Math.floor(at / n)][at % n] = v > -500 ? v : NaN;
+    }
+  }
+  return descents(h, step).map((d) => ({
+    ...d,
+    drop: grid[(c + d.di) * n + (c + d.dj)],
+  }));
+}
+
+/** Every named NHD high resolution flowline within 60 m of a point. */
+async function hrStreamsAt(c) {
+  const res = await get(
+    `${NHD_HR}/6/query?geometry=${c[0].toFixed(5)},${c[1].toFixed(5)}&geometryType=esriGeometryPoint&inSR=4326&distance=60&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&outFields=gnis_name&returnGeometry=false&f=json`,
+  );
+  if (res.error) throw new Error(`NHD HR: ${JSON.stringify(res.error)}`);
+  return [
+    ...new Set(
+      (res.features || [])
+        .map((x) => (attr(x.attributes, "gnis_name") || "").trim())
+        .filter(Boolean),
+    ),
+  ];
 }
 
 /**
@@ -637,9 +713,12 @@ const ROUNDS = [
   },
   {
     id: "two-ocean-pass",
-    place: "Two Ocean Pass, west side",
+    place: "Two Ocean Pass, southwest side",
     region: "Bridger-Teton National Forest, Wyoming",
-    drop: [-110.185, 44.036],
+    // 1 km southwest of the pass's GNIS point and 15 ft below it, where the
+    // meadow starts down Pacific Creek's valley (3DEP; the second audit found
+    // the first drop 174 ft above the pass).
+    drop: [-110.17366, 44.03323],
     spot: { gnis: 1603845, kind: "pass" },
     end: {
       kind: "sea",
@@ -723,7 +802,9 @@ const ROUNDS = [
     id: "echo-summit-west",
     place: "Echo Summit, west side",
     region: "Sierra Nevada, California",
-    drop: [-120.045, 38.812],
+    // 600 m west of the pass's GNIS point and 50 ft below it, above Lake
+    // Audrian (3DEP; the first drop was 670 ft up the ridge west of it).
+    drop: [-120.03699, 38.81391],
     spot: { gnis: 259792, kind: "pass" },
     // NHDPlus carries the South Fork's name across Folsom Lake.
     asLake: ["Folsom Lake"],
@@ -741,6 +822,8 @@ const ROUNDS = [
 
 /** A run of another name this short, between two runs of one name, is a quirk. */
 const QUIRK_KM = 3;
+// A run shorter than a mile is checked against its GNIS mouth.
+const SLIVER_KM = 1.6;
 
 const FT_PER_M = 3.28084;
 const MI_PER_KM = 0.621371;
@@ -752,7 +835,7 @@ function niceMiles(mi) {
   return Math.round(mi / 10) * 10;
 }
 
-async function buildRound(round, log) {
+async function buildRound(round, log, ctx) {
   const { lines, lakes } = await nhdRoute(
     round.drop[0],
     round.drop[1],
@@ -800,6 +883,7 @@ async function buildRound(round, log) {
   // Each flowline's name: a fix, its GNIS name, its lake's, or NHD HR's.
   const named = [];
   for (const l of lines) {
+    const prev = named.at(-1);
     let name = (l.a.gnis_name || "").trim();
     let id = name ? Number(l.a.gnis_id) || null : null;
     let from = "NHDPlus";
@@ -809,6 +893,18 @@ async function buildRound(round, log) {
       name = fix.name;
       id = fix.gnis ?? null;
       from = `renamed: ${fix.why}`;
+    } else if (
+      lk?.name &&
+      !lk.isArea &&
+      prev?.name === lk.name &&
+      prev.l.a.wbareacomi === l.a.wbareacomi
+    ) {
+      // Once the drop is in a lake, it's in the lake until the outlet, even
+      // where NHDPlus runs a river's name through it (the Truckee from
+      // mid-Tahoe, a drowned creek's mouth in Lake Siskiyou).
+      name = lk.name;
+      id = lk.id;
+      from = `lake to its outlet (${lk.from})`;
     } else if (lk?.name && round.asLake?.includes(lk.name)) {
       // A natural lake the river's own name runs through (Lake Tahoe).
       name = lk.name;
@@ -880,6 +976,110 @@ async function buildRound(round, log) {
         relabel(r, before, "sliver under 200 m");
     }
   }
+  // A short run of a stream that isn't where that stream ends is another
+  // river's name at a confluence (NHDPlus joins the Monongahela to the
+  // Allegheny 1 km above the Point, though both end there), or a side
+  // creek's drowned mouth: the water is still in the river or lake before.
+  if (ctx?.gnis) {
+    const mouthOf = (id) => {
+      const f = id ? ctx.gnis.get(Number(id)) : null;
+      return f && f.cls === "Stream" && Number.isFinite(f.lat)
+        ? [f.lon, f.lat]
+        : null;
+    };
+    const endOf = (r) => r.items.at(-1).l.coords.at(-1);
+    // NHDPlus can run a stream's name on past its mouth (Santa Ysabel Creek
+    // for the San Dieguito River's first 4 miles). Where this stream's GNIS
+    // mouth isn't where the card ends it, and the next water's GNIS source
+    // is on this stretch, the water from there on is the next one.
+    {
+      const runs = runsOf();
+      for (let i = 1; i < runs.length - 1; i++) {
+        const r = runs[i];
+        const nx = runs[i + 1];
+        const own = mouthOf(r.id);
+        const f = nx.id ? ctx.gnis.get(Number(nx.id)) : null;
+        if (!r.name || !own || !f?.slat || km(own, endOf(r)) <= 2) continue;
+        const src = [f.slon, f.slat];
+        // Boundaries: where the run starts, then after each flowline.
+        const ends = [
+          endOf(runs[i - 1]),
+          ...r.items.map((n) => n.l.coords.at(-1)),
+        ];
+        let k = 0;
+        ends.forEach((c, j) => {
+          if (km(c, src) < km(ends[k], src)) k = j;
+        });
+        const rest = r.items.slice(k);
+        const len = rest.reduce((a, n) => a + (Number(n.l.a.lengthkm) || 0), 0);
+        if (km(ends[k], src) > 1 || len < 0.5) continue;
+        log.push(
+          `  ${r.name} for ${len.toFixed(1)} km from ${nx.name}'s GNIS source counted as ${nx.name}`,
+        );
+        for (const n of rest) {
+          n.name = nx.name;
+          n.id = nx.id;
+          n.from = `${n.from}; from ${nx.name}'s GNIS source`;
+        }
+      }
+    }
+    // Then a run up to 3 km long (or any length in a reservoir) that ends at
+    // the previous stream's GNIS mouth, or a sliver under a mile that doesn't
+    // end at its own.
+    {
+      const runs = runsOf();
+      for (let i = 1; i < runs.length - 1; i++) {
+        const r = runs[i];
+        const before = runs[i - 1];
+        // In a reservoir any length (Little Beaverdam Creek's drowned
+        // channel down the Seneca arm of Hartwell Lake).
+        const w = r.items[0].l.a.wbareacomi;
+        const inLake = w > 0 && r.items.every((n) => n.l.a.wbareacomi === w);
+        if (!r.name || !before.name || (r.len >= QUIRK_KM && !inLake)) continue;
+        const own = mouthOf(r.id);
+        const prior = mouthOf(before.id);
+        const rEnd = endOf(r);
+        if (
+          prior &&
+          km(prior, rEnd) < km(prior, endOf(before)) &&
+          (km(prior, rEnd) < 1 || (r.len < SLIVER_KM && !inLake))
+        )
+          relabel(r, before, "another river's name at a confluence");
+        else if (
+          r.len < SLIVER_KM &&
+          own &&
+          km(own, rEnd) > Math.max(0.5, r.len)
+        )
+          relabel(r, before, "a stream's name away from its mouth");
+      }
+    }
+    // A stream's name on a path through a reservoir that isn't where that
+    // stream ends is a drowned creek's (Little Beaverdam Creek in Hartwell
+    // Lake, the Feather's forks in Lake Oroville): it's the lake.
+    for (const r of runsOf()) {
+      const w = r.items[0].l.a.wbareacomi;
+      let lk = w > 0 ? lakeName.get(w) : null;
+      if (!r.name || !lk || (lk.isArea && lk.name) || r.name === lk.name)
+        continue;
+      if (!r.items.every((n) => n.l.a.wbareacomi === w)) continue;
+      const own = mouthOf(r.id);
+      if (own && km(own, endOf(r)) <= 2) continue;
+      // NHDPlus leaves some reservoirs' parts unnamed; NHD high resolution
+      // names the lake there.
+      if (!lk.name) {
+        const mid = r.items[Math.floor(r.items.length / 2)].l.coords;
+        const hr = await hrLake(mid[Math.floor(mid.length / 2)]);
+        if (!hr || hr.name === r.name || !/LakePond|Reservoir/.test(hr.ftype))
+          continue;
+        lk = { name: hr.name, id: hr.id };
+      }
+      relabel(
+        r,
+        { name: lk.name, id: lk.id },
+        "a drowned stream's name in a lake",
+      );
+    }
+  }
   // Below the Head of Passes the Mississippi splits into its passes; NHDPlus
   // follows Pass a Loutre and Southeast Pass, naming some of it. The card
   // counts the passes as the Mississippi, the way its length is published.
@@ -902,6 +1102,20 @@ async function buildRound(round, log) {
         `  the last ${len.toFixed(1)} km below the Head of Passes (${names.join(", ") || "unnamed"}) counted as Mississippi River`,
       );
     }
+  }
+  // A delta slough at the very end (the Skagit's Freshwater Slough) is one
+  // of the river's mouths: the card counts it as the river.
+  {
+    const runs = runsOf();
+    const last = runs.at(-1);
+    const prev = runs.at(-2);
+    if (
+      last?.name &&
+      /\bSlough$/.test(last.name) &&
+      last.len < 10 &&
+      /\bRiver$/.test(prev?.name ?? "")
+    )
+      relabel(last, prev, "a delta slough at the river's mouth");
   }
   // GNIS names the lower course of a few rivers on its own ("Lower
   // Atchafalaya River" below Morgan City); the gauges and Wikidata call it
@@ -1076,6 +1290,7 @@ async function buildRound(round, log) {
     if (lk && !lk.isArea && !lakesOn.some((x) => x.id === n.l.a.wbareacomi))
       lakesOn.push({
         id: n.l.a.wbareacomi,
+        gnis: lk.id,
         name: lk.name,
         from: lk.from,
         ftype: lk.ftype,
@@ -1138,9 +1353,7 @@ async function buildRound(round, log) {
   });
 
   const hrLakes = round.hrLakes ? await hrLakesOn(idx.map((i) => pts[i])) : [];
-  const h = await get(
-    `https://epqs.nationalmap.gov/v1/json?x=${round.drop[0]}&y=${round.drop[1]}&units=Meters&wkid=4326&includeDate=false`,
-  );
+  const heightM = await heightAt(round.drop);
   const end = pts.at(-1).c;
   return {
     issues,
@@ -1151,7 +1364,7 @@ async function buildRound(round, log) {
     named: named.slice(0, stop),
     stretches,
     gaugeKm,
-    heightM: Number(h.value),
+    heightM,
     startComid: lines[0].comid,
     pts,
     overlandKm: bd,
@@ -1163,7 +1376,7 @@ async function buildRound(round, log) {
       place: round.place,
       region: round.region,
       drop: round.drop,
-      heightFt: Math.round((Number(h.value) * FT_PER_M) / 10) * 10,
+      heightFt: Math.round((heightM * FT_PER_M) / 10) * 10,
       end: {
         ...round.end,
         lon: Math.round(end[0] * 1e4) / 1e4,
@@ -1256,6 +1469,237 @@ async function verifySinks() {
     if (!text.includes(s.says))
       throw new Error(`${s.url} no longer says "${s.says}" (${name})`);
   }
+}
+
+const WIKI = "https://en.wikipedia.org/wiki/";
+const MONO_ORDER = {
+  url: `${WIKI}Mono_Lake`,
+  says: "issued an order (SWRCB Decision 1631) to protect Mono Lake and its tributary streams on September 28, 1994",
+};
+/**
+ * Water a route loses on the way: diversions out of the basin, and rivers
+ * that usually dry up before their end. Found by searching the Wikipedia
+ * article of every water on every card, and every lake a route crosses, for
+ * tunnels, aqueducts, diversions and drying (docs/hobbies.md). A round whose
+ * route crosses one (a water on the card or a lake on the route, by GNIS ID,
+ * or its closed basin) gets `note` on its card, or is left out where `drop`
+ * says why. Every `says` is checked against its article on each build.
+ * Colorado-Big Thompson, Hetch Hetchy, the Central Arizona Project and the
+ * All-American Canal take water from basins no spot reaches (the Colorado's
+ * is left out at the border, and no route crosses Hetch Hetchy).
+ */
+const DIVERTED = [
+  // New York City's Delaware system: the water leaves the Delaware's basin.
+  {
+    gnis: [945783],
+    why: [
+      {
+        url: `${WIKI}Cannonsville_Reservoir`,
+        says: "Water from the reservoir flows through the 44-mile (71 km) West Delaware Tunnel into the Rondout Reservoir",
+      },
+    ],
+    drop: "Cannonsville Reservoir's water goes to New York City",
+  },
+  {
+    gnis: [960168],
+    why: [
+      {
+        url: `${WIKI}Pepacton_Reservoir`,
+        says: "Its water empties into the 25.5-mile (41.0 km) East Delaware Tunnel",
+      },
+    ],
+    drop: "Pepacton Reservoir's water goes to New York City",
+  },
+  {
+    gnis: [958385],
+    why: [
+      {
+        url: `${WIKI}Neversink_Reservoir`,
+        says: "Water collected in the reservoir in turn goes through the Neversink Tunnel",
+      },
+    ],
+    drop: "Neversink Reservoir's water goes to New York City",
+  },
+  // The city's water ends at New York Harbor too, where the Hudson does.
+  {
+    gnis: [962851],
+    why: [
+      {
+        url: `${WIKI}Rondout_Reservoir`,
+        says: "All this water is fed from the Rondout to West Branch Reservoir in Putnam County via the Delaware Aqueduct",
+      },
+    ],
+    note: "Most of Rondout Reservoir's water goes to New York City by the Delaware Aqueduct. This drop takes what the dam lets go, down Rondout Creek to the Hudson.",
+  },
+  {
+    gnis: [964601],
+    why: [
+      {
+        url: `${WIKI}Schoharie_Reservoir`,
+        says: "Water from the Schoharie Reservoir flows to New York City through the 16-mile-long (26 km) Shandaken Tunnel",
+      },
+    ],
+    note: "Most of Schoharie Reservoir's water goes to New York City by the Shandaken Tunnel. This drop takes what the dam lets go, down Schoharie Creek to the Mohawk.",
+  },
+  {
+    gnis: [942641],
+    why: [
+      {
+        url: `${WIKI}Ashokan_Reservoir`,
+        says: "Water from the Ashokan flows into Olivebridge, New York, and enters the 92-mile (148 km) Catskill Aqueduct",
+      },
+    ],
+    note: "Most of Ashokan Reservoir's water goes to New York City by the Catskill Aqueduct. This drop takes what spills down Esopus Creek to the Hudson.",
+  },
+  {
+    gnis: [255079, 254908],
+    why: [
+      {
+        url: `${WIKI}Trinity_River_(California)`,
+        says: "diverting 72 percent of the total river flow and as much as 90 percent at certain times",
+      },
+    ],
+    drop: "most of Trinity Lake's water goes through the Clear Creek Tunnel to the Sacramento",
+  },
+  {
+    gnis: [619370],
+    why: [
+      {
+        url: `${WIKI}Quabbin_Reservoir`,
+        says: "The 25-mile (40 km) Quabbin Aqueduct carries water from Quabbin Reservoir directly to Wachusett Reservoir, diverting it out of the Connecticut River watershed.",
+      },
+    ],
+    drop: "Quabbin Reservoir's water goes to Boston",
+  },
+  // Los Angeles's Mono Basin intakes; the 1994 order keeps the creeks running.
+  {
+    gnis: [262402],
+    why: [
+      {
+        url: `${WIKI}Lee_Vining_Creek`,
+        says: "A portion of the creek is diverted into the Second Los Angeles Aqueduct",
+      },
+      MONO_ORDER,
+    ],
+    note: "Los Angeles still takes water from Lee Vining Creek for its aqueduct, but a 1994 state order keeps the creek flowing into Mono Lake, so the drop ends there.",
+  },
+  {
+    gnis: [267199, 260769],
+    why: [
+      {
+        url: `${WIKI}Rush_Creek_(Mono_County,_California)`,
+        says: "diversions of water from Grant Lake into the Los Angeles aqueduct began",
+      },
+      MONO_ORDER,
+    ],
+    note: "Los Angeles still takes water from Rush Creek at Grant Lake for its aqueduct, but a 1994 state order keeps the creek flowing into Mono Lake, so the drop ends there.",
+  },
+  {
+    sink: "Pyramid Lake",
+    why: [
+      {
+        url: `${WIKI}Truckee_River`,
+        says: "the diversion of approximately one-third of the river flow at the Derby Dam to the Lahontan Valley",
+      },
+    ],
+    note: "About a third of the Truckee is taken at Derby Dam to farms in the Lahontan Valley. The rest of it ends in Pyramid Lake.",
+  },
+  // Closed basins that are dry most years: the drop gets there in a wet one.
+  {
+    sink: "Sevier Lake",
+    why: [
+      {
+        url: `${WIKI}Sevier_River`,
+        says: "only about 32,900 acre-feet (40,600,000 m3) of that reached Sevier Lake, and mostly in wet years",
+      },
+    ],
+    note: "The Sevier is used so much for irrigation that Sevier Lake is usually dry. Water reaches it mostly in wet years.",
+  },
+  {
+    sink: "Humboldt Sink",
+    why: [
+      {
+        url: `${WIKI}Humboldt_River`,
+        says: "The Humboldt empties into an intermittent lake in the Humboldt Sink",
+      },
+      {
+        url: `${WIKI}Humboldt_River`,
+        says: "partly due to water removal from the river for irrigation, especially near Lovelock",
+      },
+    ],
+    note: "Some of the Humboldt is taken for irrigation near Lovelock, and the lake in the Humboldt Sink comes and goes.",
+  },
+  {
+    sink: "Carson Sink",
+    why: [
+      {
+        url: `${WIKI}Carson_River`,
+        says: "much of the water is used for irrigation in the vicinity of Fallon, with limited flows continuing northeast into the Carson Sink",
+      },
+    ],
+    note: "Below Lahontan Dam much of the Carson is used for irrigation around Fallon, and only a little goes on to the Carson Sink.",
+  },
+  {
+    sink: "Badwater Basin",
+    why: [
+      {
+        url: `${WIKI}Amargosa_River`,
+        says: "Except during flash floods that occur after cloudbursts, most of the course of the Amargosa River is dry on the surface.",
+      },
+    ],
+    note: "The Amargosa is dry on the surface for most of its course, so the drop reaches Badwater Basin after a cloudburst.",
+  },
+  // Rivers that usually dry up before their end.
+  {
+    gnis: [861097],
+    why: [
+      {
+        url: `${WIKI}Reese_River`,
+        says: "in most years, the Reese dwindles into a chain of shallow pools long before it reaches the main stem",
+      },
+    ],
+    drop: "the Reese River dries up before the Humboldt in most years",
+  },
+  {
+    gnis: [273405, 238770],
+    why: [
+      {
+        url: `${WIKI}Salinas_River_(California)`,
+        says: "The river now typically remains dry or without flow for the majority of the year",
+      },
+    ],
+    drop: "the Salinas River is dry most of the year",
+  },
+  {
+    gnis: [273539],
+    why: [
+      {
+        url: `${WIKI}Santa_Ana_River`,
+        says: "In Anaheim, the entire flow of the river (except during wet seasons) is diverted into spreading grounds",
+      },
+    ],
+    drop: "the Santa Ana River goes into spreading grounds in Anaheim except in wet seasons",
+  },
+];
+
+/** Checks every quote DIVERTED rests on, against today's article. */
+async function verifyDiverted() {
+  for (const d of DIVERTED)
+    for (const w of d.why) {
+      const title = decodeURIComponent(w.url.split("/wiki/")[1]).replace(
+        /_/g,
+        " ",
+      );
+      const r = await get(
+        `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&redirects=1&format=json&titles=${encodeURIComponent(title)}`,
+      );
+      const text = (Object.values(r.query.pages)[0]?.extract ?? "").replace(
+        /\s+/g,
+        " ",
+      );
+      if (!text.includes(w.says))
+        throw new Error(`${w.url} no longer says "${w.says}"`);
+    }
 }
 
 /** The Great Lakes drain to the sea through Canada, by the St. Lawrence. */
@@ -1420,8 +1864,50 @@ async function wikiMouth(gnisId) {
   return { mouth: rows[0].mouthLabel?.value ?? null, names, at };
 }
 
+/**
+ * The waters Wikidata says a river runs on into (its mouth, the mouth's
+ * mouth...), each with its GNIS ID, and the river's English Wikipedia title.
+ */
+async function wikiChain(gnisId) {
+  if (!gnisId) return null;
+  const q = `SELECT ?m ?mLabel ?g ?title WHERE {
+  ?river wdt:P590 "${gnisId}" ; wdt:P403+ ?m .
+  OPTIONAL { ?m wdt:P590 ?g . }
+  OPTIONAL { ?a schema:about ?river ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?title . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}`;
+  const res = await get(
+    "https://query.wikidata.org/sparql?format=json&query=" +
+      encodeURIComponent(q),
+  );
+  const rows = res.results.bindings;
+  return {
+    title: rows.find((r) => r.title)?.title.value ?? null,
+    chain: rows
+      .filter((r) => r.g)
+      .map((r) => ({ name: r.mLabel?.value, gnis: Number(r.g.value) })),
+  };
+}
+
+/** A Wikipedia article's plain text, whitespace folded. */
+async function wikiText(title) {
+  const r = await get(
+    `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&redirects=1&format=json&titles=${encodeURIComponent(title)}`,
+  );
+  return (Object.values(r.query.pages)[0]?.extract ?? "").replace(/\s+/g, " ");
+}
+
+/**
+ * Bays big enough to be the answer that Natural Earth leaves in the ocean,
+ * with the ocean they're part of. The card names one when the last river's
+ * Wikidata mouth is that bay, GNIS's point for it is within 30 km of the
+ * end, and the river's article says it flows into it.
+ */
+const HEADLINE_BAYS = { "Narragansett Bay": "Atlantic Ocean" };
+
 /** The ocean each named sea is part of. */
 const OCEAN_OF = {
+  ...HEADLINE_BAYS,
   "Gulf of Mexico": "Atlantic Ocean",
   "Gulf of Maine": "Atlantic Ocean",
   "Massachusetts Bay": "Atlantic Ocean",
@@ -1536,9 +2022,30 @@ async function checkRound(b, round, ctx) {
     if (c.feature) feature.set(s.name, c.feature);
     if (c.renamed) {
       notes.push(c.renamed);
-      rename.set(s.name, c.name);
+      // A name GNIS has restored in a Native language (General Creek is now
+      // "dukMéʔem wáťa" there) goes beside the one on every map and
+      // gauge, so a player can find it.
+      const restored =
+        /[^\x20-\x7e]/.test(c.name) && !/[^\x20-\x7e]/.test(s.name);
+      rename.set(s.name, restored ? `${s.name} (${c.name})` : c.name);
     } else rename.set(s.name, s.name);
   }
+  if (process.env.DS_WATERS_LOG)
+    appendFileSync(
+      process.env.DS_WATERS_LOG,
+      [
+        ...[...feature].map(([nm, f]) => ({
+          name: nm,
+          gname: f.name,
+          id: f.id,
+        })),
+        ...b.lakesOn
+          .filter((l) => l.gnis)
+          .map((l) => ({ name: l.name, gname: l.name, id: l.gnis })),
+      ]
+        .map((x) => JSON.stringify({ round: round.id, ...x }) + "\n")
+        .join(""),
+    );
   // Places: each stream ends at its GNIS mouth, and each lake is the one
   // NHD high resolution names along the same stretch.
   {
@@ -1557,6 +2064,40 @@ async function checkRound(b, round, ctx) {
       }
       // A canal's or a bay's GNIS point isn't a mouth.
       if (/^(Bay|Sea|Gut|Canal)$/.test(f.cls)) continue;
+      // NHD high resolution's name along the stretch, at up to five points:
+      // most of the ones it names have to be this stream (NHDPlus calls
+      // Brodhead Creek "McMichael Creek" below Stroudsburg).
+      {
+        const path = mine.flatMap((t) => t.pts);
+        const cum = [0];
+        for (let i = 1; i < path.length; i++)
+          cum.push(cum[i - 1] + km(path[i - 1], path[i]));
+        const total = cum.at(-1);
+        if (total >= 0.3) {
+          const n = Math.min(5, Math.max(1, Math.round(total / 3)));
+          let agree = 0;
+          const other = new Map();
+          for (let k = 0; k < n; k++) {
+            const at = (total * (k + 0.5)) / n;
+            const i = Math.max(
+              1,
+              cum.findIndex((d) => d >= at),
+            );
+            const names = await hrStreamsAt(path[i]);
+            if (!names.length) continue;
+            if (names.includes(nm) || names.includes(f.name)) agree++;
+            else for (const x of names) other.set(x, (other.get(x) ?? 0) + 1);
+          }
+          // One stray name in an estuary's five points (a tributary within
+          // 60 m) isn't enough; on a short stretch, its one point is.
+          const said = [...other].sort((a, z) => z[1] - a[1])[0];
+          const counted = agree + (said ? said[1] : 0);
+          if (said && said[1] > agree && (said[1] >= 2 || n === 1))
+            problems.push(
+              `NHD high resolution calls ${nm} ${said[0]} at ${said[1]} of ${counted} points`,
+            );
+        }
+      }
       const lastT = mine.at(-1);
       const next = named[named.indexOf(lastT) + 1];
       const p = mouthCheck({
@@ -1576,6 +2117,24 @@ async function checkRound(b, round, ctx) {
     if (r.lastClue.kind === "river") r.lastClue.name = to(r.lastClue.name);
     for (const run of r.runs) run[1] = to(run[1]);
     for (const s of b.stretches) s.name = to(s.name);
+  }
+
+  // Water lost on the way (DIVERTED): a note on the card, or left out.
+  {
+    const ids = new Set([
+      ...[...feature.values()].map((f) => f.id),
+      ...b.lakesOn.map((l) => l.gnis).filter(Boolean),
+    ]);
+    const sink =
+      round.sink ?? (round.end?.kind === "sink" ? round.end.sea : null);
+    const said = [];
+    for (const d of DIVERTED) {
+      if (!(d.gnis?.some((g) => ids.has(g)) || (d.sink && d.sink === sink)))
+        continue;
+      if (d.drop) problems.push(`diverted: ${d.drop}`);
+      else said.push(d.note);
+    }
+    if (said.length && !round.note) r.note = said.join(" ");
   }
 
   // Gauges: USGS's own names for the water at each one, in order.
@@ -1619,6 +2178,14 @@ async function checkRound(b, round, ctx) {
         wd,
       });
       problems.push(...sc.problems);
+      // A pass's drop is below the pass, the way water leaves it.
+      if (round.spot.kind === "pass") {
+        const top = await heightAt([g.lon, g.lat]);
+        if (!(b.heightM < top))
+          problems.push(
+            `the drop (${Math.round(b.heightM / 0.3048)} ft) isn't below ${g.name} (${Math.round(top / 0.3048)} ft at its GNIS point)`,
+          );
+      }
       if (
         g.state !== (round.state ?? stateAt(ctx, round.drop)) &&
         !round.region.includes(g.state)
@@ -1714,7 +2281,7 @@ async function checkRound(b, round, ctx) {
       problems.push(`ends in ${sea}`);
     else auto = { kind: "sea", sea };
   }
-  const named = round.end?.sea ?? auto?.sea;
+  let named = round.end?.sea ?? auto?.sea;
   if (
     round.end &&
     auto &&
@@ -1729,6 +2296,43 @@ async function checkRound(b, round, ctx) {
     .reverse()
     .find((s) => s.name && !/\b(Lake|Reservoir|Sound|Bay)$/.test(s.name));
   const wm = lastRun ? await wikiMouth(lastRun.id) : null;
+  // The bay the river ends in, from its Wikidata mouth, where GNIS has the
+  // bay near the end and the river's article says it flows into it. A big
+  // one Natural Earth misses (Narragansett Bay) is the answer; a small one
+  // (Newark Bay, Tillamook Bay) goes on the line under it.
+  let bay = null;
+  if ((auto?.kind ?? round.end?.kind) === "sea" && lastRun) {
+    const wc = await wikiChain(lastRun.id);
+    const near = (wc?.chain ?? [])
+      .map((m) => ({ ...m, f: ctx.gnis.get(m.gnis) }))
+      .filter((m) => m.f?.cls === "Bay")
+      .map((m) => ({ ...m, d: km([m.f.lon, m.f.lat], end) }))
+      .filter((m) => m.d <= (HEADLINE_BAYS[m.f.name] ? 30 : 15))
+      .sort((a, z) => a.d - z.d)[0];
+    if (near && wc.title) {
+      const text = await wikiText(wc.title);
+      const name = near.f.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      // "flows into Tillamook Bay", "entering the southeast end of Tillamook
+      // Bay", "the entrance to the river from Narragansett Bay"; but not
+      // "near the entrance to Mission Bay".
+      const into = new RegExp(
+        `\\b(into|enters|entering|to|from)( the)?( [a-z]+){0,3} ${name}`,
+      );
+      const near_ = new RegExp(`\\bnear (the entrance to )?${name}`);
+      const says = into.test(text) && !near_.test(text);
+      if (says) bay = near.f.name;
+      else
+        notes.push(
+          `Wikidata's mouth for ${lastRun.name} is ${near.f.name}, but its article doesn't say it flows into it`,
+        );
+    }
+  }
+  if (bay && HEADLINE_BAYS[bay] && auto?.kind === "sea" && !round.end) {
+    auto.sea = bay;
+    bay = null;
+  }
+  if (bay === (round.end?.sea ?? auto?.sea)) bay = null;
+  named = round.end?.sea ?? auto?.sea;
   // It agrees when its mouth is the card's sea or part of it, the ocean the
   // sea is part of, or a bay Wikipedia places within 30 km of where NHDPlus
   // ends the river.
@@ -1841,7 +2445,7 @@ async function checkRound(b, round, ctx) {
     notes.push(`waived: ${problems[i]} (${w.why})`);
     problems.splice(i, 1);
   }
-  return { problems, notes, gauges: gc, auto, wikiMouth: wm, lastRun };
+  return { problems, notes, gauges: gc, auto, wikiMouth: wm, lastRun, bay };
 }
 
 /* ------------------------------------------------------------ the lakes */
@@ -1979,7 +2583,7 @@ function readSpots() {
 /** Builds and checks one round; logs what it found. */
 async function buildChecked(round, ctx, { quiet = false } = {}) {
   const log = [];
-  const b = await buildRound(round, log);
+  const b = await buildRound(round, log, ctx);
   const c = await checkRound(b, round, ctx);
   const r = b.rec;
   if (!round.end && c.auto) r.end = { ...c.auto, ...r.end };
@@ -2034,6 +2638,7 @@ async function main() {
   ctx.gnis = await gnisFile();
   ctx.gnisByName = byName(ctx.gnis);
   await verifySinks();
+  await verifyDiverted();
   const spots = readSpots();
   const asRound = (s) => ({ ...s });
   const dailyIn = [
@@ -2045,22 +2650,45 @@ async function main() {
     [...dailyIn, ...moreIn].map((r) => r.spot?.gnis),
     [...dailyIn, ...moreIn].map((r) => r.spot?.wiki).filter(Boolean),
   );
+  if (process.argv.includes("--repair")) return repairSpots(ctx, spots);
+  // `--descend <GNIS ID>`: the ways down from a pass, for a hand round.
+  if (process.argv.includes("--descend")) {
+    const g = ctx.gnis.get(
+      Number(process.argv[process.argv.indexOf("--descend") + 1]),
+    );
+    for (const w of await passDescents([g.lon, g.lat]))
+      console.log(
+        `${g.name}, ${compass(w.bearing)} side: [${w.drop}] ${Math.round(w.height / 0.3048)} ft, ${Math.round(w.fall / 0.3048)} ft below, ${w.km.toFixed(2)} km`,
+      );
+    return;
+  }
   if (process.argv.includes("--spots")) return growSpots(ctx, spots);
 
   const failed = [];
   const built = [];
+  // Six at a time, each waiting its turn on each host (downstream-fetch.mjs);
+  // the results keep the list's order.
   const build = async (list, set) => {
-    const out = [];
-    for (const round of list) {
-      const { rec, c, b } = await buildChecked(round, ctx, {
-        quiet: process.argv.includes("--quiet"),
-      });
-      if (c.problems.length)
-        failed.push(`${round.id}: ${c.problems.join("; ")}`);
-      out.push(rec);
-      built.push({ round, rec, c, comid: b.startComid, set });
+    const done = new Array(list.length);
+    let next = 0;
+    await Promise.all(
+      Array.from({ length: 6 }, async () => {
+        while (next < list.length) {
+          const i = next++;
+          const round = list[i];
+          const { rec, c, b } = await buildChecked(round, ctx, {
+            quiet: process.argv.includes("--quiet"),
+          });
+          done[i] = { round, rec, c, comid: b.startComid, set };
+        }
+      }),
+    );
+    for (const d of done) {
+      if (d.c.problems.length)
+        failed.push(`${d.round.id}: ${d.c.problems.join("; ")}`);
+      built.push(d);
     }
-    return out;
+    return done.map((d) => d.rec);
   };
   const daily = await build(dailyIn, "daily");
   const more = await build(moreIn, "more");
@@ -2095,7 +2723,15 @@ function checkOf(p) {
     return "A stream doesn't end at its GNIS mouth";
   if (/NHD high resolution calls the lake/.test(p))
     return "NHD high resolution names the lake differently";
+  if (/NHD high resolution calls .* at \d+ of \d+ points/.test(p))
+    return "NHD high resolution names the stream differently";
   if (/historical name/.test(p)) return "A historical name on the card";
+  if (/isn't below/.test(p)) return "A pass's drop isn't below the pass";
+  if (/no way down from the pass/.test(p))
+    return "No way down from the pass on 3DEP";
+  if (/^diverted: .*(dries|dry|spreading)/.test(p))
+    return "The river is usually dry before its end";
+  if (/^diverted: /.test(p)) return "Most of the water is diverted elsewhere";
   if (/^gauge /.test(p)) return "A USGS gauge names a different water there";
   if (/no gauge confirms/.test(p))
     return "No USGS gauge confirms a long stretch or the last river";
@@ -2130,6 +2766,53 @@ function checkOf(p) {
   if (/straight line/.test(p)) return "Implausibly long for the distance";
   if (/build failed/.test(p)) return "Couldn't be built";
   return "Other";
+}
+
+/** What the second audit's rules changed, from the last `--repair`. */
+function writeRepair(L, built, checkOf) {
+  const file = join(CACHE, "repair.json");
+  if (!existsSync(file)) return;
+  const log = JSON.parse(readFileSync(file, "utf8"));
+  const failed = log.filter((l) => l.problems?.length);
+  const by = new Map();
+  for (const l of failed)
+    for (const k of new Set(l.problems.map(checkOf))) {
+      const t = by.get(k) ?? { daily: 0, more: 0 };
+      t[l.set]++;
+      by.set(k, t);
+    }
+  const moved = log.filter((l) => l.moved);
+  const filled = log.filter((l) => l.filled);
+  const notes = new Map();
+  for (const x of built)
+    if (x.rec.note && !x.round.note) {
+      const k = x.rec.note.split(". ")[0].replace(/\.$/, "");
+      notes.set(k, (notes.get(k) ?? 0) + 1);
+    }
+  L("## The second audit's rules");
+  L();
+  L(
+    `The second audit's findings became rules for every round, and \`--repair\` checked every planned day and More drop again under them. ${failed.filter((l) => l.set === "daily").length} days and ${failed.filter((l) => l.set === "more").length} More drops failed. Each failed day took the best More drop that keeps its neighbours' waters and states apart, so the other days stay where they were (${filled.length} days refilled). ${moved.length} pass drops moved down the steepest way off their pass.`,
+  );
+  L();
+  L("| What left a round out | Days | More drops |");
+  L("| --- | --- | --- |");
+  for (const [k, t] of [...by].sort(
+    (a, z) => z[1].daily + z[1].more - a[1].daily - a[1].more,
+  ))
+    L(`| ${k} | ${t.daily} | ${t.more} |`);
+  L();
+  L(
+    "Rules that fix a card instead of leaving the round out: a lake on the card keeps its name to its outlet (the Truckee starts at Tahoe City); a stretch under 3 km that ends at the previous stream's GNIS mouth, or a drowned channel in a reservoir, is the stream before it (the Allegheny between the Monongahela and the Ohio, Little Beaverdam Creek in Hartwell Lake); a stream's name kept past its GNIS mouth becomes the next water from that water's GNIS source (Santa Ysabel Creek into the San Dieguito River); a delta slough at the very end is the river; and a name GNIS has restored in a Native language goes beside the one on the maps (General Creek (dukMéʔem wáťa)).",
+  );
+  L();
+  if (notes.size) {
+    L("Notes on the card, each from a Wikipedia line the build checks:");
+    L();
+    for (const [k, n] of [...notes].sort((a, z) => z[1] - a[1]))
+      L(`- ${k}. (${n} round${n === 1 ? "" : "s"})`);
+    L();
+  }
 }
 
 function writeReport(built) {
@@ -2286,6 +2969,16 @@ function writeReport(built) {
       "each lake on the card against the names of the NHD high resolution lakes its stretch crosses, since NHDPlus V2 put a nearby pond's name on some big lakes",
     "A historical name on the card":
       "GNIS's names marked historical, for a feature that's gone",
+    "NHD high resolution names the stream differently":
+      "each stream on the card against the NHD high resolution flowlines within 60 m of up to five points along its stretch; most of the named ones have to agree",
+    "Most of the water is diverted elsewhere":
+      "the reservoirs and creeks in the builder's DIVERTED list, each with a quote from its Wikipedia article checked on every build",
+    "The river is usually dry before its end":
+      "the rivers in DIVERTED that Wikipedia says usually dry up first (the Reese, the Salinas, the Santa Ana)",
+    "A pass's drop isn't below the pass":
+      "the drop's 3DEP height against 3DEP at the pass's GNIS point",
+    "No way down from the pass on 3DEP":
+      "a 1.2 km grid of 3DEP heights round the pass's GNIS point",
     "A lake that isn't on the river network":
       "a lake's drop has to reach the lake or its outlet within 0.6 km",
     "Too short for two clues": "under 7 miles to the end",
@@ -2300,6 +2993,7 @@ function writeReport(built) {
     `Of ${results.length} candidate drops built in full, ${results.filter((r) => r.ok).length} passed every check. A round can fail more than one, so the column adds up to more than the rounds left out.`,
   );
   L();
+  writeRepair(L, built, checkOf);
   L("## What was looked at by eye");
   L();
   L(
@@ -2310,6 +3004,9 @@ function writeReport(built) {
   );
   L(
     '- The audit sample below, read the same way. Bridgton\'s card went through "Stevens Pond" and "Sebago Lake Basin", NHDPlus V2\'s names for Long Lake and Sebago Lake, which no gauge or GNIS ID check could see. That added two checks: each stream\'s GNIS mouth against where the route leaves it, and each lake\'s name against NHD high resolution along the same stretch. Between them they found 43 more candidates with a wrong or unconfirmed name (Moosehead Lake as "Frog Pond", a "North Fork" with a West Virginia GNIS ID in Virginia, Eagle Lake, which Wikipedia calls endorheic, leaving down its 1923 tunnel to Willow Creek, and a card that went from the North Raccoon straight into the Des Moines with no Raccoon River), and the sample was drawn again from what was left.',
+  );
+  L(
+    "- A second independent audit of 2026-11-28 drew its own 143 rounds (Python's random seed 7319, plus every closed basin and every round the build log notes) and scanned the whole file. It found 30 rounds to fix, most of them by rule: water diverted out of the basin with nothing on the card, a river that usually dries up first, rows for water the drop never flows through (the Allegheny between the Monongahela and the Ohio, a drowned creek's mouth in a lake, a stream's name kept past its mouth), the Truckee starting in the middle of Lake Tahoe, Narragansett Bay called the Atlantic, and pass drops up the flank of the next peak. Each became a rule for every round (below, and \"The second audit's rules\").",
   );
   L(
     "- Every failure reason in the build log, to find checks that were too strict (a gauge at a confluence filed on the river below it, a reservoir's gauge at its dam, GNIS renumbering a river, GNIS's own name for the Atchafalaya's lower course) or too loose (a GNIS Civil feature like \"City of Seattle\" for a town, a historical lake).",
@@ -2327,13 +3024,16 @@ function writeReport(built) {
     "- The gauges confirm each water's name and order, give or take 12 km at a confluence (30 km for a reservoir's or a mouth's gauge), not the exact point where one water becomes the next.",
   );
   L(
-    "- The sea's name comes from Natural Earth's marine areas, agreed by Wikidata's mouth for the last river. Natural Earth draws the big bays and sounds (Chesapeake, Delaware, Long Island Sound, Puget Sound, San Francisco Bay, the Gulf of Maine, Albemarle and Pamlico) and calls the rest of the coast the Atlantic or the Pacific, so a river into Tillamook Bay or Raritan Bay ends in the ocean on the card.",
+    "- The sea's name comes from Natural Earth's marine areas, agreed by Wikidata's mouth for the last river. Natural Earth draws the big bays and sounds (Chesapeake, Delaware, Long Island Sound, Puget Sound, San Francisco Bay, the Gulf of Maine, Albemarle and Pamlico) and calls the rest of the coast the Atlantic or the Pacific. Narragansett Bay is added by hand (HEADLINE_BAYS). A smaller bay (Newark Bay, Tillamook Bay) goes on the line under the sea, \"in Tillamook Bay, Oregon\", when Wikidata's mouth for the last river is that bay, GNIS has it within 15 km of the end, and the river's article says it flows into it.",
   );
   L(
-    "- Four closed basins are dry beds most of the year (Humboldt Sink, Carson Sink, Sevier Lake, Badwater Basin), and much of the Sevier, the Carson and the Humboldt is taken for irrigation before it gets there. The drop never reaches the sea either way. Natural Earth doesn't draw them, so a pin there is scored on the river's end, not on the lake bed.",
+    "- Four closed basins are dry beds most of the year (Humboldt Sink, Carson Sink, Sevier Lake, Badwater Basin), and much of the Sevier, the Carson and the Humboldt is taken for irrigation before it gets there. Their rounds say so on the card, with the Wikipedia line it comes from in the builder. The drop never reaches the sea either way. Natural Earth doesn't draw them, so a pin there is scored on the river's end, not on the lake bed.",
   );
   L(
-    "- A summit's drop is 600 m from its GNIS point. On a broad top that's still near the summit, and the height on the card is the drop's (3DEP), not the summit's.",
+    "- A summit's drop is 600 m from its GNIS point. On a broad top that's still near the summit, and the height on the card is the drop's (3DEP), not the summit's. A pass's drop goes down the steepest way off the pass instead, on a 60 m grid of 3DEP heights, so it's always below the pass and its side is the compass point it ends on.",
+  );
+  L(
+    "- The diversions and dry rivers come from a search of the Wikipedia article of every water on every card, so a diversion no article mentions, or one on a lake with no article, isn't caught.",
   );
   L(
     "- A town's drop is its GNIS point, usually downtown, and runs straight to the nearest NHDPlus stream; in a city the rain really goes down a storm drain first.",
@@ -2354,10 +3054,10 @@ function writeReport(built) {
   L("## The audit sample");
   L();
   L(
-    "Forty rounds picked at random (seeded, so the same forty come back on a rebuild), with each one's sources:",
+    "Forty rounds picked at random (seed 20261129, so the same forty come back on a rebuild; the first sample used 20261128), with each one's sources:",
   );
   L();
-  let seed = 20261128;
+  let seed = 20261129;
   const rand = () => {
     seed = (seed * 1103515245 + 12345) % 2147483648;
     return seed / 2147483648;
@@ -2370,7 +3070,7 @@ function writeReport(built) {
     const mi = (k) => `${Math.round(k * 0.621371).toLocaleString("en-US")} mi`;
     const waters = rec.waters.map((w) => `${w.name} (${mi(w.km)})`).join(", ");
     L(
-      `${i + 1}. ${rec.place}, ${rec.region} (${set === "daily" ? "today's drop" : "More drops"}, \`${rec.id}\`). Drop at ${rec.drop[1].toFixed(4)}, ${rec.drop[0].toFixed(4)}, ${rec.heightFt.toLocaleString("en-US")} ft. ${waters}, then ${rec.end.sea} ${rec.end.at}, ${mi(rec.totalKm)}.`,
+      `${i + 1}. ${rec.place}, ${rec.region} (${set === "daily" ? "today's drop" : "More drops"}, \`${rec.id}\`). Drop at ${rec.drop[1].toFixed(4)}, ${rec.drop[0].toFixed(4)}, ${rec.heightFt.toLocaleString("en-US")} ft. ${waters}, then ${rec.end.sea} ${rec.end.at}, ${mi(rec.totalKm)}.${rec.note ? ` Card note: "${rec.note}"` : ""}`,
     );
     const links = [
       `[route](${NLDI}/comid/${comid}/navigation/DM/flowlines?f=json&distance=9999)`,
@@ -2932,10 +3632,188 @@ async function growSpots(ctx, spots) {
 }
 
 /**
+ * `--repair`: every planned spot again under today's rules, keeping each
+ * day that still passes where it is. A pass's drop moves down the steepest
+ * way off the pass on the side nearest the one it had (passDescents), named
+ * for the compass point it ends on. A day that fails takes the best More
+ * drop that keeps its neighbours' waters and states apart; a More drop that
+ * fails is left out. What each rule left out goes to repair.json in the
+ * cache, for the report.
+ */
+async function repairSpots(ctx, spots) {
+  const cands = await candidates();
+  const fame = new Map(
+    cands.map((x) => [
+      x.gnis,
+      x.kind === "town" ? Math.log10(x.pop ?? 1) / 2 : Math.log2(1 + x.sl),
+    ]),
+  );
+  const handEnds = new Map();
+  for (const r of ROUNDS) {
+    if (r.end.kind !== "sea") continue;
+    const { lines } = await nhdRoute(r.drop[0], r.drop[1]);
+    handEnds.set(lines.at(-1).comid, r.end);
+  }
+  const DEG = Object.fromEntries(
+    [
+      "north",
+      "northeast",
+      "east",
+      "southeast",
+      "south",
+      "southwest",
+      "west",
+      "northwest",
+    ].map((p, i) => [p, i * 45]),
+  );
+  const off = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+  const log = [];
+  const all = [
+    ...spots.daily.map((r) => ({ r, set: "daily" })),
+    ...spots.more.map((r) => ({ r, set: "more" })),
+  ];
+  const passes = all.filter((x) => x.r.spot?.kind === "pass");
+  let p = 0;
+  await Promise.all(
+    Array.from({ length: 6 }, async () => {
+      while (p < passes.length) await movePass(passes[p++]);
+    }),
+  );
+  async function movePass(x) {
+    const g = ctx.gnis.get(x.r.spot.gnis);
+    const was = /, (\w+) side$/.exec(x.r.place)?.[1];
+    let ways;
+    try {
+      ways = (await passDescents([g.lon, g.lat])).filter(
+        (w) => w.km >= 0.3 && w.fall >= 5,
+      );
+    } catch (err) {
+      x.fail = [`no way down from the pass: ${err.message.slice(0, 120)}`];
+      return;
+    }
+    if (!ways.length) {
+      x.fail = ["no way down from the pass on the 3DEP grid"];
+      return;
+    }
+    const w = ways.sort(
+      (a, z) => off(a.bearing, DEG[was]) - off(z.bearing, DEG[was]),
+    )[0];
+    const place = `${g.name}, ${compass(w.bearing)} side`;
+    x.from = x.r.id;
+    x.moved = w.drop.join() !== x.r.drop.join();
+    x.r = {
+      ...x.r,
+      id: slug(`${place} ${x.r.region}`),
+      place,
+      drop: w.drop,
+      comid: undefined,
+      margin: undefined,
+    };
+  }
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: 6 }, async () => {
+      while (next < all.length) {
+        const x = all[next++];
+        if (x.fail) continue;
+        const round = { ...x.r, end: undefined };
+        try {
+          const { rec, c, b } = await buildChecked(round, ctx, { quiet: true });
+          if (c.problems.length) x.fail = c.problems;
+          else
+            x.r = {
+              ...x.r,
+              end: {
+                kind: rec.end.kind,
+                sea: rec.end.sea,
+                at: autoAt(rec, c, ctx, handEnds.get(b.lines.at(-1).comid)),
+              },
+            };
+        } catch (err) {
+          x.fail = [`build failed: ${err.message.slice(0, 200)}`];
+        }
+      }
+    }),
+  );
+  for (const x of all)
+    log.push({
+      id: x.r.id,
+      ...(x.from && x.from !== x.r.id ? { from: x.from } : {}),
+      ...(x.moved ? { moved: true } : {}),
+      set: x.set,
+      problems: x.fail ?? [],
+    });
+  const ids = new Set(ROUNDS.map((r) => r.id));
+  const pool = all
+    .filter((x) => x.set === "more" && !x.fail && !ids.has(x.r.id))
+    .map((x) => x.r);
+  for (const r of pool) ids.add(r.id);
+  const daily = [
+    ...ROUNDS.map((r) => ({ ...r, keep: true })),
+    ...all.filter((x) => x.set === "daily").map((x) => (x.fail ? null : x.r)),
+  ];
+  for (const r of daily) if (r) ids.add(r.id);
+  // Each failed day: the best More drop whose water differs from both
+  // neighbours' (and day 1's, on the last day), in another state if it can.
+  for (let i = ROUNDS.length; i < daily.length; i++) {
+    if (daily[i]) continue;
+    const prev = daily[i - 1];
+    const after = daily[i + 1] ?? (i === daily.length - 1 ? daily[0] : null);
+    const stateOf = (r) => r?.region.split(", ").at(-1);
+    let best = -1;
+    let bestScore = Infinity;
+    pool.forEach((r, k) => {
+      if (r.end.sea === prev?.end.sea || r.end.sea === after?.end.sea) return;
+      const score =
+        (stateOf(r) === stateOf(prev) || stateOf(r) === stateOf(after)
+          ? 1
+          : 0) -
+        (fame.get(r.spot?.gnis) ?? 0) * 0.01;
+      if (score < bestScore) [bestScore, best] = [score, k];
+    });
+    if (best < 0) throw new Error(`no More drop fits day ${i + 1}`);
+    daily[i] = pool.splice(best, 1)[0];
+    log.push({ id: daily[i].id, set: "daily", filled: i + 1 });
+  }
+  // A later repair keeps what earlier ones left out, so the report still
+  // counts it.
+  const file = join(CACHE, "repair.json");
+  const before = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
+  const merged = new Map(before.map((l) => [`${l.set}:${l.id}`, l]));
+  for (const l of log) {
+    const k = `${l.set}:${l.id}`;
+    const o = merged.get(k) ?? {};
+    merged.set(k, {
+      ...o,
+      ...l,
+      ...(o.filled && !l.filled ? { filled: o.filled } : {}),
+      ...(o.moved || l.moved ? { moved: true } : {}),
+      ...(o.from && !l.from ? { from: o.from } : {}),
+    });
+  }
+  writeFileSync(file, JSON.stringify([...merged.values()], null, 1));
+  const out = {
+    note: spots.note,
+    daily: daily.slice(ROUNDS.length),
+    more: pool,
+  };
+  writeFileSync(SPOTS, JSON.stringify(out, null, 1) + "\n");
+  const failed = log.filter((l) => l.problems?.length);
+  console.log(
+    `repaired: ${failed.filter((l) => l.set === "daily").length} days and ${failed.filter((l) => l.set === "more").length} More drops failed; ${out.daily.length + ROUNDS.length} days, ${out.more.length} More drops`,
+  );
+}
+
+/** Passes that are a state line: Sabine Pass is the Texas and Louisiana line. */
+const STATE_LINE = { "Sabine Pass": "between Texas and Louisiana" };
+
+/**
  * The line under the mouth on the card, for a new round: the hand-written
- * line of a launch round that ends at the same mouth, or the mouth of the
- * last river and its state. Wikidata's bays aren't used here, since a river
- * can end "near the entrance to Mission Bay" rather than in it.
+ * line of a launch round that ends at the same mouth, the bay the river
+ * ends in (checkRound's `bay`: Wikidata's mouth, checked against GNIS and
+ * the river's article, which says the San Diego River ends "near the
+ * entrance to Mission Bay", not in it), or the mouth of the last river,
+ * with the state.
  */
 function autoAt(rec, c, ctx, hand) {
   const end = [rec.end.lon, rec.end.lat];
@@ -2944,9 +3822,11 @@ function autoAt(rec, c, ctx, hand) {
   const the = /\b(River|Canal|Slough)$/.test(last) ? `the ${last}` : last;
   if (rec.end.kind === "sink") return `at the foot of ${the}, and no further`;
   if (hand && hand.sea === rec.end.sea) return hand.at;
-  const state = stateAt(ctx, end);
+  const state = STATE_LINE[last] ?? stateAt(ctx, end);
   const where = state ? `, ${state}` : "";
   if (/\bPass$/.test(last)) return `through ${last}${where}`;
+  if (c.bay)
+    return `in ${/\bRiver$/.test(c.bay) ? "the " : ""}${c.bay}${where}`;
   return `at the mouth of ${the}${where}`;
 }
 

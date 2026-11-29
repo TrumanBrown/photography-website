@@ -1938,6 +1938,17 @@ this one.
   reason beside it, and the fix applies to every route through it (the South Branch Chicago River,
   the lower Lee Vining Creek). The build log lists every name that didn't come straight from
   NHDPlus.
+- Some names are moved by rule, using GNIS's mouth and source points for each stream (the
+  national file has both). Once the route is in a lake on the card, it stays in the lake to its
+  outlet, even where NHDPlus runs a river's name through it (the Truckee starts at Tahoe City, not
+  mid-lake). A stretch under 3 km that ends at the previous stream's GNIS mouth is that stream (the
+  Allegheny's last kilometre, which NHDPlus puts below where the Monongahela joins it, is the
+  Monongahela on its way into the Ohio), and so is a drowned channel in a reservoir that ends
+  there (Little Beaverdam Creek down the Seneca arm of Hartwell Lake). Where a stream's name runs
+  on past its GNIS mouth and the next water's GNIS source is on that stretch, the rest is the next
+  water (Santa Ysabel Creek for the first 4 miles of the San Dieguito River). A delta slough at
+  the very end counts as its river (the Skagit's Freshwater Slough). A name GNIS has restored in a
+  Native language goes beside the one on the maps and gauges: "General Creek (dukMéʔem wáťa)".
 - Heights are USGS 3DEP at the drop, from the Elevation Point Query Service, shown to the nearest
   10 feet. GNIS stopped publishing elevations in its downloads (the 2026 national file has no
   elevation columns), so there's no GNIS feet figure to show instead.
@@ -1999,9 +2010,26 @@ unconfirmed:
 - Lake names: each lake on the card has to be among the NHD high resolution lakes its stretch of
   the route crosses. NHDPlus V2 put a nearby pond's GNIS name on some big lakes (Moosehead Lake is
   "Frog Pond", Long Lake by Bridgton is "Stevens Pond", Blue Marsh Lake is "Fox Lake").
+- Stream names: at up to five points along each stream's stretch (one per 3 km), the named NHD
+  high resolution flowlines within 60 m have to be that stream at most of them. One stray name
+  in an estuary isn't enough to fail a long stretch; on a short one its one point is. This is how
+  "McMichael Creek" below Stroudsburg shows up as Brodhead Creek.
+- Water lost on the way (`DIVERTED`): the Wikipedia article of every water on every card, and of
+  every lake a route crosses, was searched for tunnels, aqueducts, diversions and drying. A round
+  that crosses a listed water (by GNIS ID) or ends in a listed closed basin gets a note on its
+  card or is left out, and every quote the list rests on is checked against the article on each
+  build. Left out: New York City's Delaware reservoirs (Cannonsville, Pepacton, Neversink), whose
+  water leaves the basin for the city; Trinity Lake (72 percent of the Trinity goes through the
+  Clear Creek Tunnel to the Sacramento); Quabbin Reservoir (to Boston); and rivers that usually dry
+  up first (the Reese, the Salinas, the Santa Ana). A note: Rondout, Schoharie and Ashokan
+  Reservoirs (the city's water ends at New York Harbor too, where the Hudson does), Lee Vining and
+  Rush Creeks (the 1994 order that keeps them running, like Tioga's), Derby Dam on every Pyramid
+  Lake round, and the dry beds of Sevier Lake, the Humboldt and Carson Sinks and Badwater Basin.
+  Colorado-Big Thompson, Hetch Hetchy, the Central Arizona Project and the All-American Canal
+  take water from basins no spot reaches.
 - The spot: a summit or a pass names the side the drop is on ("north side", the compass point
   from the GNIS point to the drop, within a sector and a half), 250 m to 1.6 km from the GNIS
-  point; a town's drop is within 2 km of its GNIS point and a lake's within 500 m; and Wikipedia's
+  point, and a pass's drop is lower than 3DEP at the pass's GNIS point; a town's drop is within 2 km of its GNIS point and a lake's within 500 m; and Wikipedia's
   coordinates for the place (Wikidata P625) have to agree with GNIS's.
 - Divides: when the drop is within 200 m of its catchment's edge, points 200 m round it have to
   reach the same end, and the NLDI raindrop trace (the 30 m flow direction grid) has to reach the
@@ -2013,6 +2041,12 @@ unconfirmed:
   the build checks is still in the article.
 - The mouth: Wikidata's mouth for the last river (P403) has to be the card's sea, part of it, the
   ocean it's part of, or a bay Wikipedia places within 30 km of where NHDPlus ends the river.
+- Bays: where Wikidata's mouth for the last river is a GNIS Bay feature near the end (30 km for
+  a bay in `HEADLINE_BAYS`, 15 km for any other) and the river's article says it flows into it,
+  the card names it. Narragansett Bay, which Natural Earth leaves in the Atlantic, is the answer
+  itself; a smaller one goes on the line under the answer in one style, "in Tillamook Bay,
+  Oregon", the way launch day's "in Commencement Bay, Tacoma" reads. The San Diego River's
+  article says it ends "near the entrance to Mission Bay", so it isn't put in it.
 - Canals: a route through a canal or a pipe is left out, unless it's the river's own channel
   under its own name (through a dam, or the Whitewater's stormwater channel) or a canal in
   `CANALS` (the Chicago Sanitary and Ship Canal, the Lake Washington Ship Canal). So is a card
@@ -2033,7 +2067,11 @@ The first 16 were written before the checks. Where a check can't see what the au
 round says so in its `waive`: Issaquah's last 4 miles (no gauge on the Lake Washington Ship Canal,
 and a canal has no mouth on Wikidata), with the GNIS IDs the audit matched, and the Lakes of the
 Clouds, too small for NHDPlus, whose drop runs 1.2 km to the Ammonoosuc (Wikipedia: one branch is
-the lakes' outlet). A waiver that no longer matches a failure stops the build.
+the lakes' outlet). A waiver that no longer matches a failure stops the build. The second audit (2026-11-28) found
+two launch-day pass drops above their passes, before their days came. Two Ocean Pass's moved
+1 km southwest to the head of Pacific Creek's valley, 15 ft below the pass, and is now its
+southwest side; Echo Summit's west side moved 600 m west to just above Lake Audrian, 50 ft below
+it (3DEP at the drop and at the pass's GNIS point).
 
 **Picking the rounds.** The first 16 were picked by hand: continental and triple divides (Triple
 Divide Peak, Two Ocean Pass, Hyak, Echo Summit both sides, Tioga Pass, Atlanta), four closed basins
@@ -2047,7 +2085,7 @@ Every other round comes from `npm run build:downstream -- --spots <stage>`:
 
 1. `screen`: the candidates (above), the best known of each kind in every half-degree cell, each
    with its drop (on a town or a lake at its GNIS point, 600 m down each side of a summit or a
-   pass), its catchment from the geoserver (25 points to a request) and where its network ends.
+   pass; `--repair` moves a pass's drop down its steepest way off, below), its catchment from the geoserver (25 points to a request) and where its network ends.
    Endings that can't make a round (the Great Lakes, the borders, inland outside a known closed
    basin) are left out here, before any route is built.
 2. `route <n>`: builds and checks the next `n` candidates in full, twelve at a time, interleaving
@@ -2058,6 +2096,16 @@ Every other round comes from `npm run build:downstream -- --spots <stage>`:
    `scripts/downstream-spots.json`: today's drops after the last day already planned, each ending
    in a different water from the day before and in another state where it can, with the seas in
    proportion, and the rest to More drops.
+
+`npm run build:downstream -- --repair` checks every planned day and More drop again under
+today's rules, without moving a day that still passes. A pass's drop moves down the steepest way
+off the pass (`passDescents`: a 1.2 km grid of 3DEP heights 60 m apart from the 3DEP
+ImageServer's getSamples, 150 points a request since it times out on bigger ones, then cell by
+cell to the lowest neighbour for 600 m) on the side nearest
+the one it had, and takes that compass point as its name. A day that fails takes the best More
+drop whose water differs from the days on either side, in another state where it can. A More drop
+that fails is left out. It writes what each rule left out to `repair.json` in the cache, which
+`--report` turns into a table.
 
 Then `npm run build:downstream` builds both sets from the hand rounds and the spots file (all
 cached), runs every check again, refuses to write if the two sets share a spot or two days in a
@@ -2179,12 +2227,12 @@ Wikipedia articles (Lower Granite Lake, and Lake Bryan behind Little Goose Dam).
 | 8   | Hurricane Hill, southeast side, Olympic NP, WA, 1,531 m     | South Branch Little River 0.2, Little River 11.2, Elwha River 15.7                                                                                       | Strait of Juan de Fuca, at the Elwha's mouth               | 28 km       | Elwha 12.3 km vs the Little River's mouth at Elwha river mile 7.8 (12.6 km, Elwha watershed table, the only source found): -2%. NPS: the Elwha "flows freely ... to the Strait of Juan de Fuca"                                                                                                                                                                                                                                                               | The bed of Lake Aldwell, from about km 15.7 to 20.5, drained in 2012 (NHDPlus V2 still maps the lake)                                                                                                                                                                                                                       |
 | 9   | Echo Summit, east side, CA, 2,055 m                         | Upper Truckee River 0.6, Lake Tahoe 19.9, Truckee River 52.1                                                                                             | Pyramid Lake (closed basin)                                | 236 km      | Truckee 184 km vs 121 mi (195 km), Wikipedia: -5.7%. Lake Tahoe crossed in 32 km; it's 22 mi (35 km) long                                                                                                                                                                                                                                                                                                                                                     | Lake Tahoe                                                                                                                                                                                                                                                                                                                  |
 | 10  | Lakes of the Clouds, Mount Washington, NH, 1,529 m          | Ammonoosuc River 1.2, Connecticut River 87.8                                                                                                             | Long Island Sound, at Old Saybrook                         | 519 km      | Ammonoosuc 86.6 km vs 55 mi (89 km), Wikipedia, which says one branch is the outlet of the Lakes of the Clouds: -2.7%. Connecticut 431 km vs river mile 268 at Woodsville (431 km, a paddling guide, the only source found): 0%                                                                                                                                                                                                                               | none                                                                                                                                                                                                                                                                                                                        |
-| 11  | Two Ocean Pass, west side, WY, 2,533 m                      | Pacific Creek 0.9, Snake River 48.8, Columbia River 1,635                                                                                                | Pacific Ocean, at the Columbia's mouth                     | 2,149 km    | Snake, NHDPlus from its source 1,701 km vs about 1,080 mi (1,740 km), Wikipedia: -2.2%; this route joins it 115 km below its source. Columbia below the Snake 514 km vs 325 mi (523 km), Wikipedia: -1.7%. Pacific Creek 48 km vs "about 55 km", German Wikipedia (English gives none): -13%                                                                                                                                                                  | an unnamed 7.9 km² water body at the Snake, Palisades Reservoir, American Falls Reservoir, Lake Walcott, C J Strike Reservoir, Brownlee Reservoir, Oxbow Reservoir, Hells Canyon Reservoir, Lower Granite Lake, Lake Bryan, Lake Herbert G. West, Lake Sacajawea, Lake Wallula, Lake Umatilla, Lake Celilo, Lake Bonneville |
+| 11  | Two Ocean Pass, southwest side, WY, 2,475 m                 | Pacific Creek 1.2, Snake River 49.3, Columbia River 1,635                                                                                                | Pacific Ocean, at the Columbia's mouth                     | 2,149 km    | Snake, NHDPlus from its source 1,701 km vs about 1,080 mi (1,740 km), Wikipedia: -2.2%; this route joins it 115 km below its source. Columbia below the Snake 514 km vs 325 mi (523 km), Wikipedia: -1.7%. Pacific Creek 48 km vs "about 55 km", German Wikipedia (English gives none): -13%                                                                                                                                                                  | an unnamed 7.9 km² water body at the Snake, Palisades Reservoir, American Falls Reservoir, Lake Walcott, C J Strike Reservoir, Brownlee Reservoir, Oxbow Reservoir, Hells Canyon Reservoir, Lower Granite Lake, Lake Bryan, Lake Herbert G. West, Lake Sacajawea, Lake Wallula, Lake Umatilla, Lake Celilo, Lake Bonneville |
 | 12  | Issaquah, WA, 33 m                                          | Issaquah Creek 0.4, Lake Sammamish 5.7, Sammamish River 18.5, Lake Washington 39.8, Lake Union 58.0, Lake Washington Ship Canal 62.9                     | Puget Sound, through the Ballard Locks into Shilshole Bay  | 69 km       | Sammamish River 21.3 km vs 13.7 mi (22.0 km): -3%. Lake Sammamish crossed in 12.8 km; it's 7.3 mi (11.7 km) long. All Wikipedia                                                                                                                                                                                                                                                                                                                               | Lake Sammamish, Lake Washington, Lake Union                                                                                                                                                                                                                                                                                 |
 | 13  | Palm Springs, CA, 146 m                                     | Tahquitz Creek 2.1, Palm Canyon Wash 7.1, Whitewater River 9.4                                                                                           | Salton Sea (closed basin)                                  | 67 km       | Whitewater 57.6 km of its 53.9 mi (86.7 km), Wikipedia; the drop joins it partway down                                                                                                                                                                                                                                                                                                                                                                        | none                                                                                                                                                                                                                                                                                                                        |
 | 14  | Boone, NC, 980 m                                            | Boone Creek 0.7, Winkler Creek 2.4, South Fork New River 4.0, New River 146, Kanawha River 562, Ohio River 718, Mississippi River 1,858                  | Gulf of Mexico, below the Head of Passes                   | 3,420 km    | South Fork and New River 558 km vs about 360 mi (580 km), Wikipedia's lead: -3.8%. Kanawha 155 km vs 97 mi (156 km): -0.4%. Ohio 1,140 km vs 981 mi less the Kanawha's mile 265.7 (ORSANCO) = 715.3 mi (1,151 km): -0.9%. Mississippi 1,562 km vs 953.8 mi plus the passes: +0.1%                                                                                                                                                                             | Claytor Lake, Bluestone Lake                                                                                                                                                                                                                                                                                                |
 | 15  | Box Canyon, Mount Rainier, WA, 918 m                        | Muddy Fork Cowlitz River 0.1, Cowlitz River 13.6, Columbia River 216                                                                                     | Pacific Ocean, at the Columbia's mouth                     | 321 km      | Cowlitz: Mayfield Dam to the mouth 53.3 mi vs river mile 52.0, Mossyrock Dam 64.7 mi vs river mile 65.5 (Tacoma Power's FERC filings): +2.5% and -1.2%. Columbia below the Cowlitz 105 km vs river mile 68 (109 km, USACE Portland District): -3.8%. NPS: only the Muddy Fork and the Ohanapecosh leave the park for the Cowlitz                                                                                                                              | Lake Scanewa, Riffe Lake, Mayfield Lake                                                                                                                                                                                                                                                                                     |
-| 16  | Echo Summit, west side, CA, 2,454 m                         | Lake Audrian 1.0, South Fork American River 2.2, Folsom Lake 120, American River 138.5, Lake Natoma 141, Sacramento River 186                            | San Francisco Bay, in Suisun Bay where the Sacramento ends | 278 km      | South Fork 118 km to Folsom Lake's full shore, 136 km to the dam, vs 87 mi (140 km) "before emptying into Folsom Lake": the lake's South Fork arm is 18 km long, so the published figure falls between the two. American River from Folsom Lake to the Sacramento 47.5 km vs 30.6 mi (49.2 km): -3.5%. Sacramento 92 km vs river mile 60.1 at the American (USACE Sacramento District): -4.9%. Wikipedia's infobox gives the Sacramento's mouth as Suisun Bay | Lake Audrian, Slab Creek Reservoir, Folsom Lake, Lake Natoma                                                                                                                                                                                                                                                                |
+| 16  | Echo Summit, west side, CA, 2,234 m                         | Lake Audrian 0.7, South Fork American River 1.9, Folsom Lake 120, American River 138.1, Lake Natoma 141, Sacramento River 186                            | San Francisco Bay, in Suisun Bay where the Sacramento ends | 278 km      | South Fork 118 km to Folsom Lake's full shore, 136 km to the dam, vs 87 mi (140 km) "before emptying into Folsom Lake": the lake's South Fork arm is 18 km long, so the published figure falls between the two. American River from Folsom Lake to the Sacramento 47.5 km vs 30.6 mi (49.2 km): -3.5%. Sacramento 92 km vs river mile 60.1 at the American (USACE Sacramento District): -4.9%. Wikipedia's infobox gives the Sacramento's mouth as Suisun Bay | Lake Audrian, Slab Creek Reservoir, Folsom Lake, Lake Natoma                                                                                                                                                                                                                                                                |
 
 Closed basins, and the sources that call each one endorheic: Great Salt Lake, Wikipedia ("Type:
 Endorheic lake") and the Wyoming basin plan ("an internal drainage basin without an outlet to an

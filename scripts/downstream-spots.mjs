@@ -198,6 +198,8 @@ export async function gnisFile(ids, classes) {
       county: f[5],
       lat: Number(f[15]),
       lon: Number(f[16]),
+      // A stream's source, where GNIS has one.
+      ...(f[19] ? { slat: Number(f[19]), slon: Number(f[20]) } : {}),
     });
   }
   return out;

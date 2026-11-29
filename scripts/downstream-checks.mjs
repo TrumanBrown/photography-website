@@ -66,6 +66,91 @@ export function offset(p, deg, dist) {
   ];
 }
 
+/**
+ * The ways down from a pass. `h` is a square grid of heights in metres, rows
+ * from south to north and columns from west to east, `step` km apart, with
+ * the pass's GNIS point in the middle. Each side the ground falls away to
+ * (lower than the middle at half of `dist` out) gets the steepest path down
+ * from the middle into it, cell by cell to the lowest neighbour, until it's
+ * `dist` km out or reaches a hollow. Returns each path's end as grid offsets
+ * from the middle, its height, how far it fell and its bearing.
+ */
+export function descents(h, step, dist = 0.6) {
+  const n = h.length;
+  const c = (n - 1) / 2;
+  const at = (i, j) => (Number.isFinite(h[i]?.[j]) ? h[i][j] : Infinity);
+  const top = at(c, c);
+  const deg = (i, j) => (Math.atan2(j - c, i - c) / rad + 360) % 360;
+  const off = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+  const ringR = Math.max(1, Math.round(dist / 2 / step));
+  const ring = Array.from({ length: 16 }, (_, k) => {
+    const d = k * 22.5;
+    return {
+      d,
+      h: at(
+        Math.round(c + ringR * Math.cos(d * rad)),
+        Math.round(c + ringR * Math.sin(d * rad)),
+      ),
+    };
+  });
+  const down = ring.map((r) => r.h < top - 3);
+  if (down.every(Boolean) || !down.some(Boolean)) return [];
+  // Runs of falling directions round the circle, each a side.
+  const start = down.findIndex((d, k) => !d && down[(k + 1) % 16]);
+  const lobes = [];
+  for (let k = 1; k <= 16; k++) {
+    const r = ring[(start + k) % 16];
+    if (down[(start + k) % 16]) {
+      if (!down[(start + k - 1) % 16]) lobes.push([]);
+      lobes.at(-1).push(r);
+    }
+  }
+  const reach = dist / step;
+  return lobes.map((lobe) => {
+    const axis = lobe.reduce((a, b) => (b.h < a.h ? b : a)).d;
+    // Out along the side's lowest direction until the ground is below the
+    // pass (its GNIS point can sit a little off the saddle), then down.
+    let [i, j] = [c, c];
+    for (let r = 1; r <= ringR; r++) {
+      [i, j] = [
+        Math.round(c + r * Math.cos(axis * rad)),
+        Math.round(c + r * Math.sin(axis * rad)),
+      ];
+      if (at(i, j) < top) break;
+    }
+    for (;;) {
+      if (Math.hypot(i - c, j - c) >= reach) break;
+      let best = null;
+      for (const [di, dj] of [
+        [1, 0],
+        [1, 1],
+        [0, 1],
+        [-1, 1],
+        [-1, 0],
+        [-1, -1],
+        [0, -1],
+        [1, -1],
+      ]) {
+        const [a, b] = [i + di, j + dj];
+        if (a < 0 || b < 0 || a >= n || b >= n) continue;
+        if (!(at(a, b) < at(i, j))) continue;
+        if (off(deg(a, b), axis) > 90) continue;
+        if (!best || at(a, b) < at(...best)) best = [a, b];
+      }
+      if (!best) break;
+      [i, j] = best;
+    }
+    return {
+      di: i - c,
+      dj: j - c,
+      km: Math.hypot(i - c, j - c) * step,
+      height: at(i, j),
+      fall: top - at(i, j),
+      bearing: deg(i, j),
+    };
+  });
+}
+
 /* ------------------------------------------------------------ polygons */
 
 /** Even-odd point in polygon over every ring of a (Multi)Polygon. */
@@ -370,6 +455,17 @@ export function gaugeCheck(
     // NHDPlus runs a river's name through its reservoirs, so a lake's gauge
     // on a stretch the card calls the river only confirms, never contradicts.
     if (/\b(LAKE|RESERVOIR|POND)\b/.test(gw)) continue;
+    // And the river's own gauge in its reservoir (or just below the dam)
+    // confirms the river the card has on either side of the lake.
+    const i = S.indexOf(here);
+    if (
+      here &&
+      /\b(LAKE|RESERVOIR|POND)\b/.test(here.n) &&
+      [S[i - 1], S[i + 1]].some((s) => s && same.includes(s))
+    ) {
+      same.find((s) => s === S[i - 1] || s === S[i + 1]).seen.push(g);
+      continue;
+    }
     problems.push(
       `gauge ${g.id} "${g.name}" at ${g.at.toFixed(1)} km names ${same[0].name}, but the card has ${here?.name ?? "nothing"} there`,
     );
