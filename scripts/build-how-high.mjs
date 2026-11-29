@@ -69,7 +69,9 @@
  * The land drawn on the answer is a straight line through the spot towards
  * its named high point, out past the high point, heights from the same tiles.
  */
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -181,9 +183,67 @@ export const ATTRIBUTION = [
 const V1 = "https://api.inaturalist.org/v1/";
 const V2 = "https://api.inaturalist.org/v2/";
 
+/* ----------------------------------------------- local iNaturalist copy */
+
+/**
+ * `--local`: read the records from iNaturalist's open-data copy instead of
+ * its API (scripts-local/hh-local/ writes these files from the DuckDB
+ * copy in ~/.cache/puzzles/inat-open): every research-grade animal record
+ * within 2 km of each queued spot (here.json: counts by month and species,
+ * near/<spot>.json: the busiest month's points), and a random 200 of each
+ * species' records worldwide accurate to 1 km (cells/<taxon>.json). The copy
+ * holds only records with an openly licensed photo, so its counts are lower
+ * bounds: "at least two records" still holds. Names and lead photos come
+ * from the API, thirty taxa a request (names.json).
+ */
+const LOCAL = process.argv.includes("--local");
+const LDIR = join(CACHE, "local");
+const readJson = (f, d) =>
+  existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : d;
+const HERE = LOCAL ? readJson(join(LDIR, "here.json"), {}) : {};
+const NAMES = LOCAL ? readJson(join(LDIR, "names.json"), {}) : {};
+
+async function namesFor(ids) {
+  const todo = ids.filter((id) => !NAMES[id]);
+  for (let i = 0; i < todo.length; i += 30) {
+    const batch = todo.slice(i, i + 30);
+    const j = await api(`${V1}taxa/${batch.join(",")}?per_page=30`);
+    for (const t of j.results)
+      NAMES[t.id] = {
+        common: t.preferred_common_name || null,
+        sci: t.name,
+        rank: t.rank,
+        group: t.iconic_taxon_name,
+        lead: t.default_photo
+          ? {
+              id: t.default_photo.id,
+              license_code: t.default_photo.license_code,
+              url: t.default_photo.url,
+              attribution: t.default_photo.attribution,
+            }
+          : null,
+        wiki: t.wikipedia_url || null,
+      };
+    for (const id of batch) NAMES[id] ??= { missing: true };
+    writeFileSync(join(LDIR, "names.json"), JSON.stringify(NAMES));
+  }
+}
+
+function localHere(spot) {
+  const h = HERE[spot.id];
+  if (!h) throw new Error("no records within 2 km in the local copy");
+  return h;
+}
+
 /* --------------------------------------------------------- iNaturalist */
 
 async function busiestMonth(spot) {
+  if (LOCAL) {
+    const m = localHere(spot).months;
+    let best = 1;
+    for (let i = 2; i <= 12; i++) if (m[i] > m[best]) best = i;
+    return best;
+  }
   const j = await api(
     V1 +
       "observations/histogram?" +
@@ -202,6 +262,30 @@ async function busiestMonth(spot) {
 }
 
 async function speciesHere(spot, month) {
+  if (LOCAL) {
+    const counts = Object.entries(localHere(spot).species[month] ?? {})
+      .map(([id, n]) => ({ id: Number(id), count: n }))
+      .filter((r) => r.count >= 2 && !SKIP_TAXA.has(r.id))
+      .sort((a, b) => b.count - a.count || a.id - b.id)
+      .slice(0, 80);
+    await namesFor(counts.slice(0, 30).map((r) => r.id));
+    return counts
+      .filter((r) => NAMES[r.id] && !NAMES[r.id].missing)
+      .filter((r) => NAMES[r.id].rank === "species")
+      .filter((r) => !SKIP_NAME.test(NAMES[r.id].common || ""))
+      .map((r) => {
+        const t = NAMES[r.id];
+        return {
+          id: r.id,
+          count: r.count,
+          sci: t.sci,
+          common: t.common || t.sci,
+          group: t.group,
+          lead: t.lead,
+          wiki: t.wiki,
+        };
+      });
+  }
   const j = await api(
     V1 +
       "observations/species_counts?" +
@@ -243,6 +327,29 @@ async function speciesHere(spot, month) {
  * species costs iNaturalist.
  */
 async function cells(taxonId) {
+  if (LOCAL) {
+    const f = join(LDIR, "cells", `${taxonId}.json`);
+    if (!existsSync(f)) {
+      writeFileSync(join(LDIR, "one.json"), JSON.stringify([taxonId]));
+      execFileSync(
+        "flock",
+        [
+          join(homedir(), ".cache/puzzles/inat-open/.lock"),
+          "python3",
+          join(LDIR, "sample.py"),
+          join(LDIR, "one.json"),
+        ],
+        {
+          cwd: LDIR,
+          env: {
+            ...process.env,
+            PYTHONPATH: join(homedir(), ".cache/puzzles/pylib"),
+          },
+        },
+      );
+    }
+    return JSON.parse(readFileSync(f, "utf8")).pts;
+  }
   const seen = new Map();
   for (const page of [1]) {
     const j = await api(
@@ -274,6 +381,9 @@ async function cells(taxonId) {
 
 /** Whether a species' records are on disk already, so measuring it is free. */
 function hasCells(taxonId) {
+  // Measuring from the local copy is free, but each new species is one
+  // more photo to look at by eye, so --local keeps the limit.
+  if (LOCAL) return false;
   return cached(
     V2 +
       "observations?" +
@@ -308,23 +418,35 @@ async function band(taxonId, pts) {
 
 /** Heights of the six's own records round the spot that month. */
 async function localHeights(spot, month, ids) {
-  const j = await api(
-    V2 +
-      "observations?" +
-      qs({
-        lat: spot.lat,
-        lng: spot.lon,
-        radius: RADIUS_KM,
-        month,
-        quality_grade: "research",
-        taxon_id: ids.join(","),
-        geoprivacy: "open",
-        taxon_geoprivacy: "open",
-        per_page: 200,
-        fields: "id,location",
-      }),
-  );
-  const pts = j.results
+  let pts;
+  if (LOCAL) {
+    const f = join(LDIR, "near", `${spot.id}.json`);
+    const near = readJson(f, null);
+    if (!near?.[month]) throw new Error(`no local points for month ${month}`);
+    const want = new Set(ids);
+    pts = near[month]
+      .filter(([id]) => want.has(id))
+      .map(([, lat, lon]) => ({ lat, lon }));
+  }
+  const j = LOCAL
+    ? null
+    : await api(
+        V2 +
+          "observations?" +
+          qs({
+            lat: spot.lat,
+            lng: spot.lon,
+            radius: RADIUS_KM,
+            month,
+            quality_grade: "research",
+            taxon_id: ids.join(","),
+            geoprivacy: "open",
+            taxon_geoprivacy: "open",
+            per_page: 200,
+            fields: "id,location",
+          }),
+      );
+  pts ??= j.results
     .filter((r) => r.location)
     .map((r) => {
       const [lat, lon] = r.location.split(",").map(Number);
@@ -348,6 +470,20 @@ const usable = (p) =>
  * research-grade records' first photos. CC0, CC BY or CC BY-SA only.
  */
 async function photoFor(taxonId) {
+  if (LOCAL) {
+    // Biggest openly licensed first photos of research-grade records, from
+    // the open-data copy's photos table (scripts-local/hh-local-photos.py).
+    const list = readJson(join(LDIR, "photos.json"), {})[taxonId] ?? [];
+    const photo = list
+      .map((p) => ({
+        id: p.id,
+        license_code: p.license.toLowerCase(),
+        url: `https://inaturalist-open-data.s3.amazonaws.com/photos/${p.id}/medium.${p.ext}`,
+        attribution: `(c) ${p.by}, some rights reserved (${p.license.replace("-", " ")})`,
+      }))
+      .find(usable);
+    return { photo: photo ?? null, wiki: NAMES[taxonId]?.wiki ?? null };
+  }
   const j = await api(V1 + "taxa/" + taxonId);
   const t = j.results[0];
   let photo = (t.taxon_photos || []).map((tp) => tp.photo).find(usable);
@@ -597,7 +733,8 @@ async function candidates(spot, month, max = spot.launch ? 24 : 14) {
       );
       continue;
     }
-    if (!spot.launch && fresh >= NEW_PER_SPOT && !hasCells(s.id)) continue;
+    if (!spot.launch && fresh >= (LOCAL ? 6 : NEW_PER_SPOT) && !hasCells(s.id))
+      continue;
     fresh++;
     const pts = await cells(s.id);
     jobs.push(
