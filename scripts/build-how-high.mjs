@@ -730,7 +730,18 @@ function namesPlace(name, words) {
 /** The species table both sets share: one band and one photo per species. */
 const table = new Map();
 
-async function candidates(spot, month, max = spot.launch ? 24 : 14) {
+/**
+ * Above about 8,000 ft the most recorded animals are often lowland
+ * generalists, and the alpine ones whose bands sit near the spot come
+ * further down the list, so a high spot looks as deep as the launch set did
+ * (24) and may measure ten new species. Measuring is free from the local
+ * copy; each new species is one more photo to look at.
+ */
+const DEEP_M = 2500;
+
+async function candidates(spot, month, deep = false) {
+  const max = spot.launch || deep ? 24 : 14;
+  const fresh0 = deep ? 10 : LOCAL ? 6 : NEW_PER_SPOT;
   const here = await speciesHere(spot, month);
   // Too few to deal six from: no need to measure any of them.
   if (here.length < 6) throw new Error(`only ${here.length} animals there`);
@@ -756,8 +767,7 @@ async function candidates(spot, month, max = spot.launch ? 24 : 14) {
       );
       continue;
     }
-    if (!spot.launch && fresh >= (LOCAL ? 6 : NEW_PER_SPOT) && !hasCells(s.id))
-      continue;
+    if (!spot.launch && fresh >= fresh0 && !hasCells(s.id)) continue;
     fresh++;
     const pts = await cells(s.id);
     jobs.push(
@@ -907,7 +917,7 @@ async function buildRound(spot, built) {
   let six;
   if (keep) six = keep.six.map((s) => ({ ...s, ...table.get(s.id) }));
   else {
-    const cs = await candidates(spot, month);
+    const cs = await candidates(spot, month, LOCAL && pub.m >= DEEP_M);
     let chosen;
     if (spot.picks) {
       chosen = spot.picks.map((id) => {

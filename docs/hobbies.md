@@ -1275,23 +1275,36 @@ miles either side. Lake Chungará and Volcano (Kīlauea) were tried and dropped
 for too few animals, and Cades Cove because every band sat a few hundred
 metres under the cove.
 
-Growing to 120 daily and 400 More (2026-11-28) stopped short: the finder
-queued 1,271 spots, the free checks turned down 186 of them, and the builder
-had made six More spots (Melbourne, Cairns, Canberra, Mexico City, Graz and
-Mount Dandenong) when iNaturalist's daily cap for the address closed its
-observation searches to all three builders. More spots stays hidden until its
-pool holds 400 (`moreReady` in the daily JSON, written by the builder; the
-facts line and How to play follow it). To finish, after the cap resets
-(UTC midnight) and with no other builder on the address:
+Growing to 120 daily and 400 More: on 2026-11-28 iNaturalist's daily cap
+stopped the API build at six More spots. On 2026-11-29 the builder moved to
+the local open-data copy (above) and made 565 More spots in about 25
+minutes, but only the rounds whose six photos all passed a look by eye can
+ship, and the test wants more than 8% of every set of 50 or more above
+10,000 ft, so "always guess low" can't win. High spots were the short side,
+so the finder looked where people record wildlife up high: every Wikidata
+place above 3,040 m was scanned in the local copy at once, the busy towns,
+passes, lakes and huts (Titicaca's shore, Conococha, Tengboche, El Tatio,
+Colorado's passes) were given a high point and built, and a high spot that
+the copy shows with fewer than six animals asks the API once. Above 2,500 m
+the builder looks 24 animals deep and may measure ten new ones, since the
+alpine animals whose bands sit near the spot come lower in the counts than
+lowland generalists. Summits mostly fail: the tiles round off a sharp top by
+more than 50 m, and the animals recorded near one live lower down.
+
+The daily set then took 105 of the checked rounds after the launch fortnight
+(`scripts-local/hh-daily.mjs`: well-known places first, spread over heights
+and the world, about half in the US, none within 60 km of another daily
+spot), 120 in all, 11 of them above 10,000 ft. More spots holds as many of
+the rest as its high rounds allow (112 with 9 high on 2026-11-29) and stays
+hidden until it reaches 400 (`moreReady`, written by the builder). To grow
+it:
 
 ```bash
-INAT_GAP_MS=1100 npm run build:how-high -- --set=more
+npm run build:how-high -- --local --set=more
 ```
 
-then check the new photos (below), move the daily picks to the end of `daily`
-in `scripts/how-high-spots.json` (well-known places, spread over heights and
-the world, about half in the US, none within 60 km of another daily spot), and
-build again. A run picks up where the last stopped.
+then check the new photos (below) and keep the rounds whose photos passed,
+no more than the high ones allow. A run picks up where the last stopped.
 
 **Photos.** Every photo the sets use is in `checked` in
 [how-high-photos.json](../src/lib/hobbies/how-high-photos.json), and
