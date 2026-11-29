@@ -434,6 +434,11 @@
       "name": "Violet Sabrewing",
       "fact": "The largest hummingbird in Mexico and Central America, it chases other hummingbirds off sugar-water feeders."
     },
+    "6141": {
+      "name": "Broad-billed Hummingbird",
+      "fact": "Both sexes have a broad red bill, and the bright green male also wears a blue throat patch.",
+      "wiki": "https://en.wikipedia.org/wiki/Cynanthus_latirostris"
+    },
     "6316": {
       "name": "Costa's Hummingbird",
       "fact": "The male's purple throat feathers flare back behind his head, and he angles his courtship dives to the sun to show them off.",
@@ -447,6 +452,11 @@
       "name": "Broad-tailed Hummingbird",
       "fact": "Air rushing through two of a male's flight feathers makes a buzzing trill, and in one experiment males without it lost territories more easily.",
       "wiki": "https://en.wikipedia.org/wiki/Broad-tailed_hummingbird"
+    },
+    "6893": {
+      "name": "Black-bellied Whistling-Duck",
+      "fact": "One of only two whistling ducks native to North America, it is sometimes called the Mexican squealer in the southern US.",
+      "wiki": "https://en.wikipedia.org/wiki/Dendrocygna_autumnalis"
     },
     "6915": {
       "name": "Trumpeter Swan",
@@ -564,6 +574,11 @@
       "name": "Grey-headed Bushshrike",
       "fact": "Nicknamed the ghostbird, it's a big bushshrike with a massive bill and a mournful hooting call, usually found in denser savannah vegetation."
     },
+    "8268": {
+      "name": "Fork-tailed Drongo",
+      "fact": "All black with red-brown eyes and a forked tail, it eats mostly insects such as butterflies, termites and grasshoppers.",
+      "wiki": "https://en.wikipedia.org/wiki/Fork-tailed_drongo"
+    },
     "8335": {
       "name": "Canada Jay",
       "fact": "Each summer it glues thousands of bits of food into bark and lichen with sticky saliva, then finds them by memory, sometimes months later.",
@@ -588,6 +603,11 @@
       "name": "Yucatan Jay",
       "fact": "Juveniles have white heads and bodies that soon molt to black, but their yellow bills take into the second year to turn fully black.",
       "wiki": "https://en.wikipedia.org/wiki/Yucatan_jay"
+    },
+    "8481": {
+      "name": "Azure Jay",
+      "fact": "Known in Brazil as the gralha-azul, this near-threatened jay lives in Brazil and Argentina and possibly Paraguay and Uruguay.",
+      "wiki": "https://en.wikipedia.org/wiki/Cyanocorax_caeruleus"
     },
     "8484": {
       "name": "Plush-crested Jay",
@@ -717,6 +737,11 @@
       "name": "Brewer's Blackbird",
       "fact": "Often seen in parking lots, it's also been spotted following vehicles plowing fields to eat the churned-up insects."
     },
+    "10371": {
+      "name": "Shiny Cowbird",
+      "fact": "Since 1900 it has spread north from South America through the Caribbean, and it now breeds in southern Florida.",
+      "wiki": "https://en.wikipedia.org/wiki/Molothrus_bonariensis"
+    },
     "10568": {
       "name": "Black-throated Shrike-Tanager",
       "fact": "Pairs almost always join mixed-species flocks, often acting as sentinels and snatching prey the flock stirs up in fast, acrobatic chases.",
@@ -827,6 +852,16 @@
       "name": "White Wagtail",
       "fact": "The national bird of Latvia, it's adapted to towns by foraging for insects on paved areas like car parks."
     },
+    "13701": {
+      "name": "African Pied Wagtail",
+      "fact": "This black and white wagtail is about 8 inches long and has a white eyebrow and a white patch on the folded wing.",
+      "wiki": "https://en.wikipedia.org/wiki/Motacilla_aguimp"
+    },
+    "13711": {
+      "name": "Tree Pipit",
+      "fact": "It breeds across Europe to the East Siberian Mountains, nests on the ground and winters in Africa and southern Asia.",
+      "wiki": "https://en.wikipedia.org/wiki/Anthus_trivialis"
+    },
     "13738": {
       "name": "Berthelot's Pipit",
       "fact": "Compared with a meadow pipit, it looks shorter-tailed and bigger-headed, and its 'schrip' call sounds like a yellow wagtail's.",
@@ -911,6 +946,11 @@
     "14941": {
       "name": "Meves's Starling",
       "fact": "It can look plain black in dull light, and its longer, strongly graduated tail sets it apart from Burchell's starling."
+    },
+    "14946": {
+      "name": "Micronesian Starling",
+      "fact": "Bold around people, it follows them to seabird colonies and takes the eggs once the seabirds are scared off.",
+      "wiki": "https://en.wikipedia.org/wiki/Aplonis_opaca"
     },
     "14965": {
       "name": "Asian Glossy Starling",
@@ -1043,6 +1083,11 @@
     "19214": {
       "name": "Plain Parakeet",
       "fact": "Found only in Brazil, it's almost all green, and many in São Paulo state carry a blue color mutation."
+    },
+    "19838": {
+      "name": "Tamaulipas Pygmy-Owl",
+      "fact": "One of the world's smallest owls at about 5 inches long, it still outweighs the elf owl at just under 2 ounces.",
+      "wiki": "https://en.wikipedia.org/wiki/Glaucidium_sanchezi"
     },
     "19975": {
       "name": "Burrowing Owl",
@@ -1238,6 +1283,12 @@
       "name": "Green Crested Lizard",
       "fact": "This bright green lizard turns darker brown when threatened, and its very long, thin tail makes up three quarters of its length."
     },
+    "31307": {
+      "name": "Scale-bellied Tree Lizard",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family and the countries it lives in.",
+      "wiki": "https://en.wikipedia.org/wiki/Acanthosaura_lepidogaster"
+    },
     "31648": {
       "name": "Blue-eyed Anglehead Lizard",
       "fact": "Only males have the blue eyes in its name, while females have brown ones."
@@ -1249,6 +1300,11 @@
     "32837": {
       "name": "Johnston's Chameleon",
       "fact": "Only adult males grow three ringed horns, and they're fiercely territorial, fighting other males with horns and bites."
+    },
+    "32977": {
+      "name": "West Usambara two-horned chamaeleon",
+      "fact": "Found only in the West Usambara Mountains at about 3,900 to 8,200 feet, it was confused with Fischer's chameleon until 2008.",
+      "wiki": "https://en.wikipedia.org/wiki/Kinyongia_multituberculata"
     },
     "33004": {
       "name": "Panther Chameleon",
@@ -1416,6 +1472,11 @@
       "name": "Black-faced Smooth-throated Lizard",
       "fact": "",
       "why": "Its Wikipedia article says only that it's a lizard found in Argentina, and the Liolaemus article covers just the whole group's range, size and diet."
+    },
+    "39449": {
+      "name": "Komodo Dragon",
+      "fact": "The largest living lizard, males can reach 10 feet and 330 pounds, and the biggest population lives in Komodo National Park.",
+      "wiki": "https://en.wikipedia.org/wiki/Varanus_komodoensis"
     },
     "39469": {
       "name": "Lace Monitor",
@@ -1750,6 +1811,11 @@
       "fact": "It eats topsoil from termite mounds, which is high in calcium and magnesium, to keep its diet balanced.",
       "wiki": "https://en.wikipedia.org/wiki/Maroon_leaf_monkey"
     },
+    "43525": {
+      "name": "Angola Colobus",
+      "fact": "Its tail can be black or white but always ends in a white tip, and mountain animals grow longer, thicker fur.",
+      "wiki": "https://en.wikipedia.org/wiki/Colobus_angolensis"
+    },
     "43613": {
       "name": "Common Brown Lemur",
       "fact": "Mostly active by day, it may carry on into the night, especially under a full moon or in the dry season."
@@ -1798,6 +1864,11 @@
       "name": "Eastern Gray Squirrel",
       "fact": "If it feels watched, it fakes burying its food, keeping the morsel in its mouth while covering up an empty hole.",
       "wiki": "https://en.wikipedia.org/wiki/Eastern_gray_squirrel"
+    },
+    "46020": {
+      "name": "Eastern Fox Squirrel",
+      "fact": "The largest tree squirrel native to North America, it measures 20 to 30 inches long and weighs up to 2.5 pounds.",
+      "wiki": "https://en.wikipedia.org/wiki/Sciurus_niger"
     },
     "46086": {
       "name": "Yellow-bellied Marmot",
@@ -1928,6 +1999,11 @@
     "51110": {
       "name": "Eastern Carpenter Bee",
       "fact": "Its sharp, wedge-shaped mouthparts slit the side of flower tubes so it can reach the nectar from outside."
+    },
+    "51172": {
+      "name": "Halgerda tessellata",
+      "fact": "This sea slug ranges from Kenya, Tanzania and Madagascar to southeastern Australia and the Mariana Islands.",
+      "wiki": "https://en.wikipedia.org/wiki/Halgerda_tessellata"
     },
     "51275": {
       "name": "Forest Bug",
@@ -2148,6 +2224,11 @@
       "name": "Red-spotted Admiral",
       "fact": "Southern populations lack the white wing band of northern ones and instead mimic the poisonous pipevine swallowtail, with lots of hybrids where they meet."
     },
+    "61152": {
+      "name": "Large Red Damselfly",
+      "fact": "Mature males have red eyes, and these damselflies keep to small ponds, lakes and dikes, avoiding fast-flowing water.",
+      "wiki": "https://en.wikipedia.org/wiki/Pyrrhosoma_nymphula"
+    },
     "61495": {
       "name": "Eastern Pondhawk",
       "fact": "Males start out bright green like the females, then shift to blue and finally a powdery bluish-gray over their adult lives."
@@ -2242,6 +2323,11 @@
     "65722": {
       "name": "Jeju Salamander",
       "fact": "Jeju isn't its only home: it also lives on Chindo Island and at the southern tip of the Korean Peninsula."
+    },
+    "65849": {
+      "name": "Gulf Coast Toad",
+      "fact": "It lives along the Gulf coast from Veracruz to Mississippi, on prairies, barrier beaches and in towns, and breeds even in roadside ditches.",
+      "wiki": "https://en.wikipedia.org/wiki/Incilius_nebulifer"
     },
     "65982": {
       "name": "North American Green Frog",
@@ -2357,6 +2443,11 @@
       "fact": "Named for the Serra do Itatiaia, it usually lives above the tree line, from about 6,100 to 9,200 feet up.",
       "wiki": "https://en.wikipedia.org/wiki/Itatiaia_spinetail"
     },
+    "72920": {
+      "name": "Black-headed Sibia",
+      "fact": "This sibia lives in subtropical and tropical moist mountain forests in China, Laos and Vietnam.",
+      "wiki": "https://en.wikipedia.org/wiki/Heterophasia_desgodinsi"
+    },
     "72936": {
       "name": "Blue Duck",
       "fact": "The male's high-pitched whistle gave it the Māori name whio, and it's pictured on the back of New Zealand's $10 note."
@@ -2417,6 +2508,11 @@
       "name": "Olive Baboon",
       "fact": "In Eritrea, olive baboons use water holes dug by elephants, while the elephants use baboons in the treetops as an early warning system.",
       "wiki": "https://en.wikipedia.org/wiki/Olive_baboon"
+    },
+    "75052": {
+      "name": "Javan Rusa",
+      "fact": "Rusa is simply the Malay word for deer, and this Indonesian native has been introduced to many places in the Southern Hemisphere.",
+      "wiki": "https://en.wikipedia.org/wiki/Rusa_timorensis"
     },
     "75256": {
       "name": "Biddy-biddy",
@@ -2752,6 +2848,11 @@
       "name": "Common Eastern Bumble Bee",
       "fact": "Hibernating queens can stay underwater for up to a week without drowning, which may help them survive floods before starting new colonies."
     },
+    "119084": {
+      "name": "themisto amberwing",
+      "fact": "Its see-through pale yellow wings, veined in black, span about 3 to 4 inches, and its caterpillars feed mainly on Brunfelsia plants.",
+      "wiki": "https://en.wikipedia.org/wiki/Methona_themisto"
+    },
     "119211": {
       "name": "Koppie Foam Grasshopper",
       "fact": "Its toxic foam comes from glands in the thorax, a mix of haemolymph and air from its spiracles."
@@ -2854,6 +2955,11 @@
       "fact": "Males are bright blue with white spots, and both sexes swim well on a pair of flattened, paddle-shaped back legs.",
       "wiki": "https://en.wikipedia.org/wiki/Portunus_pelagicus"
     },
+    "127746": {
+      "name": "Formica lemani",
+      "fact": "Adapted to cooler temperatures, this ant favors northern mountain conifer forests and was only told apart from Formica fusca in 1917.",
+      "wiki": "https://en.wikipedia.org/wiki/Formica_lemani"
+    },
     "130079": {
       "name": "Indian Milkweed Bug",
       "fact": "Its Latin name may come from the Panduri, an infantry unit of the Habsburg monarchy, though that was never confirmed."
@@ -2883,6 +2989,11 @@
       "name": "Banded Longhorn Beetle",
       "fact": "Larvae develop in the decaying wood of trees such as birch and sumac, and it lives in North America."
     },
+    "131985": {
+      "name": "16-spot Ladybird",
+      "fact": "Besides aphids, it eats rust fungi, powdery mildew, pollen, mites and thrips in the grass layer of dunes and dry meadows.",
+      "wiki": "https://en.wikipedia.org/wiki/Tytthaspis_sedecimpunctata"
+    },
     "132319": {
       "name": "Mottled Grasshopper",
       "fact": "Found from the British Isles east to Siberia and south to Morocco, it lives from sea level up to about 8,200 feet."
@@ -2890,6 +3001,11 @@
     "132892": {
       "name": "Egyptian Bird Grasshopper",
       "fact": "One of Europe's largest grasshoppers, it's easy to identify by its eyes, which have vertical black and white stripes."
+    },
+    "133788": {
+      "name": "Southern Carpenter Bee",
+      "fact": "It bores its nests in woody plants but, unlike its neighbor Xylocopa virginica, has not been found tunneling into building timbers.",
+      "wiki": "https://en.wikipedia.org/wiki/Xylocopa_micans"
     },
     "134125": {
       "name": "Swedish Cornel",
@@ -3017,6 +3133,11 @@
       "name": "Pale Grass Blue",
       "fact": "After the Fukushima Daiichi nuclear disaster, Japanese studies found more abnormalities in pale grass blues exposed to the radiation."
     },
+    "146509": {
+      "name": "White-lipped Island Pitviper",
+      "fact": "This venomous pit viper is often green or blue-green, though some populations include yellow ones.",
+      "wiki": "https://en.wikipedia.org/wiki/trimeresurus_albolabris_insularis"
+    },
     "147931": {
       "name": "Ocola Skipper",
       "fact": "Its caterpillars feed on rice and sugarcane, and strays turn up as far north as southern Ontario and New York."
@@ -3047,6 +3168,11 @@
     "154504": {
       "name": "Dasymutilla vestita",
       "fact": "In one test, only one of five hungry lizards attacked this red-and-black velvet ant, whose bright colors warn predators off."
+    },
+    "155047": {
+      "name": "Golden Sea Squirt",
+      "fact": "Also called the gold-mouth sea squirt, it shows a yellow or orange inside around the rims of its two siphons.",
+      "wiki": "https://en.wikipedia.org/wiki/Polycarpa_aurata"
     },
     "155403": {
       "name": "Judolia instabilis",
@@ -3101,6 +3227,11 @@
       "name": "Mountain Bumble Bee",
       "fact": "It nests underground in abandoned small-mammal burrows, and its colonies are small, often with fewer than 50 workers."
     },
+    "196599": {
+      "name": "Redbanded Shrimpgoby",
+      "fact": "",
+      "why": "It has no English Wikipedia article."
+    },
     "196626": {
       "name": "Ecuadorian Hermit Crab",
       "fact": "After nine hours with one food, it prefers foods that smell different for the next six, like a person bored with the same meal.",
@@ -3138,6 +3269,16 @@
       "fact": "Marabous living off garbage dumps will swallow virtually anything, and they've been seen eating shoes and pieces of metal.",
       "wiki": "https://en.wikipedia.org/wiki/Marabou_stork"
     },
+    "201149": {
+      "name": "Northern Fiscal",
+      "fact": "Its name comes from its black and white look, which reminded people of a taxman, or fiscal, in a suit and tie.",
+      "wiki": "https://en.wikipedia.org/wiki/Lanius_humeralis"
+    },
+    "201187": {
+      "name": "Scarlet-faced Liocichla",
+      "fact": "It is found in Myanmar, Thailand, Vietnam and southern China, and was only recently split from the red-faced liocichla.",
+      "wiki": "https://en.wikipedia.org/wiki/Liocichla_ripponi"
+    },
     "201282": {
       "name": "Eurasian Moorhen",
       "fact": "The 'moor' in its name is the old word for marsh, so don't expect to find it out on moorland."
@@ -3151,6 +3292,11 @@
       "name": "Daemel's Spiny Ant",
       "fact": "Like other Polyrhachis ants, it has no stinger and sprays formic acid instead, often while biting, which makes the acid more effective.",
       "wiki": "https://en.wikipedia.org/wiki/Polyrhachis"
+    },
+    "202158": {
+      "name": "Plain Earl",
+      "fact": "",
+      "why": "It has no English Wikipedia article."
     },
     "202263": {
       "name": "Asian Magpie Moth",
@@ -3195,9 +3341,19 @@
       "fact": "After eating, it often suns itself, which can ferment the fruit in its crop and leave the bird drunk.",
       "wiki": "https://en.wikipedia.org/wiki/Kererū"
     },
+    "204594": {
+      "name": "Electric Fileclam",
+      "fact": "Called the disco clam for tissues that flash like a disco ball, it is one of the only bivalves known to have light displays.",
+      "wiki": "https://en.wikipedia.org/wiki/Ctenoides_ales"
+    },
     "205176": {
       "name": "Green Grocer",
       "fact": "Nymphs spend years underground sipping sap from roots, then adults live about six weeks and males call at up to 120 decibels."
+    },
+    "207977": {
+      "name": "European Peacock Butterfly",
+      "fact": "Wintering in buildings or trees, it is often out early in spring, and a 2026 poll named it Britain's favorite butterfly.",
+      "wiki": "https://en.wikipedia.org/wiki/Aglais_io"
     },
     "208700": {
       "name": "American Bison",
@@ -3329,6 +3485,11 @@
       "name": "Ashy Gray Lady Beetle",
       "fact": "Usually gray or pale tan with small black spots, it also comes in a black form with two red spots on its wing covers."
     },
+    "318746": {
+      "name": "Tamaulipan Shortnose Skink",
+      "fact": "Found only in the mountains of northeastern Mexico, it is named for Lee Dice, who collected the first one in 1930.",
+      "wiki": "https://en.wikipedia.org/wiki/Plestiodon_dicei"
+    },
     "318758": {
       "name": "Argentine Black-and-white Tegu",
       "fact": "It's one of the few partly warm-blooded lizards, running up to 18 degrees Fahrenheit warmer than its surroundings at night in breeding season.",
@@ -3398,11 +3559,21 @@
       "name": "Asian Honey Bee",
       "fact": "In Vietnam, colonies have been found using animal dung and even human urine to defend their hives against hornet raids."
     },
+    "339586": {
+      "name": "Scaled Chachalaca",
+      "fact": "Found only in Brazil, this chachalaca is about 20 inches long and was long treated as part of other chachalaca species.",
+      "wiki": "https://en.wikipedia.org/wiki/Ortalis_squamata"
+    },
     "339816": {
       "name": "Yunnan Fulvetta",
       "fact": "",
       "wiki": "https://en.wikipedia.org/wiki/Yunnan_fulvetta",
       "why": "Its Wikipedia article gives only its range, its montane forest habitat and its three subspecies."
+    },
+    "339862": {
+      "name": "Blue-winged Laughingthrush",
+      "fact": "A secretive bird, it keeps to the dense undergrowth of evergreen mountain forests from the eastern Himalayas to Laos.",
+      "wiki": "https://en.wikipedia.org/wiki/Trochalopteron_squamatum"
     },
     "339867": {
       "name": "White-whiskered Laughingthrush",
@@ -3483,6 +3654,11 @@
       "fact": "",
       "why": "It has no English Wikipedia article, and the Physopelta article gives only its family, a species count and that they live in Asia and Oceania."
     },
+    "367546": {
+      "name": "Blue-throated Barbet",
+      "fact": "Its green plumage makes it hard to spot in fruiting trees, but its continual loud calls give it away.",
+      "wiki": "https://en.wikipedia.org/wiki/Psilopogon_asiaticus"
+    },
     "367573": {
       "name": "White-eyed Parakeet",
       "fact": "Its species name, leucophthalmus, means 'white eye' in Greek, but the eye itself is orange, ringed by bare white skin.",
@@ -3559,6 +3735,11 @@
       "fact": "It croaks as rain approaches, so people once used it as a living barometer.",
       "wiki": "https://en.wikipedia.org/wiki/European_tree_frog"
     },
+    "424663": {
+      "name": "Comical Blenny",
+      "fact": "Only about 2 inches long, this reef blenny feeds mainly on algae and is sold in the aquarium trade.",
+      "wiki": "https://en.wikipedia.org/wiki/Ecsenius_opsifrontalis"
+    },
     "424747": {
       "name": "Stripe-tailed Scorpion",
       "fact": "Brownish-tan stripes along its tail set it apart from the Arizona bark scorpion, and its venom isn't considered dangerous to people."
@@ -3630,6 +3811,11 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its family and that it lives in Southeast Asia."
     },
+    "466438": {
+      "name": "Golden Digger Wasp",
+      "fact": "Females paralyze grasshoppers and store several in an underground nest, where the larvae feed on the living prey.",
+      "wiki": "https://en.wikipedia.org/wiki/Sphex_funerarius"
+    },
     "467422": {
       "name": "Lophyra flexuosa",
       "fact": "Called the leopard tiger beetle, it can fly and ranges from France and Spain across North Africa to Israel and Syria."
@@ -3657,6 +3843,11 @@
       "fact": "",
       "why": "It has no English Wikipedia article, and the Copris article only says the genus has more than 250 tunnelling species found almost worldwide."
     },
+    "472074": {
+      "name": "Mariana Kingfisher",
+      "fact": "Found only in the Northern Mariana Islands, it lives in moist lowland forest and plantations.",
+      "wiki": "https://en.wikipedia.org/wiki/Mariana_kingfisher"
+    },
     "472078": {
       "name": "Collared Kingfisher",
       "fact": "Also called the mangrove kingfisher, it ranges from the Red Sea across southern Asia to Melanesia.",
@@ -3665,6 +3856,11 @@
     "472766": {
       "name": "Eurasian Kestrel",
       "fact": "An old name for it is windhover, from its habit of hovering in the air, and kestrels were once used to keep pigeons away."
+    },
+    "472829": {
+      "name": "Springtime Dung Beetle",
+      "fact": "Its larvae feed on the dung of animals such as sheep and red foxes, and it is most common in spring and early summer.",
+      "wiki": "https://en.wikipedia.org/wiki/Trypocopris_vernalis"
     },
     "473586": {
       "name": "Traulia ornata",
@@ -3890,6 +4086,11 @@
       "name": "Diervilla Clearwing",
       "fact": "Its caterpillars' only known host plant is northern bush honeysuckle, so this bumblebee mimic's range is limited by where the honeysuckle grows."
     },
+    "704040": {
+      "name": "Six-banded Sweat Bee",
+      "fact": "Its colonies can be solitary, communal or fully social, so varied that it was once suspected to be several hidden species.",
+      "wiki": "https://en.wikipedia.org/wiki/Halictus_sexcinctus"
+    },
     "740644": {
       "name": "Ezo Spring Cicada",
       "fact": "",
@@ -3909,6 +4110,11 @@
       "fact": "",
       "why": "It has no English Wikipedia article, and the genus article only lists its species."
     },
+    "779229": {
+      "name": "Indian Orange Albatross",
+      "fact": "Alfred Russel Wallace discovered this butterfly in 1867, and it ranges from northeast India east to Vietnam and Hainan.",
+      "wiki": "https://en.wikipedia.org/wiki/Appias_galba"
+    },
     "782146": {
       "name": "Nyctelia confusa",
       "fact": "",
@@ -3918,6 +4124,11 @@
       "name": "Eleodes pilosa",
       "fact": "Like other pinacate beetles, it's flightless and defends itself with quinone-type chemicals, which many of its relatives spray while standing on their heads.",
       "wiki": "https://en.wikipedia.org/wiki/Eleodes"
+    },
+    "791049": {
+      "name": "Metallic Emerald Cockroach",
+      "fact": "Unlike most cockroaches it is active by day and lives in trees, and only the adult males have wings.",
+      "wiki": "https://en.wikipedia.org/wiki/Pseudoglomeris_magnifica"
     },
     "791928": {
       "name": "scarlet pimpernel",
@@ -3971,6 +4182,11 @@
       "name": "Yellow-legged Pachyiulus",
       "fact": "",
       "why": "No Wikipedia article, and the Pachyiulus article is a list of species."
+    },
+    "891696": {
+      "name": "Eurasian Magpie",
+      "fact": "Despite the shared name and similar colors, it is not closely related to the Australian magpie.",
+      "wiki": "https://en.wikipedia.org/wiki/Eurasian_magpie"
     },
     "893613": {
       "name": "Pome Looper",
@@ -4197,6 +4413,11 @@
       "name": "Ornate Sunbird",
       "fact": "Using grass, moss, lichens and spider webs, the female builds a hanging nest up to 2 feet long with a hooded side entrance."
     },
+    "1505653": {
+      "name": "White-bellied Sea-Eagle",
+      "fact": "As in many raptors, the female is the bigger bird, reaching up to 35 inches long.",
+      "wiki": "https://en.wikipedia.org/wiki/Icthyophaga_leucogaster"
+    },
     "1505779": {
       "name": "Plumed Egret",
       "fact": "In breeding season it grows long, frilly white plumes on its breast and shoulders, and its bill turns red or orange."
@@ -4272,6 +4493,11 @@
     "1673443": {
       "name": "Desert Spiny Lizard",
       "fact": "A frequent tree climber, it favors cottonwoods, yuccas, Joshua trees and ironwood, and is often seen doing territorial push-ups."
+    },
+    "1679555": {
+      "name": "Nembrotha lorosae",
+      "fact": "",
+      "why": "It has no English Wikipedia article."
     },
     "1696537": {
       "name": "Wisent",

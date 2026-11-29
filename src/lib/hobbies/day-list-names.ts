@@ -68,21 +68,22 @@ const PLACE_WORDS = new Set(
     "Abyssinian Angolan Barbary Cape Congo Damara Egyptian Ethiopian Gaboon Kalahari Karoo " +
     "Karasburg Kenyan Maasai Madagascar Malagasy Mascarene Mozambique Mwanza Namaqua Namib " +
     "Namibian Natal Nile Nubian Okavango Rwenzori Ruwenzori Senegal Somali Taveta Ugandan " +
-    "Uganda Usambara Zanzibar Transvaal " +
+    "Uganda Usambara Zanzibar Transvaal Angola " +
     // Asia.
     "Andaman Bengal Bonin Bornean Borneo Burmese Ceylon Chinese Ezo Formosan Hainan " +
     "Hokkaido Japanese Java Javan Jeju Kashmir Korean Lanna Malabar Malayan Mongolian " +
     "Nepal Nilgiri Okinawa Philippine Ryukyu Sichuan Solor Sulawesi Sumatran Taiwan " +
-    "Taiwanese Terai Yunnan Indochinese " +
+    "Taiwanese Terai Yunnan Indochinese Komodo " +
     // Australia and the Pacific.
-    "Centralian Fijian Hawaiian Otway Palau Papuan Queensland Samoan Tasmanian Tongan " +
+    "Centralian Fijian Hawaiian Mariana Micronesian Otway Palau Papuan Queensland Samoan " +
+    "Tasmanian Tongan " +
     // North America.
     "Alaska Alaskan Aleutian Appalachian Arizona Bahama Banff Bering Bermuda California " +
     "Californian Canada Canadian Carolina Cascade Cascades Chihuahuan Colorado Columbia Huron " +
     "Columbian Cuban Dungeness Florida Gila Gulf Hispaniolan Hudsonian Idaho Jamaican " +
     "Labrador Louisiana Mexican Mojave Monterey Newfoundland Olympic Oregon Ozark Panamint " +
     "Salish Shenandoah Sinaloa Sonoran Texas Uinta Utah Virginia Washington Wyoming " +
-    "Yosemite Yucatan " +
+    "Tamaulipan Tamaulipas Yosemite Yucatan " +
     // Central and South America.
     "Argentine Argentinian Bolivian Brazilian Chilean Cocos Colombian Copan Ecuador Ecuadorian " +
     "Fuegian Galapagos Galápagos Guianan Itatiaia Magellanic Nicaraguan Panamanian Panamic " +

@@ -349,40 +349,10 @@
       "region": "Yunnan, China"
     },
     {
-      "id": 97491,
-      "month": 6,
-      "label": "Magnetic Island",
-      "region": "Queensland, Australia"
-    },
-    {
-      "id": 10296,
-      "month": 7,
-      "label": "Jersey",
-      "region": "Channel Islands"
-    },
-    {
-      "id": 95125,
-      "month": 8,
-      "label": "Cape Hatteras",
-      "region": "North Carolina, United States"
-    },
-    {
       "id": 131063,
       "month": 7,
       "label": "Komodo National Park",
       "region": "Indonesia"
-    },
-    {
-      "id": 13160,
-      "month": 11,
-      "label": "Dhofar",
-      "region": "Oman"
-    },
-    {
-      "id": 11554,
-      "month": 9,
-      "label": "Bohol",
-      "region": "Philippines"
     },
     {
       "id": 64327,
@@ -409,28 +379,10 @@
       "region": "Brandenburg, Germany"
     },
     {
-      "id": 7333,
-      "month": 4,
-      "label": "Norfolk Island",
-      "region": "South Pacific, Australia"
-    },
-    {
-      "id": 68675,
-      "month": 4,
-      "label": "Soberanía National Park",
-      "region": "Panama"
-    },
-    {
       "id": 138817,
       "month": 6,
       "label": "Cúc Phương National Park",
       "region": "Ninh Bình, Vietnam"
-    },
-    {
-      "id": 68959,
-      "month": 7,
-      "label": "Gorongosa National Park",
-      "region": "Mozambique"
     },
     {
       "id": 72668,
@@ -445,22 +397,10 @@
       "region": "Texas, United States"
     },
     {
-      "id": 68636,
-      "month": 1,
-      "label": "Tayrona",
-      "region": "Magdalena, Colombia"
-    },
-    {
       "id": 11244,
       "month": 9,
       "label": "Saipan",
       "region": "Northern Mariana Islands"
-    },
-    {
-      "id": 39032,
-      "month": 12,
-      "label": "Langkawi",
-      "region": "Kedah, Malaysia"
     },
     {
       "id": 95336,
@@ -475,22 +415,10 @@
       "region": "South Holland, Netherlands"
     },
     {
-      "id": 55127,
-      "month": 2,
-      "label": "Mapungubwe National Park",
-      "region": "Limpopo, South Africa"
-    },
-    {
       "id": 98226,
       "month": 3,
       "label": "Ciénaga de Zapata",
       "region": "Matanzas, Cuba"
-    },
-    {
-      "id": 7613,
-      "month": 4,
-      "label": "Hong Kong",
-      "region": "China"
     },
     {
       "id": 7316,
@@ -499,52 +427,16 @@
       "region": "Western Pacific"
     },
     {
-      "id": 183826,
-      "month": 2,
-      "label": "Socotra",
-      "region": "Yemen"
-    },
-    {
-      "id": 163216,
-      "month": 5,
-      "label": "Pembrokeshire Coast",
-      "region": "Wales, United Kingdom"
-    },
-    {
-      "id": 62831,
-      "month": 8,
-      "label": "Assateague Island",
-      "region": "Maryland, United States"
-    },
-    {
-      "id": 7690,
-      "month": 11,
-      "label": "Falkland Islands",
-      "region": "South Atlantic"
-    },
-    {
       "id": 197250,
       "month": 5,
       "label": "Dja Faunal Reserve",
       "region": "Cameroon"
     },
     {
-      "id": 131534,
-      "month": 2,
-      "label": "Keoladeo National Park",
-      "region": "Rajasthan, India"
-    },
-    {
       "id": 7375,
       "month": 11,
       "label": "Trinidad and Tobago",
       "region": "Caribbean"
-    },
-    {
-      "id": 119468,
-      "month": 1,
-      "label": "Merritt Island",
-      "region": "Florida, United States"
     },
     {
       "id": 199482,
@@ -559,12 +451,6 @@
       "region": "Tonga"
     },
     {
-      "id": 131078,
-      "month": 4,
-      "label": "Gunung Mulu National Park",
-      "region": "Sarawak, Malaysia"
-    },
-    {
       "id": 237458,
       "month": 2,
       "label": "Ndumo Game Reserve",
@@ -577,40 +463,16 @@
       "region": "Neuquén, Argentina"
     },
     {
-      "id": 222277,
-      "month": 7,
-      "label": "Île de Ré",
-      "region": "Nouvelle-Aquitaine, France"
-    },
-    {
-      "id": 112810,
-      "month": 7,
-      "label": "Rouge National Urban Park",
-      "region": "Ontario, Canada"
-    },
-    {
       "id": 49116,
       "month": 10,
       "label": "Shark Bay",
       "region": "Western Australia, Australia"
     },
     {
-      "id": 186936,
-      "month": 3,
-      "label": "Kanha National Park",
-      "region": "Madhya Pradesh, India"
-    },
-    {
       "id": 13136,
       "month": 10,
       "label": "Erongo",
       "region": "Namibia"
-    },
-    {
-      "id": 8359,
-      "month": 1,
-      "label": "Aruba",
-      "region": "Caribbean"
     },
     {
       "id": 211769,
@@ -631,46 +493,16 @@
       "region": "Cornwall, United Kingdom"
     },
     {
-      "id": 176612,
-      "month": 9,
-      "label": "Sanjay Gandhi National Park",
-      "region": "Maharashtra, India"
-    },
-    {
-      "id": 178002,
-      "month": 10,
-      "label": "The Flinders Ranges",
-      "region": "South Australia, Australia"
-    },
-    {
       "id": 165844,
       "month": 4,
       "label": "Krantzkloof Nature Reserve",
       "region": "KwaZulu-Natal, South Africa"
     },
     {
-      "id": 30808,
-      "month": 7,
-      "label": "Zakynthos",
-      "region": "Greece"
-    },
-    {
       "id": 55336,
       "month": 3,
       "label": "Sierra Gorda",
       "region": "Querétaro, Mexico"
-    },
-    {
-      "id": 69588,
-      "month": 2,
-      "label": "Satpura National Park",
-      "region": "Madhya Pradesh, India"
-    },
-    {
-      "id": 10305,
-      "month": 1,
-      "label": "Martinique",
-      "region": "Caribbean, France"
     },
     {
       "id": 142159,
@@ -691,30 +523,6 @@
       "region": "Mpumalanga, South Africa"
     },
     {
-      "id": 95223,
-      "month": 5,
-      "label": "Gulf Islands",
-      "region": "Florida, United States"
-    },
-    {
-      "id": 56721,
-      "month": 7,
-      "label": "Brecon Beacons National Park",
-      "region": "Wales, United Kingdom"
-    },
-    {
-      "id": 222739,
-      "month": 8,
-      "label": "Wuyishan",
-      "region": "Fujian, China"
-    },
-    {
-      "id": 8177,
-      "month": 3,
-      "label": "Guadeloupe",
-      "region": "Caribbean, France"
-    },
-    {
       "id": 24982,
       "month": 7,
       "label": "Ilhabela",
@@ -725,12 +533,6 @@
       "month": 10,
       "label": "Midway Atoll",
       "region": "North Pacific, United States"
-    },
-    {
-      "id": 124592,
-      "month": 2,
-      "label": "Karoo National Park",
-      "region": "Western Cape, South Africa"
     },
     {
       "id": 30472,
@@ -2029,6 +1831,204 @@
       "month": 12,
       "label": "Pilanesberg National Park",
       "region": "South Africa"
+    },
+    {
+      "id": 97491,
+      "month": 6,
+      "label": "Magnetic Island",
+      "region": "Queensland, Australia"
+    },
+    {
+      "id": 95125,
+      "month": 8,
+      "label": "Cape Hatteras",
+      "region": "North Carolina, United States"
+    },
+    {
+      "id": 10296,
+      "month": 7,
+      "label": "Jersey",
+      "region": "Channel Islands"
+    },
+    {
+      "id": 13160,
+      "month": 11,
+      "label": "Dhofar",
+      "region": "Oman"
+    },
+    {
+      "id": 11554,
+      "month": 9,
+      "label": "Bohol",
+      "region": "Philippines"
+    },
+    {
+      "id": 7333,
+      "month": 4,
+      "label": "Norfolk Island",
+      "region": "South Pacific, Australia"
+    },
+    {
+      "id": 68675,
+      "month": 4,
+      "label": "Soberanía National Park",
+      "region": "Panama"
+    },
+    {
+      "id": 68636,
+      "month": 1,
+      "label": "Tayrona",
+      "region": "Magdalena, Colombia"
+    },
+    {
+      "id": 39032,
+      "month": 12,
+      "label": "Langkawi",
+      "region": "Kedah, Malaysia"
+    },
+    {
+      "id": 55127,
+      "month": 2,
+      "label": "Mapungubwe National Park",
+      "region": "Limpopo, South Africa"
+    },
+    {
+      "id": 7613,
+      "month": 4,
+      "label": "Hong Kong",
+      "region": "China"
+    },
+    {
+      "id": 183826,
+      "month": 2,
+      "label": "Socotra",
+      "region": "Yemen"
+    },
+    {
+      "id": 163216,
+      "month": 5,
+      "label": "Pembrokeshire Coast",
+      "region": "Wales, United Kingdom"
+    },
+    {
+      "id": 62831,
+      "month": 8,
+      "label": "Assateague Island",
+      "region": "Maryland, United States"
+    },
+    {
+      "id": 7690,
+      "month": 11,
+      "label": "Falkland Islands",
+      "region": "South Atlantic"
+    },
+    {
+      "id": 131534,
+      "month": 2,
+      "label": "Keoladeo National Park",
+      "region": "Rajasthan, India"
+    },
+    {
+      "id": 119468,
+      "month": 1,
+      "label": "Merritt Island",
+      "region": "Florida, United States"
+    },
+    {
+      "id": 131078,
+      "month": 4,
+      "label": "Gunung Mulu National Park",
+      "region": "Sarawak, Malaysia"
+    },
+    {
+      "id": 222277,
+      "month": 7,
+      "label": "Île de Ré",
+      "region": "Nouvelle-Aquitaine, France"
+    },
+    {
+      "id": 112810,
+      "month": 7,
+      "label": "Rouge National Urban Park",
+      "region": "Ontario, Canada"
+    },
+    {
+      "id": 186936,
+      "month": 3,
+      "label": "Kanha National Park",
+      "region": "Madhya Pradesh, India"
+    },
+    {
+      "id": 8359,
+      "month": 1,
+      "label": "Aruba",
+      "region": "Caribbean"
+    },
+    {
+      "id": 176612,
+      "month": 9,
+      "label": "Sanjay Gandhi National Park",
+      "region": "Maharashtra, India"
+    },
+    {
+      "id": 178002,
+      "month": 10,
+      "label": "The Flinders Ranges",
+      "region": "South Australia, Australia"
+    },
+    {
+      "id": 30808,
+      "month": 7,
+      "label": "Zakynthos",
+      "region": "Greece"
+    },
+    {
+      "id": 69588,
+      "month": 2,
+      "label": "Satpura National Park",
+      "region": "Madhya Pradesh, India"
+    },
+    {
+      "id": 10305,
+      "month": 1,
+      "label": "Martinique",
+      "region": "Caribbean, France"
+    },
+    {
+      "id": 95223,
+      "month": 5,
+      "label": "Gulf Islands",
+      "region": "Florida, United States"
+    },
+    {
+      "id": 56721,
+      "month": 7,
+      "label": "Brecon Beacons National Park",
+      "region": "Wales, United Kingdom"
+    },
+    {
+      "id": 222739,
+      "month": 8,
+      "label": "Wuyishan",
+      "region": "Fujian, China"
+    },
+    {
+      "id": 8177,
+      "month": 3,
+      "label": "Guadeloupe",
+      "region": "Caribbean, France"
+    },
+    {
+      "id": 124592,
+      "month": 2,
+      "label": "Karoo National Park",
+      "region": "Western Cape, South Africa"
+    },
+    {
+      "id": 68959,
+      "month": 7,
+      "label": "Gorongosa National Park",
+      "region": "Mozambique"
     }
   ]
 }

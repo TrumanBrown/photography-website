@@ -100,6 +100,21 @@
       "name": "Palau Flycatcher",
       "label": "Found nowhere else",
       "source": "The Palau flycatcher (Myiagra erythrops) is a species of bird in the family Monarchidae. It is endemic to Palau."
+    },
+    "131063:39449": {
+      "name": "Komodo Dragon",
+      "label": "Found only on Komodo, Flores and nearby islands",
+      "source": "endemic to the Indonesian islands of Komodo, Rinca, Flores, Gili Dasami, and Gili Motang. The largest extant population lives within the Komodo National Park"
+    },
+    "64327:32977": {
+      "name": "West Usambara two-horned chamaeleon",
+      "label": "Found only in the West Usambara Mountains",
+      "source": "a species of chameleon endemic to the West Usambara Mountains of Tanzania."
+    },
+    "11244:472074": {
+      "name": "Mariana Kingfisher",
+      "label": "Found only in the Northern Mariana Islands",
+      "source": "It is endemic to the Northern Mariana Islands."
     }
   }
 }
