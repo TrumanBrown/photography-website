@@ -4,12 +4,17 @@
  * stowaway never recorded near it. Tap a card to pick it, Lock it in to
  * accuse it. A wrong card proves it belongs: its photo flies to a ring round
  * the place, smaller each time. The right one gathers the five locals on the
- * place, puts its name up, and flies home along a dotted line with the km
+ * place, puts its name up, and flies home along a dotted line with the miles
  * ticking up, paced by the verdict's tier like Narrow nature's answer.
  *
- * The rules are ./out-of-place-game (tested); the data is
- * ./out-of-place.json, built by scripts/build-out-of-place.mjs. Markup and
- * styles are src/components/hobbies/OutOfPlace.astro.
+ * Two modes share the board, as Narrow nature's do. Today's set is the same
+ * five hands for everyone, picked by date from ./out-of-place.json. More
+ * sets deals up to ten more a day per browser from ./out-of-place-more.json,
+ * places the daily sets never use, loaded only when More sets is opened.
+ *
+ * The rules are ./out-of-place-game (tested); the data is built by
+ * scripts/build-out-of-place.mjs. Markup and styles are
+ * src/components/hobbies/OutOfPlace.astro. Sounds are ./puzzle-sound.
  */
 import data from "./out-of-place.json";
 import { siteConfig } from "../../../site.config";
@@ -59,14 +64,20 @@ import {
   type MapFrame,
 } from "./pixel-game";
 import {
+  MORE_PER_DAY,
   dailyRound,
   dayNumber,
   dayOf,
+  dayOrder,
+  pickMore,
+  readMore,
   readStore,
   sharesNatively,
   shareText,
   shortDate,
+  startMore,
   writeStore,
+  type MoreState,
 } from "./puzzle-daily";
 import {
   MAX,
@@ -79,21 +90,44 @@ import {
   pointsOf,
   priceNow,
   readLogs,
+  readMoreSet,
   ringBox,
   ringFor,
+  setTotal,
   shareLines,
   tierOf,
+  unpackSet,
   worth,
   type Card,
   type ClueKind,
   type Hand,
   type HandLog,
-  type OutOfPlaceData,
+  type PackedData,
 } from "./out-of-place-game";
-import { prefersReducedMotion } from "../motion";
+import { initUnderlineTabs, prefersReducedMotion } from "../motion";
+import { miles, milesOf } from "../units";
+import {
+  buySound,
+  doneSound,
+  hitSound,
+  holdSound,
+  lockSound,
+  nextSound,
+  pickSound,
+  soundKey,
+  stampSound,
+  stopHold,
+  tickSound,
+  unlockSound,
+  unpickSound,
+  wrongSound,
+  type SoundTier,
+} from "./puzzle-sound";
 
-const DATA = data as unknown as OutOfPlaceData;
+const DAILY = data as unknown as PackedData;
 const STORE_KEY = "out-of-place-v1";
+/** More sets, per browser: the More rounds memory plus the set in progress. */
+const MORE_KEY = "out-of-place-more-v1";
 const SHARE_URL = `${siteConfig.domain}/hobbies/out-of-place`;
 const MONTHS = [
   "January",
@@ -123,7 +157,7 @@ const esc = (s: string): string =>
   );
 
 /** The photo at a size for a big card: iNaturalist's large is 1,024 px. */
-const large = (src: string) => src.replace(/\/medium\.(\w+)$/, "/large.$1");
+const large = (src: string) => src.replace(/\/medium\.(\w*)$/, "/large.$1");
 const imgTag = (src: string, cls = "") =>
   `<img${cls ? ` class="${cls}"` : ""} src="${esc(src)}" srcset="${esc(
     src,
@@ -149,6 +183,8 @@ function nameText(c: Card): string {
 const at = (place: string) => place.replace(/^The /, "the ");
 /** The name mid-sentence ("the barn owl"), keeping a name's own capitals. */
 const mid = (c: Card) => speciesName(c.name, { midSentence: true });
+/** "5,805 miles", for the lines that say how far from home. */
+const milesText = (km: number) => `${count(milesOf(km))} miles`;
 
 interface Ring {
   c: LonLat;
@@ -233,6 +269,7 @@ export function initOutOfPlace(root: HTMLElement): void {
   const cluesEl = q("[data-op-clues]");
   const dateEl = q("[data-op-date]");
   const howKey = q<HTMLButtonElement>("[data-op-how]");
+  const modesEl = q("[data-op-modes]");
   const howPanel = q("[data-op-howpanel]");
   const howClose = q<HTMLButtonElement>("[data-op-how-close]");
   const clueBtn = {
@@ -261,25 +298,69 @@ export function initOutOfPlace(root: HTMLElement): void {
     return;
   }
   const clueKey = clueBtn as Record<ClueKind, HTMLButtonElement>;
+  // The mute key, beside How to play; every puzzle shares the choice.
+  howKey?.after(soundKey("dl-key dl-key-small op-soundkey"));
 
   /* ------------------------------------------------------------ the day */
 
+  type Mode = "daily" | "more";
   const day = dayNumber();
-  const { list, index } = dailyRound(day, dayOf(DATA.epoch), DATA.days.length);
-  const hands = DATA.days[index];
   const today = new Date();
-  const saved = readStore(STORE_KEY) as { day?: number; at?: number } | null;
-  const mine = saved && saved.day === day ? saved : null;
-  const logs = readLogs(mine);
-  let shownHand = Math.min(
-    mine && Number.isInteger(mine.at) ? Number(mine.at) : currentHand(logs),
-    currentHand(logs),
+  const { list, index: dailyIndex } = dailyRound(
+    day,
+    dayOf(DAILY.epoch ?? "2026-11-28"),
+    DAILY.sets.length,
   );
-  if (dateEl) {
-    dateEl.textContent = `Set ${list} · ${shortDate(today)}`;
+  // The set on the board: today's, or a More set. They swap in place.
+  let mode: Mode = "daily";
+  let setIndex = dailyIndex;
+  let hands: Hand[] = unpackSet(DAILY, dailyIndex);
+  let logs: HandLog[] = readLogs(null);
+  let shownHand = 0;
+  let morePack: PackedData | null = null;
+  let more: MoreState = readMore(null, day);
+
+  /** Today's set and how far this browser got with it. True if it had started. */
+  function loadDaily(): boolean {
+    mode = "daily";
+    setIndex = dailyIndex;
+    hands = unpackSet(DAILY, dailyIndex);
+    const saved = readStore(STORE_KEY) as { day?: number; at?: number } | null;
+    const mine = saved && saved.day === day ? saved : null;
+    logs = readLogs(mine);
+    shownHand = Math.min(
+      mine && Number.isInteger(mine.at) ? Number(mine.at) : currentHand(logs),
+      currentHand(logs),
+    );
+    return Boolean(mine);
   }
-  const persist = () =>
-    writeStore(STORE_KEY, { day, at: shownHand, hands: logs });
+  const moreNo = () => Math.max(1, more.played.indexOf(setIndex) + 1);
+  function syncDate(): void {
+    if (!dateEl) return;
+    dateEl.textContent =
+      mode === "daily"
+        ? `Set ${list} · ${shortDate(today)}`
+        : `Set ${moreNo()} of ${MORE_PER_DAY} today`;
+  }
+  function persist(): void {
+    if (mode === "daily") {
+      writeStore(STORE_KEY, { day, at: shownHand, hands: logs });
+      return;
+    }
+    if (logs.every((l) => l.done)) {
+      more = {
+        ...more,
+        scores: { ...more.scores, [String(setIndex)]: setTotal(logs) },
+      };
+    }
+    writeStore(MORE_KEY, {
+      ...more,
+      current: { set: setIndex, at: shownHand, hands: logs },
+    });
+  }
+  /** Where a wrong card's ring sits: a bearing that changes hand to hand. */
+  const ringSeed = () =>
+    (mode === "daily" ? setIndex : 5000 + setIndex) * PER_DAY;
 
   let H: HandState | null = null;
   let summary: { from: LonLat; to: LonLat; tier: number }[] | null = null;
@@ -722,12 +803,17 @@ export function initOutOfPlace(root: HTMLElement): void {
     }
   }
 
-  /** The km ticking up beside the line's head, off to one side of it. */
+  /** The miles ticking up beside the line's head, off to one side of it. */
   function placeTape(t: number): void {
     const a = H!.ans!;
     const tape = H!.tape!;
     const head = Math.min(headAt(a.plan, a.frac, t - a.t0), a.frac);
-    tape.textContent = `${count(tapeKm(a.km, head, a.frac))} km`;
+    const text = miles(tapeKm(a.km, head, a.frac));
+    if (text !== tape.textContent) {
+      tape.textContent = text;
+      // A tick each time the number moves, rising as it closes in.
+      if (head > 0 && !H!.homeLabel) tickSound(head / Math.max(1e-6, a.frac));
+    }
     const p = m.project(
       lerp(a.from.lon, a.to.lon, head),
       lerp(a.from.lat, a.to.lat, head),
@@ -854,7 +940,7 @@ export function initOutOfPlace(root: HTMLElement): void {
     for (const k of log.clues) showClue(k, false);
     log.wrong.forEach((i, w) => markWrong(i, w + 1, false));
     if (H.rings.length) {
-      void m.fit(ringBox(H.rings[H.rings.length - 1]), {
+      void m.fit(ringView(H.rings[H.rings.length - 1]), {
         animate: false,
         room: room(),
       });
@@ -983,6 +1069,7 @@ export function initOutOfPlace(root: HTMLElement): void {
     const price = priceNow(k, h.log.wrong.length);
     h.log.clues.push(k);
     persist();
+    buySound();
     showClue(k, true);
     roll(worth(h.log.clues, h.log.wrong.length));
     pop(`\u2212${count(price)}`, clueKey[k].getBoundingClientRect());
@@ -1013,6 +1100,7 @@ export function initOutOfPlace(root: HTMLElement): void {
       return;
     }
     setPicked(i);
+    pickSound(i);
     const c = h.data.cards[i];
     say(`Picked ${nameText(c)}. Lock it in to accuse it.`);
   }
@@ -1039,13 +1127,13 @@ export function initOutOfPlace(root: HTMLElement): void {
     if (w >= TRIES) {
       return flyLocal(i, null, animate);
     }
-    const ring = ringFor(h.data.place.at, h.n + index * PER_DAY, w);
+    const ring = ringFor(h.data.place.at, h.n + ringSeed(), w);
     const r: Ring = { ...ring, t0: animate ? now() + dur(480) : -1e9 };
     if (!animate) {
       h.rings.push(r);
       return flyLocal(i, { at: ring.c, dx: 0, dy: 0 }, false);
     }
-    const fit = m.fit(ringBox(ring), {
+    const fit = m.fit(ringView(ring), {
       animate: !reduced(),
       ms: 620,
       room: room(),
@@ -1068,6 +1156,7 @@ export function initOutOfPlace(root: HTMLElement): void {
     h.busy = true;
     setPicked(-1);
     lockBtn!.disabled = true;
+    lockSound();
     if (c.stow) {
       h.log.done = true;
       persist();
@@ -1075,6 +1164,7 @@ export function initOutOfPlace(root: HTMLElement): void {
       return;
     }
     // Wrong: this one was recorded here.
+    window.setTimeout(() => wrongSound(), 150);
     const before = worth(h.log.clues, h.log.wrong.length);
     h.log.wrong.push(i);
     const w = h.log.wrong.length;
@@ -1200,6 +1290,19 @@ export function initOutOfPlace(root: HTMLElement): void {
       };
       requestAnimationFrame(frame);
     });
+  }
+
+  /**
+   * The camera's box for a ring. A phone's map strip is too short to hold a
+   * whole ring below the title, which left it under the title at the world
+   * view, so there the camera closes in on the ring's middle, where the
+   * token sits, and lets the edge run off the strip.
+   */
+  function ringView(ring: { c: LonLat; km: number }): Box {
+    if (!phone) return ringBox(ring);
+    const r = room();
+    const open = (surface!.clientHeight || 160) - r.top - r.bottom;
+    return ringBox({ c: ring.c, km: ring.km * (open < 120 ? 0.25 : 0.5) });
   }
 
   /** What sits over the map, as room for the camera to keep clear. */
@@ -1400,6 +1503,8 @@ export function initOutOfPlace(root: HTMLElement): void {
       a.boxT = a.findT = a.lockT = 1;
       h.ans = a;
       showHome(false);
+      // Under reduced motion the answer is all at once, with only its note.
+      if (!restored) hitSound(tier as SoundTier);
       finish(a, tier, points, c, false, restored);
       return;
     }
@@ -1408,7 +1513,7 @@ export function initOutOfPlace(root: HTMLElement): void {
     h.ans = a;
     const tape = document.createElement("span");
     tape.className = "dl-tape dl-px15";
-    tape.textContent = "0 km";
+    tape.textContent = "0 mi";
     labels!.append(tape);
     h.tape = tape;
     m.redraw();
@@ -1432,6 +1537,7 @@ export function initOutOfPlace(root: HTMLElement): void {
         (k) => k,
       );
     if (plan.hold > 0) {
+      holdSound(plan.hold);
       const ink = Math.min(320, plan.hold);
       await Promise.all([
         tween(
@@ -1450,6 +1556,7 @@ export function initOutOfPlace(root: HTMLElement): void {
       await Promise.all([inkIn(300), closeIn()]);
     }
     a.hitAt = now();
+    hitSound(tier as SoundTier);
     if (plan.flash) tape.dataset.tier = String(tier);
     if (plan.hold > 0) {
       void tween(
@@ -1563,10 +1670,10 @@ export function initOutOfPlace(root: HTMLElement): void {
     afterEl!.innerHTML =
       `<div class="op-after-card">${imgTag(c.photo)}</div>` +
       `<div class="op-after-body">` +
-      `<p class="op-line dl-px25">${esc(speciesName(c.name))}, <span>${count(home.km)} km from home, ${esc(at(home.name))}</span></p>` +
+      `<p class="op-line dl-px25">${esc(speciesName(c.name))}, <span>${milesText(home.km)} from home, ${esc(at(home.name))}</span></p>` +
       (c.fact ? `<p class="op-fact">${esc(c.fact)}</p>` : "") +
       `<details class="op-how-we"><summary>How we know</summary>` +
-      `<p>It was recorded at <a href="${esc(home.url)}" target="_blank" rel="noopener">${esc(at(home.name))}</a> in ${MONTHS[home.month - 1]}. iNaturalist has <a href="${esc(ev.allUrl)}" target="_blank" rel="noopener">no record of it in the wild within ${count(ev.margin)} km of ${esc(at(place.name))}</a>, in any month.${captive}</p>` +
+      `<p>It was recorded at <a href="${esc(home.url)}" target="_blank" rel="noopener">${esc(at(home.name))}</a> in ${MONTHS[home.month - 1]}. iNaturalist has <a href="${esc(ev.allUrl)}" target="_blank" rel="noopener">no record of it in the wild within ${count(ev.miles)} miles of ${esc(at(place.name))}</a>, in any month.${captive}</p>` +
       `<p>The other five were all recorded at <a href="${esc(place.url)}" target="_blank" rel="noopener">${esc(at(place.name))}</a> in ${MONTHS[place.month - 1]}, at least twice each: <a href="${esc(hand.check)}" target="_blank" rel="noopener">the ${esc(listText(locals.map(mid)))}</a>.${esc(introText)}</p>` +
       `<p>Photos: ${credits}.</p>` +
       `</details>` +
@@ -1633,6 +1740,7 @@ export function initOutOfPlace(root: HTMLElement): void {
       }
     }
     if (animate) {
+      window.setTimeout(() => stampSound(), 120);
       afterEl!.animate(
         [
           { transform: "translateY(40px)", opacity: 0 },
@@ -1652,7 +1760,7 @@ export function initOutOfPlace(root: HTMLElement): void {
     got.setAttribute("aria-label", `${count(points)} points`);
     if (!restored) {
       say(
-        `${VERDICT[tier]}. The ${mid(c)} is from ${at(hand.home.name)}, ${count(hand.home.km)} km away. The place was ${at(hand.place.name)} in ${MONTHS[hand.place.month - 1]}. ${count(points)} points.`,
+        `${VERDICT[tier]}. The ${mid(c)} is from ${at(hand.home.name)}, ${milesText(hand.home.km)} away. The place was ${at(hand.place.name)} in ${MONTHS[hand.place.month - 1]}. ${count(points)} points.`,
       );
     }
     const nextKey = afterEl!.querySelector<HTMLElement>("[data-op-next]")!;
@@ -1670,6 +1778,7 @@ export function initOutOfPlace(root: HTMLElement): void {
       (k) => {
         const v = points * countEase(a.plan, k);
         const s = count(k >= 1 ? points : Math.floor(v / 10) * 10);
+        if (s !== got.textContent && points > 0) tickSound(0.6 + 0.4 * k, true);
         worthEl!.textContent = s;
         got.textContent = s;
       },
@@ -1686,8 +1795,10 @@ export function initOutOfPlace(root: HTMLElement): void {
     if (!H || H.busy) return;
     shownHand = H.n + 1;
     persist();
-    if (shownHand < PER_DAY) deal(shownHand);
-    else showFinal(true);
+    if (shownHand < PER_DAY) {
+      nextSound();
+      deal(shownHand);
+    } else showFinal(true);
   }
 
   /* ------------------------------------------------------------ the set */
@@ -1712,7 +1823,8 @@ export function initOutOfPlace(root: HTMLElement): void {
     });
     upEl!.textContent = "Set total";
     worthEl!.textContent = count(total);
-    handNoEl!.textContent = "Today's set";
+    handNoEl!.textContent =
+      mode === "daily" ? "Today's set" : `More set ${moreNo()}`;
     const credits = hands.flatMap((hand) =>
       hand.cards.map(
         (c) =>
@@ -1722,38 +1834,80 @@ export function initOutOfPlace(root: HTMLElement): void {
     const sources = hands.map((hand) => {
       const stow = hand.cards.find((c) => c.stow)!;
       const ev = hand.evidence;
-      return `${esc(speciesName(stow.name))} near ${esc(at(hand.place.name))}: <a href="${esc(ev.url)}" target="_blank" rel="noopener">no wild records within ${count(ev.margin)} km</a>${ev.captive ? `, ${count(ev.captive)} captive` : ""}`;
+      return `${esc(speciesName(stow.name))} near ${esc(at(hand.place.name))}: <a href="${esc(ev.url)}" target="_blank" rel="noopener">no wild records within ${count(ev.miles)} miles</a>${ev.captive ? `, ${count(ev.captive)} captive` : ""}`;
     });
     const native = sharesNatively();
+    // The title panel and its tabs are away once the set is over on a
+    // laptop, so the card is the way on to the other mode. Extras have no
+    // share: the share text is about today's set.
+    let keys: string;
+    if (mode === "daily") {
+      keys =
+        `<button type="button" class="dl-key dl-key-amber" data-op-to="more">Play more sets</button>` +
+        `<button type="button" class="dl-key" data-op-copy>${native ? "Share result" : "Copy result"}</button>` +
+        `<p class="dl-px15">A new set tomorrow</p>`;
+    } else if (more.played.length < MORE_PER_DAY) {
+      keys =
+        `<button type="button" class="dl-key dl-key-amber" data-op-more-next>Next set</button>` +
+        `<button type="button" class="dl-key" data-op-to="daily">Today's set</button>` +
+        `<p class="dl-px15">${more.played.length} of ${MORE_PER_DAY} played today</p>`;
+    } else {
+      const day10 = more.played.reduce(
+        (sum, i) => sum + (more.scores[String(i)] ?? 0),
+        0,
+      );
+      keys =
+        `<p class="dl-px15 op-day-total">That's all ten for today, ${count(day10)} points. Ten more turn up tomorrow</p>` +
+        `<button type="button" class="dl-key dl-key-amber" data-op-to="daily">Today's set</button>`;
+    }
+    const heading =
+      mode === "daily"
+        ? `Out of place ${list}<span>${esc(shortDate(today))} · five hands</span>`
+        : `More sets<span>Set ${moreNo()} of ${MORE_PER_DAY} today · five hands</span>`;
     finalEl!.innerHTML =
-      `<h2 class="dl-px25" id="op-final-h">Out of place ${list}<span>${esc(shortDate(today))} · five hands</span></h2>` +
+      `<h2 class="dl-px25" id="op-final-h">${heading}</h2>` +
       `<ol class="op-rows">${hands
         .map((hand, i) => {
           const stow = hand.cards.find((c) => c.stow)!;
           const tier = tierOf(logs[i]);
-          return `<li data-tier="${tier}"><i class="op-sq" role="img" aria-label="${VERDICT[tier]}"></i><div><b>${esc(speciesName(stow.name))}</b><small>${esc(hand.place.name)}, ${MONTHS[hand.place.month - 1]}</small><small>Home: ${esc(hand.home.name)}, ${count(hand.home.km)} km</small></div><em>${count(pointsOf(logs[i]))}</em></li>`;
+          return `<li data-tier="${tier}"><i class="op-sq" role="img" aria-label="${VERDICT[tier]}"></i><div><b>${esc(speciesName(stow.name))}</b><small>${esc(hand.place.name)}, ${MONTHS[hand.place.month - 1]}</small><small>Home: ${esc(hand.home.name)}, ${milesText(hand.home.km)}</small></div><em>${count(pointsOf(logs[i]))}</em></li>`;
         })
         .join("")}</ol>` +
       `<div class="op-final-side"><div class="op-total"><span class="dl-px15">Total of ${count(PER_DAY * MAX)}</span><b>${count(total)}</b></div>` +
-      `<div class="op-final-keys"><button type="button" class="dl-key dl-key-amber" data-op-copy>${native ? "Share result" : "Copy result"}</button><p class="dl-px15">A new set tomorrow</p>` +
+      `<div class="op-final-keys">${keys}` +
       `<span class="dl-sr" data-op-copied aria-live="polite"></span></div></div>` +
-      `<details class="op-credits"><summary>Photos and sources</summary><p class="op-lead">Every species and photo comes from Narrow nature's lists, built from iNaturalist research-grade observations. Each stowaway was checked against iNaturalist for records near the place in any month. Terrain and borders from Natural Earth.</p><p>${sources.join("<br>")}</p><p>${credits.join("<br>")}</p></details>`;
+      `<details class="op-credits"><summary>Photos and sources</summary><p class="op-lead">Every local is a research-grade iNaturalist record from that place and month, at least two of each. Each stowaway was checked against iNaturalist for records near the place in any month. Terrain and borders from Natural Earth.</p><p>${sources.join("<br>")}</p><p>${credits.join("<br>")}</p></details>`;
     finalEl!.hidden = false;
-    const copy = finalEl!.querySelector<HTMLButtonElement>("[data-op-copy]")!;
-    copy.addEventListener("click", () => {
-      const text = shareText(
-        "Out of place",
-        list,
-        today,
-        shareLines(logs, TIER_SQUARE),
-        SHARE_URL,
+    finalEl!
+      .querySelectorAll<HTMLElement>("[data-op-to]")
+      .forEach((b) =>
+        b.addEventListener(
+          "click",
+          () =>
+            void setMode(b.dataset.opTo === "more" ? "more" : "daily", true),
+        ),
       );
-      if (native) {
-        navigator.share({ text }).catch(() => {});
-        return;
-      }
-      copyText(text, copy);
-    });
+    finalEl!
+      .querySelector("[data-op-more-next]")
+      ?.addEventListener("click", () => startNextMore());
+    const copy =
+      finalEl!.querySelector<HTMLButtonElement>("[data-op-copy]") ??
+      finalEl!.querySelector<HTMLButtonElement>(".op-final-keys .dl-key")!;
+    if (mode === "daily")
+      copy.addEventListener("click", () => {
+        const text = shareText(
+          "Out of place",
+          list,
+          today,
+          shareLines(logs, TIER_SQUARE),
+          SHARE_URL,
+        );
+        if (native) {
+          navigator.share({ text }).catch(() => {});
+          return;
+        }
+        copyText(text, copy);
+      });
     layout();
     const all = { w: 180, e: -180, s: 90, n: -90 };
     for (const hand of hands) {
@@ -1789,6 +1943,7 @@ export function initOutOfPlace(root: HTMLElement): void {
       );
     }
     if (keyed) copy.focus({ preventScroll: true });
+    if (animate) doneSound();
     say(`Set over. ${count(total)} of ${count(PER_DAY * MAX)} points.`);
   }
 
@@ -1973,6 +2128,10 @@ export function initOutOfPlace(root: HTMLElement): void {
   addEventListener("keydown", () => (keyed = true), true);
   addEventListener("pointerdown", () => (keyed = false), true);
 
+  // Browsers start audio only inside a gesture.
+  root.addEventListener("pointerdown", () => unlockSound(), true);
+  addEventListener("keydown", () => unlockSound(), true);
+
   // Keys and cards press down under the pointer, each press its own.
   root.addEventListener("pointerdown", (e) => {
     const k = (e.target as Element | null)?.closest<HTMLElement>(
@@ -2013,21 +2172,163 @@ export function initOutOfPlace(root: HTMLElement): void {
       e.preventDefault();
     } else if (e.key === "Escape" && H.picked >= 0) {
       setPicked(-1);
+      unpickSound();
     }
   });
 
   // For checks in a test browser: window.__op.state(), .pick(i), .lock().
   (window as unknown as { __op: unknown }).__op = {
-    state: () => ({ at: shownHand, logs, H, phone, short }),
+    state: () => ({
+      at: shownHand,
+      logs,
+      H,
+      phone,
+      short,
+      mode,
+      setIndex,
+      more,
+    }),
     pick,
     lock: () => accuse(),
     stowIndex: () => (H ? H.data.cards.findIndex((c) => c.stow) : -1),
     next,
+    setMode: (m: Mode) => setMode(m, true),
+    project: (lon: number, lat: number) => m.project(lon, lat),
+    room: () => room(),
+    nextMore: () => startNextMore(),
   };
+
+  /* ------------------------------------------------------- the modes */
+
+  /** Put the set on the board as far as it's been played. */
+  function begin(restored: boolean): void {
+    stopHold();
+    syncDate();
+    layout();
+    if (shownHand >= PER_DAY) showFinal(false);
+    else deal(shownHand, restored);
+  }
+
+  /** The tabs and the address say which mode is on the board. */
+  function showMode(next: Mode, fromUser: boolean): void {
+    modesEl
+      ?.querySelectorAll<HTMLElement>('[role="radio"]')
+      .forEach((b) =>
+        b.setAttribute("aria-checked", String(b.dataset.value === next)),
+      );
+    if (fromUser) {
+      history.replaceState(
+        history.state,
+        "",
+        `${location.pathname}${location.search}${next === "more" ? "#more-sets" : ""}`,
+      );
+    }
+  }
+
+  /** While More sets loads, the board can't be played. */
+  function setLoading(on: boolean): void {
+    handEl!.inert = on;
+    cluesEl!.inert = on;
+    lockBtn!.inert = on;
+    root.classList.toggle("op-loading", on);
+  }
+
+  /** Deal a More set this browser hasn't started, if today's ten aren't used up. */
+  function startNextMore(): void {
+    if (!morePack || (H && H.busy)) return;
+    if (more.played.length >= MORE_PER_DAY) return;
+    const i = pickMore(dayOrder(morePack.sets.length, day), more);
+    if (i === null) return;
+    more = startMore(more, i);
+    more = { ...more, played: [...more.played, i] };
+    setIndex = i;
+    hands = unpackSet(morePack, i);
+    logs = readLogs(null);
+    shownHand = 0;
+    persist();
+    nextSound();
+    begin(false);
+  }
+
+  let wanted: Mode = "daily";
+  let switching = 0;
+  async function setMode(next: Mode, fromUser: boolean): Promise<void> {
+    // A hand mid-answer finishes first; its flights and timers own the board.
+    if (H?.busy) {
+      showMode(mode, false);
+      return;
+    }
+    const ticket = ++switching;
+    wanted = next;
+    showMode(next, fromUser);
+    if (next === "daily") {
+      setLoading(false);
+      begin(loadDaily());
+      return;
+    }
+    if (!morePack) {
+      setLoading(true);
+      if (dateEl) dateEl.textContent = "Loading more sets...";
+      try {
+        const m = await import("./out-of-place-more.json");
+        morePack = m.default as unknown as PackedData;
+      } catch {
+        if (ticket !== switching) return;
+        // Back to today's set, which is always there. A pool that won't load
+        // is usually a deploy that replaced it, so a reload fixes it.
+        setLoading(false);
+        showMode("daily", fromUser);
+        begin(loadDaily());
+        if (dateEl)
+          dateEl.textContent =
+            "More sets didn't load. Reload the page to try again.";
+        return;
+      }
+      if (ticket !== switching || wanted !== "more") return;
+      setLoading(false);
+    }
+    const raw = readStore(MORE_KEY);
+    more = readMore(raw, day);
+    const cur = readMoreSet(raw, morePack.sets.length);
+    mode = "more";
+    const finished = cur ? cur.hands.every((l) => l.done) : false;
+    if (cur && (!finished || more.played.includes(cur.set))) {
+      // A set left half played yesterday counts as today's first.
+      if (!more.played.includes(cur.set))
+        more = { ...more, played: [...more.played, cur.set] };
+      setIndex = cur.set;
+      hands = unpackSet(morePack, cur.set);
+      logs = cur.hands;
+      shownHand = finished ? PER_DAY : cur.at;
+      begin(true);
+    } else if (more.played.length < MORE_PER_DAY) {
+      startNextMore();
+    } else {
+      // Ten played but none to show, which only a cleared or edited store
+      // can cause. Today's set is still there to play.
+      showMode("daily", fromUser);
+      begin(loadDaily());
+      if (dateEl) dateEl.textContent = "That's all ten more sets for today";
+    }
+  }
+
+  if (modesEl) {
+    initUnderlineTabs(modesEl);
+    modesEl.addEventListener("utabs:change", (event) => {
+      const value = (event as CustomEvent<string>).detail;
+      const next: Mode = value === "more" ? "more" : "daily";
+      if (next !== wanted || next !== mode) void setMode(next, true);
+    });
+  }
 
   /* ------------------------------------------------------------ start */
 
   layout();
-  if (shownHand >= PER_DAY) showFinal(false);
-  else deal(shownHand, Boolean(mine));
+  if (location.hash === "#more-sets") {
+    // Today's set sits under the loading More set, so the board is never empty.
+    begin(loadDaily());
+    void setMode("more", false);
+  } else {
+    begin(loadDaily());
+  }
 }

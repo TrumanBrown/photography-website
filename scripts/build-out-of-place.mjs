@@ -1,155 +1,193 @@
 #!/usr/bin/env node
 /**
  * Builds the hands for Out of place, the daily puzzle at
- * /hobbies/out-of-place/.
+ * /hobbies/out-of-place/: today's set for everyone, and the More sets pool.
  *
- *   npm run build:out-of-place                  build and check every hand
- *   npm run build:out-of-place -- --candidates  list, for each place, the
- *                                               locals on offer and the
- *                                               stowaways that could pass
+ *   npm run build:out-of-place                 grow both to their targets,
+ *                                              check every hand, write
+ *   npm run build:out-of-place -- --days=120 --more=400
+ *   npm run build:out-of-place -- --check      check and write, add nothing
+ *   npm run build:out-of-place -- --photos     list the photos still to be
+ *                                              checked by eye (see below)
  *
  * A hand is six animal photos. Five were recorded at one real iNaturalist
- * place in one month. The sixth, the stowaway, has never been recorded
- * anywhere near it. Five hands make a day's set, the same for everyone.
+ * place in one month (the locals). The sixth, the stowaway, has never been
+ * recorded anywhere near it. Five hands make a set. Today's set is the same
+ * for everyone; More sets deals up to ten more a day per browser, from places
+ * the daily sets never use, so playing extras can't spoil a future day.
  *
- * What it fetches, from the iNaturalist API (api.inaturalist.org/v1), about
- * one request a second with a descriptive User-Agent, retrying with a
- * widening pause, and caching every response in .cache/out-of-place/
- * (gitignored) so a rerun makes no requests:
+ * Every hand ever made is kept in scripts/out-of-place-plan.json, in the
+ * order the sets play: the place, the month, the five locals, the stowaway
+ * and its home. A build only ever adds sets to the end, so nobody's today
+ * changes, and every hand in the plan, old or new, is checked again against
+ * iNaturalist before anything is written. The first fourteen days were
+ * picked by hand from Narrow nature's places on 2026-11-28; the rest are
+ * made here by the rules below.
  *
- *  - species_counts at each place in its month, research grade, for every
- *    species in the pool below: which of them were recorded there, and how
- *    often. A local needs at least two research-grade records, Narrow
- *    nature's rule: a single record is often a vagrant, an escape or a
- *    misidentification.
- *  - species_counts with introduced, native and endemic set, for the
- *    locals' standing at the place, by the majority of the place's own
- *    flagged records (build-day-list.mjs `standings`), and the stowaway's at
- *    its home, which has to be a place it wasn't brought to.
- *  - observations counts round each place for its stowaway: research grade,
- *    wild of any grade, and captive, within a circle that takes in the
- *    place's boundary box plus MARGIN_KM. A stowaway needs no research-grade
- *    and no wild record in that circle, in any month. Captive records (zoos,
- *    wildlife parks) are allowed and the hand says so.
- *  - the stowaway's own records at its home place in its home month.
+ * What it fetches, from the iNaturalist API (api.inaturalist.org/v1), one
+ * request every 3 s by default (INAT_GAP_MS in out-of-place-inat.mjs, which
+ * also backs off on 429s), every response cached:
  *
- * Sources and licences. Species, places, months, boundary boxes, facts and
- * photos come from Narrow nature's two sets (src/lib/hobbies/day-list.json
- * and day-list-extra.json), whose photos were checked by eye for writing and
- * for showing the whole animal clearly (narrow-nature lesson 13). Only
- * animals are used, and no photo whose licence has ND (no derivatives) or
- * that day-list-photos.json skips. Most photos are CC BY-NC, as Narrow
- * nature's are; the rest are CC0, CC BY, CC BY-SA and CC BY-NC-SA. Every
- * photo's photographer and licence ship with it for the credits footnote.
- * iNaturalist observation data is CC BY-NC as a whole; the counts here are
- * facts about it. Facts are hand-written from Wikipedia (day-list-facts.json).
+ *  - species_counts at each place in each of its busiest months, research
+ *    grade, animals only: who's there and how often. A local needs at least
+ *    two research-grade records, Narrow nature's rule: a single record is
+ *    often a vagrant, an escape or a misidentification.
+ *  - species_counts with introduced and endemic set at each place, and the
+ *    native counts of those species, for each species' standing there by the
+ *    majority of the place's own flagged records (build-day-list.mjs
+ *    `standings`). Locals are labelled with it, and a stowaway's home is
+ *    never a place it was brought to.
+ *  - the ranks and names of every candidate's ancestors (taxa), to match a
+ *    stowaway to the locals by family and genus.
+ *  - for each place, one species_counts search over its 150 likeliest
+ *    stowaways (kin of what's recorded there, by genus or family) within a
+ *    circle round the place's middle that takes in its whole box plus
+ *    MARGIN_MILES (200 miles): any grade, wild or captive, any month. Its
+ *    hands only take stowaways with no record there at all. The first
+ *    fourteen days, picked by hand, are asked one by one instead
+ *    (observations/quality_grades): none research grade or wild, captive
+ *    allowed and said. `--verify=N` asks the same of N dealt hands.
+ *  - taxon photos for species whose default photo can't be used.
  *
- * Narrow nature's daily set is off limits, as places and as stowaways' homes,
- * so Out of place never spoils a day of Narrow nature. Its More lists places
- * are fine.
+ * Places come from scripts/out-of-place-places.json, built by
+ * resolve-out-of-place-places.mjs: Narrow nature's More lists places (the
+ * daily sets) and Out of place's own, from iNaturalist places with enough
+ * research-grade records (More sets). None of Narrow nature's daily places is
+ * used, as a place or as a stowaway's home.
  *
- * Rules the build enforces (and out-of-place.test.ts checks again on the
- * JSON): five locals and one stowaway in every hand, no place twice in a
- * day, a place at most twice in the whole set and with different species
- * each time, every local with two or more research-grade records at the
- * place in the month, every stowaway with none round it.
+ * Photos: one per species, the same everywhere it appears. A species
+ * Narrow nature uses keeps Narrow nature's photo, checked by eye for writing
+ * (narrow-nature lesson 13). Any other photo has to be listed as checked in
+ * src/lib/hobbies/out-of-place-photos.json, after OCR on its top and bottom
+ * fifths and a look at it on a contact sheet, or the build won't write. A
+ * photo with writing on it, or a scene that points somewhere, goes in that
+ * file's skip list with why, and the species takes its next photo. Never a
+ * licence with ND, never all rights reserved, and only from the open-data
+ * bucket the CSP allows.
  *
- * Writes src/lib/hobbies/out-of-place.json (committed). The set's order is
- * the order the days play from `epoch`, the launch day. Add days to the end
- * of DAYS before the list reaches them, never in the middle, so nobody's
- * today changes.
+ * Facts: a daily stowaway shows Narrow nature's hand-written fact
+ * (day-list-facts.json) when it has one, in US units (FACT_US). More sets
+ * show none: nothing there is written by hand.
+ *
+ * Writes src/lib/hobbies/out-of-place.json (the daily sets, in the page
+ * bundle) and out-of-place-more.json (More sets, loaded only when opened),
+ * both compact: places and species once each, and hands that point at them.
  */
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
+import {
+  CACHE,
+  CC_CONTINENT,
+  Offline,
+  CONTINENTS,
+  REGIONS,
+  api,
+  centre,
+  circleOf,
+  km,
+  readJson,
+  root,
+  round4,
+  stats,
+} from "./out-of-place-inat.mjs";
 import { speciesName } from "../src/lib/species-name.js";
+import { nameParts } from "../src/lib/hobbies/day-list-names.ts";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(root, "src/lib/hobbies/out-of-place.json");
-const CACHE = join(root, ".cache/out-of-place");
-const CANDIDATES = process.argv.includes("--candidates");
+const args = process.argv.slice(2);
+const flag = (name) => args.includes(`--${name}`);
+const opt = (name, fallback) => {
+  const a = args.find((x) => x.startsWith(`--${name}=`));
+  return a ? Number(a.split("=")[1]) : fallback;
+};
+const CHECK_ONLY = flag("check");
+/** Write even with photos still to check, to try the page; never commit one. */
+const DRAFT = flag("draft");
+/**
+ * Deal species whose photo hasn't been checked yet (to grow the pool; then
+ * --photos lists them for checking). Without it, a hand takes only species
+ * whose photo is checked: Narrow nature's or one in out-of-place-photos.json.
+ */
+const NEW_PHOTOS = flag("new-photos");
+const PHOTO_LIST = flag("photos");
+const DAILY_DAYS = opt("days", 120);
+/** Hands to ask iNaturalist about again, one call each, to confirm the deal's evidence. */
+const VERIFY = opt("verify", 0);
+const MORE_SETS = opt("more", 400);
+
+const OUT_DAILY = join(root, "src/lib/hobbies/out-of-place.json");
+const OUT_MORE = join(root, "src/lib/hobbies/out-of-place-more.json");
+const PLAN_FILE = join(root, "scripts/out-of-place-plan.json");
+const PHOTO_FILE = join(root, "src/lib/hobbies/out-of-place-photos.json");
 const EPOCH = "2026-11-28";
 const PER_DAY = 5;
 /** How far past the place's boundary a stowaway may never have been recorded. */
-const MARGIN_KM = 300;
-const THROTTLE = 1100;
-const UA = {
-  "User-Agent":
-    "trumanbrown.com Out of place builder (+https://trumanbrown.com; one request a second)",
-  Accept: "application/json",
-};
-const MONTHS =
-  "January February March April May June July August September October November December".split(
-    " ",
-  );
+export const MARGIN_MILES = 200;
+const MARGIN_KM = MARGIN_MILES / 0.621371;
 const NOT_ANIMALS = new Set(["Plantae", "Fungi", "Chromista", "Protozoa"]);
 
-const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
-const DAILY = read("src/lib/hobbies/day-list.json").rounds;
-const EXTRA = read("src/lib/hobbies/day-list-extra.json").rounds;
-const SKIP = read("src/lib/hobbies/day-list-photos.json").skip;
-const photoId = (url) => (/\/photos\/(\d+)\//.exec(url) || [])[1] || "";
+/* -------------------------------------------------------------- rules */
 
-/* ------------------------------------------------------------ the API */
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let last = 0;
-async function api(path, params = {}) {
-  const q = new URLSearchParams(params);
-  const url = `https://api.inaturalist.org/v1/${path}?${q}`;
-  const key = createHash("sha1").update(url).digest("hex").slice(0, 20);
-  const file = join(CACHE, `${key}.json`);
-  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8")).body;
-  for (let attempt = 1; ; attempt++) {
-    const wait = last + THROTTLE - Date.now();
-    if (wait > 0) await sleep(wait);
-    last = Date.now();
-    try {
-      const res = await fetch(url, { headers: UA });
-      if (!res.ok) throw new Error(`${path} HTTP ${res.status}`);
-      const body = await res.json();
-      mkdirSync(CACHE, { recursive: true });
-      writeFileSync(file, JSON.stringify({ url, body }));
-      return body;
-    } catch (error) {
-      if (attempt >= 5) throw error;
-      console.warn(`  ${error.message}, retrying`);
-      await sleep(THROTTLE * attempt * 3);
-    }
-  }
-}
-
-/** The public link for an observations query, for "How we know". */
-const explore = (params) =>
-  `https://www.inaturalist.org/observations?${new URLSearchParams(params)}`;
-
-/* ------------------------------------------------------------ geometry */
-
-const RAD = Math.PI / 180;
-function km(a, b) {
-  const dLat = (b.lat - a.lat) * RAD;
-  const dLon = (b.lon - a.lon) * RAD;
-  const h =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(a.lat * RAD) * Math.cos(b.lat * RAD) * Math.sin(dLon / 2) ** 2;
-  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
-}
-const centre = (b) => ({ lon: (b.w + b.e) / 2, lat: (b.s + b.n) / 2 });
-const round4 = (v) => Math.round(v * 1e4) / 1e4;
-
+/** A local needs this many research-grade records at the place in the month. */
+const LOCAL_MIN = 2;
+/** A stowaway needs this many at home, so home is somewhere it really lives. */
+const HOME_MIN = 3;
 /**
- * The Region clue: the part of the world a place is in, and the box the map
- * frames for it. Every place's middle has to sit inside its box.
+ * Records worldwide (any grade) a local needs, so it's a species people
+ * know, and a stowaway, so its absence round the place means something.
  */
-const REGIONS = {
-  "North America": { w: -170, e: -52, s: 7, n: 72 },
-  "South America": { w: -92, e: -32, s: -56, n: 13 },
-  Europe: { w: -32, e: 45, s: 27, n: 72 },
-  Africa: { w: -19, e: 64, s: -36, n: 38 },
-  Asia: { w: 40, e: 150, s: -11, n: 62 },
-  Oceania: { w: 110, e: 180, s: -48, n: -8 },
-};
+const LOCAL_FAME = 250;
+const STOW_FAME = 800;
+/** A place's busiest months are surveyed if they hold at least this many records. */
+const MONTH_MIN = 600;
+/** Hands a place can deal at most, and how many sets apart. */
+const PLACE_USES = { daily: 8, more: 10 };
+const PLACE_GAP = { daily: 8, more: 12 };
+/** How often one species may be a local, and a stowaway, in each pool. */
+const LOCAL_USES = { daily: 6, more: 12 };
+const STOW_USES = { daily: 2, more: 4 };
+/** Days before a daily local can be dealt again. */
+const LOCAL_GAP = 2;
+/** Places in one set are at least this far apart. */
+const SET_SPREAD_KM = 300;
+/**
+ * A daily stowaway is never a More stowaway within this distance of the
+ * daily place, so an extra can't tell a player what a future day's odd one
+ * out is.
+ */
+const CROSS_KM = 1500;
+
+/** Too everywhere, or not wild: never a local or a stowaway. */
+const NEVER = new Set(
+  [
+    "Homo sapiens",
+    "Canis familiaris",
+    "Felis catus",
+    "Bos taurus",
+    "Bos indicus",
+    "Bos frontalis",
+    "Bubalus bubalis",
+    "Equus caballus",
+    "Equus asinus",
+    "Ovis aries",
+    "Capra hircus",
+    "Sus domesticus",
+    "Camelus dromedarius",
+    "Lama glama",
+    "Vicugna pacos",
+    "Cavia porcellus",
+    "Columba livia",
+    "Passer domesticus",
+    "Apis mellifera",
+    "Gallus gallus",
+    "Anas platyrhynchos domesticus",
+    "Numida meleagris domestica",
+  ].map((s) => s.toLowerCase()),
+);
+
+/* ----------------------------------------------------- regions (clue) */
+
+/** Narrow nature's places, by the region string it gives them. */
 const COUNTRY_REGION = {
   "United States": "North America",
   Canada: "North America",
@@ -189,1059 +227,807 @@ const COUNTRY_REGION = {
   "South Australia": "Oceania",
   "New Zealand": "Oceania",
 };
-function regionOf(round) {
-  const parts = round.region.split(", ");
-  const name =
-    COUNTRY_REGION[round.region] ?? COUNTRY_REGION[parts[parts.length - 1]];
-  if (!name) throw new Error(`No region for ${round.name} (${round.region})`);
+function continentOf(p) {
+  let name;
+  if (p.from === "narrow-nature") {
+    const parts = p.region.split(", ");
+    name = COUNTRY_REGION[p.region] ?? COUNTRY_REGION[parts[parts.length - 1]];
+  } else if (p.cc === "RU") {
+    name = centre(p.bbox).lon < 60 ? "Europe" : "Asia";
+  } else name = CC_CONTINENT[p.cc];
+  if (!name) return null;
   const box = REGIONS[name];
-  const c = centre(round.bbox);
-  if (c.lon < box.w || c.lon > box.e || c.lat < box.s || c.lat > box.n) {
-    throw new Error(`${round.name} sits outside ${name}'s box`);
-  }
+  const c = centre(p.bbox);
+  if (c.lon < box.w || c.lon > box.e || c.lat < box.s || c.lat > box.n)
+    return null;
   return name;
 }
 
-/* ------------------------------------------------------------ the pool */
+/* --------------------------------------------------- Narrow nature data */
 
-const isAnimal = (c) => !NOT_ANIMALS.has(c.group);
-const usable = (c) =>
-  isAnimal(c) &&
-  !/ND/.test(c.licence) &&
-  !SKIP[photoId(c.photo)] &&
-  c.photo.startsWith("https://inaturalist-open-data.s3.amazonaws.com/");
-
+const NN_DAILY = readJson("src/lib/hobbies/day-list.json").rounds;
+const NN_EXTRA = readJson("src/lib/hobbies/day-list-extra.json").rounds;
+const NN_SKIP = readJson("src/lib/hobbies/day-list-photos.json").skip;
+const NN_FACTS = readJson("src/lib/hobbies/day-list-facts.json").facts;
+const NN_DAILY_IDS = new Set(NN_DAILY.map((r) => r.placeId));
+const photoIdOf = (url) => (/\/photos\/(\d+)\//.exec(url) || [])[1] || "";
+const OPEN = "https://inaturalist-open-data.s3.amazonaws.com/";
 /** Every animal Narrow nature has a checked photo of, by taxon id. */
-const POOL = new Map();
-for (const round of [...EXTRA, ...DAILY]) {
-  for (const c of round.clues)
-    if (usable(c) && !POOL.has(c.id)) POOL.set(c.id, c);
-}
-const DAILY_IDS = new Set(DAILY.map((r) => r.placeId));
-const PLACES = new Map(EXTRA.map((r) => [r.name, r]));
-for (const r of EXTRA) {
-  if (DAILY_IDS.has(r.placeId)) throw new Error(`${r.name} is a daily place`);
-}
-const poolByName = (name) => {
-  const want = name.toLowerCase();
-  for (const c of POOL.values()) if (c.name.toLowerCase() === want) return c;
-  throw new Error(`No usable photo of "${name}" in Narrow nature's sets`);
-};
-
-/* ------------------------------------------------------------ surveys */
-
-/** Research-grade records of every pool species at a place in a month. */
-async function survey(placeId, month) {
-  const ids = [...POOL.keys()];
-  const counts = new Map();
-  // A few hundred ids at a time keeps the URL a sensible length.
-  for (let i = 0; i < ids.length; i += 200) {
-    const data = await api("observations/species_counts", {
-      place_id: String(placeId),
-      month: String(month),
-      quality_grade: "research",
-      taxon_id: ids.slice(i, i + 200).join(","),
-      per_page: "500",
-    });
-    for (const row of data.results || []) counts.set(row.taxon.id, row.count);
-  }
-  return counts;
-}
-
-async function flagged(placeId, ids, flag) {
-  const data = await api("observations/species_counts", {
-    place_id: String(placeId),
-    taxon_id: ids.join(","),
-    quality_grade: "research",
-    per_page: "200",
-    [flag]: "true",
-  });
-  return new Map((data.results || []).map((r) => [r.taxon.id, r.count]));
-}
-
-async function endemicShare(id) {
-  const all = await api("observations", {
-    taxon_id: String(id),
-    quality_grade: "research",
-    per_page: "0",
-  });
-  const only = await api("observations", {
-    taxon_id: String(id),
-    quality_grade: "research",
-    endemic: "true",
-    per_page: "0",
-  });
-  return all.total_results ? only.total_results / all.total_results : 0;
-}
-
-/** Native, introduced or endemic at a place, as build-day-list.mjs decides. */
-async function standings(placeId, ids) {
-  const intro = await flagged(placeId, ids, "introduced");
-  const native = await flagged(placeId, ids, "native");
-  const endemic = await flagged(placeId, ids, "endemic");
-  const out = new Map();
-  for (const id of ids) {
-    const i = intro.get(id) || 0;
-    const n = native.get(id) || 0;
-    const e = endemic.get(id) || 0;
-    let label = i > n ? "introduced" : "native";
-    if (label === "native" && e > 0 && e * 2 >= n) {
-      label = (await endemicShare(id)) >= 0.5 ? "endemic" : "native";
+const NN_POOL = new Map();
+for (const round of [...NN_EXTRA, ...NN_DAILY]) {
+  for (const c of round.clues) {
+    if (
+      !NOT_ANIMALS.has(c.group) &&
+      !/ND/.test(c.licence) &&
+      !NN_SKIP[photoIdOf(c.photo)] &&
+      c.photo.startsWith(OPEN) &&
+      !NN_POOL.has(c.id)
+    ) {
+      NN_POOL.set(c.id, c);
     }
-    out.set(id, label);
+  }
+}
+
+/**
+ * Narrow nature's facts that carried metric units, as a visitor reads them
+ * here: in US units, with the precision of the original, in Narrow nature's
+ * own converted wording where it had one (2026-11-28). Keyed by the metric
+ * fact, so once day-list-facts.json itself is in US units these stop
+ * matching and its text is used as it is; then this table can go.
+ */
+const FACT_US = {
+  "Only the size of a chicken, it builds nest mounds of sand and leaf litter up to 4.5 meters tall and 9 meters across.":
+    "Only the size of a chicken, it builds nest mounds of sand and leaf litter up to 15 feet tall and 30 feet across.",
+  "It has nested at 6,500 meters, higher than any other bird, and has been seen following climbers on Mount Everest at 8,200 meters.":
+    "It has nested at 21,300 feet, higher than any other bird, and has been seen following climbers on Mount Everest at 26,900 feet.",
+  "Tomtits on the Snares Islands are entirely black and weigh about 20 grams, almost twice as much as birds on the main islands.":
+    "Tomtits on the Snares Islands are entirely black and weigh about 0.7 ounces, almost twice as much as birds on the main islands.",
+  "Its eyes are the largest of any land vertebrate, 50 millimetres across, which helps it spot predators at a great distance.":
+    "Its eyes are the largest of any land vertebrate, 2 inches across, which helps it spot predators at a great distance.",
+  "Its flights cover only about 500 meters, and a botched takeoff can end in a fatal crash into a branch or wire.":
+    "Its flights cover only about a third of a mile, and a botched takeoff can end in a fatal crash into a branch or wire.",
+  "Males measure about 25 to 28 mm from snout to vent, with a brown or gray back marked with stripes and a white belly.":
+    "Males measure about 1 to 1.1 inches from snout to vent, with a brown or gray back marked with stripes and a white belly.",
+  "Also called the tiger rattlesnake, it gives birth to live young in July and August, each about 25 centimetres long.":
+    "Also called the tiger rattlesnake, it gives birth to live young in July and August, each about 10 inches long.",
+  "Smaller ones can sprint about 10 to 20 meters across water without sinking, opening flaps on their hind feet for extra surface area.":
+    "Smaller ones can sprint about 30 to 65 feet across water without sinking, opening flaps on their hind feet for extra surface area.",
+  "The Guinness Book of World Records lists it as the world's fastest lizard, with a top sprint speed of 34.6 kilometers per hour.":
+    "The Guinness Book of World Records lists it as the world's fastest lizard, with a top sprint speed of 21.5 miles per hour.",
+  "First spotted in Taiwan in 1992, it has spread through the island's western lowlands but its poor cold tolerance keeps it below 500 meters.":
+    "First spotted in Taiwan in 1992, it has spread through the island's western lowlands but its poor cold tolerance keeps it below about 1,600 feet.",
+  "In the breeding season males sing a long, warbling trill that ends in a moan and can be heard over 30 km away underwater.":
+    "In the breeding season males sing a long, warbling trill that ends in a moan and can be heard over 18 miles away underwater.",
+  "During droughts, millions of migrating springbok once formed herds hundreds of kilometers long that could take several days to pass a town.":
+    "During droughts, millions of migrating springbok once formed herds over a hundred miles long that could take several days to pass a town.",
+  "Besides leaving cube-shaped dung, it digs burrows up to 20 meters long that echidnas, wallabies, birds and even koalas also use.":
+    "Besides leaving cube-shaped dung, it digs burrows up to 65 feet long that echidnas, wallabies, birds and even koalas also use.",
+  "Almost thumbless, with a gripping tail up to a meter long, it moves through the trees with an agility only Asia's gibbons can match.":
+    "Almost thumbless, with a gripping tail up to about 3 feet long, it moves through the trees with an agility only Asia's gibbons can match.",
+  "Since the early 1900s its range in Japan and the Russian Far East has spread over 500 kilometers north, possibly because of global warming.":
+    "Since the early 1900s its range in Japan and the Russian Far East has spread over 300 miles north, possibly because of global warming.",
+  "Named for the Serra do Itatiaia, it usually lives above the tree line, from 1,850 to 2,800 meters up.":
+    "Named for the Serra do Itatiaia, it usually lives above the tree line, from about 6,100 to 9,200 feet up.",
+  "Swiss botanist Henri Vaucher is honored in its scientific name, and it lives from sea level up to 3,100 meters.":
+    "Swiss botanist Henri Vaucher is honored in its scientific name, and it lives from sea level up to about 10,200 feet.",
+  "Females can reach 96 cm, more than twice a male's maximum of 46 cm, and give birth to live young.":
+    "Females can reach 38 inches, more than twice a male's maximum of 18 inches, and give birth to live young.",
+  "The pot-shaped knob on a male's snout, the ghara behind its name, lets him make a hiss that can be heard 75 meters away.":
+    "The pot-shaped knob on a male's snout, the ghara behind its name, lets him make a hiss that can be heard 250 feet away.",
+  "Unusually for a butterfly, the female lays her eggs in tree bark a meter or two up, close to the violets her caterpillars eat.":
+    "Unusually for a butterfly, the female lays her eggs in tree bark 3 to 6 feet up, close to the violets her caterpillars eat.",
+  "The world's largest land slug can grow past 30 centimeters, but it mostly eats mushrooms and algae and isn't considered a pest.":
+    "The world's largest land slug can grow past a foot long, but it mostly eats mushrooms and algae and isn't considered a pest.",
+  "A yearling female tagged on Svalbard crossed the polar ice to Greenland and on to Canada, covering 3,506 km in 76 days.":
+    "A yearling female tagged on Svalbard crossed the polar ice to Greenland and on to Canada, covering 2,179 miles in 76 days.",
+  "Not shy around people, it often flits within a few meters of them to catch insects stirred up by their walking or digging.":
+    "Not shy around people, it often flits within a few yards of them to catch insects stirred up by their walking or digging.",
+  "When alarmed, adults can shoot a foul-smelling spray up to a meter, which is why it's also called the Florida skunk roach.":
+    "When alarmed, adults can shoot a foul-smelling spray up to 3 feet, which is why it's also called the Florida skunk roach.",
+  "Females turn into males when they reach 12.7 cm long, and the switch takes 20 to 39 days to finish.":
+    "Females turn into males when they reach 5 inches long, and the switch takes 20 to 39 days to finish.",
+  "Feeding close to shore along kelp beds, it typically dives only about 5 meters, leaving deeper water further out to the imperial shag.":
+    "Feeding close to shore along kelp beds, it typically dives only about 16 feet, leaving deeper water further out to the imperial shag.",
+  "The caterpillars eat four kinds of Lepidosperma as well as Phlebocarya ciliata, and adults have a wingspan of about 35 millimeters.":
+    "The caterpillars eat four kinds of Lepidosperma as well as Phlebocarya ciliata, and adults have a wingspan of about 1.4 inches.",
+  "A courting male may run several meters to the hen to present her with a particular morsel.":
+    "A courting male may run several yards to the hen to present her with a particular morsel.",
+  "Using grass, moss, lichens and spider webs, the female builds a hanging nest up to 60 cm long with a hooded side entrance.":
+    "Using grass, moss, lichens and spider webs, the female builds a hanging nest up to 2 feet long with a hooded side entrance.",
+  "At 34 to 44 cm, its tail is longer than its head and body put together.":
+    "At 13 to 17 inches, its tail is longer than its head and body put together.",
+  "Only about 9 to 11 centimetres long, it has a large head with a bold face pattern, a stubby tail and a wide, flat bill.":
+    "Only about 3.5 to 4.5 inches long, it has a large head with a bold face pattern, a stubby tail and a wide, flat bill.",
+  "Just 35 to 44 millimetres long, it's among the smallest salamanders in the world and has no free-living larval stage.":
+    "Just 1.4 to 1.7 inches long, it's among the smallest salamanders in the world and has no free-living larval stage.",
+  "It dives deeper and longer than any other fur seal, with males reaching about 380 meters for around 15 minutes.":
+    "It dives deeper and longer than any other fur seal, with males reaching about 1,250 feet for around 15 minutes.",
+  "Males stake out a territory about 15 meters across that holds caterpillar food plants and aggressively defend it from other insects.":
+    "Males stake out a territory about 50 feet across that holds caterpillar food plants and aggressively defend it from other insects.",
+  "Living up to 79 years, it rarely strays more than 10 meters from its crevice, sometimes shared with a giant Pacific octopus.":
+    "Living up to 79 years, it rarely strays more than about 30 feet from its crevice, sometimes shared with a giant Pacific octopus.",
+  "Native to Florida and southern Alabama, Georgia and South Carolina, its females grow up to 90 millimeters long.":
+    "Native to Florida and southern Alabama, Georgia and South Carolina, its females grow up to about 3.5 inches long.",
+  "Up to 23 millimeters long, it's the largest pleasing fungus beetle across its range in eastern North America.":
+    "Up to nearly an inch long, it's the largest pleasing fungus beetle across its range in eastern North America.",
+  "Basking on stones or tree trunks with its wings lowered, it can warm its body as much as 7 degrees Celsius above the air.":
+    "Basking on stones or tree trunks with its wings lowered, it can warm its body as much as 13°F above the air.",
+  "Its tongue runs about 15 millimeters, so long that it often flies with it sticking out while gathering nectar.":
+    "Its tongue runs more than half an inch, so long that it often flies with it sticking out while gathering nectar.",
+  "Found from the British Isles east to Siberia and south to Morocco, it lives from sea level up to about 2,500 meters.":
+    "Found from the British Isles east to Siberia and south to Morocco, it lives from sea level up to about 8,200 feet.",
+  "About the weight of a ballpoint pen, it flies nonstop over open water for an average of 2,500 kilometers each fall.":
+    "About the weight of a ballpoint pen, it flies nonstop over open water for an average of 1,550 miles each fall.",
+  "Colors vary from black with yellow spots to all black, and it can be anywhere from 6 to 15 millimeters long.":
+    "Colors vary from black with yellow spots to all black, and it can be anywhere from a quarter inch to over half an inch long.",
+  "It's one of the few partly warm-blooded lizards, running up to 10 degrees Celsius warmer than its surroundings at night in breeding season.":
+    "It's one of the few partly warm-blooded lizards, running up to 18°F warmer than its surroundings at night in breeding season.",
+};
+const METRIC =
+  /\d[\d,.]*\s?(km|m|cm|mm|kg|g|ha)\b|kilomet|centimet|millimet|\bmetres?\b|\bmeters?\b|kilogram|\bgrams?\b|hectare|\blitres?\b|\bliters?\b|°C|celsius/i;
+
+/** A daily stowaway's fact, in US units; none if it still needs converting. */
+function factFor(id) {
+  const f = NN_FACTS[String(id)]?.fact ?? "";
+  if (!f) return "";
+  if (FACT_US[f]) return FACT_US[f];
+  return METRIC.test(f) ? "" : f;
+}
+
+/* ------------------------------------------------------------ photos */
+
+const OPEN_LICENCES = new Map([
+  ["cc0", "CC0"],
+  ["cc-by", "CC BY"],
+  ["cc-by-sa", "CC BY-SA"],
+  ["cc-by-nc", "CC BY-NC"],
+  ["cc-by-nc-sa", "CC BY-NC-SA"],
+]);
+const PHOTOS = existsSync(PHOTO_FILE)
+  ? JSON.parse(readFileSync(PHOTO_FILE, "utf8"))
+  : { checked: {}, skip: {} };
+
+/** iNaturalist's attribution can arrive double-encoded ("JÃ¶rg"). */
+function fixText(s) {
+  const t = String(s || "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!/[ÃÂ][\u0080-\u00ff]/.test(t)) return t;
+  const fixed = Buffer.from(t, "latin1").toString("utf8");
+  return fixed.includes("\ufffd") ? t : fixed;
+}
+const byOf = (photo) =>
+  fixText(photo.attribution)
+    .replace(/^\(c\)\s*/i, "")
+    .replace(/,?\s*(all|some) rights reserved.*$/i, "")
+    .replace(/,?\s*uploaded by.*$/i, "")
+    .trim() || "Unknown";
+
+/** The photos a species could use, in order, each with whether it's allowed. */
+function photoOptions(t) {
+  const list = [t.photo, ...(t.more ?? [])].filter(Boolean);
+  const seen = new Set();
+  const out = [];
+  for (const p of list) {
+    if (!p?.url || seen.has(p.id)) continue;
+    seen.add(p.id);
+    const licence = OPEN_LICENCES.get(
+      String(p.license_code || "").toLowerCase(),
+    );
+    const url = p.url.replace(/\/(square|small|thumb)\./, "/medium.");
+    if (!licence || !url.startsWith(OPEN)) continue;
+    if (NN_SKIP[String(p.id)] || PHOTOS.skip[String(p.id)]) continue;
+    out.push({
+      id: String(p.id),
+      url,
+      licence,
+      by: byOf(p),
+      checked: Boolean(PHOTOS.checked[String(p.id)]),
+    });
   }
   return out;
 }
 
 /**
- * A stowaway's record round a place: the circle from the place's middle that
- * takes in its whole boundary box plus MARGIN_KM.
+ * A species' photo: Narrow nature's if it has one, else the first checked
+ * photo, else the first one waiting to be checked (pending).
  */
-async function nearby(taxonId, place) {
-  const at = centre(place.bbox);
-  const corner = Math.max(
-    ...[
-      [place.bbox.w, place.bbox.n],
-      [place.bbox.e, place.bbox.n],
-      [place.bbox.w, place.bbox.s],
-      [place.bbox.e, place.bbox.s],
-    ].map(([lon, lat]) => km(at, { lon, lat })),
-  );
-  const radius = Math.ceil((corner + MARGIN_KM) / 10) * 10;
-  const where = {
-    taxon_id: String(taxonId),
-    lat: String(round4(at.lat)),
-    lng: String(round4(at.lon)),
-    radius: String(radius),
-  };
-  const count = async (extra) =>
-    (await api("observations", { ...where, ...extra, per_page: "0" }))
-      .total_results;
-  return {
-    radius,
-    margin: MARGIN_KM,
-    research: await count({ quality_grade: "research" }),
-    wild: await count({ captive: "false" }),
-    captive: await count({ captive: "true" }),
-    url: explore({ ...where, quality_grade: "research" }),
-    allUrl: explore(where),
-  };
-}
-
-/* -------------------------------------------------------- candidates */
-
-if (CANDIDATES) {
-  for (const round of EXTRA) {
-    const counts = await survey(round.placeId, round.month);
-    const own = round.clues.filter(usable).map((c) => c.id);
-    const here = [...counts.entries()]
-      .filter(([id, n]) => n >= 2 && !own.includes(id))
-      .sort((a, b) => b[1] - a[1])
-      .map(
-        ([id, n]) =>
-          `${POOL.get(id).name} (${POOL.get(id).group.slice(0, 4)}, ${n})`,
-      );
-    const ownList = round.clues
-      .filter(usable)
-      .map(
-        (c) => `${c.name} (${c.group.slice(0, 4)}, ${counts.get(c.id) ?? 0})`,
-      );
-    console.log(
-      `\n${round.name} · ${MONTHS[round.month - 1]} · ${regionOf(round)}\n  own: ${ownList.join(", ")}\n  more: ${here.join(", ") || "none"}`,
-    );
+function photoFor(id) {
+  const nn = NN_POOL.get(id);
+  if (nn) {
+    return {
+      id: photoIdOf(nn.photo),
+      url: nn.photo,
+      licence: nn.licence,
+      by: fixText(nn.by),
+      checked: true,
+      nn: true,
+    };
   }
-  process.exit(0);
+  const t = TAXA.get(id);
+  if (!t) return null;
+  const opts = photoOptions(t);
+  return (
+    opts.find((o) => o.checked) ??
+    (opts[0] ? { ...opts[0], pending: true } : null)
+  );
 }
 
-/* ------------------------------------------------------------ the days */
+/* ------------------------------------------------------- dictionaries */
 
 /**
- * Each hand: the place (a More lists round), its five locals by name, and
- * the stowaway with any alternates, tried in order until one passes the
- * check. The stowaway's home is found from the surveys: the More lists place
- * with the most research-grade records of it in that place's month, never a
- * place played the same day. A stowaway should pass at a glance: the same
- * kind of animal as some of the locals and a look or habitat that fits.
+ * English words, to tell a species name's ordinary words from proper nouns
+ * the site's name casing (species-name.js) doesn't know. LibreOffice's
+ * Hunspell dictionaries, fetched once into the cache.
  */
-const L = (place, locals, ...stow) => ({ place, locals, stow });
-const DAYS = [
-  [
-    L(
-      "Channel Islands National Park",
-      [
-        "Ochre Sea Star",
-        "California Quail",
-        "Western Gull",
-        "California Seahare",
-        "Island Fox",
-      ],
-      "Yellow-legged Gull",
-      "Silver Gull",
-    ),
-    L(
-      "The Swiss National Park",
-      [
-        "Northern Wheatear",
-        "European Common Frog",
-        "Swiss Brassy Ringlet",
-        "Red Deer",
-        "Northern Chamois",
-      ],
-      "Yellow-bellied Marmot",
-      "Hoary Marmot",
-    ),
-    L(
-      "Amboseli",
-      [
-        "Impala",
-        "Gray Crowned-Crane",
-        "Superb Starling",
-        "Thomson's Gazelle",
-        "Spotted Hyena",
-      ],
-      "Springbok",
-      "Gemsbok",
-    ),
-    L(
-      "Bako National Park",
-      [
-        "Brahminy Kite",
-        "Bornean Keeled Pit Viper",
-        "Common Water Monitor",
-        "Brown Marsh Frog",
-        "Bornean Copper-cheeked Frog",
-      ],
-      "Lace Monitor",
-      "Carpet Python",
-    ),
-    L(
-      "Kangaroo Island",
-      [
-        "Western Grey Kangaroo",
-        "Tammar Wallaby",
-        "Koala",
-        "Wild Turkey",
-        "Silver Gull",
-      ],
-      "Black-headed Gull",
-      "Western Gull",
-    ),
-  ],
-  [
-    L(
-      "Acadia National Park",
-      [
-        "Monarch",
-        "White-tailed Deer",
-        "North American Green Frog",
-        "Northern Acorn Barnacle",
-        "Jonah Crab",
-      ],
-      "Ochre Sea Star",
-      "Aggregating Anemone",
-    ),
-    L(
-      "The Pantanal",
-      [
-        "Southern Lapwing",
-        "Capybara",
-        "Hyacinth Macaw",
-        "Chestnut-bellied Guan",
-        "Great Kiskadee",
-      ],
-      "Marabou Stork",
-      "Hadada Ibis",
-    ),
-    L(
-      "Crete",
-      [
-        "Old World Swallowtail",
-        "Chocolate-band Snail",
-        "Middle Eastern Flower Scarab",
-        "Western Caspian Turtle",
-        "Cretan Wall Lizard",
-      ],
-      "Florida Red-bellied Cooter",
-      "Indian Roofed Turtle",
-    ),
-    L(
-      "Chitwan National Park",
-      [
-        "Rhesus Macaque",
-        "Tiger",
-        "Gharial",
-        "Terai Sacred Langur",
-        "Indian Rhinoceros",
-      ],
-      "American Alligator",
-      "Maroon Leaf Monkey",
-    ),
-    L(
-      "Lamington National Park",
-      [
-        "Australian Magpie",
-        "Laughing Kookaburra",
-        "Koala",
-        "Pied Currawong",
-        "Carpet Python",
-      ],
-      "Pied Crow",
-      "Hooded Crow",
-    ),
-  ],
-  [
-    L(
-      "Yosemite National Park",
-      [
-        "Steller's Jay",
-        "Western Fence Lizard",
-        "White-headed Woodpecker",
-        "Yosemite Toad",
-        "Pacific chorus frog",
-      ],
-      "Great Spotted Woodpecker",
-      "Japanese Tree Frog",
-    ),
-    L(
-      "Corcovado National Park",
-      [
-        "Black Spiny-tailed Iguana",
-        "Brown-throated Three-toed Sloth",
-        "Central American White-faced Capuchin",
-        "Many-scaled Anole",
-        "Bare-throated Tiger-Heron",
-      ],
-      "Ecuadorian Squirrel Monkey",
-      "Black Agouti",
-    ),
-    L(
-      "The Biebrza Marshes",
-      [
-        "White Wagtail",
-        "Hooded Crow",
-        "grass snake",
-        "European Fire-Bellied Toad",
-        "Aquatic Warbler",
-      ],
-      "Large-billed Crow",
-      "Pied Crow",
-    ),
-    L(
-      "Hwange National Park",
-      [
-        "Southern Giraffe",
-        "African Savanna Elephant",
-        "Southern Yellow-billed Hornbill",
-        "Impala",
-        "Common Ostrich",
-      ],
-      "Maasai Giraffe",
-      "Grant's Gazelle",
-    ),
-    L(
-      "Uluru-Kata Tjuta",
-      [
-        "Zebra Finch",
-        "Central Netted Dragon",
-        "Western Bowerbird",
-        "Inland Hooded Snake",
-        "Centralian Earless Dragon",
-      ],
-      "Desert Spiny Lizard",
-      "Roughtail Rock Agama",
-    ),
-  ],
-  [
-    L(
-      "Grand Canyon National Park",
-      [
-        "American Robin",
-        "Mule Deer",
-        "Gopher Snake",
-        "Common Side-blotched Lizard",
-        "Plateau Fence Lizard",
-      ],
-      "Roughtail Rock Agama",
-      "Iberian Rock Lizard",
-    ),
-    L(
-      "Iguazú National Park",
-      [
-        "Rufous Hornero",
-        "Plush-crested Jay",
-        "Western Collared Spiny Lizard",
-        "South American Coati",
-        "Saffron Finch",
-      ],
-      "Blue-gray Tanager",
-      "Common Raccoon",
-    ),
-    L(
-      "The New Forest",
-      [
-        "European Robin",
-        "Great Spotted Woodpecker",
-        "Gatekeeper",
-        "Brimstone Moth",
-        "Eastern Gray Squirrel",
-      ],
-      "American Robin",
-      "Oriental Magpie-Robin",
-      "North Island Robin",
-    ),
-    L(
-      "Jeju Island",
-      [
-        "Oriental Turtle-Dove",
-        "Japanese Tree Frog",
-        "Jeju Salamander",
-        "Brown-eared Bulbul",
-        "Eastern Spot-billed Duck",
-      ],
-      "Pacific chorus frog",
-      "White-winged Dove",
-    ),
-    L(
-      "Kosciuszko National Park",
-      [
-        "Red-necked Wallaby",
-        "Australian Wood Duck",
-        "Yellow-bellied Water Skink",
-        "Chameleon Grasshopper",
-        "Bare-nosed Wombat",
-      ],
-      "Eastern Spot-billed Duck",
-      "Crested Duck",
-    ),
-  ],
-  [
-    L(
-      "The Okefenokee Swamp",
-      [
-        "Northern Cardinal",
-        "Green Anole",
-        "American Alligator",
-        "Pygmy Rattlesnake",
-        "Florida Woods Cockroach",
-      ],
-      "Saltwater Crocodile",
-      "Common Water Monitor",
-    ),
-    L(
-      "Monteverde",
-      [
-        "Social Flycatcher",
-        "Giant Toad",
-        "Mantled Howler Monkey",
-        "Green-crowned Brilliant",
-        "Malachite",
-      ],
-      "Ornate Sunbird",
-      "Great Blue Turaco",
-    ),
-    L(
-      "Hortobágy",
-      [
-        "European Goldfinch",
-        "Eurasian Kestrel",
-        "European Tree Frog",
-        "Danube Crested Newt",
-        "Western Marsh Harrier",
-      ],
-      "Dickinson's Kestrel",
-      "Red-tailed Hawk",
-    ),
-    L(
-      "South Luangwa",
-      [
-        "African Savanna Elephant",
-        "Puku",
-        "Lilian's Lovebird",
-        "Hadada Ibis",
-        "Common Hippopotamus",
-      ],
-      "Indian Rhinoceros",
-      "Gharial",
-    ),
-    L(
-      "Taroko Gorge",
-      [
-        "Large-billed Crow",
-        "White-whiskered Laughingthrush",
-        "Formosan Rock Macaque",
-        "Indian Red Admiral",
-        "Common Mapwing",
-      ],
-      "Vervet Monkey",
-      "Terai Sacred Langur",
-    ),
-  ],
-  [
-    L(
-      "Rocky Mountain National Park",
-      [
-        "Coyote",
-        "Yellow-bellied Marmot",
-        "Broad-tailed Hummingbird",
-        "Brown-capped Rosy-Finch",
-        "Wyoming Ground Squirrel",
-      ],
-      "Green-crowned Brilliant",
-      "Red Deer",
-    ),
-    L(
-      "Península Valdés",
-      [
-        "South American Sea Lion",
-        "Black-faced Smooth-throated Lizard",
-        "Guanaco",
-        "Imperial Shag",
-        "Dolphin Gull",
-      ],
-      "Common Ostrich",
-      "Silver Gull",
-    ),
-    L(
-      "Lofoten",
-      [
-        "European Edible Sea Urchin",
-        "Common Moon Jelly",
-        "Lion's Mane Jelly",
-        "Hooded Crow",
-        "Atlantic Puffin",
-      ],
-      "Naked Green Sea Urchin",
-      "Festive Nudibranch",
-    ),
-    L(
-      "Danum Valley",
-      [
-        "Dark-eared Tree Frog",
-        "Prevost's Squirrel",
-        "Maroon Leaf Monkey",
-        "Common Water Monitor",
-        "Bornean Keeled Pit Viper",
-      ],
-      "Terai Sacred Langur",
-      "Ecuadorian Squirrel Monkey",
-    ),
-    L(
-      "The Daintree",
-      [
-        "Australian Brushturkey",
-        "Southern Cassowary",
-        "Orange-footed Scrubfowl",
-        "Australian Spectacled Monarch",
-        "Saltwater Crocodile",
-      ],
-      "Malayan Crested Fireback",
-      "Southern Crested Guineafowl",
-    ),
-  ],
-  [
-    L(
-      "Point Pelee National Park",
-      [
-        "Red-tailed Hawk",
-        "Canada Goose",
-        "Eastern Gray Squirrel",
-        "Eastern Warbling Vireo",
-        "Eastern Comma",
-      ],
-      "Pallas' Squirrel",
-      "Northern Gray-bellied Squirrel",
-    ),
-    L(
-      "Tikal",
-      [
-        "Little Blue Heron",
-        "Northern Jacana",
-        "Morelet's Seedeater",
-        "Black-throated Shrike-Tanager",
-        "Social Flycatcher",
-      ],
-      "Plush-crested Jay",
-      "Green-headed Tanager",
-    ),
-    L(
-      "The western Canary Islands",
-      [
-        "Yellow-legged Gull",
-        "Barbary Partridge",
-        "Island Canary",
-        "Tenerife Lizard",
-        "East Atlantic Sally Lightfoot Crab",
-      ],
-      "Madeira Lizard",
-      "Ornate Day Gecko",
-    ),
-    L(
-      "Bwindi Impenetrable Forest",
-      [
-        "Common Bulbul",
-        "Olive Baboon",
-        "Great Blue Turaco",
-        "Uganda blue-headed tree agama",
-        "Johnston's Chameleon",
-      ],
-      "Panther Chameleon",
-      "Taiwan Japalure",
-      "Rhesus Macaque",
-    ),
-    L(
-      "Fiordland",
-      [
-        "New Zealand Pigeon",
-        "Tomtit",
-        "Northern Chamois",
-        "Red Deer",
-        "Canada Goose",
-      ],
-      "Mule Deer",
-      "Puku",
-    ),
-  ],
-  [
-    L(
-      "Death Valley National Park",
-      [
-        "Turkey Vulture",
-        "White-crowned Sparrow",
-        "Anna's Hummingbird",
-        "Panamint Rattlesnake",
-        "Death Valley Pupfish",
-      ],
-      "Cape Sparrow",
-      "Zebra Finch",
-    ),
-    L(
-      "Yasuní National Park",
-      [
-        "Great Kiskadee",
-        "South American Common Toad",
-        "Ecuadorian Squirrel Monkey",
-        "Ecuador Poison Frog",
-        "Hoatzin",
-      ],
-      "Maroon Leaf Monkey",
-      "Vervet Monkey",
-    ),
-    L(
-      "The Lake District",
-      [
-        "Common Chaffinch",
-        "Black-headed Gull",
-        "Common Darter",
-        "Cinnabar moth",
-        "European Minnow",
-      ],
-      "Island Canary",
-      "Rufous-collared Sparrow",
-      "Light-vented Bulbul",
-    ),
-    L(
-      "Khao Yai",
-      [
-        "Common Water Monitor",
-        "Forest Garden Lizard",
-        "Northern Gray-bellied Squirrel",
-        "Variable Squirrel",
-        "Black-crested Bulbul",
-      ],
-      "Prevost's Squirrel",
-      "Eastern Gray Squirrel",
-    ),
-    L(
-      "K'gari",
-      [
-        "White-faced Heron",
-        "Rainbow Lorikeet",
-        "Lace Monitor",
-        "Carpet Python",
-        "Tiger Spider",
-      ],
-      "Little Blue Heron",
-      "Green Heron",
-    ),
-  ],
-  [
-    L(
-      "Shenandoah National Park",
-      [
-        "Dark-eyed Junco",
-        "Wild Turkey",
-        "Common Box Turtle",
-        "Shenandoah Salamander",
-        "Common Eastern Bumble Bee",
-      ],
-      "Jeju Salamander",
-      "Danube Crested Newt",
-    ),
-    L(
-      "Sian Ka'an",
-      [
-        "Double-crested Cormorant",
-        "Brown Anole",
-        "Collared Aracari",
-        "Turquoise-browed Motmot",
-        "Yucatan Vireo",
-      ],
-      "Gray-headed Kingfisher",
-      "Great Blue Turaco",
-    ),
-    L(
-      "Gran Paradiso",
-      [
-        "Whinchat",
-        "Silver-washed Fritillary",
-        "Northern Chamois",
-        "Marbled Ringlet",
-        "European Common Frog",
-      ],
-      "Anicia Checkerspot",
-      "Lorquin's Admiral",
-    ),
-    L(
-      "Kgalagadi Transfrontier Park",
-      [
-        "Common Ostrich",
-        "Sociable Weaver",
-        "Cape Sparrow",
-        "Gemsbok",
-        "Springbok",
-      ],
-      "Zebra Finch",
-      "Saffron Finch",
-    ),
-    L(
-      "Yangmingshan",
-      [
-        "Light-vented Bulbul",
-        "Pallas' Squirrel",
-        "Taiwan Japalure",
-        "Taiwan Common Toad",
-        "Chestnut Tiger",
-      ],
-      "Variable Squirrel",
-      "Eastern Gray Squirrel",
-    ),
-  ],
-  [
-    L(
-      "Glacier National Park",
-      [
-        "Steller's Jay",
-        "Lorquin's Admiral",
-        "Columbia Spotted Frog",
-        "Columbian Ground Squirrel",
-        "Hoary Marmot",
-      ],
-      "Northern Chamois",
-      "Red Deer",
-    ),
-    L(
-      "Tijuca National Park",
-      [
-        "South American Coati",
-        "African Hermit Spider",
-        "Rock River Frog",
-        "Santa Catarina Tree Toad",
-        "Amazon Green Anole",
-      ],
-      "Ecuador Poison Frog",
-      "Many-scaled Anole",
-    ),
-    L(
-      "Madeira",
-      [
-        "Speckled Wood",
-        "Iberian Green Frog",
-        "Berthelot's Pipit",
-        "Island Darter",
-        "Madeira Lizard",
-      ],
-      "Guttural Toad",
-      "Brown Marsh Frog",
-      "Ornate Day Gecko",
-    ),
-    L(
-      "Hluhluwe-iMfolozi Park",
-      [
-        "African Buffalo",
-        "Vervet Monkey",
-        "Nyala",
-        "Southern Crested Guineafowl",
-        "Common Warthog",
-      ],
-      "Rhesus Macaque",
-      "Olive Baboon",
-    ),
-    L(
-      "The Blue Mountains",
-      [
-        "Superb Fairywren",
-        "Eastern Water Skink",
-        "Bogong Moth",
-        "Sacred Kingfisher",
-        "Pied Currawong",
-      ],
-      "Common Sun Skink",
-      "Bojer's Skink",
-      "Karasburg Tree Skink",
-    ),
-  ],
-  [
-    L(
-      "Cape Cod National Seashore",
-      [
-        "Osprey",
-        "American Herring Gull",
-        "Longfin Inshore Squid",
-        "Well-ribbed Dove Snail",
-        "Double-crested Cormorant",
-      ],
-      "Silver Gull",
-      "Dolphin Gull",
-    ),
-    L(
-      "Padre Island",
-      [
-        "Great-tailed Grackle",
-        "Western Ribbon Snake",
-        "Keeled Earless Lizard",
-        "Common Raccoon",
-        "Texas Glowing Click Beetle",
-      ],
-      "Centralian Earless Dragon",
-      "Black-faced Smooth-throated Lizard",
-    ),
-    L(
-      "Lesbos",
-      [
-        "Small Copper",
-        "Scarce Swallowtail",
-        "Roughtail Rock Agama",
-        "East Aegean Green Lizard",
-        "Mytilene Bright Bush-Cricket",
-      ],
-      "Forest Garden Lizard",
-      "Taiwan Japalure",
-    ),
-    L(
-      "Doi Inthanon",
-      [
-        "Black-crested Bulbul",
-        "Yunnan Fulvetta",
-        "Lanna Green Pitviper",
-        "Taiga Flycatcher",
-        "Pallas' Squirrel",
-      ],
-      "Light-vented Bulbul",
-      "Common Bulbul",
-    ),
-    L(
-      "Tongariro National Park",
-      [
-        "New Zealand Fantail",
-        "North Island Robin",
-        "Tomtit",
-        "Common Chaffinch",
-        "Sigaus piliferus",
-      ],
-      "European Robin",
-      "Australian Spectacled Monarch",
-      "Taiga Flycatcher",
-    ),
-  ],
-  [
-    L(
-      "Zion National Park",
-      [
-        "Great Blue Heron",
-        "Spotted Towhee",
-        "Desert Spiny Lizard",
-        "Mule Deer",
-        "Wild Turkey",
-      ],
-      "Barbary Partridge",
-      "Southern Crested Guineafowl",
-    ),
-    L(
-      "Itatiaia National Park",
-      [
-        "Rufous-collared Sparrow",
-        "White-eyed Parakeet",
-        "Green-headed Tanager",
-        "Itatiaia Spinetail",
-        "Saffron Finch",
-      ],
-      "Black-throated Shrike-Tanager",
-      "Blue-gray Tanager",
-    ),
-    L(
-      "Abisko",
-      [
-        "Green-veined White",
-        "Cranberry Blue",
-        "Bombus balteatus",
-        "European Common Frog",
-        "Northern Wheatear",
-      ],
-      "Black-tailed Bumble Bee",
-      "Common Eastern Bumble Bee",
-    ),
-    L(
-      "Lake Nakuru",
-      [
-        "Common Warthog",
-        "Marabou Stork",
-        "Grant's Gazelle",
-        "Olive Baboon",
-        "Hadada Ibis",
-      ],
-      "Nyala",
-      "Puku",
-    ),
-    L(
-      "Lord Howe Island",
-      [
-        "Bluespot Butterflyfish",
-        "Threeband Butterflyfish",
-        "Bluetail Wrasse",
-        "Festive Nudibranch",
-        "Pied Currawong",
-      ],
-      "California Seahare",
-      "Naked Green Sea Urchin",
-    ),
-  ],
-  [
-    L(
-      "Santa Ana Wildlife Refuge",
-      [
-        "Great Kiskadee",
-        "White-winged Dove",
-        "Pond Slider",
-        "Gulf Fritillary",
-        "Sickle-winged Skipper",
-      ],
-      "Social Flycatcher",
-      "Rufous Hornero",
-    ),
-    L(
-      "Pacific Rim National Park",
-      [
-        "Bald Eagle",
-        "California Gull",
-        "Aggregating Anemone",
-        "Pacific Banana Slug",
-        "Salish Sea Sandpirate",
-      ],
-      "European Edible Sea Urchin",
-      "Naked Green Sea Urchin",
-    ),
-    L(
-      "Picos de Europa",
-      [
-        "Common Buzzard",
-        "Eurasian Griffon",
-        "Iberian Rock Lizard",
-        "Common Blue",
-        "Common Chaffinch",
-      ],
-      "Turkey Vulture",
-      "Red-tailed Hawk",
-    ),
-    L(
-      "Mauritius",
-      [
-        "Guttural Toad",
-        "Redleg Orbweaver",
-        "Tailless Tenrec",
-        "Mascarene Paradise-Flycatcher",
-        "Ornate Day Gecko",
-      ],
-      "Many-scaled Anole",
-      "Amazon Green Anole",
-    ),
-    L(
-      "Taman Negara",
-      [
-        "Common Sun Skink",
-        "Black-thighed Falconet",
-        "Malayan Crested Fireback",
-        "Giant Golden Orbweaver",
-        "Oriental Magpie-Robin",
-      ],
-      "Orange-footed Scrubfowl",
-      "Australian Brushturkey",
-    ),
-  ],
-  [
-    L(
-      "Isle Royale",
-      [
-        "Cedar Waxwing",
-        "American Toad",
-        "Chalk-fronted Corporal",
-        "Trumpeter Swan",
-        "Diervilla Clearwing",
-      ],
-      "Common Darter",
-      "Crimson Marsh Glider",
-    ),
-    L(
-      "Point Pelee National Park",
-      [
-        "Red-winged Blackbird",
-        "Wild Turkey",
-        "American Toad",
-        "Common Raccoon",
-        "Green Heron",
-      ],
-      "European Toad",
-      "Guttural Toad",
-    ),
-    L(
-      "The Lake District",
-      [
-        "European Toad",
-        "Viviparous Lizard",
-        "Speckled Wood",
-        "European Robin",
-        "Common Buzzard",
-      ],
-      "Red-tailed Hawk",
-      "Dickinson's Kestrel",
-    ),
-    L(
-      "The Bavarian Forest",
-      [
-        "Viviparous Lizard",
-        "European Comma",
-        "Common Slowworm",
-        "Ash-black Slug",
-        "Pine Hawkmoth",
-      ],
-      "Eastern Comma",
-      "Pacific Banana Slug",
-    ),
-    L(
-      "Kaziranga",
-      [
-        "Dusky Eagle-Owl",
-        "Indian Pied Starling",
-        "Grey-backed Shrike",
-        "Indian Roofed Turtle",
-        "White Wagtail",
-      ],
-      "Great Horned Owl",
-      "Superb Starling",
-    ),
-  ],
-];
+async function dictionary() {
+  const lower = new Set();
+  const proper = new Set();
+  for (const lang of ["en_US", "en_GB"]) {
+    const file = join(CACHE, `dict-${lang}.dic`);
+    if (!existsSync(file)) {
+      const res = await fetch(
+        `https://raw.githubusercontent.com/LibreOffice/dictionaries/master/en/${lang}.dic`,
+      );
+      writeFileSync(file, await res.text());
+    }
+    for (const line of readFileSync(file, "utf8").split("\n").slice(1)) {
+      const w = line.split("/")[0].trim();
+      if (!w) continue;
+      if (/^\p{Ll}/u.test(w)) lower.add(w.toLowerCase());
+      else if (/^\p{Lu}/u.test(w)) proper.add(w.toLowerCase());
+    }
+  }
+  for (const w of lower) proper.delete(w);
+  return { lower, proper };
+}
+const DICT = await dictionary();
 
-/* ------------------------------------------------------------ the build */
+/**
+ * Whether a species' name reads right on the site: every proper noun in it
+ * either keeps its capital (speciesName knows it) or is someone's name, and
+ * every place in it is hidden until the answer (nameParts), as the test
+ * checks. A word the dictionary doesn't know is fine as the last word (the
+ * kind of animal: "kiskadee") and not as a modifier, where it's more likely
+ * a place nobody listed.
+ */
+function nameOk(common) {
+  if (!common || /[\d()/&,]/.test(common)) return false;
+  const words = common.trim().split(/\s+/);
+  const mid = speciesName(common, { midSentence: true }).split(" ");
+  for (let i = 0; i < words.length; i++) {
+    const kept = /^\p{Lu}/u.test(mid[i] ?? "");
+    for (const part of words[i].split("-")) {
+      const bare = part.replace(/['\u2019]s?$/, "").replace(/[^\p{L}]/gu, "");
+      if (!bare) continue;
+      if (/['\u2019]s?$/.test(part)) continue;
+      if (kept) continue;
+      const w = bare.toLowerCase();
+      if (DICT.lower.has(w)) continue;
+      if (DICT.proper.has(w)) return false;
+      if (i < words.length - 1) return false;
+    }
+  }
+  const visible = nameParts(speciesName(common, { midSentence: true }))
+    .filter((p) => !p.hidden)
+    .flatMap((p) => p.text.trim().split(" "));
+  return !visible.some(
+    (w) => /^\p{Lu}/u.test(w) && !/['\u2019]s?$/.test(w) && w !== "Mormon",
+  );
+}
+
+/* ------------------------------------------------------------ places */
+
+/**
+ * Out of place's own places in each part of the world, at most, busiest
+ * first (the list is in that order). North America and Europe have far more
+ * than the sets need, and each place surveyed costs about five requests.
+ */
+const OWN_PLACES = { "North America": 60, Europe: 60 };
+const PLACES = new Map();
+const own = new Map();
+for (const p of readJson("scripts/out-of-place-places.json").places) {
+  if (NN_DAILY_IDS.has(p.id)) continue;
+  if (p.from !== "narrow-nature") {
+    const c =
+      p.cc === "RU"
+        ? centre(p.bbox).lon < 60
+          ? "Europe"
+          : "Asia"
+        : CC_CONTINENT[p.cc];
+    own.set(c, (own.get(c) ?? 0) + 1);
+    if (own.get(c) > (OWN_PLACES[c] ?? Infinity)) continue;
+  }
+  const bbox = {
+    w: round4(p.bbox.w),
+    e: round4(p.bbox.e),
+    s: round4(p.bbox.s),
+    n: round4(p.bbox.n),
+  };
+  const continent = continentOf({ ...p, bbox });
+  if (!continent) {
+    console.log(`  skip ${p.name}: no region box holds it`);
+    continue;
+  }
+  const c = centre(bbox);
+  PLACES.set(p.id, {
+    ...p,
+    bbox,
+    at: { lon: round4(c.lon), lat: round4(c.lat) },
+    continent,
+    pool: p.from === "narrow-nature" ? "daily" : "more",
+    nnMonth: NN_EXTRA.find((r) => r.placeId === p.id)?.month,
+  });
+}
+
+/**
+ * The daily sets take Narrow nature's More lists places, which the first
+ * fourteen days already use, topped up in each part of the world to
+ * DAILY_PLACES with the busiest of Out of place's own. Every other place is
+ * More sets'. A place never moves pools once a set has used it.
+ */
+const DAILY_PLACES = 16;
+{
+  const planned = new Map();
+  const planNow = JSON.parse(readFileSync(PLAN_FILE, "utf8"));
+  for (const pool of ["daily", "more"])
+    for (const set of planNow[pool])
+      for (const h of set) planned.set(h.p, pool);
+  const total = (p) => p.months.reduce((s, v) => s + v, 0);
+  for (const c of CONTINENTS) {
+    const here = [...PLACES.values()].filter((p) => p.continent === c);
+    for (const p of here) if (planned.has(p.id)) p.pool = planned.get(p.id);
+    let daily = here.filter((p) => p.pool === "daily").length;
+    for (const p of here
+      .filter((q) => q.pool === "more" && !planned.has(q.id))
+      .sort((a, b) => total(b) - total(a) || a.id - b.id)) {
+      if (daily >= DAILY_PLACES) break;
+      p.pool = "daily";
+      daily++;
+    }
+  }
+}
+
+/** A place's busiest months, at least two apart, Narrow nature's own first. */
+function monthsOf(p) {
+  const best = Math.max(...p.months);
+  const room = best >= 5000 ? 3 : best >= 1500 ? 2 : 1;
+  const gap = (a, b) => Math.min((a - b + 12) % 12, (b - a + 12) % 12);
+  const out = p.nnMonth ? [p.nnMonth] : [];
+  const order = p.months
+    .map((n, i) => ({ n, m: i + 1 }))
+    .sort((a, b) => b.n - a.n);
+  for (const { n, m } of order) {
+    if (out.length >= room) break;
+    if (n < Math.max(MONTH_MIN, best * 0.45)) break;
+    if (out.some((x) => gap(x, m) < 2)) continue;
+    out.push(m);
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------ surveys */
+
+/** Every species seen, by taxon id. */
+const TAXA = new Map();
+function register(t) {
+  if (!t?.id) return;
+  const have = TAXA.get(t.id);
+  if (have) return;
+  TAXA.set(t.id, {
+    id: t.id,
+    sci: t.name,
+    common: t.preferred_common_name ?? "",
+    iconic: t.iconic_taxon_name ?? "Animalia",
+    rank: t.rank,
+    anc: t.ancestor_ids ?? [],
+    obs: t.observations_count ?? 0,
+    photo: t.default_photo ?? null,
+    wiki: t.wikipedia_url ?? "",
+  });
+}
+
+/** Research-grade animal records at a place in a month, by taxon id. */
+const SURVEY = new Map();
+async function surveyAt(pid, month) {
+  const key = `${pid}-${month}`;
+  if (SURVEY.has(key)) return SURVEY.get(key);
+  const data = await api("observations/species_counts", {
+    place_id: String(pid),
+    month: String(month),
+    quality_grade: "research",
+    taxon_id: "1",
+    per_page: "500",
+    locale: "en",
+  });
+  const counts = new Map();
+  for (const row of data.results || []) {
+    if (row.taxon?.rank !== "species") continue;
+    register(row.taxon);
+    counts.set(row.taxon.id, row.count);
+  }
+  SURVEY.set(key, counts);
+  return counts;
+}
+
+/** Records of particular species at a place in a month, for ones a survey's top 500 missed. */
+async function countsAt(pid, month, ids) {
+  const out = new Map();
+  for (let i = 0; i < ids.length; i += 100) {
+    const data = await api("observations/species_counts", {
+      place_id: String(pid),
+      month: String(month),
+      quality_grade: "research",
+      taxon_id: ids.slice(i, i + 100).join(","),
+      per_page: "200",
+      locale: "en",
+    });
+    for (const row of data.results || []) {
+      register(row.taxon);
+      out.set(row.taxon.id, row.count);
+    }
+  }
+  return out;
+}
+
+async function flaggedAll(pid, flagName) {
+  const out = new Map();
+  for (let page = 1; page <= 6; page++) {
+    const data = await api("observations/species_counts", {
+      place_id: String(pid),
+      quality_grade: "research",
+      taxon_id: "1",
+      per_page: "500",
+      page: String(page),
+      [flagName]: "true",
+    });
+    for (const row of data.results || []) out.set(row.taxon.id, row.count);
+    if ((data.results || []).length < 500) break;
+  }
+  return out;
+}
+
+/**
+ * Native, introduced or endemic at a place, as build-day-list.mjs decides:
+ * introduced when more of the place's research-grade records of it are
+ * flagged introduced than native; endemic when at least half the native
+ * ones are flagged endemic and at least half its records worldwide are too.
+ * Anything never flagged is native.
+ */
+const STANDING = new Map();
+async function standingsAt(pid) {
+  if (STANDING.has(pid)) return STANDING.get(pid);
+  const intro = await flaggedAll(pid, "introduced");
+  const endemic = await flaggedAll(pid, "endemic");
+  const ids = [...new Set([...intro.keys(), ...endemic.keys()])];
+  const native = new Map();
+  for (let i = 0; i < ids.length; i += 150) {
+    const data = await api("observations/species_counts", {
+      place_id: String(pid),
+      quality_grade: "research",
+      taxon_id: ids.slice(i, i + 150).join(","),
+      per_page: "500",
+      native: "true",
+    });
+    for (const row of data.results || []) native.set(row.taxon.id, row.count);
+  }
+  const out = new Map();
+  for (const id of ids) {
+    out.set(id, {
+      i: intro.get(id) || 0,
+      n: native.get(id) || 0,
+      e: endemic.get(id) || 0,
+    });
+  }
+  STANDING.set(pid, out);
+  return out;
+}
+/** Introduced or not, from the flags alone: enough to pick a hand. */
+function standingOf(pid, id) {
+  const f = STANDING.get(pid)?.get(id);
+  return f && f.i > f.n ? "introduced" : "native";
+}
+/**
+ * A local's label: introduced or native. Narrow nature also marks endemics
+ * (two more requests a species, for its worldwide share), but Out of place
+ * never shows that word, only who was brought, so it isn't worked out here.
+ */
+async function labelOf(pid, id) {
+  await standingsAt(pid);
+  return standingOf(pid, id);
+}
+
+/* -------------------------------------------------- ancestors and kin */
+
+/**
+ * Which of a candidate's ancestors are its family and its order, by taxon id,
+ * from iNaturalist's open data taxa table (taxa.csv.gz on the open-data
+ * bucket, refreshed monthly: id, ancestry, rank, name), fetched once into the
+ * cache. No API calls, which mattered on 2026-11-28 when the API was
+ * throttling the address this ran from.
+ */
+const RANKS = new Map();
+async function loadRanks(ids) {
+  const want = new Set(ids);
+  const file = join(CACHE, "taxa.csv.gz");
+  if (!existsSync(file)) {
+    const res = await fetch(
+      "https://inaturalist-open-data.s3.amazonaws.com/taxa.csv.gz",
+      { headers: { "Accept-Encoding": "identity" } },
+    );
+    writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+  }
+  const raw = readFileSync(file);
+  // Gzipped as stored; plain if a fetch already undid the gzip.
+  const text = (
+    raw[0] === 0x1f && raw[1] === 0x8b ? gunzipSync(raw) : raw
+  ).toString("utf8");
+  for (const line of text.split("\n")) {
+    const tab = line.indexOf("\t");
+    const id = Number(line.slice(0, tab));
+    if (!want.has(id)) continue;
+    const [, , , rank, name] = line.split("\t");
+    if (rank === "family" || rank === "order") RANKS.set(id, { rank, name });
+  }
+}
+const ancestorAt = (t, rank) =>
+  t.anc.find((a) => RANKS.get(a)?.rank === rank) ?? null;
+const genusOf = (t) => (t.genus ??= t.sci.split(" ")[0]);
+const familyOf = (t) =>
+  t.family !== undefined ? t.family : (t.family = ancestorAt(t, "family"));
+const orderOf = (t) =>
+  t.order !== undefined ? t.order : (t.order = ancestorAt(t, "order"));
+
+/** How a species reads as a card: the kind of animal it is, for mixing a hand. */
+function weightOf(t) {
+  const fam = RANKS.get(familyOf(t))?.name ?? "";
+  const ord = RANKS.get(orderOf(t))?.name ?? "";
+  switch (t.iconic) {
+    case "Mammalia":
+      return 1.15;
+    case "Aves":
+      return 1;
+    case "Reptilia":
+    case "Amphibia":
+      return 1.05;
+    case "Actinopterygii":
+      return 0.85;
+    case "Mollusca":
+      return 0.7;
+    case "Arachnida":
+      return ord === "Araneae" ? 0.5 : 0.25;
+    case "Insecta":
+      if (
+        /^(Papilionidae|Pieridae|Nymphalidae|Lycaenidae|Hesperiidae|Riodinidae)$/.test(
+          fam,
+        )
+      )
+        return 0.95;
+      if (ord === "Odonata") return 0.9;
+      if (ord === "Lepidoptera") return 0.75;
+      if (/^(Coleoptera|Mantodea|Orthoptera|Hymenoptera|Hemiptera)$/.test(ord))
+        return 0.6;
+      return 0.45;
+    default:
+      return 0.8;
+  }
+}
+
+/** A species that can be a card at all. */
+function isCard(t) {
+  return (
+    t &&
+    t.rank === "species" &&
+    !NOT_ANIMALS.has(t.iconic) &&
+    !NEVER.has(t.sci.toLowerCase()) &&
+    !/^(domestic|feral) /i.test(t.common) &&
+    nameOk(t.common)
+  );
+}
+
+const TALLY_NAMES = { rejected: 0 };
+
+/* ------------------------------------------------------------ the plan */
+
+const plan = JSON.parse(readFileSync(PLAN_FILE, "utf8"));
+
+/* ------------------------------------------------------------ fetch all */
+
+console.log(`${PLACES.size} places`);
+let done = 0;
+for (const p of PLACES.values()) {
+  p.surveyed = monthsOf(p);
+  for (const m of p.surveyed) await surveyAt(p.id, m);
+  await standingsAt(p.id);
+  if (++done % 25 === 0)
+    console.log(`  surveyed ${done} places (${stats.fetched} fetched)`);
+}
+// Planned hands may use a month the survey didn't pick (the first fourteen days).
+for (const set of [...plan.daily, ...plan.more]) {
+  for (const h of set) {
+    const p = PLACES.get(h.p);
+    if (p && !p.surveyed.includes(h.m)) {
+      p.surveyed.push(h.m);
+      await surveyAt(h.p, h.m);
+    }
+  }
+}
+
+/** Where each species was recorded: place, month, count. */
+const SEEN = new Map();
+for (const [key, counts] of SURVEY) {
+  const [pid, m] = key.split("-").map(Number);
+  for (const [id, n] of counts) {
+    if (!SEEN.has(id)) SEEN.set(id, []);
+    SEEN.get(id).push({ pid, m, n });
+  }
+}
+// A card is one of the most recorded animals somewhere: among the top
+// TOP_AT of some place's month. That's every local a hand would reach for and
+// every stowaway worth meeting, and it keeps the lookups below to a few hundred.
+const TOP_AT = 60;
+const TOPSET = new Set();
+for (const counts of SURVEY.values()) {
+  let k = 0;
+  for (const [id, n] of [...counts].sort((a, b) => b[1] - a[1])) {
+    if (k >= TOP_AT || n < LOCAL_MIN) break;
+    const t = TAXA.get(id);
+    if (!isCard(t) || t.obs < LOCAL_FAME) continue;
+    TOPSET.add(id);
+    k++;
+  }
+}
+const candidates = [...TOPSET].map((id) => TAXA.get(id));
+TALLY_NAMES.rejected = [...TAXA.values()].filter(
+  (t) =>
+    t.rank === "species" &&
+    !NOT_ANIMALS.has(t.iconic) &&
+    t.obs >= LOCAL_FAME &&
+    t.common &&
+    !nameOk(t.common),
+).length;
+await loadRanks(candidates.flatMap((t) => t.anc.slice(-14, -1)));
+console.log(`${TAXA.size} species seen, ${candidates.length} could be cards`);
+
+// Species whose default photo can't be used need their other photos. Asked
+// for in sorted batches of 30, so a rerun asks the same questions and the
+// cache answers them.
+async function morePhotos(ids) {
+  const want = ids
+    .filter((id) => {
+      const t = TAXA.get(id);
+      return t && !t.more && !NN_POOL.has(id);
+    })
+    .sort((a, b) => a - b);
+  for (let i = 0; i < want.length; i += 30) {
+    const chunk = want.slice(i, i + 30);
+    const data = await api(`taxa/${chunk.join(",")}`, { locale: "en" });
+    for (const r of data.results || []) {
+      const t = TAXA.get(r.id);
+      if (t) t.more = (r.taxon_photos || []).map((tp) => tp.photo);
+    }
+    for (const id of chunk) {
+      const t = TAXA.get(id);
+      if (t && !t.more) t.more = [];
+    }
+  }
+}
+
+// A species takes Narrow nature's photo, or its own default photo when that's
+// openly licensed on the open-data bucket. Its other photos are asked for
+// only when the default was turned away on a contact sheet: one call each.
+// Only worth asking when new photos may be dealt: another photo would need
+// checking before it could be used.
+for (const t of candidates) {
+  if (
+    NEW_PHOTOS &&
+    !NN_POOL.has(t.id) &&
+    PHOTOS.skip[String(t.photo?.id)] &&
+    !t.more
+  )
+    await morePhotos([t.id]);
+  if (!t.more) t.more = [];
+}
+
+/* ------------------------------------------------------------ evidence */
+
+const EVIDENCE = new Map();
+/**
+ * A stowaway's records round a place, in the circle from the place's middle
+ * that takes in its whole box plus MARGIN_KM: every record by quality grade
+ * (observations/quality_grades). None at all is the usual answer, and then
+ * there's nothing wild, research grade or captive. Only when there are some
+ * does it ask again for the wild ones (not captive) and the captive count.
+ * New hands need none at all; the first fourteen days allow captive ones.
+ */
+async function evidenceFor(taxonId, place) {
+  const key = `${taxonId}@${place.id}`;
+  if (EVIDENCE.has(key)) return EVIDENCE.get(key);
+  const { at, radius } = circleOf(place.bbox, MARGIN_KM);
+  const where = {
+    taxon_id: String(taxonId),
+    lat: String(at.lat),
+    lng: String(at.lon),
+    radius: String(radius),
+  };
+  const any = await api("observations/quality_grades", where);
+  const total = (any.results || []).reduce((s, r) => s + r.count, 0);
+  let ev = { radius, research: 0, wild: 0, captive: 0, total };
+  if (total) {
+    const grades = await api("observations/quality_grades", {
+      ...where,
+      captive: "false",
+    });
+    let wild = 0;
+    let research = 0;
+    for (const r of grades.results || []) {
+      wild += r.count;
+      if (r.quality_grade === "research") research += r.count;
+    }
+    const captive = (
+      await api("observations", { ...where, captive: "true", per_page: "0" })
+    ).total_results;
+    ev = { radius, research, wild, captive, total };
+  }
+  EVIDENCE.set(key, ev);
+  return ev;
+}
+
+/**
+ * Which of `ids` have any record at all round a place, wild or captive, any
+ * grade, any month: one species_counts call for the whole shortlist, in the
+ * circle evidenceFor searches. A row counts for a candidate if it's the
+ * candidate or anything below it (a subspecies), so a record named only to
+ * subspecies still rules the species out. A candidate with no row has no
+ * record there at all, which is the stowaway rule; `--verify` asks
+ * observations/quality_grades again for a sample of hands to confirm it.
+ */
+async function presentNear(ids, place) {
+  if (!ids.length) return new Set();
+  const { at, radius } = circleOf(place.bbox, MARGIN_KM);
+  const data = await api("observations/species_counts", {
+    taxon_id: ids.join(","),
+    lat: String(at.lat),
+    lng: String(at.lon),
+    radius: String(radius),
+    per_page: "500",
+  });
+  const want = new Set(ids);
+  const out = new Set();
+  for (const r of data.results || []) {
+    for (const a of [r.taxon.id, ...(r.taxon.ancestor_ids ?? [])])
+      if (want.has(a)) out.add(a);
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------ dealing */
+
+/** What the automatic checks turned away while dealing, for the data report. */
+const TALLY = {
+  stowNear: 0,
+  stowWild: 0,
+  stowNoHome: 0,
+  stowIntroducedHome: 0,
+  stowNoPhoto: 0,
+  handNoStow: 0,
+  handFewLocals: 0,
+  namesRejected: 0,
+  photosSkipped: 0,
+};
+
+/** The places a species could call home: busiest first, never where people brought it. */
+function homesOf(id, avoid) {
+  return (SEEN.get(id) ?? [])
+    .filter(
+      ({ pid, n }) =>
+        n >= HOME_MIN &&
+        !avoid.has(pid) &&
+        standingOf(pid, id) !== "introduced",
+    )
+    .sort((a, b) => b.n - a.n || a.pid - b.pid);
+}
 
 /** A fixed shuffle per hand, so the stowaway sits in a different slot each time. */
 function shuffle(items, seed) {
@@ -1260,207 +1046,728 @@ function shuffle(items, seed) {
   }
   return out;
 }
-
-const placeOut = (round) => ({
-  placeId: round.placeId,
-  name: round.name,
-  region: round.region,
-  month: round.month,
-  bbox: round.bbox,
-  at: {
-    lon: round4(centre(round.bbox).lon),
-    lat: round4(centre(round.bbox).lat),
-  },
-  url: `https://www.inaturalist.org/places/${round.placeId}`,
-});
-
-const card = (c, extra) => ({
-  id: c.id,
-  name: speciesName(c.name),
-  sci: c.sci,
-  group: c.group,
-  standing: "native",
-  fact: c.fact || "",
-  wiki: c.wiki || "",
-  photo: c.photo,
-  by: c.by,
-  licence: c.licence,
-  photoSource: c.photoSource,
-  ...extra,
-});
-
-const surveys = new Map();
-async function surveyOf(round) {
-  const key = `${round.placeId}-${round.month}`;
-  if (!surveys.has(key)) {
-    surveys.set(key, await survey(round.placeId, round.month));
+const hash = (...xs) => {
+  let h = 2166136261;
+  for (const x of xs.join("|")) {
+    h ^= x.charCodeAt(0);
+    h = Math.imul(h, 16777619);
   }
-  return surveys.get(key);
+  return (h >>> 0) / 4294967296;
+};
+
+/** Usage so far, for one pool. */
+function tally(sets) {
+  const t = {
+    placeUses: new Map(),
+    placeLast: new Map(),
+    placeMonth: new Map(),
+    localAt: new Map(),
+    localUses: new Map(),
+    localLast: new Map(),
+    stowUses: new Map(),
+    stowLast: new Map(),
+  };
+  sets.forEach((set, i) => record(t, set, i));
+  return t;
+}
+function record(t, set, i) {
+  for (const h of set) {
+    for (const id of h.o) DEALT.add(id);
+    t.placeUses.set(h.p, (t.placeUses.get(h.p) ?? 0) + 1);
+    t.placeLast.set(h.p, i);
+    const pm = `${h.p}-${h.m}`;
+    t.placeMonth.set(pm, (t.placeMonth.get(pm) ?? 0) + 1);
+    if (!t.localAt.has(h.p)) t.localAt.set(h.p, new Set());
+    for (const id of h.l) {
+      t.localAt.get(h.p).add(id);
+      t.localUses.set(id, (t.localUses.get(id) ?? 0) + 1);
+      t.localLast.set(id, i);
+    }
+    t.stowUses.set(h.s, (t.stowUses.get(h.s) ?? 0) + 1);
+    t.stowLast.set(h.s, i);
+  }
 }
 
-const problems = [];
-const days = [];
-const seenPlaces = new Map();
-const usedStow = new Set();
-let n = 0;
-for (const [d, dayHands] of DAYS.entries()) {
-  if (dayHands.length !== PER_DAY) {
-    throw new Error(`Day ${d + 1} has ${dayHands.length} hands`);
-  }
-  const todays = new Set(dayHands.map((h) => h.place));
-  if (todays.size !== PER_DAY) throw new Error(`Day ${d + 1} repeats a place`);
-  const out = [];
-  for (const h of dayHands) {
-    n++;
-    const round = PLACES.get(h.place);
-    if (!round) throw new Error(`${h.place} isn't a More lists place`);
-    const counts = await surveyOf(round);
-    const locals = h.locals.map(poolByName);
-    if (new Set(locals.map((c) => c.id)).size !== 5) {
-      throw new Error(`${h.place}: locals repeat`);
-    }
-    for (const c of locals) {
-      const got = counts.get(c.id) ?? 0;
-      if (got < 2) problems.push(`${h.place}: ${c.name} has ${got} records`);
-    }
-    const before = seenPlaces.get(h.place);
-    if (before) {
-      const shared = locals.filter((c) => before.includes(c.id));
-      if (shared.length) {
-        problems.push(
-          `${h.place} again with ${shared.map((c) => c.name).join(", ")}`,
-        );
-      }
-    }
-    seenPlaces.set(h.place, [...(before ?? []), ...locals.map((c) => c.id)]);
-    const standing = await standings(
-      round.placeId,
-      locals.map((c) => c.id),
-    );
+/** A species whose photo is Narrow nature's, checked by eye here, or already in a hand. */
+const DEALT = new Set();
+const seenPhoto = (id) =>
+  NN_POOL.has(id) ||
+  DEALT.has(id) ||
+  Boolean(PHOTOS.checked[String(TAXA.get(id)?.photo?.id)]);
 
-    // The stowaway: the first that's never been recorded near the place
-    // and has a home among the More lists places.
-    let stow = null;
-    for (const name of h.stow) {
-      const c = poolByName(name);
-      if (locals.some((x) => x.id === c.id)) continue;
-      // Home is where it lives on its own: the place with the most records
-      // of it that month, passing over any where people brought it (the
-      // guttural toad and panther chameleon on Mauritius).
-      const homes = [];
-      for (const r of EXTRA) {
-        if (r.name === h.place || todays.has(r.name)) continue;
-        const k = (await surveyOf(r)).get(c.id) ?? 0;
-        if (k >= 2) homes.push({ r, k });
-      }
-      homes.sort((a, b) => b.k - a.k);
-      let home = null;
-      let best = 0;
-      for (const { r, k } of homes) {
-        const label = (await standings(r.placeId, [c.id])).get(c.id);
-        if (label === "introduced") {
-          console.log(`  ${name} was brought to ${r.name}, not its home`);
-          continue;
-        }
-        home = r;
-        best = k;
-        break;
-      }
-      if (!home) {
-        console.log(`  ${h.place}: ${name} has no home among the More lists`);
-        continue;
-      }
-      const ev = await nearby(c.id, round);
-      if (ev.research || ev.wild) {
-        console.log(
-          `  ${h.place}: ${name} fails (${ev.research} research grade, ${ev.wild} wild within ${ev.radius} km)`,
-        );
-        continue;
-      }
-      stow = { c, home, records: best, ev };
-      break;
-    }
-    if (!stow) {
-      problems.push(`${h.place}: no stowaway passed`);
+const usable = (id) => {
+  const ph = photoFor(id);
+  return Boolean(ph && (ph.checked || NEW_PHOTOS));
+};
+
+/**
+ * Every stowaway a place could have, worked out once per place: species from
+ * the candidates with 800 records worldwide and a home elsewhere that look
+ * like something recorded here (the same genus or family as one of its 40
+ * most recorded animals, or the same genus as anything recorded here), best
+ * matched first. The top 150 are searched round the place in one call
+ * (presentNear), and only those with no record there at all are kept. Hands
+ * at the place then deal from that list, so a place costs one request
+ * however many hands it deals: the API was throttling to about one request
+ * in 15 s on 2026-11-28.
+ */
+const PLACE_STOW = new Map();
+const PLACE_SHORTLIST = 150;
+async function placeStowaways(p) {
+  if (PLACE_STOW.has(p.id)) return PLACE_STOW.get(p.id);
+  const here = new Map();
+  for (const mm of p.surveyed) {
+    for (const [id, n] of SURVEY.get(`${p.id}-${mm}`) ?? [])
+      here.set(id, Math.max(n, here.get(id) ?? 0));
+  }
+  const best = [...here]
+    .filter(([id, n]) => n >= LOCAL_MIN && TOPSET.has(id))
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 40)
+    .map(([id]) => TAXA.get(id));
+  const genera = new Set(best.map(genusOf));
+  const families = new Set(best.map(familyOf).filter(Boolean));
+  const allGenera = new Set(
+    [...here.keys()]
+      .map((id) => TAXA.get(id))
+      .filter(Boolean)
+      .map(genusOf),
+  );
+  const scored = [];
+  for (const s of candidates) {
+    // Not filtered on photos here, so turning a photo away later doesn't
+    // change the search's URL and the cache still answers it.
+    if (here.has(s.id) || s.obs < STOW_FAME) continue;
+    const g = genusOf(s);
+    const f = familyOf(s);
+    const match = genera.has(g)
+      ? 4
+      : f && families.has(f)
+        ? 3
+        : allGenera.has(g)
+          ? 2.5
+          : 0;
+    if (!match) continue;
+    if (!homesOf(s.id, new Set([p.id])).length) continue;
+    const fact = p.pool === "daily" && factFor(s.id) ? 1.5 : 0;
+    scored.push({
+      s,
+      score: match + fact + 0.5 * Math.log10(s.obs) + 0.3 * hash(s.id, p.id),
+    });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  const list = scored.slice(0, PLACE_SHORTLIST).map((x) => x.s);
+  const present = await presentNear(
+    list.map((x) => x.id),
+    p,
+  );
+  TALLY.stowNear += present.size;
+  const out = {
+    absent: list.filter((x) => !present.has(x.id)),
+    genera: allGenera,
+  };
+  PLACE_STOW.set(p.id, out);
+  return out;
+}
+
+/**
+ * One hand at place `p` in month `m`: the stowaway first (it has to look
+ * like it belongs), then five locals with one it resembles among them.
+ */
+async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
+  const counts = SURVEY.get(`${p.id}-${m}`);
+  const here = new Set();
+  for (const mm of p.surveyed) {
+    for (const [id] of SURVEY.get(`${p.id}-${mm}`) ?? []) here.add(id);
+  }
+  const usedHere = t.localAt.get(p.id) ?? new Set();
+  const locals = [...counts]
+    .filter(([id, n]) => {
+      const tx = TAXA.get(id);
+      return (
+        n >= LOCAL_MIN &&
+        TOPSET.has(id) &&
+        isCard(tx) &&
+        tx.obs >= LOCAL_FAME &&
+        !usedHere.has(id) &&
+        !inSet.has(id) &&
+        // A local isn't back within three days of the last time.
+        !(
+          pool === "daily" &&
+          setIdx - (t.localLast.get(id) ?? -1e9) <= LOCAL_GAP
+        ) &&
+        (t.localUses.get(id) ?? 0) < LOCAL_USES[pool]
+      );
+    })
+    .map(([id, n]) => {
+      const tx = TAXA.get(id);
+      // A species whose photo has been checked by eye already (Narrow
+      // nature's, or one dealt before) goes a little ahead, so the sets
+      // reuse checked photos rather than each bringing new ones.
+      const score =
+        weightOf(tx) * (Math.log10(n + 1) + 0.8 * Math.log10(tx.obs)) +
+        (seenPhoto(id) ? 0.6 : 0) +
+        0.05 * hash(id, setIdx);
+      return { id, n, tx, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 40);
+  if (locals.length < 8) return null;
+  await morePhotos(locals.map((x) => x.id));
+  const top = locals.filter((x) => usable(x.id)).slice(0, 25);
+  if (top.length < 8) return null;
+
+  // Stowaway candidates: the same genus or family as a top local, or the
+  // same genus as anything recorded here, from somewhere else, and never
+  // recorded round here at all (placeStowaways).
+  const byGenus = new Map();
+  const byFamily = new Map();
+  for (const x of top) {
+    const g = genusOf(x.tx);
+    const f = familyOf(x.tx);
+    if (!byGenus.has(g)) byGenus.set(g, x);
+    if (f && !byFamily.has(f)) byFamily.set(f, x);
+  }
+  const ps = await placeStowaways(p);
+  const cands = [];
+  for (const s of ps.absent) {
+    if (inSet.has(s.id) || !usable(s.id)) continue;
+    if (
+      pool === "more" &&
+      (DAILY_STOW.get(s.id) ?? []).some((q) => km(q, p.at) < CROSS_KM)
+    )
+      continue;
+    if ((t.stowUses.get(s.id) ?? 0) >= STOW_USES[pool]) continue;
+    const last = t.stowLast.get(s.id);
+    if (last !== undefined && setIdx - last <= 1) continue;
+    const g = genusOf(s);
+    const f = familyOf(s);
+    let match = 0;
+    let anchor = null;
+    if (byGenus.has(g)) {
+      match = 4;
+      anchor = byGenus.get(g);
+    } else if (f && byFamily.has(f)) {
+      match = 3;
+      anchor = byFamily.get(f);
+    } else if (ps.genera.has(g)) match = 2.5;
+    if (!match) continue;
+    let homes = homesOf(s.id, avoidHomes);
+    if (!homes.length) {
+      TALLY.stowNoHome++;
       continue;
     }
-    if (usedStow.has(stow.c.id)) {
-      console.log(`  note: ${stow.c.name} is a stowaway twice`);
+    // Home is where it's most recorded; if that's already another hand's
+    // home today, the next place where it's nearly as common, so a set
+    // doesn't send three stowaways to the same place.
+    if (homesInSet.has(homes[0].pid)) {
+      const alt = homes.find(
+        (x) => !homesInSet.has(x.pid) && x.n * 2 >= homes[0].n,
+      );
+      if (alt) homes = [alt];
     }
-    usedStow.add(stow.c.id);
-
-    const homeOut = placeOut(stow.home);
-    const placeInfo = placeOut(round);
-    const continent = regionOf(round);
-    const homeKm = Math.round(km(placeInfo.at, homeOut.at));
-    const cards = shuffle(
-      [
-        ...locals.map((c) =>
-          card(c, {
-            standing: standing.get(c.id),
-            records: counts.get(c.id),
-            stow: false,
-          }),
-        ),
-        card(stow.c, { records: stow.records, stow: true }),
-      ],
-      n * 7919 + 17,
-    );
-    out.push({
-      place: { ...placeInfo, continent, regionBox: REGIONS[continent] },
-      home: { ...homeOut, km: homeKm },
-      cards,
-      evidence: stow.ev,
-      check: explore({
-        place_id: String(round.placeId),
-        month: String(round.month),
-        quality_grade: "research",
-        taxon_ids: locals.map((c) => c.id).join(","),
-      }),
-    });
-    const intro = cards
-      .filter((c) => c.standing === "introduced")
-      .map((c) => c.name);
-    console.log(
-      `${String(n).padStart(2)}. ${round.name} (${MONTHS[round.month - 1]}): ${stow.c.name} from ${stow.home.name}, ${homeKm} km; none within ${stow.ev.radius} km, ${stow.ev.captive} captive${intro.length ? `; introduced: ${intro.join(", ")}` : ""}`,
-    );
+    const home = PLACES.get(homes[0].pid);
+    if (!home) continue;
+    const far = home.continent !== p.continent ? 0.6 : 0;
+    const fact = pool === "daily" && factFor(s.id) ? 1.5 : 0;
+    const score =
+      match +
+      far +
+      fact +
+      (seenPhoto(s.id) ? 0.6 : 0) +
+      0.5 * Math.log10(s.obs) -
+      0.8 * (t.stowUses.get(s.id) ?? 0) +
+      0.1 * hash(s.id, p.id, setIdx);
+    cands.push({ s, anchor, home: homes[0], score });
   }
-  days.push(out);
+  cands.sort((a, b) => b.score - a.score);
+  if (!cands.length) {
+    TALLY.handNoStow++;
+    return null;
+  }
+  const { radius } = circleOf(p.bbox, MARGIN_KM);
+  for (const c of cands.slice(0, 30)) {
+    // No record of any kind in the circle: nothing research grade, wild or
+    // captive. Kept with the hand, so checking it again costs nothing.
+    const ev = { radius, research: 0, wild: 0, captive: 0, total: 0 };
+    // Five locals: the one it resembles, then the best of the rest, no more
+    // than three of a kind, two of a family or two brought here by people.
+    const pick = [];
+    const kinds = new Map();
+    const fams = new Map();
+    let intro = 0;
+    const add = (x) => {
+      pick.push(x);
+      kinds.set(x.tx.iconic, (kinds.get(x.tx.iconic) ?? 0) + 1);
+      const f = familyOf(x.tx);
+      fams.set(f, (fams.get(f) ?? 0) + 1);
+      if (standingOf(p.id, x.id) === "introduced") intro++;
+    };
+    if (c.anchor) add(c.anchor);
+    else {
+      // A stowaway like something that lives here, but not like anything in
+      // the hand, still needs one of its own kind beside it, or it's the odd
+      // one out by type rather than by place.
+      const kin = top.find((x) => x.tx.iconic === c.s.iconic);
+      if (!kin) continue;
+      add(kin);
+    }
+    for (const x of top) {
+      if (pick.length >= 5) break;
+      if (pick.includes(x)) continue;
+      if ((kinds.get(x.tx.iconic) ?? 0) >= 3) continue;
+      if ((fams.get(familyOf(x.tx)) ?? 0) >= 2) continue;
+      if (standingOf(p.id, x.id) === "introduced" && intro >= 2) continue;
+      if (
+        genusOf(x.tx) === genusOf(c.s) &&
+        pick.some((y) => genusOf(y.tx) === genusOf(c.s))
+      )
+        continue;
+      add(x);
+    }
+    if (pick.length < 5 || kinds.size < 2) {
+      TALLY.handFewLocals++;
+      continue;
+    }
+    return {
+      p: p.id,
+      m,
+      l: pick.map((x) => x.id),
+      s: c.s.id,
+      h: c.home.pid,
+      hm: c.home.m,
+      ev: [ev.radius, ev.research, ev.wild, ev.captive],
+    };
+  }
+  return null;
+}
+
+/** Offline, a place whose stowaway search isn't cached can't be dealt. */
+async function reachable(p) {
+  try {
+    await placeStowaways(p);
+    return true;
+  } catch (error) {
+    if (error instanceof Offline) return false;
+    throw error;
+  }
+}
+
+/** A new set for `pool`: five places, spread over the world, each a hand. */
+async function dealSet(pool, sets, t) {
+  const setIdx = sets.length;
+  const prev = sets[setIdx - 1] ?? [];
+  const inSet = new Set();
+  const placesInSet = [];
+  const hands = [];
+  const pool_places = [...PLACES.values()].filter((p) => p.pool === pool);
+  const free = (p) =>
+    (t.placeUses.get(p.id) ?? 0) < PLACE_USES[pool] &&
+    !(setIdx - (t.placeLast.get(p.id) ?? -1e9) <= PLACE_GAP[pool]) &&
+    !placesInSet.some((q) => q.id === p.id || km(q.at, p.at) < SET_SPREAD_KM);
+  // Continents least seen lately go first, so each set spans the world.
+  const recent = new Map(CONTINENTS.map((c) => [c, 0]));
+  for (const set of sets.slice(-6)) {
+    for (const h of set) {
+      const c = PLACES.get(h.p)?.continent;
+      if (c) recent.set(c, recent.get(c) + 1);
+    }
+  }
+  const order = [...CONTINENTS].sort(
+    (a, b) =>
+      recent.get(a) - recent.get(b) || hash(a, setIdx) - hash(b, setIdx),
+  );
+  const tried = new Set();
+  for (let round = 0; round < 2 && hands.length < PER_DAY; round++) {
+    for (const cont of order) {
+      if (hands.length >= PER_DAY) break;
+      if (round === 0 && hands.some((h) => PLACES.get(h.p).continent === cont))
+        continue;
+      const options = pool_places
+        .filter((p) => p.continent === cont && free(p) && !tried.has(p.id))
+        .sort(
+          (a, b) =>
+            (t.placeUses.get(a.id) ?? 0) - (t.placeUses.get(b.id) ?? 0) ||
+            hash(a.id, setIdx) - hash(b.id, setIdx),
+        );
+      for (const p of options.slice(0, 6)) {
+        tried.add(p.id);
+        const months = [...p.surveyed].sort(
+          (a, b) =>
+            (t.placeMonth.get(`${p.id}-${a}`) ?? 0) -
+              (t.placeMonth.get(`${p.id}-${b}`) ?? 0) || a - b,
+        );
+        let hand = null;
+        const avoid = new Set([
+          p.id,
+          ...placesInSet.map((q) => q.id),
+          ...NN_DAILY_IDS,
+        ]);
+        for (const m of months) {
+          if (!(await reachable(p))) break;
+          hand = await dealHand(
+            pool,
+            p,
+            m,
+            t,
+            setIdx,
+            inSet,
+            avoid,
+            new Set(hands.map((x) => x.h)),
+          );
+          if (hand) break;
+        }
+        if (!hand) continue;
+        // Nor may an earlier hand's stowaway call this place home.
+        if (hands.some((h) => h.h === p.id)) continue;
+        hands.push(hand);
+        placesInSet.push(p);
+        for (const id of [...hand.l, hand.s]) inSet.add(id);
+        break;
+      }
+    }
+  }
+  if (hands.length < PER_DAY) return null;
+  // Yesterday's stowaways stay out of today's set.
+  if (pool === "daily" && hands.some((h) => prev.some((x) => x.s === h.s)))
+    return null;
+  return hands.map((h, i) => ({
+    ...h,
+    o: shuffle(
+      [...h.l, h.s],
+      (setIdx * PER_DAY + i) * 7919 + (pool === "more" ? 31 : 17),
+    ),
+  }));
+}
+
+/** Where each daily stowaway is dealt, for CROSS_KM. */
+const DAILY_STOW = new Map();
+function noteDailyStows() {
+  DAILY_STOW.clear();
+  for (const set of plan.daily) {
+    for (const h of set) {
+      const at = PLACES.get(h.p)?.at;
+      if (!at) continue;
+      if (!DAILY_STOW.has(h.s)) DAILY_STOW.set(h.s, []);
+      DAILY_STOW.get(h.s).push(at);
+    }
+  }
+}
+
+if (!CHECK_ONLY && !PHOTO_LIST) {
+  for (const [pool, target] of [
+    ["daily", DAILY_DAYS],
+    ["more", MORE_SETS],
+  ]) {
+    if (pool === "more") noteDailyStows();
+    const sets = plan[pool];
+    const t = tally(sets);
+    while (sets.length < target) {
+      const set = await dealSet(pool, sets, t);
+      if (!set) {
+        console.log(`  ${pool}: no more sets after ${sets.length}`);
+        break;
+      }
+      sets.push(set);
+      record(t, set, sets.length - 1);
+      if (sets.length % 10 === 0) {
+        console.log(
+          `  ${pool}: ${sets.length} sets (${stats.fetched} fetched, ${stats.cached} cached)`,
+        );
+        writeFileSync(PLAN_FILE, `${JSON.stringify(plan)}\n`);
+      }
+    }
+  }
+  writeFileSync(PLAN_FILE, `${JSON.stringify(plan)}\n`);
+}
+
+/* ------------------------------------------------------- photo list */
+
+const allIds = new Set();
+for (const set of [...plan.daily, ...plan.more])
+  for (const h of set) for (const id of h.o) allIds.add(id);
+if (NEW_PHOTOS) await morePhotos([...allIds]);
+
+if (PHOTO_LIST) {
+  const pending = [];
+  for (const id of allIds) {
+    const ph = photoFor(id);
+    if (ph && !ph.checked) {
+      const t = TAXA.get(id);
+      pending.push({
+        taxon: id,
+        name: speciesName(t?.common),
+        photo: ph.id,
+        url: ph.url,
+      });
+    }
+  }
+  const file = join(CACHE, "photos-pending.json");
+  writeFileSync(file, JSON.stringify(pending, null, 1));
+  console.log(`${pending.length} photos to check, listed in ${file}`);
+  process.exit(0);
+}
+
+/* ------------------------------------------------------------ checks */
+
+const problems = [];
+const SPECIES_OUT = { daily: new Map(), more: new Map() };
+const PLACES_OUT = { daily: new Map(), more: new Map() };
+
+async function checkHand(pool, h, label) {
+  const p = PLACES.get(h.p);
+  if (!p) return problems.push(`${label}: place ${h.p} isn't in the list`);
+  if (NN_DAILY_IDS.has(h.p) || NN_DAILY_IDS.has(h.h))
+    problems.push(`${label}: uses a Narrow nature daily place`);
+  if (p.pool !== pool)
+    problems.push(`${label}: ${p.name} belongs to ${p.pool}`);
+  if (new Set(h.o).size !== 6 || h.l.length !== 5 || !h.o.includes(h.s))
+    problems.push(`${label}: not five locals and a stowaway`);
+  let counts = SURVEY.get(`${h.p}-${h.m}`) ?? new Map();
+  const missing = h.l.filter((id) => !counts.has(id));
+  if (missing.length) {
+    const extra = await countsAt(h.p, h.m, missing);
+    counts = new Map([...counts, ...extra]);
+  }
+  await standingsAt(h.p);
+  const stand = new Map();
+  for (const id of h.l) stand.set(id, await labelOf(h.p, id));
+  for (const id of h.l) {
+    const n = counts.get(id) ?? 0;
+    if (n < LOCAL_MIN)
+      problems.push(`${label}: local ${id} has ${n} records at ${p.name}`);
+  }
+  const home = PLACES.get(h.h);
+  if (!home) return problems.push(`${label}: home ${h.h} isn't in the list`);
+  if (h.h === h.p) problems.push(`${label}: home is the place`);
+  let homeCounts = SURVEY.get(`${h.h}-${h.hm}`) ?? new Map();
+  if (!homeCounts.has(h.s)) homeCounts = await countsAt(h.h, h.hm, [h.s]);
+  const homeN = homeCounts.get(h.s) ?? 0;
+  if (homeN < 2)
+    problems.push(`${label}: stowaway has ${homeN} records at ${home.name}`);
+  await standingsAt(h.h);
+  if (standingOf(h.h, h.s) === "introduced")
+    problems.push(`${label}: stowaway was brought to ${home.name}`);
+  // A dealt hand carries the counts the deal found (none at all); the first
+  // fourteen days, picked by hand, are asked again.
+  const ev =
+    h.ev && h.ev[0] === circleOf(p.bbox, MARGIN_KM).radius
+      ? { radius: h.ev[0], research: h.ev[1], wild: h.ev[2], captive: h.ev[3] }
+      : await evidenceFor(h.s, p);
+  if (ev.research || ev.wild)
+    problems.push(
+      `${label}: stowaway has ${ev.research} research grade, ${ev.wild} wild near ${p.name}`,
+    );
+  for (const id of h.o) {
+    const tx = TAXA.get(id) ?? null;
+    const nn = NN_POOL.get(id);
+    const common = nn?.name ?? tx?.common;
+    if (!common) {
+      problems.push(`${label}: no name for ${id}`);
+      continue;
+    }
+    if (!nn && !isCard(tx))
+      problems.push(`${label}: ${common} can't be a card`);
+    const ph = photoFor(id);
+    if (!ph) problems.push(`${label}: no usable photo of ${common}`);
+    else if (!ph.checked && !DRAFT)
+      problems.push(`${label}: photo ${ph.id} of ${common} not checked yet`);
+    // Only a daily stowaway's fact is shown; a species keeps it wherever else it's dealt.
+    const fact =
+      (pool === "daily" && id === h.s ? factFor(id) : "") ||
+      (SPECIES_OUT[pool].get(id)?.[5] ?? "");
+    if (fact && METRIC.test(fact))
+      problems.push(`${label}: fact for ${common} is in metric: ${fact}`);
+    SPECIES_OUT[pool].set(id, [
+      speciesName(common),
+      nn?.group ?? tx.iconic,
+      ph
+        ? ph.url.endsWith(".jpg")
+          ? ph.id
+          : `${ph.id}.${ph.url.split(".").pop()}`
+        : "",
+      ph?.by ?? "",
+      ph?.licence ?? "",
+      ...(fact ? [fact] : []),
+    ]);
+  }
+  for (const q of [p, home]) {
+    PLACES_OUT[pool].set(q.id, [
+      q.name,
+      q.bbox.w,
+      q.bbox.e,
+      q.bbox.s,
+      q.bbox.n,
+      CONTINENTS.indexOf(q.continent),
+    ]);
+  }
+  const code = { native: 0, introduced: 1, endemic: 2 };
+  const cards = h.o.map((id) =>
+    id === h.s
+      ? [id, homeN, 0]
+      : [id, counts.get(id) ?? 0, code[stand.get(id) ?? "native"]],
+  );
+  return [
+    h.p,
+    h.m,
+    h.h,
+    h.hm,
+    Math.round(km(p.at, home.at)),
+    ev.radius,
+    ev.research,
+    ev.wild,
+    ev.captive ?? 0,
+    h.o.indexOf(h.s),
+    cards,
+  ];
+}
+
+function checkSets(pool, sets) {
+  sets.forEach((set, i) => {
+    const label = `${pool} ${i + 1}`;
+    if (set.length !== PER_DAY) problems.push(`${label}: ${set.length} hands`);
+    const ps = set.map((h) => h.p);
+    if (new Set(ps).size !== ps.length)
+      problems.push(`${label}: repeats a place`);
+    const stows = set.map((h) => h.s);
+    if (new Set(stows).size !== stows.length)
+      problems.push(`${label}: repeats a stowaway`);
+    if (pool === "daily" && i > 0) {
+      const before = new Set(sets[i - 1].map((h) => h.s));
+      if (stows.some((s) => before.has(s)))
+        problems.push(`${label}: yesterday's stowaway again`);
+    }
+    for (const h of set) {
+      if (ps.includes(h.h))
+        problems.push(`${label}: a stowaway's home is played the same day`);
+    }
+    // The first fourteen days were picked by hand before this rule.
+    if (pool === "more" || i >= 14) {
+      const all = set.flatMap((h) => h.o);
+      if (new Set(all).size !== all.length)
+        problems.push(`${label}: a species shows twice`);
+    }
+  });
+  // A place again only with five new locals.
+  const seen = new Map();
+  for (const set of sets) {
+    for (const h of set) {
+      const before = seen.get(h.p) ?? new Set();
+      if (h.l.some((id) => before.has(id)))
+        problems.push(
+          `${pool}: ${PLACES.get(h.p)?.name} again with a local it had`,
+        );
+      h.l.forEach((id) => before.add(id));
+      seen.set(h.p, before);
+    }
+  }
+}
+
+checkSets("daily", plan.daily);
+checkSets("more", plan.more);
+noteDailyStows();
+for (const h of plan.more.flat()) {
+  const at = PLACES.get(h.p)?.at;
+  if (at && (DAILY_STOW.get(h.s) ?? []).some((q) => km(q, at) < CROSS_KM))
+    problems.push(`More stowaway ${h.s} near where it's a daily stowaway`);
+}
+const dailyPlaces = new Set(plan.daily.flat().map((h) => h.p));
+for (const h of plan.more.flat()) {
+  if (dailyPlaces.has(h.p))
+    problems.push(`More shares ${PLACES.get(h.p)?.name} with the daily sets`);
+}
+
+const out = { daily: [], more: [] };
+for (const pool of ["daily", "more"]) {
+  for (const [i, set] of plan[pool].entries()) {
+    const hands = [];
+    for (const [j, h] of set.entries())
+      hands.push(await checkHand(pool, h, `${pool} ${i + 1}.${j + 1}`));
+    out[pool].push(hands);
+  }
+}
+
+// The deal took "no row in the circle's species_counts" for "no record".
+// Ask again for a seeded sample, by quality grade, the way the first
+// fourteen days were checked.
+if (VERIFY) {
+  const dealt = [...plan.daily, ...plan.more].flat().filter((h) => h.ev);
+  let seed = 20261128;
+  const rand = () =>
+    (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const sample = new Set();
+  while (sample.size < Math.min(VERIFY, dealt.length))
+    sample.add(dealt[Math.floor(rand() * dealt.length)]);
+  let ok = 0;
+  for (const h of sample) {
+    const ev = await evidenceFor(h.s, PLACES.get(h.p));
+    if (ev.total)
+      problems.push(
+        `verify: stowaway ${h.s} has ${ev.total} records near ${PLACES.get(h.p).name}`,
+      );
+    else ok++;
+  }
+  console.log(
+    `Verified ${ok} of ${sample.size} dealt hands: no record near the place`,
+  );
 }
 
 if (problems.length) {
-  console.error(`\n${problems.length} problems:\n  ${problems.join("\n  ")}`);
+  console.error(
+    `\n${problems.length} problems:\n  ${problems.slice(0, 80).join("\n  ")}`,
+  );
   process.exit(1);
 }
-const uses = new Map();
-for (const day of days) {
-  for (const h of day)
-    uses.set(h.place.name, (uses.get(h.place.name) ?? 0) + 1);
-}
-const often = [...uses].filter(([, k]) => k > 2);
-if (often.length) {
-  throw new Error(`More than twice: ${often.map(([p]) => p).join(", ")}`);
-}
 
-writeFileSync(
-  OUT,
-  `${JSON.stringify(
-    {
+const write = (file, pool, extra) =>
+  writeFileSync(
+    file,
+    `${JSON.stringify({
       built: new Date().toISOString().slice(0, 10),
-      epoch: EPOCH,
+      ...extra,
       perDay: PER_DAY,
-      margin: MARGIN_KM,
-      days,
-    },
-    null,
-    2,
-  )}\n`,
-);
-const lic = {};
-for (const day of days) {
-  for (const h of day) {
-    for (const c of h.cards) lic[c.licence] = (lic[c.licence] ?? 0) + 1;
-  }
+      marginMiles: MARGIN_MILES,
+      regions: REGIONS,
+      continents: CONTINENTS,
+      places: Object.fromEntries(PLACES_OUT[pool]),
+      species: Object.fromEntries(SPECIES_OUT[pool]),
+      sets: out[pool],
+    })}\n`,
+  );
+write(OUT_DAILY, "daily", { epoch: EPOCH });
+write(OUT_MORE, "more", {});
+const n = (pool) => plan[pool].flat().length;
+{
+  const species = (pool) => new Set(plan[pool].flat().flatMap((h) => h.o));
+  const places = (pool) => new Set(plan[pool].flat().map((h) => h.p));
+  const stows = (pool) => new Set(plan[pool].flat().map((h) => h.s));
+  const all = new Set([...species("daily"), ...species("more")]);
+  const own = [...all].filter((id) => !NN_POOL.has(id));
+  writeFileSync(
+    join(CACHE, "build-stats.json"),
+    JSON.stringify(
+      {
+        places: PLACES.size,
+        placesUsed: { daily: places("daily").size, more: places("more").size },
+        species: {
+          daily: species("daily").size,
+          more: species("more").size,
+          all: all.size,
+          ownPhotos: own.length,
+        },
+        stowaways: { daily: stows("daily").size, more: stows("more").size },
+        seen: TAXA.size,
+        candidates: candidates.length,
+        namesRejected: TALLY_NAMES.rejected,
+        tally: TALLY,
+        facts: plan.daily.flat().filter((h) => factFor(h.s)).length,
+      },
+      null,
+      1,
+    ),
+  );
 }
-console.log(`\nWrote ${days.length} days, ${n} hands, to ${OUT}`);
-console.log("Licences:", JSON.stringify(lic));
+console.log(
+  `\nWrote ${plan.daily.length} daily sets (${n("daily")} hands) and ${plan.more.length} More sets (${n("more")} hands)`,
+);
+console.log(`(${stats.fetched} fetched, ${stats.cached} cached)`);

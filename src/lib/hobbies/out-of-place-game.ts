@@ -10,6 +10,7 @@
  */
 import { destination } from "./day-list-pixel";
 import type { Box, LonLat } from "./day-list-map";
+import { milesToKm } from "../units";
 
 export const PER_DAY = 5;
 export const CARDS = 6;
@@ -30,21 +31,20 @@ export const VERDICT = [
 ] as const;
 export const TRY_WORD = ["first try", "second try", "third try"];
 /**
- * A wrong card draws a ring round the place, 1,500 km across and then 500,
- * its middle shifted off the place so it says where to look without giving
- * the spot.
+ * A wrong card draws a ring round the place, 1,000 miles from its middle to
+ * its edge and then 300, its middle shifted off the place so it says where to
+ * look without giving the spot.
  */
-export const RING_KM = [1500, 500];
+export const RING_MILES = [1000, 300];
+export const RING_KM = RING_MILES.map(milesToKm);
 const RING_SHIFT = 0.42;
 
 export interface Card {
   id: number;
   name: string;
-  sci: string;
   group: string;
   standing: "native" | "introduced" | "endemic";
   fact: string;
-  wiki: string;
   photo: string;
   by: string;
   licence: string;
@@ -57,7 +57,6 @@ export interface Card {
 export interface Place {
   placeId: number;
   name: string;
-  region: string;
   month: number;
   bbox: Box;
   at: LonLat;
@@ -65,9 +64,9 @@ export interface Place {
 }
 
 export interface Evidence {
-  /** The circle round the place's middle that holds its box plus `margin` km. */
+  /** The circle round the place's middle, in km, that holds its box plus `miles`. */
   radius: number;
-  margin: number;
+  miles: number;
   research: number;
   wild: number;
   captive: number;
@@ -84,13 +83,137 @@ export interface Hand {
   check: string;
 }
 
-export interface OutOfPlaceData {
+/**
+ * The sets as the builder writes them (scripts/build-out-of-place.mjs):
+ * places and species once each, hands that point at them.
+ *
+ * - places: id -> [name, west, east, south, north, continent index]
+ * - species: id -> [name, group, photo ("123" or "123.png"), photographer,
+ *   licence, fact?]
+ * - a hand: [place, month, home, home month, km home, circle radius (km),
+ *   research-grade and wild records in the circle, captive ones, the
+ *   stowaway's slot, cards], each card [species, records, standing] with
+ *   standing 0 native, 1 introduced, 2 endemic. A local's records are at the
+ *   place in the month; the stowaway's are at home in the home month.
+ */
+export type PackedHand = [
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  [number, number, number][],
+];
+export interface PackedData {
   built: string;
-  epoch: string;
+  epoch?: string;
   perDay: number;
-  margin: number;
-  days: Hand[][];
+  /** How far past the place a stowaway has never been recorded in the wild. */
+  marginMiles: number;
+  regions: Record<string, Box>;
+  continents: string[];
+  places: Record<string, [string, number, number, number, number, number]>;
+  species: Record<string, (string | undefined)[]>;
+  sets: PackedHand[][];
 }
+
+const r4 = (v: number) => Math.round(v * 1e4) / 1e4;
+const OPEN_DATA = "https://inaturalist-open-data.s3.amazonaws.com/photos/";
+const STANDING: Card["standing"][] = ["native", "introduced", "endemic"];
+
+/** The links a hand's "How we know" gives, built from its numbers. */
+const observations = (params: Record<string, string>) =>
+  `https://www.inaturalist.org/observations?${new URLSearchParams(params)}`;
+
+function placeOf(data: PackedData, id: number, month: number): Place {
+  const p = data.places[String(id)];
+  if (!p) throw new Error(`Out of place: no place ${id}`);
+  const bbox = { w: p[1], e: p[2], s: p[3], n: p[4] };
+  return {
+    placeId: id,
+    name: p[0],
+    month,
+    bbox,
+    at: { lon: r4((bbox.w + bbox.e) / 2), lat: r4((bbox.s + bbox.n) / 2) },
+    url: `https://www.inaturalist.org/places/${id}`,
+  };
+}
+
+/** One hand from the packed data, in the shape the page plays. */
+export function unpackHand(data: PackedData, h: PackedHand): Hand {
+  const [
+    pid,
+    month,
+    hid,
+    hmonth,
+    homeKm,
+    radius,
+    research,
+    wild,
+    captive,
+    slot,
+    cards,
+  ] = h;
+  const place = placeOf(data, pid, month);
+  const continent = data.continents[data.places[String(pid)][5]];
+  const home = placeOf(data, hid, hmonth);
+  const out: Card[] = cards.map(([id, records, st], i) => {
+    const sp = data.species[String(id)] ?? [];
+    const [file = "", ext = "jpg"] = String(sp[2] ?? "").split(".");
+    return {
+      id,
+      name: String(sp[0] ?? ""),
+      group: String(sp[1] ?? ""),
+      standing: STANDING[st] ?? "native",
+      fact: String(sp[5] ?? ""),
+      photo: `${OPEN_DATA}${file}/medium.${ext}`,
+      by: String(sp[3] ?? ""),
+      licence: String(sp[4] ?? ""),
+      photoSource: `https://www.inaturalist.org/photos/${file}`,
+      records,
+      stow: i === slot,
+    };
+  });
+  const stow = out[slot];
+  const where = {
+    taxon_id: String(stow.id),
+    lat: String(place.at.lat),
+    lng: String(place.at.lon),
+    radius: String(radius),
+  };
+  return {
+    place: { ...place, continent, regionBox: data.regions[continent] },
+    home: { ...home, km: homeKm },
+    cards: out,
+    evidence: {
+      radius,
+      miles: data.marginMiles,
+      research,
+      wild,
+      captive,
+      url: observations({ ...where, quality_grade: "research" }),
+      allUrl: observations(where),
+    },
+    check: observations({
+      place_id: String(pid),
+      month: String(month),
+      quality_grade: "research",
+      taxon_ids: out
+        .filter((c) => !c.stow)
+        .map((c) => c.id)
+        .join(","),
+    }),
+  };
+}
+
+/** Set `i` of the packed data, its five hands ready to play. */
+export const unpackSet = (data: PackedData, i: number): Hand[] =>
+  data.sets[i].map((h) => unpackHand(data, h));
 
 /** One hand's play, as saved: the cards accused wrongly and the clues bought. */
 export interface HandLog {
@@ -184,6 +307,34 @@ export function readLogs(raw: unknown, perDay = PER_DAY): HandLog[] {
     return { wrong, clues, done: h.done === true || wrong.length >= TRIES };
   });
 }
+
+/**
+ * The More set in progress, as saved beside the More rounds memory: which set
+ * of the pool, the hand on screen and each hand's play. Null when there's
+ * none or it doesn't fit a pool of `count` sets.
+ */
+export interface MoreSet {
+  set: number;
+  at: number;
+  hands: HandLog[];
+}
+export function readMoreSet(raw: unknown, count: number): MoreSet | null {
+  if (!raw || typeof raw !== "object") return null;
+  const cur = (raw as { current?: unknown }).current;
+  if (!cur || typeof cur !== "object") return null;
+  const c = cur as { set?: unknown; at?: unknown };
+  const set = Number(c.set);
+  if (!Number.isInteger(set) || set < 0 || set >= count) return null;
+  const hands = readLogs(cur);
+  const at = Number.isInteger(c.at)
+    ? Math.min(Number(c.at), currentHand(hands))
+    : currentHand(hands);
+  return { set, at: Math.max(0, at), hands };
+}
+
+/** A set's total so far. */
+export const setTotal = (logs: HandLog[]): number =>
+  logs.reduce((s, l) => s + pointsOf(l), 0);
 
 /** The hand to play: the first not finished, or the number of hands once all are. */
 export const currentHand = (logs: HandLog[]): number => {

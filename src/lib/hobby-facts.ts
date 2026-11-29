@@ -33,7 +33,7 @@ export function hobbyFacts(entry: Hobby): string | undefined {
     case "earth-day":
       return "New day every day · 10 more a day";
     case "out-of-place":
-      return "New set every day · 5 hands";
+      return "New set every day · 10 more a day";
     case "how-high":
       return howHigh.moreReady
         ? "New spot every day · 10 more a day"

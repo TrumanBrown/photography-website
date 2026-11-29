@@ -754,30 +754,49 @@ rounds for an independent audit, is [docs/earth-day-report.md](earth-day-report.
 
 ### Out of place
 
-Five quick hands a day at `/hobbies/out-of-place/`. Each hand is six animal photos: five were
+Five quick hands a set at `/hobbies/out-of-place/`. Each hand is six animal photos: five were
 recorded at one real place in one month, and one, the stowaway, has never been recorded in the
-wild near it. Tap a card to pick it, then Lock it in to accuse it. Truman picked it from the game
-ideas round on 2026-11-28: "this one is a really good idea. and the animations are good". It was
-ported from that mock with the same hands, motion and flow, including its second pass: big cards
-along the foot on a laptop and a short panel after each hand with "How we know" closed.
+wild near it. Tap a card to pick it, then Lock it in to accuse it. Today's set is the same five
+hands for everyone, and More sets deals up to ten more a day per browser. Truman picked it from the
+game ideas round on 2026-11-28: "this one is a really good idea. and the animations are good". It
+was ported from that mock with the same hands, motion and flow, including its second pass: big
+cards along the foot on a laptop and a short panel after each hand with "How we know" closed. The
+same day he asked for "like 10 a day if possible", feet and miles rather than metres and km, and
+"fun little noises when revealing a guess or locking in a guess", which gave it More sets, US
+units and sounds.
 
 **Files**
 
 - [src/components/hobbies/OutOfPlace.astro](../src/components/hobbies/OutOfPlace.astro), the
-  markup and styles: the title panel with its back key, How to play (three small looping
-  pictures and one paragraph), the score, the Region and Month keys, the hand, Lock it in, the
-  panel after each hand and the set's result. Everything is under `.op` in a global style block,
-  on top of [pixel-game.css](../src/styles/pixel-game.css).
-- [src/lib/hobbies/out-of-place.ts](../src/lib/hobbies/out-of-place.ts), the page: dealing a
-  hand, the clues, picking and accusing, the photo flights, the rings, the answer on the map, the
-  layouts, saved progress, keyboard play and the share text.
+  markup and styles: the title panel with its back key, How to play, the mute key and the Today's
+  set and More sets keys, How to play (three small looping pictures and one paragraph), the
+  score, the Region and Month keys, the hand, Lock it in, the panel after each hand and the set's
+  result. Everything is under `.op` in a global style block, on top of
+  [pixel-game.css](../src/styles/pixel-game.css).
+- [src/lib/hobbies/out-of-place.ts](../src/lib/hobbies/out-of-place.ts), the page: the two
+  modes, dealing a hand, the clues, picking and accusing, the photo flights, the rings, the answer
+  on the map, the sounds, the layouts, saved progress, keyboard play and the share text.
 - [src/lib/hobbies/out-of-place-game.ts](../src/lib/hobbies/out-of-place-game.ts), the rules as
   pure functions (what a hand is worth, the verdict's tier, the ring a wrong card draws, reading a
-  save, the share lines), tested in
+  save and the More set in progress, unpacking the data, the share lines), tested in
   [out-of-place.test.ts](../src/lib/hobbies/out-of-place.test.ts) with the data checks below.
-- [src/lib/hobbies/out-of-place.json](../src/lib/hobbies/out-of-place.json), the hands, built by
+- [src/lib/hobbies/out-of-place.json](../src/lib/hobbies/out-of-place.json), the daily sets, in
+  the page's bundle, and
+  [out-of-place-more.json](../src/lib/hobbies/out-of-place-more.json), More sets, a separate chunk
+  loaded only when More sets is opened. Both are built by
   [scripts/build-out-of-place.mjs](../scripts/build-out-of-place.mjs) (`npm run
-  build:out-of-place`).
+build:out-of-place`), compact: each place and species once, and hands that point at them
+  (`PackedData` in the rules file says how to read them).
+- [scripts/out-of-place-plan.json](../scripts/out-of-place-plan.json), every hand ever made, in
+  the order the sets play: place, month, locals, stowaway, home and the cards' order. The builder
+  only ever adds to its end.
+- [scripts/out-of-place-places.json](../scripts/out-of-place-places.json), the places, resolved by
+  [scripts/resolve-out-of-place-places.mjs](../scripts/resolve-out-of-place-places.mjs) from the
+  names in [scripts/out-of-place-candidates.mjs](../scripts/out-of-place-candidates.mjs).
+- [src/lib/hobbies/out-of-place-photos.json](../src/lib/hobbies/out-of-place-photos.json), the
+  photos checked by eye for this puzzle and the ones turned away, each with why.
+- [scripts/out-of-place-inat.mjs](../scripts/out-of-place-inat.mjs), what the two scripts share:
+  the API, the cache and the geometry.
 
 **A hand.** Three tries: the stowaway is worth 1,000 points on the first, 500 on the second and
 250 on the third, and nothing after that. Region (200) and Month (100) each show a clue for the
@@ -786,34 +805,54 @@ most the hand can still score sits top right. Keys 1 to 6 pick a card, the same 
 it in accuses it, and Escape puts it back.
 
 - **A wrong card** gets a green "Recorded here" tag, a try goes, the points pop off the card and
-  its photo flies to the map, landing in a ring round the place: 1,500 km across after the first
-  wrong card, 500 after the second. The ring's middle is shifted off the place by a bearing that
-  changes from hand to hand (`ringFor`), so it says where to look without giving the spot. The
-  place is always inside it.
+  its photo flies to the map, landing in a ring round the place: 1,000 miles from its middle to
+  its edge after the first wrong card, 300 after the second (`RING_MILES`, they were 1,500 and
+  500 km until More sets). The ring's middle is shifted off the place by a bearing that changes
+  from hand to hand (`ringFor`), so it says where to look without giving the spot. The place is
+  always inside it. On a phone the camera closes in on the ring's middle, because a whole ring
+  doesn't fit in the strip of map below the title.
 - **The right card**, or a third wrong one, starts the answer. The five locals fly or slide onto
   the place in a ring of tokens, the place's box inks in and its name goes up. Then the
-  stowaway's photo joins them and sets off home along a dotted line, the km ticking up beside its
-  head, and the home's box and the finder close in. The pace is Narrow nature's answer
+  stowaway's photo joins them and sets off home along a dotted line, the miles ticking up beside
+  its head, and the home's box and the finder close in. The pace is Narrow nature's answer
   (`planForTier`) at the verdict's tier: first try with no clue is Spot on (amber), first try
   with a clue Found it (green), second try Got there (yellow), third try Just about (orange), out
   of tries It got away (red). The closer tiers hold, darken the world round the home, flash and
   ripple. Only then the verdict banner drops in, the panel comes up and the score counts.
-- **The panel after a hand** is one line ("Yellow-legged gull, 9,343 km from home, the western
-  Canary Islands"), the stowaway's fact, and a closed "How we know": where the stowaway was
-  recorded, the link to iNaturalist's search round the place (empty, or only captive animals),
-  the five locals with a link to their records, which of them people brought there, and the photo
-  credits.
+- **The panel after a hand** is one line ("Yellow-legged gull, 5,805 miles from home, the western
+  Canary Islands"), on a daily hand the stowaway's fact, and a closed "How we know": where the
+  stowaway was recorded, the link to iNaturalist's search round the place (empty, or only captive
+  animals), the five locals with a link to their records, which of them people brought there,
+  and the photo credits.
 - **After five hands** the map joins each place to its stowaway's home in its tier's colour, and
-  a result card lists the five with their points, the total, Copy result (Share result on a
-  phone) and a closed "Photos and sources". The share text is "Out of place 1, November 28", a
-  square per hand, the total and the clues, then trumanbrown.com/hobbies/out-of-place.
+  a result card lists the five with their points and the total. Today's set offers Play more sets
+  and Copy result (Share result on a phone). The share text is "Out of place 1, November 28", a
+  square per hand, the total and the clues, then trumanbrown.com/hobbies/out-of-place. A More
+  set offers Next set and Today's set, and the tenth shows the day's total instead, with Today's
+  set. Extras have no share.
 
-**The day.** Everyone plays the same five hands: day 1 is the launch day (`epoch`, 2026-11-28),
-and a later day plays `(day - epoch) % days` ([puzzle-daily.ts](../src/lib/hobbies/puzzle-daily.ts)).
-Progress saves in `localStorage` under `out-of-place-v1` (the day, the hand on screen, and each
-hand's wrong cards and clues), so a reload carries on mid-hand, on the answer, or on the result.
-There are no More sets: every place the data can use is in the daily set, and a More pool would
-have to be kept apart from it.
+**Sounds** come from [puzzle-sound.ts](../src/lib/hobbies/puzzle-sound.ts), as on every puzzle:
+a blip a step higher for each card picked, one lower when Escape puts it back, a coin for a clue,
+the ka-chunk of Lock it in, a low buzz for a wrong card, ticks as the miles run (rising as the
+line closes in), the held hum before a close answer, the tier's note as the finder locks on, a
+stamp as the banner lands, soft ticks as the score counts, a whoosh for the next hand and a
+jingle when a set ends. Under reduced motion an answer plays only its tier's note, and a finished
+hand restored on load plays nothing. The mute key sits beside How to play (on a phone, at the
+end of the row with the two set keys), and the choice is shared with the other puzzles.
+
+**Today's set and More sets.** Everyone plays the same five hands each day: set 1 is the launch
+day (`epoch`, 2026-11-28), and a later day plays `(day - epoch) % sets`
+([puzzle-daily.ts](../src/lib/hobbies/puzzle-daily.ts)), so sets added to the end never move
+anyone's today. Progress saves in `localStorage` under `out-of-place-v1` (the day, the hand on
+screen, and each hand's wrong cards and clues), so a reload carries on mid-hand, on the answer,
+or on the result. More sets keeps its memory under `out-of-place-more-v1`: today's played sets
+and scores and every set this browser has started (`readMore`), plus the set in progress, so a
+reload carries on there too. A new set is one this browser hasn't started (`pickMore`, from the
+day's shuffle of the pool), up to `MORE_PER_DAY` (10) a day. A set left half played when the day
+turns counts as the next day's first. The title panel's two keys, Today's set and More sets, are
+a radio group (`initUnderlineTabs`), and the date line says "Set 3 of 10 today" on More sets.
+`/hobbies/out-of-place/#more-sets` opens on More sets. The keys don't switch while a hand's answer
+is still playing.
 
 **Layouts**, chosen by `layout()` from what the browser leaves:
 
@@ -823,56 +862,92 @@ have to be kept apart from it.
   everything in the room the panels leave (`room()`).
 - A phone (narrower than 760) is one screen top to bottom: the map as a strip with the title and
   score on it, the clue keys with Lock it in beside them, then the hand in three rows of two. The
-  photos are 0.56 of their width when there's room, and shrink before the map goes under 2.4:1.
-  At the answer the hand goes and the map grows over the docked panel.
-- A short, wide screen (a phone on its side) keeps the laptop's order in less height.
+  title is two rows there (back, name, How to play, then the two set keys and the mute key, in
+  place of the rules line), sized to clear the score at 375 px. The photos are 0.56 of their
+  width when there's room, and shrink before the map goes under 2.4:1. At the answer the hand
+  goes and the map grows over the docked panel.
+- A short, wide screen (a phone on its side) keeps the laptop's order in less height, the set
+  keys on a second row under the title.
 
-**The data.** [scripts/build-out-of-place.mjs](../scripts/build-out-of-place.mjs) holds the days
-by hand: each hand is a place, its five locals by name, and a stowaway with alternates. All of
-them come from Narrow nature's sets, whose photos were checked by eye for writing and for showing
-the whole animal (narrow-nature lesson 13), so Out of place needed no new photos. The builder
-checks everything against iNaturalist (about one request a second, cached in
-`.cache/out-of-place/`) and refuses to write a set that breaks a rule:
+**The data.** [scripts/build-out-of-place.mjs](../scripts/build-out-of-place.mjs) deals the hands
+and checks every one against iNaturalist before it writes anything (one request every 3 s,
+cached in `.cache/out-of-place/`). The first fourteen days were picked by hand from Narrow
+nature's places on launch day and stay as they were, apart from one hand: day 9's Kgalagadi
+stowaway, a zebra finch, has a record inside the 200-mile circle the old 300 km check missed, so
+that hand took the saffron finch picked for it as the alternate. Every set after them is dealt by the
+builder from the rules below, and kept in the plan so a rebuild never moves it. The numbers and
+what each check turned away are in [out-of-place-data.md](out-of-place-data.md), with a seeded
+sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
 
-- **Places** are Narrow nature's More lists places in their month. None of Narrow nature's daily
-  places is used, as a place or as a stowaway's home, so Out of place can never give away a day
-  of Narrow nature. A day never repeats a place, and a place shows up twice at most, with five
-  different species the second time.
+- **Places.** The daily sets use Narrow nature's More lists places, topped up in each part of
+  the world to 16 with the busiest of Out of place's own. More sets use only Out of place's own,
+  so a daily place never shows up in an extra. Out of place's own are iNaturalist places
+  resolved from about a thousand names of parks, reserves and islands
+  (`resolve-out-of-place-places.mjs`): a real boundary between 3 and 900 km corner to corner,
+  at least 600 research-grade animal records in its busiest month, in the right country, at least
+  60 km from any other place kept, and no box touching Narrow nature's daily places or the four
+  it holds back, so Out of place never gives away a day of Narrow nature. Clumsy iNaturalist
+  names get the name people know (`LABELS`: "RB ESP 15. Reserva de la Biosfera Cabo de Gata -
+  Níjar..." shows as Cabo de Gata), and four places that matched a name but weren't the place
+  (a lodge, a hotel, a zoo, a sea slug census) are left out.
+- **A set** is five places at least 300 km apart, from as many parts of the world as it can
+  manage, never one whose turn was in the last 8 days (12 sets for More), and never a place as a
+  stowaway's home on the same day. No species shows twice in a set, no stowaway twice in a set,
+  no daily stowaway two days running and no daily local within two days of its last. A place
+  comes back only with five new locals, in its next busiest month where it has one.
 - **Locals** are animals with at least two research-grade records at the place in the month,
-  Narrow nature's rule against vagrants and misidentifications. Each is labelled native,
-  introduced or endemic for that place, by the majority of the place's own flagged records.
-  Introduced animals that really live there are welcome: the wild turkeys and koalas people
-  brought to Kangaroo Island, the red deer, chamois and Canada geese of Fiordland.
-- **The stowaway** has no research-grade record, and no wild record of any grade, within a circle
-  round the place's middle that takes in its whole boundary box plus 300 km, in any month. Captive
-  records (zoos, wildlife parks) are allowed and the panel says so. Its home is the More lists
-  place with the most research-grade records of it in that place's month, never a place played
-  the same day and never one where people brought it (the guttural toad's records on Mauritius
-  don't make it home). Each stowaway was picked to pass at a glance: the same kind of animal as some of
-  the locals, with a look or a habitat that fits (a yellow-legged gull among western gulls, a mule
-  deer among Fiordland's red deer, an eastern comma beside a European one). Many first picks
-  failed: American robins have turned up in southern England, released Florida cooters live on
-  Crete and escaped canaries in the Lake District. The build log lists each failure and the
-  alternate it took.
+  Narrow nature's rule against vagrants and misidentifications, among the most recorded there
+  and known well enough to have 250 records worldwide. A hand has at most three of a kind (birds,
+  mammals, reptiles...), two of a family and two that people brought there, and at least two
+  kinds. Each is labelled native or introduced for that place, by the majority of the place's own
+  flagged records. Introduced animals that really live there are welcome, and the panel says
+  which ones people brought. (Narrow nature also marks endemics, at two requests a species, but the
+  page never shows that word, so the builder doesn't work it out.)
+- **The stowaway** is picked first, to look like it belongs: the same genus or family as one of
+  the locals, or the same genus as something recorded at the place with one of its own kind in
+  the hand. It has at least 800 records worldwide, so its absence means something, and no
+  record at all, of any grade, wild or captive, within a circle round the place's middle that
+  takes in its whole box plus 200 miles, in any month. Each place's 150 likeliest stowaways are
+  searched round it in one `species_counts` call, and a hand takes only one with no row there
+  (a row for a subspecies counts against its species). `--verify=40` asks
+  `observations/quality_grades` again for a seeded sample of dealt hands, and all 40 came back
+  empty. The first fourteen days were checked one by one, and allow captive records there, as
+  they were built, and the panel says so. Its home is the place in the list with the most
+  research-grade records of it in that place's month, at least three, never one where it was
+  brought, and never a place in the same set. A daily stowaway is never a More stowaway within
+  1,500 km of where it's dealt daily, so an extra can't tell a player a future day's odd one out.
 - **Names** keep Narrow nature's hiding: a place in a species' name is a bar until the answer
-  (`nameParts`).
-- **Photos** are Narrow nature's, never one whose licence has ND and never one listed in
-  `day-list-photos.json`. Most are CC BY-NC, as Narrow nature's are (292 of the 420 cards), and
-  the rest are CC BY, CC BY-SA, CC BY-NC-SA and CC0. Credits sit in the closed footnotes, never on the board.
-- **Facts** are Narrow nature's hand-written ones from `day-list-facts.json`.
+  (`nameParts`). A species whose name has a proper noun the site's casing doesn't know, checked
+  against LibreOffice's English dictionaries, is left out rather than shown wrongly.
+- **Photos.** One per species, the same wherever it shows, and a hand only deals species whose
+  photo has been checked by eye: Narrow nature's, or one listed as checked in
+  `out-of-place-photos.json`. Any other is the species' iNaturalist default photo, from the
+  open-data bucket under CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA (never ND, never all
+  rights reserved). Each was read by OCR on its top and bottom fifths (narrow-nature lesson 13's
+  recipe), and then looked at on dense review sheets: the whole photo small beside its top and
+  bottom fifths near full size, 48 to a sheet. Photos with writing on them, a hand holding the
+  animal, a kill or a captive-looking setting are listed there too, with why, and the species
+  isn't dealt (`--new-photos` lets a deal take unchecked ones, and `--photos` then lists them for
+  checking). Credits sit in the closed footnotes, never on the board.
+- **Facts.** A daily stowaway shows Narrow nature's hand-written fact from `day-list-facts.json`
+  when it has one, in US units: the 43 that had metric figures are converted in the builder
+  (`FACT_US`), keeping their precision ("50 millimetres across" became "2 inches across").
+  More sets show none, since nothing there is written by hand.
 
-`out-of-place.test.ts` reads the built JSON and checks all of it again: two weeks of five, five
-locals and one stowaway each, no daily place, no repeats in a day, a place twice at most with new
-species, the records, the evidence and its circle, the homes and their distances, each place
-inside its region box, the licences, the facts against site-copy's rule, and no place word showing
-in a name.
+`out-of-place.test.ts` reads both built files and checks all of it again: 120 daily sets and 100
+More sets or more, five locals and one stowaway each, no Narrow nature daily place, no place shared
+between the pools, the set rules above, the records, the evidence and its 200-mile circle, the
+homes and their distances, each place inside its region box, the licences and that every photo
+was checked, the facts against site-copy's rule, no place word showing in a name, no metric unit
+in the page's words or the data's, and the two files' weight.
 
-**Adding days.** Add days to the end of `DAYS` in the builder, never in the middle, so nobody's
-today changes, and run `npm run build:out-of-place`. Pick locals from the place's survey
-(`npm run build:out-of-place -- --candidates` prints, for every More lists place, its own
-species and every other Narrow nature animal recorded there that month), and give each stowaway
-an alternate or two. A new place or species needs Narrow nature's build first, so its photo has
-been checked. Then run `npx vitest run src/lib/hobbies/out-of-place.test.ts`.
+**Growing it.** `npm run build:out-of-place -- --days=150 --more=500` adds sets to the end of
+each pool (never in the middle, so nobody's today moves) and checks everything again. New
+species bring new photos: `npm run build:out-of-place -- --photos` lists the ones still to be
+checked, and the build won't write until each is in `out-of-place-photos.json` as checked or
+skipped. New places go in `scripts/out-of-place-candidates.mjs`, then `node
+scripts/resolve-out-of-place-places.mjs`. Then run `npx vitest run
+src/lib/hobbies/out-of-place.test.ts`.
 
 ### How high
 

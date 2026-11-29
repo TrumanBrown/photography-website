@@ -50,7 +50,30 @@ const { title = "Out of place" } = Astro.props;
       <p class="op-rule dl-px15">
         5 from one place <i>·</i> 1 stowaway <i>·</i> find it
       </p>
-      <p class="op-date dl-px15" data-op-date></p>
+      <div class="op-modes-row">
+        <div
+          class="op-modes"
+          role="radiogroup"
+          aria-label="Which set"
+          data-op-modes
+        >
+          <button
+            type="button"
+            role="radio"
+            aria-checked="true"
+            class="dl-key dl-tab"
+            data-value="daily">Today's set</button
+          >
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            class="dl-key dl-tab"
+            data-value="more">More sets</button
+          >
+        </div>
+        <p class="op-date dl-px15" data-op-date></p>
+      </div>
     </header>
 
     <div class="dl-panel op-how" id="op-how" data-op-howpanel hidden>
@@ -77,11 +100,12 @@ const { title = "Out of place" } = Astro.props;
       </ol>
       <p class="op-how-note">
         Five of the six were recorded at one place in one month. The sixth has
-        never been recorded in the wild within 300 km of it. Tap the one you
+        never been recorded in the wild within 200 miles of it. Tap the one you
         think is out of place, then Lock it in. A wrong card was recorded there,
         and its ring shows roughly where. Region and Month show a clue for the
         points on the key. A bar hides any place in a name until the answer.
-        Five hands a day, the same for everyone.
+        Today's set is five hands, the same for everyone. More sets gives you
+        ten others a day.
       </p>
       <button type="button" class="dl-key dl-key-small" data-op-how-close
         >Back to the hand</button
@@ -236,8 +260,12 @@ const { title = "Out of place" } = Astro.props;
     color: var(--snow);
     text-shadow: 3px 3px 0 var(--drop);
   }
-  .op-howkey {
+  .op-howkey,
+  .op-soundkey {
     margin-top: 4px;
+  }
+  .op-trow .op-soundkey {
+    margin-left: -4px;
   }
   .op-rule {
     margin: 8px 0 0;
@@ -251,11 +279,33 @@ const { title = "Out of place" } = Astro.props;
     color: var(--amber);
     padding: 0 2px;
   }
+  /* Today's set or More sets: keys that press, as Narrow nature's tabs do.
+     The underline the shared tabs slide along has no place here. */
+  .op-modes-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .op-modes {
+    display: flex;
+    gap: 10px;
+  }
+  .op-modes > .utabs-bar {
+    display: none;
+  }
   .op-date {
-    margin: 6px 0 0;
+    margin: 0 0 4px;
     font-size: 18px;
     line-height: 1;
+    white-space: nowrap;
     color: var(--dim);
+  }
+  /* More sets loading: the hand can't be played (it's inert), and looks it. */
+  .op.op-loading .op-hand,
+  .op.op-loading .op-clues,
+  .op.op-loading .op-lock {
+    opacity: 0.45;
   }
   .op-score {
     position: absolute;
@@ -863,7 +913,7 @@ const { title = "Out of place" } = Astro.props;
   .op-fact {
     margin: 0;
     max-width: 68ch;
-    font-size: calc(15 * var(--hud-b));
+    font-size: max(13px, calc(15 * var(--hud-b)));
     line-height: 1.4;
     color: var(--snow);
   }
@@ -998,6 +1048,8 @@ const { title = "Out of place" } = Astro.props;
     font-weight: 400;
     font-size: 22px;
     line-height: 1;
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
   .op-rows small {
     display: block;
@@ -1057,6 +1109,13 @@ const { title = "Out of place" } = Astro.props;
     font-size: 13px;
     color: var(--dim);
     text-align: right;
+  }
+  .op-final-keys .op-day-total {
+    max-width: 16em;
+    font-size: 17px;
+    line-height: 1.1;
+    color: var(--snow);
+    text-align: center;
   }
   .op-credits {
     grid-column: 1 / -1;
@@ -1130,6 +1189,18 @@ const { title = "Out of place" } = Astro.props;
   .op.op-short .op-date,
   .op.op-short .op-back-word {
     display: none;
+  }
+  .op.op-short .op-modes-row {
+    margin-top: 6px;
+  }
+  .op.op-short .op-modes {
+    gap: 8px;
+  }
+  .op.op-short .dl-tab {
+    height: 24px;
+    padding: 0 8px 2px;
+    font-size: 17px;
+    --k-drop: 3px;
   }
   .op.op-short .op-trow {
     gap: 8px;
@@ -1217,6 +1288,22 @@ const { title = "Out of place" } = Astro.props;
   .op.op-short .op-rows em {
     font-size: 22px;
   }
+  /* Five columns on a sideways phone leave no room for a name beside its score. */
+  .op.op-short .op-rows li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .op.op-short .op-rows em {
+    grid-column: 1;
+    margin-top: 4px;
+  }
+  .op.op-short .op-final-keys .op-day-total {
+    max-width: 11em;
+  }
+  .op.op-short .op-rows li > div {
+    grid-row: 2;
+    margin-top: 2px;
+  }
   .op.op-short .op-total b {
     font-size: 38px;
   }
@@ -1225,7 +1312,7 @@ const { title = "Out of place" } = Astro.props;
     font-size: 21px;
   }
   .op.op-short .op-how {
-    top: 54px;
+    top: var(--how-top, 88px);
     padding: 10px;
   }
   .op.op-short .op-how-art {
@@ -1259,13 +1346,53 @@ const { title = "Out of place" } = Astro.props;
     top: 0;
     height: var(--map-h, 210px);
   }
+  /* The title is two rows on a phone: back, name, How to play; then the
+     two sets and the mute key, in place of the rules line. */
   .op.op-phone .op-title {
     left: 6px;
     top: 6px;
     padding: 5px 8px 6px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 5px;
+    row-gap: 7px;
+    align-items: center;
   }
-  .op.op-phone .op-trow {
-    gap: 5px;
+  .op.op-phone .op-trow,
+  .op.op-phone .op-modes-row {
+    display: contents;
+  }
+  .op.op-phone .op-back {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .op.op-phone .op-title h1 {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .op.op-phone .op-howkey {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .op.op-phone .op-modes {
+    grid-row: 2;
+    grid-column: 1 / 3;
+    gap: 6px;
+  }
+  .op.op-phone .op-soundkey {
+    grid-row: 2;
+    grid-column: 3;
+    justify-self: end;
+    margin: 0;
+    width: 26px;
+    height: 24px;
+    --k-drop: 3px;
+  }
+  .op.op-phone .dl-tab {
+    height: 23px;
+    padding: 0 5px 2px;
+    font-size: 14px;
+    --k-drop: 3px;
   }
   .op.op-phone .op-back {
     margin-top: 0;
@@ -1289,8 +1416,7 @@ const { title = "Out of place" } = Astro.props;
     --k-drop: 3px;
   }
   .op.op-phone .op-rule {
-    margin-top: 5px;
-    font-size: 14px;
+    display: none;
   }
   .op.op-phone .op-score {
     right: 6px;
@@ -1488,6 +1614,10 @@ const { title = "Out of place" } = Astro.props;
     max-height: calc(100% - var(--map-h, 160px) - 18px);
   }
   .op.op-phone .op-final h2 {
+    display: none;
+  }
+  /* "Set total" made the score wide enough to cover the mute key. */
+  .op.op-phone.is-final .op-up {
     display: none;
   }
   .op.op-phone .op-rows {
