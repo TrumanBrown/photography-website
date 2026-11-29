@@ -148,6 +148,25 @@ Notes on the card, each from a Wikipedia line the build checks:
 - Los Angeles still takes water from Lee Vining Creek for its aqueduct, but a 1994 state order keeps the creek flowing into Mono Lake, so the drop ends there. (1 round)
 - Most of Rondout Reservoir's water goes to New York City by the Delaware Aqueduct. (1 round)
 
+## The third audit's rules
+
+The third audit's findings are rules for every round too. None of them leaves a round out: all 180 days and 410 More drops pass under them, each day where it was. What each rule changed, in rounds:
+
+| Rule | Days | More drops | What it changed |
+| --- | --- | --- | --- |
+| A lake row ends at its own outlet, a row for each lake | 13 | 20 | Lower Richardson Lake no longer runs over Mooselookmeguntic and Upper Richardson, Truman Reservoir over Lake of the Ozarks, Squantz Pond over Lake Candlewood or Lake Lillinonah over Lake Zoar. The next lake gets its own row |
+| A river comes back on the card below a lake on it | 2 | 0 | Schoharie Creek below Schoharie Reservoir, the Wanaque River below Wanaque Reservoir. Before, the river was left off below the lake |
+| A drowned stream's name in a lake is the lake | 2 | 0 | Takes off a stream's row that is really a drowned channel the drop meets inside a lake: Scott Camp Creek in Lake Siskiyou, the South River's last 2 miles in Jackson Lake |
+| A stream row inside the lake beside it is the lake | 2 | 5 | Takes off the American River from Folsom Dam into Lake Natoma, and the end of Summit Creek in Crescent Lake. The American River now shows once, below Lake Natoma |
+| A stream that ends out in a reservoir ends where it enters | 8 | 17 | Adds the reservoir the stream flows into: Folsom Lake on Pyramid Peak's card, Shasta Lake below the Pit River, Umbagog Lake below the Rapid River, Leesville Lake, Prineville Reservoir, Rollins Reservoir |
+| A drop out in its own lake starts with that lake | 15 | 36 | A drop more than half a mile out in a reservoir starts with the reservoir, not the river's name through it: Shasta Lake instead of the Pit River, Lake Austin instead of the Colorado |
+| A reservoir a card note names is on the card | 3 | 0 | Adds Schoharie Reservoir to Hunter Mountain's card, and Schoharie and Rondout Reservoirs to their own |
+| A height under 50 ft is to the foot | 7 | 16 | Elizabeth City reads 3 ft, not 0 |
+
+The search for dry rivers missed the Whitewater because it looked for dry, dries and diverted, and the Whitewater's article says "During rare floods, surface water may reach" the Salton Sea. It now also looks for rare floods, intermittent water, seldom, ephemeral and "may reach", and the last river of every closed basin was read again. That added the Whitewater's note and Honey Lake's.
+
+The audit's NHD high resolution scan timed out on about 90 points. It was run again on every lake row and every stream row under 3 miles between two others (477 rows), through the builder's cached fetch with retries and one request at a time per host: none failed. Under the lake rows the names agree, apart from Vandalia Lake (NHD high resolution says Vandalia Municipal Reservoir, GNIS and Wikipedia Vandalia Lake) and Elk Peak's Redfish Lake Creek, which runs through Redfish Lake with no row for it. Of the 31 stream rows whose middle has only another name within 200 ft, nearly all are short rows at a confluence, where the creek's name is at the row's start and the bigger river's at its end (Dixie Creek, Spring River, The Cutoff, Wills Creek). Still open: Lassen Peak's Deer Creek past its mouth (audit 2), South Fork Rock Creek on Marys Peak, which NHD high resolution calls Rock Creek, the last mile of Summit Creek in Crescent Lake, and first creeks whose last stretch is a lake's drowned arm (Mount Shasta's Cold Creek, Scottsboro's Roseberry Creek).
+
 ## What was looked at by eye
 
 - The first 16 rounds, by hand and by the independent audit of 2026-11-28 (its fixes are in the builder).

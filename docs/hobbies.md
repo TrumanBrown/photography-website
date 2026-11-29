@@ -1949,9 +1949,22 @@ this one.
   water (Santa Ysabel Creek for the first 4 miles of the San Dieguito River). A delta slough at
   the very end counts as its river (the Skagit's Freshwater Slough). A name GNIS has restored in a
   Native language goes beside the one on the maps and gauges: "General Creek (dukMéʔem wáťa)".
+- Lakes follow the third audit's rules (2026-11-29). A lake row ends at its own outlet, by NHD
+  high resolution's lake at the middle of each flowline, so a chain of lakes gets a row each
+  (Mooselookmeguntic, Upper and Lower Richardson Lakes, then Umbagog). A stream that ends out in
+  a reservoir ends where it enters it, if NHD high resolution has the reservoir there too (the
+  South Fork American into Folsom Lake, the Pit River into Shasta Lake). A stream row the drop
+  meets inside a lake, or one NHD high resolution draws inside the lake beside it, is the lake
+  (Scott Camp Creek in Lake Siskiyou, the American River from Folsom Dam into Lake Natoma), but
+  never the card's first water. A drop more than half a mile out in its own lake starts with that
+  lake, in GNIS's spelling (Shasta Lake, not the Pit River's drowned channel). A river comes back
+  on the card below a lake on it (Schoharie Creek below Schoharie Reservoir), and a reservoir a
+  card note names is on the card. The build log says each time a rule moved a name, and
+  [docs/downstream-data.md](downstream-data.md) counts the rounds each rule changed.
 - Heights are USGS 3DEP at the drop, from the Elevation Point Query Service, shown to the nearest
-  10 feet, or to the foot under 50 feet so a spot near sea level doesn't read 0. GNIS stopped publishing elevations in its downloads (the 2026 national file has no
-  elevation columns), so there's no GNIS feet figure to show instead.
+  10 feet, or to the foot under 50 feet so a spot near sea level doesn't read 0. GNIS stopped
+  publishing elevations in its downloads (the 2026 national file has no elevation columns), so
+  there's no GNIS feet figure to show instead.
 - Spots beyond the first 16 come from GNIS's 2026 national file (DomesticNames) and Wikidata: a
   summit, a pass, a lake or reservoir, or a town of at least 2,500 people, each with an English
   Wikipedia article. Parks aren't in GNIS's current names file, so Grant Park stays the only park.
@@ -2015,7 +2028,9 @@ unconfirmed:
   in an estuary isn't enough to fail a long stretch; on a short one its one point is. This is how
   "McMichael Creek" below Stroudsburg shows up as Brodhead Creek.
 - Water lost on the way (`DIVERTED`): the Wikipedia article of every water on every card, and of
-  every lake a route crosses, was searched for tunnels, aqueducts, diversions and drying. A round
+  every lake a route crosses, was searched for tunnels, aqueducts, diversions and drying, and
+  since the third audit for rare floods, intermittent water and "may reach" too (the first search
+  missed the Whitewater, which reaches the Salton Sea only in rare floods). A round
   that crosses a listed water (by GNIS ID) or ends in a listed closed basin gets a note on its
   card or is left out, and every quote the list rests on is checked against the article on each
   build. Left out: New York City's Delaware reservoirs (Cannonsville, Pepacton, Neversink), whose
@@ -2024,7 +2039,9 @@ unconfirmed:
   up first (the Reese, the Salinas, the Santa Ana). A note: Rondout, Schoharie and Ashokan
   Reservoirs (the city's water ends at New York Harbor too, where the Hudson does), Lee Vining and
   Rush Creeks (the 1994 order that keeps them running, like Tioga's), Derby Dam on every Pyramid
-  Lake round, and the dry beds of Sevier Lake, the Humboldt and Carson Sinks and Badwater Basin.
+  Lake round, the dry beds of Sevier Lake, the Humboldt and Carson Sinks and Badwater Basin, the
+  Whitewater's rare floods into the Salton Sea, and the Susan River's canals and intermittent
+  Honey Lake.
   Colorado-Big Thompson, Hetch Hetchy, the Central Arizona Project and the All-American Canal
   take water from basins no spot reaches.
 - The spot: a summit or a pass names the side the drop is on ("north side", the compass point

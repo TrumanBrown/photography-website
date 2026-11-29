@@ -910,6 +910,7 @@ async function buildRound(round, log, ctx) {
       name = lk.name;
       id = lk.id;
       from = `lake a note names (${lk.from})`;
+      hit("A reservoir a card note names is on the card", round);
     } else if (lk?.name && round.asLake?.includes(lk.name)) {
       // A natural lake the river's own name runs through (Lake Tahoe).
       name = lk.name;
@@ -1125,13 +1126,15 @@ async function buildRound(round, log, ctx) {
           continue;
         lk = { name: hr.name, id: hr.id };
       }
-      if (cut === r.items.length - 1)
+      if (!ownLake) {
         relabel(
           r,
           { name: lk.name, id: lk.id },
           "a drowned stream's name in a lake",
         );
-      else {
+        hit("A drowned stream's name in a lake is the lake", round);
+      } else {
+        hit("A drop out in its own lake starts with that lake", round);
         log.push(
           `  ${r.name} at ${r.from.toFixed(1)} km counted as ${lk.name} to the dam: the spot's own lake`,
         );
@@ -1152,6 +1155,65 @@ async function buildRound(round, log, ctx) {
         named[k].name = lk.name;
         named[k].id = lk.id;
         named[k].from = `${named[k].from}; lake to its outlet`;
+      }
+    }
+    // A stream whose GNIS mouth is out in a reservoir ends where it enters
+    // it, and the reservoir goes on to its outlet (the South Fork American
+    // into Folsom Lake).
+    // NHDPlus can run the stream's name on through the lake to the dam's
+    // short unnamed connector.
+    const lenOf = (items) =>
+      items.reduce((t, n) => t + (Number(n.l.a.lengthkm) || 0), 0);
+    for (const r of runsOf()) {
+      const e = r.items.findLastIndex((n) => n.l.a.wbareacomi > 0);
+      if (e < 0) continue;
+      const tail = r.items.slice(e + 1);
+      if (tail.some((n) => (n.l.a.gnis_name || "").trim()) || lenOf(tail) > 1)
+        continue;
+      const last = r.items.at(-1);
+      const w = r.items[e].l.a.wbareacomi;
+      let lk = lakeName.get(w);
+      if (!r.name || !lk?.name || lk.isArea || r.name === lk.name) continue;
+      const k =
+        r.items.slice(0, e + 1).findLastIndex((n) => n.l.a.wbareacomi !== w) +
+        1;
+      if (k === 0) continue;
+      const inLake = lenOf(r.items.slice(k, e + 1));
+      const own = mouthOf(r.id);
+      if (inLake < 1 || !own) continue;
+      const lakePts = r.items.slice(k, e + 1).flatMap((n) => n.l.coords);
+      if (km(own, r.items[k].l.coords[0]) < 1) continue;
+      if (!lakePts.some((c) => km(c, own) <= 0.5)) continue;
+      // NHD high resolution has to have the lake there too, and its name
+      // wins (NHDPlus draws Leesville Lake as Smith Mountain Lake).
+      let hr = null;
+      for (const n of new Set([r.items[e], r.items[k + ((e - k) >> 1)]])) {
+        const c = n.l.coords;
+        const h = await hrLake(c[c.length >> 1]);
+        if (h && /LakePond|Reservoir/.test(h.ftype)) {
+          hr = h;
+          break;
+        }
+      }
+      if (!hr) continue;
+      if (hr.name !== lk.name) lk = { name: hr.name, id: hr.id };
+      hit("A stream that ends out in a reservoir ends where it enters", round);
+      log.push(
+        `  ${r.name} at ${r.from.toFixed(1)} km: its last ${inLake.toFixed(1)} km counted as ${lk.name}, where its mouth is`,
+      );
+      for (const n of r.items.slice(k)) {
+        n.name = lk.name;
+        n.id = lk.id;
+        n.from = `${n.from}; the reservoir its mouth is in`;
+      }
+      for (
+        let j = named.indexOf(last) + 1;
+        j < named.length && named[j].l.a.wbareacomi === w;
+        j++
+      ) {
+        named[j].name = lk.name;
+        named[j].id = lk.id;
+        named[j].from = `${named[j].from}; lake to its outlet`;
       }
     }
   }
@@ -1226,6 +1288,8 @@ async function buildRound(round, log, ctx) {
       log.push(
         `  ${r.name} at ${r.from.toFixed(1)} km split: ${names.join(", ")}`,
       );
+    if (names.length > 1)
+      hit("A lake row ends at its own outlet, a row for each lake", round);
   }
   // A stream row NHD high resolution draws inside the lake beside it is that
   // lake's arm (Summit Creek's last stretch in Crescent Lake, the American
@@ -1254,6 +1318,8 @@ async function buildRound(round, log, ctx) {
         }
       }
       const left = r.items.filter((n) => n.name === r.name).length;
+      if (left < r.items.length)
+        hit("A stream row inside the lake beside it is the lake", round);
       if (left < r.items.length)
         log.push(
           `  ${r.name} at ${r.from.toFixed(1)} km: ${r.items.length - left} of ${r.items.length} flowlines in the lake beside it`,
@@ -1461,7 +1527,10 @@ async function buildRound(round, log, ctx) {
     if (!nm || nm === was) continue;
     was = nm;
     const back = waters.at(-1) && isLake(waters.at(-1).name) && !isLake(nm);
-    if (waters.some((w) => w.name === nm) && !back) continue;
+    if (waters.some((w) => w.name === nm)) {
+      if (!back) continue;
+      hit("A river comes back on the card below a lake on it", round);
+    }
     waters.push({ name: nm, km: Math.round(pts[i - 1].km * 10) / 10 });
   }
   const streams = waters.filter((w) => !isLake(w.name));
@@ -1905,6 +1974,13 @@ const DIVERTED = [
     drop: "the Santa Ana River goes into spreading grounds in Anaheim except in wet seasons",
   },
 ];
+
+/** The rounds each of the third audit's card rules changed, for the report. */
+const ruleHits = new Map();
+function hit(rule, round) {
+  if (!ruleHits.has(rule)) ruleHits.set(rule, new Set());
+  ruleHits.get(rule).add(round.id);
+}
 
 /** The reservoirs a card note names, which the card lists too. */
 let shown = null;
@@ -3040,6 +3116,53 @@ function checkOf(p) {
 }
 
 /** What the second audit's rules changed, from the last `--repair`. */
+/** The third audit's card rules: what each changed, and what it took off. */
+function writeThird(L, built) {
+  const setOf = new Map(built.map((x) => [x.round.id, x.set]));
+  const what = {
+    "A lake row ends at its own outlet, a row for each lake":
+      "Lower Richardson Lake no longer runs over Mooselookmeguntic and Upper Richardson, Truman Reservoir over Lake of the Ozarks, Squantz Pond over Lake Candlewood or Lake Lillinonah over Lake Zoar. The next lake gets its own row",
+    "A river comes back on the card below a lake on it":
+      "Schoharie Creek below Schoharie Reservoir, the Wanaque River below Wanaque Reservoir. Before, the river was left off below the lake",
+    "A drowned stream's name in a lake is the lake":
+      "Takes off a stream's row that is really a drowned channel the drop meets inside a lake: Scott Camp Creek in Lake Siskiyou, the South River's last 2 miles in Jackson Lake",
+    "A stream row inside the lake beside it is the lake":
+      "Takes off the American River from Folsom Dam into Lake Natoma, and the end of Summit Creek in Crescent Lake. The American River now shows once, below Lake Natoma",
+    "A stream that ends out in a reservoir ends where it enters":
+      "Adds the reservoir the stream flows into: Folsom Lake on Pyramid Peak's card, Shasta Lake below the Pit River, Umbagog Lake below the Rapid River, Leesville Lake, Prineville Reservoir, Rollins Reservoir",
+    "A drop out in its own lake starts with that lake":
+      "A drop more than half a mile out in a reservoir starts with the reservoir, not the river's name through it: Shasta Lake instead of the Pit River, Lake Austin instead of the Colorado",
+    "A reservoir a card note names is on the card":
+      "Adds Schoharie Reservoir to Hunter Mountain's card, and Schoharie and Rondout Reservoirs to their own",
+  };
+  const near = built.filter((x) => Math.abs(x.rec.heightFt) < 50);
+  L("## The third audit's rules");
+  L();
+  L(
+    `The third audit's findings are rules for every round too. None of them leaves a round out: all ${built.filter((x) => x.set === "daily").length} days and ${built.filter((x) => x.set === "more").length} More drops pass under them, each day where it was. What each rule changed, in rounds:`,
+  );
+  L();
+  L("| Rule | Days | More drops | What it changed |");
+  L("| --- | --- | --- | --- |");
+  for (const [k, ex] of Object.entries(what)) {
+    const ids = [...(ruleHits.get(k) ?? [])];
+    const d = ids.filter((id) => setOf.get(id) === "daily").length;
+    L(`| ${k} | ${d} | ${ids.length - d} | ${ex} |`);
+  }
+  L(
+    `| A height under 50 ft is to the foot | ${near.filter((x) => x.set === "daily").length} | ${near.filter((x) => x.set === "more").length} | Elizabeth City reads 3 ft, not 0 |`,
+  );
+  L();
+  L(
+    'The search for dry rivers missed the Whitewater because it looked for dry, dries and diverted, and the Whitewater\'s article says "During rare floods, surface water may reach" the Salton Sea. It now also looks for rare floods, intermittent water, seldom, ephemeral and "may reach", and the last river of every closed basin was read again. That added the Whitewater\'s note and Honey Lake\'s.',
+  );
+  L();
+  L(
+    "The audit's NHD high resolution scan timed out on about 90 points. It was run again on every lake row and every stream row under 3 miles between two others (477 rows), through the builder's cached fetch with retries and one request at a time per host: none failed. Under the lake rows the names agree, apart from Vandalia Lake (NHD high resolution says Vandalia Municipal Reservoir, GNIS and Wikipedia Vandalia Lake) and Elk Peak's Redfish Lake Creek, which runs through Redfish Lake with no row for it. Of the 31 stream rows whose middle has only another name within 200 ft, nearly all are short rows at a confluence, where the creek's name is at the row's start and the bigger river's at its end (Dixie Creek, Spring River, The Cutoff, Wills Creek). Still open: Lassen Peak's Deer Creek past its mouth (audit 2), South Fork Rock Creek on Marys Peak, which NHD high resolution calls Rock Creek, the last mile of Summit Creek in Crescent Lake, and first creeks whose last stretch is a lake's drowned arm (Mount Shasta's Cold Creek, Scottsboro's Roseberry Creek).",
+  );
+  L();
+}
+
 function writeRepair(L, built, checkOf) {
   const file = join(CACHE, "repair.json");
   if (!existsSync(file)) return;
@@ -3265,6 +3388,7 @@ function writeReport(built) {
   );
   L();
   writeRepair(L, built, checkOf);
+  writeThird(L, built);
   L("## What was looked at by eye");
   L();
   L(
