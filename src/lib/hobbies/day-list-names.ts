@@ -88,7 +88,7 @@ const PLACE_WORDS = new Set(
     // Central and South America.
     "Argentine Argentinian Bolivian Brazilian Chilean Cocos Colombian Copan Ecuador Ecuadorian " +
     "Fuegian Galapagos Galápagos Guianan Itatiaia Magellanic Nicaraguan Panamanian Panamic " +
-    "Gualaco Mesoamerican Patagonian Peruvian Puna Venezuelan"
+    "Gualaco Mesoamerican Patagonian Peruvian Puna Titicaca Venezuelan"
   )
     .toLowerCase()
     .split(" "),

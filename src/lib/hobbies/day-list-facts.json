@@ -176,6 +176,11 @@
       "name": "Namaqua Dove",
       "fact": "A very small dove found over much of sub-Saharan Africa, as well as Arabia and Madagascar."
     },
+    "3704": {
+      "name": "Speckled Mousebird",
+      "fact": "The largest and one of the most common mousebirds, it lives across most of central, eastern and southern Africa.",
+      "wiki": "https://en.wikipedia.org/wiki/Colius_striatus"
+    },
     "3740": {
       "name": "Australian Ibis",
       "fact": "Ibises in several regions have learned to eat cane toads by flicking them until they release their toxin, then washing them in water.",
@@ -365,6 +370,11 @@
       "fact": "Despite the 'blue' in its name, young ones stay almost entirely white, like a snowy egret, until their second year.",
       "wiki": "https://en.wikipedia.org/wiki/Little_blue_heron"
     },
+    "4940": {
+      "name": "Snowy Egret",
+      "fact": "Its species name, thula, is a Mapudungun word for the black-necked swan, given to this small white heron by mistake in 1782.",
+      "wiki": "https://en.wikipedia.org/wiki/Egretta_thula"
+    },
     "4943": {
       "name": "Little Egret",
       "fact": "Hunted out of northwestern Europe for hat plumes in the 1800s, it's now breeding again in Britain, Ireland, France and the Netherlands."
@@ -394,6 +404,11 @@
       "name": "Green Heron",
       "fact": "Listen for a loud, sudden kyow, and look for a chestnut neck often pulled in tight against the body.",
       "wiki": "https://en.wikipedia.org/wiki/Green_heron"
+    },
+    "5048": {
+      "name": "Rufescent Tiger-Heron",
+      "fact": "This heron lives in wetlands from Central America through much of South America.",
+      "wiki": "https://en.wikipedia.org/wiki/Tigrisoma_lineatum"
     },
     "5049": {
       "name": "Bare-throated Tiger-Heron",
@@ -694,6 +709,11 @@
       "fact": "The bird is named after the Canary Islands, and the islands' name comes from the Latin for 'islands of dogs'.",
       "wiki": "https://en.wikipedia.org/wiki/Atlantic_canary"
     },
+    "9356": {
+      "name": "Campo Troupial",
+      "fact": "A fairly common bird of northeastern Brazil, it was once lumped with the Venezuelan and orange-backed troupials.",
+      "wiki": "https://en.wikipedia.org/wiki/Icterus_jamacaii"
+    },
     "9398": {
       "name": "European Goldfinch",
       "fact": "Because it eats thistle seeds, Christian symbolism links it to Christ's crown of thorns, as in Raphael's Madonna of the Goldfinch.",
@@ -758,6 +778,11 @@
       "name": "Green-backed Sparrow",
       "fact": "Its nest is a dome on the ground with a side entrance, and nobody has yet studied what it eats.",
       "wiki": "https://en.wikipedia.org/wiki/Green-backed_sparrow"
+    },
+    "10224": {
+      "name": "Painted Bunting",
+      "fact": "Males only start to grow their bright colors in their second year, and first-year males look almost exactly like females.",
+      "wiki": "https://en.wikipedia.org/wiki/Passerina_ciris"
     },
     "10288": {
       "name": "Blue-black Grassquit",
@@ -912,6 +937,11 @@
       "fact": "Compared with a meadow pipit, it looks shorter-tailed and bigger-headed, and its 'schrip' call sounds like a yellow wagtail's.",
       "wiki": "https://en.wikipedia.org/wiki/Berthelot's_pipit"
     },
+    "13804": {
+      "name": "Southern Masked Weaver",
+      "fact": "Common across southern Africa, it lives in everything from savanna and wetlands to semi-desert and suburban gardens.",
+      "wiki": "https://en.wikipedia.org/wiki/Ploceus_velatus"
+    },
     "13811": {
       "name": "Taveta Golden-Weaver",
       "fact": "Named after Kenya's Taveta region, it breeds in colonies, with males weaving oval nests onto reed or grass stems over water.",
@@ -938,6 +968,11 @@
       "name": "Sociable Weaver",
       "fact": "Its communal nest looks like a haystack in a tree and can house over 100 pairs, several generations at a time.",
       "wiki": "https://en.wikipedia.org/wiki/Sociable_weaver"
+    },
+    "13977": {
+      "name": "Long-tailed Widowbird",
+      "fact": "Breeding males are almost all black, with orange and white shoulder patches, and it is one of the most common birds where it lives.",
+      "wiki": "https://en.wikipedia.org/wiki/Euplectes_progne"
     },
     "14005": {
       "name": "Red-billed Quelea",
@@ -974,6 +1009,11 @@
       "name": "Yellow-vented Bulbul",
       "fact": "At home around people, it even nests in gardens, building a loose cup that looks untidy outside but is neatly lined with plant fibers.",
       "wiki": "https://en.wikipedia.org/wiki/Yellow-vented_bulbul"
+    },
+    "14625": {
+      "name": "African Red-eyed Bulbul",
+      "fact": "About 7 to 8 inches long, it eats fruit such as figs along with flowers, nectar and insects in dry savanna and scrub.",
+      "wiki": "https://en.wikipedia.org/wiki/Pycnonotus_nigricans"
     },
     "14878": {
       "name": "Chalk-browed Mockingbird",
@@ -1098,6 +1138,11 @@
       "name": "White-spotted Woodpecker",
       "fact": "It hammers beetle larvae out of trunks, saplings and even fence posts, and signals by tapping in groups of two to four."
     },
+    "18167": {
+      "name": "Golden-fronted Woodpecker",
+      "fact": "This woodpecker lives in the southern United States, mostly Texas, and through Mexico into parts of Central America.",
+      "wiki": "https://en.wikipedia.org/wiki/Melanerpes_aurifrons"
+    },
     "18205": {
       "name": "Red-bellied Woodpecker",
       "fact": "To court a mate it'll drum on hollow trees, and in towns on aluminum roofs, metal gutters and even transformer boxes."
@@ -1106,6 +1151,11 @@
       "name": "Collared Aracari",
       "fact": "As many as seven may share a single cavity to roost overnight, and they usually travel in groups of about six to fifteen.",
       "wiki": "https://en.wikipedia.org/wiki/Collared_aracari"
+    },
+    "18878": {
+      "name": "Rock Parrot",
+      "fact": "This small, olive-brown grass parrot, about 9 inches long, has light blue cheeks and a dark blue band across its crown.",
+      "wiki": "https://en.wikipedia.org/wiki/Neophema_petrophila"
     },
     "18880": {
       "name": "Blue-winged Parrot",
@@ -1254,6 +1304,11 @@
       "name": "Spot-legged Tree Frog",
       "fact": "Also called the Hong Kong whipping frog, it lives across central and southern China and the Indochina peninsula."
     },
+    "26723": {
+      "name": "Mexican Tiger Salamander",
+      "fact": "It can show facultative paedomorphosis, keeping juvenile traits such as external gills into adulthood.",
+      "wiki": "https://en.wikipedia.org/wiki/Ambystoma_velasci"
+    },
     "26747": {
       "name": "Northwestern Salamander",
       "fact": "Gilled adults get more common with altitude, so lowland adults almost all live on land while most at very high elevations keep their gills.",
@@ -1322,10 +1377,20 @@
       "name": "Orange-winged Flying Lizard",
       "fact": "Gliding from tree to tree on black-spotted wings, the male also has a throat flap often twice as long as its head."
     },
+    "31223": {
+      "name": "Lozenge-marked Dragon",
+      "fact": "Also called the lozenge-marked bicycle-dragon, it lives on hard, stony soils in acacia woodland and shrubland in arid Western Australia.",
+      "wiki": "https://en.wikipedia.org/wiki/Ctenophorus_scutulatus"
+    },
     "31230": {
       "name": "Central Netted Dragon",
       "fact": "About a quarter of its wild diet is plants, like hogweed and daisy flowers, making it one of Australia's most herbivorous desert lizards.",
       "wiki": "https://en.wikipedia.org/wiki/Central_netted_dragon"
+    },
+    "31231": {
+      "name": "Spotted Sand Dragon",
+      "fact": "Also known as the spotted military dragon, it lives in dry shrubland and hummock grassland in Western Australia and a small part of South Australia.",
+      "wiki": "https://en.wikipedia.org/wiki/Ctenophorus_maculatus"
     },
     "31271": {
       "name": "Forest Garden Lizard",
@@ -1349,6 +1414,11 @@
       "why": "Its Wikipedia article gives only its family and the countries it lives in.",
       "wiki": "https://en.wikipedia.org/wiki/Acanthosaura_lepidogaster"
     },
+    "31413": {
+      "name": "Dwarf Bearded Dragon",
+      "fact": "This bearded dragon lives along the southwest coast and in the interior of Western Australia.",
+      "wiki": "https://en.wikipedia.org/wiki/Pogona_minor"
+    },
     "31648": {
       "name": "Blue-eyed Anglehead Lizard",
       "fact": "Only males have the blue eyes in its name, while females have brown ones."
@@ -1357,9 +1427,20 @@
       "name": "Malayan Crested Lizard",
       "fact": "Known as the giant forest dragon or great anglehead lizard, it lives in Thailand, Myanmar, Vietnam, Malaysia and Indonesia."
     },
+    "32830": {
+      "name": "Namaqua Chameleon",
+      "fact": "One of southern Africa's largest chameleons at up to about 10 inches, it lives on the ground in western deserts.",
+      "wiki": "https://en.wikipedia.org/wiki/Chamaeleo_namaquensis"
+    },
     "32837": {
       "name": "Johnston's Chameleon",
       "fact": "Only adult males grow three ringed horns, and they're fiercely territorial, fighting other males with horns and bites."
+    },
+    "32854": {
+      "name": "Flap-necked Chameleon",
+      "fact": "",
+      "why": "Its Wikipedia article gives only that it lives in trees in sub-Saharan Africa and lists its subspecies.",
+      "wiki": "https://en.wikipedia.org/wiki/Chamaeleo_dilepis"
     },
     "32977": {
       "name": "West Usambara two-horned chamaeleon",
@@ -2282,6 +2363,11 @@
       "name": "Buff-tailed Bumble Bee",
       "fact": "Used for greenhouse pollination, it's escaped and become invasive in places like Japan, Chile, Argentina and Tasmania."
     },
+    "57556": {
+      "name": "Chacma Baboon",
+      "fact": "One of the largest monkeys, it lives a complex social life, with dominance ranks, adoption of young by females and friendships.",
+      "wiki": "https://en.wikipedia.org/wiki/Papio_ursinus"
+    },
     "58518": {
       "name": "Common Roadside-Skipper",
       "fact": "Adults favor low-growing blue flowers like verbena and selfheal, while the caterpillars eat grasses such as bluegrass and Bermuda grass."
@@ -2486,10 +2572,20 @@
       "name": "Giant Golden Orbweaver",
       "fact": "Females can be up to ten times the size of males and bury their eggs in a pit rather than hang them in a web."
     },
+    "68456": {
+      "name": "Spotted Brown Pansy",
+      "fact": "This butterfly, also called the Natal pansy, has caterpillars that feed on Asystasia and Phaulopsis plants.",
+      "wiki": "https://en.wikipedia.org/wiki/Junonia_natalica"
+    },
     "68469": {
       "name": "Citrus Swallowtail",
       "fact": "Also called the Christmas butterfly, its caterpillars feed on native plants of the citrus family and have taken to cultivated citrus trees too.",
       "wiki": "https://en.wikipedia.org/wiki/Papilio_demodocus"
+    },
+    "68485": {
+      "name": "Eastern Dotted Border",
+      "fact": "In the late 1900s it spread west around South Africa's coast, and it now reaches north of Cape Town to beyond Saldanha.",
+      "wiki": "https://en.wikipedia.org/wiki/Mylothris_agathina"
     },
     "68519": {
       "name": "Taiga Flycatcher",
@@ -2751,6 +2847,12 @@
       "wiki": "https://en.wikipedia.org/wiki/Three-striped_butterflyfish",
       "why": "Its Wikipedia article gives only its range, the depths and reefs it lives on and its maximum length."
     },
+    "98499": {
+      "name": "Western King Wrasse",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its genus and when its name was published.",
+      "wiki": "https://en.wikipedia.org/wiki/Coris_auricularis"
+    },
     "98519": {
       "name": "Dapple Coris",
       "fact": "",
@@ -2759,6 +2861,11 @@
     "99684": {
       "name": "European Edible Sea Urchin",
       "fact": "Its name esculentus means edible, but its white gonads, the part that's eaten, make it less prized than urchins with orange ones."
+    },
+    "99728": {
+      "name": "King's Skink",
+      "fact": "It is named for Phillip Parker King, a Royal Navy officer who explored Australia's coast, and is common on Rottnest Island.",
+      "wiki": "https://en.wikipedia.org/wiki/Egernia_kingii"
     },
     "100312": {
       "name": "Swiss Brassy Ringlet",
@@ -2810,6 +2917,11 @@
     "107008": {
       "name": "Pied Paddy Skimmer",
       "fact": "This small dragonfly is found across south and southeast Asia, from Nepal and Sri Lanka to China and Vietnam."
+    },
+    "107185": {
+      "name": "Brownspotted Wrasse",
+      "fact": "Also known as the blue-spotted parrotfish, this fairly large wrasse lives off Australia's western and southern coasts.",
+      "wiki": "https://en.wikipedia.org/wiki/Notolabrus_parilus"
     },
     "107655": {
       "name": "Boreal Snaketail",
@@ -2935,6 +3047,11 @@
     "116999": {
       "name": "Osprey",
       "fact": "On every continent except Antarctica, it hunts almost nothing but fish, though in South America it's only a nonbreeding migrant."
+    },
+    "117076": {
+      "name": "Chiming Wedgebill",
+      "fact": "Its call of four to six falling notes sounds like loud chimes, and calls set it apart from the chirruping wedgebill in 1973.",
+      "wiki": "https://en.wikipedia.org/wiki/Chiming_wedgebill"
     },
     "117181": {
       "name": "Aquatic Warbler",
@@ -3101,6 +3218,11 @@
       "name": "Indian Milkweed Bug",
       "fact": "Its Latin name may come from the Panduri, an infantry unit of the Habsburg monarchy, though that was never confirmed."
     },
+    "130085": {
+      "name": "Atlantic Beadlet Anemone",
+      "fact": "Also called the sea tomato, this common anemone lives on rocky shores and is well adapted to life between the tides.",
+      "wiki": "https://en.wikipedia.org/wiki/Actinia_equina"
+    },
     "130166": {
       "name": "smooth ground beetle",
       "fact": "A beetle of the north and of mountains, it's widespread across Central and Northern Europe up to the Arctic Circle."
@@ -3112,6 +3234,11 @@
     "130222": {
       "name": "Black-tailed Bumble Bee",
       "fact": "Northern bees wear a red band on the abdomen that's earned them the nickname 'red butts', while southern bees are black there instead."
+    },
+    "130348": {
+      "name": "Mexican Silverspot",
+      "fact": "Orange above, it has big silver spots on the brown underside of its hind wings, and a wingspan of about 3 inches.",
+      "wiki": "https://en.wikipedia.org/wiki/Dione_moneta"
     },
     "130451": {
       "name": "Juno Silverspot",
@@ -3233,6 +3360,11 @@
       "fact": "One author described its song as 'one of the most unattractive noises made by any bird'.",
       "wiki": "https://en.wikipedia.org/wiki/Brown-eared_bulbul"
     },
+    "144952": {
+      "name": "Pale-crowned Cisticola",
+      "fact": "Recognized as its own species since 2000, it lives from eastern South Africa north to Gabon and Tanzania.",
+      "wiki": "https://en.wikipedia.org/wiki/Cisticola_cinnamomeus"
+    },
     "145081": {
       "name": "Abyssinian Thrush",
       "fact": "Its bill is orange where the African thrush's is yellow, and birds tend to get darker the higher up you go."
@@ -3241,6 +3373,11 @@
       "name": "Indian Pied Starling",
       "fact": "The Sema Nagas won't eat this bird because they believe it's the reincarnation of a human.",
       "wiki": "https://en.wikipedia.org/wiki/Indian_pied_myna"
+    },
+    "145142": {
+      "name": "Amethyst Sunbird",
+      "fact": "Also called the black sunbird, it moves with the seasons to visit woodlands in flower.",
+      "wiki": "https://en.wikipedia.org/wiki/Amethyst_sunbird"
     },
     "145146": {
       "name": "Purple-rumped Sunbird",
@@ -3253,6 +3390,11 @@
     "145157": {
       "name": "Southern Double-collared Sunbird",
       "fact": "The male looks a lot like the greater double-collared sunbird but is smaller, with a narrower red chest band and a shorter bill."
+    },
+    "145189": {
+      "name": "Dusky Sunbird",
+      "fact": "A rather dull sunbird, it lives in dry savanna, thickets and shrubland such as the Karoo, from Angola to South Africa.",
+      "wiki": "https://en.wikipedia.org/wiki/Dusky_sunbird"
     },
     "145240": {
       "name": "Blackpoll Warbler",
@@ -3518,6 +3660,12 @@
       "fact": "After eating, it often suns itself, which can ferment the fruit in its crop and leave the bird drunk.",
       "wiki": "https://en.wikipedia.org/wiki/Kererū"
     },
+    "204533": {
+      "name": "European Herring Gull",
+      "fact": "",
+      "why": "Its Wikipedia link leads to a page on several gulls that share the name, so there is nothing to check a fact against.",
+      "wiki": "https://en.wikipedia.org/wiki/Herring_gull"
+    },
     "204594": {
       "name": "Electric Fileclam",
       "fact": "Called the disco clam for tissues that flash like a disco ball, it is one of the only bivalves known to have light displays.",
@@ -3548,6 +3696,11 @@
     "209733": {
       "name": "Sierra Blue",
       "fact": "Subalpine meadows in the Klamath Range and Sierra Nevada are its home, and just one generation flies each year, June to September."
+    },
+    "210121": {
+      "name": "Cushion Star",
+      "fact": "This puffy, five-sided starfish has short blunt arms and grows only about 2 inches across.",
+      "wiki": "https://en.wikipedia.org/wiki/Asterina_gibbosa"
     },
     "210232": {
       "name": "Peppery Furrow Shell",
@@ -3870,6 +4023,11 @@
       "name": "Wide-brand Grass-dart",
       "fact": "Its caterpillars feed on Sorghum, Paspalum and Leersia, resting in a shelter made from blades of the plant joined with silk."
     },
+    "369086": {
+      "name": "Melon Shell",
+      "fact": "Also called the diadem volute, this large sea snail lives from southern Indonesia and New Guinea to the northern half of Australia.",
+      "wiki": "https://en.wikipedia.org/wiki/Melo_amphora"
+    },
     "370351": {
       "name": "Little Pied Cormorant",
       "fact": "In New Zealand the mostly black, white-throated form wins out, and even in Northland only about one in four birds is pied."
@@ -4156,6 +4314,11 @@
       "fact": "It summons other jays to screech over a dead jay, and these noisy 'funerals' can last up to half an hour.",
       "wiki": "https://en.wikipedia.org/wiki/California_scrub_jay"
     },
+    "508246": {
+      "name": "Reed Cormorant",
+      "fact": "Also called the long-tailed cormorant, it breeds across much of Africa south of the Sahara and on Madagascar.",
+      "wiki": "https://en.wikipedia.org/wiki/Microcarbo_africanus"
+    },
     "508982": {
       "name": "Yellow-throated Honeyeater",
       "fact": "Endemic to Tasmania, it collects hair for its nest straight from live animals, including horses, dogs and people."
@@ -4252,6 +4415,12 @@
       "name": "Eurasian Linnet",
       "fact": "Its name comes from its fondness for flax seeds, and flax is also the plant that linen is made from.",
       "wiki": "https://en.wikipedia.org/wiki/Linaria_cannabina"
+    },
+    "566794": {
+      "name": "White-bellied Tanager",
+      "fact": "",
+      "why": "Its Wikipedia link leads to the turquoise tanager, which it was split from, so there is nothing to check a fact against.",
+      "wiki": "https://en.wikipedia.org/wiki/Turquoise_tanager"
     },
     "567360": {
       "name": "Yellow-banded Pinktoe Tarantula",
@@ -4416,6 +4585,11 @@
       "fact": "",
       "why": "It has no English Wikipedia article."
     },
+    "872122": {
+      "name": "Southern Tree Agama",
+      "fact": "Also called the black-necked agama, it lives across East, Central and southern Africa and is especially common in Kruger National Park.",
+      "wiki": "https://en.wikipedia.org/wiki/Acanthocercus_atricollis"
+    },
     "874749": {
       "name": "Yellow-legged Pachyiulus",
       "fact": "",
@@ -4496,6 +4670,11 @@
     "1021509": {
       "name": "Gray Buckeye",
       "fact": "Its wing eyespots distract predators just like the common buckeye's, and until 2018 it was counted as part of that species."
+    },
+    "1039139": {
+      "name": "Meringue Snail",
+      "fact": "",
+      "why": "It has no English Wikipedia article."
     },
     "1081329": {
       "name": "Zabulon Skipper",
@@ -4640,6 +4819,11 @@
       "fact": "One of the world's least studied owls, it reuses stick nests of other large birds, in Haryana mostly those of woolly-necked storks.",
       "wiki": "https://en.wikipedia.org/wiki/Dusky_eagle-owl"
     },
+    "1444429": {
+      "name": "Spotted Scrubwren",
+      "fact": "It lives along Australia's southern coast from Adelaide west to Shark Bay, and hybridizes with the white-browed scrubwren around Adelaide.",
+      "wiki": "https://en.wikipedia.org/wiki/Sericornis_maculatus"
+    },
     "1453431": {
       "name": "Red-necked Wallaby",
       "fact": "Courtship starts with the female licking the male's neck, and the pair even spar briefly, standing upright like two males, before mating."
@@ -4679,6 +4863,26 @@
       "fact": "Females come in many forms, a lot of them mimics of unpalatable butterflies, and it's been studied extensively for the genetics of that mimicry.",
       "wiki": "https://en.wikipedia.org/wiki/Papilio_memnon"
     },
+    "1480161": {
+      "name": "Mexican Dartwhite",
+      "fact": "",
+      "why": "It has no English Wikipedia article."
+    },
+    "1482308": {
+      "name": "Dancing Amber",
+      "fact": "The most common of the acraea butterflies, it ranges from Dakar to Fort-Dauphin and from Yemen to the Cape.",
+      "wiki": "https://en.wikipedia.org/wiki/Acraea_serena"
+    },
+    "1482384": {
+      "name": "Dusky Acraea",
+      "fact": "A variable butterfly, it is most often black with white bands and patches, and both sexes come in the same range of colors.",
+      "wiki": "https://en.wikipedia.org/wiki/Acraea_esebria"
+    },
+    "1500741": {
+      "name": "Gem Anemone",
+      "fact": "Wart-like bumps cover the sides of this small anemone, which stands up to about 2 inches tall.",
+      "wiki": "https://en.wikipedia.org/wiki/Bunodactis_verrucosa"
+    },
     "1505007": {
       "name": "Ornate Sunbird",
       "fact": "Using grass, moss, lichens and spider webs, the female builds a hanging nest up to 2 feet long with a hooded side entrance."
@@ -4691,6 +4895,11 @@
     "1505779": {
       "name": "Plumed Egret",
       "fact": "In breeding season it grows long, frilly white plumes on its breast and shoulders, and its bill turns red or orange."
+    },
+    "1505960": {
+      "name": "Rüppell's Bustard",
+      "fact": "Small for a bustard at about 24 inches long, it is named for the German explorer and naturalist Wilhelm Rüppell.",
+      "wiki": "https://en.wikipedia.org/wiki/Rüppell's_korhaan"
     },
     "1507371": {
       "name": "Wurflen's Bumble Bee",

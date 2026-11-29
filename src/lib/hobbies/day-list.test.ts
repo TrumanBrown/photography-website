@@ -228,14 +228,15 @@ describe("place names in species names", () => {
           .flatMap((p) => p.text.trim().split(" "));
         // Still capitalised mid-sentence and not someone's name: a place.
         // A saint's name ("St. Andrew's cotton stainer", for the cross on its
-        // back) and the amazon parrots' own name aren't places either.
+        // back) and a group's own name kept capitalised as the last word (the
+        // amazon parrots, the sierra-finches) aren't places either.
         words.forEach((w, j) => {
           if (w === "St." && /['\u2019]s$/.test(words[j + 1] ?? "")) return;
           if (
             /^\p{Lu}/u.test(w) &&
             !/['\u2019]s?$/.test(w) &&
             w !== "Mormon" &&
-            !(w === "Amazon" && j === words.length - 1)
+            !(/^(Amazon|Sierra-finch)$/.test(w) && j === words.length - 1)
           ) {
             left.push(`${clue.name} (${round.name})`);
           }
