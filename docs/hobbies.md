@@ -1496,8 +1496,11 @@ for the answer.
   world, under 3,000 not quite, and anything further the wrong side of the planet. They used to be
   400, 1,500 and 5,000 km, so a tier's feel is the same and only its edge moved a little. The
   facts on the full list are in feet, miles and inches, converted with judgment ("up to 4.5 meters
-  tall" became "up to 15 feet tall", "a meter or two up" became "3 to 6 feet up"), and `day-list.test.ts` fails on any km, m, cm, mm, kg or
-  °C in the page's markup, the strings the engine writes, or the data's names and facts.
+  tall" became "up to 15 feet tall", "a meter or two up" became "3 to 6 feet up"). A difference in
+  temperature converts without the 32: the tegu runs "up to 18 degrees Fahrenheit warmer" than the
+  air, from the article's 10 °C. `day-list.test.ts` fails on any km, m, cm, mm, kg or °C in the
+  page's markup, the strings the engine writes, or every name, fact and label in both sets and the
+  facts file, spelled out or not: "10 degrees Celsius" and "20 grams" got past its first version.
 - **Sounds.** Short chiptune cues from the shared
   [puzzle-sound.ts](../src/lib/hobbies/puzzle-sound.ts), played on Web Audio, so there's no file
   to fetch. The first press anywhere on the game wakes the audio, since browsers only start it

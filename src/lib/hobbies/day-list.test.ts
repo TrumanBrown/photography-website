@@ -720,18 +720,48 @@ describe("tidyFact", () => {
 });
 
 // The puzzle is played in the US: nothing a visitor reads says km, m, cm,
-// mm, kg or °C (2026-11-28). Data stays metric inside.
+// mm, kg or °C (2026-11-28), spelled out or not: "10 degrees Celsius" and
+// "20 grams" got past the first version of this check. Data stays metric
+// inside.
 describe("US units", () => {
   const METRIC =
-    /\d[\d,.]*\s?(?:km|m|cm|mm|kg|°C)\b|\b(?:km|cm|mm|kg)\b|°C|\b(?:kilomet|metre|meter|centimet|millimet|kilogram)/i;
+    /\d[\d,.]*\s?(?:km|m|cm|mm|kg|g|ml|l|ha|°C)\b|\b(?:km|cm|mm|kg|ml)\b|°C|\b(?:kilomet|metre|meter|centimet|millimet|kilogram|grams?\b|grammes?\b|litre|liter|millilit|hectare|tonnes?\b|celsius|centigrade)/i;
   const read = (path: string) =>
     readFileSync(new URL(path, import.meta.url), "utf8");
 
-  it("in every round's names, regions and facts, and the facts file", () => {
+  it("catches metric units spelled out", () => {
+    for (const text of [
+      "up to 10 degrees Celsius warmer",
+      "7 degrees centigrade",
+      "weigh about 20 grams",
+      "3 kilograms",
+      "2 litres of water",
+      "holds a liter",
+      "5 metres long",
+      "eight kilometers away",
+      "a 20 g bird",
+    ])
+      expect(text).toMatch(METRIC);
+    for (const text of [
+      "a barometer of rain",
+      "Instagram",
+      "18 degrees Fahrenheit",
+    ])
+      expect(text).not.toMatch(METRIC);
+  });
+
+  it("in every fact and label in both sets, and the facts file", () => {
     const texts = [...daily, ...extra].flatMap((r) => [
       r.name,
       r.region,
-      ...r.clues.flatMap((c) => [c.name, c.fact]),
+      r.official,
+      ...r.clues.flatMap((c) => [
+        c.name,
+        c.fact,
+        c.rank,
+        c.group,
+        standingLabel(c),
+      ]),
     ]);
     const all = Object.values(
       (facts as { facts: Record<string, { fact: string }> }).facts,
