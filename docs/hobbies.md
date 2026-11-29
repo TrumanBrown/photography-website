@@ -903,9 +903,14 @@ sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
   flagged records. Introduced animals that really live there are welcome, and the panel says
   which ones people brought. (Narrow nature also marks endemics, at two requests a species, but the
   page never shows that word, so the builder doesn't work it out.)
-- **The stowaway** is picked first, to look like it belongs: the same genus or family as one of
-  the locals, or the same genus as something recorded at the place with one of its own kind in
-  the hand. It has at least 800 records worldwide, so its absence means something, and no
+- **The stowaway** is picked first, to look like it belongs: the same family as one of the
+  locals, or the same genus as something recorded at the place with one of its own kind in the
+  hand. From day 15 on, and in every More set, no local shares the stowaway's genus: at species
+  level within a genus the two read as the same animal (western and eastern cattle-egret, red
+  deer and wapiti), so only the name told them apart (second audit, 2026-11-28). The first
+  fourteen days were picked by hand before that rule and stay as they were. The common
+  bluebottle is never a stowaway in Oceania, since some lists still lump it with Australia's
+  blue triangle (`NOT_STOW_IN`). It has at least 800 records worldwide, so its absence means something, and no
   record at all, of any grade, wild or captive, within a circle round the place's middle that
   takes in its whole box plus 200 miles, in any month. Each place's 150 likeliest stowaways are
   searched round it in one `species_counts` call, and a hand takes only one with no row there

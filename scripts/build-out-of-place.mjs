@@ -157,6 +157,13 @@ const SET_SPREAD_KM = 300;
  * out is.
  */
 const CROSS_KM = 1500;
+/**
+ * Stowaways some lists still lump with a species of the place's continent, so
+ * a player there could fairly say it lives there: the common bluebottle and
+ * Australia's blue triangle were long one species (second audit, 2026-11-28).
+ */
+const NOT_STOW_IN = new Map([[125936, ["Oceania"]]]);
+const notStowIn = (id, p) => (NOT_STOW_IN.get(id) ?? []).includes(p.continent);
 /** At most this many locals brought to the place by people. */
 const INTRO_MAX = 2;
 
@@ -1261,7 +1268,8 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
 
   // Stowaway candidates: the same genus or family as a top local, or the
   // same genus as anything recorded here, from somewhere else, and never
-  // recorded round here at all (placeStowaways).
+  // recorded round here at all (placeStowaways). A hand then keeps every
+  // local out of the stowaway's genus.
   const byGenus = new Map();
   const byFamily = new Map();
   for (const x of top) {
@@ -1274,6 +1282,7 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
   const cands = [];
   for (const s of ps.absent) {
     if (inSet.has(s.id) || !usable(s.id)) continue;
+    if (notStowIn(s.id, p)) continue;
     if (
       pool === "more" &&
       (DAILY_STOW.get(s.id) ?? []).some((q) => km(q, p.at) < CROSS_KM)
@@ -1282,17 +1291,19 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
     if ((t.stowUses.get(s.id) ?? 0) >= STOW_USES[pool]) continue;
     const last = t.stowLast.get(s.id);
     if (last !== undefined && setIdx - last <= 1) continue;
+    // Kin by family, never by genus: a stowaway in a genus with one of the
+    // locals reads as the same animal (western and eastern cattle-egret).
     const g = genusOf(s);
     const f = familyOf(s);
     let match = 0;
     let anchor = null;
-    if (byGenus.has(g)) {
-      match = 4;
-      anchor = byGenus.get(g);
-    } else if (f && byFamily.has(f)) {
+    const famAnchor = f
+      ? top.find((x) => familyOf(x.tx) === f && genusOf(x.tx) !== g)
+      : null;
+    if (famAnchor) {
       match = 3;
-      anchor = byFamily.get(f);
-    } else if (ps.genera.has(g)) match = 2.5;
+      anchor = famAnchor;
+    } else if (byGenus.has(g) || ps.genera.has(g)) match = 2.5;
     if (!match) continue;
     let homes = homesOf(s.id, avoidHomes);
     if (!homes.length) {
@@ -1350,7 +1361,9 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
       // A stowaway like something that lives here, but not like anything in
       // the hand, still needs one of its own kind beside it, or it's the odd
       // one out by type rather than by place.
-      const kin = top.find((x) => x.tx.iconic === c.s.iconic);
+      const kin = top.find(
+        (x) => x.tx.iconic === c.s.iconic && genusOf(x.tx) !== genusOf(c.s),
+      );
       if (!kin) continue;
       add(kin);
     }
@@ -1361,11 +1374,7 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
       if ((fams.get(familyOf(x.tx)) ?? 0) >= 2) continue;
       if (standingOf(p.id, x.id) === "introduced" && intro >= INTRO_MAX)
         continue;
-      if (
-        genusOf(x.tx) === genusOf(c.s) &&
-        pick.some((y) => genusOf(y.tx) === genusOf(c.s))
-      )
-        continue;
+      if (genusOf(x.tx) === genusOf(c.s)) continue;
       add(x);
     }
     if (pick.length < 5 || kinds.size < 2) {
@@ -1557,7 +1566,7 @@ const problems = [];
 const SPECIES_OUT = { daily: new Map(), more: new Map() };
 const PLACES_OUT = { daily: new Map(), more: new Map() };
 
-async function checkHand(pool, h, label) {
+async function checkHand(pool, h, label, handPicked) {
   const p = PLACES.get(h.p);
   if (!p) return problems.push(`${label}: place ${h.p} isn't in the list`);
   if (NN_DAILY_IDS.has(h.p) || NN_DAILY_IDS.has(h.h))
@@ -1583,6 +1592,13 @@ async function checkHand(pool, h, label) {
   const brought = h.l.filter((id) => stand.get(id) === "introduced").length;
   if (brought > INTRO_MAX)
     problems.push(`${label}: ${brought} locals were brought to ${p.name}`);
+  if (notStowIn(h.s, p))
+    problems.push(`${label}: stowaway ${h.s} is lumped with a local species`);
+  // The first fourteen days were picked by hand before the genus rule.
+  const genus = (id) =>
+    (TAXA.get(id)?.sci ?? NN_POOL.get(id)?.sci ?? "").split(" ")[0];
+  if (!handPicked && h.l.some((id) => genus(id) === genus(h.s)))
+    problems.push(`${label}: a local shares the stowaway's genus`);
   const home = PLACES.get(h.h);
   if (!home) return problems.push(`${label}: home ${h.h} isn't in the list`);
   if (h.h === h.p) problems.push(`${label}: home is the place`);
@@ -1728,7 +1744,14 @@ for (const pool of ["daily", "more"]) {
   for (const [i, set] of plan[pool].entries()) {
     const hands = [];
     for (const [j, h] of set.entries())
-      hands.push(await checkHand(pool, h, `${pool} ${i + 1}.${j + 1}`));
+      hands.push(
+        await checkHand(
+          pool,
+          h,
+          `${pool} ${i + 1}.${j + 1}`,
+          pool === "daily" && i < 14,
+        ),
+      );
     out[pool].push(hands);
   }
 }
