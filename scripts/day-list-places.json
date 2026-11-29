@@ -430,7 +430,8 @@
       "id": 197250,
       "month": 5,
       "label": "Dja Faunal Reserve",
-      "region": "Cameroon"
+      "region": "Cameroon",
+      "official": "Dja Faunal Reserve World Heritage Site, Cameroon"
     },
     {
       "id": 7375,
@@ -442,7 +443,8 @@
       "id": 199482,
       "month": 8,
       "label": "Harz National Park",
-      "region": "Germany"
+      "region": "Germany",
+      "official": "Harz National Park"
     },
     {
       "id": 12116,

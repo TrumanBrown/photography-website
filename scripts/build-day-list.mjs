@@ -1217,7 +1217,9 @@ for (const entry of entries) {
     placeId: entry.id,
     name: entry.label,
     region: entry.region,
-    official: place.display_name,
+    // A display name a visitor can't read as metric ("Harz National Park (100m
+    // buffer)", "..., CM" for Cameroon) is set in the places file.
+    official: entry.official || place.display_name,
     month: entry.month,
     bbox,
     clues: enriched,

@@ -63,7 +63,7 @@ const PLACE_WORDS = new Set(
     // Europe.
     "Aegean Andalusian Balearic Corsican Cretan Cyprus Cypriot Dalmatian Danube Iberian " +
     "Icelandic Italian Lapland Madeira Manx Mytilene Pyrenean Roman Sardinian Scottish " +
-    "Sicilian Spanish Swedish Swiss Tenerife Canarian Gargano Guadarrama " +
+    "Sicilian Spanish Swedish Swiss Tenerife Canarian Gargano Guadarrama Norway " +
     // Africa and the Indian Ocean.
     "Abyssinian Angolan Barbary Cape Congo Damara Egyptian Ethiopian Gaboon Kalahari Karoo " +
     "Karasburg Kenyan Maasai Madagascar Malagasy Mascarene Mozambique Mwanza Namaqua Namib " +
@@ -75,13 +75,14 @@ const PLACE_WORDS = new Set(
     "Nepal Nilgiri Okinawa Philippine Ryukyu Sichuan Solor Sulawesi Sumatran Taiwan " +
     "Taiwanese Terai Yunnan Indochinese Komodo " +
     // Australia and the Pacific.
-    "Centralian Fijian Hawaiian Mariana Micronesian Otway Palau Papuan Queensland Samoan " +
+    "Centralian Fiji Fijian Hawaiian Mariana Micronesian Otway Palau Papuan Polynesian Queensland " +
+    "Samoan " +
     "Tasmanian Tongan " +
     // North America.
     "Alaska Alaskan Aleutian Appalachian Arizona Bahama Banff Bering Bermuda California " +
     "Californian Canada Canadian Carolina Cascade Cascades Chihuahuan Colorado Columbia Huron " +
-    "Columbian Cuban Dungeness Florida Gila Gulf Hispaniolan Hudsonian Idaho Jamaican " +
-    "Labrador Louisiana Mexican Mojave Monterey Newfoundland Olympic Oregon Ozark Panamint " +
+    "Carib Columbian Cuban Dungeness Florida Gila Gulf Hispaniolan Hudsonian Idaho Jamaican " +
+    "Grenada Labrador Louisiana Mexican Mojave Monterey Newfoundland Olympic Oregon Ozark Panamint " +
     "Salish Shenandoah Sinaloa Sonoran Texas Uinta Utah Virginia Washington Wyoming " +
     "Tamaulipan Tamaulipas Yosemite Yucatan " +
     // Central and South America.

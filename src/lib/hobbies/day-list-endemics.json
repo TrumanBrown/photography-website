@@ -115,6 +115,16 @@
       "name": "Mariana Kingfisher",
       "label": "Found only in the Northern Mariana Islands",
       "source": "It is endemic to the Northern Mariana Islands."
+    },
+    "7316:741109": {
+      "name": "Mariana walkingstick",
+      "label": "Found only in the Mariana Islands",
+      "source": "the sole species of stick insect present in the Mariana Islands, where it is endemic."
+    },
+    "12116:320025": {
+      "name": "Green Canary Blenny",
+      "label": "Found only in Tonga",
+      "source": "a species of combtooth blenny found in the Pacific ocean where it is only known from Tonga."
     }
   }
 }
