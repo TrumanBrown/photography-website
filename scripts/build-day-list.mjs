@@ -1259,6 +1259,46 @@ function tooClose(placeId, bbox, own, other) {
   return null;
 }
 
+/**
+ * Out of place's daily places and homes (out-of-place.json), which a More
+ * list must not use: the same id, boxes that share any ground, or either
+ * middle inside the other's box. The mirror of Out of place's own rule that
+ * its More sets never use a Narrow nature daily place, so neither puzzle's
+ * extras can give away the other's day (2026-11-30). Out of place's More
+ * places stay allowed.
+ */
+const OOP_DAILY = (() => {
+  const file = join(root, "src/lib/hobbies/out-of-place.json");
+  if (!existsSync(file)) return [];
+  return Object.entries(JSON.parse(readFileSync(file, "utf8")).places).map(
+    ([id, [name, w, e, s, n]]) => ({
+      id: Number(id),
+      name,
+      box: { w, e, s, n },
+    }),
+  );
+})();
+
+/** The Out of place daily place a More place would share ground with, or null. */
+function outOfPlaceDaily(placeId, bbox) {
+  const inside = (b, x) =>
+    (b.w + b.e) / 2 >= x.w &&
+    (b.w + b.e) / 2 <= x.e &&
+    (b.s + b.n) / 2 >= x.s &&
+    (b.s + b.n) / 2 <= x.n;
+  const overlap = (a, b) =>
+    a.w <= b.e && b.w <= a.e && a.s <= b.n && b.s <= a.n;
+  return (
+    OOP_DAILY.find(
+      (o) =>
+        o.id === placeId ||
+        overlap(bbox, o.box) ||
+        inside(bbox, o.box) ||
+        inside(o.box, bbox),
+    )?.name ?? null
+  );
+}
+
 /** The other set, which a new place must keep its distance from. */
 const OTHER = join(
   root,
@@ -1332,6 +1372,11 @@ for (const entry of entries) {
   const close = tooClose(entry.id, bbox, [...kept, ...rounds], otherRounds);
   if (close) {
     problems.push(`${entry.label}: ${close}`);
+    continue;
+  }
+  const oop = EXTRA ? outOfPlaceDaily(entry.id, bbox) : null;
+  if (oop) {
+    problems.push(`${entry.label}: shares ground with Out of place's ${oop}`);
     continue;
   }
 

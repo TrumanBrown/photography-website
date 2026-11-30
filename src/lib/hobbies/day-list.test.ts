@@ -28,6 +28,7 @@ import extras from "./day-list-extra.json";
 import facts from "./day-list-facts.json";
 import photos from "./day-list-photos.json";
 import endemics from "./day-list-endemics.json";
+import oopDaily from "./out-of-place.json";
 
 const daily = puzzles.rounds as Round[];
 const extra = extras.rounds as Round[];
@@ -36,6 +37,44 @@ describe("the two puzzle sets", () => {
   it("never share a place, so an extra list can't spoil a daily one", () => {
     const ids = new Set(daily.map((r) => r.placeId));
     expect(extra.filter((r) => ids.has(r.placeId))).toEqual([]);
+  });
+
+  // The mirror of Out of place's rule for its More sets: a More list never
+  // uses an Out of place daily place or home, by id, shared ground, or a
+  // middle inside the other's box (2026-11-30). More lists 1 to 68 came
+  // first and Out of place built its days from many of them, so the rule
+  // holds from list 69 on.
+  it("keep More lists off Out of place's daily places", () => {
+    type B = { w: number; e: number; s: number; n: number };
+    const places = Object.entries(
+      (oopDaily as { places: Record<string, (string | number)[]> }).places,
+    ).map(([id, [name, w, e, s, n]]) => ({
+      id: Number(id),
+      name: String(name),
+      box: { w, e, s, n } as B,
+    }));
+    const overlap = (a: B, b: B) =>
+      a.w <= b.e && b.w <= a.e && a.s <= b.n && b.s <= a.n;
+    const middleIn = (a: B, b: B) => {
+      const x = (a.w + a.e) / 2;
+      const y = (a.s + a.n) / 2;
+      return x >= b.w && x <= b.e && y >= b.s && y <= b.n;
+    };
+    expect(
+      extra
+        .slice(68)
+        .flatMap((r) =>
+          places
+            .filter(
+              (p) =>
+                p.id === r.placeId ||
+                overlap(r.bbox, p.box) ||
+                middleIn(r.bbox, p.box) ||
+                middleIn(p.box, r.bbox),
+            )
+            .map((p) => `${r.name}: ${p.name}`),
+        ),
+    ).toEqual([]);
   });
 
   it("have six species and a real boundary in every round", () => {

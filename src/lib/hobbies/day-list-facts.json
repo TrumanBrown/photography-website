@@ -978,8 +978,8 @@
     },
     "12780": {
       "name": "Chiguanco Thrush",
-      "fact": "",
-      "why": "Its Wikipedia article gives only its range and its unsettled taxonomy."
+      "fact": "It forages on the ground for insects, spiders, earthworms and fruit, usually alone or in pairs.",
+      "wiki": "https://en.wikipedia.org/wiki/Turdus_chiguanco"
     },
     "12784": {
       "name": "Red-capped Robin-Chat",
@@ -1284,8 +1284,8 @@
     },
     "18209": {
       "name": "Acorn Woodpecker",
-      "fact": "",
-      "why": "Its Wikipedia lead gives only its size, its range and its taxonomy."
+      "fact": "Families of up to 15 live and breed together, and the breeding females lay their eggs in one shared nest cavity.",
+      "wiki": "https://en.wikipedia.org/wiki/Melanerpes_formicivorus"
     },
     "18236": {
       "name": "Northern Flicker",
@@ -3419,7 +3419,8 @@
     },
     "116137": {
       "name": "Southwestern Fence Lizard",
-      "fact": "First described as a subspecies of the eastern fence lizard, it was raised to its own species by DNA studies."
+      "fact": "Also called the White Sands swift, it's native to the Chihuahuan Desert of the southwestern US and north-central Mexico.",
+      "wiki": "https://en.wikipedia.org/wiki/Sceloporus_cowlesi"
     },
     "116143": {
       "name": "Plateau Fence Lizard",
@@ -3756,7 +3757,8 @@
     },
     "144207": {
       "name": "Mexican Jay",
-      "fact": "Formerly called the gray-breasted jay, it was split in 2011 into the Mexican jay and the Transvolcanic jay."
+      "fact": "Young birds can have a pale bill that darkens with age, which some field guides misreport as yellow from museum skins.",
+      "wiki": "https://en.wikipedia.org/wiki/Aphelocoma_wollweberi"
     },
     "144297": {
       "name": "Great Skua",
@@ -3778,8 +3780,8 @@
     },
     "144503": {
       "name": "Andean Gull",
-      "fact": "",
-      "why": "Its Wikipedia lead gives only the countries it lives in and its taxonomy."
+      "fact": "In winter it scavenges at ski resorts, and in the mountains it eats earthworms, insects, amphibians and small fish.",
+      "wiki": "https://en.wikipedia.org/wiki/Chroicocephalus_serranus"
     },
     "144507": {
       "name": "Silver Gull",
@@ -4023,7 +4025,8 @@
     },
     "180008": {
       "name": "Rock Squirrel",
-      "fact": "One of the largest members of the squirrel family, it's especially common in the Texas Hill Country."
+      "fact": "One researcher counted 62 Gambel's oak acorns carried in a single squirrel's cheek pouches.",
+      "wiki": "https://en.wikipedia.org/wiki/Otospermophilus_variegatus"
     },
     "180009": {
       "name": "Cascade Golden-mantled Ground Squirrel",
@@ -5287,7 +5290,8 @@
     "895232": {
       "name": "Dorrigo Rainforest Snail",
       "fact": "",
-      "why": "Its Wikipedia article gives only its family, that it lives in eastern Australia, and its taxonomy."
+      "why": "Its Wikipedia article gives its family, range and taxonomy and only a short shell description.",
+      "wiki": "https://en.wikipedia.org/wiki/Thersites_novaehollandiae"
     },
     "904333": {
       "name": "Batik Golden Web Spider",

@@ -1146,12 +1146,6 @@
       "region": "New Zealand"
     },
     {
-      "id": 118159,
-      "month": 6,
-      "label": "Fraser's Hill",
-      "region": "Pahang, Malaysia"
-    },
-    {
       "id": 55225,
       "month": 7,
       "label": "Calakmul",
@@ -1183,12 +1177,6 @@
       "region": "Nepal"
     },
     {
-      "id": 126904,
-      "month": 5,
-      "label": "Rondeau Provincial Park",
-      "region": "Ontario, Canada"
-    },
-    {
       "id": 241338,
       "month": 5,
       "label": "Kiskunság National Park",
@@ -1207,18 +1195,6 @@
       "region": "Yucatán, Mexico"
     },
     {
-      "id": 19066,
-      "month": 11,
-      "label": "Moreton Island",
-      "region": "Queensland, Australia"
-    },
-    {
-      "id": 1333,
-      "month": 6,
-      "label": "Kauai",
-      "region": "Hawaii, United States"
-    },
-    {
       "id": 119679,
       "month": 5,
       "label": "Wichita Mountains",
@@ -1235,12 +1211,6 @@
       "month": 4,
       "label": "Tehuacán-Cuicatlán",
       "region": "Puebla, Mexico"
-    },
-    {
-      "id": 72639,
-      "month": 5,
-      "label": "Cuyahoga Valley National Park",
-      "region": "Ohio, United States"
     },
     {
       "id": 345,

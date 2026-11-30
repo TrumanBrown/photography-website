@@ -72,7 +72,7 @@ const PLACE_WORDS = new Set(
     "Namibian Natal Nile Nubian Okavango Rwenzori Ruwenzori Senegal Somali Taveta Ugandan " +
     "Uganda Usambara Zanzibar Transvaal Angola Nchisi Augrabies " +
     // Asia.
-    "Andaman Bengal Bonin Bornean Borneo Burmese Ceylon Chinese Ezo Formosan Hainan " +
+    "Andaman Bengal Bhutan Bonin Bornean Borneo Burmese Ceylon Chinese Ezo Formosan Hainan " +
     "Hokkaido Japanese Java Javan Jeju Kashmir Korean Lanna Malabar Malayan Mongolian " +
     "Nepal Nilgiri Okinawa Philippine Ryukyu Sichuan Solor Sulawesi Sumatran Taiwan " +
     "Taiwanese Terai Yunnan Indochinese Komodo Penang Tianmu Sunda Caucasian Caucasus Ibericus Wushan Chinensis " +
