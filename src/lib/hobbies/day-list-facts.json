@@ -93,6 +93,10 @@
       "name": "Plain Chachalaca",
       "fact": "Several birds often call a loud, raucous cha-cha-LAW-ka together, which some say sounds like a bunch of men arguing."
     },
+    "2111": {
+      "name": "Highland Guan",
+      "fact": "Rarer than once believed, it went from least concern in 1994 to vulnerable on the IUCN Red List by 2007."
+    },
     "2168": {
       "name": "Turquoise-browed Motmot",
       "fact": "Known as the clock bird on the Yucatán Peninsula, it swings its racket-tipped tail like a pendulum to tell predators it's spotted them.",
@@ -212,6 +216,10 @@
       "fact": "All white but for black wingtips that mostly show in flight, it has the downcurved bill of an ibis, in bright red-orange.",
       "wiki": "https://en.wikipedia.org/wiki/Eudocimus_albus"
     },
+    "3754": {
+      "name": "Southern Bald Ibis",
+      "fact": "This glossy blue-black ibis has a bare red face and head and a long curved red bill, and nests on cliffs."
+    },
     "3770": {
       "name": "Green Ibis",
       "fact": "It's found today from Costa Rica to northern Argentina, but fossils show it once lived as far north as Kansas."
@@ -265,6 +273,10 @@
     "4304": {
       "name": "Pied Cormorant",
       "fact": "Its feathers aren't fully waterproof, which may help it stay underwater longer, so it often spreads its wings to dry after diving."
+    },
+    "4326": {
+      "name": "Australian Pelican",
+      "fact": "It has been recorded as having the longest bill of any living bird."
     },
     "4328": {
       "name": "Brown Pelican",
@@ -839,6 +851,10 @@
       "name": "Brewer's Blackbird",
       "fact": "Often seen in parking lots, it's also been spotted following vehicles plowing fields to eat the churned-up insects."
     },
+    "10369": {
+      "name": "Bronzed Cowbird",
+      "fact": "Also called the red-eyed cowbird, it ranges from the southwestern US and South Texas to central Panama."
+    },
     "10371": {
       "name": "Shiny Cowbird",
       "fact": "Since 1900 it has spread north from South America through the Caribbean, and it now breeds in southern Florida.",
@@ -953,6 +969,10 @@
     "12926": {
       "name": "Collared Bush-Robin",
       "fact": "Males of this Taiwan mountain endemic have a slate-black head, a white eyebrow and a rufous collar across the breast and back."
+    },
+    "13000": {
+      "name": "Black Redstart",
+      "fact": "It breeds in rocky places across Eurasia and North Africa, from the British Isles to Morocco and east to central China."
     },
     "13082": {
       "name": "Collared Palm-Thrush",
@@ -1235,6 +1255,10 @@
       "fact": "In the breeding season, females often raid other rosellas' nests and destroy the eggs, the most common reason an egg fails to hatch.",
       "wiki": "https://en.wikipedia.org/wiki/Crimson_rosella"
     },
+    "18922": {
+      "name": "Green Rosella",
+      "fact": "The largest rosella, it was named caledonicus on the mistaken idea that it came from New Caledonia."
+    },
     "18938": {
       "name": "Hyacinth Macaw",
       "fact": "Its beak can crack coconuts, yet acuri palm nuts are so hard that it only eats them once they've passed through cattle.",
@@ -1414,13 +1438,29 @@
       "fact": "The monticola in its scientific name is Latin for 'mountaineer' or 'highlander', after the high elevations where it's commonly found.",
       "wiki": "https://en.wikipedia.org/wiki/Seal_salamander"
     },
+    "27459": {
+      "name": "California Slender Salamander",
+      "fact": "A lungless salamander, it lives mostly in the coastal mountains of Northern California and just into southwestern Oregon."
+    },
     "27705": {
       "name": "Danube Crested Newt",
       "fact": "The smallest crested newt, it has a slender swimmer's body built on 16 or 17 rib-bearing vertebrae, more than any other crested newt."
     },
+    "27726": {
+      "name": "Fire Salamander",
+      "fact": "One lived for more than 50 years at Museum Koenig, a German natural history museum."
+    },
+    "27818": {
+      "name": "California Newt",
+      "fact": "Its skin produces the potent toxin tetrodotoxin, and adults grow 5 to 8 inches long."
+    },
     "28362": {
       "name": "Common Garter Snake",
       "fact": "It's the state reptile of Massachusetts, and its yellow stripes usually run on a black, brown or green background."
+    },
+    "28398": {
+      "name": "Western Terrestrial Garter Snake",
+      "fact": "It ranges from central British Columbia to western Nebraska, with an isolated population far south in Baja California."
     },
     "29044": {
       "name": "Gopher Snake",
@@ -1433,6 +1473,10 @@
     "30737": {
       "name": "Panamint Rattlesnake",
       "fact": "Also called the tiger rattlesnake, it gives birth to live young in July and August, each about 10 inches long."
+    },
+    "30848": {
+      "name": "Guatemala Palm Pit Viper",
+      "fact": "Usually plain green or bluish green, it's named bicolor for the contrast between the colors of its back and belly."
     },
     "30901": {
       "name": "Meadow Viper",
@@ -1624,6 +1668,11 @@
     "35700": {
       "name": "Cretan Wall Lizard",
       "fact": "You'll only find this wall lizard on Crete and the satellite islands around it, nowhere else in the world."
+    },
+    "35870": {
+      "name": "Caspian Green Lizard",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its other names, its family and the countries it lives in."
     },
     "35912": {
       "name": "Sand Lizard",
@@ -2159,6 +2208,14 @@
       "fact": "Durians are on its menu, and by carrying fruit far from the tree before dropping the seeds, it helps those plants survive.",
       "wiki": "https://en.wikipedia.org/wiki/Prevost's_squirrel"
     },
+    "45997": {
+      "name": "Deppe's Squirrel",
+      "fact": "The top of its tail is black with a few white hairs, while the underside is yellowish orange to rust."
+    },
+    "46015": {
+      "name": "Caucasian Squirrel",
+      "fact": "Also called the Persian squirrel, it lives in the broadleaf and mixed forests of southwestern Asia."
+    },
     "46017": {
       "name": "Eastern Gray Squirrel",
       "fact": "If it feels watched, it fakes burying its food, keeping the morsel in its mouth while covering up an empty hole.",
@@ -2228,6 +2285,10 @@
     "48484": {
       "name": "Asian Lady Beetle",
       "fact": "Called the Halloween beetle in parts of North America, it often invades homes in October to spend the winter."
+    },
+    "48549": {
+      "name": "American Lady",
+      "fact": "Besides North America, every stage of its life cycle is found on Madeira and the Canary Islands, and it was introduced to Hawaii."
     },
     "48655": {
       "name": "California Seahare",
@@ -2415,6 +2476,10 @@
     "55376": {
       "name": "Whitebar Surgeonfish",
       "fact": "A dark-edged whitish band runs from its dorsal fin across the gill cover, and it grazes algae in small groups among surge-zone boulders."
+    },
+    "55610": {
+      "name": "European Firebug",
+      "fact": "Its bold red and black pattern makes it easy to spot, and it ranges from Europe's Atlantic coast to northwest China."
     },
     "55625": {
       "name": "Common Darter",
@@ -2965,6 +3030,10 @@
       "name": "Dune Ringtail",
       "fact": "Its species name, minjerriba, is the Aboriginal name for North Stradbroke Island, where this damselfly of acidic dune lakes was first recorded."
     },
+    "96735": {
+      "name": "Blue Ground Beetle",
+      "fact": "Thought extinct in Britain after only three records in twenty years, it was found again near Dartmoor in 1994."
+    },
     "96801": {
       "name": "Island Rainbow Skink",
       "fact": "Native to Papua New Guinea, this skink, also called the curious skink, has been introduced to Guam and Weno Island.",
@@ -3513,6 +3582,10 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its family, its range and its habitat."
     },
+    "144737": {
+      "name": "Grey Fantail",
+      "fact": "Males and females look alike, and some authorities split it from the New Zealand fantail because their calls differ."
+    },
     "144747": {
       "name": "Australian Spectacled Monarch",
       "fact": "",
@@ -3527,6 +3600,10 @@
       "name": "Boreal Chickadee",
       "fact": "Pairs stay together year round and may mate for life, stashing winter food in caches spread across different trees."
     },
+    "144823": {
+      "name": "Coal Tit",
+      "fact": "Linnaeus first knew it as the black-headed tit with a white nape, an ash-gray back and a white breast."
+    },
     "144849": {
       "name": "Eurasian Blue Tit",
       "fact": "An acrobat of oak woods, it can hang upside down from the outermost twigs of trees and shrubs while it feeds."
@@ -3535,6 +3612,10 @@
       "name": "Brown-eared Bulbul",
       "fact": "One author described its song as 'one of the most unattractive noises made by any bird'.",
       "wiki": "https://en.wikipedia.org/wiki/Brown-eared_bulbul"
+    },
+    "144925": {
+      "name": "Green Warbler",
+      "fact": "It breeds in the Caucasus, northern Turkey and northern Iran in summer and flies to southern India and Sri Lanka for winter."
     },
     "144952": {
       "name": "Pale-crowned Cisticola",
@@ -3845,11 +3926,19 @@
       "fact": "After eating, it often suns itself, which can ferment the fruit in its crop and leave the bird drunk.",
       "wiki": "https://en.wikipedia.org/wiki/Kererū"
     },
+    "204531": {
+      "name": "Southern Fiscal",
+      "fact": "Nicknamed jackie hangman and butcher bird, it impales its prey on acacia thorns to store food for later."
+    },
     "204533": {
       "name": "European Herring Gull",
       "fact": "",
       "why": "Its Wikipedia link leads to a page on several gulls that share the name, so there is nothing to check a fact against.",
       "wiki": "https://en.wikipedia.org/wiki/Herring_gull"
+    },
+    "204554": {
+      "name": "Red-winged Starling",
+      "fact": "A cliff nester by nature, it has moved into cities and towns because they resemble its original habitat."
     },
     "204594": {
       "name": "Electric Fileclam",
@@ -3999,6 +4088,10 @@
     "313246": {
       "name": "Ashy Gray Lady Beetle",
       "fact": "Usually gray or pale tan with small black spots, it also comes in a black form with two red spots on its wing covers."
+    },
+    "318730": {
+      "name": "Caucasian Agama",
+      "fact": "Its head and body are much flattened, with small spiny scales on the sides of its head and neck."
     },
     "318746": {
       "name": "Tamaulipan Shortnose Skink",
@@ -4212,6 +4305,10 @@
       "fact": "Its species name, leucophthalmus, means 'white eye' in Greek, but the eye itself is orange, ringed by bare white skin.",
       "wiki": "https://en.wikipedia.org/wiki/White-eyed_parakeet"
     },
+    "367678": {
+      "name": "Gray Silky-flycatcher",
+      "fact": "A slender bird with a prominent crest and long tail, it lives in Mexico and Guatemala and strays into Texas."
+    },
     "367948": {
       "name": "Arctic Blue",
       "fact": "Males are silvery or steely blue above, females almost entirely brown, and the higher up they live, the darker they tend to get."
@@ -4241,6 +4338,10 @@
     "389060": {
       "name": "Lacebark Looper",
       "fact": "Its caterpillar has a white stripe down its back that looks like a leaf vein, camouflaging it on some of its host plants."
+    },
+    "392122": {
+      "name": "Turret Shell",
+      "fact": "Its spiral cone shell grows to about 3.4 inches long with about 18 whorls, brownish purple with a marbled tint."
     },
     "394448": {
       "name": "Creekbed Orange Underwing",
@@ -4459,6 +4560,10 @@
       "fact": "",
       "why": "It has no Wikipedia article."
     },
+    "479755": {
+      "name": "Inchman Ant",
+      "fact": "The most venomous of the bulldog ants, it's named for its size, though most are slightly shorter than an inch."
+    },
     "480430": {
       "name": "Epipedonota nitida",
       "fact": "",
@@ -4611,6 +4716,11 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its name and that it lives in Australia."
     },
+    "547174": {
+      "name": "Mutilla marginata",
+      "fact": "",
+      "why": "It has no Wikipedia article."
+    },
     "547200": {
       "name": "Chestnut-cheeked Starling",
       "fact": "It breeds in Japan, Sakhalin and the Kuril Islands, then heads south to spend winter in Taiwan, the Philippines and northern Borneo."
@@ -4628,6 +4738,16 @@
       "name": "Transvaal Thicktail Scorpion",
       "fact": "Its pincers are thin but its tail is thick, and it rests in a shallow burrow under rocks by day, coming out at night.",
       "wiki": "https://en.wikipedia.org/wiki/Parabuthus_transvaalicus"
+    },
+    "553857": {
+      "name": "Lucanus ibericus",
+      "fact": "",
+      "why": "It has no Wikipedia article."
+    },
+    "554700": {
+      "name": "Bothriembryon tasmanicus",
+      "fact": "",
+      "why": "It has no Wikipedia article."
     },
     "556687": {
       "name": "Chameleon Grasshopper",
@@ -4963,6 +5083,10 @@
       "name": "Side-striped Jackal",
       "fact": "Less of a hunter than other jackals, one was recorded slipping into a duck pen to eat the ducks' feed and ignoring the birds."
     },
+    "1210966": {
+      "name": "Black-backed Jackal",
+      "fact": "It lives in two separate regions of Africa, the far south and the eastern coast, about 560 miles apart."
+    },
     "1223390": {
       "name": "East Aegean Green Lizard",
       "fact": "",
@@ -5012,6 +5136,11 @@
     "1321829": {
       "name": "Marbled Skipper",
       "fact": "Its darker hindwings carry two rows of almost white spots, and it has just one generation a year, flying from May to July."
+    },
+    "1365924": {
+      "name": "Prosmidia dregei",
+      "fact": "",
+      "why": "It has no Wikipedia article."
     },
     "1367786": {
       "name": "orange pore fungus",
@@ -5221,6 +5350,10 @@
       "name": "Ecuadorian Squirrel Monkey",
       "fact": "At 13 to 17 inches, its tail is longer than its head and body put together.",
       "wiki": "https://en.wikipedia.org/wiki/Ecuadorian_squirrel_monkey"
+    },
+    "1651487": {
+      "name": "Hairy Woodpecker",
+      "fact": "With almost nine million birds estimated in 2020, it's listed as a species of least concern."
     },
     "1651488": {
       "name": "White-headed Woodpecker",

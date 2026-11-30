@@ -73,10 +73,10 @@ const PLACE_WORDS = new Set(
     "Andaman Bengal Bonin Bornean Borneo Burmese Ceylon Chinese Ezo Formosan Hainan " +
     "Hokkaido Japanese Java Javan Jeju Kashmir Korean Lanna Malabar Malayan Mongolian " +
     "Nepal Nilgiri Okinawa Philippine Ryukyu Sichuan Solor Sulawesi Sumatran Taiwan " +
-    "Taiwanese Terai Yunnan Indochinese Komodo Penang Tianmu Sunda " +
+    "Taiwanese Terai Yunnan Indochinese Komodo Penang Tianmu Sunda Caucasian Caucasus Ibericus " +
     // Australia and the Pacific.
     "Centralian Fiji Fijian Hawaiian Mariana Micronesian Otway Palau Papuan Polynesian Queensland " +
-    "Samoan Kosrae Caroline " +
+    "Samoan Kosrae Caroline Tasmanicus " +
     "Tasmanian Tongan " +
     // North America.
     "Alaska Alaskan Aleutian Appalachian Arizona Bahama Banff Bering Bermuda California " +
@@ -88,7 +88,7 @@ const PLACE_WORDS = new Set(
     // Central and South America.
     "Argentine Argentinian Bolivian Brazilian Chilean Cocos Colombian Copan Ecuador Ecuadorian " +
     "Fuegian Galapagos Galápagos Guianan Itatiaia Magellanic Nicaraguan Panamanian Panamic " +
-    "Gualaco Mesoamerican Patagonian Peruvian Puna Titicaca Venezuelan"
+    "Gualaco Guatemala Guatemalan Mesoamerican Patagonian Peruvian Puna Titicaca Venezuelan"
   )
     .toLowerCase()
     .split(" "),
