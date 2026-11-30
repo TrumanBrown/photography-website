@@ -542,6 +542,8 @@ const EXCLUDED = {
   185014: [339831],
   72792: [228713],
   119679: [110536],
+  // Muscovy duck on Barbados: the domestic form, with no wild birds there.
+  10285: [7120],
 };
 /**
  * Native or introduced set by hand where iNaturalist's flags are wrong, by
