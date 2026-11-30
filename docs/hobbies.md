@@ -886,8 +886,13 @@ sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
   resolved from about a thousand names of parks, reserves and islands
   (`resolve-out-of-place-places.mjs`): a real boundary between 3 and 900 km corner to corner,
   at least 600 research-grade animal records in its busiest month, in the right country, at least
-  60 km from any other place kept, and no box touching Narrow nature's daily places or the four
-  it holds back, so Out of place never gives away a day of Narrow nature. Clumsy iNaturalist
+  60 km from any other place kept, and no box touching Narrow nature's daily places, built or
+  queued in `scripts/day-list-places.json`, or the four it holds back, so Out of place never
+  gives away a day of Narrow nature. The builder holds its places to the same rule
+  (`narrowNatureTaken` and `touching` in `out-of-place-inat.mjs`): a place counts as Narrow
+  nature's when it has the same id, its box shares any ground with one's box, or its middle sits
+  inside one. Ids alone let five through on 2026-11-29, Out of place's Kaeng Krachan, Tobago,
+  the Harz, Lanín and Rottnest Island under other iNaturalist ids. Clumsy iNaturalist
   names get the name people know (`LABELS`: "RB ESP 15. Reserva de la Biosfera Cabo de Gata -
   Níjar..." shows as Cabo de Gata), and four places that matched a name but weren't the place
   (a lodge, a hotel, a zoo, a sea slug census) are left out.
@@ -946,7 +951,8 @@ sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
   More sets show none, since nothing there is written by hand.
 
 `out-of-place.test.ts` reads both built files and checks all of it again: 120 daily sets and 100
-More sets or more, five locals and one stowaway each, no Narrow nature daily place, no place shared
+More sets or more, five locals and one stowaway each, no Narrow nature daily place as a place
+or a home (by id, by a box that shares ground or a middle inside one), no place shared
 between the pools, the set rules above, the records, the evidence and its 200-mile circle, the
 homes and their distances, each place inside its region box, the licences and that every photo
 was checked, the facts against site-copy's rule, no place word showing in a name, no metric unit
@@ -956,12 +962,13 @@ in the page's words or the data's, and the two files' weight.
 each pool (never in the middle, so nobody's today moves) and checks everything again. New
 species bring new photos: `npm run build:out-of-place -- --photos` lists the ones still to be
 checked, and the build won't write until each is in `out-of-place-photos.json` as checked or
-skipped. When Narrow nature adds daily lists, a place Out of place uses can become one of
-them, and the test that keeps the two apart fails. `npm run build:out-of-place -- --repair
---check` sends each stowaway that calls such a place home to its next-best home, deals a hand
-played at one again in the same slot under the same rules, and leaves every other hand as it
-was (2026-11-29: 42 re-homed, 21 dealt again). It stops rather than touch the first fourteen
-days. New places go in `scripts/out-of-place-candidates.mjs`, then `node
+skipped. When Narrow nature adds or queues daily places, a place Out of place uses can become
+one of them or sit beside one, and the test that keeps the two apart fails. `npm run
+build:out-of-place -- --repair --check` sends each stowaway that calls such a place home to its
+next-best home, deals a hand played at one again in the same slot under the same rules, and
+leaves every other hand as it was (2026-11-29: 42 re-homed and 21 dealt again by id, then 29
+re-homed and 39 dealt again once places were compared by their boxes). It stops rather than
+touch the first fourteen days. New places go in `scripts/out-of-place-candidates.mjs`, then `node
 scripts/resolve-out-of-place-places.mjs`. Then run `npx vitest run
 src/lib/hobbies/out-of-place.test.ts`.
 

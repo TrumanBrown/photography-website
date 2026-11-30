@@ -91,10 +91,12 @@ import {
   centre,
   circleOf,
   km,
+  narrowNatureTaken,
   readJson,
   root,
   round4,
   stats,
+  touching,
 } from "./out-of-place-inat.mjs";
 import { speciesName } from "../src/lib/species-name.js";
 import { nameParts } from "../src/lib/hobbies/day-list-names.ts";
@@ -263,7 +265,19 @@ const NN_DAILY = readJson("src/lib/hobbies/day-list.json").rounds;
 const NN_EXTRA = readJson("src/lib/hobbies/day-list-extra.json").rounds;
 const NN_SKIP = readJson("src/lib/hobbies/day-list-photos.json").skip;
 const NN_FACTS = readJson("src/lib/hobbies/day-list-facts.json").facts;
-const NN_DAILY_IDS = new Set(NN_DAILY.map((r) => r.placeId));
+/**
+ * Places Out of place can't use, by id, with the Narrow nature place each
+ * one is or touches: Narrow nature's daily places, built or queued, and any
+ * of Out of place's whose box shares ground with one (narrowNatureTaken).
+ */
+const NN_TAKEN = await narrowNatureTaken();
+const TAKEN = new Map(NN_TAKEN.map((t) => [t.id, t.name]));
+for (const p of readJson("scripts/out-of-place-places.json").places) {
+  const t = touching(NN_TAKEN, p);
+  if (t) TAKEN.set(p.id, t.name);
+}
+/** The part of the world each place TAKEN put out was in, for a re-deal. */
+const TAKEN_CONTINENT = new Map();
 const photoIdOf = (url) => (/\/photos\/(\d+)\//.exec(url) || [])[1] || "";
 const OPEN = "https://inaturalist-open-data.s3.amazonaws.com/";
 /** Every animal Narrow nature has a checked photo of, by taxon id. */
@@ -560,7 +574,10 @@ const OWN_PLACES = { "North America": 60, Europe: 60 };
 const PLACES = new Map();
 const own = new Map();
 for (const p of readJson("scripts/out-of-place-places.json").places) {
-  if (NN_DAILY_IDS.has(p.id)) continue;
+  if (TAKEN.has(p.id)) {
+    TAKEN_CONTINENT.set(p.id, continentOf(p));
+    continue;
+  }
   if (p.from !== "narrow-nature") {
     const c =
       p.cc === "RU"
@@ -1457,7 +1474,7 @@ async function dealSet(pool, sets, t) {
         const avoid = new Set([
           p.id,
           ...placesInSet.map((q) => q.id),
-          ...NN_DAILY_IDS,
+          ...TAKEN.keys(),
         ]);
         for (const m of months) {
           if (!(await reachable(p))) break;
@@ -1544,7 +1561,8 @@ async function dealSlot(pool, sets, i, j, was) {
   const inSet = new Set(others.flatMap((h) => h.o));
   for (const k of [i - 1, i + 1])
     for (const h of sets[k] ?? []) if (pool === "daily") inSet.add(h.s);
-  const placesInSet = others.map((h) => PLACES.get(h.p));
+  // A hand still waiting for its own re-deal has no place in PLACES.
+  const placesInSet = others.map((h) => PLACES.get(h.p)).filter(Boolean);
   const usesOf = (pid) =>
     sets.flatMap((s, k) => (s.some((h) => h.p === pid) ? [k] : []));
   const free = (p) =>
@@ -1553,7 +1571,7 @@ async function dealSlot(pool, sets, i, j, was) {
     usesOf(p.id).every((k) => Math.abs(k - i) > PLACE_GAP[pool]) &&
     !others.some((h) => h.h === p.id) &&
     !placesInSet.some((q) => q.id === p.id || km(q.at, p.at) < SET_SPREAD_KM);
-  const cont = PLACES.get(was.p)?.continent;
+  const cont = PLACES.get(was.p)?.continent ?? TAKEN_CONTINENT.get(was.p);
   const options = [...PLACES.values()]
     .filter(free)
     .sort(
@@ -1568,7 +1586,7 @@ async function dealSlot(pool, sets, i, j, was) {
     const avoid = new Set([
       p.id,
       ...placesInSet.map((q) => q.id),
-      ...NN_DAILY_IDS,
+      ...TAKEN.keys(),
     ]);
     for (const m of [...p.surveyed].sort((a, b) => a - b)) {
       if (!(await reachable(p))) break;
@@ -1614,14 +1632,14 @@ if (flag("repair")) {
     const sets = plan[pool];
     for (const [i, set] of sets.entries()) {
       for (const [j, h] of set.entries()) {
-        const redeal = NN_DAILY_IDS.has(h.p);
-        if (!redeal && !NN_DAILY_IDS.has(h.h)) continue;
+        const redeal = TAKEN.has(h.p);
+        if (!redeal && !TAKEN.has(h.h)) continue;
         if (pool === "daily" && i < 14)
           throw new Error(`daily ${i + 1}.${j + 1} was picked by hand`);
         if (!redeal) {
           const ps = new Set(set.map((x) => x.p));
           const taken = new Set(set.filter((x) => x !== h).map((x) => x.h));
-          let homes = homesOf(h.s, new Set([...ps, ...NN_DAILY_IDS]));
+          let homes = homesOf(h.s, new Set([...ps, ...TAKEN.keys()]));
           if (homes.length && taken.has(homes[0].pid)) {
             const alt = homes.find(
               (x) => !taken.has(x.pid) && x.n * 2 >= homes[0].n,
@@ -1714,8 +1732,11 @@ const PLACES_OUT = { daily: new Map(), more: new Map() };
 async function checkHand(pool, h, label, handPicked) {
   const p = PLACES.get(h.p);
   if (!p) return problems.push(`${label}: place ${h.p} isn't in the list`);
-  if (NN_DAILY_IDS.has(h.p) || NN_DAILY_IDS.has(h.h))
-    problems.push(`${label}: uses a Narrow nature daily place`);
+  for (const id of [h.p, h.h])
+    if (TAKEN.has(id))
+      problems.push(
+        `${label}: ${id} is or touches Narrow nature's ${TAKEN.get(id)}`,
+      );
   if (p.pool !== pool)
     problems.push(`${label}: ${p.name} belongs to ${p.pool}`);
   if (new Set(h.o).size !== 6 || h.l.length !== 5 || !h.o.includes(h.s))

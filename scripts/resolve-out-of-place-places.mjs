@@ -12,8 +12,9 @@
  *  - its boundary box is between 3 and 900 km corner to corner, a place you
  *    can point at on a world map, not a dot and not half a continent;
  *  - its busiest month has at least MIN_MONTH research-grade animal records;
- *  - its box touches none of Narrow nature's daily places, nor the four it
- *    holds back, so Out of place never gives away a day of Narrow nature;
+ *  - its box touches none of Narrow nature's daily places, built or queued,
+ *    nor the four it holds back, and its middle isn't inside one's box, so
+ *    Out of place never gives away a day of Narrow nature;
  *  - it doesn't sit on top of a place already kept (two candidates whose
  *    boxes overlap mostly are the same place to a player): the busier wins.
  *
@@ -33,10 +34,11 @@ import {
   centre,
   diagonal,
   km,
-  overlaps,
+  narrowNatureTaken,
   readJson,
   root,
   stats,
+  touching,
 } from "./out-of-place-inat.mjs";
 
 const OUT = join(root, "scripts/out-of-place-places.json");
@@ -240,17 +242,8 @@ function score(q, r, cc) {
   return s - 0.5;
 }
 
-const nnDaily = readJson("src/lib/hobbies/day-list.json").rounds;
 const nnExtra = readJson("src/lib/hobbies/day-list-extra.json").rounds;
-const banned = nnDaily.map((r) => ({
-  id: r.placeId,
-  name: r.name,
-  bbox: r.bbox,
-}));
-for (const id of NN_HELD) {
-  const p = (await api(`places/${id}`)).results[0];
-  banned.push({ id, name: p.name, bbox: boxOf(p.bounding_box_geojson) });
-}
+const banned = await narrowNatureTaken(NN_HELD);
 
 async function monthly(placeId) {
   const h = await api("observations/histogram", {
@@ -296,7 +289,7 @@ for (const [q, cc, label] of CANDIDATES) {
     dropped.push(`${q}: ${r.name} is ${SKIP[r.id]}`);
     continue;
   }
-  const hit = banned.find((b) => overlaps(b.bbox, box));
+  const hit = touching(banned, { id: r.id, bbox: box });
   if (hit) {
     dropped.push(`${q}: touches Narrow nature's ${hit.name}`);
     continue;

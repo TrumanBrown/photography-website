@@ -179,3 +179,57 @@ const CC = {
 export const CC_CONTINENT = Object.fromEntries(
   Object.entries(CC).flatMap(([c, list]) => list.split(" ").map((k) => [k, c])),
 );
+
+/**
+ * Narrow nature's daily places, the lists built and the places queued for
+ * them in scripts/day-list-places.json, each with its box. Out of place never
+ * plays one, as a place or a home, nor a place whose box touches one, so it
+ * can't give away a day of Narrow nature. Comparing ids missed five on
+ * 2026-11-29: Kaeng Krachan, Tobago, the Harz, Lanín and Rottnest Island were
+ * Out of place's under other iNaturalist ids. A queued place has no round
+ * yet, so its box comes from iNaturalist, one call for all of them; `also`
+ * adds any other ids to hold back the same way.
+ */
+export async function narrowNatureTaken(also = []) {
+  const taken = readJson("src/lib/hobbies/day-list.json").rounds.map((r) => ({
+    id: r.placeId,
+    name: r.name,
+    bbox: r.bbox,
+  }));
+  const built = new Set(taken.map((t) => t.id));
+  const queued = [
+    ...readJson("scripts/day-list-places.json").daily.map((p) => p.id),
+    ...also,
+  ].filter((id) => !built.has(id));
+  if (queued.length) {
+    const { results } = await api(`places/${queued.join(",")}`);
+    for (const p of results) {
+      const [lat, lon] = String(p.location ?? "")
+        .split(",")
+        .map(Number);
+      taken.push({
+        id: p.id,
+        name: p.name,
+        bbox: boxOf(p.bounding_box_geojson),
+        at: Number.isFinite(lat) ? { lon, lat } : null,
+      });
+    }
+  }
+  return taken;
+}
+
+/**
+ * The Narrow nature place `p` counts as: the same id, a box that shares any
+ * ground with its box, or its middle inside that box.
+ */
+export function touching(taken, p) {
+  const inside = (pt, b) =>
+    pt && b && pt.lon >= b.w && pt.lon <= b.e && pt.lat >= b.s && pt.lat <= b.n;
+  return taken.find(
+    (t) =>
+      t.id === p.id ||
+      (t.bbox && p.bbox && overlaps(t.bbox, p.bbox)) ||
+      inside(p.at ?? (p.bbox && centre(p.bbox)), t.bbox) ||
+      inside(t.at, p.bbox),
+  );
+}

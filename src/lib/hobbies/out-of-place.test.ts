@@ -22,6 +22,7 @@ import {
   type PackedData,
 } from "./out-of-place-game";
 import { km, TIER_SQUARE } from "./pixel-game";
+import type { Box, LonLat } from "./day-list-map";
 import { nameParts } from "./day-list-names";
 import { speciesName } from "../species-name";
 import { milesToKm } from "../units";
@@ -33,6 +34,7 @@ import nnPhotos from "./day-list-photos.json";
 import nnWritten from "./day-list-facts.json";
 import ownPhotos from "./out-of-place-photos.json";
 import plan from "../../../scripts/out-of-place-plan.json";
+import nnPlaces from "../../../scripts/day-list-places.json";
 
 const DAILY = dailyData as unknown as PackedData;
 const MORE = moreData as unknown as PackedData;
@@ -201,9 +203,34 @@ describe("how many", () => {
 });
 
 describe("the hands", () => {
-  const nnDailyIds = new Set(
-    (nnDaily as { rounds: { placeId: number }[] }).rounds.map((r) => r.placeId),
-  );
+  const nnRounds = (
+    nnDaily as {
+      rounds: { placeId: number; name: string; bbox?: Box; at?: LonLat }[];
+    }
+  ).rounds;
+  // Places queued for Narrow nature's daily list have no round, so no box, yet.
+  const nnQueued = new Set(nnPlaces.daily.map((p) => p.id));
+  const inside = (pt: LonLat | undefined, b: Box | undefined) =>
+    !!pt &&
+    !!b &&
+    pt.lon >= b.w &&
+    pt.lon <= b.e &&
+    pt.lat >= b.s &&
+    pt.lat <= b.n;
+  const overlap = (a: Box, b: Box) =>
+    a.w <= b.e && b.w <= a.e && a.s <= b.n && b.s <= a.n;
+  // The same place to a player: the same id, boxes that share any ground, or
+  // a middle inside the other's box. Five slipped past a test of ids alone.
+  const nnTouching = (p: { placeId: number; bbox: Box; at: LonLat }) =>
+    nnQueued.has(p.placeId)
+      ? `queued ${p.placeId}`
+      : nnRounds.find(
+          (r) =>
+            r.placeId === p.placeId ||
+            (r.bbox && overlap(r.bbox, p.bbox)) ||
+            inside(p.at, r.bbox) ||
+            inside(r.at, p.bbox),
+        )?.name;
 
   it("have five locals and one stowaway, all different animals", () => {
     for (const h of everyHand) {
@@ -233,12 +260,12 @@ describe("the hands", () => {
   // So Out of place never gives away a day of Narrow nature.
   it("never use Narrow nature's daily places, as a place or a home", () => {
     expect(
-      everyHand
-        .filter(
-          (h) =>
-            nnDailyIds.has(h.place.placeId) || nnDailyIds.has(h.home.placeId),
-        )
-        .map((h) => h.place.name),
+      everyHand.flatMap((h) =>
+        [h.place, h.home].flatMap((p) => {
+          const nn = nnTouching(p);
+          return nn ? [`${h.place.name}: ${p.name} is ${nn}`] : [];
+        }),
+      ),
     ).toEqual([]);
   });
 
