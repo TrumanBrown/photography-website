@@ -169,9 +169,10 @@ to be added before February 11 (lesson 16).
 ### What's left
 
 1. More lists 94 to 117 (Elk Island to the White Mountains) are built in the work copy and saved
-   as `~/.cache/puzzles/narrow-nature/work/g3/held-x2-extra.json`. Sixty of their 113 new photos
-   have been looked at and 11 turned down; the other 53 and the edge strips still need looking at,
-   and Barbados needs a rebuild without the muscovy.
+   as `~/.cache/puzzles/narrow-nature/work/g3/held-x2-extra.json`. Nearly all their photos have
+   been looked at on page-size sheets and 23 turned down (in day-list-photos.json). Still to do:
+   the last three photos, the edge strips, a look at every replacement, hiding Iowa, Barbuda,
+   Montserrat, Laurentian, Aeolian and Sonoyta, and rebuilding Barbados without the muscovy.
 2. 202 More places stay queued. Langkawi, Assateague and Mapungubwe will fail the spacing check.
 3. The Chatham Islands and Shennongjia wait at the end of the daily queue for hand-picked photos.
 4. Out of place uses the Siberian stonechat photo 57800736, which has a faint vertical watermark;
