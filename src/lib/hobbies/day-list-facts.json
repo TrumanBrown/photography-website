@@ -1374,6 +1374,10 @@
       "fact": "In the Alps it can stay in hibernation until early June, getting all the oxygen it needs through its skin.",
       "wiki": "https://en.wikipedia.org/wiki/Common_frog"
     },
+    "25669": {
+      "name": "Agile Frog",
+      "fact": "Its belly is white without spots, and dark triangle-shaped patches run from its temples to its eardrums."
+    },
     "26068": {
       "name": "Saltwater Crocodile",
       "fact": "Its broad body had early observers taking it for an alligator, which is why northern Australia's Alligator Rivers carry the wrong reptile's name.",
@@ -1429,6 +1433,10 @@
       "name": "Golden Tree Snake",
       "fact": "It can glide from tree to tree in a controlled fall, mainly to chase prey but also to escape predators."
     },
+    "27385": {
+      "name": "Western Worm Snake",
+      "fact": "Its name vermis is Latin for worm, and it's dark above with a pink or reddish belly."
+    },
     "27411": {
       "name": "Pygmy Salamander",
       "fact": "Just 1.4 to 1.7 inches long, it's among the smallest salamanders in the world and has no free-living larval stage."
@@ -1469,6 +1477,10 @@
     "29450": {
       "name": "Eastern Montpellier Snake",
       "fact": "This mildly venomous snake has its fangs at the back of the mouth, and it ranges from the Adriatic coast to Iran."
+    },
+    "29818": {
+      "name": "Speckled Kingsnake",
+      "fact": "Nicknamed the salt-and-pepper snake, it's black with a small yellow-white speck in the center of almost every scale."
     },
     "30737": {
       "name": "Panamint Rattlesnake",
@@ -1641,6 +1653,11 @@
     "35303": {
       "name": "Black Spiny-tailed Iguana",
       "fact": "The Guinness Book of World Records lists it as the world's fastest lizard, with a top sprint speed of 21.5 miles per hour."
+    },
+    "35306": {
+      "name": "Western Spiny-tailed Iguana",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family, its range and a muddle of common names."
     },
     "35307": {
       "name": "De Queiroz's Spiny-tailed Iguana",
@@ -2224,6 +2241,10 @@
       "name": "Deppe's Squirrel",
       "fact": "The top of its tail is black with a few white hairs, while the underside is yellowish orange to rust."
     },
+    "46001": {
+      "name": "Eurasian Red Squirrel",
+      "fact": "This tree-dwelling, mostly plant-eating rodent is common right across Eurasia, with over 40 subspecies described."
+    },
     "46015": {
       "name": "Caucasian Squirrel",
       "fact": "Also called the Persian squirrel, it lives in the broadleaf and mixed forests of southwestern Asia."
@@ -2298,6 +2319,10 @@
       "name": "Asian Lady Beetle",
       "fact": "Called the Halloween beetle in parts of North America, it often invades homes in October to spend the winter."
     },
+    "48505": {
+      "name": "Common Buckeye",
+      "fact": "It lives in sunny fields, dunes and scrub up to about 4,300 feet, from southern Canada to northern South America."
+    },
     "48549": {
       "name": "American Lady",
       "fact": "Besides North America, every stage of its life cycle is found on Madeira and the Canary Islands, and it was introduced to Hawaii."
@@ -2354,6 +2379,10 @@
       "name": "California Tortoiseshell",
       "fact": "Its numbers explode in some years into massive swarms across the Sierra Nevada, and ravens commonly prey on them in those outbreak years.",
       "wiki": "https://en.wikipedia.org/wiki/Nymphalis_californica"
+    },
+    "49972": {
+      "name": "Pipevine Swallowtail",
+      "fact": "Its caterpillars feed on pipevines and take in acids from them, which help protect them from predators."
     },
     "50238": {
       "name": "Carpet Python",
@@ -2418,6 +2447,10 @@
     "52055": {
       "name": "Scarlet Skimmer",
       "fact": "Native to east and southeast Asia, it has been introduced to Jamaica, Florida and Hawaii, and the males are blood red."
+    },
+    "52402": {
+      "name": "European Rose Chafer",
+      "fact": "Its metallic green is structural color, and its underside is coppery, with a small V-shaped plate between the wing cases."
     },
     "52413": {
       "name": "Poplar Admiral",
@@ -2757,6 +2790,10 @@
       "name": "East Atlantic Sally Lightfoot Crab",
       "fact": "Hard to catch by day, it tends to freeze when someone shines a flashlight on it at night, which makes it easy to collect."
     },
+    "67762": {
+      "name": "Sea Egg",
+      "fact": "The largest sea urchin in the Galápagos, it averages about 4.5 inches across."
+    },
     "68062": {
       "name": "Gray Wall Jumping Spider",
       "fact": "It builds no web, stalking flies on walls instead, and it can take crane flies at least twice its own size."
@@ -2888,6 +2925,10 @@
       "name": "Crested Duck",
       "fact": "Along the coast it forages for clams among rocks and kelp, while on the Altiplano it gathers on alkaline lakes thick with zooplankton."
     },
+    "73048": {
+      "name": "Socorro Mockingbird",
+      "fact": "Endangered and found only on Socorro Island, it's much stouter than its mockingbird relatives and looks more like a thrasher."
+    },
     "73669": {
       "name": "Common Spotted Whiptail",
       "fact": "Its tail is usually close to three times the length of its body, and males often show a red throat and blue belly.",
@@ -2896,6 +2937,10 @@
     "73691": {
       "name": "Sonoran Spotted Whiptail",
       "fact": "This whiptail is parthenogenic, reproducing without fertilization, and lives in Arizona, New Mexico and Mexico."
+    },
+    "73757": {
+      "name": "Mosor Rock Lizard",
+      "fact": "Named for Mount Mosor, this flattened lizard has a long head and a tail about twice its body length."
     },
     "73882": {
       "name": "Indian Roofed Turtle",
@@ -3098,6 +3143,10 @@
       "fact": "It is named for Phillip Parker King, a Royal Navy officer who explored Australia's coast, and is common on Rottnest Island.",
       "wiki": "https://en.wikipedia.org/wiki/Egernia_kingii"
     },
+    "99901": {
+      "name": "Common Blue Damselfly",
+      "fact": "It lives mainly between latitudes 40 and 72 degrees north, across Europe and Asia and throughout Ontario."
+    },
     "100312": {
       "name": "Swiss Brassy Ringlet",
       "fact": "When the ice retreated about 130,000 years ago, its ancestors followed their habitat uphill and were stranded in different mountain ranges, becoming separate species."
@@ -3124,6 +3173,10 @@
       "name": "Giraffe Seahorse",
       "fact": "Males carry the eggs in a brood pouch and give birth to live young, and adults grow to only about 4 inches.",
       "wiki": "https://en.wikipedia.org/wiki/Hippocampus_camelopardalis"
+    },
+    "102896": {
+      "name": "Clarión Angelfish",
+      "fact": "It lives almost only around islands off Mexico's Pacific coast, and grows to about 8 inches long."
     },
     "104548": {
       "name": "Frosted Whiteface",
@@ -3227,6 +3280,10 @@
     "114956": {
       "name": "Otway Black Snail",
       "fact": "A carnivore, it grips other snails, slugs and earthworms with rows of sharp, backward-pointing teeth, but it won't eat its own kind."
+    },
+    "115035": {
+      "name": "Crosshatch Triggerfish",
+      "fact": "It feeds on zooplankton over outer reefs, from about 20 to 430 feet deep."
     },
     "116143": {
       "name": "Plateau Fence Lizard",
@@ -3737,6 +3794,10 @@
       "name": "Common Brown",
       "fact": "Climate change has it emerging ten days earlier in the year than it did 65 years ago."
     },
+    "153169": {
+      "name": "Rockpool Prawn",
+      "fact": "Native to the eastern Atlantic, the Mediterranean and the Black Sea, it was introduced to the Caspian and Aral seas."
+    },
     "153974": {
       "name": "Hairy-headed leafcutter ant",
       "fact": "A colony can hold up to 5 million members and has a single queen, who can live more than 20 years."
@@ -3748,6 +3809,10 @@
     "154504": {
       "name": "Dasymutilla vestita",
       "fact": "In one test, only one of five hungry lizards attacked this red-and-black velvet ant, whose bright colors warn predators off."
+    },
+    "154706": {
+      "name": "Common European Limpet",
+      "fact": "Its rasping tongue, the radula, is longer than its shell and carries 1,920 teeth in 160 rows of 12."
     },
     "155047": {
       "name": "Golden Sea Squirt",
@@ -3924,6 +3989,10 @@
     "203759": {
       "name": "Baltic Macoma",
       "fact": "Buried in mud, it feeds through two narrow siphons and can live in water only a tenth as salty as the sea."
+    },
+    "203761": {
+      "name": "Atlantic Dogwhelk",
+      "fact": "A predatory sea snail, it lives on the coasts of Europe and the northwest Atlantic coast of North America."
     },
     "204113": {
       "name": "Red Deer",
@@ -4472,6 +4541,10 @@
       "name": "Fossor Coquina",
       "fact": "A small saltwater clam of the US East Coast as far north as New York, it was once taken for a duller variable coquina."
     },
+    "447428": {
+      "name": "Curled Octopus",
+      "fact": "It eats large crustaceans by drilling a hole through their shell, and its arms are often tightly curled."
+    },
     "451072": {
       "name": "Common piddock",
       "fact": "Pliny told of it glowing in the mouths of people who ate it, and it's been known to bore into hard gneiss."
@@ -4487,6 +4560,10 @@
     "458941": {
       "name": "Ellipes gurneyi",
       "fact": "It looks like a tiny mole cricket and is only about a sixth to a fifth of an inch long."
+    },
+    "461125": {
+      "name": "Bellied Bright Bush-cricket",
+      "fact": "A nocturnal bush cricket of the southern Balkans, it lives in meadows, forest edges and clearings."
     },
     "461788": {
       "name": "Rhagonycha nigritarsis",
@@ -4740,6 +4817,10 @@
       "name": "Island Fence Lizard",
       "fact": "On California's Channel Islands, the only place it lives, males do head-bobs and pushups to show off blue throats and bellies."
     },
+    "541461": {
+      "name": "Carabus gigas",
+      "fact": "Europe's largest ground beetle, it grows up to about 2.8 inches long and feeds mainly on snails."
+    },
     "543672": {
       "name": "Bark-mimicking Grasshopper",
       "fact": "",
@@ -4893,6 +4974,10 @@
       "name": "Nyctelia confusa",
       "fact": "",
       "why": "No Wikipedia article for it or for Nyctelia, and the Nycteliini article says only that the tribe has about 12 genera in the Neotropics."
+    },
+    "782752": {
+      "name": "Northern Starfish",
+      "fact": "Unusual among starfish, it broods its young, and it's usually about 2 inches across but can reach 8."
     },
     "790501": {
       "name": "Eleodes pilosa",
@@ -5364,6 +5449,11 @@
       "name": "Casbia tetramera",
       "fact": "",
       "why": "No Wikipedia article, and the Casbia article is a list of species."
+    },
+    "1617790": {
+      "name": "Ouachita Studfish",
+      "fact": "",
+      "why": "It has no Wikipedia article."
     },
     "1630133": {
       "name": "Rainbow Skink",
