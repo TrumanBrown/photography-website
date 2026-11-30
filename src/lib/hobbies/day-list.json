@@ -10289,10 +10289,10 @@
           "fact": "Its bluish gray wings carry a large bright yellow patch at the base, and in Singapore it is probably extinct.",
           "wiki": "https://en.wikipedia.org/wiki/Parantica_aspasia",
           "rank": "",
-          "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/188748553/medium.jpg",
-          "by": "Cheongweei Gan",
-          "licence": "CC BY",
-          "photoSource": "https://www.inaturalist.org/photos/188748553"
+          "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/2202922/medium.jpg",
+          "by": "The Sanguine Bee",
+          "licence": "CC BY-NC",
+          "photoSource": "https://www.inaturalist.org/photos/2202922"
         },
         {
           "id": 33296,
@@ -11046,6 +11046,23 @@
           "photoSource": "https://www.inaturalist.org/photos/1408720"
         },
         {
+          "id": 1356518,
+          "name": "Bartlett's Anthias",
+          "sci": "Nemanthias bartlettorum",
+          "group": "Actinopterygii",
+          "global": 78,
+          "local": 3,
+          "reach": 2249,
+          "standing": "native",
+          "fact": "The upper two fifths of its head and body are bright yellow and the rest lavender, with a dark orange band from snout to eye.",
+          "wiki": "https://en.wikipedia.org/wiki/Nemanthias_bartlettorum",
+          "rank": "",
+          "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/252526503/medium.jpg",
+          "by": "uwkwaj",
+          "licence": "CC BY-NC",
+          "photoSource": "https://www.inaturalist.org/photos/252526503"
+        },
+        {
           "id": 14946,
           "name": "Micronesian Starling",
           "sci": "Aplonis opaca",
@@ -11061,23 +11078,6 @@
           "by": "Peter",
           "licence": "CC BY-SA",
           "photoSource": "https://www.inaturalist.org/photos/121918"
-        },
-        {
-          "id": 1127986,
-          "name": "Mariana Monitor",
-          "sci": "Varanus tsukamotoi",
-          "group": "Reptilia",
-          "global": 234,
-          "local": 3,
-          "reach": 1874,
-          "standing": "native",
-          "fact": "Its Chamorro name is hilitai, and it was long thought to be mangrove monitors brought to Pacific islands for meat.",
-          "wiki": "https://en.wikipedia.org/wiki/Mariana_monitor",
-          "rank": "",
-          "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/200833676/medium.jpg",
-          "by": "jqrichmond, いくつかの権利を保有 (CC BY-NC), jqrichmond によって投稿されました",
-          "licence": "CC BY-NC",
-          "photoSource": "https://www.inaturalist.org/photos/200833676"
         },
         {
           "id": 12403,
@@ -11474,7 +11474,7 @@
           "local": 3,
           "reach": 96,
           "standing": "native",
-          "fact": "Usually plain green or bluish green, it's named bicolor for the contrast between the colors of its back and belly.",
+          "fact": "Adults are usually 24 to 28 inches long, plain green or bluish green above with a lighter, usually yellowish-green belly.",
           "wiki": "https://en.wikipedia.org/wiki/Bothriechis_bicolor",
           "rank": "",
           "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/54981055/medium.jpg",
@@ -12341,7 +12341,7 @@
           "global": 12527,
           "local": 11,
           "reach": 1009,
-          "standing": "introduced",
+          "standing": "native",
           "fact": "",
           "wiki": "https://en.wikipedia.org/wiki/Ctenosaura_pectinata",
           "rank": "",

@@ -479,6 +479,11 @@ async function standings(placeId, ids, label = placeId) {
       out.set(id, "endemic");
       continue;
     }
+    const byHand = STANDING_BY_HAND[`${placeId}:${id}`];
+    if (byHand) {
+      out.set(id, byHand);
+      continue;
+    }
     if (i <= n && e > 0 && e * 2 >= n) {
       console.log(
         `  ${label}: iNaturalist flags taxon ${id} endemic here. Check its article and the place before adding it to day-list-endemics.json.`,
@@ -515,6 +520,30 @@ const MIN_CANDIDATES = 30;
  * lesson 3. By taxon id.
  */
 const DOMESTIC = new Set([121026, 319688]);
+/**
+ * Species never to use as a clue at one place, by place id, each with why.
+ * Records there are real, but the card would send players to the wrong part
+ * of the world (independent audit of lists 86 to 113, 2026-11-29).
+ */
+const EXCLUDED = {
+  // Mariana monitor on Kosrae: Weijola et al. 2020 confine Varanus
+  // tsukamotoi to the Marianas, about 2,000 km away.
+  10594: [1127986],
+  // Emu on the Chatham Islands: a feral flock from a failed farm, and as the
+  // first card it points everyone at Australia.
+  11507: [20504],
+};
+/**
+ * Native or introduced set by hand where iNaturalist's flags are wrong, by
+ * "placeId:taxonId", each with its source. standings() uses these over the
+ * flags, so --retag and a rebuild keep them.
+ */
+const STANDING_BY_HAND = {
+  // Western spiny-tailed iguana on Isla Clarión: Mulcahy et al. 2025
+  // (Ecology and Evolution, doi 10.1002/ece3.72366) date the population to
+  // about 425,600 years ago and call it part of the island's native fauna.
+  "55202:35306": "native",
+};
 
 /**
  * INAT_OPEN=1 reads the world and ring counts from the local copy of
@@ -673,7 +702,7 @@ async function survey(entry) {
     const cached = JSON.parse(readFileSync(file, "utf8"));
     const age = (Date.now() - Date.parse(cached.fetched)) / 86_400_000;
     if (age < CACHE_DAYS && cached.rings.join() === RINGS.join()) {
-      return measure(cached);
+      return measure(cached, entry.id);
     }
   }
 
@@ -739,7 +768,7 @@ async function survey(entry) {
     };
     mkdirSync(CACHE_DIR, { recursive: true });
     writeFileSync(file, JSON.stringify(fresh));
-    return measure(fresh);
+    return measure(fresh, entry.id);
   }
   const world = ids.length ? await countsFor(ids) : {};
   const rings = [];
@@ -769,13 +798,15 @@ async function survey(entry) {
   };
   mkdirSync(CACHE_DIR, { recursive: true });
   writeFileSync(file, JSON.stringify(fresh));
-  return measure(fresh);
+  return measure(fresh, entry.id);
 }
 
-function measure(surveyed) {
+function measure(surveyed, placeId) {
   const near = RINGS.indexOf(NEAR_KM);
   // Surveys cached before DOMESTIC existed still hold livestock.
-  const live = surveyed.candidates.filter((c) => !DOMESTIC.has(c.id));
+  const live = surveyed.candidates.filter(
+    (c) => !DOMESTIC.has(c.id) && !EXCLUDED[placeId]?.includes(c.id),
+  );
   const candidates = live.map((c) => {
     const total = surveyed.world[c.id] || 0;
     const shares = surveyed.counts.map((ring) =>
