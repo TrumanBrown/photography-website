@@ -535,6 +535,13 @@ const EXCLUDED = {
   // Atlantic mackerel at Forillon: every open photo is a caught or dead
   // fish, in a hand or on a counter (2026-11-29).
   112652: [118678],
+  // More lists with no clean photo left (2026-11-29): Langtang's spotted
+  // laughingthrush (every one has a photographer's credit), the Badlands'
+  // Prionus fissicornis (pinned or studio specimens), Wichita's southern
+  // plains crayfish (always in a hand).
+  185014: [339831],
+  72792: [228713],
+  119679: [110536],
 };
 /**
  * Native or introduced set by hand where iNaturalist's flags are wrong, by

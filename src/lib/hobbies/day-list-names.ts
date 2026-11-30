@@ -86,7 +86,7 @@ const PLACE_WORDS = new Set(
     "Carib Columbian Cuban Dungeness Florida Gila Gulf Hispaniolan Hudsonian Idaho Jamaican " +
     "Grenada Grenadine Antillean Labrador Louisiana Mexican Mojave Monterey Newfoundland Olympic Oregon Ozark Panamint " +
     "Salish Shenandoah Sinaloa Sonoran Texas Uinta Utah Virginia Washington Wyoming " +
-    "Tamaulipan Tamaulipas Yosemite Yucatan Cedros Clarion Clarión Socorro Ouachita Tohono Dorrigo " +
+    "Tamaulipan Tamaulipas Yosemite Yucatan Yucatán Cedros Clarion Clarión Socorro Ouachita Tohono Dorrigo " +
     // Central and South America.
     "Argentine Argentinian Bolivian Brazilian Chilean Cocos Colombian Copan Ecuador Ecuadorian " +
     "Fuegian Galapagos Galápagos Guianan Itatiaia Magellanic Nicaraguan Panamanian Panamic " +

@@ -236,6 +236,8 @@ describe("place names in species names", () => {
             /^\p{Lu}/u.test(w) &&
             !/['\u2019]s?$/.test(w) &&
             w !== "Mormon" &&
+            // The color isabelline, not a place.
+            w !== "Isabella" &&
             !(/^(Amazon|Sierra-finch)$/.test(w) && j === words.length - 1)
           ) {
             left.push(`${clue.name} (${round.name})`);
