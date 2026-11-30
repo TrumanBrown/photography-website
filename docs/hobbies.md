@@ -1095,7 +1095,8 @@ drawn at another scale. Now:
    spot's height still reads off the gauge. Then the labels: a caption saying
    what the drawing is ("The land 6 miles either side, north to south"), the
    place and its height by a stake at the spot, the named high point and its
-   published height on a marker at its summit, and your flag's height at the
+   published height on a marker at the top of the land drawn (none where no
+   named summit stands there), and your flag's height at the
    end of its dotted line. The caption goes first, across the sky the zoom
    left; each other label takes the nearest spot beside its marker that
    covers no marker, label or tag, and one that had to move away is joined
@@ -1200,7 +1201,25 @@ this order, so a spot that fails costs iNaturalist nothing:
 - the land: 241 heights at zoom 13 along a straight line through the spot
   towards its high point and out as far the other way, at least 5 miles
   either side and a whole number of miles, the end further west on the
-  left. A spot below 40 m with the sea floor within 5 miles draws the sea.
+  left. A spot below 40 m with the sea floor within 5 miles draws the sea;
+- the high point label: the highest land the line draws. The line can run
+  on past the listed summit to higher ground (from Grand Canyon Village it
+  reaches the North Rim, 1,040 ft above Alsap Butte), so the listed summit
+  keeps the label only where its published height or the land under it is
+  within 100 ft of the line's top. Otherwise the label moves to the top and
+  names the nearest named summit within 2 km of it whose published height
+  the drawing agrees with (within 150 m, and its own tile within 120 m), or
+  the round has no label. A spot at the top of its own line (Pikes Peak)
+  keeps its listed summit. The line itself isn't moved, so a round's land
+  never changes for this;
+- the region: the pin has to be in the region's country (or within 3 km
+  of it, for a summit on a border) by Natural Earth's states and provinces
+  (1:10m, the file Narrow nature's borders come from, downloaded to
+  `.cache/natural-earth` once), and its state can't be one Natural Earth
+  puts only in another country. Wikidata gives a border summit both
+  countries and both states, and the regions stage once took one of each
+  from separate lists: Fellhorn, above Oberstdorf, read "Vorarlberg,
+  Germany". It now only takes a state in the country it picked.
 
 A round already built keeps its six, their bands and their photos (read back
 from the JSON it wrote); only its land, heights and names are drawn again,
@@ -1213,7 +1232,9 @@ stopped run loses nothing. `--set=daily|more`, `--only=a,b`, `--limit=n` and
 candidates with their bands and the six it would pick, `--find "<name>"`
 searches Wikidata, `--peaks <lat> <lon> <km>` lists named summits near a
 point, `--check <Q...>` compares published heights with the tiles, and
-`--grid <lat> <lon>` prints the tile heights round a point.
+`--grid <lat> <lon>` prints the tile heights round a point, and `--regions`
+lists every built round whose region disagrees with its pin (`--all` adds the
+listed spots not built yet).
 
 **iNaturalist's limit.** Requests are paced per host, at least `INAT_GAP_MS`
 apart for iNaturalist (1,100 ms by default), and every 429 adds 400 ms to the
@@ -1263,15 +1284,17 @@ infoboxes for some US feet figures, and the National Park Service and the
 Forest Service for the three set by hand. Natural Earth for the small world
 map on the result.
 
-**Rounds.** The daily set is still the launch fortnight: fifteen, from `epoch`
+**Rounds.** The daily set opens with the launch fortnight: fifteen, from `epoch`
 2026-11-28, one a day by the visitor's own midnight (`puzzle-daily.ts`), in
 this order: Paradise (Mount Rainier), Furnace Creek (Death Valley, below sea
 level), Namche Bazaar, Boulders Beach (sea level), Machu Picchu, Summit Lake
 (Mount Blue Sky), Skukuza (Kruger), Gornergrat, Yosemite Village, Pikes Peak
 (14,115 ft), Monteverde, Tuolumne Meadows, Puno, Lake Louise and Monterey
-(sea level). They keep their six, bands, photos and months as they launched;
-only their heights now read in feet and their land is drawn a whole number of
-miles either side. Lake Chungará and Volcano (Kīlauea) were tried and dropped
+(sea level). They keep their six, bands and months as they launched. Their
+heights now read in feet, their land is drawn a whole number of miles either
+side, and on 2026-11-29 Boulders Beach's rock hyrax and Lake Louise's
+black-billed magpie took new photos and Machu Picchu and Monteverde lost a
+high point label the land rose past. Lake Chungará and Volcano (Kīlauea) were tried and dropped
 for too few animals, and Cades Cove because every band sat a few hundred
 metres under the cove.
 
@@ -1327,7 +1350,11 @@ looked at when the set was built; 30 were turned down then, on top of the
 mock's 18. Four animals whose openly licensed photos all failed then (a
 white-spotted sawyer, a Melissa arctic, a Wilson's warbler and a California oak
 moth) are in the builder's `SKIP_TAXA`, with the honey bee, which counts as kept
-by people.
+by people. An independent audit on 2026-11-29 found four that had passed and
+shouldn't have: a photographer's name in the top right corner (rock hyrax), a
+copyright line bottom left (graphic spiny lizard), a dead, flattened toad
+(natterjack) and a magpie standing on a raw carcass. They're in `skip` now,
+and each replacement was looked at whole and at full size, corners included.
 
 **Tests.** `npx vitest run src/lib/hobbies/how-high.test.ts` checks both sets:
 at least the launch fortnight of days, More spots live only with 400 or more
@@ -1337,7 +1364,8 @@ of the tiles, figures converted from metres to the nearest 10 ft, six animals
 widest first, one band and one photo per species across both sets, photos
 looked at, open-data and openly licensed, names in sentence case that never
 show a word of the spot's name or region, the high point's label within 150 m
-of the land drawn under it, no dashes, semicolons or metric units in what the
+of the land drawn under it and on the line's highest land within 100 ft
+(unless the spot is), no dashes, semicolons or metric units in what the
 page shows (the data's names and the component's own strings), the daily set
 under 150 KB gzipped and the pool under 1.5 MB, and that a browser meets every
 More spot once before any comes back. `how-high-game.test.ts` covers the feet
