@@ -977,8 +977,8 @@ src/lib/hobbies/out-of-place.test.ts`.
 Six animals were all recorded within a mile and a quarter of one real spot
 in one month. You guess how high the spot is. It lives at `/hobbies/how-high/`,
 second under Daily puzzles (`order: 2`), and its card ends "Guess the height".
-Its facts line is "New spot every day", with "· 10 more a day" now that More
-spots is live.
+Its facts line is "New spot every day", with "· 10 more a day" once More spots
+is live.
 
 **How a round plays.** The animals arrive the widest-ranging first. Each card
 shows the animal's photo and name, and where half of its sightings are by
@@ -1018,7 +1018,8 @@ answer through `planForTier` and colour the banner, the flash and the share
 square, the same as Narrow nature's.
 
 **Today's spot and More spots.** More spots shows once its pool holds 400
-spots (see Rounds below), which it has since 2026-11-29: the builder writes
+spots (see Rounds below). It held 403 for an hour on 2026-11-29, until the
+second audit's rules took it back to 361, so it's hidden again: the builder writes
 `moreReady` into the daily JSON, and without it the page has no More keys, no
 "Play more spots", and How to play leaves out its last sentence. Today's spot is the same for everyone, one
 a day from the launch (`epoch` 2026-11-28) by the visitor's own midnight
@@ -1133,7 +1134,9 @@ reload mid-round on More, and `#more-spots`. With the full pool live it was
 played again on 2026-11-29 in WebKit at 375 x 548 and 390 x 664 and in
 Chromium at 1,440 x 900 (`scripts-local/hh-play.mjs`): no sideways scroll, no
 text under 13 px, the flag and the cards shown kept over a reload, and the
-tenth ending on the day's total and "Today's spot".
+tenth ending on the day's total and "Today's spot". After the second audit's
+fixes the pool was played to the tenth again at 390 x 664 with
+`moreReady` switched on locally (not committed), with the same results.
 
 **The data.** Two scripts, sharing [scripts/how-high-lib.mjs](../scripts/how-high-lib.mjs)
 (the polite cached fetch, the terrain tiles, the geometry and Wikidata).
@@ -1173,8 +1176,13 @@ this order, so a spot that fails costs iNaturalist nothing:
 
 - the spot's height from the AWS Terrain Tiles (terrarium PNGs at zoom 14,
   `height = R * 256 + G + B / 256 - 32768`) against its published height,
-  refusing more than 50 m apart, and refusing a published 0 where the tiles
-  say more than 15 m (a coastal city's placeholder);
+  refusing more than 50 m apart (100 ft for a More spot, so a guess that
+  matches the land under the pin scores in full: the second audit found
+  Brookmont's 121 ft 160 ft under its pin), and refusing a published 0
+  where the tiles say more than 15 m (a coastal city's placeholder);
+- for a town in More spots, the pin within 1 km of the town's point on
+  Wikidata (the second audit found Coquitlam's pin in Port Coquitlam, 2 km
+  off, from a rounded coordinate);
 - the high point's published height against the tiles, within 120 m;
 - then from iNaturalist: the busiest month for animals within 2 km
   (research grade) and the animals recorded there that month at least
@@ -1191,7 +1199,12 @@ this order, so a spot that fails costs iNaturalist nothing:
   350 m) are left out unless there aren't six without them, then the widest,
   the narrowest and four spread between, at most four birds, never one
   whose shown name carries a word of the spot's name, region or country,
-  played widest first. At least four of the six must be fair, or the round
+  played widest first. The bird cap holds when there aren't six without
+  more birds: the spot's other animals that aren't birds are measured
+  beyond the first 14 (up to six more, from names sixty deep), and a More
+  spot that still can't make six tries its next two busiest months, then is
+  left out. Until the second audit the fallback filled with any animal, and
+  54 More rounds had five or six birds. At least four of the six must be fair, or the round
   would mislead (Cades Cove, where every band sat a few hundred metres under
   the cove). A spot can list `picks` to choose by hand;
 - each animal's photo: the taxon's lead photo, which comes with the species
@@ -1347,9 +1360,9 @@ The daily set then took 105 of the checked rounds after the launch fortnight
 (`scripts-local/hh-daily.mjs`: well-known places first, spread over heights
 and the world, about half in the US, none within 60 km of another daily
 spot), 120 in all, 11 of them above 10,000 ft. More spots holds as many of
-the rest as its high rounds allow: 403 with 33 high on 2026-11-29, so it's
-live (`moreReady`, written by the builder). It's dealt by its order now that
-it has shipped, so new spots go on the end. To grow it:
+the rest as its high rounds allow: 361 with 31 high after the second audit
+on 2026-11-29, so it's hidden (`moreReady`, written by the builder) until
+it holds 400 with 33 high. Add new spots on the end. To grow it:
 
 ```bash
 npm run build:how-high -- --local --set=more
