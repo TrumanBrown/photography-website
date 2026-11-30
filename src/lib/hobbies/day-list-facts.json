@@ -665,6 +665,10 @@
       "name": "Sunda Pied-Fantail",
       "fact": "In Malay it's called murai gila, meaning crazy thrush, and it usually stays near water."
     },
+    "8143": {
+      "name": "Willie Wagtail",
+      "fact": "Almost entirely black above and white below, it lives in nearly every habitat across its range except thick forest."
+    },
     "8162": {
       "name": "Northern Fantail",
       "fact": "French ornithologist Louis Vieillot named it rufiventris, Modern Latin for 'red-bellied', from a specimen he wrongly believed came from Australia."
@@ -972,6 +976,11 @@
       "fact": "Also called the bare-eyed or yellow-eyed thrush, it goes by big-eye grieve in Trinidad and Tobago.",
       "wiki": "https://en.wikipedia.org/wiki/Turdus_nudigenis"
     },
+    "12780": {
+      "name": "Chiguanco Thrush",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its range and its unsettled taxonomy."
+    },
     "12784": {
       "name": "Red-capped Robin-Chat",
       "fact": "Hippopotamus droppings sometimes go into its nest, an open cup both parents build from dead leaves, moss, lichen and bark."
@@ -1124,6 +1133,10 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its family, its range and its subspecies."
     },
+    "14801": {
+      "name": "White-breasted Nuthatch",
+      "fact": "Males have a black crown and nape while females have a dark gray one, over light blue-gray upperparts."
+    },
     "14824": {
       "name": "Eurasian Nuthatch",
       "fact": "A vocal bird with a loud repeated dwip call, it has a long bill, blue-gray back and black eye-stripe."
@@ -1268,6 +1281,11 @@
     "18205": {
       "name": "Red-bellied Woodpecker",
       "fact": "To court a mate it'll drum on hollow trees, and in towns on aluminum roofs, metal gutters and even transformer boxes."
+    },
+    "18209": {
+      "name": "Acorn Woodpecker",
+      "fact": "",
+      "why": "Its Wikipedia lead gives only its size, its range and its taxonomy."
     },
     "18236": {
       "name": "Northern Flicker",
@@ -1534,6 +1552,10 @@
     "30737": {
       "name": "Panamint Rattlesnake",
       "fact": "Also called the tiger rattlesnake, it gives birth to live young in July and August, each about 10 inches long."
+    },
+    "30764": {
+      "name": "Western Diamond-backed Rattlesnake",
+      "fact": "It's likely responsible for most snakebite deaths in northern Mexico and the most snakebites in the US."
     },
     "30848": {
       "name": "Guatemala Palm Pit Viper",
@@ -2198,6 +2220,10 @@
       "fact": "It spends much of the summer stacking plants into haypiles for winter, but some have been seen eating dead birds for fat and protein.",
       "wiki": "https://en.wikipedia.org/wiki/Collared_pika"
     },
+    "43239": {
+      "name": "Short-beaked Echidna",
+      "fact": "Its genus name means fast tongue, after the specialized tongue it uses to catch insects at great speed."
+    },
     "43335": {
       "name": "Plains Zebra",
       "fact": "The largest wild zebra herd outside Africa roams San Simeon, California, descended from animals left behind when Hearst Castle's private zoo closed.",
@@ -2341,6 +2367,10 @@
       "name": "Olympic Marmot",
       "fact": "Found only on Washington's Olympic Peninsula, this cat-sized marmot became the state's official endemic mammal in 2009."
     },
+    "46217": {
+      "name": "Eastern Chipmunk",
+      "fact": "Its name probably comes from the Ojibwe word ajidamoo, which means one who descends trees headlong."
+    },
     "46259": {
       "name": "Douglas's Squirrel",
       "fact": "Native Americans of the Kings River called it the 'Pillillooeet', copying the sound of its alarm call.",
@@ -2470,6 +2500,11 @@
       "fact": "Fiercely territorial, it will attack anything that strays into its patch, even large birds.",
       "wiki": "https://en.wikipedia.org/wiki/Lorquin's_admiral"
     },
+    "50931": {
+      "name": "Gray Hairstreak",
+      "fact": "One of the most common hairstreaks in North America, it ranges over nearly the whole continent and into northern South America.",
+      "wiki": "https://en.wikipedia.org/wiki/Strymon_melinus"
+    },
     "51110": {
       "name": "Eastern Carpenter Bee",
       "fact": "Its sharp, wedge-shaped mouthparts slit the side of flower tubes so it can reach the nectar from outside."
@@ -2503,6 +2538,10 @@
     "51736": {
       "name": "small balsam",
       "fact": "Ripe seed pods explode when touched and fling the seeds widely, which is why it's also called small-flowered touch-me-not."
+    },
+    "51743": {
+      "name": "Queen",
+      "fact": "Orange or brown with black borders and small white spots, males carry a black scent patch on the hindwings."
     },
     "51781": {
       "name": "Cinnabar moth",
@@ -2562,6 +2601,10 @@
     "52943": {
       "name": "White-striped Black",
       "fact": "Its caterpillars feed on Impatiens plants, and adults are on the wing from April to September, from Alaska to Newfoundland and Labrador."
+    },
+    "53739": {
+      "name": "Atlantic Rock Crab",
+      "fact": "Also sold as peekytoe crab, it lives from above the low tide line down to about 2,600 feet."
     },
     "54064": {
       "name": "Eastern Comma",
@@ -2727,6 +2770,10 @@
       "name": "Large Red Damselfly",
       "fact": "Mature males have red eyes, and these damselflies keep to small ponds, lakes and dikes, avoiding fast-flowing water.",
       "wiki": "https://en.wikipedia.org/wiki/Pyrrhosoma_nymphula"
+    },
+    "61383": {
+      "name": "American Lobster",
+      "fact": "Reaching a mass of over 44 pounds, it's the heaviest crustacean in the world."
     },
     "61495": {
       "name": "Eastern Pondhawk",
@@ -3172,6 +3219,10 @@
       "name": "Dune Ringtail",
       "fact": "Its species name, minjerriba, is the Aboriginal name for North Stradbroke Island, where this damselfly of acidic dune lakes was first recorded."
     },
+    "95701": {
+      "name": "Land Mullet",
+      "fact": "One of the largest skinks, it grows up to about 2 feet long and spends much of the day basking."
+    },
     "96735": {
       "name": "Blue Ground Beetle",
       "fact": "Thought extinct in Britain after only three records in twenty years, it was found again near Dartmoor in 1994."
@@ -3365,6 +3416,10 @@
     "115035": {
       "name": "Crosshatch Triggerfish",
       "fact": "It feeds on zooplankton over outer reefs, from about 20 to 430 feet deep."
+    },
+    "116137": {
+      "name": "Southwestern Fence Lizard",
+      "fact": "First described as a subspecies of the eastern fence lizard, it was raised to its own species by DNA studies."
     },
     "116143": {
       "name": "Plateau Fence Lizard",
@@ -3625,6 +3680,10 @@
       "fact": "Orange above, it has big silver spots on the brown underside of its hind wings, and a wingspan of about 3 inches.",
       "wiki": "https://en.wikipedia.org/wiki/Dione_moneta"
     },
+    "130398": {
+      "name": "Marbled White",
+      "fact": "In 1695 James Petiver called it our half-Mourner, after a specimen he found in a wood near Hampstead."
+    },
     "130451": {
       "name": "Juno Silverspot",
       "fact": "Also called the Juno longwing, it's found from the southern United States all the way down to South America."
@@ -3695,6 +3754,10 @@
       "name": "Black-billed Magpie",
       "fact": "Once tied to bison herds, it now lands on the backs of cattle to pick off ticks and insects."
     },
+    "144207": {
+      "name": "Mexican Jay",
+      "fact": "Formerly called the gray-breasted jay, it was split in 2011 into the Mexican jay and the Transvolcanic jay."
+    },
     "144297": {
       "name": "Great Skua",
       "fact": "It often robs gulls, terns and even northern gannets of their fish, and it'll fly at the head of anyone approaching its nest."
@@ -3712,6 +3775,11 @@
       "name": "Black-bellied Bustard",
       "fact": "A courting male pulls his head onto his back with a wheezy whistle, then slowly raises it with a popping 'quock' and soft gurgling.",
       "wiki": "https://en.wikipedia.org/wiki/Black-bellied_bustard"
+    },
+    "144503": {
+      "name": "Andean Gull",
+      "fact": "",
+      "why": "Its Wikipedia lead gives only the countries it lives in and its taxonomy."
     },
     "144507": {
       "name": "Silver Gull",
@@ -3952,6 +4020,10 @@
     "180001": {
       "name": "Arctic Ground Squirrel",
       "fact": "In hibernation its core body temperature drops below freezing, colder than any other hibernating mammal, and its heart beats about once a minute."
+    },
+    "180008": {
+      "name": "Rock Squirrel",
+      "fact": "One of the largest members of the squirrel family, it's especially common in the Texas Hill Country."
     },
     "180009": {
       "name": "Cascade Golden-mantled Ground Squirrel",
@@ -4197,9 +4269,17 @@
       "name": "Button's Banana Slug",
       "fact": "With no shell and a bright, banana-like color, it's protected by toxic slime that numbs the mouth of anything that eats it."
     },
+    "215194": {
+      "name": "Bog Bibarrambla Moth",
+      "fact": "The only species in its genus, its caterpillars feed on alders and birches."
+    },
     "215286": {
       "name": "Alaskan Fritillary",
       "fact": "Also called the mountain fritillary, it's found in North America and northern European Russia, and its caterpillars eat false bistort and alpine smartweed."
+    },
+    "217970": {
+      "name": "Sweetfern Geometer Moth",
+      "fact": "Its caterpillars feed on the leaves of sweetfern and alders, and adults fly from April to October."
     },
     "218118": {
       "name": "Giant Sand Treader Camel Cricket",
@@ -4217,6 +4297,11 @@
     "219829": {
       "name": "Satyr Pug Moth",
       "fact": "Flowers of a wide range of plants feed its caterpillars, and it's found from Ireland to Tibet and in North America too."
+    },
+    "221513": {
+      "name": "Northern Threeband",
+      "fact": "",
+      "why": "It has no Wikipedia article."
     },
     "221602": {
       "name": "July Highflyer Moth",
@@ -4672,6 +4757,11 @@
       "name": "Ellipes gurneyi",
       "fact": "It looks like a tiny mole cricket and is only about a sixth to a fifth of an inch long."
     },
+    "460843": {
+      "name": "Hungarian Pachyiulus",
+      "fact": "",
+      "why": "Its Wikipedia article is one line, giving only its family and the countries it lives in."
+    },
     "461125": {
       "name": "Bellied Bright Bush-cricket",
       "fact": "A nocturnal bush cricket of the southern Balkans, it lives in meadows, forest edges and clearings."
@@ -4689,6 +4779,10 @@
       "name": "Mytilene Bright Bush-Cricket",
       "fact": "Bright bush crickets are named for their often bright colors, and their antennae run about three times the length of their body.",
       "wiki": "https://en.wikipedia.org/wiki/Poecilimon"
+    },
+    "465762": {
+      "name": "Balkan Copper",
+      "fact": "Its caterpillars feed on docks, and it lives in Southeast Europe and the Caucasus."
     },
     "465767": {
       "name": "Common Digging Grasshopper",
@@ -5029,6 +5123,10 @@
       "fact": "",
       "why": "It has no English Wikipedia article."
     },
+    "633040": {
+      "name": "Tohono Vinegaroon",
+      "fact": "Described only in 2018, it's seen mostly in the Chiricahua and Huachuca Mountains of southern Arizona."
+    },
     "681171": {
       "name": "Rough Thicktail Scorpion",
       "fact": "Like nearly all thick-tailed scorpions, it makes a warning sound by rubbing its sting against the rough base of its tail.",
@@ -5076,6 +5174,11 @@
       "fact": "",
       "why": "It has no English Wikipedia article."
     },
+    "773412": {
+      "name": "Snowy Bumble Bee",
+      "fact": "",
+      "why": "It has no Wikipedia article."
+    },
     "779229": {
       "name": "Indian Orange Albatross",
       "fact": "Alfred Russel Wallace discovered this butterfly in 1867, and it ranges from northeast India east to Vietnam and Hainan.",
@@ -5107,6 +5210,10 @@
     "792926": {
       "name": "Bearded Woodpecker",
       "fact": "One of Africa's largest woodpeckers, it drums loudly on branches and ends each drum-roll with four taps."
+    },
+    "792988": {
+      "name": "Downy Woodpecker",
+      "fact": "The smallest woodpecker in North America, it's only about 5.5 to 7 inches long and nests in tree cavities."
     },
     "793157": {
       "name": "Black-crested Bulbul",
@@ -5176,6 +5283,11 @@
       "name": "Pome Looper",
       "fact": "",
       "why": "Its Wikipedia article gives only its family, who named it, its island range and a note that adults come to light."
+    },
+    "895232": {
+      "name": "Dorrigo Rainforest Snail",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family, that it lives in eastern Australia, and its taxonomy."
     },
     "904333": {
       "name": "Batik Golden Web Spider",
@@ -5429,6 +5541,10 @@
       "name": "Chimango Caracara",
       "fact": "The commonest raptor through much of Chile and Argentina, it often follows farmers as they plow, sometimes more than 100 birds at once."
     },
+    "1432787": {
+      "name": "Mountain Caracara",
+      "fact": "Unlike its close relatives it has a uniformly black chest, and adults have a red face with pied plumage."
+    },
     "1439800": {
       "name": "Pacific Creolefish",
       "fact": "Unlike most groupers, it schools in the water column and picks plankton one at a time, but it still hides in crevices from danger."
@@ -5515,6 +5631,10 @@
       "fact": "As in many raptors, the female is the bigger bird, reaching up to 35 inches long.",
       "wiki": "https://en.wikipedia.org/wiki/Icthyophaga_leucogaster"
     },
+    "1505671": {
+      "name": "Pale-yellow Robin",
+      "fact": "A plain bird with a gray head, olive back, white throat and yellow underparts, found only in eastern Australia."
+    },
     "1505779": {
       "name": "Plumed Egret",
       "fact": "In breeding season it grows long, frilly white plumes on its breast and shoulders, and its bill turns red or orange."
@@ -5528,6 +5648,10 @@
       "name": "Wurflen's Bumble Bee",
       "fact": "This is a widespread bumblebee of Europe, found in the continent's mountainous regions.",
       "wiki": ""
+    },
+    "1507967": {
+      "name": "Wood's Jewel Scarab",
+      "fact": "This bright green beetle has green legs with blue feet, which tell it from a close relative with all blue-purple legs."
     },
     "1510571": {
       "name": "Southern Giraffe",

@@ -682,36 +682,6 @@
       "region": "Arizona, United States"
     },
     {
-      "id": 53613,
-      "month": 8,
-      "label": "Chiricahua Mountains",
-      "region": "Arizona, United States"
-    },
-    {
-      "id": 52562,
-      "month": 10,
-      "label": "Dorrigo National Park",
-      "region": "New South Wales, Australia"
-    },
-    {
-      "id": 11507,
-      "month": 12,
-      "label": "Chatham Islands",
-      "region": "New Zealand"
-    },
-    {
-      "id": 27981,
-      "month": 6,
-      "label": "Shennongjia",
-      "region": "Hubei, China"
-    },
-    {
-      "id": 211769,
-      "month": 4,
-      "label": "Lake Titicaca",
-      "region": "Peru and Bolivia"
-    },
-    {
       "id": 112652,
       "month": 7,
       "label": "Forillon National Park",
@@ -734,6 +704,36 @@
       "month": 7,
       "label": "Great Sand Dunes",
       "region": "Colorado, United States"
+    },
+    {
+      "id": 53613,
+      "month": 8,
+      "label": "Chiricahua Mountains",
+      "region": "Arizona, United States"
+    },
+    {
+      "id": 52562,
+      "month": 10,
+      "label": "Dorrigo National Park",
+      "region": "New South Wales, Australia"
+    },
+    {
+      "id": 211769,
+      "month": 4,
+      "label": "Lake Titicaca",
+      "region": "Peru and Bolivia"
+    },
+    {
+      "id": 11507,
+      "month": 12,
+      "label": "Chatham Islands",
+      "region": "New Zealand"
+    },
+    {
+      "id": 27981,
+      "month": 6,
+      "label": "Shennongjia",
+      "region": "Hubei, China"
     }
   ],
   "extra": [

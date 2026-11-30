@@ -467,6 +467,15 @@ describe("the daily list", () => {
     }
     expect(seen.size).toBe(daily.length);
   });
+
+  it("plays 120 different rounds in the 120 days from November 24, 2026", () => {
+    const start = dayOf("2026-11-24");
+    const seen = new Set<number>();
+    for (let day = start; day < start + 120; day++) {
+      seen.add(dailyRound(day, EPOCH, daily.length).index);
+    }
+    expect(seen.size).toBe(120);
+  });
 });
 
 describe("coords", () => {

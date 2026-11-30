@@ -37,6 +37,8 @@ const PLACE_PHRASES = [
   "Red Sea",
   "Rocky Mountain",
   "Salish Sea",
+  // Its own words, not a place, but "Sand" names Great Sand Dunes.
+  "Sand Treader",
   "Santa Catarina",
   "Sierra Madre",
   "Sierra Nevada",
@@ -63,7 +65,7 @@ const PLACE_WORDS = new Set(
     // Europe.
     "Aegean Andalusian Balearic Corsican Cretan Cyprus Cypriot Dalmatian Danube Iberian " +
     "Icelandic Italian Lapland Madeira Manx Mytilene Pyrenean Roman Sardinian Scottish " +
-    "Sicilian Spanish Swedish Swiss Tenerife Canarian Gargano Guadarrama Norway Montpellier Mosor Hungarian " +
+    "Sicilian Spanish Swedish Swiss Tenerife Canarian Gargano Guadarrama Norway Montpellier Mosor Hungarian Balkan " +
     // Africa and the Indian Ocean.
     "Abyssinian Angolan Barbary Cape Congo Damara Egyptian Ethiopian Gaboon Kalahari Karoo " +
     "Karasburg Kenyan Maasai Madagascar Malagasy Mascarene Mozambique Mwanza Namaqua Namib " +
@@ -84,7 +86,7 @@ const PLACE_WORDS = new Set(
     "Carib Columbian Cuban Dungeness Florida Gila Gulf Hispaniolan Hudsonian Idaho Jamaican " +
     "Grenada Grenadine Antillean Labrador Louisiana Mexican Mojave Monterey Newfoundland Olympic Oregon Ozark Panamint " +
     "Salish Shenandoah Sinaloa Sonoran Texas Uinta Utah Virginia Washington Wyoming " +
-    "Tamaulipan Tamaulipas Yosemite Yucatan Cedros Clarion Clarión Socorro Ouachita " +
+    "Tamaulipan Tamaulipas Yosemite Yucatan Cedros Clarion Clarión Socorro Ouachita Tohono Dorrigo " +
     // Central and South America.
     "Argentine Argentinian Bolivian Brazilian Chilean Cocos Colombian Copan Ecuador Ecuadorian " +
     "Fuegian Galapagos Galápagos Guianan Itatiaia Magellanic Nicaraguan Panamanian Panamic " +

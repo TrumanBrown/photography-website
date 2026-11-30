@@ -532,6 +532,9 @@ const EXCLUDED = {
   // Emu on the Chatham Islands: a feral flock from a failed farm, and as the
   // first card it points everyone at Australia.
   11507: [20504],
+  // Atlantic mackerel at Forillon: every open photo is a caught or dead
+  // fish, in a hand or on a counter (2026-11-29).
+  112652: [118678],
 };
 /**
  * Native or introduced set by hand where iNaturalist's flags are wrong, by
