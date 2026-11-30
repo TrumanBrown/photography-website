@@ -682,42 +682,6 @@
       "region": "Arizona, United States"
     },
     {
-      "id": 112652,
-      "month": 7,
-      "label": "Forillon National Park",
-      "region": "Québec, Canada"
-    },
-    {
-      "id": 211769,
-      "month": 4,
-      "label": "Lake Titicaca",
-      "region": "Peru and Bolivia"
-    },
-    {
-      "id": 69313,
-      "month": 9,
-      "label": "Guadalupe Mountains",
-      "region": "Texas, United States"
-    },
-    {
-      "id": 159967,
-      "month": 7,
-      "label": "Vitosha Nature Park",
-      "region": "Bulgaria"
-    },
-    {
-      "id": 53632,
-      "month": 7,
-      "label": "Great Sand Dunes",
-      "region": "Colorado, United States"
-    },
-    {
-      "id": 52163,
-      "month": 6,
-      "label": "Riding Mountain",
-      "region": "Manitoba, Canada"
-    },
-    {
       "id": 53613,
       "month": 8,
       "label": "Chiricahua Mountains",
@@ -740,6 +704,36 @@
       "month": 6,
       "label": "Shennongjia",
       "region": "Hubei, China"
+    },
+    {
+      "id": 211769,
+      "month": 4,
+      "label": "Lake Titicaca",
+      "region": "Peru and Bolivia"
+    },
+    {
+      "id": 112652,
+      "month": 7,
+      "label": "Forillon National Park",
+      "region": "Québec, Canada"
+    },
+    {
+      "id": 69313,
+      "month": 9,
+      "label": "Guadalupe Mountains",
+      "region": "Texas, United States"
+    },
+    {
+      "id": 159967,
+      "month": 7,
+      "label": "Vitosha Nature Park",
+      "region": "Bulgaria"
+    },
+    {
+      "id": 53632,
+      "month": 7,
+      "label": "Great Sand Dunes",
+      "region": "Colorado, United States"
     }
   ],
   "extra": [

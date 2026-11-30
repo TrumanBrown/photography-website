@@ -774,7 +774,9 @@ async function survey(entry) {
 
 function measure(surveyed) {
   const near = RINGS.indexOf(NEAR_KM);
-  const candidates = surveyed.candidates.map((c) => {
+  // Surveys cached before DOMESTIC existed still hold livestock.
+  const live = surveyed.candidates.filter((c) => !DOMESTIC.has(c.id));
+  const candidates = live.map((c) => {
     const total = surveyed.world[c.id] || 0;
     const shares = surveyed.counts.map((ring) =>
       total ? Math.min(1, (ring[c.id] || 0) / total) : 0,

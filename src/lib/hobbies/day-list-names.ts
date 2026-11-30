@@ -63,7 +63,7 @@ const PLACE_WORDS = new Set(
     // Europe.
     "Aegean Andalusian Balearic Corsican Cretan Cyprus Cypriot Dalmatian Danube Iberian " +
     "Icelandic Italian Lapland Madeira Manx Mytilene Pyrenean Roman Sardinian Scottish " +
-    "Sicilian Spanish Swedish Swiss Tenerife Canarian Gargano Guadarrama Norway Montpellier Mosor " +
+    "Sicilian Spanish Swedish Swiss Tenerife Canarian Gargano Guadarrama Norway Montpellier Mosor Hungarian " +
     // Africa and the Indian Ocean.
     "Abyssinian Angolan Barbary Cape Congo Damara Egyptian Ethiopian Gaboon Kalahari Karoo " +
     "Karasburg Kenyan Maasai Madagascar Malagasy Mascarene Mozambique Mwanza Namaqua Namib " +

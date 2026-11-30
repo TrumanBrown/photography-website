@@ -2135,6 +2135,10 @@
       "fact": "Herds decide where to eat or drink by 'voting', with females standing up before dusk to point in a particular direction.",
       "wiki": "https://en.wikipedia.org/wiki/African_buffalo"
     },
+    "42429": {
+      "name": "Pronghorn",
+      "fact": "Though called the American antelope, it isn't one, and it's the only surviving member of its family."
+    },
     "42475": {
       "name": "Tailless Tenrec",
       "fact": "The first tropical mammal observed to hibernate, it can go up to nine months at a time without waking.",
@@ -4197,6 +4201,11 @@
       "name": "Alaskan Fritillary",
       "fact": "Also called the mountain fritillary, it's found in North America and northern European Russia, and its caterpillars eat false bistort and alpine smartweed."
     },
+    "218118": {
+      "name": "Giant Sand Treader Camel Cricket",
+      "fact": "",
+      "why": "Its Wikipedia article is one line, giving only its family and that it lives in North America."
+    },
     "219779": {
       "name": "Anicia Checkerspot",
       "fact": "Plant chemicals eaten as a caterpillar stay in its body, and its red, yellow and black bands warn predators that it tastes bad."
@@ -4212,6 +4221,10 @@
     "221602": {
       "name": "July Highflyer Moth",
       "fact": "The July highflyer lives in the Holarctic, the northern regions of both the Old World and the New World."
+    },
+    "225749": {
+      "name": "Colorado Chipmunk",
+      "fact": "Like every chipmunk, and unlike ground squirrels, it has a stripe running across its face under the eye."
     },
     "225757": {
       "name": "Uinta Chipmunk",
