@@ -5809,10 +5809,10 @@
       "lon": -116.2281,
       "sea": false,
       "month": 8,
-      "ft": 5680,
+      "ft": 5790,
       "tile": 1766,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Lake Louise",
         "src": "https://www.wikidata.org/wiki/Q1367398"
       },
@@ -5910,10 +5910,10 @@
       "lon": 139.69167,
       "sea": false,
       "month": 7,
-      "ft": 20,
+      "ft": 120,
       "tile": 38,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Tokyo",
         "src": "https://www.wikidata.org/wiki/Q1490"
       },
@@ -6514,10 +6514,10 @@
       "lon": -110.92639,
       "sea": false,
       "month": 3,
-      "ft": 2389,
+      "ft": 2490,
       "tile": 759,
       "pub": {
-        "unit": "ft",
+        "unit": "ground",
         "name": "Tucson",
         "src": "https://en.wikipedia.org/wiki/Tucson%2C_Arizona"
       },
@@ -6564,10 +6564,10 @@
       "lon": -101.25667,
       "sea": false,
       "month": 10,
-      "ft": 6710,
+      "ft": 6610,
       "tile": 2014,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Guanajuato",
         "src": "https://www.wikidata.org/wiki/Q61306"
       },
@@ -6823,10 +6823,10 @@
       "lon": 3.87723,
       "sea": false,
       "month": 5,
-      "ft": 50,
+      "ft": 180,
       "tile": 56,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Montpellier",
         "src": "https://www.wikidata.org/wiki/Q6441"
       },
@@ -7480,10 +7480,10 @@
       "lon": 7.68444,
       "sea": false,
       "month": 7,
-      "ft": 8700,
+      "ft": 8540,
       "tile": 2604,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Punta Marguareis",
         "src": "https://www.wikidata.org/wiki/Q1767616"
       },
@@ -7684,10 +7684,10 @@
       "lon": -77.28333,
       "sea": false,
       "month": 12,
-      "ft": 13290,
+      "ft": 13190,
       "tile": 4020,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Conococha Lake",
         "src": "https://www.wikidata.org/wiki/Q1800526"
       },
@@ -8192,10 +8192,10 @@
       "lon": -103.45917,
       "sea": false,
       "month": 7,
-      "ft": 5725,
+      "ft": 5600,
       "tile": 1707,
       "pub": {
-        "unit": "ft",
+        "unit": "ground",
         "name": "Mount Rushmore",
         "src": "https://en.wikipedia.org/wiki/Mount_Rushmore"
       },
@@ -8498,10 +8498,10 @@
       "lon": -104.84389,
       "sea": false,
       "month": 5,
-      "ft": 5830,
+      "ft": 5690,
       "tile": 1735,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Centennial",
         "src": "https://www.wikidata.org/wiki/Q387322"
       },
@@ -8798,10 +8798,10 @@
       "lon": -111.88,
       "sea": false,
       "month": 8,
-      "ft": 4380,
+      "ft": 4270,
       "tile": 1302,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Centerville",
         "src": "https://www.wikidata.org/wiki/Q483235"
       },
@@ -9598,10 +9598,10 @@
       "lon": -112.84472,
       "sea": false,
       "month": 7,
-      "ft": 9800,
+      "ft": 9650,
       "tile": 2942,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Brian Head",
         "src": "https://www.wikidata.org/wiki/Q483153"
       },
@@ -9861,10 +9861,10 @@
       "lon": 9.33333,
       "sea": false,
       "month": 7,
-      "ft": 2070,
+      "ft": 2190,
       "tile": 668,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Romagnese",
         "src": "https://www.wikidata.org/wiki/Q40965"
       },
@@ -10274,10 +10274,10 @@
       "lon": -5.36924,
       "sea": false,
       "month": 5,
-      "ft": 2660,
+      "ft": 2810,
       "tile": 857,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Grazalema",
         "src": "https://www.wikidata.org/wiki/Q832949"
       },
@@ -10892,10 +10892,10 @@
       "lon": -98.73148,
       "sea": false,
       "month": 4,
-      "ft": 1530,
+      "ft": 1410,
       "tile": 429,
       "pub": {
-        "unit": "m",
+        "unit": "ground",
         "name": "Boerne",
         "src": "https://www.wikidata.org/wiki/Q890296"
       },
@@ -10942,10 +10942,10 @@
       "lon": -156.67472,
       "sea": true,
       "month": 12,
-      "ft": 3,
+      "ft": 120,
       "tile": 37,
       "pub": {
-        "unit": "ft",
+        "unit": "ground",
         "name": "Lahaina",
         "src": "https://en.wikipedia.org/wiki/Lahaina%2C_Hawaii"
       },
@@ -11135,10 +11135,10 @@
       "lon": -116.58222,
       "sea": false,
       "month": 4,
-      "ft": 2582,
+      "ft": 2690,
       "tile": 820,
       "pub": {
-        "unit": "ft",
+        "unit": "ground",
         "name": "Morongo Valley",
         "src": "https://en.wikipedia.org/wiki/Morongo_Valley%2C_California"
       },

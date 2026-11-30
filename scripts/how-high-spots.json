@@ -203,7 +203,8 @@
       "peak": "Q6924433",
       "state": "Alberta",
       "sea": false,
-      "launch": true
+      "launch": true,
+      "answer": "ground"
     },
     {
       "id": "monterey",
@@ -227,7 +228,8 @@
       "lon": 139.69167,
       "place": "Q1490",
       "peak": "Q11557455",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "flagstaff",
@@ -369,7 +371,8 @@
       "lon": -110.92639,
       "place": "Q18575",
       "peak": "Q7784201",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "guanajuato",
@@ -380,7 +383,8 @@
       "lon": -101.25667,
       "place": "Q61306",
       "peak": "Q99075402",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "graz",
@@ -440,7 +444,8 @@
       "lon": 3.87723,
       "place": "Q6441",
       "peak": "Q1307926",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "stelvio-pass",
@@ -596,7 +601,8 @@
       "lon": 7.68444,
       "place": "Q1767616",
       "peak": "Q1611921",
-      "kind": "summit"
+      "kind": "summit",
+      "answer": "ground"
     },
     {
       "id": "charlotte",
@@ -644,7 +650,8 @@
       "lon": -77.28333,
       "place": "Q1800526",
       "peak": "Q25053035",
-      "kind": "lake"
+      "kind": "lake",
+      "answer": "ground"
     },
     {
       "id": "providence",
@@ -764,7 +771,8 @@
       "lon": -103.45917,
       "place": "Q83497",
       "peak": "Q4876503",
-      "kind": "summit"
+      "kind": "summit",
+      "answer": "ground"
     },
     {
       "id": "san-salvador",
@@ -836,7 +844,8 @@
       "lon": -104.84389,
       "place": "Q387322",
       "peak": "Q4894686",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "plymouth",
@@ -908,7 +917,8 @@
       "lon": -111.88,
       "place": "Q483235",
       "peak": "Q8525796",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "nanaimo",
@@ -1100,7 +1110,8 @@
       "lon": -112.84472,
       "place": "Q483153",
       "peak": "Q4964000",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "markham",
@@ -1160,7 +1171,8 @@
       "lon": 9.33333,
       "place": "Q40965",
       "peak": "Q1106893",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "fox-park",
@@ -1256,7 +1268,8 @@
       "lon": -5.36924,
       "place": "Q832949",
       "peak": "Q5646224",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "scottsdale",
@@ -1412,7 +1425,8 @@
       "lon": -98.73148,
       "place": "Q890296",
       "peak": "Q31696740",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "lahaina",
@@ -1424,7 +1438,8 @@
       "lon": -156.67472,
       "place": "Q1012971",
       "peak": "Q2225973",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     },
     {
       "id": "mill-creek",
@@ -1472,7 +1487,8 @@
       "lon": -116.58222,
       "place": "Q609184",
       "peak": "Q3364408",
-      "kind": "town"
+      "kind": "town",
+      "answer": "ground"
     }
   ],
   "more": [

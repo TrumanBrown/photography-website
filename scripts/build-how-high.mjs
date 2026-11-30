@@ -625,6 +625,18 @@ async function published(spot, tile) {
   const w = await wikidata(spot.place);
   const f = await figure(w, spot.published);
   if (!f) throw new Error(`${spot.place} has no published height`);
+  // A daily spot whose published height is more than 100 ft from the ground
+  // at its pin answers with the ground there instead, to the nearest 10 ft
+  // (the second audit; the launch days had already been played).
+  if (spot.answer === "ground")
+    return {
+      ft: round10(tile * FT_PER_M),
+      m: Math.round(tile),
+      unit: "ground",
+      src: f.src,
+      name: spot.published?.name ?? w.name,
+      wiki: w.wiki,
+    };
   // A coastal city "published" at 0 is usually a placeholder.
   if (f.m === 0 && tile > 15)
     throw new Error(`published at 0 but the tiles say ${Math.round(tile)} m`);

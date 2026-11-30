@@ -175,8 +175,12 @@ export interface Round {
   ft: number;
   /** The terrain tiles' height at the spot, metres. */
   tile: number;
-  /** Where the published figure comes from, and whether it's published in feet. */
-  pub: { unit: "ft" | "m"; name: string; src: string };
+  /**
+   * Where the published figure comes from, and whether it's published in feet
+   * or metres. "ground": the published figure is more than 100 ft from the
+   * ground at the pin, so the answer is the ground there.
+   */
+  pub: { unit: "ft" | "m" | "ground"; name: string; src: string };
   /** The highest land on the line, named, or null where no named summit stands there. */
   peak: {
     name: string;
@@ -1987,9 +1991,11 @@ export function initHowHigh(root: HTMLElement): void {
       `<a href="${esc(src)}" target="_blank" rel="noopener">${sourceName(src)}</a>`;
     const tiles = feetText(Math.round(metresToFeet(round.tile) / 10) * 10);
     const pub =
-      round.pub.unit === "ft"
-        ? ` ${esc(round.pub.name)} is published at ${feetText(round.ft)} (${link(round.pub.src)}), and the tiles put the spot at ${tiles}.`
-        : ` ${esc(round.pub.name)}'s height is published in metres (${link(round.pub.src)}), ${feetText(round.ft)} to the nearest 10 ft, and the tiles put the spot at ${tiles}.`;
+      round.pub.unit === "ground"
+        ? ` ${esc(round.pub.name)}'s published height (${link(round.pub.src)}) is more than 100 ft from the ground at the pin, so the answer is the ground there by the tiles, ${feetText(round.ft)} to the nearest 10 ft.`
+        : round.pub.unit === "ft"
+          ? ` ${esc(round.pub.name)} is published at ${feetText(round.ft)} (${link(round.pub.src)}), and the tiles put the spot at ${tiles}.`
+          : ` ${esc(round.pub.name)}'s height is published in metres (${link(round.pub.src)}), ${feetText(round.ft)} to the nearest 10 ft, and the tiles put the spot at ${tiles}.`;
     const peak = !round.peak
       ? ""
       : round.peak.unit === "ft"

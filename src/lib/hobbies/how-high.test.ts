@@ -129,13 +129,20 @@ describe("How high's sets", () => {
       // Within 50 m, plus the rounding to feet.
       expect(Math.abs(r.ft / FT - r.tile), r.id).toBeLessThanOrEqual(52);
       // A figure converted from metres reads to the nearest 10 ft.
-      if (r.pub.unit === "m") expect(Math.abs(r.ft % 10), r.id).toBe(0);
+      if (r.pub.unit !== "ft") expect(Math.abs(r.ft % 10), r.id).toBe(0);
       expect(r.pub.src, r.id).toMatch(/^https:\/\//);
     }
     // More spots: within 100 ft, so a guess that matches the land under the
     // pin scores in full (the second audit's Brookmont sat 160 ft under it).
     for (const r of MORE.rounds)
       expect(Math.abs(r.ft - r.tile * FT), r.id).toBeLessThanOrEqual(100);
+    // Daily spots from 2026-11-30 on answer within 100 ft of the ground at
+    // the pin, with the ground's height where the published one isn't.
+    for (const r of DAILY.rounds.slice(2)) {
+      expect(Math.abs(r.ft - r.tile * FT), r.id).toBeLessThanOrEqual(100);
+      if (r.pub.unit === "ground")
+        expect(r.ft, r.id).toBe(Math.round((r.tile * FT) / 10) * 10);
+    }
   });
 
   it("deal six animals a round, widest band first", () => {
