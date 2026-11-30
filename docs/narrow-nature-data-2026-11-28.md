@@ -112,3 +112,42 @@ which is where the rest of the 400 would come from.
 The audit file is [narrow-nature-audit-2026-11-28.md](narrow-nature-audit-2026-11-28.md): all ten
 new rounds, each species linked to its records there that month, its taxon, its photo and its
 fact's article.
+
+## Update, 2026-11-29 evening: lists 86 to 113
+
+Twenty-eight more daily lists went on the end, so the rotation now runs to February 11, 2027
+before it comes back to list 1. Lists 1 to 85 are byte for byte as they were. The next lists have
+to be added before February 11 (lesson 16).
+
+| Set        | Built before | Built now | Queued, not built |
+| ---------- | ------------ | --------- | ----------------- |
+| Daily      | 85           | 113       | 10                |
+| More lists | 68           | 68        | 228               |
+
+- Places: 33 new daily places and 73 new More places were queued, each resolved through
+  iNaturalist's place search, read by name against what it found, and checked by box against
+  every Narrow nature place and every place and home in Out of place's two files.
+- Taken out of the daily queue: Midway Atoll, Orkney, Lahemaa, the Faroe Islands and the
+  Curonian Spit (their last clue still reached 646 to 1,600 km), and Fire Island (shells on a
+  ruler and in a hand). Lake Titicaca drew the llama and the alpaca, so the builder now leaves
+  out livestock (`DOMESTIC`) and Titicaca waits near the end of the queue.
+- Photos: every new clue photo was looked at on sheets at page size and on strips of its top and
+  bottom edges after OCR, and every replacement too. Thirty-six went into
+  day-list-photos.json (names, copyright lines, logos, hands, a bowl, photo tanks, pinned
+  specimens, a studio shot). Fei's stout newt and the Ouachita studfish got wild photos picked
+  by hand from the local open data.
+- Facts: every new daily species has a fact written from its Wikipedia article and checked
+  against it, or an empty one that says why. Two new "Found nowhere else" labels, the Kosrae
+  flying fox and the Socorro mockingbird, after their articles.
+- The audit sample is [narrow-nature-audit-2026-11-29.md](narrow-nature-audit-2026-11-29.md).
+
+### What's left
+
+1. Forillon, Lake Titicaca, the Guadalupe Mountains, Vitosha, Great Sand Dunes and Riding
+   Mountain are built in the work copy (`~/.cache/puzzles/narrow-nature/work/g3/mirror`) and
+   need their photo and fact checks before they go on the end.
+2. Chiricahua and Dorrigo aren't built. The Chatham Islands (its porina has only pinned
+   specimens) and Shennongjia (its crab is only photographed in a bowl) need a photo picked by
+   hand.
+3. More lists: none were built this session. Langkawi, Assateague and Mapungubwe will be
+   turned down by the builder's spacing check against Penang, Cape May and Kruger.
