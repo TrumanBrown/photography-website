@@ -32,7 +32,8 @@
  *  - Photos are openly licensed only, and the licence and photographer travel
  *    with the photo so the UI can credit them. CC BY and CC BY-NC both require
  *    attribution. Photos in day-list-photos.json are never used: mostly ones
- *    with a name or a caption written on them.
+ *    with a name or a caption written on them. Nor are photos from
+ *    observations marked captive (checkCaptive).
  *  - Clue ordering uses each species' reach: the distance from the place
  *    that holds half of its research-grade records worldwide (see reachOf).
  *    Worldwide record counts used to order them, but a count measures how
@@ -53,7 +54,8 @@
  *   npm run build:day-list -- --facts [--extra] refresh the facts and their
  *                                               links only, same species
  *   npm run build:day-list -- --photos [--extra] swap any photo listed in
- *                                               day-list-photos.json, same species
+ *                                               day-list-photos.json or from
+ *                                               a captive animal, same species
  *   npm run build:day-list -- --endemics [--extra] label endemic only what
  *                                               day-list-endemics.json lists,
  *                                               no network
@@ -360,18 +362,26 @@ function wikiUrl(raw) {
   return base + title;
 }
 
-function usablePhoto(taxon) {
-  // Prefer the taxon's default photo, but fall back through its other photos:
-  // the best-known species often have an all-rights-reserved lead image, and
-  // dropping the clue over that would gut the puzzle set.
-  const candidates = [
-    taxon.default_photo,
-    ...(taxon.taxon_photos || []).map((tp) => tp.photo),
+/**
+ * The photos a taxon offers, its default first: the best-known species often
+ * have an all-rights-reserved lead image, and dropping the clue over that
+ * would gut the puzzle set.
+ */
+function photosOf(taxon) {
+  return [
+    taxon?.default_photo,
+    ...(taxon?.taxon_photos || []).map((tp) => tp.photo),
   ].filter(Boolean);
+}
+
+async function usablePhoto(taxon) {
+  const candidates = photosOf(taxon);
+  await checkCaptive(candidates.map((photo) => photo.id));
 
   for (const photo of candidates) {
     if (!photo.url) continue;
     if (SKIPPED[String(photo.id)]) continue;
+    if (CAPTIVE[String(photo.id)]) continue;
     const licence = OPEN_LICENCES.get(
       String(photo.license_code || "").toLowerCase(),
     );
@@ -540,6 +550,80 @@ function localRings(centre, ids) {
     throw new Error(`local ring counts failed: ${run.stderr.slice(-300)}`);
   }
   return JSON.parse(run.stdout);
+}
+
+/**
+ * Photos from observations marked captive, by photo id. A zoo or rescue
+ * centre's animal says nothing about the place: the sun bear on Kaeng
+ * Krachan's list was a captive bear at a bear centre in Borneo (2026-11-29).
+ * The open data maps each photo to its observation (it has no captive flag
+ * itself), and one observations call per hundred asks iNaturalist which are
+ * marked captive. Answers are kept on disk for good. Without the local copy
+ * the check is skipped with a warning, and the photos rely on the look by eye.
+ */
+const OPEN_DATA =
+  INAT_OPEN ||
+  (existsSync(join(homedir(), ".cache/puzzles/inat-open/inat.duckdb"))
+    ? join(homedir(), ".cache/puzzles/inat-open")
+    : "");
+const CAPTIVE_FILE = join(CACHE_DIR, "captive-photos.json");
+const CAPTIVE = existsSync(CAPTIVE_FILE)
+  ? JSON.parse(readFileSync(CAPTIVE_FILE, "utf8"))
+  : {};
+/** Photos the open data doesn't hold, asked about once a run. */
+const UNMAPPED = new Set();
+async function checkCaptive(ids) {
+  const want = [...new Set(ids.map(String))].filter(
+    (id) => /^\d+$/.test(id) && !(id in CAPTIVE) && !UNMAPPED.has(id),
+  );
+  if (!want.length) return;
+  if (!OPEN_DATA) {
+    if (!UNMAPPED.has("warned")) {
+      console.warn(
+        "No local open data, so photos aren't checked for captive animals.",
+      );
+    }
+    UNMAPPED.add("warned");
+    return;
+  }
+  const run = spawnSync(
+    "flock",
+    [
+      join(OPEN_DATA, ".lock"),
+      "python3",
+      join(root, "scripts/day-list-photo-obs.py"),
+      join(OPEN_DATA, "inat.duckdb"),
+      want.join(","),
+    ],
+    {
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+      env: {
+        ...process.env,
+        PYTHONPATH: join(homedir(), ".cache/puzzles/pylib"),
+      },
+    },
+  );
+  if (run.status !== 0) {
+    throw new Error(`photo lookup failed: ${run.stderr.slice(-300)}`);
+  }
+  const obs = JSON.parse(run.stdout);
+  const uuids = [...new Set(Object.values(obs))];
+  const captive = new Set();
+  for (let i = 0; i < uuids.length; i += 100) {
+    const data = await api("observations", {
+      uuid: uuids.slice(i, i + 100).join(","),
+      captive: "true",
+      per_page: 200,
+    });
+    for (const o of data.results || []) captive.add(o.uuid);
+  }
+  for (const id of want) {
+    if (obs[id]) CAPTIVE[id] = captive.has(obs[id]);
+    else UNMAPPED.add(id);
+  }
+  mkdirSync(CACHE_DIR, { recursive: true });
+  writeFileSync(CAPTIVE_FILE, `${JSON.stringify(CAPTIVE)}\n`);
 }
 
 /** Research-grade counts for these taxa, by id, with any extra filter. */
@@ -810,7 +894,7 @@ async function enrich(clue) {
   const taxon = await taxonOf(clue.id);
   if (!taxon) return null;
 
-  const photo = usablePhoto(taxon);
+  const photo = await usablePhoto(taxon);
   if (!photo) return null;
 
   return {
@@ -875,6 +959,9 @@ async function buildClues(list) {
   );
   try {
     await prefetchTaxa(likely.map((s) => s.id));
+    await checkCaptive(
+      likely.flatMap((s) => photosOf(TAXA.get(s.id)).map((p) => p.id)),
+    );
   } catch {
     /* each one is fetched on its own as it's tried */
   }
@@ -1006,7 +1093,8 @@ if (FACTS) {
 
 /**
  * --photos: keep every round's species, and give any clue whose photo is in
- * day-list-photos.json the next usable one, with its credit. Safe to run on
+ * day-list-photos.json, or from an observation marked captive, the next
+ * usable one, with its credit. Safe to run on
  * the live set any time, like --retag: the species and their order stay.
  */
 if (PHOTOS) {
@@ -1014,13 +1102,22 @@ if (PHOTOS) {
   let changed = 0;
   const stuck = [];
   const picked = new Map();
+  const clues = set.rounds.flatMap((round) => round.clues);
+  await checkCaptive(clues.map((clue) => photoId(clue.photo)));
+  const turnedAway = (clue) =>
+    SKIPPED[photoId(clue.photo)] || CAPTIVE[photoId(clue.photo)];
+  const swaps = [...new Set(clues.filter(turnedAway).map((clue) => clue.id))];
+  await prefetchTaxa(swaps);
+  await checkCaptive(
+    swaps.flatMap((id) => photosOf(TAXA.get(id)).map((p) => p.id)),
+  );
   for (const round of set.rounds) {
     for (const clue of round.clues) {
-      if (!SKIPPED[photoId(clue.photo)]) continue;
+      if (!turnedAway(clue)) continue;
       let photo = picked.get(clue.id);
       if (photo === undefined) {
         const taxon = await taxonOf(clue.id);
-        photo = taxon ? usablePhoto(taxon) : null;
+        photo = taxon ? await usablePhoto(taxon) : null;
         picked.set(clue.id, photo);
       }
       if (!photo) {

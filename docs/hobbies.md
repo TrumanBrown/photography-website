@@ -1787,6 +1787,18 @@ The puzzle is aimed at people who know the species, so the builder is strict abo
   usable photo, keeping the species. A test fails if a list uses one. Checking takes eyes:
   OCR (Tesseract) on the top and bottom fifths of each photo found the clear watermarks and seven
   that looking had missed, but no script signatures.
+- **No captive animals.** The builder also skips any photo whose iNaturalist observation is marked
+  captive, and `--photos` swaps one a list still uses: Kaeng Krachan's sun bear was a bear at a
+  rescue centre in Borneo (2026-11-29). iNaturalist's API can't say which observation a photo
+  belongs to, so the builder looks that up in the local copy of iNaturalist's open data
+  (`scripts/day-list-photo-obs.py`, about 8 seconds for any number of photos), asks iNaturalist
+  which of those observations are captive, a hundred at a time, and keeps the answers in
+  `.cache/day-list/captive-photos.json`. Without the local copy it warns and skips the check.
+  A zoo photo the open data can't place, or from an observation nobody marked captive, still
+  needs the look by eye: the sun bear's next taxon photo was a zoo bear in front of a concrete
+  wall. When a species has no clean photo left, a research-grade one picked by hand from
+  its observations goes straight into the list (the sun bear and Ría Lagartos's Melongena), and
+  `--photos` leaves it alone.
 - **Clue order uses reach, not record counts.** A species' reach is the distance from the place
   that holds half of its research-grade records worldwide. The builder counts every candidate's
   records inside 17 rings around the place, 25 to 6,400 km and about √2 apart, with one
@@ -1825,7 +1837,7 @@ npm run build:day-list -- --append --extra            # new More lists places
 npm run build:day-list -- --append --extra --batch 20 # the next 20 new places, then write
 npm run build:day-list -- --retag [--extra]           # refresh the labels only, same species
 npm run build:day-list -- --facts [--extra]           # refresh the facts and links only, same species
-npm run build:day-list -- --photos [--extra]          # swap photos listed in day-list-photos.json
+npm run build:day-list -- --photos [--extra]          # swap photos listed in day-list-photos.json or captive
 ```
 
 The places are in [scripts/day-list-places.json](../scripts/day-list-places.json): `daily` in
