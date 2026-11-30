@@ -892,7 +892,14 @@ sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
   (`narrowNatureTaken` and `touching` in `out-of-place-inat.mjs`): a place counts as Narrow
   nature's when it has the same id, its box shares any ground with one's box, or its middle sits
   inside one. Ids alone let five through on 2026-11-29, Out of place's Kaeng Krachan, Tobago,
-  the Harz, Lanín and Rottnest Island under other iNaturalist ids. Clumsy iNaturalist
+  the Harz, Lanín and Rottnest Island under other iNaturalist ids. From More set 106 on, More
+  sets also keep clear of Narrow nature's More lists places, built and queued, as places and as
+  homes (`narrowNatureAll`, `MORE_TAKEN`), so an extra here never shows a Narrow nature place at
+  all. Sets 1 to 105 were dealt before that rule and many of their places or homes touch one; the
+  build lists them and `--repair --more-lists` would deal them again. `NN_REF=agents/<branch>`
+  reads Narrow nature's places from the branch it's being built on, so a build keeps clear of
+  places before they reach main. Every place the plan uses stays in the list whatever the caps
+  say. Clumsy iNaturalist
   names get the name people know (`LABELS`: "RB ESP 15. Reserva de la Biosfera Cabo de Gata -
   Níjar..." shows as Cabo de Gata), and four places that matched a name but weren't the place
   (a lodge, a hotel, a zoo, a sea slug census) are left out.
@@ -971,6 +978,19 @@ re-homed and 39 dealt again once places were compared by their boxes). It stops 
 touch the first fourteen days. New places go in `scripts/out-of-place-candidates.mjs`, then `node
 scripts/resolve-out-of-place-places.mjs`. Then run `npx vitest run
 src/lib/hobbies/out-of-place.test.ts`.
+
+The 2026-11-29 growth ran like this, in batches, committing each:
+`NN_REF=agents/grow-nn-more INAT_GAP_MS=2000 INAT_MAX_429=3 npm run build:out-of-place -- --local
+--new-photos --more=N --draft` deals ahead with unchecked photos, `--photos` lists them, they're
+looked at on sheets of 12 near full size and OCR'd on their top and bottom fifths, the verdicts go
+in `out-of-place-photos.json`, and then the plan is put back and dealt again without
+`--new-photos`, so every set it keeps deals only checked photos. `--local` screens each place's
+150 likeliest stowaways in the local copy of iNaturalist's open data
+(`~/.cache/puzzles/inat-open`, `scripts/out-of-place-local.py`, one DuckDB run for all places
+under the shared lock with 2 GB) instead of one API search a place, and then asks the API once
+for each stowaway dealt there (`observations/quality_grades` in its circle), because the local
+copy holds only records with an open photo. `INAT_MAX_429=3` stops a run after three 429s in a
+row instead of waiting them out.
 
 ### How high
 
