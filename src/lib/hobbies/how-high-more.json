@@ -8149,13 +8149,7 @@
         "name": "Turtle Lake",
         "src": "https://www.wikidata.org/wiki/Q1474801"
       },
-      "peak": {
-        "name": "Didgori",
-        "ft": 5400,
-        "m": 1647,
-        "unit": "m",
-        "src": "https://www.wikidata.org/wiki/Q602609"
-      },
+      "peak": null,
       "land": {
         "from": "west",
         "to": "east",
@@ -8200,13 +8194,7 @@
         "name": "Chubbuck",
         "src": "https://en.wikipedia.org/wiki/Chubbuck%2C_Idaho"
       },
-      "peak": {
-        "name": "Stevens Peak",
-        "ft": 5335,
-        "m": 1626,
-        "unit": "ft",
-        "src": "https://www.wikidata.org/wiki/Q49078103"
-      },
+      "peak": null,
       "land": {
         "from": "southwest",
         "to": "northeast",
@@ -9058,13 +9046,7 @@
         "name": "Drexel Heights",
         "src": "https://en.wikipedia.org/wiki/Drexel_Heights%2C_Arizona"
       },
-      "peak": {
-        "name": "Sentinel Peak",
-        "ft": 2901,
-        "m": 884,
-        "unit": "ft",
-        "src": "https://www.wikidata.org/wiki/Q7451333"
-      },
+      "peak": null,
       "land": {
         "from": "southwest",
         "to": "northeast",
@@ -10649,13 +10631,7 @@
         "name": "Village of Oak Creek",
         "src": "https://en.wikipedia.org/wiki/Village_of_Oak_Creek%2C_Arizona"
       },
-      "peak": {
-        "name": "House Mountain",
-        "ft": 5131,
-        "m": 1564,
-        "unit": "ft",
-        "src": "https://www.wikidata.org/wiki/Q5913701"
-      },
+      "peak": null,
       "land": {
         "from": "west",
         "to": "east",
@@ -11054,13 +11030,7 @@
         "name": "Atarfe",
         "src": "https://www.wikidata.org/wiki/Q550974"
       },
-      "peak": {
-        "name": "Trevenque",
-        "ft": 6820,
-        "m": 2079,
-        "unit": "m",
-        "src": "https://www.wikidata.org/wiki/Q2452034"
-      },
+      "peak": null,
       "land": {
         "from": "northwest",
         "to": "southeast",
@@ -12546,13 +12516,7 @@
         "name": "Castle Pines",
         "src": "https://www.wikidata.org/wiki/Q2068090"
       },
-      "peak": {
-        "name": "Green Mountain",
-        "ft": 10427,
-        "m": 3178,
-        "unit": "ft",
-        "src": "https://www.wikidata.org/wiki/Q14684539"
-      },
+      "peak": null,
       "land": {
         "from": "southwest",
         "to": "northeast",
@@ -12742,13 +12706,7 @@
         "name": "Carmel-by-the-Sea",
         "src": "https://en.wikipedia.org/wiki/Carmel-by-the-Sea%2C_California"
       },
-      "peak": {
-        "name": "Huckleberry Hill",
-        "ft": 820,
-        "m": 251,
-        "unit": "m",
-        "src": "https://www.wikidata.org/wiki/Q49037770"
-      },
+      "peak": null,
       "land": {
         "from": "south",
         "to": "north",

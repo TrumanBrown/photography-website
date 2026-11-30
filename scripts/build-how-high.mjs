@@ -643,7 +643,66 @@ async function profile(spot, peak) {
     heights: hs,
     at: Math.round(((eastward ? away : -away) / half) * 1000) / 1000,
     peakTile: Math.round(ph),
+    pts,
   };
+}
+
+/** How near the drawn top a named summit has to be to name it, in km. */
+const TOP_KM = 2;
+/** How far under the line's top the labelled high point may be, in m (100 ft). */
+const TOP_SLACK = 30;
+
+/**
+ * The high point the answer labels: the highest land drawn on the line.
+ * The line still runs towards the spot's listed high point, so a round
+ * keeps its look, but where the land rises higher somewhere else on it
+ * (the North Rim beyond Alsap Butte, from Grand Canyon Village), the label
+ * moves to that top and names the nearest named summit within 2 km of it
+ * whose published height the drawing agrees with, or there's no label.
+ * A spot that's the top of its own line (Pikes Peak) keeps its listed one.
+ */
+async function highPoint(spot, prof, peakW, peakF) {
+  const H = prof.heights;
+  const N = H.length;
+  const near = (i) =>
+    Math.max(...H.slice(Math.max(0, i - 3), Math.min(N, i + 4)));
+  const top = Math.max(...H);
+  const listedOk = (m) => m >= top - TOP_SLACK;
+  const listed = {
+    qid: spot.peak,
+    w: peakW,
+    f: peakF,
+    at: prof.at,
+    tile: prof.peakTile,
+  };
+  const atListed = Math.round(((prof.at + 1) / 2) * (N - 1));
+  // The listed one stands if it's as high as anything drawn: its own
+  // published height or the land drawn under its label.
+  if (
+    listedOk(Math.max(peakF.m, near(atListed))) ||
+    listedOk(near(Math.round((N - 1) / 2)))
+  )
+    return listed;
+  const iTop = H.indexOf(top);
+  const pt = prof.pts[iTop];
+  const named = (await summitsNear(pt.lat, pt.lon, TOP_KM))
+    .filter((c) => !/^Q\d+$|^Peak \d+$/.test(c.name))
+    .sort((a, b) => a.km - b.km);
+  for (const c of named) {
+    const w = await wikidata(c.qid);
+    const f = w.lat == null ? null : await figure(w);
+    if (!f || Math.abs(f.m - top) > 150) continue;
+    const [tile] = await heights([w], 14);
+    if (Math.abs(tile - f.m) > 120) continue;
+    return {
+      qid: c.qid,
+      w,
+      f,
+      at: Math.round(((2 * iTop) / (N - 1) - 1) * 1000) / 1000,
+      tile: Math.round(tile),
+    };
+  }
+  return null;
 }
 
 /* -------------------------------------------------------------- choose */
@@ -985,6 +1044,7 @@ async function buildRound(spot, built) {
       `the six's records sit at ${fmt(local.p10)} to ${fmt(local.p90)} m, the spot at ${pub.m} m`,
     );
   const prof = await profile(spot, peakW);
+  const hp = await highPoint(spot, prof, peakW, peakF);
   return {
     round: {
       id: spot.id,
@@ -997,18 +1057,20 @@ async function buildRound(spot, built) {
       ft: pub.ft,
       tile,
       pub: { unit: pub.unit, name: pub.name, src: pub.src },
-      peak: {
-        name: plain(spot.peakName ?? peakW.name),
-        ft: peakF.ft,
-        m: peakF.m,
-        unit: peakF.unit,
-        src: peakF.src,
+      peak: hp && {
+        name: plain(
+          hp.w === peakW ? (spot.peakName ?? peakW.name) : hp.w.name,
+        ).replace(/\s*\([^)]*\)$/, ""),
+        ft: hp.f.ft,
+        m: hp.f.m,
+        unit: hp.f.unit,
+        src: hp.f.src,
       },
       land: {
         from: prof.from,
         to: prof.to,
         mi: prof.mi,
-        at: prof.at,
+        at: hp?.at ?? prof.at,
         h: prof.heights,
       },
       six: six.map((s) => s.id),
@@ -1016,10 +1078,11 @@ async function buildRound(spot, built) {
     record: {
       id: spot.id,
       place: spot.place,
-      peakQid: spot.peak,
+      peakQid: hp?.qid ?? null,
+      listedPeak: spot.peak,
       country: spot.country,
       published: pub,
-      peakTile: prof.peakTile,
+      peakTile: hp?.tile ?? null,
       bearing: prof.bearing,
       local: {
         from: Math.round(local.p10),
@@ -1028,7 +1091,7 @@ async function buildRound(spot, built) {
       },
       here: Object.fromEntries(six.map((s) => [s.id, s.here ?? null])),
       wiki: pub.wiki,
-      peakWiki: peakW.wiki,
+      peakWiki: hp?.w.wiki ?? null,
     },
   };
 }

@@ -177,7 +177,14 @@ export interface Round {
   tile: number;
   /** Where the published figure comes from, and whether it's published in feet. */
   pub: { unit: "ft" | "m"; name: string; src: string };
-  peak: { name: string; ft: number; m: number; unit: "ft" | "m"; src: string };
+  /** The highest land on the line, named, or null where no named summit stands there. */
+  peak: {
+    name: string;
+    ft: number;
+    m: number;
+    unit: "ft" | "m";
+    src: string;
+  } | null;
   /** The land through the spot: its ends, miles either side, the high point's place (-1 to 1) and heights in metres. */
   land: { from: string; to: string; mi: number; at: number; h: number[] };
   /** The six, by taxon id, widest band first. */
@@ -845,7 +852,7 @@ export function initHowHigh(root: HTMLElement): void {
         px(f, x, y, tc);
       }
     }
-    if (!standing && a.landT >= 1) {
+    if (!standing && a.landT >= 1 && round.peak) {
       // The high point: a small marker on its summit.
       const k = peakX();
       const hy = Math.round(yOf(peakHeightOnLand()));
@@ -1067,8 +1074,10 @@ export function initHowHigh(root: HTMLElement): void {
     const place = tag("place", "dl-place dl-px25 hh-placetag");
     place.innerHTML = `${esc(round.name)}<small class="dl-px15">${feetText(round.ft)}</small>`;
     const peak = tag("peak", "hh-peaktag dl-px15");
-    peak.innerHTML = `${esc(round.peak.name)} <b>${feetText(round.peak.ft)}</b>`;
-    peak.hidden = false;
+    peak.innerHTML = round.peak
+      ? `${esc(round.peak.name)} <b>${feetText(round.peak.ft)}</b>`
+      : "";
+    peak.hidden = !round.peak;
     const used: Box[] = [];
     const box = (el: HTMLElement, x: number, y: number): Box => ({
       x0: x,
@@ -1114,7 +1123,7 @@ export function initHowHigh(root: HTMLElement): void {
       x1: (kx + 2) * u,
       y1: ky * u,
     };
-    const markers = [spotBox, peakBox];
+    const markers = round.peak ? [spotBox, peakBox] : [spotBox];
     const flagY = guess != null ? yOf(guessM()) * u : null;
     const trueY = yOf(trueM()) * u;
     /** How far a box's nearest edge is from a point. */
@@ -1219,7 +1228,7 @@ export function initHowHigh(root: HTMLElement): void {
       );
     set(place, placeAt);
     leader(placeAt, spotBox, "place");
-    const peakAt = beside(peak, peakBox);
+    const peakAt = round.peak ? beside(peak, peakBox) : null;
     peak.hidden = !peakAt;
     if (peakAt) {
       set(peak, peakAt);
@@ -1981,15 +1990,16 @@ export function initHowHigh(root: HTMLElement): void {
       round.pub.unit === "ft"
         ? ` ${esc(round.pub.name)} is published at ${feetText(round.ft)} (${link(round.pub.src)}), and the tiles put the spot at ${tiles}.`
         : ` ${esc(round.pub.name)}'s height is published in metres (${link(round.pub.src)}), ${feetText(round.ft)} to the nearest 10 ft, and the tiles put the spot at ${tiles}.`;
-    const peak =
-      round.peak.unit === "ft"
+    const peak = !round.peak
+      ? ""
+      : round.peak.unit === "ft"
         ? `The high point's height is from ${link(round.peak.src)}.`
         : `The high point's height is from ${link(round.peak.src)}, converted from metres to the nearest 10 ft.`;
     return (
       `<details class="hh-credits"><summary class="dl-px15">Photos and data</summary><ol>${rows}</ol>` +
       `<p>Sightings: iNaturalist research-grade records with open coordinates accurate to within two thirds of a mile, thinned to one per 0.1 degree square so a busy spot counts once. Each card's band is the middle half of their heights. The six were all recorded within ${NEAR} of the spot in ${MONTHS[round.month - 1]}.${pub}</p>` +
       `<p>Heights from AWS Terrain Tiles (Mapzen's terrarium tiles). ${DATA.attribution.map(esc).join(". ")}.</p>` +
-      `<p>${peak} The mountain you plant the flag on is made up, but its heights are true to the gauge. Map: Natural Earth.</p></details>`
+      `<p>${peak ? `${peak} ` : ""}The mountain you plant the flag on is made up, but its heights are true to the gauge. Map: Natural Earth.</p></details>`
     );
   }
 

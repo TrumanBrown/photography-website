@@ -210,12 +210,25 @@ describe("How high's sets", () => {
       expect(Number.isInteger(p.mi) && p.mi >= 5, r.id).toBe(true);
       expect(COMPASS.has(p.from) && COMPASS.has(p.to), r.id).toBe(true);
       expect(Math.abs(p.at)).toBeLessThanOrEqual(1);
+      // The labelled high point is the highest land on the line, within
+      // 100 ft, unless the spot is (Pikes Peak). Where nothing named stands
+      // at the top, there's no label (Grand Canyon Village, whose line runs
+      // on to the North Rim 1,040 ft above Alsap Butte).
+      const near = (k: number) =>
+        Math.max(...p.h.slice(Math.max(0, k - 3), k + 4));
+      const highest = Math.max(...p.h);
+      const spotTop = near(Math.round((p.h.length - 1) / 2)) >= highest - 30;
+      if (!r.peak) continue;
       expect(r.peak.name.length).toBeGreaterThan(0);
       if (r.peak.unit === "m") expect(Math.abs(r.peak.ft % 10), r.id).toBe(0);
       // The label's height and the land drawn under it agree.
       const i = Math.round(((p.at + 1) / 2) * (p.h.length - 1));
-      const top = Math.max(...p.h.slice(Math.max(0, i - 3), i + 4));
+      const top = near(i);
       expect(Math.abs(top - r.peak.m), r.id).toBeLessThanOrEqual(150);
+      expect(
+        spotTop || Math.max(top, r.peak.m) >= highest - 30,
+        `${r.id}: the land rises to ${highest} m, ${r.peak.name} is ${r.peak.m} m`,
+      ).toBe(true);
       expect(r.peak.src).toMatch(/^https:\/\//);
     }
   });
@@ -225,7 +238,7 @@ describe("How high's sets", () => {
       r.name,
       r.region,
       r.pub.name,
-      r.peak.name,
+      ...(r.peak ? [r.peak.name] : []),
       caption(r.land.mi, r.land.from, r.land.to),
       ...r.six.map((id) => set.species[String(id)].name),
     ]);

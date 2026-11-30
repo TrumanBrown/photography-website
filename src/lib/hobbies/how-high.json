@@ -5349,13 +5349,7 @@
         "name": "Machu Picchu",
         "src": "https://www.wikidata.org/wiki/Q676203"
       },
-      "peak": {
-        "name": "Montaña Machu Picchu",
-        "ft": 10110,
-        "m": 3082,
-        "unit": "m",
-        "src": "https://www.wikidata.org/wiki/Q45776914"
-      },
+      "peak": null,
       "land": {
         "from": "north",
         "to": "south",
@@ -5669,13 +5663,7 @@
         "name": "Monteverde",
         "src": "https://www.wikidata.org/wiki/Q3046917"
       },
-      "peak": {
-        "name": "Arenal Volcano",
-        "ft": 5480,
-        "m": 1670,
-        "unit": "m",
-        "src": "https://www.wikidata.org/wiki/Q641588"
-      },
+      "peak": null,
       "land": {
         "from": "southwest",
         "to": "northeast",
@@ -6228,13 +6216,7 @@
         "name": "Canberra",
         "src": "https://www.wikidata.org/wiki/Q3114"
       },
-      "peak": {
-        "name": "Gibraltar Peak (Canberra)",
-        "ft": 3410,
-        "m": 1038,
-        "unit": "m",
-        "src": "https://www.wikidata.org/wiki/Q8537027"
-      },
+      "peak": null,
       "land": {
         "from": "southwest",
         "to": "northeast",
@@ -6704,7 +6686,7 @@
         "from": "northwest",
         "to": "southeast",
         "mi": 7,
-        "at": 0.815,
+        "at": 0.733,
         "h": [
           2285, 2274, 2284, 2273, 2269, 2262, 2279, 2313, 2319, 2336, 2357,
           2341, 2297, 2303, 2358, 2399, 2380, 2363, 2398, 2419, 2403, 2407,
@@ -7709,13 +7691,7 @@
         "name": "Conococha Lake",
         "src": "https://www.wikidata.org/wiki/Q1800526"
       },
-      "peak": {
-        "name": "Wamas Chakra",
-        "ft": 17750,
-        "m": 5409,
-        "unit": "m",
-        "src": "https://www.wikidata.org/wiki/Q25053035"
-      },
+      "peak": null,
       "land": {
         "from": "south",
         "to": "north",
@@ -7865,17 +7841,17 @@
         "src": "https://www.wikidata.org/wiki/Q10690"
       },
       "peak": {
-        "name": "Cefn yr Ystrad",
-        "ft": 2030,
-        "m": 619,
+        "name": "Waun Rydd",
+        "ft": 2520,
+        "m": 769,
         "unit": "m",
-        "src": "https://www.wikidata.org/wiki/Q5057280"
+        "src": "https://www.wikidata.org/wiki/Q7975191"
       },
       "land": {
         "from": "north",
         "to": "south",
         "mi": 28,
-        "at": -0.852,
+        "at": -1,
         "h": [
           741, 717, 685, 541, 458, 393, 338, 335, 270, 241, 384, 512, 511, 492,
           506, 526, 546, 588, 609, 575, 552, 522, 502, 492, 482, 454, 435, 425,
@@ -8174,7 +8150,7 @@
         "src": "https://www.wikidata.org/wiki/Q81033"
       },
       "peak": {
-        "name": "Cerro del Mirador (Nuevo León)",
+        "name": "Cerro del Mirador",
         "ft": 3720,
         "m": 1135,
         "unit": "m",
@@ -8984,13 +8960,7 @@
         "name": "Ramat Gan",
         "src": "https://www.wikidata.org/wiki/Q192807"
       },
-      "peak": {
-        "name": "Mount Tarouja",
-        "ft": 2620,
-        "m": 800,
-        "unit": "m",
-        "src": "https://www.wikidata.org/wiki/Q126164404"
-      },
+      "peak": null,
       "land": {
         "from": "west",
         "to": "east",
@@ -9137,13 +9107,7 @@
         "name": "Alpine",
         "src": "https://en.wikipedia.org/wiki/Alpine%2C_Texas"
       },
-      "peak": {
-        "name": "Sleeping Lion Mountain",
-        "ft": 5210,
-        "m": 1588,
-        "unit": "ft",
-        "src": "https://www.wikidata.org/wiki/Q31522388"
-      },
+      "peak": null,
       "land": {
         "from": "northwest",
         "to": "southeast",
@@ -9242,13 +9206,7 @@
         "name": "Grand Canyon Village",
         "src": "https://www.wikidata.org/wiki/Q182273"
       },
-      "peak": {
-        "name": "Alsap Butte",
-        "ft": 7497,
-        "m": 2285,
-        "unit": "ft",
-        "src": "https://www.wikidata.org/wiki/Q49008664"
-      },
+      "peak": null,
       "land": {
         "from": "southwest",
         "to": "northeast",
@@ -10855,13 +10813,7 @@
         "name": "West Sacramento",
         "src": "https://www.wikidata.org/wiki/Q983600"
       },
-      "peak": {
-        "name": "Carpenter Hill",
-        "ft": 831,
-        "m": 253,
-        "unit": "ft",
-        "src": "https://www.wikidata.org/wiki/Q5045711"
-      },
+      "peak": null,
       "land": {
         "from": "west",
         "to": "east",
