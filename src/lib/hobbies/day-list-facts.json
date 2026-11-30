@@ -361,6 +361,10 @@
       "fact": "About the size of a sparrow, it's one of the smallest birds of prey and usually breeds in an old barbet nest hole.",
       "wiki": "https://en.wikipedia.org/wiki/Black-thighed_falconet"
     },
+    "4747": {
+      "name": "Andean Condor",
+      "fact": "With a wingspan of up to about 10 feet 10 inches, it's often called the largest bird of prey in the world."
+    },
     "4754": {
       "name": "Saddle-billed Stork",
       "fact": "Females have golden yellow eyes, while males have brown eyes and dangling yellow wattles, rare color differences for a stork."
@@ -465,6 +469,11 @@
       "fact": "TV shows often use its rasping scream as a generic raptor sound, even when the bird on screen isn't a red-tailed hawk.",
       "wiki": "https://en.wikipedia.org/wiki/Red-tailed_hawk"
     },
+    "5223": {
+      "name": "White-throated Hawk",
+      "fact": "",
+      "why": "Its Wikipedia article gives only the countries it lives in and its disputed taxonomy."
+    },
     "5305": {
       "name": "Bald Eagle",
       "fact": "In 2017 a pair in British Columbia adopted a red-tailed hawk chick they'd likely carried home as prey, and it went on to fledge.",
@@ -529,6 +538,11 @@
       "name": "Broad-tailed Hummingbird",
       "fact": "Air rushing through two of a male's flight feathers makes a buzzing trill, and in one experiment males without it lost territories more easily.",
       "wiki": "https://en.wikipedia.org/wiki/Broad-tailed_hummingbird"
+    },
+    "6427": {
+      "name": "Green-throated Carib",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its range and its taxonomy."
     },
     "6893": {
       "name": "Black-bellied Whistling-Duck",
@@ -779,6 +793,10 @@
       "fact": "The Aztecs brought it to Tenochtitlan around 1500, probably for its iridescent feathers, and that's the earliest documented bird introduction in the Americas.",
       "wiki": "https://en.wikipedia.org/wiki/Great-tailed_grackle"
     },
+    "9609": {
+      "name": "Greater Antillean Grackle",
+      "fact": "It lives in the Greater Antilles from Cuba to Puerto Rico, and in the Cayman Islands."
+    },
     "9612": {
       "name": "Brown-capped Rosy-Finch",
       "fact": "Its bill is yellow in winter and black in summer, and it breeds on mountain peaks in the central Rockies.",
@@ -874,9 +892,18 @@
       "fact": "Argentina's national bird sings in duets, each partner beating its wings in time with its trill, so the faster flapper is the male.",
       "wiki": "https://en.wikipedia.org/wiki/Rufous_hornero"
     },
+    "11379": {
+      "name": "Dark-bellied Cinclodes",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family, the two countries it lives in and its taxonomy."
+    },
     "11901": {
       "name": "Barn Swallow",
       "fact": "The most widespread swallow in the world, it turns up on every continent, with strays reported even in Antarctica."
+    },
+    "12024": {
+      "name": "Loggerhead Shrike",
+      "fact": "Nicknamed the butcherbird, it's the only shrike found only in North America, and eats insects, lizards, small mammals and birds."
     },
     "12035": {
       "name": "Long-tailed Shrike",
@@ -1092,6 +1119,15 @@
       "fact": "About 7 to 8 inches long, it eats fruit such as figs along with flowers, nectar and insects in dry savanna and scrub.",
       "wiki": "https://en.wikipedia.org/wiki/Pycnonotus_nigricans"
     },
+    "14773": {
+      "name": "Chucao Tapaculo",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family, its range and its subspecies."
+    },
+    "14824": {
+      "name": "Eurasian Nuthatch",
+      "fact": "A vocal bird with a loud repeated dwip call, it has a long bill, blue-gray back and black eye-stripe."
+    },
     "14878": {
       "name": "Chalk-browed Mockingbird",
       "fact": "A bird of open woodland, it's at home in city gardens too, eating fruit, insects and small vertebrates."
@@ -1139,6 +1175,11 @@
     "15560": {
       "name": "Red-billed Leiothrix",
       "fact": "Cagebird keepers call it the Pekin robin or Japanese nightingale, though it's neither a robin nor a nightingale and isn't native to Japan."
+    },
+    "16024": {
+      "name": "Puerto Rican Flycatcher",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its range and its taxonomy."
     },
     "16126": {
       "name": "White-rumped Monjita",
@@ -1374,6 +1415,10 @@
       "fact": "In the Alps it can stay in hibernation until early June, getting all the oxygen it needs through its skin.",
       "wiki": "https://en.wikipedia.org/wiki/Common_frog"
     },
+    "25616": {
+      "name": "Italian Stream Frog",
+      "fact": "Found only in Italy and San Marino, it grows to about 3 inches long from head to body."
+    },
     "25669": {
       "name": "Agile Frog",
       "fact": "Its belly is white without spots, and dark triangle-shaped patches run from its temples to its eardrums."
@@ -1461,6 +1506,10 @@
     "27818": {
       "name": "California Newt",
       "fact": "Its skin produces the potent toxin tetrodotoxin, and adults grow 5 to 8 inches long."
+    },
+    "27826": {
+      "name": "Rough-skinned Newt",
+      "fact": "Known for the strong toxin in its skin, it's brown to olive on top with an orange to yellow underside."
     },
     "28362": {
       "name": "Common Garter Snake",
@@ -1698,6 +1747,10 @@
       "name": "Caspian Green Lizard",
       "fact": "",
       "why": "Its Wikipedia article gives only its other names, its family and the countries it lives in."
+    },
+    "35900": {
+      "name": "Western Green Lizard",
+      "fact": "Its Latin name bilineata means with two lines, after the pale stripes on the flanks of young lizards."
     },
     "35912": {
       "name": "Sand Lizard",
@@ -2004,6 +2057,14 @@
       "fact": "For an animal that spends most of the day in water, it may not swim at all, walking or bouncing along the bottom instead.",
       "wiki": "https://en.wikipedia.org/wiki/Hippopotamus"
     },
+    "42169": {
+      "name": "Southern Pudú",
+      "fact": "The world's third smallest deer, it lives in the Valdivian temperate forests of Chile and nearby Argentina."
+    },
+    "42184": {
+      "name": "Western Roe Deer",
+      "fact": "A small reddish and gray-brown deer suited to cold, it ranges from Scotland and the Mediterranean east to northern Iran."
+    },
     "42220": {
       "name": "Mule Deer",
       "fact": "Named for its big, mule-like ears, it's often seen stotting, with all four feet coming down together.",
@@ -2115,6 +2176,10 @@
       "name": "Eastern Cottontail",
       "fact": "Originally absent from New England, it was introduced there and now competes with the native New England cottontail.",
       "wiki": "https://en.wikipedia.org/wiki/Eastern_cottontail"
+    },
+    "43115": {
+      "name": "Desert Cottontail",
+      "fact": "It doesn't dig social burrows like the European rabbit, and gives birth in burrows left by other mammals."
     },
     "43128": {
       "name": "Brown Hare",
@@ -2362,6 +2427,10 @@
     "49348": {
       "name": "White-lined Sphinx",
       "fact": "Some Native Americans skewered and roasted its caterpillars, which have almost as much fat as hamburger meat but nearly a third less saturated fat."
+    },
+    "49491": {
+      "name": "Caribbean Bluehead Wrasse",
+      "fact": "These small reef fish rarely live longer than two years and work as important cleaners on the reefs."
     },
     "49540": {
       "name": "Spinybacked Orbweaver",
@@ -2760,6 +2829,10 @@
       "fact": "It lives along the Gulf coast from Veracruz to Mississippi, on prairies, barrier beaches and in towns, and breeds even in roadside ditches.",
       "wiki": "https://en.wikipedia.org/wiki/Incilius_nebulifer"
     },
+    "65979": {
+      "name": "American Bullfrog",
+      "fact": "Native to eastern North America, it also turns up in koi ponds, canals, ditches and culverts."
+    },
     "65982": {
       "name": "North American Green Frog",
       "fact": "Males announce themselves with a call that sounds like a plucked loose banjo string, usually given as a single note."
@@ -2937,6 +3010,10 @@
     "73691": {
       "name": "Sonoran Spotted Whiptail",
       "fact": "This whiptail is parthenogenic, reproducing without fertilization, and lives in Arizona, New Mexico and Mexico."
+    },
+    "73694": {
+      "name": "Plateau Striped Whiptail",
+      "fact": "Native to the Four Corners states, it was introduced to Oregon's Cove Palisades State Park by the 1960s and still lives there."
     },
     "73757": {
       "name": "Mosor Rock Lizard",
@@ -3411,6 +3488,10 @@
       "name": "common heather",
       "fact": "Its nectar contains callunene, which makes a common bumble bee parasite lose its flagellum and become less infectious."
     },
+    "120064": {
+      "name": "Galeruca rudis",
+      "fact": "This leaf beetle skeletonizes leaves and is tied to lupines, from California and New Mexico north to the Yukon."
+    },
     "121125": {
       "name": "Centralian Earless Dragon",
       "fact": "Tympanocryptis, the first part of its scientific name, means 'hidden ear', and centralis refers to its central Australian range."
@@ -3878,9 +3959,18 @@
       "fact": "Like other anemonefish it lives unharmed among a sea anemone's stinging tentacles, and it grows to about 7 inches.",
       "wiki": "https://en.wikipedia.org/wiki/Amphiprion_chrysopterus"
     },
+    "180713": {
+      "name": "Desert Blonde Tarantula",
+      "fact": "Its name blonde comes from the pale hairs densely covering its carapace, and it's common in the deserts of Arizona and Mexico."
+    },
     "181044": {
       "name": "Mountain Bumble Bee",
       "fact": "It nests underground in abandoned small-mammal burrows, and its colonies are small, often with fewer than 50 workers."
+    },
+    "181105": {
+      "name": "Pacific Coast Tiger Beetle",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family and its subspecies."
     },
     "196599": {
       "name": "Redbanded Shrimpgoby",
@@ -3952,6 +4042,10 @@
     "201192": {
       "name": "European Stonechat",
       "fact": "Its English name comes from its call, which sounds like two stones knocked together."
+    },
+    "201233": {
+      "name": "Italian Sparrow",
+      "fact": "It looks halfway between the house sparrow and the Spanish sparrow, and is also called the cisalpine sparrow."
     },
     "201282": {
       "name": "Eurasian Moorhen",
@@ -4276,6 +4370,10 @@
     "337496": {
       "name": "Four-spined Spiny Orbweaver",
       "fact": "Unlike most of its spiny relatives, it has just four spines, lacking the usual third pair on the back edge of its abdomen."
+    },
+    "337784": {
+      "name": "Zygaena oxytropis",
+      "fact": "It lives in mainland Italy and on Sicily, and its caterpillars feed on bird's-foot trefoil and sainfoin."
     },
     "338194": {
       "name": "Asian Honey Bee",
@@ -5120,6 +5218,10 @@
       "name": "Brown-throated Sunbird",
       "fact": "It lives in all sorts of semi-open country across Southeast Asia, from Myanmar to the Lesser Sundas and the western Philippines."
     },
+    "979800": {
+      "name": "Black-faced Grassquit",
+      "fact": "It lives across the West Indies except Cuba, and in Colombia, Venezuela and islands of the western Caribbean."
+    },
     "979813": {
       "name": "Pygmy Cormorant",
       "fact": "It breeds in southeastern Europe and southwestern Asia, and turns up in western Europe only as a rare vagrant."
@@ -5226,6 +5328,10 @@
     "1289446": {
       "name": "Dark-fronted Babbler",
       "fact": "Small chestnut-brown birds with a black cap, they forage in flocks in the forest undergrowth, calling constantly."
+    },
+    "1289529": {
+      "name": "Fire-eyed Diucon",
+      "fact": "It lives in Argentina and Chile and has turned up as a vagrant on the Falkland Islands."
     },
     "1289591": {
       "name": "Imperial Shag",
@@ -5434,6 +5540,10 @@
       "name": "American Herring Gull",
       "fact": "To crack clams and mussels, it drops them from a height onto roads or rocks, a habit that seems to be learned.",
       "wiki": "https://en.wikipedia.org/wiki/American_herring_gull"
+    },
+    "1579017": {
+      "name": "Cooper's Hawk",
+      "fact": "As in many raptors the male is smaller than the female, and it's easily confused with the smaller sharp-shinned hawk."
     },
     "1585912": {
       "name": "Cape Robin-Chat",
