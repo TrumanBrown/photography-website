@@ -9690,18 +9690,6 @@
       "kind": "summit"
     },
     {
-      "id": "eiger",
-      "name": "Eiger",
-      "region": "Canton of Berne, Switzerland",
-      "state": "Canton of Berne",
-      "country": "Switzerland",
-      "lat": 46.57761,
-      "lon": 8.00529,
-      "place": "Q4425",
-      "peak": "Q16525",
-      "kind": "summit"
-    },
-    {
       "id": "mittelhorn",
       "name": "Mittelhorn",
       "region": "Canton of Berne, Switzerland",
@@ -16465,18 +16453,6 @@
       "kind": "summit"
     },
     {
-      "id": "shimen-mountain",
-      "name": "Shimen Mountain",
-      "region": "Taroko National Park, Taiwan",
-      "state": "Hualien County",
-      "country": "Taiwan",
-      "lat": 24.1525,
-      "lon": 121.28444,
-      "place": "Q16929152",
-      "peak": "Q10942220",
-      "kind": "summit"
-    },
-    {
       "id": "north-peak",
       "name": "North Peak",
       "region": "Yosemite Wilderness, California",
@@ -17750,6 +17726,77 @@
       "place": "Q87903046",
       "peak": "Q1317383",
       "kind": "lake"
+    },
+    {
+      "id": "animas-forks",
+      "name": "Animas Forks",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 37.9308,
+      "lon": -107.567,
+      "place": "Q4765059",
+      "peak": "Q5647436",
+      "kind": "town"
+    },
+    {
+      "id": "kedarnath",
+      "name": "Kedarnath",
+      "region": "Uttarakhand, India",
+      "state": "Uttarakhand",
+      "country": "India",
+      "lat": 30.7333,
+      "lon": 79.0667,
+      "place": "Q740167",
+      "peak": "Q19843405",
+      "kind": "town"
+    },
+    {
+      "id": "laguna-de-colta",
+      "name": "Laguna de Colta",
+      "region": "Chimborazo Province, Ecuador",
+      "state": "Chimborazo Province",
+      "country": "Ecuador",
+      "lat": -1.7383,
+      "lon": -78.7555,
+      "place": "Q97184355",
+      "peak": "Q14081",
+      "kind": "lake"
+    },
+    {
+      "id": "gosaikunda",
+      "name": "Gosaikunda",
+      "region": "Langtang National Park, Nepal",
+      "country": "Nepal",
+      "lat": 28.0828,
+      "lon": 85.4136,
+      "place": "Q2565308",
+      "peak": "Q111010303",
+      "kind": "lake"
+    },
+    {
+      "id": "jungfraujoch",
+      "name": "Jungfraujoch",
+      "region": "Canton of Berne, Switzerland",
+      "state": "Canton of Berne",
+      "country": "Switzerland",
+      "lat": 46.5478,
+      "lon": 7.9831,
+      "place": "Q665676",
+      "peak": "Q16525",
+      "kind": "pass"
+    },
+    {
+      "id": "hehuanshan",
+      "name": "Hehuanshan",
+      "region": "Nantou County, Taiwan",
+      "state": "Nantou County",
+      "country": "Taiwan",
+      "lat": 24.18139,
+      "lon": 121.28139,
+      "place": "Q714379",
+      "peak": "Q10942220",
+      "kind": "summit"
     }
   ]
 }
