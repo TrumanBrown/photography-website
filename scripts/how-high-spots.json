@@ -4004,18 +4004,6 @@
       "kind": "summit"
     },
     {
-      "id": "qusqu-qhawarina",
-      "name": "Qusqu Qhawarina",
-      "region": "Cusco Department, Peru",
-      "state": "Cusco Department",
-      "country": "Peru",
-      "lat": -13.66639,
-      "lon": -71.72083,
-      "place": "Q25203344",
-      "peak": "Q18345719",
-      "kind": "summit"
-    },
-    {
       "id": "arequipa",
       "name": "Arequipa",
       "region": "Arequipa Department, Peru",
@@ -15045,18 +15033,6 @@
       "kind": "summit"
     },
     {
-      "id": "mount-abbot",
-      "name": "Mount Abbot",
-      "region": "John Muir Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.3863,
-      "lon": -118.785,
-      "place": "Q6919218",
-      "peak": "Q7799118",
-      "kind": "summit"
-    },
-    {
       "id": "mount-crocker",
       "name": "Mount Crocker",
       "region": "John Muir Wilderness, California",
@@ -16501,18 +16477,6 @@
       "kind": "summit"
     },
     {
-      "id": "mount-starr",
-      "name": "Mount Starr",
-      "region": "John Muir Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.42917,
-      "lon": -118.765,
-      "place": "Q49054664",
-      "peak": "Q6922255",
-      "kind": "summit"
-    },
-    {
       "id": "unicorn-peak-california",
       "name": "Unicorn Peak",
       "region": "Yosemite Wilderness, California",
@@ -16522,18 +16486,6 @@
       "lon": -119.3821,
       "place": "Q27510721",
       "peak": "Q2753855",
-      "kind": "summit"
-    },
-    {
-      "id": "hurd-peak",
-      "name": "Hurd Peak",
-      "region": "John Muir Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.14132,
-      "lon": -118.56622,
-      "place": "Q49038106",
-      "peak": "Q4327485",
       "kind": "summit"
     },
     {
@@ -17716,18 +17668,6 @@
       "kind": "lake"
     },
     {
-      "id": "bluebird-lake",
-      "name": "Bluebird Lake",
-      "region": "Rocky Mountain National Park, Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 40.1917,
-      "lon": -105.6547,
-      "place": "Q87903046",
-      "peak": "Q1317383",
-      "kind": "lake"
-    },
-    {
       "id": "animas-forks",
       "name": "Animas Forks",
       "region": "Colorado",
@@ -17797,6 +17737,210 @@
       "place": "Q714379",
       "peak": "Q10942220",
       "kind": "summit"
+    },
+    {
+      "id": "thunder-lake",
+      "name": "Thunder Lake",
+      "region": "Rocky Mountain National Park, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.2222,
+      "lon": -105.6472,
+      "place": "Q49313315",
+      "peak": "Q1317383",
+      "kind": "lake"
+    },
+    {
+      "id": "georgia-pass",
+      "name": "Georgia Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.4583,
+      "lon": -105.917,
+      "place": "Q14684518",
+      "peak": "Q2122147",
+      "kind": "pass"
+    },
+    {
+      "id": "cumbres-pass",
+      "name": "Cumbres Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 37.0206,
+      "lon": -106.45,
+      "place": "Q5194020",
+      "peak": "Q5159490",
+      "kind": "pass"
+    },
+    {
+      "id": "zumbahua",
+      "name": "Zumbahua",
+      "region": "Cotopaxi Province, Ecuador",
+      "state": "Cotopaxi Province",
+      "country": "Ecuador",
+      "lat": -0.9616,
+      "lon": -78.8975,
+      "place": "Q5247872",
+      "peak": "Q14081",
+      "kind": "town"
+    },
+    {
+      "id": "duck-pass",
+      "name": "Duck Pass",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.5588,
+      "lon": -118.9626,
+      "place": "Q119701310",
+      "peak": "Q23950187",
+      "kind": "pass"
+    },
+    {
+      "id": "cabanaconde",
+      "name": "Cabanaconde",
+      "region": "Arequipa Department, Peru",
+      "state": "Arequipa Department",
+      "country": "Peru",
+      "lat": -15.6222,
+      "lon": -71.9836,
+      "place": "Q27728577",
+      "peak": "Q474428",
+      "kind": "town"
+    },
+    {
+      "id": "yanque",
+      "name": "Yanque",
+      "region": "Arequipa Department, Peru",
+      "state": "Arequipa Department",
+      "country": "Peru",
+      "lat": -15.6498,
+      "lon": -71.662,
+      "place": "Q27667707",
+      "peak": "Q2115281",
+      "kind": "town"
+    },
+    {
+      "id": "chavin-de-huantar",
+      "name": "Chavín de Huántar",
+      "region": "Áncash Department, Peru",
+      "state": "Áncash Department",
+      "country": "Peru",
+      "lat": -9.5886,
+      "lon": -77.1776,
+      "place": "Q17449251",
+      "peak": "Q15078159",
+      "kind": "town"
+    },
+    {
+      "id": "andahuaylillas",
+      "name": "Andahuaylillas",
+      "region": "Cusco Department, Peru",
+      "state": "Cusco Department",
+      "country": "Peru",
+      "lat": -13.6734,
+      "lon": -71.6814,
+      "place": "Q27194637",
+      "peak": "Q18345719",
+      "kind": "town"
+    },
+    {
+      "id": "salinas-de-guaranda",
+      "name": "Salinas de Guaranda",
+      "region": "Bolívar Province, Ecuador",
+      "state": "Bolívar Province",
+      "country": "Ecuador",
+      "lat": -1.4051,
+      "lon": -79.0193,
+      "place": "Q3945528",
+      "peak": "Q14081",
+      "kind": "town"
+    },
+    {
+      "id": "oropesa",
+      "name": "Oropesa",
+      "region": "Cusco Department, Peru",
+      "state": "Cusco Department",
+      "country": "Peru",
+      "lat": -13.5945,
+      "lon": -71.7636,
+      "place": "Q27194644",
+      "peak": "Q18345719",
+      "kind": "town"
+    },
+    {
+      "id": "pitumarca",
+      "name": "Pitumarca",
+      "region": "Cusco Department, Peru",
+      "state": "Cusco Department",
+      "country": "Peru",
+      "lat": -13.9771,
+      "lon": -71.4233,
+      "place": "Q27194645",
+      "peak": "Q18340025",
+      "kind": "town"
+    },
+    {
+      "id": "callalli",
+      "name": "Callalli",
+      "region": "Arequipa Department, Peru",
+      "state": "Arequipa Department",
+      "country": "Peru",
+      "lat": -15.5073,
+      "lon": -71.4462,
+      "place": "Q27728567",
+      "peak": "Q20085377",
+      "kind": "town"
+    },
+    {
+      "id": "gem-lakes",
+      "name": "Gem Lakes",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.39,
+      "lon": -118.7584,
+      "place": "Q123585433",
+      "peak": "Q6922255",
+      "kind": "lake"
+    },
+    {
+      "id": "amantani",
+      "name": "Amantaní",
+      "region": "Puno Department, Peru",
+      "state": "Puno Department",
+      "country": "Peru",
+      "lat": -15.6572,
+      "lon": -69.7182,
+      "place": "Q130541432",
+      "peak": "Q21802929",
+      "kind": "town"
+    },
+    {
+      "id": "treasure-lakes",
+      "name": "Treasure Lakes",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.1425,
+      "lon": -118.5727,
+      "place": "Q123556178",
+      "peak": "Q4327485",
+      "kind": "lake"
+    },
+    {
+      "id": "chucuito",
+      "name": "Chucuito",
+      "region": "Puno Department, Peru",
+      "state": "Puno Department",
+      "country": "Peru",
+      "lat": -15.89389,
+      "lon": -69.88889,
+      "place": "Q130144",
+      "peak": "Q19421493",
+      "kind": "town"
     }
   ]
 }
