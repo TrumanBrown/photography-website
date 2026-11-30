@@ -1848,9 +1848,14 @@ never uses, so playing extras can't spoil a future daily list. The builder refus
 two sets share a place or a place sits within 100 km of one in the other set, and a test checks
 both. The cap is ten a browser a day (`EXTRA_PER_DAY`, the shared `MORE_PER_DAY`): the pool is
 finite, so without one a keen player would run through it in an afternoon and start seeing
-repeats. It has 68 places, so a keen player meets a list again after a week. 143 more are chosen,
-labelled and queued in `scripts/day-list-places.json` for `--append --extra`. The data is a
-dynamic import, so the daily page doesn't download it until More lists is opened.
+repeats. It has 88 places, so a keen player meets a list again after about nine days, and more are
+chosen, labelled and queued in `scripts/day-list-places.json` for `--append --extra`. Since
+2026-11-30 a More list may not use Out of place's daily places or homes (out-of-place.json): the
+same id, shared ground or either middle inside the other's box. That mirrors Out of place's rule for
+its own More sets, so neither puzzle's extras give away the other's day. The builder refuses such a
+place and a test holds More lists from 69 on to it; lists 1 to 68 came first and Out of place built
+many of its days from them. Removing a list is safe for saved games, which key by place id. The
+data is a dynamic import, so the daily page doesn't download it until More lists is opened.
 
 **What it remembers.** `localStorage` key `day-list-extra-v1` holds today's played places and
 scores, every place this browser has ever started (`seen`), and the round in progress. A new list

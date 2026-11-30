@@ -177,3 +177,14 @@ to be added before February 11 (lesson 16).
 3. The Chatham Islands and Shennongjia wait at the end of the daily queue for hand-picked photos.
 4. Out of place uses the Siberian stonechat photo 57800736, which has a faint vertical watermark;
    Narrow nature leaves it off its skip list until Out of place swaps it.
+
+## Update, 2026-11-30: audit 4
+
+Five must-fixes and the cheap nice-to-haves from the audit of lists 114 to 120 and More 69 to 93:
+two photos (a needs-ID bumble bee, a bear in a zoo enclosure) and four weaker ones swapped for
+research-grade, non-captive photos looked at at 1,024 px; "Bhutan" hidden, and neighbouring
+countries and states now found automatically; facts for the acorn woodpecker, Chiguanco thrush and
+Andean gull from their articles, and better ones for the southwestern fence lizard, Mexican jay and
+rock squirrel. More lists no longer use Out of place's daily places, so Fraser's Hill, Rondeau,
+Moreton Island, Kauai and Cuyahoga Valley came out and More runs 1 to 88. The 23 held More lists
+are untouched.
