@@ -386,7 +386,12 @@ async function regions() {
       const next = [];
       for (const id of up) {
         if (id === countryId) continue;
-        if (await isFirstLevel(id)) {
+        // A border summit carries both countries' claims, so the state has
+        // to be in the country picked (Fellhorn read "Vorarlberg, Germany").
+        if (
+          (await isFirstLevel(id)) &&
+          (!countryId || (await wikidata(id)).country.includes(countryId))
+        ) {
           r.state = (await wikidata(id)).name;
           break;
         }

@@ -70,7 +70,7 @@
  * its named high point, out past the high point, heights from the same tiles.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -907,8 +907,13 @@ async function preflight(spot) {
   return { tile, pub, peakW, peakF };
 }
 
+/** Natural Earth's admin-1 areas, loaded once a build. */
+let AREAS = null;
+
 async function buildRound(spot, built) {
   const keep = !REBUILD.has(spot.id) && built.get(spot.id);
+  const wrong = regionProblems(AREAS, spot);
+  if (wrong.length) throw new Error(wrong.join("; "));
   if (spot.sea === undefined) {
     const w = await wikidata(spot.place);
     spot = { ...spot, sea: await nearSea(spot, w.m ?? 9999) };
@@ -1028,6 +1033,143 @@ async function buildRound(spot, built) {
   };
 }
 
+/* ------------------------------------------------------------- regions */
+
+/**
+ * Natural Earth's states and provinces (admin-1, 1:10m), the same file
+ * Narrow nature's borders are cut from, to check each spot's region
+ * against where its pin really is.
+ */
+const NE_ADMIN1 = "ne_10m_admin_1_states_provinces";
+/** Natural Earth's country names where the page prints them otherwise. */
+const NE_COUNTRY = {
+  "United States of America": "United States",
+  "Hong Kong S.A.R.": "China",
+  "Republic of Serbia": "Serbia",
+  "United Republic of Tanzania": "Tanzania",
+  "The Bahamas": "Bahamas",
+  eSwatini: "Eswatini",
+  Macedonia: "North Macedonia",
+  "Macau S.A.R": "China",
+  Gibraltar: "United Kingdom",
+  "Puerto Rico": "United States",
+  "West Bank": "Palestine",
+};
+
+async function admin1() {
+  const dir = join(root, ".cache/natural-earth");
+  const file = join(dir, `${NE_ADMIN1}.geojson`);
+  if (!existsSync(file)) {
+    console.log(`Downloading ${NE_ADMIN1}`);
+    const res = await fetch(
+      `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/${NE_ADMIN1}.geojson`,
+    );
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${NE_ADMIN1}`);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(file, await res.text());
+  }
+  return JSON.parse(readFileSync(file, "utf8")).features.map((f) => {
+    const p = f.properties;
+    const polys =
+      f.geometry.type === "Polygon"
+        ? [f.geometry.coordinates]
+        : f.geometry.coordinates;
+    let box = [180, 90, -180, -90];
+    for (const poly of polys)
+      for (const [x, y] of poly[0])
+        box = [
+          Math.min(box[0], x),
+          Math.min(box[1], y),
+          Math.max(box[2], x),
+          Math.max(box[3], y),
+        ];
+    const names = [p.name, p.name_en, p.woe_name, p.gn_name]
+      .concat((p.name_alt ?? "").split("|"))
+      .filter(Boolean)
+      .map((n) => fold(n));
+    return {
+      country: NE_COUNTRY[p.admin] ?? p.admin,
+      state: p.name_en ?? p.name,
+      names: new Set(names),
+      polys,
+      box,
+    };
+  });
+}
+
+const fold = (t) =>
+  t
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(
+      /\b(region|province|state|department|district|community of)\b/g,
+      "",
+    )
+    .replace(/[^a-z]+/g, "");
+
+function inRing(x, y, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi)
+      inside = !inside;
+  }
+  return inside;
+}
+
+/** The admin-1 areas a point is in, or, on a border or a coast, within 3 km of. */
+function placesAt(areas, p) {
+  const at = (q) =>
+    areas.filter(
+      (a) =>
+        q.lon >= a.box[0] &&
+        q.lon <= a.box[2] &&
+        q.lat >= a.box[1] &&
+        q.lat <= a.box[3] &&
+        a.polys.some(
+          (poly) =>
+            inRing(q.lon, q.lat, poly[0]) &&
+            !poly.slice(1).some((hole) => inRing(q.lon, q.lat, hole)),
+        ),
+    );
+  const here = at(p);
+  const near = [];
+  for (const km of [1, 3])
+    for (let b = 0; b < 360; b += 30)
+      near.push(...at(dest(p.lat, p.lon, b, km)));
+  return { here, near: [...new Set([...here, ...near])] };
+}
+
+/**
+ * How a spot's region disagrees with its pin, if it does: a country the pin isn't
+ * in (nor within 3 km of, for a summit on a border), or a state or province
+ * that Natural Earth only knows in another country (Fellhorn, listed as
+ * "Vorarlberg, Germany" because a border summit carries both countries'
+ * claims on Wikidata and the regions stage read the two lists apart).
+ */
+function regionProblems(areas, s) {
+  const out = [];
+  const { here, near } = placesAt(areas, s);
+  if (!near.length) return [`no state or province within 3 km of the pin`];
+  const pinned = (here.length ? here : near).map((a) => a.country);
+  if (!near.some((a) => a.country === s.country))
+    out.push(
+      `"${s.region}" says ${s.country}, the pin is in ${[...new Set(pinned)].join(" or ")}`,
+    );
+  if (s.state) {
+    const named = areas.filter((a) => a.names.has(fold(s.state)));
+    const where = new Set(named.map((a) => a.country));
+    // A name used in one other country only ("Central Province" is in fifteen).
+    if (where.size === 1 && !where.has(s.country))
+      out.push(
+        `"${s.region}" puts ${s.state} in ${s.country}, but ${s.state} is in ${[...where][0]}`,
+      );
+  }
+  return out;
+}
+
 const arg = (name) =>
   process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
 const REBUILD = new Set(arg("rebuild")?.split(",") ?? []);
@@ -1037,6 +1179,7 @@ const RECORDED = existsSync(RECORD)
 
 async function build() {
   const spots = JSON.parse(readFileSync(SPOTS_FILE, "utf8"));
+  AREAS = await admin1();
   const built = readBuilt();
   const only = arg("only")?.split(",");
   const sets = arg("set") ? [arg("set")] : ["daily", "more"];
@@ -1282,6 +1425,26 @@ if (process.argv.includes("--find")) {
   }
   writeFileSync(file, JSON.stringify(rejects, null, 1));
   console.log(`${n} checked, ${bad} left out`);
+} else if (process.argv.includes("--regions")) {
+  // Every built round whose region disagrees with its pin (--all: every
+  // listed spot).
+  const spots = JSON.parse(readFileSync(SPOTS_FILE, "utf8"));
+  const areas = await admin1();
+  const built = new Set(
+    Object.values(OUT).flatMap((f) =>
+      JSON.parse(readFileSync(f, "utf8")).rounds.map((r) => r.id),
+    ),
+  );
+  let n = 0;
+  const all = process.argv.includes("--all");
+  for (const s of [...spots.daily, ...spots.more].filter(
+    (s) => all || built.has(s.id),
+  ))
+    for (const p of regionProblems(areas, s)) {
+      console.log(`${s.id}: ${p}`);
+      n++;
+    }
+  console.log(`${n} found`);
 } else if (process.argv.includes("--probe")) {
   const spots = JSON.parse(readFileSync(SPOTS_FILE, "utf8"));
   readBuilt();

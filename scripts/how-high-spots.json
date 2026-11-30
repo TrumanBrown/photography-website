@@ -565,8 +565,8 @@
     {
       "id": "fellhorn",
       "name": "Fellhorn",
-      "region": "Vorarlberg, Germany",
-      "state": "Vorarlberg",
+      "region": "Bavaria, Germany",
+      "state": "Bavaria",
       "country": "Germany",
       "lat": 47.35056,
       "lon": 10.2175,
@@ -1033,8 +1033,9 @@
     {
       "id": "kralendijk",
       "name": "Kralendijk",
-      "region": "Netherlands",
-      "country": "Netherlands",
+      "region": "Bonaire, Caribbean Netherlands",
+      "state": "Bonaire",
+      "country": "Caribbean Netherlands",
       "lat": 12.15083,
       "lon": -68.27667,
       "place": "Q331584",
@@ -7644,8 +7645,8 @@
     {
       "id": "col-agnel",
       "name": "Col Agnel",
-      "region": "Piedmont, France",
-      "state": "Piedmont",
+      "region": "Provence-Alpes-Côte d'Azur, France",
+      "state": "Provence-Alpes-Côte d'Azur",
       "country": "France",
       "lat": 44.68389,
       "lon": 6.97944,

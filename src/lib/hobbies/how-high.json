@@ -7393,7 +7393,7 @@
     {
       "id": "fellhorn",
       "name": "Fellhorn",
-      "region": "Vorarlberg, Germany",
+      "region": "Bavaria, Germany",
       "lat": 47.35056,
       "lon": 10.2175,
       "sea": false,
@@ -9383,7 +9383,7 @@
     {
       "id": "kralendijk",
       "name": "Kralendijk",
-      "region": "Netherlands",
+      "region": "Bonaire, Caribbean Netherlands",
       "lat": 12.15083,
       "lon": -68.27667,
       "sea": false,
