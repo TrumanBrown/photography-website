@@ -519,18 +519,6 @@
       "region": "São Paulo, Brazil"
     },
     {
-      "id": 12405,
-      "month": 10,
-      "label": "Midway Atoll",
-      "region": "North Pacific, United States"
-    },
-    {
-      "id": 30472,
-      "month": 7,
-      "label": "Orkney Islands",
-      "region": "Scotland, United Kingdom"
-    },
-    {
       "id": 236762,
       "month": 3,
       "label": "El Vizcaíno",
@@ -579,34 +567,17 @@
       "region": "Malawi"
     },
     {
-      "id": 211769,
-      "month": 4,
-      "label": "Lake Titicaca",
-      "region": "Peru and Bolivia"
-    },
-    {
       "id": 10594,
       "month": 6,
       "label": "Kosrae",
       "region": "Micronesia"
     },
     {
-      "id": 95160,
-      "month": 7,
-      "label": "Fire Island",
-      "region": "New York, United States"
-    },
-    {
-      "id": 148106,
-      "month": 7,
-      "label": "Lahemaa National Park",
-      "region": "Estonia"
-    },
-    {
       "id": 107701,
       "month": 12,
       "label": "Phú Quốc",
-      "region": "Kiên Giang, Vietnam"
+      "region": "Kiên Giang, Vietnam",
+      "official": "Phú Quốc, Kiên Giang, Vietnam"
     },
     {
       "id": 209614,
@@ -619,12 +590,6 @@
       "month": 3,
       "label": "El Triunfo",
       "region": "Chiapas, Mexico"
-    },
-    {
-      "id": 10290,
-      "month": 7,
-      "label": "Faroe Islands",
-      "region": "North Atlantic"
     },
     {
       "id": 57029,
@@ -739,6 +704,36 @@
       "month": 7,
       "label": "Forillon National Park",
       "region": "Québec, Canada"
+    },
+    {
+      "id": 211769,
+      "month": 4,
+      "label": "Lake Titicaca",
+      "region": "Peru and Bolivia"
+    },
+    {
+      "id": 69313,
+      "month": 9,
+      "label": "Guadalupe Mountains",
+      "region": "Texas, United States"
+    },
+    {
+      "id": 159967,
+      "month": 7,
+      "label": "Vitosha Nature Park",
+      "region": "Bulgaria"
+    },
+    {
+      "id": 53632,
+      "month": 7,
+      "label": "Great Sand Dunes",
+      "region": "Colorado, United States"
+    },
+    {
+      "id": 52163,
+      "month": 6,
+      "label": "Riding Mountain",
+      "region": "Manitoba, Canada"
     }
   ],
   "extra": [
@@ -1193,12 +1188,6 @@
       "region": "Ontario, Canada"
     },
     {
-      "id": 69313,
-      "month": 9,
-      "label": "Guadalupe Mountains",
-      "region": "Texas, United States"
-    },
-    {
       "id": 241338,
       "month": 5,
       "label": "Kiskunság National Park",
@@ -1299,12 +1288,6 @@
       "month": 6,
       "label": "Grasslands National Park",
       "region": "Saskatchewan, Canada"
-    },
-    {
-      "id": 53632,
-      "month": 7,
-      "label": "Great Sand Dunes",
-      "region": "Colorado, United States"
     },
     {
       "id": 72792,
@@ -1655,12 +1638,6 @@
       "region": "Utah, United States"
     },
     {
-      "id": 159967,
-      "month": 7,
-      "label": "Vitosha Nature Park",
-      "region": "Bulgaria"
-    },
-    {
       "id": 101788,
       "month": 12,
       "label": "Auckland Islands",
@@ -1899,12 +1876,6 @@
       "month": 4,
       "label": "S'Albufera de Mallorca",
       "region": "Mallorca, Spain"
-    },
-    {
-      "id": 52163,
-      "month": 6,
-      "label": "Riding Mountain",
-      "region": "Manitoba, Canada"
     },
     {
       "id": 68688,

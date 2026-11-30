@@ -29,6 +29,10 @@
       "fact": "Its white bill and the white shield above it stand out on a slaty black body, from Europe and Asia to Australia and New Zealand.",
       "wiki": "https://en.wikipedia.org/wiki/Fulica_atra"
     },
+    "487": {
+      "name": "Red-knobbed Coot",
+      "fact": "It breeds across much of Africa and in southernmost Spain, building a nest of dead reeds that usually floats."
+    },
     "871": {
       "name": "Barbary Partridge",
       "fact": "It's Gibraltar's national bird and appears on the local penny coins, even though it was introduced there.",
@@ -98,6 +102,10 @@
       "name": "Chestnut-headed Bee-eater",
       "fact": "Missing the long central tail feathers of most of its relatives, it wears a chestnut crown above a yellow face and throat."
     },
+    "2238": {
+      "name": "Rainbow Bee-eater",
+      "fact": "It's the only bee-eater found in Australia, and genetic studies place it closest to the European bee-eater."
+    },
     "2248": {
       "name": "White-fronted Bee-eater",
       "fact": "Colonies average 200 birds, organized in clans where about half the non-breeders help relatives dig nests, incubate eggs and feed chicks."
@@ -166,6 +174,10 @@
       "name": "White-winged Dove",
       "fact": "North America's only game bird that's also a migratory pollinator, it leans heavily on saguaro nectar and fruit where the cactus grows.",
       "wiki": "https://en.wikipedia.org/wiki/White-winged_dove"
+    },
+    "3465": {
+      "name": "Zenaida Dove",
+      "fact": "It's the national bird of Anguilla, and its range covers the Caribbean islands and the north coast of the Yucatán."
     },
     "3544": {
       "name": "Inca Dove",
@@ -238,6 +250,10 @@
       "name": "Great Crested Grebe",
       "fact": "Pairs court each other with elaborate, synchronized dances, showing off striking black, orange-brown and white plumage."
     },
+    "4250": {
+      "name": "Titicaca Grebe",
+      "fact": "This grebe can't fly, and most of its population lives on Lake Titicaca, spilling into nearby lakes in wet years."
+    },
     "4257": {
       "name": "American Flamingo",
       "fact": "Though it's a Florida icon, it was largely wiped out there by 1900 and is now only an uncommon visitor."
@@ -263,6 +279,10 @@
       "name": "Western Gull",
       "fact": "It's been seen stealing milk straight from an elephant seal's teat, and it'll snatch fish right out of a pelican's mouth.",
       "wiki": "https://en.wikipedia.org/wiki/Western_gull"
+    },
+    "4364": {
+      "name": "Ring-billed Gull",
+      "fact": "The oldest one on record was still alive when it was seen in Cleveland in 2021, at 28 years old."
     },
     "4366": {
       "name": "Slaty-backed Gull",
@@ -602,6 +622,10 @@
       "fact": "The Maasai name for it, ol-korrok, comes from the sound of its harsh karh-karh-karh call.",
       "wiki": "https://en.wikipedia.org/wiki/Pied_crow"
     },
+    "8042": {
+      "name": "Little Raven",
+      "fact": "Like every Australian crow and raven, its black feathers have gray bases, and adults have white eyes."
+    },
     "8070": {
       "name": "Palau Flycatcher",
       "fact": "Found only on Palau, it goes by many names, from mangrove flycatcher to rufous-faced flycatcher and Palau broadbill.",
@@ -610,6 +634,10 @@
     "8088": {
       "name": "Eurasian Jay",
       "fact": "Eurasian jays were the main planters of European oaks before commercial planting, with one bird able to spread over a thousand acorns a year."
+    },
+    "8141": {
+      "name": "Sunda Pied-Fantail",
+      "fact": "In Malay it's called murai gila, meaning crazy thrush, and it usually stays near water."
     },
     "8162": {
       "name": "Northern Fantail",
@@ -761,6 +789,10 @@
       "name": "Summer Tanager",
       "fact": "Mostly an insect eater, it's also been reported eating snails and slugs, and one tried to eat a green anole in Mississippi."
     },
+    "10019": {
+      "name": "Lesser Antillean Bullfinch",
+      "fact": "Males are mostly black with a reddish throat patch, while females are warm brown with rusty wing edges."
+    },
     "10070": {
       "name": "Common Chaffinch",
       "fact": "After farmers thresh their crops, it sometimes spends weeks picking grain out of the discarded chaff, which likely gave it its name."
@@ -768,6 +800,11 @@
     "10079": {
       "name": "Ruby-crowned Tanager",
       "fact": "Males are glossy blue-black with a red crown patch that's usually hidden except when they display."
+    },
+    "10085": {
+      "name": "Peruvian Sierra-Finch",
+      "fact": "",
+      "why": "Its Wikipedia article is one line, giving only its family, range and habitat."
     },
     "10094": {
       "name": "Dark-eyed Junco",
@@ -825,6 +862,10 @@
       "name": "Barn Swallow",
       "fact": "The most widespread swallow in the world, it turns up on every continent, with strays reported even in Antarctica."
     },
+    "12035": {
+      "name": "Long-tailed Shrike",
+      "fact": "Its plumage varies across Asia, but every form has a long black tail, a black mask and a small white shoulder patch."
+    },
     "12037": {
       "name": "Grey-backed Shrike",
       "fact": "Harsh zzert-zzert calls mark its territory, but its breeding song is subdued and musical, with several minutes of mimicked bird calls.",
@@ -844,6 +885,10 @@
       "name": "Southern Emuwren",
       "fact": "Named for its loosely barbed, emu-like tail feathers, it's among the smallest Australian birds, while the emu is the largest."
     },
+    "12403": {
+      "name": "Micronesian Myzomela",
+      "fact": "Both sexes are mostly dark with scarlet patches, but only females usually show olive edging and brown on the body."
+    },
     "12580": {
       "name": "Tūī",
       "fact": "Looking black at first glance with a white tuft at its neck, it resembles a parson, and early colonists called it the parson bird."
@@ -860,6 +905,14 @@
     "12727": {
       "name": "American Robin",
       "fact": "With an estimated 370 million birds, it's the most abundant landbird in North America, ahead of red-winged blackbirds and starlings."
+    },
+    "12737": {
+      "name": "Pale-breasted Thrush",
+      "fact": "It's found in every mainland South American country except two, Chile and Ecuador."
+    },
+    "12738": {
+      "name": "Rufous-bellied Thrush",
+      "fact": "Brazil's national bird since 2002, it sings most on nights from August to November, when thousands call until sunrise."
     },
     "12748": {
       "name": "Song Thrush",
@@ -931,6 +984,10 @@
       "name": "Tree Pipit",
       "fact": "It breeds across Europe to the East Siberian Mountains, nests on the ground and winters in Africa and southern Asia.",
       "wiki": "https://en.wikipedia.org/wiki/Anthus_trivialis"
+    },
+    "13734": {
+      "name": "Rock Pipit",
+      "fact": "Males sometimes cross into a neighbor's territory to help drive off an intruder, behavior otherwise known only from an African fiddler crab."
     },
     "13738": {
       "name": "Berthelot's Pipit",
@@ -1022,6 +1079,10 @@
     "14886": {
       "name": "Northern Mockingbird",
       "fact": "Famous for its mimicry, it carries a scientific name, Mimus polyglottos, that means 'many-tongued mimic'."
+    },
+    "14909": {
+      "name": "Gray Thrasher",
+      "fact": "Found only on the Baja California peninsula, it has also been recorded once at Famosa Slough in San Diego County."
     },
     "14939": {
       "name": "Superb Starling",
@@ -1147,6 +1208,10 @@
       "name": "Red-bellied Woodpecker",
       "fact": "To court a mate it'll drum on hollow trees, and in towns on aluminum roofs, metal gutters and even transformer boxes."
     },
+    "18236": {
+      "name": "Northern Flicker",
+      "fact": "Over 100 common names are known for it, including yellowhammer, heigh-ho and wake-up, many of them imitating its calls."
+    },
     "18584": {
       "name": "Collared Aracari",
       "fact": "As many as seven may share a single cavity to roost overnight, and they usually travel in groups of about six to fifteen.",
@@ -1243,6 +1308,10 @@
       "name": "Santa Catarina Tree Toad",
       "fact": "Males measure about 1 to 1.1 inches from snout to vent, with a brown or gray back marked with stripes and a white belly."
     },
+    "23007": {
+      "name": "Warty Tree Toad",
+      "fact": "Calling over the noise of loud forest streams, males also raise a hind leg to flash the silvery tops of their toes."
+    },
     "23027": {
       "name": "Rock River Frog",
       "fact": "This rock-loving frog can even live on rocky sea shores, where it forages in the intertidal zone.",
@@ -1251,6 +1320,11 @@
     "23366": {
       "name": "Angolan Reed Frog",
       "fact": "Extremely abundant, it readily colonizes newly created water bodies and even turns up in towns and gardens."
+    },
+    "23382": {
+      "name": "Variable Reed Frog",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family, the countries it lives in and its habitats."
     },
     "24259": {
       "name": "Pacific chorus frog",
@@ -1327,6 +1401,10 @@
       "name": "White-spotted Slimy Salamander",
       "fact": "Touch it and it freezes in place, and glands on its back release a sticky, noxious substance to deter predators."
     },
+    "27207": {
+      "name": "Golden Tree Snake",
+      "fact": "It can glide from tree to tree in a controlled fall, mainly to chase prey but also to escape predators."
+    },
     "27411": {
       "name": "Pygmy Salamander",
       "fact": "Just 1.4 to 1.7 inches long, it's among the smallest salamanders in the world and has no free-living larval stage."
@@ -1340,9 +1418,17 @@
       "name": "Danube Crested Newt",
       "fact": "The smallest crested newt, it has a slender swimmer's body built on 16 or 17 rib-bearing vertebrae, more than any other crested newt."
     },
+    "28362": {
+      "name": "Common Garter Snake",
+      "fact": "It's the state reptile of Massachusetts, and its yellow stripes usually run on a black, brown or green background."
+    },
     "29044": {
       "name": "Gopher Snake",
       "fact": "When threatened it puffs up, coils like a rattlesnake and vibrates its tail, but it often strikes with its mouth closed."
+    },
+    "29450": {
+      "name": "Eastern Montpellier Snake",
+      "fact": "This mildly venomous snake has its fangs at the back of the mouth, and it ranges from the Adriatic coast to Iran."
     },
     "30737": {
       "name": "Panamint Rattlesnake",
@@ -1447,6 +1533,11 @@
       "fact": "Found only in the West Usambara Mountains at about 3,900 to 8,200 feet, it was confused with Fischer's chameleon until 2008.",
       "wiki": "https://en.wikipedia.org/wiki/Kinyongia_multituberculata"
     },
+    "32988": {
+      "name": "Nchisi Pitless Pygmy Chameleon",
+      "fact": "",
+      "why": "Its Wikipedia article is one line, giving only the two countries it lives in."
+    },
     "33004": {
       "name": "Panther Chameleon",
       "fact": "Its color depends on where it lives, with panther chameleons from Nosy Be typically blue and those from Maroantsetra mostly red.",
@@ -1461,6 +1552,10 @@
       "name": "Brown Basilisk",
       "fact": "Smaller ones can sprint about 33 to 66 feet across water without sinking, opening flaps on their hind feet for extra surface area.",
       "wiki": "https://en.wikipedia.org/wiki/Brown_basilisk"
+    },
+    "33296": {
+      "name": "Penang Island Bent-toed Gecko",
+      "fact": "Its large head is much flattened, and its strong toes are flat at the base and narrow sharply toward the tips."
     },
     "33376": {
       "name": "Flat-tailed House Gecko",
@@ -1484,6 +1579,16 @@
       "name": "Common Dwarf Gecko",
       "fact": "Common in towns and cities as well as woodland, it has spread south and west across South Africa since 1981.",
       "wiki": "https://en.wikipedia.org/wiki/Cape_dwarf_gecko"
+    },
+    "34311": {
+      "name": "Angola Dwarf Gecko",
+      "fact": "",
+      "why": "Its Wikipedia article gives only the countries it lives in and who named it."
+    },
+    "34312": {
+      "name": "Angulate dwarf gecko",
+      "fact": "",
+      "why": "Its Wikipedia article gives only where it lives and its subspecies."
     },
     "35303": {
       "name": "Black Spiny-tailed Iguana",
@@ -1565,6 +1670,11 @@
       "name": "Canyon Lizard",
       "fact": "It lives on the rock faces of canyon walls, sheltering in crevices, and its gray, tan or reddish-brown back matches the rock."
     },
+    "36324": {
+      "name": "Cedros Island Horned Lizard",
+      "fact": "",
+      "why": "Its Wikipedia article is one line, naming only the island it lives on."
+    },
     "36339": {
       "name": "Keeled Earless Lizard",
       "fact": "Named for the keeled scales on its back, it's perhaps most common in the loose, shifting sands of beaches and barrier islands."
@@ -1581,6 +1691,10 @@
     "36570": {
       "name": "Allison's Anole",
       "fact": "Also called the blue-headed anole, it's often seen on palm trunks in Cuba and on Honduras's Bay Islands."
+    },
+    "36578": {
+      "name": "Bronze Anole",
+      "fact": "Native to Grenada and the Grenadines, it has been introduced to Trinidad and Tobago and to Guyana, where it's locally abundant."
     },
     "36640": {
       "name": "Grenada Tree Anole",
@@ -1619,6 +1733,10 @@
       "name": "Pacific Bluetail Skink",
       "fact": "This skink ranges from eastern Indonesia and New Guinea across the Pacific to the Marianas, Fiji and Vanuatu.",
       "wiki": "https://en.wikipedia.org/wiki/Emoia_caeruleocauda"
+    },
+    "38671": {
+      "name": "Western Whiptail",
+      "fact": "It lives in burrows across the deserts and dry shrubland of the southwestern US and northern Mexico, usually where plants are sparse."
     },
     "38992": {
       "name": "Western Collared Spiny Lizard",
@@ -1887,6 +2005,10 @@
       "name": "Western Grey Kangaroo",
       "fact": "Mature males have a distinctive curry-like smell, which earned the species its nickname, 'stinker'.",
       "wiki": "https://en.wikipedia.org/wiki/Western_grey_kangaroo"
+    },
+    "42888": {
+      "name": "Eastern Grey Kangaroo",
+      "fact": "A large male typically weighs up to about 150 pounds and measures well over 6 feet long."
     },
     "42970": {
       "name": "Rufous-bellied Pademelon",
@@ -2220,6 +2342,10 @@
       "name": "Asian House Gecko",
       "fact": "At night it climbs house walls after insects drawn to porch lights, and its chirping makes it easy to recognize."
     },
+    "52055": {
+      "name": "Scarlet Skimmer",
+      "fact": "Native to east and southeast Asia, it has been introduced to Jamaica, Florida and Hawaii, and the males are blood red."
+    },
     "52413": {
       "name": "Poplar Admiral",
       "fact": "Skipping flowers altogether, it's drawn to the smell of carrion and dung and sips minerals from tree sap, soil and sweat."
@@ -2394,6 +2520,10 @@
       "fact": "Its bright yellow wings, with small brown patches along the front edge of each forewing, make it unmistakable in its range.",
       "wiki": "https://en.wikipedia.org/wiki/Brimstone_moth"
     },
+    "59774": {
+      "name": "Blue Dasher",
+      "fact": "Males are bright blue with a yellow-striped thorax and metallic green eyes, while females have contrasting red eyes."
+    },
     "60342": {
       "name": "Western Ribbon Snake",
       "fact": "A whitish, unmarked upper lip stands out against the dark head, and the very long tail makes up about a third of its length."
@@ -2554,6 +2684,10 @@
       "name": "Vervet Monkey",
       "fact": "Leopards, martial eagles, rock pythons and baboons each get their own alarm call, which infants learn by observation alone.",
       "wiki": "https://en.wikipedia.org/wiki/Vervet_monkey"
+    },
+    "68139": {
+      "name": "Autumn Meadowhawk",
+      "fact": "Mature males have a red abdomen, and each hindwing carries a small patch of yellow to orange at its base."
     },
     "68273": {
       "name": "Pacific Fritillary",
@@ -2726,6 +2860,10 @@
       "fact": "The smallest duiker, it stands only 13 to 16 inches at the shoulder, with short spiky horns hidden in tufts of hair.",
       "wiki": "https://en.wikipedia.org/wiki/Philantomba_monticola"
     },
+    "74987": {
+      "name": "Kosrae Flying-fox",
+      "fact": "It has recovered to between 2,000 and 3,000 bats, though it still faces ongoing threats."
+    },
     "75052": {
       "name": "Javan Rusa",
       "fact": "Rusa is simply the Malay word for deer, and this Indonesian native has been introduced to many places in the Southern Hemisphere.",
@@ -2832,6 +2970,10 @@
       "fact": "Native to Papua New Guinea, this skink, also called the curious skink, has been introduced to Guam and Weno Island.",
       "wiki": "https://en.wikipedia.org/wiki/Carlia_ailanpalai"
     },
+    "97147": {
+      "name": "Eclipse Butterflyfish",
+      "fact": "A black patch ringed in blue sits under its dorsal fin, with two curved blue lines above the belly."
+    },
     "97152": {
       "name": "Wrought Iron Butterflyfish",
       "fact": "Unusually black for a butterflyfish, it sometimes gathers in huge numbers to graze in a tight, rippling 'wrought-iron ball'."
@@ -2857,6 +2999,10 @@
       "name": "Dapple Coris",
       "fact": "",
       "why": "Its Wikipedia article gives only its name and when it was first described."
+    },
+    "99331": {
+      "name": "Chalky Percher",
+      "fact": "One of Asia's most common dragonflies, it breeds in ponds, rice fields and ditches from the plains to the hills."
     },
     "99684": {
       "name": "European Edible Sea Urchin",
@@ -3036,6 +3182,14 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its other name and that it's a short-horned grasshopper."
     },
+    "116834": {
+      "name": "Sulphur-crested Cockatoo",
+      "fact": "Highly intelligent and sometimes so numerous it's treated as a pest, it was introduced to Perth, far outside its natural range."
+    },
+    "116839": {
+      "name": "Long-billed Corella",
+      "fact": "It uses its long pale beak to dig for roots and seeds, and has a reddish-pink face and forehead."
+    },
     "116846": {
       "name": "Glossy Black Cockatoo",
       "fact": "Males are blackish brown with bold red tail bands, while females show yellow neck markings and red tail bands barred with black."
@@ -3187,6 +3341,10 @@
       "name": "Indian Red Admiral",
       "fact": "Its caterpillar feeds on nettles and ramie, then folds a leaf, ties the edges together with silk and pupates inside."
     },
+    "125758": {
+      "name": "Northern Quahog",
+      "fact": "This edible hard clam lives along the eastern shores of the Americas, from Prince Edward Island to the Yucatán Peninsula."
+    },
     "125815": {
       "name": "Pearly Heath",
       "fact": "Easy to recognize by the broad white band under its hindwing, it usually sits in sunny spots with its wings closed."
@@ -3271,6 +3429,10 @@
       "name": "Egyptian Bird Grasshopper",
       "fact": "One of Europe's largest grasshoppers, it's easy to identify by its eyes, which have vertical black and white stripes."
     },
+    "133343": {
+      "name": "Middle-barred Minor",
+      "fact": "Its caterpillars feed inside the stems of grasses such as tufted hair-grass, and the adults fly from mid-May to late July."
+    },
     "133675": {
       "name": "Caribbean Land Hermit Crab",
       "fact": "Called the purple pincher for its purple claw, it breathes air through modified gills and can live far inland.",
@@ -3284,6 +3446,15 @@
     "134125": {
       "name": "Swedish Cornel",
       "fact": "Its four white 'petals' are really bracts around a tight cluster of small dark purple flowers, and its fruit is a red berry."
+    },
+    "134775": {
+      "name": "Fei's Stout Newt",
+      "fact": "",
+      "why": "Its Wikipedia article is one line, giving only its family and where it lives."
+    },
+    "134932": {
+      "name": "Asiatic Toad",
+      "fact": "Also called the Chusan Island toad, it ranges from China north to Sakhalin Island and reaches Japan's Miyako Islands."
     },
     "143025": {
       "name": "Bombus balteatus",
@@ -3336,6 +3507,11 @@
     "144521": {
       "name": "Pallas's Gull",
       "fact": "Easily the world's largest black-headed gull, it's the only gull this big to wear a black hood in summer."
+    },
+    "144626": {
+      "name": "Caroline Islands Swiftlet",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family, its range and its habitat."
     },
     "144747": {
       "name": "Australian Spectacled Monarch",
@@ -3560,6 +3736,11 @@
       "name": "Cliff Chipmunk",
       "fact": "Instead of fattening up like ground squirrels, it keeps food caches that it visits through the cold winter months."
     },
+    "198839": {
+      "name": "Silvery Pirate",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its family."
+    },
     "199621": {
       "name": "Tree Millipede",
       "fact": "",
@@ -3592,6 +3773,10 @@
       "name": "Scarlet-faced Liocichla",
       "fact": "It is found in Myanmar, Thailand, Vietnam and southern China, and was only recently split from the red-faced liocichla.",
       "wiki": "https://en.wikipedia.org/wiki/Liocichla_ripponi"
+    },
+    "201192": {
+      "name": "European Stonechat",
+      "fact": "Its English name comes from its call, which sounds like two stones knocked together."
     },
     "201282": {
       "name": "Eurasian Moorhen",
@@ -3915,6 +4100,10 @@
       "fact": "Found only in Brazil, this chachalaca is about 20 inches long and was long treated as part of other chachalaca species.",
       "wiki": "https://en.wikipedia.org/wiki/Ortalis_squamata"
     },
+    "339691": {
+      "name": "Asian Tit",
+      "fact": "Gray-backed with white underparts, it's told from the great tit by lacking that bird's greenish back and yellowish underside."
+    },
     "339816": {
       "name": "Yunnan Fulvetta",
       "fact": "",
@@ -3979,6 +4168,10 @@
       "name": "Red Sea Goatfish",
       "fact": "Once found only in the Red Sea and Gulf of Aden, it has turned up in the Mediterranean since 2012."
     },
+    "359401": {
+      "name": "Oriental Beetle",
+      "fact": "Native to Asia and first found in Japan in 1875, it's sometimes confused with the larger, more colorful Japanese beetle."
+    },
     "360024": {
       "name": "Copper Chafer",
       "fact": "It lives on pollen until summer, then switches to fruit like apples, and the high-carb fruit lets it travel longer."
@@ -3987,6 +4180,10 @@
       "name": "Texas Glowing Click Beetle",
       "fact": "Its light comes from glowing spots on each side of its thorax and a small light organ on its abdomen.",
       "wiki": "https://en.wikipedia.org/wiki/Deilelater"
+    },
+    "361669": {
+      "name": "Banded Yeoman",
+      "fact": "Underneath, a broad cream band runs across the forewings, and the hindwing band has an intense mother-of-pearl shine."
     },
     "362610": {
       "name": "Common Halfband",
@@ -4096,6 +4293,11 @@
       "fact": "Only about 2 inches long, this reef blenny feeds mainly on algae and is sold in the aquarium trade.",
       "wiki": "https://en.wikipedia.org/wiki/Ecsenius_opsifrontalis"
     },
+    "424743": {
+      "name": "Paravaejovis hoffmanni",
+      "fact": "",
+      "why": "It has no Wikipedia article."
+    },
     "424747": {
       "name": "Stripe-tailed Scorpion",
       "fact": "Brownish-tan stripes along its tail set it apart from the Arizona bark scorpion, and its venom isn't considered dangerous to people."
@@ -4110,6 +4312,14 @@
       "name": "African Hermit Spider",
       "fact": "This African spider has a foothold in Brazil, Colombia and Paraguay too, probably brought over by people in the late 1800s or earlier.",
       "wiki": "https://en.wikipedia.org/wiki/Nephilingis_cruentata"
+    },
+    "425915": {
+      "name": "Slender Digging Grasshopper",
+      "fact": "This bandwing grasshopper lives on bare ground in dry open places, from savanna to Mediterranean shrubland, across Africa and southern Europe."
+    },
+    "428590": {
+      "name": "Yellow False Tiger Moth",
+      "fact": "Its forewings are chrome yellow at the base and bluish black beyond, crossed by two bands of see-through white spots."
     },
     "429297": {
       "name": "Spiny Orb-Weaver Spider",
@@ -4143,6 +4353,10 @@
     "458935": {
       "name": "Icelandic Scallop",
       "fact": "Subfossil shells of this North Atlantic scallop turn up south of its present range, including in the British Isles."
+    },
+    "458941": {
+      "name": "Ellipes gurneyi",
+      "fact": "It looks like a tiny mole cricket and is only about a sixth to a fifth of an inch long."
     },
     "461788": {
       "name": "Rhagonycha nigritarsis",
@@ -4180,6 +4394,10 @@
       "name": "Scarabaeus cicatricosus",
       "fact": "Like its relative the sacred scarab, it feeds only on dung, rolling a piece away from the pile and burying it to eat underground.",
       "wiki": "https://en.wikipedia.org/wiki/Scarabaeus"
+    },
+    "467842": {
+      "name": "Yellow Glassy Tiger",
+      "fact": "Its bluish gray wings carry a large bright yellow patch at the base, and in Singapore it is probably extinct."
     },
     "468017": {
       "name": "Brown-hooded Cockroach",
@@ -4235,6 +4453,11 @@
     "475125": {
       "name": "Wedge-tailed Shearwater",
       "fact": "Pairs bond for several years, though a breeding season that ends in failure can lead to divorce."
+    },
+    "476680": {
+      "name": "Tianmu Sharp-nosed Frog",
+      "fact": "",
+      "why": "It has no Wikipedia article."
     },
     "480430": {
       "name": "Epipedonota nitida",
@@ -4585,6 +4808,10 @@
       "fact": "",
       "why": "It has no English Wikipedia article."
     },
+    "871060": {
+      "name": "Caribbean Ocean Surgeonfish",
+      "fact": "It changes shade with the bottom, light beige over sand and darker brown over rocks, with short blue lines radiating from the eye."
+    },
     "872122": {
       "name": "Southern Tree Agama",
       "fact": "Also called the black-necked agama, it lives across East, Central and southern Africa and is especially common in Kruger National Park.",
@@ -4636,6 +4863,11 @@
       "name": "Eastern Short-eared Rock Wallaby",
       "fact": "Once lumped in with the Kimberley's short-eared rock-wallaby, it's smaller and darker, with brighter limbs and bolder stripes on its head and flanks."
     },
+    "938626": {
+      "name": "Dundubia oopaga",
+      "fact": "",
+      "why": "It has no Wikipedia article."
+    },
     "963673": {
       "name": "Camponotus hemichlaena",
       "fact": "Carpenter ants like this one don't eat wood, and despite the name, only a few kinds even nest in it.",
@@ -4649,6 +4881,14 @@
     "974703": {
       "name": "Alpine Treasure Owlet",
       "fact": "Nobody has confirmed what its caterpillars eat in the wild, and ones raised from eggs in captivity didn't make it to adulthood."
+    },
+    "979598": {
+      "name": "Brown-throated Sunbird",
+      "fact": "It lives in all sorts of semi-open country across Southeast Asia, from Myanmar to the Lesser Sundas and the western Philippines."
+    },
+    "979813": {
+      "name": "Pygmy Cormorant",
+      "fact": "It breeds in southeastern Europe and southwestern Asia, and turns up in western Europe only as a rare vagrant."
     },
     "980018": {
       "name": "Black-faced Ibis",
@@ -4698,6 +4938,10 @@
       "name": "Inland Hooded Snake",
       "fact": "A solid glossy black hood covers the top of its head and nape, set against a brick-red back and white belly."
     },
+    "1127986": {
+      "name": "Mariana Monitor",
+      "fact": "Its Chamorro name is hilitai, and it was long thought to be mangrove monitors brought to Pacific islands for meat."
+    },
     "1130843": {
       "name": "Christmas Island Blue Crab",
       "fact": "Found only near fresh water on Christmas Island, it was first recorded in 1900 but only recognized as its own species in 2012."
@@ -4723,6 +4967,11 @@
       "name": "East Aegean Green Lizard",
       "fact": "",
       "why": "Its Wikipedia article is a two-line stub that gives only its family and range."
+    },
+    "1224373": {
+      "name": "Grenadine Ameiva",
+      "fact": "",
+      "why": "Its Wikipedia article is one line, giving only its family and the two islands it lives on."
     },
     "1225676": {
       "name": "Wahlberg’s Striped Skink",
@@ -4806,6 +5055,10 @@
       "fact": "Dik-diks are named for their call, a trumpet-like 'zik-zik' they give while zigzagging away from danger to a nearby thicket.",
       "wiki": "https://en.wikipedia.org/wiki/Kirk's_dik-dik"
     },
+    "1431867": {
+      "name": "Southern Bushbuck",
+      "fact": "Mostly solitary and territorial, this browsing antelope stands about 3 feet at the shoulder and weighs up to about 175 pounds."
+    },
     "1432781": {
       "name": "Chimango Caracara",
       "fact": "The commonest raptor through much of Chile and Argentina, it often follows farmers as they plow, sometimes more than 100 birds at once."
@@ -4878,6 +5131,10 @@
       "fact": "A variable butterfly, it is most often black with white bands and patches, and both sexes come in the same range of colors.",
       "wiki": "https://en.wikipedia.org/wiki/Acraea_esebria"
     },
+    "1494783": {
+      "name": "Gilthead Seabream",
+      "fact": "A highly prized food fish of the Mediterranean and eastern Atlantic, it's also an important species in fish farming."
+    },
     "1500741": {
       "name": "Gem Anemone",
       "fact": "Wart-like bumps cover the sides of this small anemone, which stands up to about 2 inches tall.",
@@ -4915,6 +5172,11 @@
       "name": "Maasai Giraffe",
       "fact": "Tanzania's national animal, it has jagged, leaf-like blotches that run all the way from its hooves to its head.",
       "wiki": "https://en.wikipedia.org/wiki/Masai_giraffe"
+    },
+    "1533987": {
+      "name": "Chestnut Clam",
+      "fact": "",
+      "why": "It has no Wikipedia article."
     },
     "1550620": {
       "name": "Common White-legged Quadrate Toktokkie",

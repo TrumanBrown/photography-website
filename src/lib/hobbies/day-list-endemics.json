@@ -125,6 +125,11 @@
       "name": "Green Canary Blenny",
       "label": "Found only in Tonga",
       "source": "a species of combtooth blenny found in the Pacific ocean where it is only known from Tonga."
+    },
+    "10594:74987": {
+      "name": "Kosrae Flying-fox",
+      "label": "Found nowhere else",
+      "source": "a species of megabat in the genus Pteropus found on the island of Kosrae, Micronesia."
     }
   }
 }

@@ -508,6 +508,13 @@ const NEAR_KM = 4500;
 const NEAR_SHARE = 0.8;
 /** The fewest species with two local records a place can make a round from. */
 const MIN_CANDIDATES = 30;
+/**
+ * Livestock, never a clue: iNaturalist lets a herd that roams free reach
+ * research grade, and Lake Titicaca's first build drew the llama and the
+ * alpaca (2026-11-29), the same mistake as the domestic horse and cat in
+ * lesson 3. By taxon id.
+ */
+const DOMESTIC = new Set([121026, 319688]);
 
 /**
  * INAT_OPEN=1 reads the world and ring counts from the local copy of
@@ -704,7 +711,8 @@ async function survey(entry) {
     // Two or more local records: a single record is often a vagrant,
     // an escape, or a misidentification, none of which belong in a puzzle
     // that claims to describe a place.
-    .filter((s) => s.local >= 2);
+    .filter((s) => s.local >= 2)
+    .filter((s) => !DOMESTIC.has(s.id));
   // Six bands of reach need a list to choose from. Under this many there's
   // no round in it, so don't spend the ring counts finding that out.
   if (candidates.length < MIN_CANDIDATES) {
