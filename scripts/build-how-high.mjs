@@ -44,7 +44,8 @@
  *  - Wikidata (CC0): each spot's published height and each high point's
  *    name, height and position (P2044 elevation above sea level, P625
  *    coordinates). The build refuses a spot whose height from the tiles is
- *    more than 50 m from the published figure, and records both.
+ *    more than 50 m from the published figure (100 ft for More spots), and
+ *    a More town whose pin is more than 1 km from its Wikidata point.
  *  - Photos from the iNaturalist open-data bucket under CC0, CC BY or
  *    CC BY-SA only, never NC or ND. One photo per species, used in every
  *    round it's in. Every photo is looked at by eye before it ships: the
@@ -62,9 +63,10 @@
  * counts once and can't make a widespread animal's band look narrow.
  *
  * The six for a spot are chosen from the animals recorded there that month:
- * bands near the spot's height first, at most four birds, never one whose
- * name gives the place away, then played from the widest band to the
- * narrowest. `picks` on a spot overrides the choice.
+ * bands near the spot's height first, at most four birds (a spot without
+ * two other animals to make six is left out), never one whose name gives
+ * the place away, then played from the widest band to the narrowest.
+ * `picks` on a spot overrides the choice.
  *
  * The land drawn on the answer is a straight line through the spot towards
  * its named high point, out past the high point, heights from the same tiles.
@@ -139,6 +141,16 @@ const MIN_APART_KM = 5;
  * (the slopes above a town, a summit above a pass).
  */
 const LOCAL_SLACK = 120;
+/**
+ * More spots' answer may sit at most 100 ft from the tiles at the pin, so a
+ * guess that matches the land under the pin scores in full (Brookmont's
+ * 121 ft sat 160 ft under its pin). The daily set keeps the older 50 m.
+ */
+const MORE_TILE_FT = 100;
+/** A More town's pin within this of its Wikidata point, in km (Coquitlam's sat in Port Coquitlam). */
+const PIN_KM = 1;
+/** At most this many birds in a round's six. */
+const MAX_BIRDS = 4;
 /**
  * Never a clue: people and animals kept by people (the honey bee included),
  * and animals whose openly licensed photos all failed a look by eye (a hand,
@@ -238,13 +250,19 @@ function localHere(spot) {
 /* --------------------------------------------------------- iNaturalist */
 
 async function busiestMonth(spot) {
+  return (await monthsRanked(spot))[0];
+}
+
+/** The months with records round the spot, busiest first. */
+async function monthsRanked(spot) {
   // Too few local records to tell the months apart: ask the API once.
   const seen = HERE[spot.id]?.months.reduce((a, b) => a + b, 0) ?? 0;
   if (LOCAL && seen >= 50) {
     const m = localHere(spot).months;
-    let best = 1;
-    for (let i = 2; i <= 12; i++) if (m[i] > m[best]) best = i;
-    return best;
+    return [...Array(12).keys()]
+      .map((i) => i + 1)
+      .filter((i) => m[i] > 0)
+      .sort((a, b) => m[b] - m[a] || a - b);
   }
   const j = await api(
     V1 +
@@ -260,7 +278,10 @@ async function busiestMonth(spot) {
       }),
   );
   const m = j.results.month_of_year;
-  return Object.entries(m).sort((a, b) => b[1] - a[1])[0][0] | 0;
+  return Object.entries(m)
+    .filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k]) => k | 0);
 }
 
 async function speciesHere(spot, month) {
@@ -277,7 +298,8 @@ async function speciesHere(spot, month) {
       .filter((r) => r.count >= 2 && !SKIP_TAXA.has(r.id))
       .sort((a, b) => b.count - a.count || a.id - b.id)
       .slice(0, 80);
-    await namesFor(counts.slice(0, 30).map((r) => r.id));
+    // Sixty deep, so a spot with four birds can find other animals.
+    await namesFor(counts.slice(0, 60).map((r) => r.id));
     return counts
       .filter((r) => NAMES[r.id] && !NAMES[r.id].missing)
       .filter((r) => NAMES[r.id].rank === "species")
@@ -610,6 +632,19 @@ async function published(spot, tile) {
     throw new Error(
       `tiles say ${Math.round(tile)} m, ${w.name} is published at ${f.m} m`,
     );
+  if (spot.set === "more" && Math.abs(f.ft - tile * FT_PER_M) > MORE_TILE_FT)
+    throw new Error(
+      `tiles say ${fmt(tile * FT_PER_M)} ft, ${w.name} is published at ${fmt(f.ft)} ft, more than ${MORE_TILE_FT} ft apart`,
+    );
+  if (
+    spot.set === "more" &&
+    spot.kind === "town" &&
+    w.lat != null &&
+    kmBetween(spot, w) > PIN_KM
+  )
+    throw new Error(
+      `the pin is ${kmBetween(spot, w).toFixed(1)} km from ${w.name}'s point on Wikidata`,
+    );
   return { ...f, name: spot.published?.name ?? w.name, wiki: w.wiki };
 }
 
@@ -737,19 +772,22 @@ function choose(cands, height) {
       for (const i of [want + d, want - d]) {
         const c = pool[i];
         if (!c || out.includes(c)) continue;
-        if (c.group === "Aves" && birds() >= 4) continue;
+        if (c.group === "Aves" && birds() >= MAX_BIRDS) continue;
         best = c;
         break;
       }
     if (best) out.push(best);
   }
-  // Too few: the next fair ones whatever they are, then the nearest misses.
+  // Too few: the next fair ones, then the nearest misses, still at most
+  // four birds.
   for (const c of [
     ...pool,
     ...all.filter((c) => !fair(c)).sort((a, b) => a.miss - b.miss),
   ]) {
     if (out.length >= 6) break;
-    if (!out.includes(c)) out.push(c);
+    if (out.includes(c)) continue;
+    if (c.group === "Aves" && birds() >= MAX_BIRDS) continue;
+    out.push(c);
   }
   return out.sort((a, b) => b.width - a.width);
 }
@@ -812,7 +850,13 @@ async function candidates(spot, month, deep = false) {
   // iNaturalist allows an address about 10,000 requests a day.
   const jobs = [];
   let fresh = 0;
-  for (const s of here.slice(0, max)) {
+  // Beyond the first `max`, up to six of the spot's other animals that
+  // aren't birds, so a round held to four birds can still make six.
+  const extra = here
+    .slice(max)
+    .filter((s) => s.group !== "Aves")
+    .slice(0, 6);
+  for (const s of [...here.slice(0, max), ...extra]) {
     const name = speciesName(s.common);
     if (namesPlace(name, words)) continue;
     const known = table.get(s.id);
@@ -827,7 +871,12 @@ async function candidates(spot, month, deep = false) {
       );
       continue;
     }
-    if (!spot.launch && fresh >= fresh0 && !hasCells(s.id)) continue;
+    if (
+      !spot.launch &&
+      fresh >= fresh0 + (extra.includes(s) ? extra.length : 0) &&
+      !hasCells(s.id)
+    )
+      continue;
     fresh++;
     const pts = await cells(s.id);
     jobs.push(
@@ -1009,6 +1058,12 @@ async function buildRound(spot, built) {
     }
     if (six.length < 6) throw new Error(`only ${six.length} animals`);
   }
+  // The daily set keeps the six it shipped with.
+  const birdCount = six.filter((c) => c.group === "Aves").length;
+  if (spot.set === "more" && !spot.picks && birdCount > MAX_BIRDS)
+    throw new Error(
+      `${birdCount} birds in the six, and not two other animals to swap in`,
+    );
   for (const s of six) {
     const e = await entry(s);
     if (!e) throw new Error(`no usable photo for ${s.name}`);
@@ -1301,7 +1356,29 @@ async function build() {
       }
       const fresh = !built.has(spot.id) || REBUILD.has(spot.id);
       try {
-        const { round, record: rec } = await buildRound(spot, built);
+        let res;
+        try {
+          res = await buildRound({ ...spot, set }, built);
+        } catch (e) {
+          // A More spot whose busiest month can't make six with at most
+          // four birds tries its next two busiest months.
+          if (
+            set !== "more" ||
+            spot.month ||
+            !/birds in the six/.test(e.message)
+          )
+            throw e;
+          for (const m of (await monthsRanked(spot)).slice(1, 3)) {
+            try {
+              res = await buildRound({ ...spot, set, month: m }, built);
+              break;
+            } catch (e2) {
+              if (["NotCached", "Throttled"].includes(e2.name)) throw e2;
+            }
+          }
+          if (!res) throw e;
+        }
+        const { round, record: rec } = res;
         rounds.push(round);
         record[spot.id] = rec;
         delete rejects[spot.id];

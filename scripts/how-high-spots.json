@@ -2429,8 +2429,8 @@
       "region": "British Columbia, Canada",
       "state": "British Columbia",
       "country": "Canada",
-      "lat": 49.26667,
-      "lon": -122.78333,
+      "lat": 49.2839,
+      "lon": -122.7919,
       "place": "Q643215",
       "peak": "Q116788564",
       "kind": "town"
@@ -14546,8 +14546,8 @@
       "region": "California",
       "state": "California",
       "country": "United States",
-      "lat": 37.5728,
-      "lon": -118.791,
+      "lat": 37.5839,
+      "lon": -118.784,
       "place": "Q6007966",
       "peak": "Q6922255",
       "kind": "town"
@@ -15486,18 +15486,6 @@
       "kind": "town"
     },
     {
-      "id": "st-mary-s",
-      "name": "St. Mary's",
-      "region": "Arapaho National Forest, Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 39.8203,
-      "lon": -105.649,
-      "place": "Q2364236",
-      "peak": "Q2803733",
-      "kind": "town"
-    },
-    {
       "id": "silverton",
       "name": "Silverton",
       "region": "Colorado",
@@ -15778,7 +15766,7 @@
       "region": "Antofagasta Region, Chile",
       "state": "Antofagasta Region",
       "country": "Chile",
-      "lat": -22.33139,
+      "lat": -22.32779,
       "lon": -68.01028,
       "place": "Q519756",
       "peak": "Q3241635",
@@ -16191,18 +16179,6 @@
       "kind": "pass"
     },
     {
-      "id": "choquepuquio",
-      "name": "Choquepuquio",
-      "region": "Cusco Department, Peru",
-      "state": "Cusco Department",
-      "country": "Peru",
-      "lat": -13.61944,
-      "lon": -71.72222,
-      "place": "Q5103701",
-      "peak": "Q18345719",
-      "kind": "site"
-    },
-    {
       "id": "pawnee-pass-indian-peaks",
       "name": "Pawnee Pass",
       "region": "Colorado",
@@ -16249,18 +16225,6 @@
       "place": "Q6874581",
       "peak": "Q49053470",
       "kind": "lake"
-    },
-    {
-      "id": "mount-eisen",
-      "name": "Mount Eisen",
-      "region": "Sequoia-Kings Canyon Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 36.49828,
-      "lon": -118.56851,
-      "place": "Q49052549",
-      "peak": "Q6921611",
-      "kind": "summit"
     },
     {
       "id": "fletcher-mountain",
@@ -16417,30 +16381,6 @@
       "kind": "summit"
     },
     {
-      "id": "chief-cheley-peak",
-      "name": "Chief Cheley Peak",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 40.36721,
-      "lon": -105.77418,
-      "place": "Q19460967",
-      "peak": "Q1317383",
-      "kind": "summit"
-    },
-    {
-      "id": "north-peak",
-      "name": "North Peak",
-      "region": "Yosemite Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.98224,
-      "lon": -119.3147,
-      "place": "Q14683509",
-      "peak": "Q1862168",
-      "kind": "summit"
-    },
-    {
       "id": "mount-edwards",
       "name": "Mount Edwards",
       "region": "Colorado",
@@ -16450,18 +16390,6 @@
       "lon": -105.794,
       "place": "Q14684978",
       "peak": "Q740336",
-      "kind": "summit"
-    },
-    {
-      "id": "tenaya-peak",
-      "name": "Tenaya Peak",
-      "region": "Yosemite Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.82854,
-      "lon": -119.44321,
-      "place": "Q23950161",
-      "peak": "Q2753855",
       "kind": "summit"
     },
     {
@@ -16477,18 +16405,6 @@
       "kind": "summit"
     },
     {
-      "id": "unicorn-peak-california",
-      "name": "Unicorn Peak",
-      "region": "Yosemite Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.84548,
-      "lon": -119.3821,
-      "place": "Q27510721",
-      "peak": "Q2753855",
-      "kind": "summit"
-    },
-    {
       "id": "bosentrift",
       "name": "Bösentrift",
       "region": "Canton of Valais, Switzerland",
@@ -16498,18 +16414,6 @@
       "lon": 7.80275,
       "place": "Q5005186",
       "peak": "Q673716",
-      "kind": "summit"
-    },
-    {
-      "id": "independence-peak",
-      "name": "Independence Peak",
-      "region": "John Muir Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 36.76077,
-      "lon": -118.33232,
-      "place": "Q49038369",
-      "peak": "Q822964",
       "kind": "summit"
     },
     {
@@ -16537,42 +16441,6 @@
       "kind": "summit"
     },
     {
-      "id": "crystal-crag",
-      "name": "Crystal Crag",
-      "region": "Inyo National Forest, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.59111,
-      "lon": -119.01361,
-      "place": "Q35736608",
-      "peak": "Q1405920",
-      "kind": "summit"
-    },
-    {
-      "id": "mitchell-peak-wyoming",
-      "name": "Mitchell Peak (Wyoming)",
-      "region": "Wyoming",
-      "state": "Wyoming",
-      "country": "United States",
-      "lat": 42.76833,
-      "lon": -109.19833,
-      "place": "Q16895262",
-      "peak": "Q8023948",
-      "kind": "summit"
-    },
-    {
-      "id": "mount-scowden",
-      "name": "Mount Scowden",
-      "region": "Hoover Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 38.00826,
-      "lon": -119.25988,
-      "place": "Q49054517",
-      "peak": "Q1862168",
-      "kind": "summit"
-    },
-    {
       "id": "mount-buckskin",
       "name": "Mount Buckskin",
       "region": "Colorado",
@@ -16595,18 +16463,6 @@
       "place": "Q15221546",
       "peak": "Q15132",
       "kind": "site"
-    },
-    {
-      "id": "north-arapaho-peak",
-      "name": "North Arapaho Peak",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 40.02667,
-      "lon": -105.65,
-      "place": "Q7053957",
-      "peak": "Q8526744",
-      "kind": "summit"
     },
     {
       "id": "liberty-peak",
@@ -16669,18 +16525,6 @@
       "kind": "lake"
     },
     {
-      "id": "mount-bancroft",
-      "name": "Mount Bancroft",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 39.84165,
-      "lon": -105.70056,
-      "place": "Q28056289",
-      "peak": "Q2803733",
-      "kind": "summit"
-    },
-    {
       "id": "pointe-des-grands",
       "name": "Pointe des Grands",
       "region": "Canton of Valais, Switzerland",
@@ -16690,18 +16534,6 @@
       "lon": 6.98978,
       "place": "Q136824",
       "peak": "Q583",
-      "kind": "summit"
-    },
-    {
-      "id": "littles-peak",
-      "name": "Littles Peak",
-      "region": "Grand Teton National Park, Wyoming",
-      "state": "Wyoming",
-      "country": "United States",
-      "lat": 43.8061,
-      "lon": -110.87,
-      "place": "Q6653046",
-      "peak": "Q2078034",
       "kind": "summit"
     },
     {
@@ -16906,18 +16738,6 @@
       "kind": "lake"
     },
     {
-      "id": "trail-crest",
-      "name": "Trail Crest",
-      "region": "Sequoia-Kings Canyon Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 36.5591,
-      "lon": -118.291,
-      "place": "Q18157253",
-      "peak": "Q235539",
-      "kind": "pass"
-    },
-    {
       "id": "torino-hut",
       "name": "Torino Hut",
       "region": "Aosta Valley, Italy",
@@ -16977,18 +16797,6 @@
       "kind": "town"
     },
     {
-      "id": "vail-pass",
-      "name": "Vail Pass",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 39.5306,
-      "lon": -106.217,
-      "place": "Q124381",
-      "peak": "Q2122147",
-      "kind": "pass"
-    },
-    {
       "id": "uspallata-pass",
       "name": "Uspallata Pass",
       "region": "Chile",
@@ -17034,18 +16842,6 @@
       "place": "Q2638247",
       "peak": "Q1507682",
       "kind": "town"
-    },
-    {
-      "id": "glen-pass",
-      "name": "Glen Pass",
-      "region": "California",
-      "state": "California",
-      "country": "United States",
-      "lat": 36.7888,
-      "lon": -118.413,
-      "place": "Q5567959",
-      "peak": "Q822964",
-      "kind": "pass"
     },
     {
       "id": "puquio",
@@ -17284,18 +17080,6 @@
       "lon": -67.59172,
       "place": "Q7376599",
       "peak": "Q22428713",
-      "kind": "lake"
-    },
-    {
-      "id": "bernice-lake",
-      "name": "Bernice Lake",
-      "region": "Yosemite Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.7663,
-      "lon": -119.333,
-      "place": "Q19600460",
-      "peak": "Q2753855",
       "kind": "lake"
     },
     {
@@ -17644,18 +17428,6 @@
       "kind": "lake"
     },
     {
-      "id": "cottonwood-lakes",
-      "name": "Cottonwood Lakes",
-      "region": "John Muir Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 36.4972,
-      "lon": -118.2159,
-      "place": "Q123573459",
-      "peak": "Q235539",
-      "kind": "lake"
-    },
-    {
       "id": "lawn-lake",
       "name": "Lawn Lake",
       "region": "Rocky Mountain National Park, Colorado",
@@ -17727,18 +17499,6 @@
       "kind": "pass"
     },
     {
-      "id": "hehuanshan",
-      "name": "Hehuanshan",
-      "region": "Nantou County, Taiwan",
-      "state": "Nantou County",
-      "country": "Taiwan",
-      "lat": 24.18139,
-      "lon": 121.28139,
-      "place": "Q714379",
-      "peak": "Q10942220",
-      "kind": "summit"
-    },
-    {
       "id": "thunder-lake",
       "name": "Thunder Lake",
       "region": "Rocky Mountain National Park, Colorado",
@@ -17785,18 +17545,6 @@
       "place": "Q5247872",
       "peak": "Q14081",
       "kind": "town"
-    },
-    {
-      "id": "duck-pass",
-      "name": "Duck Pass",
-      "region": "John Muir Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.5588,
-      "lon": -118.9626,
-      "place": "Q119701310",
-      "peak": "Q23950187",
-      "kind": "pass"
     },
     {
       "id": "cabanaconde",
@@ -17919,18 +17667,6 @@
       "kind": "town"
     },
     {
-      "id": "treasure-lakes",
-      "name": "Treasure Lakes",
-      "region": "John Muir Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.1425,
-      "lon": -118.5727,
-      "place": "Q123556178",
-      "peak": "Q4327485",
-      "kind": "lake"
-    },
-    {
       "id": "chucuito",
       "name": "Chucuito",
       "region": "Puno Department, Peru",
@@ -17941,6 +17677,366 @@
       "place": "Q130144",
       "peak": "Q19421493",
       "kind": "town"
+    },
+    {
+      "id": "alpine-pond",
+      "name": "Alpine Pond",
+      "region": "Cedar Breaks National Monument, Utah",
+      "state": "Utah",
+      "country": "United States",
+      "lat": 37.63653,
+      "lon": -112.82407,
+      "place": "Q105955593",
+      "peak": "Q4964000",
+      "kind": "lake"
+    },
+    {
+      "id": "clear-lake",
+      "name": "Clear Lake",
+      "region": "San Juan National Forest, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 37.82639,
+      "lon": -107.78639,
+      "place": "Q49300632",
+      "peak": "Q6924620",
+      "kind": "lake"
+    },
+    {
+      "id": "serene-lake",
+      "name": "Serene Lake",
+      "region": "Inyo National Forest, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.43839,
+      "lon": -118.74433,
+      "place": "Q123585438",
+      "peak": "Q6922255",
+      "kind": "lake"
+    },
+    {
+      "id": "wall-lake",
+      "name": "Wall Lake",
+      "region": "Wasatch–Cache National Forest, Utah",
+      "state": "Utah",
+      "country": "United States",
+      "lat": 40.69788,
+      "lon": -110.96108,
+      "place": "Q97052949",
+      "peak": "Q5686360",
+      "kind": "lake"
+    },
+    {
+      "id": "little-george-lake",
+      "name": "Little George Lake",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.18909,
+      "lon": -118.61063,
+      "place": "Q123561916",
+      "peak": "Q4327485",
+      "kind": "lake"
+    },
+    {
+      "id": "lost-lake",
+      "name": "Lost Lake",
+      "region": "Rocky Mountain National Park, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.50778,
+      "lon": -105.60111,
+      "place": "Q49304821",
+      "peak": "Q5430083",
+      "kind": "lake"
+    },
+    {
+      "id": "vermilion-lake",
+      "name": "Vermilion Lake",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.43113,
+      "lon": -118.92673,
+      "place": "Q123470169",
+      "peak": "Q23950187",
+      "kind": "lake"
+    },
+    {
+      "id": "mulkey-pass",
+      "name": "Mulkey Pass",
+      "region": "Golden Trout Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.42966,
+      "lon": -118.16509,
+      "place": "Q118170700",
+      "peak": "Q235539",
+      "kind": "pass"
+    },
+    {
+      "id": "dore-pass",
+      "name": "Doré Pass",
+      "region": "Hoover Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.98453,
+      "lon": -119.2611,
+      "place": "Q118442745",
+      "peak": "Q1862168",
+      "kind": "pass"
+    },
+    {
+      "id": "hurd-lake",
+      "name": "Hurd Lake",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.15541,
+      "lon": -118.56272,
+      "place": "Q123556261",
+      "peak": "Q4327485",
+      "kind": "lake"
+    },
+    {
+      "id": "shrine-pass",
+      "name": "Shrine Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.5472,
+      "lon": -106.242,
+      "place": "Q8557526",
+      "peak": "Q2122147",
+      "kind": "pass"
+    },
+    {
+      "id": "rogers-pass-colorado",
+      "name": "Rogers Pass (Colorado)",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.8708,
+      "lon": -105.696,
+      "place": "Q14685083",
+      "peak": "Q2054108",
+      "kind": "pass"
+    },
+    {
+      "id": "north-lake",
+      "name": "North Lake",
+      "region": "Bridger–Teton National Forest, Wyoming",
+      "state": "Wyoming",
+      "country": "United States",
+      "lat": 42.75565,
+      "lon": -109.2064,
+      "place": "Q134531414",
+      "peak": "Q8023948",
+      "kind": "lake"
+    },
+    {
+      "id": "paintbrush-divide",
+      "name": "Paintbrush Divide",
+      "region": "Grand Teton National Park, Wyoming",
+      "state": "Wyoming",
+      "country": "United States",
+      "lat": 43.7931,
+      "lon": -110.818,
+      "place": "Q7124991",
+      "peak": "Q2078034",
+      "kind": "pass"
+    },
+    {
+      "id": "silver-lake",
+      "name": "Silver Lake",
+      "region": "Arapaho National Forest, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.83103,
+      "lon": -105.63967,
+      "place": "Q112919991",
+      "peak": "Q2054108",
+      "kind": "lake"
+    },
+    {
+      "id": "fletcher-lake",
+      "name": "Fletcher Lake",
+      "region": "Yosemite Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.79667,
+      "lon": -119.34103,
+      "place": "Q27596673",
+      "peak": "Q2753855",
+      "kind": "lake"
+    },
+    {
+      "id": "barney-lake",
+      "name": "Barney Lake",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.56532,
+      "lon": -118.96924,
+      "place": "Q123512250",
+      "peak": "Q1405920",
+      "kind": "lake"
+    },
+    {
+      "id": "wilts-col",
+      "name": "Wilts Col",
+      "region": "Yosemite Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.83404,
+      "lon": -119.39932,
+      "place": "Q119627331",
+      "peak": "Q2753855",
+      "kind": "pass"
+    },
+    {
+      "id": "upper-mccabe-lake",
+      "name": "Upper McCabe Lake",
+      "region": "Yosemite Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.9957,
+      "lon": -119.3232,
+      "place": "Q27556446",
+      "peak": "Q1862168",
+      "kind": "lake"
+    },
+    {
+      "id": "matlock-lake",
+      "name": "Matlock Lake",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.76365,
+      "lon": -118.35753,
+      "place": "Q123584877",
+      "peak": "Q822964",
+      "kind": "lake"
+    },
+    {
+      "id": "halfmoon-pass",
+      "name": "Halfmoon Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.0144,
+      "lon": -105.678,
+      "place": "Q14684556",
+      "peak": "Q7053957",
+      "kind": "pass"
+    },
+    {
+      "id": "muir-lake",
+      "name": "Muir Lake",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.49985,
+      "lon": -118.20938,
+      "place": "Q123580546",
+      "peak": "Q235539",
+      "kind": "lake"
+    },
+    {
+      "id": "frog-pond",
+      "name": "Frog Pond",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.57775,
+      "lon": -118.26917,
+      "place": "Q123573420",
+      "peak": "Q235539",
+      "kind": "lake"
+    },
+    {
+      "id": "second-lake",
+      "name": "Second Lake",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.12375,
+      "lon": -118.48758,
+      "place": "Q123518757",
+      "peak": "Q4327485",
+      "kind": "lake"
+    },
+    {
+      "id": "sawtooth-pass",
+      "name": "Sawtooth Pass",
+      "region": "John Krebs Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.46022,
+      "lon": -118.56259,
+      "place": "Q117957940",
+      "peak": "Q6921611",
+      "kind": "pass"
+    },
+    {
+      "id": "lower-rae-lake",
+      "name": "Lower Rae Lake",
+      "region": "Sequoia-Kings Canyon Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.81451,
+      "lon": -118.40671,
+      "place": "Q123021279",
+      "peak": "Q822964",
+      "kind": "lake"
+    },
+    {
+      "id": "azure-lake",
+      "name": "Azure Lake",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.37139,
+      "lon": -105.77167,
+      "place": "Q794347",
+      "peak": "Q1317383",
+      "kind": "lake"
+    },
+    {
+      "id": "laguna-termal",
+      "name": "Laguna Termal",
+      "region": "Caldas Department, Colombia",
+      "state": "Caldas Department",
+      "country": "Colombia",
+      "lat": 4.93333,
+      "lon": -75.36667,
+      "place": "Q23682202",
+      "peak": "Q2956713",
+      "kind": "lake"
+    },
+    {
+      "id": "wuling-mountain-pass",
+      "name": "Wuling (mountain pass)",
+      "region": "Nantou County, Taiwan",
+      "state": "Nantou County",
+      "country": "Taiwan",
+      "lat": 24.13722,
+      "lon": 121.27581,
+      "place": "Q11124165",
+      "peak": "Q10942220",
+      "kind": "pass"
+    },
+    {
+      "id": "rumicolca",
+      "name": "Rumicolca",
+      "region": "Cusco Department, Peru",
+      "state": "Cusco Department",
+      "country": "Peru",
+      "lat": -13.62167,
+      "lon": -71.70759,
+      "place": "Q2503884",
+      "peak": "Q18345719",
+      "kind": "site"
     }
   ]
 }

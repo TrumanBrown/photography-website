@@ -132,6 +132,10 @@ describe("How high's sets", () => {
       if (r.pub.unit === "m") expect(Math.abs(r.ft % 10), r.id).toBe(0);
       expect(r.pub.src, r.id).toMatch(/^https:\/\//);
     }
+    // More spots: within 100 ft, so a guess that matches the land under the
+    // pin scores in full (the second audit's Brookmont sat 160 ft under it).
+    for (const r of MORE.rounds)
+      expect(Math.abs(r.ft - r.tile * FT), r.id).toBeLessThanOrEqual(100);
   });
 
   it("deal six animals a round, widest band first", () => {
@@ -150,6 +154,13 @@ describe("How high's sets", () => {
         expect(ANIMALS.has(s.group), `${r.id} ${s.name}`).toBe(true);
         expect(s.band[0]).toBeLessThanOrEqual(s.band[1]);
       }
+    }
+    // At most four birds in a More round (the daily set keeps what it shipped).
+    for (const r of MORE.rounds) {
+      const birds = r.six.filter(
+        (id) => MORE.species[String(id)].group === "Aves",
+      ).length;
+      expect(birds, r.id).toBeLessThanOrEqual(4);
     }
   });
 

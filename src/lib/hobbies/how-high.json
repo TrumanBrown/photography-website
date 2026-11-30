@@ -2,7 +2,7 @@
   "built": "2026-11-30",
   "epoch": "2026-11-28",
   "radiusKm": 2,
-  "moreReady": true,
+  "moreReady": false,
   "attribution": [
     "ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736",
     "Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017",
@@ -2012,10 +2012,10 @@
       "sci": "Salvelinus fontinalis",
       "group": "Actinopterygii",
       "band": [243, 2122],
-      "photo": 81903859,
+      "photo": 682668050,
       "ext": "jpg",
-      "by": "James St. John",
-      "licence": "CC BY"
+      "by": "Jack Wander",
+      "licence": "CC0"
     },
     "49728": {
       "name": "Pustulose wart slug",
@@ -2482,9 +2482,9 @@
       "sci": "Anaxyrus woodhousii",
       "group": "Amphibia",
       "band": [385, 1441],
-      "photo": 11915662,
-      "ext": "jpg",
-      "by": "Katja Schulz",
+      "photo": 146239309,
+      "ext": "jpeg",
+      "by": "RJ Baltierra",
       "licence": "CC BY"
     },
     "65450": {
