@@ -7480,10 +7480,10 @@
       "lon": 7.68444,
       "sea": false,
       "month": 7,
-      "ft": 8540,
+      "ft": 8700,
       "tile": 2604,
       "pub": {
-        "unit": "ground",
+        "unit": "m",
         "name": "Punta Marguareis",
         "src": "https://www.wikidata.org/wiki/Q1767616"
       },

@@ -1007,16 +1007,19 @@ Three are set by hand from the agency that publishes them: Mount Rainier
 Pikes Peak 14,115 ft (the Forest Service) and Telescope Peak 11,049 ft (the
 Park Service).
 
-Sixteen daily spots from 2026-11-30 on had a published figure more than
+Fifteen daily spots from 2026-11-30 on had a published figure more than
 100 ft from the ground at their pin, though every pin sat on its place's
-Wikidata point (Lake Louise, Tokyo, Tucson, Guanajuato, Montpellier, Punta
-Marguareis, Conococha Lake, Mount Rushmore, Centennial, Centerville, Brian
-Head, Romagnese, Grazalema, Boerne, Lahaina and Morongo Valley), so they
-answer with the ground at the pin from the tiles, to the nearest 10 ft
+Wikidata point (Lake Louise, Tokyo, Tucson, Guanajuato, Montpellier,
+Conococha Lake, Mount Rushmore, Centennial, Centerville, Brian Head,
+Romagnese, Grazalema, Boerne, Lahaina and Morongo Valley), so they answer
+with the ground at the pin from the tiles, to the nearest 10 ft
 (`answer: "ground"` on the spot), and the credits say so. The first two days
-had been played and keep their figures. For a sharp summit (Punta Marguareis,
-Mount Rushmore) the tiles read low, so its answer sits under the summit's
-surveyed height.
+had been played and keep their figures. National bare-ground surveys agree
+with the new answers within 30 ft: USGS's point service at the eight US
+pins, Japan's GSI at Tokyo, France's IGN at Montpellier and Canada's CDEM at
+Lake Louise. Punta Marguareis was the sixteenth and keeps its surveyed
+8,700 ft: the tiles read its sharp top at 8,540 ft, but IGN's 1 m survey
+puts the pin at 8,635 ft, closer to the published figure.
 
 **Scoring and tiers.** The answer is the spot's published height in feet,
 and the score is the cap for the cards you saw times how close you were: all
