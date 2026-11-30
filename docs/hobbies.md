@@ -1007,6 +1007,17 @@ Three are set by hand from the agency that publishes them: Mount Rainier
 Pikes Peak 14,115 ft (the Forest Service) and Telescope Peak 11,049 ft (the
 Park Service).
 
+Sixteen daily spots from 2026-11-30 on had a published figure more than
+100 ft from the ground at their pin, though every pin sat on its place's
+Wikidata point (Lake Louise, Tokyo, Tucson, Guanajuato, Montpellier, Punta
+Marguareis, Conococha Lake, Mount Rushmore, Centennial, Centerville, Brian
+Head, Romagnese, Grazalema, Boerne, Lahaina and Morongo Valley), so they
+answer with the ground at the pin from the tiles, to the nearest 10 ft
+(`answer: "ground"` on the spot), and the credits say so. The first two days
+had been played and keep their figures. For a sharp summit (Punta Marguareis,
+Mount Rushmore) the tiles read low, so its answer sits under the summit's
+surveyed height.
+
 **Scoring and tiers.** The answer is the spot's published height in feet,
 and the score is the cap for the cards you saw times how close you were: all
 of it within 150 ft, then `exp(-(off - 150) / 3000)`, rounded to 10. The
@@ -1019,7 +1030,7 @@ square, the same as Narrow nature's.
 
 **Today's spot and More spots.** More spots shows once its pool holds 400
 spots (see Rounds below). It held 403 for an hour on 2026-11-29, until the
-second audit's rules took it back to 361, so it's hidden again: the builder writes
+second audit's rules took it back under 400 (364 on 2026-11-30), so it's hidden again: the builder writes
 `moreReady` into the daily JSON, and without it the page has no More keys, no
 "Play more spots", and How to play leaves out its last sentence. Today's spot is the same for everyone, one
 a day from the launch (`epoch` 2026-11-28) by the visitor's own midnight
@@ -1360,8 +1371,7 @@ The daily set then took 105 of the checked rounds after the launch fortnight
 (`scripts-local/hh-daily.mjs`: well-known places first, spread over heights
 and the world, about half in the US, none within 60 km of another daily
 spot), 120 in all, 11 of them above 10,000 ft. More spots holds as many of
-the rest as its high rounds allow: 361 with 31 high after the second audit
-on 2026-11-29, so it's hidden (`moreReady`, written by the builder) until
+the rest as its high rounds allow: 364 with 32 high on 2026-11-30, so it's hidden (`moreReady`, written by the builder) until
 it holds 400 with 33 high. Add new spots on the end. To grow it:
 
 ```bash
