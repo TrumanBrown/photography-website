@@ -11,22 +11,30 @@ Python's `random.Random(20261128)`: days 2, 8, 13, 15, 30, 46, 47, 50, 51, 59, 7
 
 | Pool        | Sets | Hands | Places dealt | Species | Stowaways | Target   |
 | ----------- | ---- | ----- | ------------ | ------- | --------- | -------- |
-| Today's set | 120  | 600   | 100          | 1,193   | 394       | 120 days |
-| More sets   | 104  | 520   | 209          | 732     | 385       | 400 sets |
+| Today's set | 120  | 600   | 99           | 1,208   | 387       | 120 days |
+| More sets   | 149  | 745   | 202          | 1,201   | 585       | 400 sets |
 
 Today's sets started on 2026-11-28. Day 120 is 2027-03-27, and after that the days go round again
 from day 1 unless more are added. The first 14 days are the ones picked by hand before this build. They stay where they were, apart from one hand on day 9
 (below). Days 15 to 120 were dealt by the builder.
 
 More sets come from places the daily sets never use, so playing extras can't spoil a later day. A
-browser gets ten a day. Someone who plays all ten every day sees a new set for ten and a half days,
+browser gets ten a day. Someone who plays all ten every day sees a new set for about fifteen days,
 and after that the page deals the sets they saw longest ago.
 
-Hands by continent, daily: North America 114, Europe 103, Africa 99, Asia 96, Oceania 95, South
-America 93. More: Europe 122, North America 119, Asia 95, Oceania 84, Africa 79, South America 21.
+More sets 106 to 149 were added on 2026-11-29 (`out-of-place-audit.md` has a seeded sample of 40
+of their hands). They keep clear of every Narrow nature place, daily and More lists, built and
+queued on Narrow nature's branch that day, as places and as homes: 122 places, 202 stowaways,
+792 species. Sets 1 to 105 came before that rule, and 540 of their places or homes are or touch
+one of Narrow nature's More lists places (none touches a daily one). That's a repeat for a player,
+never a wrong answer, and `--repair --more-lists` would deal them again.
 
-The stowaway's home is a median 5,918 miles from the place in the daily sets and 6,032 miles in
-More. The closest is 484 miles.
+Hands by continent, daily: North America 114, Europe 103, Africa 99, Asia 96, Oceania 95, South
+America 93. More: Europe 177, North America 170, Asia 145, Oceania 124, Africa 106, South
+America 23.
+
+The stowaway's home is a median 5,918 miles from the place in the daily sets and 5,992 miles in
+More. The closest is 484 miles in the daily sets and 628 in More.
 
 On 505 of the 600 daily hands the stowaway comes with a fact, Narrow nature's written facts with
 the metric ones put in US units (43 of them, `FACT_US` in the builder, 25 using Narrow nature's
@@ -109,12 +117,20 @@ One hand from the first 14 days failed (next section).
 
 ## Weak spots
 
-- More sets reached 104 of the 400 asked for. Every new species needs its photo checked by eye
-  before it can be dealt, and those checks ran out of time before the pool did. iNaturalist also
+- More sets reached 149 of the 400 asked for. Every new species needs its photo checked by eye
+  before it can be dealt, and those checks ran out of time before the pool did. On 2026-11-29,
+  855 more photos were looked at on sheets of 12 near full size, with OCR on their top and bottom
+  fifths, and 226 were turned away (26%, higher than before because the new places brought
+  more shells, moths and reef fish: names in corners, pinned specimens with scale bars, empty
+  shells, hands, tubs and aquarium glass). Dealing with only checked photos then stops early,
+  because a deal that can't use a turned-away species takes another path, so the 149 are the
+  sets dealt ahead with unchecked photos, cut at the first set that still had one. iNaturalist also
   throttled the address this was built from for hours ("429 normal_throttling"), shared with two
   other builders, which slowed the place surveys right down. Growing it means checking more photos
   (`npm run build:out-of-place -- --photos` lists the ones waiting) and dealing again.
-- South America is thin in More: 21 of 520 hands. Only 28 of the 441 places are South American,
+- South America is thin in More: 23 of 745 hands, two of them new. Only 5 of Out of place's
+  own South American places are clear of Narrow nature's places.
+- Before that, South America had 21 of 520 hands. Only 28 of the 441 places are South American,
   and 16 of those went to the daily sets so that each continent has 16 there.
 - Day 9 changed. Its Kgalagadi hand had a zebra finch as the stowaway, checked at 300 km round the
   park. The circle is now 200 miles past the edge (322 km), and that found a zebra finch record.
@@ -127,8 +143,12 @@ One hand from the first 14 days failed (next section).
   but it rests on the search returning everything. The 40-hand sample is the check on that.
 - iNaturalist hides the exact spot of some threatened species, moving the point by up to about 20
   miles. A record just outside the circle could really be just inside it.
-- Narrow nature was adding places on another branch at the same time. Its daily places are kept
-  out of Out of place, but a place it adds to More lists later could also be an Out of place place.
-  That's a repeat for a player, not a wrong answer.
+- Narrow nature was adding places on another branch at the same time. The new More sets were
+  checked against that branch at ce3e649 (`NN_REF`); anything Narrow nature queues after that
+  needs the check run again before these sets ship.
+- New stowaways were screened in the local copy of iNaturalist's open data, which holds only
+  records with an open photo, and each one dealt was then asked of the API once
+  (`observations/quality_grades` in its circle, any grade). A stowaway the API had a record for
+  was dropped. About 600 API calls in all, one every 2 seconds, with no 429s.
 - The photo check is by eye on small copies. A faint watermark in the middle of a photo could
   still get through.
