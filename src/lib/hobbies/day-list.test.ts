@@ -287,6 +287,29 @@ describe("place names in species names", () => {
     expect(left).toEqual([]);
   });
 
+  // Rounds built since 2026-11-30 carry the countries and states within
+  // about 100 km (scripts/day-list-near.mjs). None may show on a card: the
+  // Bhutan laughingthrush showed "Bhutan" 25 km from the border.
+  it("hides the neighbouring countries and states a round lists", () => {
+    const left: string[] = [];
+    for (const round of [...daily, ...extra] as (Round & {
+      near?: string[];
+    })[]) {
+      for (const clue of round.clues) {
+        const shown = nameParts(speciesName(clue.name, { midSentence: true }))
+          .filter((p) => !p.hidden)
+          .map((p) => p.text.toLowerCase())
+          .join(" ");
+        for (const n of round.near ?? []) {
+          if (new RegExp(`(^|[^\\p{L}])${n.toLowerCase()}`, "u").test(shown)) {
+            left.push(`${clue.name} (${round.name}): ${n}`);
+          }
+        }
+      }
+    }
+    expect(left).toEqual([]);
+  });
+
   it("leaves no word of the list's own place showing", () => {
     // Words a place's name shares with species names without naming it: the
     // canary of the Canary Islands, a kangaroo on Kangaroo Island.

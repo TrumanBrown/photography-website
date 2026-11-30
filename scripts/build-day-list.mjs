@@ -70,6 +70,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { nearNames, namedIn } from "./day-list-near.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const EXTRA = process.argv.includes("--extra");
@@ -1408,6 +1409,18 @@ for (const entry of entries) {
   labelEndemics(entry.id, enriched);
   for (const clue of enriched) onBoard.add(clue.id);
 
+  // Countries and states within about 100 km: day-list.test.ts fails while
+  // a card still shows one, so its word goes into day-list-names.ts.
+  const near = nearNames(bbox);
+  for (const clue of enriched) {
+    const named = namedIn(clue.name, near);
+    if (named.length) {
+      notes.push(
+        `${entry.label}: ${clue.name} names ${named.join(", ")}, nearby; check it's hidden`,
+      );
+    }
+  }
+
   rounds.push({
     placeId: entry.id,
     name: entry.label,
@@ -1418,6 +1431,7 @@ for (const entry of entries) {
     month: entry.month,
     bbox,
     clues: enriched,
+    ...(near.length ? { near } : {}),
   });
 
   const summary = enriched
