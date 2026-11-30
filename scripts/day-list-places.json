@@ -616,12 +616,6 @@
       "region": "Saxony, Germany"
     },
     {
-      "id": 11507,
-      "month": 12,
-      "label": "Chatham Islands",
-      "region": "New Zealand"
-    },
-    {
       "id": 69229,
       "month": 8,
       "label": "Cahuita National Park",
@@ -668,12 +662,6 @@
       "month": 1,
       "label": "Los Alerces National Park",
       "region": "Chubut, Argentina"
-    },
-    {
-      "id": 169347,
-      "month": 8,
-      "label": "Curonian Spit",
-      "region": "Kaliningrad, Russia"
     },
     {
       "id": 11697,
@@ -734,6 +722,24 @@
       "month": 6,
       "label": "Riding Mountain",
       "region": "Manitoba, Canada"
+    },
+    {
+      "id": 53613,
+      "month": 8,
+      "label": "Chiricahua Mountains",
+      "region": "Arizona, United States"
+    },
+    {
+      "id": 52562,
+      "month": 10,
+      "label": "Dorrigo National Park",
+      "region": "New South Wales, Australia"
+    },
+    {
+      "id": 11507,
+      "month": 12,
+      "label": "Chatham Islands",
+      "region": "New Zealand"
     }
   ],
   "extra": [
@@ -1560,12 +1566,6 @@
       "region": "South Australia, Australia"
     },
     {
-      "id": 53613,
-      "month": 8,
-      "label": "Chiricahua Mountains",
-      "region": "Arizona, United States"
-    },
-    {
       "id": 95209,
       "month": 5,
       "label": "New River Gorge",
@@ -1684,12 +1684,6 @@
       "month": 2,
       "label": "Kakum National Park",
       "region": "Ghana"
-    },
-    {
-      "id": 52562,
-      "month": 10,
-      "label": "Dorrigo National Park",
-      "region": "New South Wales, Australia"
     },
     {
       "id": 132542,

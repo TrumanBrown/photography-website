@@ -1592,6 +1592,10 @@
       "fact": "Fast-maturing and short-lived, it can breed about three months after hatching but rarely if ever lives past three years.",
       "wiki": "https://en.wikipedia.org/wiki/Carpet_chameleon"
     },
+    "33112": {
+      "name": "Augrabies flat lizard",
+      "fact": "Its whole range spans about 120 miles centered on Augrabies Falls, west to Pella in South Africa's Northern Cape."
+    },
     "33118": {
       "name": "Brown Basilisk",
       "fact": "Smaller ones can sprint about 33 to 66 feet across water without sinking, opening flaps on their hind feet for extra surface area.",
@@ -1668,6 +1672,10 @@
     "35700": {
       "name": "Cretan Wall Lizard",
       "fact": "You'll only find this wall lizard on Crete and the satellite islands around it, nowhere else in the world."
+    },
+    "35733": {
+      "name": "Plain Sand Lizard",
+      "fact": "Its lower eyelid has a window of two to four large see-through scales, and its back is plain grayish brown."
     },
     "35870": {
       "name": "Caspian Green Lizard",
@@ -1900,6 +1908,10 @@
       "name": "South American Coati",
       "fact": "Solitary males were once thought to be a separate species, called coatimundis, because they live so differently from the female bands.",
       "wiki": "https://en.wikipedia.org/wiki/South_American_coati"
+    },
+    "41673": {
+      "name": "White-nosed Coati",
+      "fact": "From nose to tail it measures about 3.6 feet, and about half of that length is its tail."
     },
     "41702": {
       "name": "Harp Seal",
@@ -2472,6 +2484,10 @@
       "name": "Terai Sacred Langur",
       "fact": "A leaf-eater of the sal forest canopy, it has also been seen feeding in orchards and crop fields outside Rajaji National Park.",
       "wiki": "https://en.wikipedia.org/wiki/Tarai_gray_langur"
+    },
+    "54951": {
+      "name": "Banded Peacock",
+      "fact": "It competes with other butterflies for nectar and gets chased off flowers by hummingbirds."
     },
     "55376": {
       "name": "Whitebar Surgeonfish",
@@ -3582,6 +3598,10 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its family, its range and its habitat."
     },
+    "144651": {
+      "name": "Malachite Kingfisher",
+      "fact": "It's named for malachite, the dark green copper mineral, though its upperparts are blue."
+    },
     "144737": {
       "name": "Grey Fantail",
       "fact": "Males and females look alike, and some authorities split it from the New Zealand fantail because their calls differ."
@@ -3717,6 +3737,10 @@
       "name": "Common Brown",
       "fact": "Climate change has it emerging ten days earlier in the year than it did 65 years ago."
     },
+    "153974": {
+      "name": "Hairy-headed leafcutter ant",
+      "fact": "A colony can hold up to 5 million members and has a single queen, who can live more than 20 years."
+    },
     "153976": {
       "name": "Black-edged Bark Scorpion",
       "fact": "An hour after one researcher was stung, the pain had faded to a tingle like sticking your tongue on a 9-volt battery."
@@ -3812,6 +3836,11 @@
       "name": "White Four Ring",
       "fact": "",
       "why": "Its Wikipedia article gives only its name and that it lives in Sri Lanka and India."
+    },
+    "197645": {
+      "name": "Guatemalan Spinyneck",
+      "fact": "",
+      "why": "It has no Wikipedia article."
     },
     "197809": {
       "name": "Cliff Chipmunk",

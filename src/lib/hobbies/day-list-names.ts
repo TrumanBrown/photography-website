@@ -63,20 +63,20 @@ const PLACE_WORDS = new Set(
     // Europe.
     "Aegean Andalusian Balearic Corsican Cretan Cyprus Cypriot Dalmatian Danube Iberian " +
     "Icelandic Italian Lapland Madeira Manx Mytilene Pyrenean Roman Sardinian Scottish " +
-    "Sicilian Spanish Swedish Swiss Tenerife Canarian Gargano Guadarrama Norway Montpellier " +
+    "Sicilian Spanish Swedish Swiss Tenerife Canarian Gargano Guadarrama Norway Montpellier Mosor " +
     // Africa and the Indian Ocean.
     "Abyssinian Angolan Barbary Cape Congo Damara Egyptian Ethiopian Gaboon Kalahari Karoo " +
     "Karasburg Kenyan Maasai Madagascar Malagasy Mascarene Mozambique Mwanza Namaqua Namib " +
     "Namibian Natal Nile Nubian Okavango Rwenzori Ruwenzori Senegal Somali Taveta Ugandan " +
-    "Uganda Usambara Zanzibar Transvaal Angola Nchisi " +
+    "Uganda Usambara Zanzibar Transvaal Angola Nchisi Augrabies " +
     // Asia.
     "Andaman Bengal Bonin Bornean Borneo Burmese Ceylon Chinese Ezo Formosan Hainan " +
     "Hokkaido Japanese Java Javan Jeju Kashmir Korean Lanna Malabar Malayan Mongolian " +
     "Nepal Nilgiri Okinawa Philippine Ryukyu Sichuan Solor Sulawesi Sumatran Taiwan " +
-    "Taiwanese Terai Yunnan Indochinese Komodo Penang Tianmu Sunda Caucasian Caucasus Ibericus " +
+    "Taiwanese Terai Yunnan Indochinese Komodo Penang Tianmu Sunda Caucasian Caucasus Ibericus Wushan Chinensis " +
     // Australia and the Pacific.
     "Centralian Fiji Fijian Hawaiian Mariana Micronesian Otway Palau Papuan Polynesian Queensland " +
-    "Samoan Kosrae Caroline Tasmanicus " +
+    "Samoan Kosrae Caroline Tasmanicus Chatham Chathams Pitt " +
     "Tasmanian Tongan " +
     // North America.
     "Alaska Alaskan Aleutian Appalachian Arizona Bahama Banff Bering Bermuda California " +
@@ -84,7 +84,7 @@ const PLACE_WORDS = new Set(
     "Carib Columbian Cuban Dungeness Florida Gila Gulf Hispaniolan Hudsonian Idaho Jamaican " +
     "Grenada Grenadine Antillean Labrador Louisiana Mexican Mojave Monterey Newfoundland Olympic Oregon Ozark Panamint " +
     "Salish Shenandoah Sinaloa Sonoran Texas Uinta Utah Virginia Washington Wyoming " +
-    "Tamaulipan Tamaulipas Yosemite Yucatan Cedros " +
+    "Tamaulipan Tamaulipas Yosemite Yucatan Cedros Clarion Clarión Socorro Ouachita " +
     // Central and South America.
     "Argentine Argentinian Bolivian Brazilian Chilean Cocos Colombian Copan Ecuador Ecuadorian " +
     "Fuegian Galapagos Galápagos Guianan Itatiaia Magellanic Nicaraguan Panamanian Panamic " +
