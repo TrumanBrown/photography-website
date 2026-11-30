@@ -977,8 +977,8 @@ src/lib/hobbies/out-of-place.test.ts`.
 Six animals were all recorded within a mile and a quarter of one real spot
 in one month. You guess how high the spot is. It lives at `/hobbies/how-high/`,
 second under Daily puzzles (`order: 2`), and its card ends "Guess the height".
-Its facts line is "New spot every day", with "· 10 more a day" once More spots
-is live.
+Its facts line is "New spot every day", with "· 10 more a day" now that More
+spots is live.
 
 **How a round plays.** The animals arrive the widest-ranging first. Each card
 shows the animal's photo and name, and where half of its sightings are by
@@ -1017,10 +1017,10 @@ Not quite within 5,000, Way off beyond (`TIER_FT` in
 answer through `planForTier` and colour the banner, the flash and the share
 square, the same as Narrow nature's.
 
-**Today's spot and More spots.** More spots is built but hidden until its
-pool holds 400 spots (see Rounds below): the builder writes `moreReady` into
-the daily JSON, and without it the page has no More keys, no "Play more
-spots", and How to play leaves out its last sentence. Today's spot is the same for everyone, one
+**Today's spot and More spots.** More spots shows once its pool holds 400
+spots (see Rounds below), which it has since 2026-11-29: the builder writes
+`moreReady` into the daily JSON, and without it the page has no More keys, no
+"Play more spots", and How to play leaves out its last sentence. Today's spot is the same for everyone, one
 a day from the launch (`epoch` 2026-11-28) by the visitor's own midnight
 (`puzzle-daily.ts`). More spots deals up to ten more a day per browser
 (`MORE_PER_DAY`) from [how-high-more.json](../src/lib/hobbies/how-high-more.json),
@@ -1129,7 +1129,11 @@ and its answer card drops the little map and takes the score's corner.
 Checked in WebKit at 375 x 548, 390 x 664, 393 x 660, 430 x 740 and
 740 x 340, and in Chromium at 1,280 x 800, 1,440 x 900, 1,920 x 1,080 and
 2,560 x 1,440, in both themes: today's spot, then More spots to the tenth, a
-reload mid-round on More, and `#more-spots`.
+reload mid-round on More, and `#more-spots`. With the full pool live it was
+played again on 2026-11-29 in WebKit at 375 x 548 and 390 x 664 and in
+Chromium at 1,440 x 900 (`scripts-local/hh-play.mjs`): no sideways scroll, no
+text under 13 px, the flag and the cards shown kept over a reload, and the
+tenth ending on the day's total and "Today's spot".
 
 **The data.** Two scripts, sharing [scripts/how-high-lib.mjs](../scripts/how-high-lib.mjs)
 (the polite cached fetch, the terrain tiles, the geometry and Wikidata).
@@ -1317,12 +1321,13 @@ beside them (Fall River and Milner passes on Trail Ridge Road, Mirror Lake in
 the Uintas). Summits mostly fail: the tiles round off a sharp top by
 more than 50 m, and the animals recorded near one live lower down.
 
-A second pass on 2026-11-29 tried 131 more places above 10,000 ft and 14
+A second pass on 2026-11-29 built 154 more places above 10,000 ft and 18
 passed every check. Of the 114 found from Wikidata's lists, six passed
 (Uyuni, Abra Pampa, Poon Hill, Dochula Pass, Monserrate above Bogotá and
-Mount Washburn); of 17 famous high places looked up by name on Wikidata
-(`--find`), eight did (Chinchero, Málaga Pass, Humantay Lake, Laguna de
-Limpiopungu, Chasm Lake, Lawn Lake, Boreas Pass and the Gaylor Lakes). The
+Mount Washburn); of 40 famous high places looked up by name on Wikidata
+(`--find`), twelve did (Chinchero, Málaga Pass, Humantay Lake, Yanque,
+Amantaní, Laguna de Colta, Laguna de Limpiopungu, Chasm Lake, Lawn Lake, Gem
+Lakes, Boreas Pass and the Gaylor Lakes). The
 finder had missed most of them because they have no English Wikipedia
 article, which its search requires; their name, position and height come
 from Wikidata alone. With no records near them in the local copy, the API
@@ -1342,9 +1347,9 @@ The daily set then took 105 of the checked rounds after the launch fortnight
 (`scripts-local/hh-daily.mjs`: well-known places first, spread over heights
 and the world, about half in the US, none within 60 km of another daily
 spot), 120 in all, 11 of them above 10,000 ft. More spots holds as many of
-the rest as its high rounds allow (356 with 29 high on 2026-11-29, so 33
-high rounds are needed for 400) and stays hidden until it reaches 400
-(`moreReady`, written by the builder). To grow it:
+the rest as its high rounds allow: 403 with 33 high on 2026-11-29, so it's
+live (`moreReady`, written by the builder). It's dealt by its order now that
+it has shipped, so new spots go on the end. To grow it:
 
 ```bash
 npm run build:how-high -- --local --set=more
