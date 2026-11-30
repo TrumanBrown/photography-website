@@ -425,9 +425,12 @@ function fixText(s) {
   const fixed = Buffer.from(t, "latin1").toString("utf8");
   return fixed.includes("\ufffd") ? t : fixed;
 }
+// The licence part can come in the uploader's language ("Юрий Янкевич, זכויות
+// יוצרים חלקיות (CC BY-NC), הועלה על ידי ..."), so cut at the comma before it.
 const byOf = (photo) =>
   fixText(photo.attribution)
     .replace(/^\(c\)\s*/i, "")
+    .replace(/,[^,]*\((cc[^)]*|c)\).*$/i, "")
     .replace(/,?\s*(all|some) rights reserved.*$/i, "")
     .replace(/,?\s*uploaded by.*$/i, "")
     .trim() || "Unknown";
