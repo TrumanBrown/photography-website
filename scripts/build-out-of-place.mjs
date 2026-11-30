@@ -299,6 +299,11 @@ for (const p of readJson("scripts/out-of-place-places.json").places) {
  * until `--repair --more-lists` deals it again. Every later set keeps clear of them.
  */
 const MORE_CLEAR_FROM = 105;
+/** Cards and hands in the frozen sets that the newer rules would refuse. */
+const OLD_RULES = {
+  photo: { daily: 0, more: 0 },
+  genus: { daily: 0, more: 0 },
+};
 const OLD_MORE_TOUCHING = [];
 /** What a pool can't use: More sets keep clear of MORE_TAKEN too. */
 const takenFor = (pool) =>
@@ -443,6 +448,50 @@ const PHOTOS = existsSync(PHOTO_FILE)
   : { checked: {}, skip: {} };
 
 /** iNaturalist's attribution can arrive double-encoded ("JÃ¶rg"). */
+/**
+ * Where each photo comes from (scripts/out-of-place-photo-obs.py, in the
+ * local copy of iNaturalist's open data): a card photo has to belong to a
+ * research-grade observation of its taxon or something below it. A taxon's
+ * photo list held a pond amberwing from Panama as the eastern amberwing's
+ * photo (third audit, 2026-11-29), and two photos whose observations were
+ * named only to genus. A photo the local copy can't trace doesn't pass.
+ */
+const TRACE_FILE = join(CACHE, "local/photo-obs.json");
+const TRACED = existsSync(TRACE_FILE)
+  ? JSON.parse(readFileSync(TRACE_FILE, "utf8"))
+  : {};
+const traced = (photoId) => Boolean(TRACED[String(photoId)]?.ok);
+/** Photos turned away for a species after this many, it's passed over. */
+const PHOTO_TRIES = 3;
+
+/**
+ * The daily sets and More sets 1 to MORE_FROZEN keep the photos they were
+ * built with, byte for byte, whatever the rules learn later; a species they
+ * share with a later More set shows the same photo there, so a later hand
+ * that would need it changed is dealt again instead.
+ */
+const MORE_FROZEN = 105;
+const FROZEN = { daily: new Map(), more: new Map() };
+{
+  const daily = JSON.parse(readFileSync(OUT_DAILY, "utf8"));
+  for (const [id, v] of Object.entries(daily.species))
+    FROZEN.daily.set(Number(id), v);
+  const more = JSON.parse(readFileSync(OUT_MORE, "utf8"));
+  for (const set of more.sets.slice(0, MORE_FROZEN))
+    for (const h of set)
+      for (const [id] of h[10]) FROZEN.more.set(id, more.species[String(id)]);
+}
+const frozenPhotoId = (v) => String(v[2]).split(".")[0];
+/**
+ * A frozen species' card, unless its photo has since been skip-listed: the
+ * one change the older sets take (the Siberian stonechat's watermark,
+ * 2026-11-29), and then the species takes its next checked photo everywhere.
+ */
+const frozenOf = (pool, id) => {
+  const v = (pool === "daily" ? FROZEN.daily : FROZEN.more).get(id);
+  return v && !PHOTOS.skip[frozenPhotoId(v)] ? v : null;
+};
+
 function fixText(s) {
   const t = String(s || "")
     .replace(/<[^>]*>/g, "")
@@ -484,6 +533,7 @@ function photoOptions(t) {
     const url = p.url.replace(/\/(square|small|thumb)\./, "/medium.");
     if (!licence || !url.startsWith(OPEN)) continue;
     if (NN_SKIP[String(p.id)] || PHOTOS.skip[String(p.id)]) continue;
+    if (!traced(p.id)) continue;
     out.push({
       id: String(p.id),
       url,
@@ -511,7 +561,7 @@ const nnSkipped = (id) => {
  */
 function photoFor(id) {
   const nn = NN_POOL.get(id);
-  if (nn && !nnSkipped(id)) {
+  if (nn && !nnSkipped(id) && traced(photoIdOf(nn.photo))) {
     return {
       id: photoIdOf(nn.photo),
       url: nn.photo,
@@ -1188,6 +1238,111 @@ async function screenLocally(places) {
   for (const w of want) if (got[w.key]) LOCAL_PRESENT.set(w.key, got[w.key]);
 }
 
+/*
+ * A stowaway whose genus has research-grade records inside its circle is
+ * refused: next to the Po Delta's sacred ibises, an Australian ibis reads as
+ * a local (third audit, 2026-11-29). The local copy counts them
+ * (scripts/out-of-place-genus-near.py, by place: {species: [genus, count]});
+ * when it finds none, the API is asked once for the genus in the circle.
+ */
+const GENUS_FILE = join(CACHE, "local/genus-near.json");
+let GENUS_NEAR = existsSync(GENUS_FILE)
+  ? JSON.parse(readFileSync(GENUS_FILE, "utf8"))
+  : {};
+/** Research-grade records of the stowaway's genus near the place; -1 unknown. */
+const genusNear = (pid, sid) =>
+  GENUS_NEAR[String(pid)]?.[String(sid)]?.[1] ?? -1;
+async function genusNearApi(p, sid) {
+  const row = GENUS_NEAR[String(p.id)]?.[String(sid)];
+  if (!row || row[1] !== 0) return row ? row[1] > 0 : true;
+  if (!row[0]) return false;
+  const { at, radius } = circleOf(p.bbox, MARGIN_KM);
+  const data = await api("observations", {
+    taxon_id: String(row[0]),
+    lat: String(at.lat),
+    lng: String(at.lon),
+    radius: String(radius),
+    quality_grade: "research",
+    per_page: "0",
+  });
+  return data.total_results > 0;
+}
+function runLocal(script, requests, outFile, what) {
+  if (!requests.length) return;
+  const dir = join(CACHE, "local");
+  mkdirSync(dir, { recursive: true });
+  const reqFile = join(dir, `${what}-requests.json`);
+  writeFileSync(reqFile, JSON.stringify(requests));
+  const home = homedir();
+  console.log(`  ${what}: ${requests.length} to look up in the local copy`);
+  execFileSync(
+    "flock",
+    [
+      join(home, ".cache/puzzles/inat-open/.lock"),
+      "env",
+      `PYTHONPATH=${join(home, ".cache/puzzles/pylib")}`,
+      "python3",
+      join(root, "scripts", script),
+      reqFile,
+      outFile,
+    ],
+    { stdio: "inherit" },
+  );
+}
+/** Genus counts for the places' likely stowaways and the plan's own. */
+function genusLocally(places) {
+  const want = new Map();
+  const add = (p, sid) => {
+    if (genusNear(p.id, sid) !== -1) return;
+    if (!want.has(p.id)) want.set(p.id, { p, species: new Set() });
+    want.get(p.id).species.add(sid);
+  };
+  for (const p of places) for (const t of shortlistOf(p)) add(p, t.id);
+  for (const h of [...plan.daily, ...plan.more].flat()) {
+    const p = PLACES.get(h.p);
+    if (p) add(p, h.s);
+  }
+  runLocal(
+    "out-of-place-genus-near.py",
+    [...want.values()].map(({ p, species }) => {
+      const { at, radius } = circleOf(p.bbox, MARGIN_KM);
+      return { key: String(p.id), at, radius, species: [...species] };
+    }),
+    GENUS_FILE,
+    "genera",
+  );
+  if (existsSync(GENUS_FILE))
+    GENUS_NEAR = JSON.parse(readFileSync(GENUS_FILE, "utf8"));
+}
+/** Trace every photo a card could take, so photoOptions can filter them. */
+function traceLocally(ids) {
+  const want = new Map();
+  const note = (p, taxon) => {
+    const pid = String(p?.id ?? "");
+    if (pid && !(pid in TRACED)) want.set(pid, taxon);
+  };
+  for (const id of ids) {
+    const t = TAXA.get(id);
+    if (t)
+      for (const p of [
+        t.photo,
+        ...(t.more ?? []),
+        ...(PHOTOS.extra?.[id] ?? []),
+      ])
+        note(p, id);
+    const nn = NN_POOL.get(id);
+    if (nn) note({ id: photoIdOf(nn.photo) }, id);
+  }
+  runLocal(
+    "out-of-place-photo-obs.py",
+    [...want].map(([p, t]) => [Number(p), t]),
+    TRACE_FILE,
+    "photos",
+  );
+  if (existsSync(TRACE_FILE))
+    Object.assign(TRACED, JSON.parse(readFileSync(TRACE_FILE, "utf8")));
+}
+
 /* ------------------------------------------------------------ dealing */
 
 /** What the automatic checks turned away while dealing, for the data report. */
@@ -1281,9 +1436,27 @@ const seenPhoto = (id) =>
   DEALT.has(id) ||
   Boolean(PHOTOS.checked[String(TAXA.get(id)?.photo?.id)]);
 
-const usable = (id) => {
+const turnedAway = (id) => {
+  const t = TAXA.get(id);
+  if (!t) return 0;
+  return [t.photo, ...(t.more ?? [])].filter(
+    (p) => p && PHOTOS.skip[String(p.id)],
+  ).length;
+};
+/**
+ * A species a hand may deal: its photo checked by eye and traced to a
+ * research-grade observation of it. In More, a species that sets 1 to
+ * MORE_FROZEN already show keeps their photo, so it has to pass as it is.
+ * With --new-photos, a species with PHOTO_TRIES photos turned away is passed
+ * over rather than offered again, so a deal never waits on one species.
+ */
+const usable = (id, pool = "more") => {
+  const frozen = pool === "more" ? frozenOf("more", id) : null;
+  if (frozen) return traced(frozenPhotoId(frozen));
   const ph = photoFor(id);
-  return Boolean(ph && (ph.checked || NEW_PHOTOS));
+  if (!ph) return false;
+  if (ph.checked) return true;
+  return NEW_PHOTOS && turnedAway(id) < PHOTO_TRIES;
 };
 
 /**
@@ -1406,7 +1579,7 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
     .slice(0, 40);
   if (locals.length < 8) return null;
   await morePhotos(locals.map((x) => x.id));
-  const top = locals.filter((x) => usable(x.id)).slice(0, 25);
+  const top = locals.filter((x) => usable(x.id, pool)).slice(0, 25);
   if (top.length < 8) return null;
 
   // Stowaway candidates: the same genus or family as a top local, or the
@@ -1424,7 +1597,11 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
   const ps = await placeStowaways(p);
   const cands = [];
   for (const s of ps.absent) {
-    if (inSet.has(s.id) || !usable(s.id)) continue;
+    if (inSet.has(s.id) || !usable(s.id, pool)) continue;
+    if (genusNear(p.id, s.id) > 0) {
+      TALLY.stowGenusNear = (TALLY.stowGenusNear ?? 0) + 1;
+      continue;
+    }
     if (notStowIn(s.id, p)) continue;
     if (
       pool === "more" &&
@@ -1522,6 +1699,12 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
     }
     if (pick.length < 5 || kinds.size < 2) {
       TALLY.handFewLocals++;
+      continue;
+    }
+    // Its genus: the local copy found none of it round here; the API has
+    // the last word, one call.
+    if (pool === "more" && (await genusNearApi(p, c.s.id))) {
+      TALLY.stowGenusNear = (TALLY.stowGenusNear ?? 0) + 1;
       continue;
     }
     // Screened in the local copy, which holds only records with an open
@@ -1759,12 +1942,19 @@ async function dealSlot(pool, sets, i, j, was) {
   return null;
 }
 
-if (LOCAL && !PHOTO_LIST)
-  await screenLocally(
-    [...PLACES.values()].filter(
-      (p) => p.pool === "more" && !MORE_TAKEN.has(p.id),
-    ),
+if (LOCAL) {
+  const free = [...PLACES.values()].filter(
+    (p) => p.pool === "more" && !MORE_TAKEN.has(p.id),
   );
+  if (!PHOTO_LIST) await screenLocally(free);
+  traceLocally([
+    ...new Set([
+      ...candidates.map((t) => t.id),
+      ...[...plan.daily, ...plan.more].flat().flatMap((h) => h.o),
+    ]),
+  ]);
+  genusLocally(free);
+}
 if (flag("repair")) {
   for (const pool of ["daily", "more"]) {
     if (pool === "more") noteDailyStows();
@@ -1811,6 +2001,69 @@ if (flag("repair")) {
   console.log(
     `Repaired: ${repaired.rehomed} hands re-homed, ${repaired.redealt} dealt again`,
   );
+}
+
+/**
+ * --fix deals again, in its own slot, every hand in More sets after
+ * MORE_FROZEN that the newer rules refuse (a stowaway's genus near the place,
+ * a card photo not traced to a research-grade record of it or not checked),
+ * and the hands an audit turned away by eye (FIX_HANDS). FIX_HOMES moves a
+ * stowaway's home to its best place in the listed countries. Daily sets and
+ * More sets up to MORE_FROZEN are never touched.
+ */
+const FIX_HANDS = new Set([
+  "137.5", // brown goshawk beside a Eurasian sparrowhawk (third audit)
+  "144.3", // silvery blue beside a northern blue (third audit)
+]);
+const FIX_HOMES = new Map([
+  ["149.1", ["IN", "LK"]], // the Maldives may have the lizard by introduction
+]);
+if (flag("fix")) {
+  noteDailyStows();
+  const sets = plan.more;
+  let redealt = 0;
+  let rehomed = 0;
+  for (let i = MORE_FROZEN; i < sets.length; i++) {
+    for (let j = 0; j < sets[i].length; j++) {
+      const h = sets[i][j];
+      const label = `${i + 1}.${j + 1}`;
+      const p = PLACES.get(h.p);
+      const bad =
+        FIX_HANDS.has(label) ||
+        !p ||
+        genusNear(h.p, h.s) !== 0 ||
+        (await genusNearApi(p, h.s)) ||
+        h.o.some((id) => !usable(id, "more"));
+      if (!bad && FIX_HOMES.has(label)) {
+        const ccs = FIX_HOMES.get(label);
+        const others = new Set(sets[i].map((x) => x.p));
+        const home = homesOf(
+          h.s,
+          new Set([...others, ...takenFor("more")]),
+        ).find((x) => ccs.includes(PLACES.get(x.pid)?.cc));
+        if (home) {
+          h.h = home.pid;
+          h.hm = home.m;
+          rehomed++;
+          console.log(`  More ${label}: home now ${PLACES.get(home.pid).name}`);
+        } else console.log(`  More ${label}: no home in ${ccs.join(", ")}`);
+        continue;
+      }
+      if (!bad) continue;
+      const hand = await dealSlot("more", sets, i, j, h);
+      if (!hand) {
+        console.log(`  More ${label}: no hand fits`);
+        continue;
+      }
+      sets[i][j] = hand;
+      redealt++;
+      console.log(
+        `  More ${label}: ${PLACES.get(hand.p).name}, was ${p?.name ?? h.p}`,
+      );
+    }
+  }
+  writeFileSync(PLAN_FILE, `${JSON.stringify(plan)}\n`);
+  console.log(`Fixed: ${redealt} hands dealt again, ${rehomed} re-homed`);
 }
 
 if (!CHECK_ONLY && !PHOTO_LIST) {
@@ -1935,7 +2188,28 @@ async function checkHand(pool, h, label, handPicked, setIdx = 0) {
     problems.push(
       `${label}: stowaway has ${ev.research} research grade, ${ev.wild} wild near ${p.name}`,
     );
+  // The newer rules: More sets from MORE_FROZEN on are held to them, the
+  // older sets are counted (OLD_RULES) and left as they are.
+  const held = pool === "more" && setIdx >= MORE_FROZEN;
+  const near = genusNear(h.p, h.s);
+  if (held && (near > 0 || (await genusNearApi(p, h.s))))
+    problems.push(
+      `${label}: the stowaway's genus has research-grade records near ${p.name}`,
+    );
+  else if (!held && near > 0) OLD_RULES.genus[pool]++;
   for (const id of h.o) {
+    const frozen = frozenOf(pool, id);
+    if (frozen) {
+      if (!traced(frozenPhotoId(frozen))) {
+        if (held)
+          problems.push(
+            `${label}: photo ${frozenPhotoId(frozen)} of ${frozen[0]} isn't from a research-grade record of it`,
+          );
+        else OLD_RULES.photo[pool]++;
+      }
+      SPECIES_OUT[pool].set(id, frozen);
+      continue;
+    }
     const tx = TAXA.get(id) ?? null;
     const nn = NN_POOL.get(id);
     const common = nn?.name ?? tx?.common;
@@ -2097,6 +2371,9 @@ if (VERIFY) {
   );
 }
 
+console.log(
+  `Older sets the newer rules would refuse, left as they are: cards whose photo isn't traced to a research-grade record of it, daily ${OLD_RULES.photo.daily} and More 1 to ${MORE_FROZEN} ${OLD_RULES.photo.more}; hands whose stowaway's genus has research-grade records in the circle (local copy), daily ${OLD_RULES.genus.daily} and More ${OLD_RULES.genus.more}`,
+);
 if (OLD_MORE_TOUCHING.length)
   console.log(
     `${OLD_MORE_TOUCHING.length} places or homes in More sets 1 to ${MORE_CLEAR_FROM} are or touch Narrow nature's More lists places (--repair --more-lists deals them again)`,
