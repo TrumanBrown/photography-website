@@ -1317,13 +1317,27 @@ beside them (Fall River and Milner passes on Trail Ridge Road, Mirror Lake in
 the Uintas). Summits mostly fail: the tiles round off a sharp top by
 more than 50 m, and the animals recorded near one live lower down.
 
+A second pass on 2026-11-29 tried 114 more places above 10,000 ft and six
+passed (Uyuni, Abra Pampa, Poon Hill, Dochula Pass, Monserrate above Bogotá
+and Mount Washburn). It listed busy high places the finder had skipped, took
+off the list 53 spots already turned down that blocked one within 5 km, gave
+summits that top their range the highest named summit near them for the
+line's direction, asked the API once for thin passes, towns and lakes, and
+let a pass or town with no named summit within 40 km that the tiles agree
+with take one within 80 km (Abra Pampa and Dochula Pass draw 41 miles either
+side). Summits failed the bands check almost to the last, and looking 40
+animals deep instead of 24 rescued none of 56 high spots turned down for
+their bands. The scratch scripts are `scripts-local/hh-high.mjs` (a high
+point by the finder's rule for places it never reached), `hh-high-top.mjs`,
+`hh-high-far.mjs` and `hh-merge.py` (lists them with their local records).
+
 The daily set then took 105 of the checked rounds after the launch fortnight
 (`scripts-local/hh-daily.mjs`: well-known places first, spread over heights
 and the world, about half in the US, none within 60 km of another daily
 spot), 120 in all, 11 of them above 10,000 ft. More spots holds as many of
-the rest as its high rounds allow (174 with 16 high on 2026-11-29) and stays
-hidden until it reaches 400 (`moreReady`, written by the builder). To grow
-it:
+the rest as its high rounds allow (274 with 22 high on 2026-11-29, so 33
+high rounds are needed for 400) and stays hidden until it reaches 400
+(`moreReady`, written by the builder). To grow it:
 
 ```bash
 npm run build:how-high -- --local --set=more
@@ -1335,7 +1349,8 @@ no more than the high ones allow. A run picks up where the last stopped.
 **Photos.** Every photo the sets use is in `checked` in
 [how-high-photos.json](../src/lib/hobbies/how-high-photos.json), and
 `how-high.test.ts` fails on one that isn't. Each was looked at on a numbered
-contact sheet (thirty to a sheet) and its four corners at the medium copy's own
+contact sheet (thirty to a sheet, and since the second high pass twelve to a
+sheet near full size) and its four corners at the medium or large copy's own
 size, where a name or a web address sits; Tesseract OCR on the top and bottom
 fifths is only a pointer, since texture reads as words at the confidence a
 faint watermark needs. The sheets, the OCR, the report and the daily picks come
