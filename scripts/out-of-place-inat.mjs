@@ -15,6 +15,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const CACHE = join(root, ".cache/out-of-place");
@@ -53,6 +54,7 @@ export const isCached = (path, params = {}) =>
  */
 export class Offline extends Error {}
 const OFFLINE = Boolean(process.env.OUT_OF_PLACE_OFFLINE);
+const MAX_429 = Number(process.env.INAT_MAX_429 ?? 0);
 
 export async function api(path, params = {}) {
   const url = apiUrl(path, params);
@@ -69,13 +71,18 @@ export async function api(path, params = {}) {
     try {
       const res = await fetch(url, { headers: UA });
       if (res.status === 429) {
+        busy++;
+        // INAT_MAX_429 stops after that many 429s in a row, without waiting
+        // them out, when builders share the address and the local copy can
+        // answer instead.
+        if (MAX_429 && busy >= MAX_429)
+          throw new Error(`${path} HTTP 429, ${busy} times in a row`);
         // Find the pace the limiter allows rather than knock at it: half as
         // long again after each 429, a little quicker after each answer.
         gap = Math.min(20_000, gap * 1.5);
-        busy++;
         if (busy > 40) throw new Error(`${path} HTTP 429, ${busy} times`);
         console.warn(`  ${path} HTTP 429, waiting`);
-        await sleep(Math.min(60_000, gap * busy));
+        if (!MAX_429) await sleep(Math.min(60_000, gap * busy));
         attempt--;
         continue;
       }
@@ -191,23 +198,54 @@ export const CC_CONTINENT = Object.fromEntries(
  * adds any other ids to hold back the same way.
  */
 export async function narrowNatureTaken(also = []) {
-  const taken = readJson("src/lib/hobbies/day-list.json").rounds.map((r) => ({
+  const taken = nnJson("src/lib/hobbies/day-list.json").rounds.map((r) => ({
     id: r.placeId,
     name: r.name,
     bbox: r.bbox,
   }));
   const built = new Set(taken.map((t) => t.id));
   const queued = [
-    ...readJson("scripts/day-list-places.json").daily.map((p) => p.id),
+    ...nnJson("scripts/day-list-places.json").daily.map((p) => p.id),
     ...also,
   ].filter((id) => !built.has(id));
-  if (queued.length) {
-    const { results } = await api(`places/${queued.join(",")}`);
+  if (queued.length) taken.push(...(await placesById(queued, false)));
+  return taken;
+}
+
+/**
+ * Narrow nature's files, from the checkout, or from another branch when
+ * NN_REF names one (`NN_REF=agents/grow-nn-more`), so a build can keep
+ * clear of places Narrow nature is adding there before they reach main.
+ */
+export function nnJson(path) {
+  const ref = process.env.NN_REF;
+  if (!ref) return readJson(path);
+  return JSON.parse(
+    execFileSync("git", ["show", `${ref}:${path}`], {
+      cwd: root,
+      encoding: "utf8",
+      maxBuffer: 1 << 28,
+    }),
+  );
+}
+
+/**
+ * iNaturalist places by id, with their boxes and middles: 100 a call, or all
+ * in one as narrowNatureTaken has always asked, so its cached answer holds.
+ */
+async function placesById(ids, chunked = true) {
+  const out = [];
+  const list = chunked ? [...new Set(ids)].sort((a, b) => a - b) : ids;
+  const size = chunked ? 100 : list.length;
+  for (let i = 0; i < list.length; i += size) {
+    const { results } = await api(
+      `places/${list.slice(i, i + size).join(",")}`,
+    );
     for (const p of results) {
       const [lat, lon] = String(p.location ?? "")
         .split(",")
         .map(Number);
-      taken.push({
+      out.push({
         id: p.id,
         name: p.name,
         bbox: boxOf(p.bounding_box_geojson),
@@ -215,7 +253,26 @@ export async function narrowNatureTaken(also = []) {
       });
     }
   }
-  return taken;
+  return out;
+}
+
+/**
+ * Every Narrow nature place, daily and More lists, built and queued. More
+ * sets keep clear of all of them, as places and as homes, so an extra here
+ * never shows a player a Narrow nature place (2026-11-29). The daily sets
+ * were built on Narrow nature's More lists places and stay as they are.
+ */
+export async function narrowNatureAll() {
+  const built = [
+    ...nnJson("src/lib/hobbies/day-list.json").rounds,
+    ...nnJson("src/lib/hobbies/day-list-extra.json").rounds,
+  ].map((r) => ({ id: r.placeId, name: r.name, bbox: r.bbox }));
+  const have = new Set(built.map((t) => t.id));
+  const queue = nnJson("scripts/day-list-places.json");
+  const queued = [...(queue.daily ?? []), ...(queue.extra ?? [])]
+    .map((p) => p.id)
+    .filter((id) => !have.has(id));
+  return [...built, ...(await placesById(queued))];
 }
 
 /**

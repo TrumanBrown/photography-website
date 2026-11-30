@@ -78,7 +78,9 @@
  * bundle) and out-of-place-more.json (More sets, loaded only when opened),
  * both compact: places and species once each, and hands that point at them.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { homedir } from "node:os";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import {
@@ -88,9 +90,12 @@ import {
   CONTINENTS,
   REGIONS,
   api,
+  apiUrl,
   centre,
   circleOf,
+  isCached,
   km,
+  narrowNatureAll,
   narrowNatureTaken,
   readJson,
   root,
@@ -276,6 +281,28 @@ for (const p of readJson("scripts/out-of-place-places.json").places) {
   const t = touching(NN_TAKEN, p);
   if (t) TAKEN.set(p.id, t.name);
 }
+/**
+ * Places More sets can't use, as a place or a home: any that is or touches
+ * one of Narrow nature's places, daily or More lists, built or queued
+ * (narrowNatureAll). The daily sets were built on Narrow nature's More lists
+ * places and keep them.
+ */
+const NN_ALL = await narrowNatureAll();
+const MORE_TAKEN = new Map();
+for (const p of readJson("scripts/out-of-place-places.json").places) {
+  const t = touching(NN_ALL, p);
+  if (t && !TAKEN.has(p.id)) MORE_TAKEN.set(p.id, t.name);
+}
+/**
+ * More sets 1 to 105 were dealt before Narrow nature's More lists places
+ * counted (MORE_TAKEN); a hand there that uses one is listed, not refused,
+ * until `--repair --more-lists` deals it again. Every later set keeps clear of them.
+ */
+const MORE_CLEAR_FROM = 105;
+const OLD_MORE_TOUCHING = [];
+/** What a pool can't use: More sets keep clear of MORE_TAKEN too. */
+const takenFor = (pool) =>
+  pool === "more" ? [...TAKEN.keys(), ...MORE_TAKEN.keys()] : [...TAKEN.keys()];
 /** The part of the world each place TAKEN put out was in, for a re-deal. */
 const TAKEN_CONTINENT = new Map();
 const photoIdOf = (url) => (/\/photos\/(\d+)\//.exec(url) || [])[1] || "";
@@ -576,6 +603,18 @@ function nameOk(common) {
 const OWN_PLACES = { "North America": 60, Europe: 60 };
 const PLACES = new Map();
 const own = new Map();
+/**
+ * Every place the plan uses, as a place or a home, stays in the list
+ * whatever the caps say, so a change to Narrow nature's places elsewhere in
+ * the list can't drop one. One More sets can't use any more (MORE_TAKEN) and
+ * the plan doesn't use is left out.
+ */
+const IN_PLAN = new Set();
+{
+  const planNow = JSON.parse(readFileSync(PLAN_FILE, "utf8"));
+  for (const h of [...planNow.daily, ...planNow.more].flat())
+    IN_PLAN.add(h.p).add(h.h);
+}
 for (const p of readJson("scripts/out-of-place-places.json").places) {
   if (TAKEN.has(p.id)) {
     TAKEN_CONTINENT.set(p.id, continentOf(p));
@@ -589,7 +628,9 @@ for (const p of readJson("scripts/out-of-place-places.json").places) {
           : "Asia"
         : CC_CONTINENT[p.cc];
     own.set(c, (own.get(c) ?? 0) + 1);
-    if (own.get(c) > (OWN_PLACES[c] ?? Infinity)) continue;
+    if (own.get(c) > (OWN_PLACES[c] ?? Infinity) && !IN_PLAN.has(p.id))
+      continue;
+    if (MORE_TAKEN.has(p.id) && !IN_PLAN.has(p.id)) continue;
   }
   const bbox = {
     w: round4(p.bbox.w),
@@ -1059,13 +1100,20 @@ async function evidenceFor(taxonId, place) {
 async function presentNear(ids, place) {
   if (!ids.length) return new Set();
   const { at, radius } = circleOf(place.bbox, MARGIN_KM);
-  const data = await api("observations/species_counts", {
+  const params = {
     taxon_id: ids.join(","),
     lat: String(at.lat),
     lng: String(at.lon),
     radius: String(radius),
     per_page: "500",
-  });
+  };
+  if (LOCAL && !isCached("observations/species_counts", params)) {
+    const key = apiUrl("observations/species_counts", params);
+    if (!LOCAL_PRESENT.has(key)) throw new Offline(key);
+    LOCAL_SCREENED.add(place.id);
+    return new Set(LOCAL_PRESENT.get(key).filter((id) => ids.includes(id)));
+  }
+  const data = await api("observations/species_counts", params);
   const want = new Set(ids);
   const out = new Set();
   for (const r of data.results || []) {
@@ -1073,6 +1121,71 @@ async function presentNear(ids, place) {
       if (want.has(a)) out.add(a);
   }
   return out;
+}
+
+/*
+ * --local screens a place's shortlist against the local copy of
+ * iNaturalist's open data (~/.cache/puzzles/inat-open, README there) instead
+ * of the API's species_counts, when the API's answer isn't cached: every
+ * record of a shortlisted species, or anything below it, in the same circle.
+ * The local copy holds only records with an open photo, so a stowaway it
+ * passes is then asked of the API once (evidenceFor), and dealt only when
+ * that comes back empty too. All places' shortlists go to DuckDB in one run,
+ * under the shared lock, so builders never query it at the same time.
+ */
+const LOCAL = flag("local");
+const LOCAL_PRESENT = new Map();
+const LOCAL_SCREENED = new Set();
+async function screenLocally(places) {
+  const want = [];
+  for (const p of places) {
+    const ids = shortlistOf(p).map((x) => x.id);
+    if (!ids.length) continue;
+    const { at, radius } = circleOf(p.bbox, MARGIN_KM);
+    const params = {
+      taxon_id: ids.join(","),
+      lat: String(at.lat),
+      lng: String(at.lon),
+      radius: String(radius),
+      per_page: "500",
+    };
+    if (isCached("observations/species_counts", params)) continue;
+    want.push({
+      key: apiUrl("observations/species_counts", params),
+      ids,
+      at,
+      radius,
+    });
+  }
+  if (!want.length) return;
+  const dir = join(CACHE, "local");
+  mkdirSync(dir, { recursive: true });
+  const reqFile = join(dir, "requests.json");
+  const outFile = join(dir, "present.json");
+  const done = existsSync(outFile)
+    ? JSON.parse(readFileSync(outFile, "utf8"))
+    : {};
+  const todo = want.filter((w) => !done[w.key]);
+  if (todo.length) {
+    writeFileSync(reqFile, JSON.stringify(todo));
+    const home = homedir();
+    console.log(`  screening ${todo.length} places in the local copy`);
+    execFileSync(
+      "flock",
+      [
+        join(home, ".cache/puzzles/inat-open/.lock"),
+        "env",
+        `PYTHONPATH=${join(home, ".cache/puzzles/pylib")}`,
+        "python3",
+        join(root, "scripts/out-of-place-local.py"),
+        reqFile,
+        outFile,
+      ],
+      { stdio: "inherit" },
+    );
+  }
+  const got = JSON.parse(readFileSync(outFile, "utf8"));
+  for (const w of want) if (got[w.key]) LOCAL_PRESENT.set(w.key, got[w.key]);
 }
 
 /* ------------------------------------------------------------ dealing */
@@ -1188,6 +1301,22 @@ const PLACE_STOW = new Map();
 const PLACE_SHORTLIST = 150;
 async function placeStowaways(p) {
   if (PLACE_STOW.has(p.id)) return PLACE_STOW.get(p.id);
+  const { list, allGenera } = shortlistOf(p, true);
+  const present = await presentNear(
+    list.map((x) => x.id),
+    p,
+  );
+  TALLY.stowNear += present.size;
+  const out = {
+    absent: list.filter((x) => !present.has(x.id)),
+    genera: allGenera,
+  };
+  PLACE_STOW.set(p.id, out);
+  return out;
+}
+
+/** The 150 likeliest stowaways at a place, best matched first. */
+function shortlistOf(p, withGenera = false) {
   const here = new Map();
   for (const mm of p.surveyed) {
     for (const [id, n] of SURVEY.get(`${p.id}-${mm}`) ?? [])
@@ -1230,17 +1359,7 @@ async function placeStowaways(p) {
   }
   scored.sort((a, b) => b.score - a.score);
   const list = scored.slice(0, PLACE_SHORTLIST).map((x) => x.s);
-  const present = await presentNear(
-    list.map((x) => x.id),
-    p,
-  );
-  TALLY.stowNear += present.size;
-  const out = {
-    absent: list.filter((x) => !present.has(x.id)),
-    genera: allGenera,
-  };
-  PLACE_STOW.set(p.id, out);
-  return out;
+  return withGenera ? { list, allGenera } : list;
 }
 
 /**
@@ -1405,6 +1524,15 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
       TALLY.handFewLocals++;
       continue;
     }
+    // Screened in the local copy, which holds only records with an open
+    // photo: the API has the last word, one call for the stowaway.
+    if (LOCAL_SCREENED.has(p.id)) {
+      const asked = await evidenceFor(c.s.id, p);
+      if (asked.total) {
+        TALLY.stowNearApi = (TALLY.stowNearApi ?? 0) + 1;
+        continue;
+      }
+    }
     return {
       p: p.id,
       m,
@@ -1438,6 +1566,7 @@ async function dealSet(pool, sets, t) {
   const hands = [];
   const pool_places = [...PLACES.values()].filter((p) => p.pool === pool);
   const free = (p) =>
+    !(pool === "more" && MORE_TAKEN.has(p.id)) &&
     (t.placeUses.get(p.id) ?? 0) < PLACE_USES[pool] &&
     !(setIdx - (t.placeLast.get(p.id) ?? -1e9) <= PLACE_GAP[pool]) &&
     !placesInSet.some((q) => q.id === p.id || km(q.at, p.at) < SET_SPREAD_KM);
@@ -1477,7 +1606,7 @@ async function dealSet(pool, sets, t) {
         const avoid = new Set([
           p.id,
           ...placesInSet.map((q) => q.id),
-          ...TAKEN.keys(),
+          ...takenFor(pool),
         ]);
         for (const m of months) {
           if (!(await reachable(p))) break;
@@ -1570,6 +1699,7 @@ async function dealSlot(pool, sets, i, j, was) {
     sets.flatMap((s, k) => (s.some((h) => h.p === pid) ? [k] : []));
   const free = (p) =>
     p.pool === pool &&
+    !(pool === "more" && MORE_TAKEN.has(p.id)) &&
     usesOf(p.id).length < PLACE_USES[pool] &&
     usesOf(p.id).every((k) => Math.abs(k - i) > PLACE_GAP[pool]) &&
     !others.some((h) => h.h === p.id) &&
@@ -1589,7 +1719,7 @@ async function dealSlot(pool, sets, i, j, was) {
     const avoid = new Set([
       p.id,
       ...placesInSet.map((q) => q.id),
-      ...TAKEN.keys(),
+      ...takenFor(pool),
     ]);
     for (const m of [...p.surveyed].sort((a, b) => a - b)) {
       if (!(await reachable(p))) break;
@@ -1629,20 +1759,31 @@ async function dealSlot(pool, sets, i, j, was) {
   return null;
 }
 
+if (LOCAL && !PHOTO_LIST)
+  await screenLocally(
+    [...PLACES.values()].filter(
+      (p) => p.pool === "more" && !MORE_TAKEN.has(p.id),
+    ),
+  );
 if (flag("repair")) {
   for (const pool of ["daily", "more"]) {
     if (pool === "more") noteDailyStows();
     const sets = plan[pool];
     for (const [i, set] of sets.entries()) {
       for (const [j, h] of set.entries()) {
-        const redeal = TAKEN.has(h.p);
-        if (!redeal && !TAKEN.has(h.h)) continue;
+        const off = (id) =>
+          TAKEN.has(id) ||
+          (pool === "more" &&
+            (i >= MORE_CLEAR_FROM || flag("more-lists")) &&
+            MORE_TAKEN.has(id));
+        const redeal = off(h.p);
+        if (!redeal && !off(h.h)) continue;
         if (pool === "daily" && i < 14)
           throw new Error(`daily ${i + 1}.${j + 1} was picked by hand`);
         if (!redeal) {
           const ps = new Set(set.map((x) => x.p));
           const taken = new Set(set.filter((x) => x !== h).map((x) => x.h));
-          let homes = homesOf(h.s, new Set([...ps, ...TAKEN.keys()]));
+          let homes = homesOf(h.s, new Set([...ps, ...takenFor(pool)]));
           if (homes.length && taken.has(homes[0].pid)) {
             const alt = homes.find(
               (x) => !taken.has(x.pid) && x.n * 2 >= homes[0].n,
@@ -1732,14 +1873,19 @@ const problems = [];
 const SPECIES_OUT = { daily: new Map(), more: new Map() };
 const PLACES_OUT = { daily: new Map(), more: new Map() };
 
-async function checkHand(pool, h, label, handPicked) {
+async function checkHand(pool, h, label, handPicked, setIdx = 0) {
   const p = PLACES.get(h.p);
   if (!p) return problems.push(`${label}: place ${h.p} isn't in the list`);
-  for (const id of [h.p, h.h])
+  for (const id of [h.p, h.h]) {
     if (TAKEN.has(id))
       problems.push(
         `${label}: ${id} is or touches Narrow nature's ${TAKEN.get(id)}`,
       );
+    else if (pool === "more" && MORE_TAKEN.has(id))
+      (setIdx >= MORE_CLEAR_FROM ? problems : OLD_MORE_TOUCHING).push(
+        `${label}: ${id} is or touches Narrow nature's ${MORE_TAKEN.get(id)}`,
+      );
+  }
   if (p.pool !== pool)
     problems.push(`${label}: ${p.name} belongs to ${p.pool}`);
   if (new Set(h.o).size !== 6 || h.l.length !== 5 || !h.o.includes(h.s))
@@ -1919,6 +2065,7 @@ for (const pool of ["daily", "more"]) {
           h,
           `${pool} ${i + 1}.${j + 1}`,
           pool === "daily" && i < 14,
+          i,
         ),
       );
     out[pool].push(hands);
@@ -1950,6 +2097,10 @@ if (VERIFY) {
   );
 }
 
+if (OLD_MORE_TOUCHING.length)
+  console.log(
+    `${OLD_MORE_TOUCHING.length} places or homes in More sets 1 to ${MORE_CLEAR_FROM} are or touch Narrow nature's More lists places (--repair --more-lists deals them again)`,
+  );
 if (problems.length) {
   console.error(
     `\n${problems.length} problems:\n  ${problems.slice(0, 80).join("\n  ")}`,
