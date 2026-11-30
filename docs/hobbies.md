@@ -934,6 +934,11 @@ sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
   research-grade records of it in that place's month, at least three, never one where it was
   brought, and never a place in the same set. A daily stowaway is never a More stowaway within
   1,500 km of where it's dealt daily, so an extra can't tell a player a future day's odd one out.
+  From More set 106 on (2026-11-29, third audit), a stowaway is also refused when its genus has
+  research-grade records inside the circle, so the Australian ibis never stands in for the Po
+  Delta's sacred ibises: the local copy counts them (`scripts/out-of-place-genus-near.py`) and the
+  API is asked once when it finds none. The older sets are counted, not changed (the build prints
+  how many).
 - **Names** keep Narrow nature's hiding: a place in a species' name is a bar until the answer
   (`nameParts`). A species whose name has a proper noun the site's casing doesn't know, checked
   against LibreOffice's English dictionaries, is left out rather than shown wrongly.
@@ -952,6 +957,14 @@ sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
   animal, a kill or a captive-looking setting are listed there too, with why, and the species
   isn't dealt (`--new-photos` lets a deal take unchecked ones, and `--photos` then lists them for
   checking). Credits sit in the closed footnotes, never on the board.
+- **Where a photo comes from.** From More set 106 on, every card photo has to belong to a
+  research-grade observation of its species or something below it, traced in the local copy
+  (`scripts/out-of-place-photo-obs.py`); a taxon's photo list once gave the eastern amberwing a
+  pond amberwing from Panama. A photo the local copy can't trace doesn't pass. The daily sets and
+  More sets 1 to 105 keep the photos they were built with (`FROZEN`), except one later put on the
+  skip list (the Siberian stonechat's watermark), and a later hand that would need a frozen photo
+  changed is dealt again instead (`--fix`). With `--new-photos`, a species with three photos
+  turned away is passed over, so a deal never waits on one species.
 - **Facts.** A daily stowaway shows Narrow nature's hand-written fact from `day-list-facts.json`
   when it has one, in US units: the 43 that had metric figures are converted in the builder
   (`FACT_US`), keeping their precision ("50 millimetres across" became "2 inches across").

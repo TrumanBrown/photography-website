@@ -2011,12 +2011,12 @@ if (flag("repair")) {
  * stowaway's home to its best place in the listed countries. Daily sets and
  * More sets up to MORE_FROZEN are never touched.
  */
-const FIX_HANDS = new Set([
-  "137.5", // brown goshawk beside a Eurasian sparrowhawk (third audit)
-  "144.3", // silvery blue beside a northern blue (third audit)
+const FIX_HANDS = new Map([
+  ["137.5", 1583256], // brown goshawk beside a Eurasian sparrowhawk (third audit)
+  ["144.3", 56776], // silvery blue beside a northern blue (third audit)
 ]);
 const FIX_HOMES = new Map([
-  ["149.1", ["IN", "LK"]], // the Maldives may have the lizard by introduction
+  ["149.1", [31281, ["IN", "LK"]]], // the Maldives may have the lizard by introduction
 ]);
 if (flag("fix")) {
   noteDailyStows();
@@ -2029,13 +2029,13 @@ if (flag("fix")) {
       const label = `${i + 1}.${j + 1}`;
       const p = PLACES.get(h.p);
       const bad =
-        FIX_HANDS.has(label) ||
+        FIX_HANDS.get(label) === h.s ||
         !p ||
         genusNear(h.p, h.s) !== 0 ||
         (await genusNearApi(p, h.s)) ||
         h.o.some((id) => !usable(id, "more"));
-      if (!bad && FIX_HOMES.has(label)) {
-        const ccs = FIX_HOMES.get(label);
+      const [homeFor, ccs] = FIX_HOMES.get(label) ?? [];
+      if (!bad && homeFor === h.s && !ccs.includes(PLACES.get(h.h)?.cc)) {
         const others = new Set(sets[i].map((x) => x.p));
         const home = homesOf(
           h.s,
@@ -2046,10 +2046,11 @@ if (flag("fix")) {
           h.hm = home.m;
           rehomed++;
           console.log(`  More ${label}: home now ${PLACES.get(home.pid).name}`);
-        } else console.log(`  More ${label}: no home in ${ccs.join(", ")}`);
-        continue;
-      }
-      if (!bad) continue;
+          continue;
+        }
+        // No home there: deal the hand again rather than keep a doubtful one.
+        console.log(`  More ${label}: no home in ${ccs.join(", ")}`);
+      } else if (!bad) continue;
       const hand = await dealSlot("more", sets, i, j, h);
       if (!hand) {
         console.log(`  More ${label}: no hand fits`);

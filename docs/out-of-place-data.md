@@ -115,6 +115,20 @@ One hand from the first 14 days failed (next section).
   something looked off. 855 passed.
 - Today's set and More sets played through on phone and desktop sizes in both themes.
 
+## The third audit's fixes (2026-11-29)
+
+More sets 106 to 149 were held to two new rules and dealt again where they failed: every card
+photo traced in the local copy to a research-grade observation of its species, and no stowaway
+whose genus has research-grade records inside its circle. 199 of their 220 hands changed. The
+brown goshawk and silvery blue hands were dealt again for look-alikes in the hand, and five
+photos were turned away (the Panama amberwing, two named only to genus, a drawn frame, a
+caterpillar). The Siberian stonechat's photo had a faint watermark; it now shows photo 489095186
+everywhere, the one change to the daily sets and More sets 1 to 105. The older sets were counted,
+not changed: 629 daily cards and 639 in More 1 to 105 have a photo the local copy can't trace to
+a research-grade record of the species (most because the photo isn't in the local copy at all),
+and 337 daily hands and 352 in More 1 to 105 have a stowaway whose genus has research-grade
+records in the circle in the local copy.
+
 ## Weak spots
 
 - More sets reached 149 of the 400 asked for. Every new species needs its photo checked by eye
