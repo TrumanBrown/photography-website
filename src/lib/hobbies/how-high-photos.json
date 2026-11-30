@@ -736,7 +736,25 @@
     "484536845": "Rock hyrax: the photographer's name written top right",
     "2630112": "Graphic spiny lizard: a copyright line bottom left, and the lizard hard to see on the bark",
     "123674537": "Natterjack toad: a dead, flattened toad",
-    "107880579": "Black-billed magpie: standing on a raw carcass"
+    "107880579": "Black-billed magpie: standing on a raw carcass",
+    "299381511": "Threespine stickleback: fish in a tub",
+    "41523035": "Anna's hummingbird: behind branches",
+    "30655955": "Eurasian coot: small and far off",
+    "330132845": "Lazuli bunting: a silhouette in branches",
+    "53965913": "Tufted duck: small and far off",
+    "143691192": "Western house martin: small on the ground",
+    "80032965": "Southern green stink bug: a nymph, not how the adult looks",
+    "437832744": "Variable cockroach: a nymph, not how the adult looks",
+    "92254753": "Wild boar: a trail camera at night, small",
+    "365730846": "Threespine stickleback: in a tube on a hand",
+    "30975276": "Eurasian coot: behind thorny branches",
+    "330133010": "Lazuli bunting: small in a bush",
+    "66274964": "Tufted duck: small and far off",
+    "145177636": "Western house martin: the nests, not the bird",
+    "306268820": "Large conehead: held in fingers",
+    "83722842": "Southern green stink bug: on a palm",
+    "446994996": "Variable cockroach: a nymph, small",
+    "143820312": "Wild boar: a dark shape in grass"
   },
   "checked": {
     "171346610": "2026-11-28, launch set",
@@ -2062,7 +2080,20 @@
     "730870125": "2026-11-29, replacing one the audit turned down",
     "464374888": "2026-11-29, replacing one the audit turned down",
     "209864875": "2026-11-29, replacing one the audit turned down",
-    "477526968": "2026-11-29, replacing one the audit turned down"
+    "477526968": "2026-11-29, replacing one the audit turned down",
+    "4548592": "2026-11-29, sheet g45",
+    "163114773": "2026-11-29, sheet g45",
+    "22684043": "2026-11-29, sheet g45",
+    "42179513": "2026-11-29, sheet g45b",
+    "157081453": "2026-11-29, sheet g45b"
   },
-  "skipTaxa": [121026, 126088, 144831, 148030, 343241, 426255, 508151]
+  "skipTaxa": [
+    121026,
+    126088,
+    144831,
+    148030,
+    343241,
+    426255,
+    508151
+  ]
 }
