@@ -16501,18 +16501,6 @@
       "kind": "summit"
     },
     {
-      "id": "gaylor-peak",
-      "name": "Gaylor Peak",
-      "region": "Yosemite Wilderness, California",
-      "state": "California",
-      "country": "United States",
-      "lat": 37.91881,
-      "lon": -119.26571,
-      "place": "Q49031223",
-      "peak": "Q1862168",
-      "kind": "summit"
-    },
-    {
       "id": "north-peak",
       "name": "North Peak",
       "region": "Yosemite Wilderness, California",
@@ -17595,6 +17583,101 @@
       "place": "Q979927",
       "peak": "Q630579",
       "kind": "town"
+    },
+    {
+      "id": "sandia-crest",
+      "name": "Sandia Crest",
+      "region": "New Mexico",
+      "state": "New Mexico",
+      "country": "United States",
+      "lat": 35.209,
+      "lon": -106.448,
+      "place": "Q104720600",
+      "peak": "Q7943471",
+      "kind": "summit"
+    },
+    {
+      "id": "chinchero",
+      "name": "Chinchero",
+      "region": "Cusco Department, Peru",
+      "state": "Cusco Department",
+      "country": "Peru",
+      "lat": -13.3961,
+      "lon": -72.0598,
+      "place": "Q26764442",
+      "peak": "Q7530445",
+      "kind": "town"
+    },
+    {
+      "id": "haleakala-observatory",
+      "name": "Haleakalā Observatory",
+      "region": "Hawaii",
+      "state": "Hawaii",
+      "country": "United States",
+      "lat": 20.7083,
+      "lon": -156.2571,
+      "place": "Q5641443",
+      "peak": "Q7262536",
+      "kind": "site"
+    },
+    {
+      "id": "malaga-pass",
+      "name": "Málaga Pass",
+      "region": "Cusco Department, Peru",
+      "state": "Cusco Department",
+      "country": "Peru",
+      "lat": -13.1384,
+      "lon": -72.3018,
+      "place": "Q49127279",
+      "peak": "Q7259782",
+      "kind": "pass"
+    },
+    {
+      "id": "gaylor-lakes",
+      "name": "Gaylor Lakes",
+      "region": "Yosemite Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 37.9126,
+      "lon": -119.269,
+      "place": "Q27688837",
+      "peak": "Q1862168",
+      "kind": "lake"
+    },
+    {
+      "id": "laguna-de-limpiopungu",
+      "name": "Laguna de Limpiopungu",
+      "region": "Pichincha Province, Ecuador",
+      "state": "Pichincha Province",
+      "country": "Ecuador",
+      "lat": -0.6167,
+      "lon": -78.4667,
+      "place": "Q13189944",
+      "peak": "Q753140",
+      "kind": "lake"
+    },
+    {
+      "id": "salinas-grandes",
+      "name": "Salinas Grandes",
+      "region": "Argentina",
+      "country": "Argentina",
+      "lat": -23.6333,
+      "lon": -65.8944,
+      "place": "Q2893104",
+      "peak": "Q6746083",
+      "kind": "lake"
+    },
+    {
+      "id": "humantay-lake",
+      "name": "Humantay Lake",
+      "region": "Cusco Department, Peru",
+      "state": "Cusco Department",
+      "country": "Peru",
+      "lat": -13.379,
+      "lon": -72.585,
+      "place": "Q113207967",
+      "peak": "Q730030",
+      "kind": "lake"
     }
   ]
 }

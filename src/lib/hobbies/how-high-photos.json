@@ -768,7 +768,10 @@
     "213821325": "Yellow-billed blue-magpie: a feather, not the bird",
     "231882337": "Yellow-billed blue-magpie: feathers, not the bird",
     "175581537": "Yellow-billed blue-magpie: a signature bottom right",
-    "213553330": "Yellow-billed blue-magpie: camera text bottom right"
+    "213553330": "Yellow-billed blue-magpie: camera text bottom right",
+    "59856095": "True cochineal bug: a waxy cluster, hard to make out",
+    "1832937": "True cochineal bug: crushed on a palm",
+    "124773413": "True cochineal bug: a date stamp bottom right"
   },
   "checked": {
     "171346610": "2026-11-28, launch set",
@@ -2113,7 +2116,12 @@
     "386645737": "2026-11-29, sheet high4",
     "51704774": "2026-11-29, sheet alt4",
     "603809830": "2026-11-29, sheet alt4",
-    "494000067": "2026-11-29, sheet alt5"
+    "494000067": "2026-11-29, sheet alt5",
+    "460622705": "2026-11-29, sheet high5",
+    "557179980": "2026-11-29, sheet high5",
+    "104829561": "2026-11-29, sheet high5",
+    "135196305": "2026-11-29, sheet high5",
+    "59101263": "2026-11-29, sheet coch"
   },
   "skipTaxa": [121026, 126088, 144831, 148030, 343241, 426255, 508151]
 }
