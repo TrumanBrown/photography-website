@@ -153,3 +153,26 @@ to be added before February 11 (lesson 16).
 3. That's nine queued for seven more lists to reach 120.
 4. More lists: none were built this session. Langkawi, Assateague and Mapungubwe will be
    turned down by the builder's spacing check against Penang, Cape May and Kruger.
+
+## Update, 2026-11-29 late evening: daily to 120, More to 93
+
+- Daily: lists 114 to 120 (Forillon, the Guadalupe Mountains, Vitosha, Great Sand Dunes, the
+  Chiricahua Mountains, Dorrigo, Lake Titicaca), so the rotation runs 120 days from November 24
+  without a repeat, and a test holds it to that. Lists 1 to 113 are unchanged.
+- More lists: 69 to 93, from Fraser's Hill to the Badlands. More lists 1 to 68 are unchanged.
+- Every new photo was looked at on page-size sheets and edge strips after OCR, and every
+  replacement too. `EXCLUDED` in the builder now also leaves out Forillon's Atlantic mackerel and
+  three More species with no clean photo left, and Barbados's domestic muscovy duck.
+- The audit sample is [narrow-nature-audit-2026-11-29b.md](narrow-nature-audit-2026-11-29b.md):
+  all 32 lists added since ce3e649, in seeded order, since there were fewer than 40.
+
+### What's left
+
+1. More lists 94 to 117 (Elk Island to the White Mountains) are built in the work copy and saved
+   as `~/.cache/puzzles/narrow-nature/work/g3/held-x2-extra.json`. Sixty of their 113 new photos
+   have been looked at and 11 turned down; the other 53 and the edge strips still need looking at,
+   and Barbados needs a rebuild without the muscovy.
+2. 202 More places stay queued. Langkawi, Assateague and Mapungubwe will fail the spacing check.
+3. The Chatham Islands and Shennongjia wait at the end of the daily queue for hand-picked photos.
+4. Out of place uses the Siberian stonechat photo 57800736, which has a faint vertical watermark;
+   Narrow nature leaves it off its skip list until Out of place swaps it.
