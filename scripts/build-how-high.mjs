@@ -498,7 +498,8 @@ async function photoFor(taxonId) {
   }
   const j = await api(V1 + "taxa/" + taxonId);
   const t = j.results[0];
-  let photo = (t.taxon_photos || []).map((tp) => tp.photo).find(usable);
+  const own = (t.taxon_photos || []).map((tp) => tp.photo).filter(usable);
+  let photo = own.find((p) => PHOTOS.checked[String(p.id)]) ?? own[0];
   if (!photo) {
     const o = await api(
       V1 +

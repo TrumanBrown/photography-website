@@ -732,7 +732,11 @@
     "182568740": "Large creosote gall midge: a gall, not the midge",
     "54354685": "Southern green stink bug: on a window indoors",
     "423823844": "Variable cockroach: on a sponge in a lab",
-    "79690378": "Wild boar: a jawbone"
+    "79690378": "Wild boar: a jawbone",
+    "484536845": "Rock hyrax: the photographer's name written top right",
+    "2630112": "Graphic spiny lizard: a copyright line bottom left, and the lizard hard to see on the bark",
+    "123674537": "Natterjack toad: a dead, flattened toad",
+    "107880579": "Black-billed magpie: standing on a raw carcass"
   },
   "checked": {
     "171346610": "2026-11-28, launch set",
@@ -768,7 +772,6 @@
     "81234549": "2026-11-28, launch set",
     "446849176": "2026-11-28, launch set",
     "21508390": "2026-11-28, launch set",
-    "484536845": "2026-11-28, launch set",
     "576126020": "2026-11-28, launch set",
     "473246789": "2026-11-28, launch set",
     "32635": "2026-11-28, launch set",
@@ -785,7 +788,6 @@
     "4184029": "2026-11-28, launch set",
     "476982": "2026-11-28, launch set",
     "56936759": "2026-11-28, launch set",
-    "107880579": "2026-11-28, launch set",
     "525481634": "2026-11-28, launch set",
     "112656505": "2026-11-28, launch set",
     "305287698": "2026-11-28, launch set",
@@ -867,7 +869,6 @@
     "714270685": "2026-11-28, sheet b4",
     "690330380": "2026-11-29, ten a day (local copy)",
     "159805189": "2026-11-29, ten a day (local copy)",
-    "123674537": "2026-11-29, ten a day (local copy)",
     "7969385": "2026-11-29, ten a day (local copy)",
     "38578441": "2026-11-29, ten a day (local copy)",
     "97474588": "2026-11-29, ten a day (local copy)",
@@ -1067,7 +1068,6 @@
     "171276964": "2026-11-29, ten a day (local copy)",
     "680045662": "2026-11-29, ten a day (local copy)",
     "268899680": "2026-11-29, ten a day (local copy)",
-    "2630112": "2026-11-29, ten a day (local copy)",
     "425377376": "2026-11-29, ten a day (local copy)",
     "172941347": "2026-11-29, ten a day (local copy)",
     "54010631": "2026-11-29, ten a day (local copy)",
@@ -2058,7 +2058,11 @@
     "40320045": "2026-11-29, ten a day (local copy)",
     "43827195": "2026-11-29, ten a day (local copy)",
     "127317969": "2026-11-29, ten a day (local copy)",
-    "56099858": "2026-11-29, ten a day (local copy)"
+    "56099858": "2026-11-29, ten a day (local copy)",
+    "730870125": "2026-11-29, replacing one the audit turned down",
+    "464374888": "2026-11-29, replacing one the audit turned down",
+    "209864875": "2026-11-29, replacing one the audit turned down",
+    "477526968": "2026-11-29, replacing one the audit turned down"
   },
   "skipTaxa": [121026, 126088, 144831, 148030, 343241, 426255, 508151]
 }
