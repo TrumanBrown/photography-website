@@ -12767,18 +12767,6 @@
       "kind": "town"
     },
     {
-      "id": "mount-chiquita",
-      "name": "Mount Chiquita",
-      "region": "Rocky Mountain National Park, Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 40.4439,
-      "lon": -105.689,
-      "place": "Q6920134",
-      "peak": "Q1317383",
-      "kind": "summit"
-    },
-    {
       "id": "mead",
       "name": "Mead",
       "region": "Colorado",
@@ -17737,6 +17725,30 @@
       "lon": -118.2159,
       "place": "Q123573459",
       "peak": "Q235539",
+      "kind": "lake"
+    },
+    {
+      "id": "lawn-lake",
+      "name": "Lawn Lake",
+      "region": "Rocky Mountain National Park, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.4661,
+      "lon": -105.6308,
+      "place": "Q49701644",
+      "peak": "Q1317383",
+      "kind": "lake"
+    },
+    {
+      "id": "bluebird-lake",
+      "name": "Bluebird Lake",
+      "region": "Rocky Mountain National Park, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.1917,
+      "lon": -105.6547,
+      "place": "Q87903046",
+      "peak": "Q1317383",
       "kind": "lake"
     }
   ]
