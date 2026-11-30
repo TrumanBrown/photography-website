@@ -121,6 +121,16 @@
       "by": "no rights reserved, uploaded by Dario Taraborelli",
       "licence": "CC0"
     },
+    "2090": {
+      "name": "Plain chachalaca",
+      "sci": "Ortalis vetula",
+      "group": "Aves",
+      "band": [11, 363],
+      "photo": 329527279,
+      "ext": "jpeg",
+      "by": "TheMongrelKoi",
+      "licence": "CC0"
+    },
     "2413": {
       "name": "Laughing kookaburra",
       "sci": "Dacelo novaeguineae",
@@ -291,6 +301,16 @@
       "by": "Bill Levine",
       "licence": "CC BY"
     },
+    "3906": {
+      "name": "Long-billed curlew",
+      "sci": "Numenius americanus",
+      "group": "Aves",
+      "band": [1, 84],
+      "photo": 670186,
+      "ext": "jpg",
+      "by": "Justin",
+      "licence": "CC BY"
+    },
     "3941": {
       "name": "Black turnstone",
       "sci": "Arenaria melanocephala",
@@ -310,6 +330,16 @@
       "ext": "jpeg",
       "by": "Anne Parsons",
       "licence": "CC0"
+    },
+    "4205": {
+      "name": "Eared grebe",
+      "sci": "Podiceps nigricollis",
+      "group": "Aves",
+      "band": [4, 572],
+      "photo": 105836277,
+      "ext": "jpg",
+      "by": "ITÔ, Hiroki",
+      "licence": "CC BY"
     },
     "4208": {
       "name": "Great crested grebe",
@@ -471,6 +501,16 @@
       "by": "xulescu_g",
       "licence": "CC BY-SA"
     },
+    "4756": {
+      "name": "Turkey vulture",
+      "sci": "Cathartes aura",
+      "group": "Aves",
+      "band": [23, 313],
+      "photo": 2731592,
+      "ext": "JPG",
+      "by": "John Hibbard",
+      "licence": "CC BY"
+    },
     "4793": {
       "name": "Killdeer",
       "sci": "Charadrius vociferus",
@@ -581,6 +621,16 @@
       "by": "Christiaan Viljoen",
       "licence": "CC BY"
     },
+    "4999": {
+      "name": "Yellow-crowned night heron",
+      "sci": "Nyctanassa violacea",
+      "group": "Aves",
+      "band": [5, 164],
+      "photo": 4356198,
+      "ext": "jpg",
+      "by": "Jean-Lou Justine",
+      "licence": "CC BY"
+    },
     "5020": {
       "name": "Green heron",
       "sci": "Butorides virescens",
@@ -641,6 +691,16 @@
       "by": "Bill Keim",
       "licence": "CC BY"
     },
+    "5227": {
+      "name": "Broad-winged hawk",
+      "sci": "Buteo platypterus",
+      "group": "Aves",
+      "band": [119, 463],
+      "photo": 14965932,
+      "ext": "jpg",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
     "5305": {
       "name": "Bald eagle",
       "sci": "Haliaeetus leucocephalus",
@@ -671,6 +731,16 @@
       "by": "Юлия Захаренко",
       "licence": "CC BY"
     },
+    "5416": {
+      "name": "Mississippi kite",
+      "sci": "Ictinia mississippiensis",
+      "group": "Aves",
+      "band": [81, 305],
+      "photo": 19451797,
+      "ext": "jpg",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
     "5676": {
       "name": "Rufous-tailed hummingbird",
       "sci": "Amazilia tzacatl",
@@ -679,6 +749,16 @@
       "photo": 54398771,
       "ext": "jpg",
       "by": "Aitor",
+      "licence": "CC BY"
+    },
+    "6065": {
+      "name": "Swallow-tailed hummingbird",
+      "sci": "Eupetomena macroura",
+      "group": "Aves",
+      "band": [74, 749],
+      "photo": 181595784,
+      "ext": "jpeg",
+      "by": "Pedro Sisnando Araújo dos Santos",
       "licence": "CC BY"
     },
     "6072": {
@@ -789,6 +869,16 @@
       "photo": 217339640,
       "ext": "jpg",
       "by": "euqirneto",
+      "licence": "CC BY"
+    },
+    "6987": {
+      "name": "Pacific black duck",
+      "sci": "Anas superciliosa",
+      "group": "Aves",
+      "band": [11, 126],
+      "photo": 84477371,
+      "ext": "jpeg",
+      "by": "Tim",
       "licence": "CC BY"
     },
     "6993": {
@@ -930,6 +1020,16 @@
       "ext": "jpg",
       "by": "Bernard DUPONT",
       "licence": "CC BY-SA"
+    },
+    "7176": {
+      "name": "Australian wood duck",
+      "sci": "Chenonetta jubata",
+      "group": "Aves",
+      "band": [22, 197],
+      "photo": 90083208,
+      "ext": "jpeg",
+      "by": "no rights reserved",
+      "licence": "CC0"
     },
     "7266": {
       "name": "Bushtit",
@@ -1101,6 +1201,16 @@
       "by": "Mike's Birds",
       "licence": "CC BY-SA"
     },
+    "8575": {
+      "name": "Australian magpie",
+      "sci": "Gymnorhina tibicen",
+      "group": "Aves",
+      "band": [15, 180],
+      "photo": 50663068,
+      "ext": "jpeg",
+      "by": "wild_wind",
+      "licence": "CC BY"
+    },
     "9081": {
       "name": "Pyrrhuloxia",
       "sci": "Cardinalis sinuatus",
@@ -1110,6 +1220,56 @@
       "ext": "jpg",
       "by": "Paul McClellan",
       "licence": "CC BY"
+    },
+    "9083": {
+      "name": "Northern cardinal",
+      "sci": "Cardinalis cardinalis",
+      "group": "Aves",
+      "band": [25, 260],
+      "photo": 1548884,
+      "ext": "JPG",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
+    "9100": {
+      "name": "Song sparrow",
+      "sci": "Melospiza melodia",
+      "group": "Aves",
+      "band": [18, 231],
+      "photo": 11829659,
+      "ext": "jpg",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
+    "9135": {
+      "name": "Chipping sparrow",
+      "sci": "Spizella passerina",
+      "group": "Aves",
+      "band": [95, 392],
+      "photo": 1548886,
+      "ext": "JPG",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
+    "9144": {
+      "name": "Brewer's sparrow",
+      "sci": "Spizella breweri",
+      "group": "Aves",
+      "band": [582, 1568],
+      "photo": 325298485,
+      "ext": "jpeg",
+      "by": "Bill Levine",
+      "licence": "CC BY"
+    },
+    "9156": {
+      "name": "Fox sparrow",
+      "sci": "Passerella iliaca",
+      "group": "Aves",
+      "band": [24, 301],
+      "photo": 26645016,
+      "ext": "jpeg",
+      "by": "Anne Parsons",
+      "licence": "CC0"
     },
     "9176": {
       "name": "White-crowned sparrow",
@@ -1291,6 +1451,16 @@
       "by": "Naturalist Tours",
       "licence": "CC0"
     },
+    "9915": {
+      "name": "Summer tanager",
+      "sci": "Piranga rubra",
+      "group": "Aves",
+      "band": [43, 932],
+      "photo": 1817910,
+      "ext": "JPG",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
     "9919": {
       "name": "Western tanager",
       "sci": "Piranga ludoviciana",
@@ -1371,6 +1541,16 @@
       "by": "Amado Demesa",
       "licence": "CC BY-SA"
     },
+    "10168": {
+      "name": "Vesper sparrow",
+      "sci": "Pooecetes gramineus",
+      "group": "Aves",
+      "band": [199, 1385],
+      "photo": 47889959,
+      "ext": "jpeg",
+      "by": "gpete",
+      "licence": "CC BY"
+    },
     "10220": {
       "name": "White-winged grosbeak",
       "sci": "Mycerobas carnipes",
@@ -1410,6 +1590,16 @@
       "ext": "jpg",
       "by": "Aitor",
       "licence": "CC BY"
+    },
+    "10293": {
+      "name": "Sayaca tanager",
+      "sci": "Thraupis sayaca",
+      "group": "Aves",
+      "band": [33, 791],
+      "photo": 167247273,
+      "ext": "jpg",
+      "by": "Frank Thomas Sautter",
+      "licence": "CC0"
     },
     "10295": {
       "name": "Blue-gray tanager",
@@ -1491,6 +1681,16 @@
       "by": "capacoscar",
       "licence": "CC BY"
     },
+    "11275": {
+      "name": "Rufous hornero",
+      "sci": "Furnarius rufus",
+      "group": "Aves",
+      "band": [20, 683],
+      "photo": 182076045,
+      "ext": "jpg",
+      "by": "Ron Knight",
+      "licence": "CC BY"
+    },
     "11858": {
       "name": "Cliff swallow",
       "sci": "Petrochelidon pyrrhonota",
@@ -1531,6 +1731,16 @@
       "by": "no rights reserved, uploaded by Carter Dorscht",
       "licence": "CC0"
     },
+    "12231": {
+      "name": "Noisy miner",
+      "sci": "Manorina melanocephala",
+      "group": "Aves",
+      "band": [17, 133],
+      "photo": 68867,
+      "ext": "jpg",
+      "by": "Lip Kee Yap",
+      "licence": "CC BY-SA"
+    },
     "12711": {
       "name": "White-throated thrush",
       "sci": "Turdus assimilis",
@@ -1559,6 +1769,16 @@
       "photo": 356885346,
       "ext": "jpg",
       "by": "Luiz Lapa",
+      "licence": "CC BY"
+    },
+    "12720": {
+      "name": "Clay-colored thrush",
+      "sci": "Turdus grayi",
+      "group": "Aves",
+      "band": [30, 793],
+      "photo": 9133859,
+      "ext": "jpg",
+      "by": "Hunac-Ceel",
       "licence": "CC BY"
     },
     "12727": {
@@ -1701,6 +1921,16 @@
       "by": "Andrew Allen",
       "licence": "CC BY"
     },
+    "14801": {
+      "name": "White-breasted nuthatch",
+      "sci": "Sitta carolinensis",
+      "group": "Aves",
+      "band": [84, 311],
+      "photo": 58018226,
+      "ext": "jpeg",
+      "by": "stephen",
+      "licence": "CC BY"
+    },
     "14816": {
       "name": "Pygmy nuthatch",
       "sci": "Sitta pygmaea",
@@ -1789,6 +2019,26 @@
       "photo": 386645737,
       "ext": "jpg",
       "by": "Jim Moore (Maryland)",
+      "licence": "CC BY"
+    },
+    "16010": {
+      "name": "Ash-throated flycatcher",
+      "sci": "Myiarchus cinerascens",
+      "group": "Aves",
+      "band": [133, 1016],
+      "photo": 15675515,
+      "ext": "jpg",
+      "by": "Bill Levine",
+      "licence": "CC BY"
+    },
+    "16079": {
+      "name": "Western wood-pewee",
+      "sci": "Contopus sordidulus",
+      "group": "Aves",
+      "band": [157, 1597],
+      "photo": 466488938,
+      "ext": "jpg",
+      "by": "Dan Vickers",
       "licence": "CC BY"
     },
     "16139": {
@@ -1981,6 +2231,16 @@
       "by": "Laura Clark",
       "licence": "CC BY"
     },
+    "18460": {
+      "name": "Williamson's sapsucker",
+      "sci": "Sphyrapicus thyroideus",
+      "group": "Aves",
+      "band": [1368, 2500],
+      "photo": 207903479,
+      "ext": "jpg",
+      "by": "no rights reserved, uploaded by Dario Taraborelli",
+      "licence": "CC0"
+    },
     "18911": {
       "name": "Rose-ringed parakeet",
       "sci": "Psittacula krameri",
@@ -2011,6 +2271,16 @@
       "by": "Andy",
       "licence": "CC BY-SA"
     },
+    "19577": {
+      "name": "Common nighthawk",
+      "sci": "Chordeiles minor",
+      "group": "Aves",
+      "band": [42, 759],
+      "photo": 36049769,
+      "ext": "jpg",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
     "19893": {
       "name": "Barred owl",
       "sci": "Strix varia",
@@ -2020,6 +2290,16 @@
       "ext": "jpg",
       "by": "Fyn Kynd",
       "licence": "CC BY-SA"
+    },
+    "19975": {
+      "name": "Burrowing owl",
+      "sci": "Athene cunicularia",
+      "group": "Aves",
+      "band": [10, 842],
+      "photo": 6483198,
+      "ext": "jpg",
+      "by": "Devon Bradley",
+      "licence": "CC BY"
     },
     "20969": {
       "name": "Common hoopoe",
@@ -2080,6 +2360,16 @@
       "ext": "jpg",
       "by": "Frank Vassen",
       "licence": "CC BY"
+    },
+    "27805": {
+      "name": "Eastern newt",
+      "sci": "Notophthalmus viridescens",
+      "group": "Amphibia",
+      "band": [201, 473],
+      "photo": 3788502,
+      "ext": "JPG",
+      "by": "Fluff Berger",
+      "licence": "CC BY-SA"
     },
     "28362": {
       "name": "Common garter snake",
@@ -2431,6 +2721,16 @@
       "by": "Alan Kneidel",
       "licence": "CC0"
     },
+    "41740": {
+      "name": "California sea lion",
+      "sci": "Zalophus californianus",
+      "group": "Mammalia",
+      "band": [0, 7],
+      "photo": 43478485,
+      "ext": "jpg",
+      "by": "Henrik Kibak",
+      "licence": "CC BY"
+    },
     "41777": {
       "name": "North American river otter",
       "sci": "Lontra canadensis",
@@ -2440,6 +2740,16 @@
       "ext": "jpg",
       "by": "no rights reserved, uploaded by Adam Jackson",
       "licence": "CC0"
+    },
+    "41860": {
+      "name": "Sea otter",
+      "sci": "Enhydra lutris",
+      "group": "Mammalia",
+      "band": [0, 1],
+      "photo": 311432614,
+      "ext": "jpg",
+      "by": "Marshal Hedin",
+      "licence": "CC BY-SA"
     },
     "41880": {
       "name": "Striped skunk",
@@ -2601,6 +2911,16 @@
       "by": "Aitor",
       "licence": "CC BY"
     },
+    "46009": {
+      "name": "Red-bellied squirrel",
+      "sci": "Sciurus aureogaster",
+      "group": "Mammalia",
+      "band": [45, 1995],
+      "photo": 302222474,
+      "ext": "jpg",
+      "by": "Orlando J. Espinosa-Chávez",
+      "licence": "CC BY"
+    },
     "46017": {
       "name": "Eastern gray squirrel",
       "sci": "Sciurus carolinensis",
@@ -2690,6 +3010,16 @@
       "ext": "jpeg",
       "by": "Robbie Hannawacker",
       "licence": "CC0"
+    },
+    "46217": {
+      "name": "Eastern chipmunk",
+      "sci": "Tamias striatus",
+      "group": "Mammalia",
+      "band": [91, 259],
+      "photo": 6844069,
+      "ext": "jpg",
+      "by": "Ryan Hodnett",
+      "licence": "CC BY-SA"
     },
     "47110": {
       "name": "Spotted dorid",
@@ -2781,6 +3111,16 @@
       "by": "Jeff Niznik",
       "licence": "CC BY-SA"
     },
+    "48196": {
+      "name": "Chestnut cockchafer",
+      "sci": "Melolontha hippocastani",
+      "group": "Insecta",
+      "band": [99, 190],
+      "photo": 122060132,
+      "ext": "jpg",
+      "by": "Иван Шихалев",
+      "licence": "CC BY"
+    },
     "48259": {
       "name": "Grapevine beetle",
       "sci": "Pelidnota punctata",
@@ -2789,6 +3129,16 @@
       "photo": 45818709,
       "ext": "jpg",
       "by": "Dan MacNeal",
+      "licence": "CC BY"
+    },
+    "48403": {
+      "name": "Threespine stickleback",
+      "sci": "Gasterosteus aculeatus",
+      "group": "Actinopterygii",
+      "band": [5, 75],
+      "photo": 381666931,
+      "ext": "jpeg",
+      "by": "William C. McKnight",
       "licence": "CC BY"
     },
     "48484": {
@@ -2809,6 +3159,16 @@
       "photo": 30041591,
       "ext": "jpg",
       "by": "skitterbug",
+      "licence": "CC BY"
+    },
+    "48548": {
+      "name": "Painted lady",
+      "sci": "Vanessa cardui",
+      "group": "Insecta",
+      "band": [52, 469],
+      "photo": 225355906,
+      "ext": "jpg",
+      "by": "L.J. Lamera",
       "licence": "CC BY"
     },
     "48586": {
@@ -2881,6 +3241,16 @@
       "by": "James St. John",
       "licence": "CC BY"
     },
+    "49716": {
+      "name": "Blinded sphinx",
+      "sci": "Paonias excaecata",
+      "group": "Insecta",
+      "band": [128, 323],
+      "photo": 4922706,
+      "ext": "jpg",
+      "by": "John Flannery",
+      "licence": "CC BY-SA"
+    },
     "49920": {
       "name": "California tortoiseshell",
       "sci": "Nymphalis californica",
@@ -2909,6 +3279,26 @@
       "photo": 114881315,
       "ext": "jpeg",
       "by": "Jake Nitta",
+      "licence": "CC BY"
+    },
+    "50336": {
+      "name": "Malachite",
+      "sci": "Siproeta stelenes",
+      "group": "Insecta",
+      "band": [66, 871],
+      "photo": 469657134,
+      "ext": "jpg",
+      "by": "xulescu_g",
+      "licence": "CC BY-SA"
+    },
+    "50340": {
+      "name": "Fiery skipper",
+      "sci": "Hylephila phyleus",
+      "group": "Insecta",
+      "band": [28, 245],
+      "photo": 510154,
+      "ext": "jpg",
+      "by": "Jon Sullivan",
       "licence": "CC BY"
     },
     "50391": {
@@ -3009,6 +3399,16 @@
       "photo": 225369459,
       "ext": "jpg",
       "by": "Cheongweei Gan",
+      "licence": "CC BY"
+    },
+    "51662": {
+      "name": "Garden chafer",
+      "sci": "Phyllopertha horticola",
+      "group": "Insecta",
+      "band": [57, 520],
+      "photo": 78489073,
+      "ext": "jpg",
+      "by": "David Ashcroft",
       "licence": "CC BY"
     },
     "51680": {
@@ -3200,6 +3600,16 @@
       "ext": "jpg",
       "by": "Bill Keim",
       "licence": "CC BY"
+    },
+    "52779": {
+      "name": "Two-spotted bumble bee",
+      "sci": "Bombus bimaculatus",
+      "group": "Insecta",
+      "band": [94, 273],
+      "photo": 20695418,
+      "ext": "jpg",
+      "by": "Andy Wilson",
+      "licence": "CC0"
     },
     "52904": {
       "name": "Elegant grass-veneer",
@@ -3471,6 +3881,26 @@
       "by": "Marlo Perdicas",
       "licence": "CC BY"
     },
+    "57665": {
+      "name": "Figeater beetle",
+      "sci": "Cotinis mutabilis",
+      "group": "Insecta",
+      "band": [51, 1152],
+      "photo": 53222673,
+      "ext": "jpg",
+      "by": "Bill Levine",
+      "licence": "CC BY"
+    },
+    "57681": {
+      "name": "Urbane digger bee",
+      "sci": "Anthophora urbana",
+      "group": "Insecta",
+      "band": [100, 1890],
+      "photo": 159451603,
+      "ext": "jpg",
+      "by": "Jennifer Arrow",
+      "licence": "CC BY"
+    },
     "57686": {
       "name": "Horse-fly carpenter bee",
       "sci": "Xylocopa tabaniformis",
@@ -3489,6 +3919,16 @@
       "photo": 8021180,
       "ext": "jpg",
       "by": "Ken-ichi Ueda",
+      "licence": "CC BY"
+    },
+    "57690": {
+      "name": "Sonoran bumble bee",
+      "sci": "Bombus sonorus",
+      "group": "Insecta",
+      "band": [269, 1707],
+      "photo": 95801824,
+      "ext": "jpg",
+      "by": "Juan Carlos Fonseca Mata",
       "licence": "CC BY"
     },
     "58412": {
@@ -3551,6 +3991,16 @@
       "by": "Laura Clark",
       "licence": "CC BY"
     },
+    "58555": {
+      "name": "Eastern tailed-blue",
+      "sci": "Everes comyntas",
+      "group": "Insecta",
+      "band": [94, 276],
+      "photo": 3568342,
+      "ext": "jpg",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
     "58603": {
       "name": "Little wood satyr",
       "sci": "Megisto cymela",
@@ -3559,6 +4009,16 @@
       "photo": 1732649,
       "ext": "JPG",
       "by": "Laura Clark",
+      "licence": "CC BY"
+    },
+    "58750": {
+      "name": "Lucerne moth",
+      "sci": "Nomophila nearctica",
+      "group": "Insecta",
+      "band": [84, 266],
+      "photo": 52567283,
+      "ext": "jpeg",
+      "by": "Dan Johnson",
       "licence": "CC BY"
     },
     "59135": {
@@ -3841,6 +4301,16 @@
       "by": "Nathan Odgers",
       "licence": "CC BY"
     },
+    "62045": {
+      "name": "Small milkweed bug",
+      "sci": "Lygaeus kalmii",
+      "group": "Insecta",
+      "band": [86, 309],
+      "photo": 5093042,
+      "ext": "jpg",
+      "by": "no rights reserved, uploaded by Jesse Rorabaugh",
+      "licence": "CC0"
+    },
     "62060": {
       "name": "Green shield bug",
       "sci": "Palomena prasina",
@@ -4009,6 +4479,16 @@
       "photo": 3060695,
       "ext": "jpg",
       "by": "Laura Gaudette",
+      "licence": "CC BY"
+    },
+    "64970": {
+      "name": "Western toad",
+      "sci": "Anaxyrus boreas",
+      "group": "Amphibia",
+      "band": [101, 810],
+      "photo": 20167577,
+      "ext": "jpg",
+      "by": "Brook",
       "licence": "CC BY"
     },
     "64973": {
@@ -4201,6 +4681,16 @@
       "by": "Laura Clark",
       "licence": "CC BY"
     },
+    "68993": {
+      "name": "Western velvety tree ant",
+      "sci": "Liometopum occidentale",
+      "group": "Insecta",
+      "band": [113, 662],
+      "photo": 114080219,
+      "ext": "jpeg",
+      "by": "Justin",
+      "licence": "CC BY"
+    },
     "69145": {
       "name": "Common ringlet",
       "sci": "Coenonympha california",
@@ -4240,6 +4730,16 @@
       "ext": "jpeg",
       "by": "Quentin Groom",
       "licence": "CC0"
+    },
+    "71034": {
+      "name": "Chinese mantis",
+      "sci": "Tenodera sinensis",
+      "group": "Insecta",
+      "band": [80, 263],
+      "photo": 1422588,
+      "ext": "jpg",
+      "by": "Bill Keim",
+      "licence": "CC BY"
     },
     "71154": {
       "name": "Oleander aphid",
@@ -4469,6 +4969,16 @@
       "photo": 1958012,
       "ext": "jpg",
       "by": "Bill Keim",
+      "licence": "CC BY"
+    },
+    "82530": {
+      "name": "Bicolored striped sweat bee",
+      "sci": "Agapostemon virescens",
+      "group": "Insecta",
+      "band": [46, 263],
+      "photo": 80709707,
+      "ext": "jpg",
+      "by": "M. Squire",
       "licence": "CC BY"
     },
     "83090": {
@@ -4801,6 +5311,16 @@
       "by": "carnifex",
       "licence": "CC BY"
     },
+    "113507": {
+      "name": "Nomad",
+      "sci": "Sympetrum fonscolombii",
+      "group": "Insecta",
+      "band": [9, 388],
+      "photo": 88031897,
+      "ext": "jpeg",
+      "by": "anasacuta",
+      "licence": "CC BY"
+    },
     "113526": {
       "name": "Band-winged meadowhawk",
       "sci": "Sympetrum semicinctum",
@@ -4951,6 +5471,16 @@
       "by": "Norrland",
       "licence": "CC0"
     },
+    "118967": {
+      "name": "Twenty-spotted lady beetle",
+      "sci": "Psyllobora vigintimaculata",
+      "group": "Insecta",
+      "band": [43, 243],
+      "photo": 216672840,
+      "ext": "jpg",
+      "by": "Healthy Yards",
+      "licence": "CC BY"
+    },
     "118970": {
       "name": "Common eastern bumble bee",
       "sci": "Bombus impatiens",
@@ -5001,6 +5531,16 @@
       "by": "Bill Keim",
       "licence": "CC BY"
     },
+    "119608": {
+      "name": "White Italian snail",
+      "sci": "Theba pisana",
+      "group": "Mollusca",
+      "band": [3, 41],
+      "photo": 89019636,
+      "ext": "jpeg",
+      "by": "anasacuta",
+      "licence": "CC BY"
+    },
     "119881": {
       "name": "Cobalt milkweed beetle",
       "sci": "Chrysochus cobaltinus",
@@ -5019,6 +5559,46 @@
       "photo": 5057948,
       "ext": "jpg",
       "by": "Jason Eckberg",
+      "licence": "CC BY"
+    },
+    "119939": {
+      "name": "Elm spanworm moth",
+      "sci": "Ennomos subsignaria",
+      "group": "Insecta",
+      "band": [121, 286],
+      "photo": 406243310,
+      "ext": "jpeg",
+      "by": "Reiner Jakubowski",
+      "licence": "CC BY-SA"
+    },
+    "119953": {
+      "name": "Painted lichen moth",
+      "sci": "Hypoprepia fucosa",
+      "group": "Insecta",
+      "band": [140, 313],
+      "photo": 19562921,
+      "ext": "jpg",
+      "by": "Shannon Stoner",
+      "licence": "CC BY"
+    },
+    "119989": {
+      "name": "Carolina mantis",
+      "sci": "Stagmomantis carolina",
+      "group": "Insecta",
+      "band": [90, 258],
+      "photo": 2242285,
+      "ext": "JPG",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
+    "120113": {
+      "name": "Varied carpet beetle",
+      "sci": "Anthrenus verbasci",
+      "group": "Insecta",
+      "band": [39, 220],
+      "photo": 73204697,
+      "ext": "jpg",
+      "by": "Ryan Hearty",
       "licence": "CC BY"
     },
     "120215": {
@@ -5121,6 +5701,16 @@
       "by": "Anne Parsons",
       "licence": "CC0"
     },
+    "124027": {
+      "name": "Rush veneer",
+      "sci": "Nomophila noctuella",
+      "group": "Insecta",
+      "band": [32, 324],
+      "photo": 52009881,
+      "ext": "jpg",
+      "by": "Henry de Lange",
+      "licence": "CC BY"
+    },
     "124150": {
       "name": "Jet ant",
       "sci": "Lasius fuliginosus",
@@ -5211,6 +5801,26 @@
       "by": "Douglas Hooper",
       "licence": "CC BY"
     },
+    "126267": {
+      "name": "Spotted pink lady beetle",
+      "sci": "Coleomegilla maculata",
+      "group": "Insecta",
+      "band": [85, 273],
+      "photo": 9372609,
+      "ext": "jpeg",
+      "by": "Dan MacNeal",
+      "licence": "CC BY"
+    },
+    "126765": {
+      "name": "Diamondback moth",
+      "sci": "Plutella xylostella",
+      "group": "Insecta",
+      "band": [41, 295],
+      "photo": 37516257,
+      "ext": "jpeg",
+      "by": "Kudaibergen Amirekul",
+      "licence": "CC BY-SA"
+    },
     "127112": {
       "name": "Mediterranean spiny false wolf spider",
       "sci": "Zoropsis spinimana",
@@ -5271,6 +5881,16 @@
       "by": "waldo_jeffers",
       "licence": "CC BY"
     },
+    "129995": {
+      "name": "Branched dendronotid",
+      "sci": "Dendronotus venustus",
+      "group": "Mollusca",
+      "band": [0, 6],
+      "photo": 169696461,
+      "ext": "jpg",
+      "by": "Cricket Raspet",
+      "licence": "CC BY"
+    },
     "130222": {
       "name": "Black-tailed bumble bee",
       "sci": "Bombus melanopygus",
@@ -5311,6 +5931,16 @@
       "by": "Barry Walter",
       "licence": "CC BY"
     },
+    "132069": {
+      "name": "Red cabbage bug",
+      "sci": "Eurydema ornata",
+      "group": "Insecta",
+      "band": [65, 347],
+      "photo": 53214322,
+      "ext": "jpeg",
+      "by": "Murielle Desrois",
+      "licence": "CC0"
+    },
     "132070": {
       "name": "Mediterranean katydid",
       "sci": "Phaneroptera nana",
@@ -5320,6 +5950,16 @@
       "ext": "jpeg",
       "by": "Anne Parsons",
       "licence": "CC0"
+    },
+    "132083": {
+      "name": "Lateral-lined sharpshooter",
+      "sci": "Cuerna costalis",
+      "group": "Insecta",
+      "band": [114, 247],
+      "photo": 241751859,
+      "ext": "jpg",
+      "by": "Christopher Zacharias",
+      "licence": "CC BY"
     },
     "132091": {
       "name": "Pink-faced jewel beetle",
@@ -5361,6 +6001,16 @@
       "by": "SteveM4560",
       "licence": "CC BY"
     },
+    "133102": {
+      "name": "Broad-headed sharpshooter",
+      "sci": "Oncometopia orbona",
+      "group": "Insecta",
+      "band": [61, 232],
+      "photo": 20001669,
+      "ext": "jpg",
+      "by": "Lisa Winnett-Pequeno",
+      "licence": "CC BY"
+    },
     "133250": {
       "name": "Great green bush-cricket",
       "sci": "Tettigonia viridissima",
@@ -5380,6 +6030,16 @@
       "ext": "jpeg",
       "by": "Attila Oláh",
       "licence": "CC BY"
+    },
+    "133631": {
+      "name": "Peck's skipper",
+      "sci": "Polites peckius",
+      "group": "Insecta",
+      "band": [89, 268],
+      "photo": 10294501,
+      "ext": "jpg",
+      "by": "Andy Wilson",
+      "licence": "CC0"
     },
     "133799": {
       "name": "Tiger bee fly",
@@ -5411,6 +6071,16 @@
       "by": "Robert Webster",
       "licence": "CC BY-SA"
     },
+    "142988": {
+      "name": "Clouded skipper",
+      "sci": "Lerema accius",
+      "group": "Insecta",
+      "band": [30, 211],
+      "photo": 8003828,
+      "ext": "jpg",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
     "143042": {
       "name": "Garden arion",
       "sci": "Arion hortensis",
@@ -5440,6 +6110,16 @@
       "ext": "jpg",
       "by": "Antonia Bookbinder",
       "licence": "CC BY-SA"
+    },
+    "143181": {
+      "name": "Black-bordered lemon moth",
+      "sci": "Marimatha nigrofimbria",
+      "group": "Insecta",
+      "band": [62, 235],
+      "photo": 2127665,
+      "ext": "JPG",
+      "by": "Laura Clark",
+      "licence": "CC BY"
     },
     "143470": {
       "name": "Koch's wolf spider",
@@ -5531,6 +6211,16 @@
       "by": "Laura Clark",
       "licence": "CC BY"
     },
+    "144542": {
+      "name": "Elegant tern",
+      "sci": "Thalasseus elegans",
+      "group": "Aves",
+      "band": [0, 5],
+      "photo": 286900157,
+      "ext": "jpg",
+      "by": "Diego Maldonado de la Torre",
+      "licence": "CC BY"
+    },
     "144737": {
       "name": "Grey fantail",
       "sci": "Rhipidura albiscapa",
@@ -5550,6 +6240,16 @@
       "ext": "jpg",
       "by": "hedera.baltica",
       "licence": "CC BY-SA"
+    },
+    "144815": {
+      "name": "Black-capped chickadee",
+      "sci": "Poecile atricapillus",
+      "group": "Aves",
+      "band": [68, 320],
+      "photo": 48086434,
+      "ext": "jpg",
+      "by": "Bill Levine",
+      "licence": "CC BY"
     },
     "144816": {
       "name": "Mountain chickadee",
@@ -5591,6 +6291,16 @@
       "by": "mammuthuss",
       "licence": "CC BY"
     },
+    "145240": {
+      "name": "Blackpoll warbler",
+      "sci": "Setophaga striata",
+      "group": "Aves",
+      "band": [10, 235],
+      "photo": 231005043,
+      "ext": "jpeg",
+      "by": "er-birds",
+      "licence": "CC BY"
+    },
     "145245": {
       "name": "Yellow-rumped warbler",
       "sci": "Setophaga coronata",
@@ -5600,6 +6310,16 @@
       "ext": "jpg",
       "by": "Dan Vickers",
       "licence": "CC BY"
+    },
+    "145254": {
+      "name": "Black-throated gray warbler",
+      "sci": "Setophaga nigrescens",
+      "group": "Aves",
+      "band": [72, 1766],
+      "photo": 16031608,
+      "ext": "jpg",
+      "by": "Andy Kleinhesselink",
+      "licence": "CC0"
     },
     "145255": {
       "name": "Townsend's warbler",
@@ -5651,6 +6371,16 @@
       "by": "Laura Clark",
       "licence": "CC BY"
     },
+    "145309": {
+      "name": "Lawrence's goldfinch",
+      "sci": "Spinus lawrencei",
+      "group": "Aves",
+      "band": [208, 954],
+      "photo": 382029974,
+      "ext": "jpg",
+      "by": "Irene",
+      "licence": "CC0"
+    },
     "145310": {
       "name": "American goldfinch",
       "sci": "Spinus tristis",
@@ -5691,6 +6421,16 @@
       "by": "euqirneto",
       "licence": "CC BY"
     },
+    "148513": {
+      "name": "Longwing crescent",
+      "sci": "Eresia phillyra",
+      "group": "Insecta",
+      "band": [529, 1197],
+      "photo": 583963549,
+      "ext": "jpg",
+      "by": "Dan Schofield",
+      "licence": "CC BY"
+    },
     "148793": {
       "name": "Empress leilia",
       "sci": "Asterocampa leilia",
@@ -5701,6 +6441,16 @@
       "by": "Mauricio Calderón Cadena",
       "licence": "CC BY"
     },
+    "150566": {
+      "name": "Bronze shoulderband snail",
+      "sci": "Helminthoglypta arrosa",
+      "group": "Mollusca",
+      "band": [79, 217],
+      "photo": 1421207,
+      "ext": "jpg",
+      "by": "Ken-ichi Ueda",
+      "licence": "CC BY"
+    },
     "154043": {
       "name": "Hunt's bumble bee",
       "sci": "Bombus huntii",
@@ -5709,6 +6459,36 @@
       "photo": 584353637,
       "ext": "jpg",
       "by": "Trevor Reeves",
+      "licence": "CC BY"
+    },
+    "154213": {
+      "name": "Oriental cockroach",
+      "sci": "Blatta orientalis",
+      "group": "Insecta",
+      "band": [46, 242],
+      "photo": 4541615,
+      "ext": "jpg",
+      "by": "no rights reserved, uploaded by Jesse Rorabaugh",
+      "licence": "CC0"
+    },
+    "154298": {
+      "name": "Ligated furrow bee",
+      "sci": "Halictus ligatus",
+      "group": "Insecta",
+      "band": [89, 311],
+      "photo": 3797632,
+      "ext": "jpg",
+      "by": "Laura Clark",
+      "licence": "CC BY"
+    },
+    "154340": {
+      "name": "Tropical house cricket",
+      "sci": "Gryllodes sigillatus",
+      "group": "Insecta",
+      "band": [34, 529],
+      "photo": 49883951,
+      "ext": "jpg",
+      "by": "Bill Levine",
       "licence": "CC BY"
     },
     "154576": {
@@ -5770,6 +6550,16 @@
       "ext": "jpg",
       "by": "Wendy McCrady",
       "licence": "CC BY"
+    },
+    "179339": {
+      "name": "Variegated cutworm moth",
+      "sci": "Peridroma saucia",
+      "group": "Insecta",
+      "band": [74, 348],
+      "photo": 44985474,
+      "ext": "jpg",
+      "by": "Meghan Cassidy",
+      "licence": "CC BY-SA"
     },
     "179672": {
       "name": "Sloe hairstreak",
@@ -5881,6 +6671,16 @@
       "by": "no rights reserved, uploaded by Kent P. McFarland",
       "licence": "CC0"
     },
+    "197077": {
+      "name": "Australian painted lady",
+      "sci": "Vanessa kershawi",
+      "group": "Insecta",
+      "band": [53, 382],
+      "photo": 48725602,
+      "ext": "jpeg",
+      "by": "Jacqui Geux",
+      "licence": "CC BY"
+    },
     "197810": {
       "name": "Merriam's chipmunk",
       "sci": "Neotamias merriami",
@@ -5919,6 +6719,16 @@
       "photo": 430145668,
       "ext": "jpg",
       "by": "Dan Vickers",
+      "licence": "CC BY"
+    },
+    "201041": {
+      "name": "Roadside hawk",
+      "sci": "Rupornis magnirostris",
+      "group": "Aves",
+      "band": [19, 650],
+      "photo": 348989415,
+      "ext": "jpg",
+      "by": "Thomaz de Carvalho Callado",
       "licence": "CC BY"
     },
     "201044": {
@@ -6051,6 +6861,16 @@
       "by": "oliverc29",
       "licence": "CC BY"
     },
+    "205207": {
+      "name": "Darker diacme moth",
+      "sci": "Diacme adipaloides",
+      "group": "Insecta",
+      "band": [66, 250],
+      "photo": 4403386,
+      "ext": "jpg",
+      "by": "no rights reserved, uploaded by Kent P. McFarland",
+      "licence": "CC0"
+    },
     "207956": {
       "name": "Marsh fritillary",
       "sci": "Euphydryas aurinia",
@@ -6151,6 +6971,26 @@
       "by": "Charles Swift",
       "licence": "CC BY"
     },
+    "212477": {
+      "name": "Rock orbweaver",
+      "sci": "Aculepeira carbonarioides",
+      "group": "Arachnida",
+      "band": [1158, 3160],
+      "photo": 214500180,
+      "ext": "jpg",
+      "by": "Luke Padon",
+      "licence": "CC BY"
+    },
+    "212610": {
+      "name": "Disintegrated diving beetle",
+      "sci": "Agabus disintegratus",
+      "group": "Insecta",
+      "band": [83, 360],
+      "photo": 607720503,
+      "ext": "jpg",
+      "by": "JD Flores",
+      "licence": "CC0"
+    },
     "213543": {
       "name": "LeConte's giant lady beetle",
       "sci": "Anatis lecontei",
@@ -6190,6 +7030,16 @@
       "ext": "jpeg",
       "by": "Ben Keen",
       "licence": "CC0"
+    },
+    "216321": {
+      "name": "Verrill's underwing",
+      "sci": "Catocala verrilliana",
+      "group": "Insecta",
+      "band": [124, 1725],
+      "photo": 228481140,
+      "ext": "jpeg",
+      "by": "Sue Carnahan",
+      "licence": "CC BY"
     },
     "216649": {
       "name": "Goldenrod soldier beetle",
@@ -6231,6 +7081,16 @@
       "by": "Robbie Hannawacker",
       "licence": "CC0"
     },
+    "219582": {
+      "name": "Viper's bugloss moth",
+      "sci": "Ethmia bipunctella",
+      "group": "Insecta",
+      "band": [67, 337],
+      "photo": 549354395,
+      "ext": "jpg",
+      "by": "SteveM4560",
+      "licence": "CC BY"
+    },
     "219779": {
       "name": "Anicia checkerspot",
       "sci": "Euphydryas anicia",
@@ -6269,6 +7129,16 @@
       "photo": 66211230,
       "ext": "jpeg",
       "by": "Adam J. Searcy",
+      "licence": "CC BY"
+    },
+    "221649": {
+      "name": "Giant water scavenger beetle",
+      "sci": "Hydrophilus triangularis",
+      "group": "Insecta",
+      "band": [128, 557],
+      "photo": 380282749,
+      "ext": "jpg",
+      "by": "Adrienne van den Beemt",
       "licence": "CC BY"
     },
     "224214": {
@@ -6331,6 +7201,16 @@
       "by": "Matthew Gerke",
       "licence": "CC BY"
     },
+    "226209": {
+      "name": "Yellow poplar weevil",
+      "sci": "Odontopus calceatus",
+      "group": "Insecta",
+      "band": [116, 355],
+      "photo": 374261527,
+      "ext": "jpg",
+      "by": "Patrick Hanly",
+      "licence": "CC BY"
+    },
     "226720": {
       "name": "Draparnaud's glass snail",
       "sci": "Oxychilus draparnaudi",
@@ -6339,6 +7219,16 @@
       "photo": 86663654,
       "ext": "jpeg",
       "by": "oliverc29",
+      "licence": "CC BY"
+    },
+    "227601": {
+      "name": "Feather-edged petrophila",
+      "sci": "Petrophila fulicalis",
+      "group": "Insecta",
+      "band": [102, 240],
+      "photo": 72864500,
+      "ext": "jpg",
+      "by": "Victor Engel",
       "licence": "CC BY"
     },
     "228493": {
@@ -6370,6 +7260,26 @@
       "ext": "jpg",
       "by": "Oleg Kosterin",
       "licence": "CC BY"
+    },
+    "233680": {
+      "name": "Red-shanked grasshopper",
+      "sci": "Xanthippus corallipes",
+      "group": "Insecta",
+      "band": [1168, 2156],
+      "photo": 458742229,
+      "ext": "jpg",
+      "by": "Dominic McLean",
+      "licence": "CC BY"
+    },
+    "233683": {
+      "name": "Elm leaf beetle",
+      "sci": "Xanthogaleruca luteola",
+      "group": "Insecta",
+      "band": [44, 617],
+      "photo": 109277714,
+      "ext": "jpeg",
+      "by": "Claudia Schipp",
+      "licence": "CC0"
     },
     "243968": {
       "name": "Pine ladybird",
@@ -6441,6 +7351,26 @@
       "by": "Lilian Molina",
       "licence": "CC BY"
     },
+    "300583": {
+      "name": "Hidalgo mason wasp",
+      "sci": "Euodynerus hidalgo",
+      "group": "Insecta",
+      "band": [39, 224],
+      "photo": 82095502,
+      "ext": "jpeg",
+      "by": "Mark Richman",
+      "licence": "CC BY"
+    },
+    "301499": {
+      "name": "Coelosis biloba",
+      "sci": "Coelosis biloba",
+      "group": "Insecta",
+      "band": [156, 878],
+      "photo": 243500158,
+      "ext": "jpeg",
+      "by": "Kozue Kawakami",
+      "licence": "CC BY-SA"
+    },
     "307359": {
       "name": "Western dobsonfly",
       "sci": "Corydalus texanus",
@@ -6471,6 +7401,26 @@
       "by": "Michelle Orcutt",
       "licence": "CC BY"
     },
+    "309656": {
+      "name": "Lampetis drummondi",
+      "sci": "Lampetis drummondi",
+      "group": "Insecta",
+      "band": [606, 1340],
+      "photo": 701012829,
+      "ext": "jpg",
+      "by": "Clifton Ladd, C.W.B.",
+      "licence": "CC BY"
+    },
+    "310847": {
+      "name": "Globemallow leaf beetle",
+      "sci": "Calligrapha serpentina",
+      "group": "Insecta",
+      "band": [1147, 1586],
+      "photo": 22633887,
+      "ext": "jpg",
+      "by": "ahaywood.geo",
+      "licence": "CC BY"
+    },
     "311233": {
       "name": "Twin-flagged jumping spider",
       "sci": "Anasaitis canosus",
@@ -6479,6 +7429,16 @@
       "photo": 3447423,
       "ext": "jpg",
       "by": "Laura Clark",
+      "licence": "CC BY"
+    },
+    "311619": {
+      "name": "Double-striped pug",
+      "sci": "Gymnoscelis rufifasciata",
+      "group": "Insecta",
+      "band": [26, 239],
+      "photo": 46832999,
+      "ext": "jpg",
+      "by": "Kyle Copas",
       "licence": "CC BY"
     },
     "318550": {
@@ -6539,6 +7499,16 @@
       "photo": 693312423,
       "ext": "jpg",
       "by": "ajott",
+      "licence": "CC BY"
+    },
+    "322417": {
+      "name": "Yellow cellar slug",
+      "sci": "Limacus flavus",
+      "group": "Mollusca",
+      "band": [29, 225],
+      "photo": 70943462,
+      "ext": "jpg",
+      "by": "jlsnaddon",
       "licence": "CC BY"
     },
     "322983": {
@@ -6841,6 +7811,16 @@
       "by": "Bill Keim",
       "licence": "CC BY"
     },
+    "360310": {
+      "name": "Stamnodes marmorata",
+      "sci": "Stamnodes marmorata",
+      "group": "Insecta",
+      "band": [1430, 2351],
+      "photo": 666993028,
+      "ext": "jpg",
+      "by": "Alan Rockefeller",
+      "licence": "CC BY"
+    },
     "362182": {
       "name": "Four-spotted footman",
       "sci": "Lithosia quadra",
@@ -6869,6 +7849,16 @@
       "photo": 115211549,
       "ext": "jpeg",
       "by": "Sue Carnahan",
+      "licence": "CC BY"
+    },
+    "363357": {
+      "name": "Coppery leafhopper",
+      "sci": "Jikradia olitoria",
+      "group": "Insecta",
+      "band": [75, 274],
+      "photo": 64547585,
+      "ext": "jpg",
+      "by": "Katja Schulz",
       "licence": "CC BY"
     },
     "366894": {
@@ -7021,6 +8011,16 @@
       "by": "Kyle Copas",
       "licence": "CC BY"
     },
+    "466946": {
+      "name": "Iberian solifugid",
+      "sci": "Gluvia dorsalis",
+      "group": "Arachnida",
+      "band": [117, 674],
+      "photo": 420427635,
+      "ext": "jpg",
+      "by": "Daniela Costa",
+      "licence": "CC BY"
+    },
     "467222": {
       "name": "Nustera distigma",
       "sci": "Nustera distigma",
@@ -7050,6 +8050,16 @@
       "ext": "jpg",
       "by": "GRIMA Laurent",
       "licence": "CC BY"
+    },
+    "470678": {
+      "name": "California horn snail",
+      "sci": "Cerithideopsis californica",
+      "group": "Mollusca",
+      "band": [1, 6],
+      "photo": 407078220,
+      "ext": "jpeg",
+      "by": "Anne Parsons",
+      "licence": "CC0"
     },
     "472392": {
       "name": "Colorado soldier beetle",
@@ -7131,6 +8141,16 @@
       "by": "purperlibel",
       "licence": "CC BY-SA"
     },
+    "485010": {
+      "name": "Green stink bug",
+      "sci": "Chinavia hilaris",
+      "group": "Insecta",
+      "band": [86, 284],
+      "photo": 10425437,
+      "ext": "jpg",
+      "by": "Mike Mulqueen",
+      "licence": "CC0"
+    },
     "485176": {
       "name": "American wigeon",
       "sci": "Mareca americana",
@@ -7201,6 +8221,16 @@
       "by": "carnifex",
       "licence": "CC BY"
     },
+    "499398": {
+      "name": "Spot-winged pond fly",
+      "sci": "Sericomyia flagrans",
+      "group": "Insecta",
+      "band": [2026, 3029],
+      "photo": 420554773,
+      "ext": "jpeg",
+      "by": "Robbie Hannawacker",
+      "licence": "CC0"
+    },
     "506117": {
       "name": "Woodhouse's scrub-jay",
       "sci": "Aphelocoma woodhouseii",
@@ -7251,6 +8281,16 @@
       "by": "Gabriela Cartes",
       "licence": "CC BY"
     },
+    "520398": {
+      "name": "Greenish blue",
+      "sci": "Icaricia saepiolus",
+      "group": "Insecta",
+      "band": [881, 2071],
+      "photo": 190222242,
+      "ext": "jpeg",
+      "by": "Laura Gaudette",
+      "licence": "CC BY"
+    },
     "520407": {
       "name": "Shasta blue",
       "sci": "Icaricia shasta",
@@ -7260,6 +8300,16 @@
       "ext": "jpg",
       "by": "Dan Fitzgerald (Fitz)",
       "licence": "CC0"
+    },
+    "520456": {
+      "name": "Acmon blue",
+      "sci": "Icaricia acmon",
+      "group": "Insecta",
+      "band": [63, 533],
+      "photo": 499276,
+      "ext": "JPG",
+      "by": "John Hibbard",
+      "licence": "CC BY"
     },
     "523868": {
       "name": "Orange-tipped bumble bee",
@@ -7421,6 +8471,16 @@
       "by": "Dan Vickers",
       "licence": "CC BY"
     },
+    "831320": {
+      "name": "White banded house jumper",
+      "sci": "Maratus griseus",
+      "group": "Arachnida",
+      "band": [20, 112],
+      "photo": 1188941,
+      "ext": "jpg",
+      "by": "Jon Sullivan",
+      "licence": "CC BY"
+    },
     "840299": {
       "name": "Macaria colata",
       "sci": "Macaria colata",
@@ -7520,6 +8580,16 @@
       "ext": "jpg",
       "by": "Jerry Oldenettel,  זכויות יוצרים חלקיות",
       "licence": "CC BY-SA"
+    },
+    "980257": {
+      "name": "Swinhoe's white-eye",
+      "sci": "Zosterops simplex",
+      "group": "Aves",
+      "band": [10, 107],
+      "photo": 99943054,
+      "ext": "jpg",
+      "by": "James M. Maley",
+      "licence": "CC BY"
     },
     "1070741": {
       "name": "Nepal sacred langur",
@@ -7721,6 +8791,16 @@
       "by": "Katja Schulz",
       "licence": "CC BY"
     },
+    "1455248": {
+      "name": "Huron skipper",
+      "sci": "Atalopedes huron",
+      "group": "Insecta",
+      "band": [84, 286],
+      "photo": 5180005,
+      "ext": "jpg",
+      "by": "Carrie Seltzer",
+      "licence": "CC BY"
+    },
     "1455922": {
       "name": "Laughing dove",
       "sci": "Spilopelia senegalensis",
@@ -7890,6 +8970,16 @@
       "ext": "jpeg",
       "by": "Sue Carnahan",
       "licence": "CC BY"
+    },
+    "1650172": {
+      "name": "Sonoran skipper",
+      "sci": "Limochores sonora",
+      "group": "Insecta",
+      "band": [1292, 2233],
+      "photo": 142021775,
+      "ext": "jpg",
+      "by": "Dan Fitzgerald (Fitz)",
+      "licence": "CC0"
     },
     "1661279": {
       "name": "Central ratsnake",
@@ -9472,6 +10562,52 @@
       "six": [10274, 6433, 49348, 213543, 199840, 11858]
     },
     {
+      "id": "view-royal",
+      "name": "View Royal",
+      "region": "British Columbia, Canada",
+      "lat": 48.4517,
+      "lon": -123.434,
+      "sea": false,
+      "month": 7,
+      "ft": 70,
+      "tile": 31,
+      "pub": {
+        "unit": "m",
+        "name": "View Royal",
+        "src": "https://www.wikidata.org/wiki/Q2484356"
+      },
+      "peak": {
+        "name": "Mount Work",
+        "ft": 1470,
+        "m": 449,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q6924664"
+      },
+      "land": {
+        "from": "north",
+        "to": "south",
+        "mi": 7,
+        "at": -0.835,
+        "h": [
+          219, 265, 289, 296, 297, 283, 274, 301, 293, 273, 290, 312, 338, 353,
+          344, 358, 383, 415, 431, 444, 444, 440, 428, 412, 387, 363, 338, 321,
+          329, 328, 313, 311, 302, 296, 290, 268, 241, 220, 202, 185, 180, 171,
+          157, 136, 121, 115, 117, 136, 131, 119, 113, 104, 96, 111, 108, 95,
+          89, 111, 146, 159, 146, 127, 108, 87, 88, 80, 84, 82, 79, 80, 73, 75,
+          86, 86, 89, 87, 90, 93, 82, 84, 85, 86, 88, 90, 88, 86, 87, 87, 92,
+          87, 84, 93, 89, 86, 79, 68, 58, 54, 49, 42, 37, 33, 31, 28, 25, 10,
+          17, 18, 13, 13, 16, 19, 20, 17, 23, 31, 36, 39, 38, 31, 32, 23, 15,
+          16, 11, 15, 18, 19, 18, 16, 17, 20, 27, 33, 39, 44, 39, 30, 24, 12,
+          12, 0, 0, 0, 0, 17, 24, 28, 31, 26, 24, 23, 20, 14, 22, 23, 18, 19,
+          10, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      },
+      "six": [42220, 19577, 6317, 55626, 62470, 48403]
+    },
+    {
       "id": "victoria",
       "name": "Victoria",
       "region": "British Columbia, Canada",
@@ -10406,6 +11542,102 @@
       "six": [16447, 6141, 792986, 14912, 7470, 12937]
     },
     {
+      "id": "frankston",
+      "name": "Frankston",
+      "region": "Victoria, Australia",
+      "lat": -38.158,
+      "lon": 145.135,
+      "sea": false,
+      "month": 9,
+      "ft": 50,
+      "tile": 63,
+      "pub": {
+        "unit": "m",
+        "name": "Frankston",
+        "src": "https://www.wikidata.org/wiki/Q1136771"
+      },
+      "peak": {
+        "name": "Mount Majestic",
+        "ft": 1200,
+        "m": 366,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q21940739"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 28,
+        "at": 0.85,
+        "h": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 20, 12, 9, 12, 11, 20, 8,
+          11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3,
+          26, 30, 22, 17, 27, 50, 66, 57, 38, 42, 63, 56, 48, 79, 85, 67, 85,
+          83, 77, 68, 68, 98, 89, 68, 62, 77, 62, 63, 74, 62, 63, 57, 54, 41,
+          53, 48, 50, 44, 48, 54, 67, 57, 50, 39, 33, 32, 39, 48, 50, 54, 57,
+          50, 40, 38, 33, 35, 31, 26, 24, 26, 25, 25, 28, 26, 32, 29, 27, 28,
+          29, 30, 31, 36, 38, 39, 36, 36, 38, 44, 37, 36, 51, 38, 21, 20, 20,
+          23, 25, 28, 33, 39, 48, 70, 102, 80, 81, 101, 105, 103, 85, 90, 100,
+          130, 129, 81, 115, 137, 164, 156, 150, 142, 186, 195, 178, 208, 212,
+          190, 194, 161, 160, 162, 161, 161, 161, 161, 161, 167, 242, 250, 296,
+          299, 292, 352, 368, 305, 226, 212, 194, 218, 229, 217, 171, 201, 251,
+          251, 224, 191, 245, 212, 207, 175, 198
+        ]
+      },
+      "six": [197077, 7176, 8575, 12231, 6987, 831320]
+    },
+    {
+      "id": "guadalupe",
+      "name": "Guadalupe",
+      "region": "Nuevo León, Mexico",
+      "lat": 25.6716,
+      "lon": -100.2145,
+      "sea": false,
+      "month": 4,
+      "ft": 1640,
+      "tile": 476,
+      "pub": {
+        "unit": "m",
+        "name": "Guadalupe",
+        "src": "https://www.wikidata.org/wiki/Q938835"
+      },
+      "peak": {
+        "name": "Cerro del Mirador",
+        "ft": 3720,
+        "m": 1135,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q63435533"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 9,
+        "at": -0.816,
+        "h": [
+          802, 786, 775, 746, 735, 716, 725, 705, 711, 709, 703, 697, 710, 711,
+          729, 759, 793, 829, 869, 925, 979, 1037, 1116, 1107, 1012, 946, 864,
+          801, 800, 773, 713, 665, 634, 620, 605, 601, 593, 585, 579, 574, 576,
+          582, 606, 617, 602, 586, 578, 568, 561, 556, 550, 548, 543, 542, 542,
+          542, 543, 536, 537, 535, 534, 531, 529, 527, 527, 522, 512, 518, 513,
+          515, 519, 521, 524, 528, 529, 536, 552, 566, 599, 616, 601, 590, 577,
+          617, 584, 548, 554, 563, 597, 588, 559, 561, 535, 525, 522, 519, 520,
+          515, 514, 508, 505, 504, 500, 498, 499, 495, 493, 490, 489, 487, 485,
+          483, 486, 478, 480, 479, 481, 481, 478, 476, 476, 472, 468, 471, 470,
+          469, 466, 466, 461, 463, 462, 465, 466, 464, 462, 463, 459, 458, 454,
+          454, 449, 454, 451, 447, 450, 456, 453, 454, 458, 454, 451, 452, 452,
+          449, 448, 449, 444, 448, 440, 439, 436, 433, 428, 427, 433, 436, 441,
+          445, 442, 445, 441, 442, 440, 438, 438, 440, 439, 438, 437, 438, 436,
+          437, 435, 432, 429, 424, 419, 419, 417, 414, 417, 416, 409, 406, 405,
+          400, 402, 401, 407, 406, 406, 402, 400, 403, 403, 403, 403, 398, 397,
+          396, 394, 393, 392, 391, 392, 393, 389, 387, 389, 387, 384, 379, 377,
+          382, 383, 377, 378, 374, 373, 372, 377, 373, 373, 368, 370, 365, 369,
+          371, 369, 370, 364
+        ]
+      },
+      "six": [46009, 3544, 18167, 12720, 16956, 2090]
+    },
+    {
       "id": "xitle",
       "name": "Xítle",
       "region": "Mexico",
@@ -10622,6 +11854,102 @@
       "six": [73155, 43130, 16791, 9943, 64973, 30719]
     },
     {
+      "id": "las-cruces",
+      "name": "Las Cruces",
+      "region": "New Mexico",
+      "lat": 32.31403,
+      "lon": -106.77981,
+      "sea": false,
+      "month": 7,
+      "ft": 3901,
+      "tile": 1188,
+      "pub": {
+        "unit": "ft",
+        "name": "Las Cruces",
+        "src": "https://en.wikipedia.org/wiki/Las_Cruces%2C_New_Mexico"
+      },
+      "peak": null,
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 27,
+        "at": -0.869,
+        "h": [
+          1336, 1335, 1335, 1328, 1321, 1316, 1313, 1314, 1314, 1308, 1306,
+          1306, 1306, 1310, 1317, 1333, 1354, 1332, 1320, 1311, 1311, 1311,
+          1311, 1311, 1311, 1310, 1309, 1305, 1303, 1302, 1302, 1302, 1305,
+          1305, 1305, 1303, 1301, 1299, 1298, 1297, 1296, 1294, 1294, 1296,
+          1296, 1297, 1299, 1297, 1295, 1294, 1294, 1294, 1295, 1296, 1295,
+          1293, 1293, 1292, 1293, 1293, 1293, 1293, 1290, 1285, 1281, 1285,
+          1286, 1286, 1287, 1287, 1287, 1286, 1286, 1287, 1287, 1287, 1287,
+          1285, 1285, 1285, 1285, 1285, 1285, 1286, 1285, 1284, 1283, 1280,
+          1280, 1280, 1281, 1281, 1281, 1278, 1277, 1258, 1247, 1238, 1189,
+          1183, 1183, 1183, 1183, 1183, 1183, 1183, 1183, 1183, 1185, 1186,
+          1186, 1184, 1180, 1185, 1186, 1186, 1186, 1186, 1186, 1186, 1188,
+          1195, 1201, 1204, 1207, 1212, 1220, 1231, 1242, 1259, 1262, 1270,
+          1280, 1291, 1306, 1310, 1311, 1295, 1293, 1305, 1306, 1298, 1302,
+          1309, 1317, 1330, 1327, 1337, 1348, 1350, 1353, 1355, 1356, 1358,
+          1360, 1362, 1363, 1365, 1366, 1369, 1371, 1373, 1375, 1378, 1380,
+          1384, 1388, 1392, 1397, 1402, 1407, 1412, 1419, 1424, 1428, 1435,
+          1442, 1451, 1457, 1465, 1470, 1479, 1483, 1491, 1495, 1503, 1509,
+          1525, 1635, 1649, 1604, 1562, 1570, 1581, 1597, 1602, 1681, 1819,
+          1956, 2041, 1911, 1808, 1743, 1846, 1742, 1791, 1771, 1798, 1765,
+          1795, 1793, 1803, 1754, 1791, 1856, 1784, 1821, 1743, 1736, 1705,
+          1775, 1808, 1862, 1936, 2044, 2015, 1950, 1979, 1857, 1824, 1909,
+          1947, 1946, 1768, 1634, 1714, 1751, 1575, 1480, 1447, 1412
+        ]
+      },
+      "six": [57690, 145308, 14912, 64989, 309656, 310847]
+    },
+    {
+      "id": "edith-endave",
+      "name": "Edith Endave",
+      "region": "New Mexico",
+      "lat": 35.2122,
+      "lon": -106.592,
+      "sea": false,
+      "month": 9,
+      "ft": 5015,
+      "tile": 1530,
+      "pub": {
+        "unit": "ft",
+        "name": "Edith Endave",
+        "src": "https://www.wikidata.org/wiki/Q5818549"
+      },
+      "peak": null,
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 13,
+        "at": -0.868,
+        "h": [
+          1772, 1771, 1770, 1768, 1768, 1767, 1767, 1766, 1768, 1770, 1767,
+          1766, 1767, 1771, 1779, 1794, 1838, 1784, 1768, 1755, 1745, 1731,
+          1725, 1712, 1705, 1700, 1697, 1693, 1687, 1683, 1678, 1673, 1667,
+          1663, 1657, 1652, 1645, 1637, 1635, 1635, 1631, 1627, 1623, 1621,
+          1587, 1582, 1619, 1604, 1619, 1619, 1601, 1591, 1587, 1583, 1580,
+          1581, 1584, 1580, 1574, 1574, 1575, 1573, 1570, 1566, 1565, 1553,
+          1543, 1542, 1544, 1545, 1546, 1546, 1549, 1545, 1540, 1534, 1529,
+          1528, 1529, 1530, 1522, 1523, 1524, 1526, 1527, 1526, 1523, 1523,
+          1522, 1521, 1523, 1523, 1522, 1522, 1523, 1523, 1523, 1523, 1523,
+          1523, 1523, 1524, 1524, 1524, 1524, 1525, 1525, 1526, 1525, 1525,
+          1525, 1525, 1526, 1526, 1526, 1526, 1526, 1527, 1526, 1527, 1530,
+          1534, 1535, 1546, 1548, 1556, 1554, 1557, 1564, 1561, 1568, 1576,
+          1582, 1586, 1593, 1598, 1603, 1605, 1610, 1618, 1621, 1629, 1634,
+          1638, 1639, 1645, 1650, 1650, 1658, 1661, 1665, 1665, 1670, 1671,
+          1672, 1672, 1676, 1678, 1676, 1679, 1681, 1692, 1703, 1710, 1729,
+          1748, 1820, 1869, 1919, 1956, 1986, 2031, 2031, 2152, 2156, 2298,
+          2310, 2394, 2329, 2232, 2181, 2211, 2280, 2344, 2320, 2239, 2220,
+          2291, 2314, 2227, 2133, 2160, 2165, 2180, 2236, 2304, 2300, 2266,
+          2269, 2348, 2420, 2472, 2516, 2613, 2558, 2509, 2467, 2431, 2507,
+          2474, 2435, 2388, 2337, 2296, 2280, 2241, 2189, 2155, 2115, 2087,
+          2055, 2014, 2018, 2025, 1982, 1948, 1960, 1990, 2009, 2017, 1965,
+          1987, 2049, 2061, 2031, 2003, 1995, 2057, 2057, 2051, 2035
+        ]
+      },
+      "six": [10168, 180008, 9144, 116137, 4793, 4756]
+    },
+    {
       "id": "bergisel",
       "name": "Bergisel",
       "region": "Tyrol, Austria",
@@ -10774,6 +12102,56 @@
         ]
       },
       "six": [13858, 48484, 81923, 55610, 46001, 322983]
+    },
+    {
+      "id": "carapicuiba",
+      "name": "Carapicuíba",
+      "region": "São Paulo, Brazil",
+      "lat": -23.52278,
+      "lon": -46.83583,
+      "sea": false,
+      "month": 10,
+      "ft": 2500,
+      "tile": 774,
+      "pub": {
+        "unit": "m",
+        "name": "Carapicuíba",
+        "src": "https://www.wikidata.org/wiki/Q176891"
+      },
+      "peak": {
+        "name": "Pico do Jaraguá",
+        "ft": 3720,
+        "m": 1135,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q2500246"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 8,
+        "at": 0.771,
+        "h": [
+          821, 810, 803, 795, 798, 813, 835, 847, 839, 818, 827, 842, 827, 818,
+          847, 860, 867, 865, 829, 810, 800, 792, 799, 800, 794, 810, 803, 807,
+          802, 812, 825, 834, 837, 835, 823, 796, 788, 777, 775, 784, 812, 823,
+          817, 804, 784, 788, 797, 789, 777, 777, 780, 768, 756, 773, 787, 800,
+          804, 816, 806, 793, 800, 770, 759, 754, 749, 757, 762, 770, 772, 761,
+          754, 752, 754, 756, 759, 739, 749, 765, 776, 775, 773, 771, 746, 738,
+          743, 740, 743, 740, 741, 753, 761, 757, 757, 778, 786, 785, 761, 751,
+          764, 781, 782, 768, 761, 747, 741, 751, 770, 760, 749, 745, 759, 772,
+          784, 792, 777, 761, 751, 760, 765, 773, 774, 759, 746, 738, 725, 720,
+          718, 716, 715, 716, 718, 724, 722, 714, 721, 733, 736, 733, 729, 734,
+          741, 749, 752, 762, 767, 750, 753, 754, 779, 780, 759, 759, 751, 772,
+          780, 783, 785, 790, 776, 780, 796, 792, 807, 805, 787, 792, 796, 772,
+          773, 800, 788, 789, 826, 814, 814, 801, 782, 763, 747, 763, 799, 809,
+          798, 781, 762, 764, 768, 774, 788, 795, 806, 833, 850, 847, 819, 789,
+          785, 807, 839, 848, 832, 824, 817, 838, 887, 917, 919, 912, 940, 960,
+          1017, 1063, 1084, 1130, 1085, 1061, 1036, 1009, 943, 927, 928, 913,
+          907, 879, 869, 849, 832, 807, 795, 790, 803, 813, 818, 804, 827, 823,
+          832, 839, 819, 809, 795
+        ]
+      },
+      "six": [16787, 9864, 19975, 10293, 6065, 11275]
     },
     {
       "id": "cochabamba",
@@ -11200,6 +12578,56 @@
         ]
       },
       "six": [209338, 51493, 4885, 48987, 10470, 473]
+    },
+    {
+      "id": "las-vegas",
+      "name": "Las Vegas",
+      "region": "Nevada",
+      "lat": 36.16722,
+      "lon": -115.14861,
+      "sea": false,
+      "month": 8,
+      "ft": 2001,
+      "tile": 618,
+      "pub": {
+        "unit": "ft",
+        "name": "Las Vegas",
+        "src": "https://en.wikipedia.org/wiki/Las_Vegas"
+      },
+      "peak": {
+        "name": "Blue Diamond Hill",
+        "ft": 4950,
+        "m": 1510,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q28402548"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 17,
+        "at": -0.851,
+        "h": [
+          1222, 1235, 1281, 1286, 1326, 1286, 1276, 1267, 1297, 1307, 1328,
+          1356, 1387, 1404, 1448, 1433, 1491, 1498, 1502, 1403, 1244, 1157,
+          1112, 1083, 1061, 1056, 1044, 1025, 1006, 988, 978, 966, 952, 947,
+          937, 933, 928, 921, 923, 921, 906, 897, 886, 883, 876, 870, 866, 863,
+          860, 857, 854, 851, 847, 844, 841, 838, 835, 833, 832, 830, 826, 823,
+          819, 816, 811, 806, 802, 798, 794, 789, 785, 781, 776, 770, 764, 759,
+          753, 748, 743, 738, 732, 728, 723, 719, 714, 710, 707, 703, 700, 696,
+          693, 691, 688, 686, 683, 678, 672, 669, 666, 664, 661, 659, 655, 650,
+          647, 643, 640, 638, 635, 633, 632, 630, 629, 627, 625, 624, 623, 622,
+          621, 620, 618, 616, 615, 614, 612, 609, 607, 605, 599, 581, 573, 567,
+          563, 561, 559, 558, 558, 555, 552, 552, 550, 549, 549, 549, 548, 547,
+          547, 546, 545, 545, 544, 544, 544, 544, 543, 543, 543, 543, 543, 543,
+          543, 543, 544, 545, 547, 550, 555, 561, 567, 574, 582, 591, 598, 607,
+          614, 620, 622, 623, 640, 641, 653, 661, 673, 680, 689, 717, 721, 729,
+          746, 726, 734, 752, 795, 882, 867, 842, 787, 753, 775, 727, 683, 696,
+          705, 704, 663, 699, 685, 669, 691, 680, 656, 662, 648, 633, 613, 606,
+          598, 597, 597, 595, 581, 573, 585, 609, 573, 574, 576, 580, 583, 586,
+          588, 593, 597, 601, 603, 603, 606, 609, 610, 613, 623
+        ]
+      },
+      "six": [9919, 57665, 38671, 9607, 199840, 14886]
     },
     {
       "id": "alajuela",
@@ -11640,6 +13068,52 @@
       "six": [7089, 48484, 4956, 7107, 39782, 64977]
     },
     {
+      "id": "forest-heights",
+      "name": "Forest Heights",
+      "region": "Maryland",
+      "lat": 38.8119,
+      "lon": -76.9969,
+      "sea": false,
+      "month": 10,
+      "ft": 161,
+      "tile": 53,
+      "pub": {
+        "unit": "ft",
+        "name": "Forest Heights",
+        "src": "https://en.wikipedia.org/wiki/Forest_Heights%2C_Maryland"
+      },
+      "peak": {
+        "name": "Mount Saint Alban",
+        "ft": 380,
+        "m": 116,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q31550862"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 11,
+        "at": -0.828,
+        "h": [
+          99, 97, 93, 96, 104, 113, 120, 124, 121, 116, 111, 112, 118, 121, 119,
+          115, 115, 114, 115, 113, 113, 114, 97, 88, 83, 79, 76, 79, 71, 71, 67,
+          64, 49, 34, 43, 50, 49, 40, 33, 24, 22, 13, 14, 17, 16, 16, 16, 17,
+          19, 18, 15, 17, 9, 6, 7, 2, 4, 3, 0, 0, 0, 1, 3, 2, 4, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 5, 6,
+          5, 6, 5, 6, 6, 6, 9, 16, 40, 48, 32, 27, 20, 17, 14, 13, 11, 10, 11,
+          13, 10, 13, 14, 17, 20, 25, 36, 52, 60, 59, 56, 57, 60, 56, 56, 56,
+          55, 58, 60, 66, 68, 70, 70, 72, 70, 61, 41, 27, 20, 18, 20, 23, 28,
+          40, 55, 71, 76, 81, 76, 102, 90, 76, 48, 38, 56, 73, 71, 60, 73, 77,
+          75, 78, 77, 75, 74, 73, 70, 72, 67, 52, 39, 32, 31, 34, 49, 45, 58,
+          62, 58, 66, 70, 72, 72, 66, 66, 72, 73, 71, 66, 63, 59, 65, 60, 49,
+          35, 36, 35, 43, 36, 24, 18, 13, 13, 15, 18, 29, 43, 45, 60, 63, 63,
+          54, 66, 65, 68, 62, 66, 64, 65, 64, 65, 66, 66, 67, 70, 66, 67, 67,
+          67, 66, 66, 67, 64, 64, 64, 61, 60, 61
+        ]
+      },
+      "six": [4665, 53809, 4364, 1455248, 118970, 71034]
+    },
+    {
       "id": "brentwood",
       "name": "Brentwood",
       "region": "Maryland",
@@ -11684,6 +13158,99 @@
         ]
       },
       "six": [67707, 48484, 324726, 48505, 39782, 144514]
+    },
+    {
+      "id": "seat-pleasant",
+      "name": "Seat Pleasant",
+      "region": "Maryland",
+      "lat": 38.8953,
+      "lon": -76.9022,
+      "sea": false,
+      "month": 9,
+      "ft": 108,
+      "tile": 35,
+      "pub": {
+        "unit": "ft",
+        "name": "Seat Pleasant",
+        "src": "https://en.wikipedia.org/wiki/Seat_Pleasant%2C_Maryland"
+      },
+      "peak": {
+        "name": "Mount Saint Alban",
+        "ft": 380,
+        "m": 116,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q31550862"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 11,
+        "at": -0.852,
+        "h": [
+          77, 83, 84, 95, 109, 114, 114, 118, 113, 110, 108, 99, 78, 96, 106,
+          109, 113, 118, 114, 109, 95, 90, 88, 84, 86, 80, 72, 63, 56, 50, 39,
+          30, 38, 46, 49, 54, 59, 58, 59, 58, 59, 52, 56, 53, 43, 40, 34, 34,
+          33, 33, 33, 32, 30, 30, 33, 37, 44, 53, 48, 44, 28, 27, 27, 41, 41,
+          29, 32, 32, 26, 24, 25, 25, 31, 41, 43, 34, 52, 45, 42, 24, 22, 16,
+          15, 4, 3, 0, 1, 3, 3, 3, 4, 5, 5, 4, 6, 8, 8, 11, 14, 19, 29, 33, 30,
+          30, 28, 31, 33, 27, 23, 28, 25, 32, 35, 39, 50, 43, 35, 34, 32, 38,
+          35, 35, 32, 30, 26, 32, 42, 45, 50, 53, 51, 43, 49, 49, 60, 68, 68,
+          63, 56, 52, 52, 52, 50, 52, 49, 44, 41, 36, 36, 36, 38, 37, 46, 50,
+          52, 49, 45, 37, 38, 41, 33, 30, 26, 27, 30, 29, 30, 29, 29, 32, 26,
+          28, 35, 31, 34, 32, 27, 26, 18, 18, 18, 19, 16, 16, 15, 15, 31, 33,
+          34, 34, 34, 36, 35, 36, 34, 33, 35, 33, 32, 31, 25, 24, 29, 28, 26,
+          29, 31, 41, 48, 39, 28, 26, 22, 14, 14, 29, 39, 42, 35, 30, 27, 41,
+          39, 31, 33, 32, 37, 43, 44, 35, 43, 39, 37, 42, 43, 36, 35, 39, 43,
+          38, 20
+        ]
+      },
+      "six": [68244, 53809, 58523, 1455248, 58555, 52757]
+    },
+    {
+      "id": "glenarden",
+      "name": "Glenarden",
+      "region": "Maryland",
+      "lat": 38.9319,
+      "lon": -76.8617,
+      "sea": false,
+      "month": 6,
+      "ft": 102,
+      "tile": 40,
+      "pub": {
+        "unit": "ft",
+        "name": "Glenarden",
+        "src": "https://en.wikipedia.org/wiki/Glenarden%2C_Maryland"
+      },
+      "peak": {
+        "name": "Mount Saint Alban",
+        "ft": 380,
+        "m": 116,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q31550862"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 13,
+        "at": -0.864,
+        "h": [
+          70, 75, 69, 99, 110, 89, 109, 99, 95, 91, 84, 77, 90, 101, 109, 114,
+          117, 112, 96, 90, 84, 74, 65, 72, 67, 59, 50, 40, 19, 33, 46, 54, 59,
+          61, 60, 59, 57, 57, 56, 57, 59, 59, 58, 56, 59, 53, 59, 60, 61, 56,
+          53, 57, 61, 55, 48, 52, 54, 54, 46, 37, 35, 37, 38, 35, 39, 44, 45,
+          38, 27, 22, 28, 31, 25, 24, 19, 10, 14, 9, 4, 17, 17, 2, 3, 7, 9, 14,
+          25, 36, 40, 45, 55, 58, 61, 52, 52, 50, 52, 53, 42, 32, 34, 28, 24,
+          20, 23, 18, 15, 17, 18, 21, 24, 34, 28, 32, 32, 37, 47, 45, 48, 44,
+          40, 36, 40, 41, 46, 44, 47, 53, 51, 48, 42, 38, 41, 47, 45, 44, 38,
+          31, 34, 42, 36, 30, 36, 42, 46, 43, 49, 56, 55, 52, 50, 37, 35, 41,
+          47, 42, 45, 48, 50, 42, 43, 38, 35, 41, 41, 42, 50, 44, 46, 51, 49,
+          45, 44, 41, 40, 39, 39, 35, 30, 35, 35, 35, 39, 40, 43, 41, 41, 40,
+          37, 35, 33, 26, 25, 27, 31, 34, 32, 30, 27, 25, 28, 29, 25, 24, 25,
+          12, 8, 6, 5, 8, 19, 21, 22, 24, 23, 25, 27, 31, 29, 33, 40, 49, 40,
+          36, 41, 45, 45, 40, 46, 39, 43, 47, 43, 44, 53, 39, 26, 22, 21, 35, 39
+        ]
+      },
+      "six": [12727, 7089, 14801, 48484, 59774, 5020]
     },
     {
       "id": "odenton",
@@ -11786,6 +13353,54 @@
       "six": [3544, 9919, 145255, 18209, 18167, 3460]
     },
     {
+      "id": "ashburn",
+      "name": "Ashburn",
+      "region": "Virginia",
+      "lat": 39.0436,
+      "lon": -77.4875,
+      "sea": false,
+      "month": 8,
+      "ft": 300,
+      "tile": 90,
+      "pub": {
+        "unit": "m",
+        "name": "Ashburn",
+        "src": "https://www.wikidata.org/wiki/Q724884"
+      },
+      "peak": {
+        "name": "Hogback Mountain",
+        "ft": 670,
+        "m": 204,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q5877149"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 9,
+        "at": -0.798,
+        "h": [
+          215, 219, 207, 218, 214, 201, 188, 197, 188, 176, 172, 160, 152, 166,
+          151, 160, 168, 173, 185, 172, 167, 169, 153, 145, 136, 139, 148, 144,
+          129, 117, 122, 119, 117, 120, 121, 118, 116, 112, 116, 117, 117, 116,
+          116, 113, 113, 111, 111, 110, 111, 112, 112, 111, 109, 109, 108, 107,
+          112, 112, 112, 112, 115, 115, 117, 115, 118, 119, 115, 120, 121, 108,
+          104, 101, 99, 98, 92, 93, 88, 85, 82, 80, 78, 75, 73, 79, 84, 85, 79,
+          72, 66, 86, 99, 108, 113, 111, 46, 106, 105, 105, 101, 98, 96, 95, 98,
+          95, 92, 91, 89, 90, 88, 86, 87, 81, 79, 84, 88, 87, 81, 88, 88, 94,
+          90, 88, 83, 88, 87, 88, 88, 85, 83, 81, 87, 83, 84, 82, 81, 78, 72,
+          70, 68, 66, 66, 66, 65, 69, 72, 71, 74, 78, 80, 77, 75, 73, 74, 70,
+          69, 67, 66, 65, 66, 65, 64, 67, 70, 73, 69, 68, 71, 75, 79, 80, 81,
+          75, 79, 71, 76, 73, 77, 75, 83, 87, 86, 85, 87, 89, 87, 91, 92, 95,
+          100, 100, 101, 104, 109, 115, 119, 122, 123, 125, 123, 114, 111, 112,
+          115, 120, 116, 112, 109, 104, 101, 94, 93, 102, 106, 105, 108, 110,
+          109, 109, 107, 101, 97, 92, 91, 86, 88, 94, 99, 104, 110, 118, 115,
+          116, 123, 122, 115, 123, 131, 130, 126, 129, 126
+        ]
+      },
+      "six": [48662, 6432, 60607, 1455248, 118970, 51110]
+    },
+    {
       "id": "sterling",
       "name": "Sterling",
       "region": "Virginia",
@@ -11832,6 +13447,54 @@
         ]
       },
       "six": [7089, 42223, 84549, 118559, 94625, 58603]
+    },
+    {
+      "id": "reston",
+      "name": "Reston",
+      "region": "Virginia",
+      "lat": 38.95889,
+      "lon": -77.35861,
+      "sea": false,
+      "month": 6,
+      "ft": 330,
+      "tile": 125,
+      "pub": {
+        "unit": "m",
+        "name": "Reston",
+        "src": "https://www.wikidata.org/wiki/Q1375280"
+      },
+      "peak": {
+        "name": "Hogback Mountain",
+        "ft": 670,
+        "m": 204,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q5877149"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 19,
+        "at": -0.853,
+        "h": [
+          142, 155, 157, 189, 197, 204, 210, 193, 213, 205, 180, 167, 149, 148,
+          171, 178, 170, 146, 141, 140, 123, 118, 122, 117, 115, 120, 117, 114,
+          108, 108, 112, 108, 105, 108, 110, 108, 117, 118, 118, 118, 110, 116,
+          118, 93, 87, 79, 78, 90, 85, 72, 108, 119, 122, 111, 101, 95, 93, 90,
+          90, 88, 83, 83, 76, 73, 72, 80, 81, 73, 83, 82, 77, 81, 73, 73, 79,
+          80, 81, 82, 77, 78, 72, 67, 65, 67, 74, 76, 81, 82, 91, 94, 96, 93,
+          98, 97, 101, 103, 101, 102, 104, 108, 116, 121, 125, 117, 112, 105,
+          105, 107, 101, 112, 120, 116, 110, 106, 101, 100, 102, 113, 117, 117,
+          125, 130, 123, 124, 118, 119, 112, 113, 119, 121, 117, 111, 117, 114,
+          102, 93, 88, 99, 73, 91, 93, 68, 83, 88, 75, 90, 98, 107, 100, 104,
+          89, 88, 88, 90, 112, 101, 107, 109, 102, 105, 108, 111, 114, 120, 127,
+          120, 123, 118, 111, 113, 124, 119, 111, 107, 115, 115, 123, 112, 106,
+          99, 100, 105, 97, 98, 101, 105, 95, 98, 105, 108, 102, 99, 98, 93,
+          100, 98, 95, 88, 79, 79, 79, 64, 64, 88, 74, 101, 90, 83, 80, 76, 73,
+          82, 74, 73, 50, 47, 46, 27, 28, 28, 26, 24, 24, 26, 30, 29, 27, 33,
+          20, 14, 11, 12, 10, 9, 9, 9, 10, 16, 11, 46, 50
+        ]
+      },
+      "six": [12727, 226209, 9100, 363357, 118559, 46017]
     },
     {
       "id": "george-mason",
@@ -12113,6 +13776,56 @@
       "six": [12716, 48484, 891696, 49133, 62060, 51781]
     },
     {
+      "id": "hardwick",
+      "name": "Hardwick",
+      "region": "Massachusetts",
+      "lat": 42.35,
+      "lon": -72.2,
+      "sea": false,
+      "month": 7,
+      "ft": 880,
+      "tile": 267,
+      "pub": {
+        "unit": "ft",
+        "name": "Hardwick",
+        "src": "https://en.wikipedia.org/wiki/Hardwick%2C_Massachusetts"
+      },
+      "peak": {
+        "name": "Mount Lincoln",
+        "ft": 1240,
+        "m": 378,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q6921842"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 14,
+        "at": -0.817,
+        "h": [
+          95, 103, 120, 140, 164, 188, 201, 227, 243, 257, 265, 284, 266, 247,
+          232, 235, 271, 291, 297, 319, 334, 346, 375, 367, 338, 329, 312, 314,
+          313, 318, 318, 323, 324, 330, 327, 309, 291, 284, 294, 272, 255, 260,
+          260, 249, 248, 268, 277, 265, 192, 160, 160, 160, 160, 160, 160, 194,
+          230, 242, 275, 273, 253, 236, 218, 221, 211, 183, 166, 160, 160, 160,
+          157, 157, 157, 157, 157, 157, 157, 157, 157, 157, 157, 157, 157, 157,
+          176, 198, 220, 240, 246, 247, 261, 261, 273, 280, 286, 287, 282, 267,
+          253, 246, 240, 234, 227, 222, 202, 165, 149, 148, 159, 173, 193, 213,
+          223, 245, 266, 276, 284, 292, 297, 284, 267, 265, 258, 254, 254, 255,
+          262, 287, 273, 282, 301, 298, 271, 269, 251, 233, 223, 185, 174, 189,
+          177, 176, 171, 171, 173, 175, 173, 176, 180, 186, 192, 197, 215, 223,
+          237, 245, 251, 262, 272, 279, 295, 297, 295, 299, 292, 284, 294, 290,
+          298, 297, 295, 288, 288, 306, 312, 317, 310, 309, 309, 309, 305, 305,
+          299, 291, 290, 293, 296, 294, 289, 286, 264, 247, 243, 240, 240, 244,
+          250, 276, 292, 303, 308, 320, 309, 305, 298, 291, 295, 287, 273, 250,
+          248, 244, 257, 284, 291, 296, 314, 317, 313, 303, 301, 303, 302, 301,
+          302, 297, 298, 304, 320, 314, 311, 309, 313, 318, 331, 350, 339, 312,
+          316, 316, 300
+        ]
+      },
+      "six": [4756, 27805, 49716, 205207, 119953, 119939]
+    },
+    {
       "id": "ayer",
       "name": "Ayer",
       "region": "Massachusetts",
@@ -12206,6 +13919,98 @@
         ]
       },
       "six": [906, 4956, 118970, 133799, 60812, 48259]
+    },
+    {
+      "id": "woburn",
+      "name": "Woburn",
+      "region": "Massachusetts",
+      "lat": 42.47917,
+      "lon": -71.15278,
+      "sea": false,
+      "month": 5,
+      "ft": 100,
+      "tile": 29,
+      "pub": {
+        "unit": "ft",
+        "name": "Woburn",
+        "src": "https://en.wikipedia.org/wiki/Woburn%2C_Massachusetts"
+      },
+      "peak": {
+        "name": "Nobscot Hill",
+        "ft": 600,
+        "m": 183,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q7046092"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 21,
+        "at": -0.843,
+        "h": [
+          103, 127, 114, 113, 85, 85, 102, 123, 123, 88, 91, 86, 114, 109, 115,
+          146, 154, 144, 167, 180, 87, 69, 75, 60, 60, 52, 42, 39, 42, 44, 42,
+          46, 54, 84, 66, 50, 59, 55, 36, 37, 36, 36, 36, 37, 36, 35, 38, 45,
+          53, 41, 48, 46, 46, 48, 48, 49, 72, 53, 54, 55, 55, 54, 55, 57, 56,
+          54, 62, 53, 55, 55, 58, 57, 64, 63, 65, 67, 79, 84, 85, 99, 55, 53,
+          52, 55, 63, 76, 78, 79, 72, 71, 81, 85, 70, 64, 64, 65, 65, 65, 57,
+          56, 59, 62, 63, 63, 65, 56, 43, 54, 61, 43, 25, 19, 20, 18, 17, 15,
+          25, 35, 23, 30, 29, 33, 37, 38, 44, 51, 27, 14, 18, 12, 22, 23, 27,
+          30, 38, 41, 51, 54, 47, 46, 43, 60, 45, 31, 33, 29, 24, 28, 35, 26,
+          28, 24, 23, 22, 22, 22, 22, 22, 25, 36, 33, 29, 35, 38, 30, 44, 52,
+          63, 29, 29, 34, 18, 20, 28, 18, 22, 32, 32, 23, 19, 16, 14, 15, 12,
+          13, 15, 16, 17, 33, 22, 13, 23, 38, 15, 13, 9, 10, 16, 20, 25, 27, 30,
+          24, 19, 13, 13, 12, 10, 10, 12, 15, 25, 28, 27, 14, 12, 25, 9, 11, 17,
+          15, 8, 8, 28, 19, 8, 7, 12, 16, 21, 31, 21, 21, 24, 27, 39, 39, 22,
+          21, 23, 41
+        ]
+      },
+      "six": [1188207, 144815, 9083, 9100, 39771, 46217]
+    },
+    {
+      "id": "cambridge",
+      "name": "Cambridge",
+      "region": "Massachusetts",
+      "lat": 42.375,
+      "lon": -71.10611,
+      "sea": false,
+      "month": 7,
+      "ft": 40,
+      "tile": 6,
+      "pub": {
+        "unit": "ft",
+        "name": "Cambridge",
+        "src": "https://en.wikipedia.org/wiki/Cambridge%2C_Massachusetts"
+      },
+      "peak": {
+        "name": "Punkatasset Hill",
+        "ft": 289,
+        "m": 88,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q7260416"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 17,
+        "at": -0.842,
+        "h": [
+          65, 59, 57, 55, 47, 53, 42, 42, 49, 55, 58, 67, 63, 66, 72, 58, 65,
+          63, 72, 94, 72, 56, 36, 36, 34, 34, 38, 41, 39, 42, 39, 39, 41, 40,
+          41, 38, 39, 41, 48, 45, 45, 51, 55, 53, 46, 46, 46, 49, 58, 67, 63,
+          64, 59, 58, 57, 60, 60, 62, 72, 76, 74, 72, 75, 77, 77, 65, 68, 64,
+          70, 76, 68, 62, 62, 62, 70, 90, 70, 76, 62, 73, 74, 77, 71, 69, 75,
+          86, 92, 90, 81, 80, 63, 57, 48, 32, 10, 5, 4, 1, 3, 4, 3, 3, 3, 3, 3,
+          3, 3, 6, 6, 5, 11, 16, 10, 8, 7, 6, 6, 6, 6, 6, 6, 8, 5, 4, 4, 4, 3,
+          3, 3, 3, 3, 2, 1, 1, 2, 9, 21, 18, 11, 9, 7, 5, 1, 3, 2, 6, 6, 6, 5,
+          2, 0, 2, 3, 3, 3, 3, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 7,
+          0, 0, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 11, 5,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 2, 0, 0, 0, 2, 9, 3, 1, 0, 0,
+          1, 0, 1, 2, 2, 5, 5, 8, 1, 1, 6, 2, 12, 17, 13, 14, 15, 14, 19, 25,
+          25, 24, 31
+        ]
+      },
+      "six": [906, 154298, 82530, 51110, 52779, 120215]
     },
     {
       "id": "malden",
@@ -12386,6 +14191,51 @@
         ]
       },
       "six": [4972, 4870, 3739, 4327, 558436, 4237]
+    },
+    {
+      "id": "ubbergen",
+      "name": "Ubbergen",
+      "region": "Gelderland, Netherlands",
+      "lat": 51.8333,
+      "lon": 5.9167,
+      "sea": false,
+      "month": 5,
+      "ft": 40,
+      "tile": 9,
+      "pub": {
+        "unit": "m",
+        "name": "Ubbergen",
+        "src": "https://www.wikidata.org/wiki/Q369813"
+      },
+      "peak": {
+        "name": "Duivelsberg",
+        "ft": 250,
+        "m": 76,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q2352195"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 5,
+        "at": 0.29,
+        "h": [
+          9, 10, 10, 11, 10, 10, 10, 9, 6, 7, 10, 10, 9, 8, 10, 10, 11, 12, 12,
+          11, 10, 9, 6, 6, 6, 6, 7, 9, 8, 9, 9, 7, 5, 6, 7, 8, 8, 8, 8, 9, 10,
+          9, 8, 7, 8, 8, 9, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 12, 14, 15,
+          15, 15, 12, 9, 5, 5, 5, 5, 5, 5, 9, 11, 10, 10, 11, 11, 10, 10, 8, 7,
+          7, 8, 7, 9, 10, 9, 9, 9, 10, 10, 10, 10, 9, 9, 8, 8, 8, 8, 8, 9, 9,
+          10, 10, 10, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 9, 9, 10, 10, 10,
+          9, 10, 9, 11, 11, 11, 13, 13, 14, 15, 16, 16, 17, 17, 19, 20, 20, 23,
+          30, 32, 27, 26, 32, 34, 33, 33, 37, 39, 43, 46, 43, 41, 45, 57, 66,
+          69, 71, 73, 74, 76, 73, 71, 67, 65, 63, 63, 61, 59, 55, 48, 39, 32,
+          28, 25, 22, 20, 18, 18, 16, 17, 16, 17, 19, 19, 17, 16, 14, 13, 13,
+          12, 11, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 9, 8, 7, 8, 8,
+          8, 9, 8, 7, 8, 8, 8, 9, 9, 9, 8, 7, 7, 7, 8, 8, 8, 8, 8, 9, 10, 10, 9,
+          9, 11, 12, 11, 11, 12, 13, 15, 15, 15
+        ]
+      },
+      "six": [51662, 84804, 52402, 338214, 52482, 48196]
     },
     {
       "id": "helotes",
@@ -12632,6 +14482,50 @@
         ]
       },
       "six": [12727, 48662, 132070, 65979, 51110, 46017]
+    },
+    {
+      "id": "woodmere",
+      "name": "Woodmere",
+      "region": "New York",
+      "lat": 40.63611,
+      "lon": -73.71944,
+      "sea": false,
+      "month": 7,
+      "ft": 23,
+      "tile": 2,
+      "pub": {
+        "unit": "ft",
+        "name": "Woodmere",
+        "src": "https://en.wikipedia.org/wiki/Woodmere%2C_New_York"
+      },
+      "peak": {
+        "name": "Jayne's Hill",
+        "ft": 401,
+        "m": 122,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q6167866"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 23,
+        "at": 0.859,
+        "h": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 3,
+          2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 4,
+          3, 3, 3, 2, 1, 2, 1, 5, 5, 2, 0, 4, 3, 3, 0, 2, 4, 6, 5, 4, 2, 2, 3,
+          2, 2, 2, 4, 1, 2, 2, 2, 1, 2, 2, 2, 3, 3, 4, 4, 4, 6, 5, 6, 7, 6, 7,
+          8, 8, 9, 8, 11, 12, 8, 12, 12, 12, 6, 7, 15, 12, 15, 16, 16, 17, 16,
+          19, 19, 20, 20, 20, 21, 21, 22, 22, 22, 20, 21, 20, 24, 25, 26, 27,
+          27, 27, 29, 30, 31, 31, 32, 33, 33, 34, 35, 37, 38, 38, 39, 40, 40,
+          42, 43, 43, 43, 44, 45, 46, 47, 47, 47, 48, 47, 45, 49, 49, 50, 51,
+          63, 66, 69, 74, 85, 71, 77, 89, 79, 73, 78, 85, 94, 99, 87, 113, 101,
+          72, 49, 47, 47, 49, 69, 63, 62, 58, 54, 56, 67, 59, 58, 56, 59
+        ]
+      },
+      "six": [199840, 10373, 9100, 60551, 143181, 144514]
     },
     {
       "id": "elmont",
@@ -13097,6 +14991,97 @@
       "six": [48662, 58523, 84549, 60551, 48586, 51363]
     },
     {
+      "id": "new-haven",
+      "name": "New Haven",
+      "region": "Connecticut",
+      "lat": 41.30833,
+      "lon": -72.925,
+      "sea": false,
+      "month": 10,
+      "ft": 59,
+      "tile": 8,
+      "pub": {
+        "unit": "ft",
+        "name": "New Haven",
+        "src": "https://en.wikipedia.org/wiki/New_Haven%2C_Connecticut"
+      },
+      "peak": {
+        "name": "West Rock Ridge",
+        "ft": 700,
+        "m": 213,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q3567443"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 7,
+        "at": -0.818,
+        "h": [
+          120, 120, 120, 120, 120, 122, 108, 112, 111, 109, 112, 113, 114, 117,
+          116, 113, 114, 118, 119, 120, 118, 114, 103, 85, 72, 56, 52, 53, 54,
+          54, 60, 68, 67, 84, 106, 144, 168, 156, 143, 122, 104, 87, 76, 75, 74,
+          74, 75, 79, 83, 84, 85, 88, 89, 88, 85, 82, 69, 55, 45, 42, 39, 30,
+          22, 15, 12, 18, 15, 13, 9, 8, 11, 11, 14, 17, 26, 35, 49, 65, 24, 21,
+          20, 19, 19, 18, 16, 15, 10, 9, 8, 8, 8, 9, 8, 7, 8, 8, 8, 8, 15, 15,
+          15, 14, 15, 15, 14, 14, 13, 12, 12, 12, 12, 13, 13, 13, 13, 12, 12,
+          10, 9, 8, 8, 7, 7, 6, 6, 1, 6, 5, 4, 5, 6, 6, 2, 3, 5, 6, 3, 1, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 3, 3, 3, 3, 3,
+          3, 4, 5, 5, 8, 11, 9, 13, 13, 16, 12, 9, 9, 11, 5, 3, 3, 3, 2, 2, 2,
+          2, 2, 2, 2, 2, 3, 3, 3, 4, 3, 3, 4, 4, 4, 4, 4, 5, 6, 2, 2, 2, 4, 3,
+          1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      },
+      "six": [10094, 144815, 14801, 145240, 3454, 46017]
+    },
+    {
+      "id": "wilmington",
+      "name": "Wilmington",
+      "region": "Delaware",
+      "lat": 39.74833,
+      "lon": -75.55139,
+      "sea": false,
+      "month": 9,
+      "ft": 92,
+      "tile": 32,
+      "pub": {
+        "unit": "ft",
+        "name": "Wilmington",
+        "src": "https://en.wikipedia.org/wiki/Wilmington%2C_Delaware"
+      },
+      "peak": {
+        "name": "Ebright Azimuth",
+        "ft": 448,
+        "m": 137,
+        "unit": "ft",
+        "src": "https://en.wikipedia.org/wiki/Ebright_Azimuth"
+      },
+      "land": {
+        "from": "south",
+        "to": "north",
+        "mi": 8,
+        "at": 0.784,
+        "h": [
+          0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 3, 4, 5,
+          2, 5, 6, 6, 7, 7, 7, 6, 5, 5, 5, 3, 8, 8, 7, 4, 2, 5, 8, 8, 9, 13, 14,
+          13, 15, 16, 8, 11, 12, 12, 10, 10, 10, 10, 11, 11, 12, 12, 12, 12, 16,
+          20, 26, 24, 23, 23, 22, 24, 23, 20, 19, 21, 21, 21, 19, 15, 14, 11, 8,
+          7, 5, 5, 2, 4, 1, 2, 7, 1, 1, 1, 1, 0, 1, 2, 2, 3, 2, 2, 2, 2, 2, 2,
+          2, 2, 0, 2, 3, 5, 10, 15, 22, 26, 27, 30, 32, 32, 32, 31, 28, 27, 27,
+          22, 7, 3, 8, 26, 34, 35, 37, 35, 33, 35, 37, 44, 46, 50, 50, 61, 70,
+          74, 78, 78, 80, 85, 85, 83, 84, 82, 87, 87, 85, 86, 86, 87, 88, 90,
+          92, 95, 98, 99, 97, 95, 95, 95, 96, 98, 97, 94, 92, 94, 92, 90, 93,
+          93, 97, 97, 99, 100, 100, 102, 104, 103, 102, 103, 105, 107, 107, 111,
+          113, 116, 118, 122, 122, 122, 120, 120, 123, 124, 129, 130, 130, 131,
+          128, 128, 129, 128, 131, 133, 132, 129, 131, 136, 135, 132, 129, 126,
+          125, 125, 127, 131, 133, 132, 130, 131, 133, 134, 134, 136, 135, 133,
+          129, 125, 122, 122, 119, 115, 113, 114
+        ]
+      },
+      "six": [48662, 55556, 1455248, 118970, 58750, 227601]
+    },
+    {
       "id": "turtle-lake",
       "name": "Turtle Lake",
       "region": "Tbilisi, Georgia",
@@ -13235,6 +15220,104 @@
         ]
       },
       "six": [1455922, 72516, 13858, 480298, 891696, 18911]
+    },
+    {
+      "id": "fayetteville",
+      "name": "Fayetteville",
+      "region": "Arkansas",
+      "lat": 36.07639,
+      "lon": -94.16083,
+      "sea": false,
+      "month": 9,
+      "ft": 1400,
+      "tile": 434,
+      "pub": {
+        "unit": "m",
+        "name": "Fayetteville",
+        "src": "https://www.wikidata.org/wiki/Q219526"
+      },
+      "peak": {
+        "name": "Government Knob",
+        "ft": 2280,
+        "m": 695,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q31804879"
+      },
+      "land": {
+        "from": "north",
+        "to": "south",
+        "mi": 28,
+        "at": 0.868,
+        "h": [
+          376, 374, 381, 381, 391, 387, 372, 381, 361, 356, 344, 347, 362, 373,
+          396, 385, 400, 402, 415, 415, 396, 397, 390, 404, 396, 393, 397, 384,
+          380, 371, 382, 381, 385, 385, 384, 381, 376, 380, 380, 374, 382, 386,
+          389, 385, 382, 380, 384, 385, 386, 387, 387, 384, 387, 386, 381, 377,
+          374, 350, 346, 350, 351, 367, 359, 372, 368, 358, 381, 363, 363, 346,
+          342, 381, 386, 388, 391, 390, 389, 389, 388, 391, 393, 387, 390, 392,
+          390, 383, 381, 385, 395, 399, 406, 404, 406, 412, 407, 405, 414, 416,
+          407, 394, 386, 371, 350, 384, 389, 388, 402, 382, 371, 369, 371, 382,
+          387, 386, 387, 387, 384, 393, 433, 444, 434, 424, 440, 435, 417, 404,
+          396, 379, 373, 370, 366, 372, 374, 377, 377, 388, 430, 460, 391, 367,
+          371, 383, 392, 406, 413, 401, 430, 484, 488, 493, 458, 497, 513, 469,
+          478, 517, 555, 499, 481, 503, 562, 571, 555, 541, 509, 515, 486, 526,
+          565, 594, 609, 643, 670, 629, 613, 630, 612, 568, 544, 554, 510, 487,
+          492, 536, 548, 564, 565, 545, 546, 578, 530, 517, 550, 612, 556, 566,
+          636, 621, 633, 631, 536, 487, 434, 455, 451, 439, 427, 382, 409, 430,
+          493, 556, 676, 655, 531, 462, 405, 351, 381, 421, 415, 437, 468, 559,
+          693, 675, 675, 558, 490, 467, 470, 467, 456, 408, 319, 378, 465, 430,
+          401, 554, 543
+        ]
+      },
+      "six": [48662, 1455248, 485010, 142988, 119989, 68264]
+    },
+    {
+      "id": "little-rock",
+      "name": "Little Rock",
+      "region": "Arkansas",
+      "lat": 34.74444,
+      "lon": -92.28806,
+      "sea": false,
+      "month": 6,
+      "ft": 330,
+      "tile": 102,
+      "pub": {
+        "unit": "m",
+        "name": "Little Rock",
+        "src": "https://www.wikidata.org/wiki/Q33405"
+      },
+      "peak": {
+        "name": "Shinall Mountain",
+        "ft": 1068,
+        "m": 326,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q7497252"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 15,
+        "at": -0.829,
+        "h": [
+          126, 115, 126, 131, 138, 145, 123, 91, 120, 172, 216, 250, 282, 265,
+          231, 221, 269, 291, 305, 314, 320, 320, 312, 307, 284, 266, 220, 227,
+          252, 232, 223, 202, 158, 166, 173, 153, 133, 129, 127, 121, 119, 120,
+          123, 131, 135, 131, 120, 117, 149, 155, 145, 128, 118, 117, 114, 122,
+          169, 151, 156, 149, 148, 151, 149, 139, 139, 141, 136, 146, 150, 153,
+          138, 136, 128, 132, 127, 120, 139, 121, 113, 109, 132, 146, 121, 141,
+          127, 133, 141, 143, 136, 127, 132, 133, 137, 141, 135, 128, 119, 119,
+          121, 125, 122, 124, 122, 133, 125, 120, 117, 117, 109, 107, 108, 103,
+          103, 102, 107, 105, 87, 92, 97, 104, 102, 96, 95, 95, 93, 92, 92, 93,
+          94, 97, 94, 95, 93, 94, 89, 93, 81, 78, 78, 78, 78, 78, 78, 78, 77,
+          78, 77, 78, 77, 76, 76, 77, 76, 76, 77, 77, 75, 75, 75, 75, 76, 77,
+          76, 77, 77, 78, 78, 78, 77, 78, 78, 76, 76, 73, 72, 72, 73, 73, 73,
+          72, 72, 72, 73, 67, 67, 67, 73, 72, 72, 67, 67, 67, 70, 70, 70, 75,
+          75, 75, 75, 75, 75, 75, 75, 71, 71, 71, 73, 74, 74, 73, 72, 72, 75,
+          75, 74, 74, 74, 73, 73, 73, 73, 72, 71, 72, 72, 72, 70, 70, 70, 70,
+          70, 71, 71, 72, 72, 72, 72, 72, 72, 70, 71
+        ]
+      },
+      "six": [199840, 5416, 59774, 126267, 133102, 132083]
     },
     {
       "id": "belgrade",
@@ -13384,6 +15467,56 @@
       "six": [3704, 3743, 2988, 1505670, 3834, 14115]
     },
     {
+      "id": "milwaukee",
+      "name": "Milwaukee",
+      "region": "Wisconsin",
+      "lat": 43.05,
+      "lon": -87.95,
+      "sea": false,
+      "month": 8,
+      "ft": 617,
+      "tile": 205,
+      "pub": {
+        "unit": "ft",
+        "name": "Milwaukee",
+        "src": "https://en.wikipedia.org/wiki/Milwaukee"
+      },
+      "peak": {
+        "name": "Lapham Hill",
+        "ft": 1230,
+        "m": 376,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q49043482"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 26,
+        "at": -0.861,
+        "h": [
+          265, 265, 263, 269, 275, 275, 268, 275, 277, 277, 282, 290, 292, 306,
+          301, 317, 345, 349, 329, 329, 305, 296, 329, 323, 317, 316, 307, 306,
+          307, 336, 320, 305, 322, 323, 309, 312, 309, 311, 314, 312, 311, 304,
+          293, 289, 285, 270, 275, 280, 274, 277, 283, 276, 280, 274, 274, 275,
+          278, 275, 256, 249, 254, 260, 264, 279, 272, 267, 268, 265, 262, 253,
+          252, 251, 269, 258, 256, 255, 255, 256, 255, 254, 254, 253, 252, 251,
+          252, 258, 266, 262, 243, 228, 230, 234, 244, 235, 223, 220, 218, 217,
+          224, 225, 235, 234, 225, 218, 203, 210, 212, 197, 197, 211, 219, 200,
+          213, 216, 221, 219, 214, 212, 216, 207, 205, 205, 206, 207, 208, 210,
+          205, 200, 199, 186, 178, 196, 199, 198, 199, 178, 176, 176, 177, 177,
+          177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177,
+          177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177,
+          177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177,
+          177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177,
+          177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177,
+          177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177,
+          177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177,
+          177, 177, 177
+        ]
+      },
+      "six": [48548, 14801, 62045, 118970, 133631, 216649]
+    },
+    {
       "id": "crotched-mountain",
       "name": "Crotched Mountain",
       "region": "New Hampshire",
@@ -13432,6 +15565,55 @@
         ]
       },
       "six": [69145, 126206, 1456448, 64968, 60607, 216649]
+    },
+    {
+      "id": "el-granada",
+      "name": "El Granada",
+      "region": "California",
+      "lat": 37.50278,
+      "lon": -122.46829,
+      "sea": true,
+      "month": 9,
+      "ft": 39,
+      "tile": 13,
+      "pub": {
+        "unit": "ft",
+        "name": "El Granada",
+        "src": "https://www.wikidata.org/wiki/Q1324217"
+      },
+      "peak": {
+        "name": "Montara Mountain",
+        "ft": 1901,
+        "m": 579,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q6904452"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 5,
+        "at": 0.575,
+        "h": [
+          -49, -49, -49, -49, -48, -48, -48, -48, -47, -47, -47, -47, -46, -46,
+          -46, -46, -45, -45, -45, -44, -44, -43, -43, -43, -43, -42, -42, -41,
+          -41, -41, -40, -40, -39, -38, -38, -38, -37, -37, -37, -36, -36, -36,
+          -36, -36, -35, -35, -34, -34, -34, -34, -34, -33, -32, -32, -32, -32,
+          -31, -31, -31, -30, -30, -30, -29, -29, -28, -27, -25, -22, -20, -18,
+          -18, -16, -20, -20, -16, -6, -5, -9, -10, -8, -6, -7, -6, -6, -6, -6,
+          -7, -8, -8, -8, -9, -9, -10, -10, -10, -10, -9, -9, -8, -8, -7, -7,
+          -6, -6, -5, -5, -5, -4, -4, -3, -3, -2, -2, -1, 0, 1, 6, 7, 10, 10,
+          13, 16, 19, 24, 29, 38, 54, 71, 77, 59, 55, 59, 63, 76, 80, 89, 107,
+          120, 126, 141, 167, 187, 211, 239, 252, 252, 239, 198, 176, 148, 135,
+          159, 159, 190, 225, 260, 277, 301, 312, 308, 294, 270, 235, 232, 206,
+          182, 142, 186, 221, 244, 266, 297, 272, 246, 233, 224, 209, 206, 240,
+          268, 302, 340, 371, 394, 435, 481, 515, 535, 568, 585, 570, 549, 520,
+          498, 472, 464, 443, 421, 405, 393, 372, 372, 367, 366, 373, 365, 357,
+          356, 328, 292, 261, 237, 220, 192, 170, 179, 187, 220, 241, 279, 318,
+          344, 343, 329, 311, 286, 268, 248, 268, 243, 206, 170, 128, 165, 202,
+          217, 219, 230, 256, 257, 264
+        ]
+      },
+      "six": [4956, 4892, 1289607, 41740, 144542, 41708]
     },
     {
       "id": "sunnyvale",
@@ -13525,6 +15707,52 @@
         ]
       },
       "six": [59176, 56240, 155258, 10094, 53226, 244625]
+    },
+    {
+      "id": "santa-clara",
+      "name": "Santa Clara",
+      "region": "California",
+      "lat": 37.35,
+      "lon": -121.96667,
+      "sea": false,
+      "month": 9,
+      "ft": 72,
+      "tile": 24,
+      "pub": {
+        "unit": "ft",
+        "name": "Santa Clara",
+        "src": "https://www.wikidata.org/wiki/Q159260"
+      },
+      "peak": {
+        "name": "Mount Thayer",
+        "ft": 3479,
+        "m": 1060,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q6924091"
+      },
+      "land": {
+        "from": "north",
+        "to": "south",
+        "mi": 16,
+        "at": 0.82,
+        "h": [
+          13, 13, 13, 13, 13, 12, 13, 13, 13, 14, 13, 13, 13, 13, 13, 12, 12,
+          13, 13, 12, 11, 11, 10, 10, 9, 9, 9, 9, 8, 7, 7, 6, 5, 4, 3, 2, 2, 1,
+          2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 0, 0, 2,
+          2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
+          2, 0, 2, 4, 3, 3, 4, 4, 3, 4, 5, 5, 6, 6, 7, 7, 9, 8, 9, 10, 10, 12,
+          12, 13, 13, 14, 15, 16, 17, 18, 18, 19, 19, 21, 21, 23, 24, 25, 26,
+          27, 28, 29, 30, 31, 33, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44,
+          46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59, 60, 61, 63, 64,
+          66, 66, 60, 58, 72, 70, 72, 73, 75, 77, 78, 79, 80, 81, 82, 83, 84,
+          86, 87, 88, 86, 89, 92, 104, 160, 179, 233, 247, 249, 198, 231, 256,
+          242, 200, 193, 268, 328, 437, 521, 495, 428, 407, 522, 500, 507, 642,
+          742, 802, 832, 858, 843, 870, 836, 786, 663, 719, 830, 846, 906, 876,
+          925, 1016, 1025, 945, 951, 888, 866, 855, 829, 725, 677, 544, 465,
+          541, 659, 620, 542, 649, 611, 604, 482, 511, 520, 409
+        ]
+      },
+      "six": [51097, 6317, 71154, 55626, 50340, 118967]
     },
     {
       "id": "el-segundo",
@@ -13669,6 +15897,51 @@
       "six": [48987, 9176, 32055, 73044, 3454, 39782]
     },
     {
+      "id": "imperial-beach",
+      "name": "Imperial Beach",
+      "region": "California",
+      "lat": 32.57833,
+      "lon": -117.11722,
+      "sea": false,
+      "month": 4,
+      "ft": 20,
+      "tile": 8,
+      "pub": {
+        "unit": "ft",
+        "name": "Imperial Beach",
+        "src": "https://en.wikipedia.org/wiki/Imperial_Beach%2C_California"
+      },
+      "peak": {
+        "name": "San Miguel Mountain",
+        "ft": 2569,
+        "m": 783,
+        "unit": "ft",
+        "src": "https://en.wikipedia.org/wiki/San_Miguel_Mountain"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 16,
+        "at": 0.833,
+        "h": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 2, 1,
+          2, 3, 6, 6, 8, 8, 7, 7, 9, 7, 8, 9, 2, 2, 3, 3, 3, 3, 3, 4, 9, 15, 17,
+          17, 15, 17, 19, 20, 24, 29, 32, 33, 33, 34, 38, 39, 42, 43, 47, 49,
+          56, 59, 66, 71, 76, 87, 82, 72, 68, 95, 102, 109, 114, 87, 96, 106,
+          104, 117, 132, 132, 109, 98, 123, 130, 135, 131, 132, 113, 123, 101,
+          110, 134, 137, 122, 153, 136, 106, 87, 96, 115, 129, 160, 173, 181,
+          195, 211, 200, 274, 316, 364, 373, 350, 335, 284, 298, 328, 382, 433,
+          466, 529, 527, 536, 589, 654, 731, 780, 767, 696, 613, 533, 473, 453,
+          483, 421, 351, 342, 318, 321, 363, 382, 446, 420, 338, 290, 254, 291
+        ]
+      },
+      "six": [4885, 36204, 9744, 9100, 119608, 144491]
+    },
+    {
       "id": "la-mesa",
       "name": "La Mesa",
       "region": "California",
@@ -13715,6 +15988,106 @@
         ]
       },
       "six": [7266, 52158, 56832, 36204, 32055, 13893]
+    },
+    {
+      "id": "leganes",
+      "name": "Leganés",
+      "region": "Community of Madrid, Spain",
+      "lat": 40.32825,
+      "lon": -3.7654,
+      "sea": false,
+      "month": 6,
+      "ft": 2190,
+      "tile": 676,
+      "pub": {
+        "unit": "m",
+        "name": "Leganés",
+        "src": "https://www.wikidata.org/wiki/Q77433"
+      },
+      "peak": {
+        "name": "Cerro Almodóvar",
+        "ft": 2390,
+        "m": 727,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q24003581"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 12,
+        "at": 0.803,
+        "h": [
+          596, 601, 601, 597, 593, 583, 578, 583, 581, 572, 567, 559, 556, 554,
+          552, 556, 566, 580, 591, 603, 609, 605, 600, 612, 605, 610, 606, 608,
+          608, 607, 610, 610, 607, 602, 606, 606, 604, 603, 598, 600, 600, 602,
+          611, 615, 614, 610, 624, 636, 633, 638, 629, 632, 632, 640, 647, 642,
+          633, 635, 643, 640, 642, 640, 639, 640, 637, 644, 648, 642, 647, 647,
+          646, 642, 641, 646, 648, 654, 658, 660, 663, 666, 667, 671, 671, 667,
+          667, 667, 669, 673, 675, 674, 676, 681, 684, 690, 692, 684, 682, 679,
+          679, 679, 680, 679, 676, 670, 671, 674, 675, 679, 680, 682, 686, 685,
+          682, 681, 681, 678, 675, 677, 674, 675, 676, 673, 669, 668, 661, 659,
+          653, 651, 644, 645, 641, 632, 633, 636, 635, 633, 625, 623, 627, 624,
+          620, 617, 616, 613, 615, 612, 612, 609, 607, 608, 607, 602, 601, 600,
+          596, 597, 596, 603, 603, 598, 596, 596, 594, 595, 595, 589, 583, 577,
+          573, 570, 568, 569, 579, 583, 590, 595, 595, 599, 601, 606, 610, 611,
+          607, 609, 609, 612, 615, 614, 614, 613, 616, 619, 618, 615, 616, 617,
+          618, 619, 620, 624, 628, 627, 634, 632, 632, 634, 636, 638, 643, 650,
+          660, 664, 667, 667, 677, 698, 720, 716, 681, 654, 644, 640, 638, 631,
+          629, 629, 630, 628, 629, 629, 629, 628, 631, 630, 633, 634, 633, 636,
+          644, 648, 646
+        ]
+      },
+      "six": [233683, 124027, 179339, 219582, 126765, 311619]
+    },
+    {
+      "id": "getafe",
+      "name": "Getafe",
+      "region": "Community of Madrid, Spain",
+      "lat": 40.3,
+      "lon": -3.71667,
+      "sea": false,
+      "month": 6,
+      "ft": 2040,
+      "tile": 612,
+      "pub": {
+        "unit": "m",
+        "name": "Getafe",
+        "src": "https://www.wikidata.org/wiki/Q8802"
+      },
+      "peak": {
+        "name": "Cerro Almodóvar",
+        "ft": 2390,
+        "m": 727,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q24003581"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 10,
+        "at": 0.859,
+        "h": [
+          671, 671, 671, 669, 669, 668, 665, 660, 656, 655, 653, 652, 653, 650,
+          649, 652, 656, 655, 652, 651, 656, 660, 659, 658, 657, 653, 653, 654,
+          653, 652, 651, 650, 650, 653, 652, 650, 650, 652, 650, 648, 645, 646,
+          645, 645, 645, 654, 660, 660, 655, 657, 656, 655, 659, 663, 666, 664,
+          663, 664, 664, 662, 663, 659, 661, 660, 660, 658, 656, 654, 650, 650,
+          652, 648, 645, 643, 636, 635, 633, 635, 635, 636, 635, 636, 634, 631,
+          631, 631, 626, 623, 620, 619, 621, 620, 620, 625, 626, 622, 621, 620,
+          622, 620, 620, 622, 623, 620, 620, 620, 620, 619, 620, 617, 617, 618,
+          618, 618, 617, 617, 615, 614, 611, 613, 612, 611, 609, 609, 608, 610,
+          607, 610, 612, 613, 614, 614, 616, 618, 620, 619, 617, 618, 615, 614,
+          610, 609, 610, 609, 606, 603, 603, 599, 596, 594, 594, 592, 592, 590,
+          590, 589, 586, 584, 581, 577, 575, 577, 575, 579, 579, 579, 568, 560,
+          557, 559, 566, 584, 593, 597, 598, 599, 601, 598, 597, 598, 598, 611,
+          627, 623, 630, 630, 627, 619, 620, 621, 620, 614, 611, 606, 606, 609,
+          607, 606, 608, 610, 612, 611, 618, 624, 626, 629, 629, 628, 626, 630,
+          630, 636, 640, 642, 650, 663, 671, 675, 677, 671, 678, 691, 716, 720,
+          704, 675, 652, 641, 636, 630, 631, 632, 629, 635, 639, 639, 640, 635,
+          636, 635, 636
+        ]
+      },
+      "six": [466946, 113507, 132069, 219582, 94043, 311619]
     },
     {
       "id": "granada",
@@ -14484,6 +16857,57 @@
       "six": [10369, 792986, 7470, 1406, 1464850, 36301]
     },
     {
+      "id": "oro-valley",
+      "name": "Oro Valley",
+      "region": "Arizona",
+      "lat": 32.39091,
+      "lon": -110.96649,
+      "sea": false,
+      "month": 7,
+      "ft": 2620,
+      "tile": 775,
+      "pub": {
+        "unit": "ft",
+        "name": "Oro Valley",
+        "src": "https://www.wikidata.org/wiki/Q986523"
+      },
+      "peak": {
+        "name": "Mount Lemmon",
+        "ft": 9171,
+        "m": 2795,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q59805"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 13,
+        "at": 0.846,
+        "h": [
+          722, 723, 723, 724, 724, 724, 726, 725, 722, 727, 735, 743, 749, 759,
+          795, 863, 917, 868, 844, 822, 777, 747, 764, 731, 722, 708, 694, 681,
+          679, 680, 678, 677, 675, 672, 672, 670, 668, 665, 663, 661, 659, 659,
+          659, 653, 653, 652, 651, 653, 654, 656, 657, 657, 658, 658, 659, 660,
+          661, 665, 675, 677, 684, 688, 691, 696, 701, 705, 708, 711, 714, 716,
+          720, 721, 725, 727, 727, 728, 732, 733, 737, 739, 741, 743, 745, 748,
+          751, 752, 754, 756, 758, 758, 755, 743, 737, 737, 737, 734, 732, 731,
+          732, 734, 735, 739, 739, 741, 743, 745, 747, 749, 752, 755, 756, 756,
+          760, 761, 762, 763, 768, 768, 770, 774, 775, 776, 778, 783, 795, 806,
+          796, 805, 807, 802, 815, 826, 832, 867, 882, 848, 880, 917, 908, 910,
+          921, 918, 885, 909, 941, 942, 928, 938, 922, 929, 932, 937, 933, 952,
+          965, 980, 985, 987, 1034, 1041, 1027, 1117, 1194, 1230, 1235, 1176,
+          1126, 1030, 1096, 1052, 1074, 1145, 1123, 1170, 1211, 1227, 1289,
+          1348, 1419, 1421, 1446, 1471, 1535, 1610, 1701, 1791, 1837, 1715,
+          1622, 1547, 1619, 1615, 1541, 1621, 1688, 1754, 1790, 1799, 1847,
+          1976, 2015, 2004, 2100, 2224, 2296, 2361, 2447, 2401, 2328, 2256,
+          2300, 2337, 2361, 2438, 2505, 2559, 2617, 2661, 2680, 2724, 2737,
+          2774, 2759, 2695, 2634, 2614, 2633, 2574, 2531, 2487, 2502, 2476,
+          2477, 2471, 2431, 2374, 2398, 2426, 2282, 2234, 2324
+        ]
+      },
+      "six": [57665, 7470, 64984, 36080, 1986, 50161]
+    },
+    {
       "id": "catalina-foothills",
       "name": "Catalina Foothills",
       "region": "Arizona",
@@ -14798,6 +17222,56 @@
         ]
       },
       "six": [3544, 16447, 893705, 14912, 145289, 36262]
+    },
+    {
+      "id": "cordoba",
+      "name": "Córdoba",
+      "region": "Veracruz, Mexico",
+      "lat": 18.89417,
+      "lon": -96.93472,
+      "sea": false,
+      "month": 10,
+      "ft": 2780,
+      "tile": 871,
+      "pub": {
+        "unit": "m",
+        "name": "Córdoba",
+        "src": "https://www.wikidata.org/wiki/Q989492"
+      },
+      "peak": {
+        "name": "Cerro Chicahuaxtla",
+        "ft": 5130,
+        "m": 1564,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q137772040"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 7,
+        "at": -0.813,
+        "h": [
+          1215, 1219, 1183, 1166, 1151, 1095, 1047, 1001, 990, 990, 989, 986,
+          982, 1005, 1053, 1093, 1143, 1191, 1276, 1313, 1419, 1514, 1565, 1525,
+          1469, 1440, 1419, 1398, 1378, 1346, 1300, 1263, 1230, 1183, 1157,
+          1138, 1122, 1147, 1194, 1187, 1107, 1044, 982, 935, 897, 887, 886,
+          887, 869, 824, 821, 840, 844, 877, 894, 892, 897, 901, 903, 894, 898,
+          901, 901, 907, 906, 909, 911, 906, 906, 911, 907, 909, 908, 901, 903,
+          899, 908, 911, 911, 912, 911, 911, 916, 915, 913, 909, 907, 912, 908,
+          902, 900, 889, 898, 895, 890, 887, 908, 896, 894, 894, 889, 896, 900,
+          895, 892, 893, 890, 889, 890, 888, 882, 869, 873, 873, 875, 873, 871,
+          868, 867, 874, 871, 870, 867, 864, 867, 864, 865, 861, 850, 840, 836,
+          835, 845, 834, 850, 854, 847, 836, 818, 828, 841, 839, 839, 841, 848,
+          860, 860, 865, 864, 869, 870, 869, 868, 870, 871, 888, 902, 904, 945,
+          980, 990, 990, 967, 954, 967, 965, 972, 961, 958, 937, 927, 912, 887,
+          864, 839, 817, 812, 796, 763, 772, 755, 734, 708, 666, 635, 583, 557,
+          556, 560, 561, 556, 560, 559, 560, 593, 627, 611, 645, 697, 700, 700,
+          732, 734, 699, 656, 637, 626, 578, 557, 551, 557, 554, 555, 552, 553,
+          553, 550, 560, 567, 565, 559, 550, 582, 570, 564, 589, 662, 696, 705,
+          729, 741, 734, 714, 698, 699, 708, 747, 800, 846, 891, 916
+        ]
+      },
+      "six": [50336, 12720, 301499, 54951, 148513, 201041]
     },
     {
       "id": "gila-hot-springs",
@@ -15272,6 +17746,56 @@
       "six": [204114, 43188, 199839, 8520, 225740, 46087]
     },
     {
+      "id": "frostburg",
+      "name": "Frostburg",
+      "region": "Maryland",
+      "lat": 39.6567,
+      "lon": -78.9272,
+      "sea": false,
+      "month": 6,
+      "ft": 2070,
+      "tile": 627,
+      "pub": {
+        "unit": "m",
+        "name": "Frostburg",
+        "src": "https://www.wikidata.org/wiki/Q374219"
+      },
+      "peak": {
+        "name": "Dans Mountain",
+        "ft": 2895,
+        "m": 882,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q5221003"
+      },
+      "land": {
+        "from": "north",
+        "to": "south",
+        "mi": 7,
+        "at": 0.774,
+        "h": [
+          772, 786, 791, 775, 772, 791, 802, 807, 810, 810, 814, 821, 825, 824,
+          821, 817, 812, 809, 809, 811, 813, 809, 804, 794, 782, 771, 768, 787,
+          804, 818, 812, 795, 779, 772, 775, 782, 771, 757, 762, 781, 793, 803,
+          795, 787, 780, 770, 762, 760, 761, 763, 763, 766, 771, 775, 782, 789,
+          794, 802, 815, 828, 837, 845, 850, 846, 834, 823, 820, 820, 820, 823,
+          833, 849, 873, 879, 870, 849, 841, 833, 833, 835, 837, 836, 838, 839,
+          821, 798, 789, 781, 773, 758, 755, 755, 736, 724, 721, 710, 700, 687,
+          680, 678, 671, 668, 666, 663, 663, 664, 666, 668, 666, 654, 636, 614,
+          624, 632, 635, 637, 633, 624, 625, 630, 627, 615, 607, 603, 594, 590,
+          584, 592, 595, 591, 584, 577, 572, 573, 575, 581, 586, 588, 584, 579,
+          582, 589, 591, 598, 603, 622, 637, 634, 633, 630, 621, 622, 616, 617,
+          617, 613, 608, 607, 606, 607, 610, 612, 617, 621, 623, 631, 644, 654,
+          655, 668, 682, 697, 685, 689, 688, 686, 687, 680, 693, 711, 708, 712,
+          714, 720, 731, 742, 752, 746, 728, 722, 721, 722, 729, 742, 753, 766,
+          780, 791, 778, 759, 748, 745, 749, 757, 767, 784, 806, 818, 835, 847,
+          855, 861, 868, 866, 821, 775, 755, 730, 708, 688, 677, 644, 613, 594,
+          570, 549, 533, 517, 496, 479, 462, 448, 433, 411, 399, 424, 408, 377,
+          364, 356, 344
+        ]
+      },
+      "six": [5227, 9135, 7562, 4756, 12727, 13858]
+    },
+    {
       "id": "bowie",
       "name": "Bowie",
       "region": "Maryland",
@@ -15407,6 +17931,101 @@
         ]
       },
       "six": [8010, 199840, 5212, 506118, 51702, 27459]
+    },
+    {
+      "id": "marina-del-rey",
+      "name": "Marina del Rey",
+      "region": "California",
+      "lat": 33.97944,
+      "lon": -118.45278,
+      "sea": false,
+      "month": 4,
+      "ft": 0,
+      "tile": 2,
+      "pub": {
+        "unit": "ft",
+        "name": "Marina del Rey",
+        "src": "https://en.wikipedia.org/wiki/Marina_del_Rey%2C_California"
+      },
+      "peak": {
+        "name": "Saddle Peak",
+        "ft": 2805,
+        "m": 855,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q7397711"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 16,
+        "at": -0.844,
+        "h": [
+          241, 247, 273, 224, 220, 200, 199, 222, 272, 422, 515, 507, 576, 663,
+          736, 752, 752, 792, 827, 808, 715, 660, 570, 517, 469, 432, 380, 323,
+          278, 281, 316, 393, 400, 382, 386, 319, 351, 403, 461, 479, 457, 459,
+          341, 289, 309, 292, 246, 247, 261, 262, 210, 177, 88, 119, 146, 71, 8,
+          6, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 3, 3, 2, 1, 0, 0, 0, 1, 1,
+          1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          1, 2, 4, 5, 4, 5, 5, 6, 3, 2, 2, 0, 1, 2, 5, 0, 3, 4, 3, 1, 1, 3, 4,
+          5, 5, 0, 3, 2, 3, 2, 3, 22, 43, 43, 44, 46, 46, 42, 39, 36, 41, 35,
+          34, 33, 33, 33, 32, 32, 31, 31, 30, 30, 30, 30, 29, 28, 27, 25, 26,
+          26, 25, 24, 23, 23, 23, 22, 22, 22, 22, 22, 21, 21, 21, 19, 17, 16,
+          19, 19, 18, 18, 17, 16, 16, 18, 18, 16, 15, 15, 16, 16, 16, 17, 17,
+          18, 19, 20, 20, 22, 25, 25, 28, 30, 30, 30, 29, 28, 26, 24, 24, 23,
+          23, 23, 22, 21, 28, 29, 30, 30, 30, 28, 30, 30, 30, 30, 30, 29, 29,
+          28, 28, 26, 27, 27, 24, 23, 18, 17, 17, 16
+        ]
+      },
+      "six": [4235, 4205, 4956, 4999, 4345, 41740]
+    },
+    {
+      "id": "beverly-hills",
+      "name": "Beverly Hills",
+      "region": "California",
+      "lat": 34.07306,
+      "lon": -118.39944,
+      "sea": false,
+      "month": 3,
+      "ft": 259,
+      "tile": 77,
+      "pub": {
+        "unit": "ft",
+        "name": "Beverly Hills",
+        "src": "https://en.wikipedia.org/wiki/Beverly_Hills%2C_California"
+      },
+      "peak": {
+        "name": "Saddle Peak",
+        "ft": 2805,
+        "m": 855,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q7397711"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 18,
+        "at": -0.822,
+        "h": [
+          348, 318, 342, 282, 173, 197, 234, 208, 205, 228, 224, 238, 272, 343,
+          406, 502, 611, 585, 678, 717, 801, 855, 812, 692, 648, 698, 668, 616,
+          539, 558, 664, 616, 699, 733, 700, 652, 703, 666, 605, 549, 486, 430,
+          418, 381, 351, 330, 253, 172, 137, 190, 304, 389, 440, 399, 269, 263,
+          227, 199, 208, 277, 329, 347, 390, 437, 455, 472, 357, 401, 439, 513,
+          475, 420, 425, 357, 276, 213, 204, 285, 187, 229, 240, 229, 181, 177,
+          220, 197, 188, 201, 200, 189, 180, 229, 182, 177, 153, 152, 169, 153,
+          164, 157, 160, 137, 126, 126, 138, 140, 135, 126, 118, 126, 128, 117,
+          109, 103, 99, 94, 91, 88, 86, 81, 77, 74, 69, 65, 61, 56, 52, 49, 48,
+          48, 50, 50, 51, 52, 54, 56, 59, 62, 64, 65, 67, 68, 69, 69, 71, 71,
+          71, 76, 74, 72, 75, 72, 71, 69, 70, 74, 74, 74, 78, 75, 78, 84, 83,
+          89, 87, 91, 94, 100, 100, 111, 122, 123, 137, 115, 136, 152, 148, 137,
+          180, 128, 164, 173, 141, 125, 130, 105, 96, 95, 97, 97, 100, 100, 102,
+          105, 109, 115, 117, 116, 123, 142, 147, 176, 142, 130, 142, 136, 133,
+          160, 145, 128, 116, 128, 127, 128, 130, 132, 134, 135, 132, 129, 128,
+          127, 126, 125, 123, 122, 122, 121, 119, 118, 115, 112, 110, 103, 97,
+          93, 88, 89, 89, 88, 87
+        ]
+      },
+      "six": [7266, 5212, 32055, 73044, 9100, 480298]
     },
     {
       "id": "huntington-park",
@@ -16496,6 +19115,53 @@
       "six": [121308, 36204, 145245, 6317, 46020, 68165]
     },
     {
+      "id": "las-lomas",
+      "name": "Las Lomas",
+      "region": "California",
+      "lat": 36.86528,
+      "lon": -121.73389,
+      "sea": false,
+      "month": 5,
+      "ft": 43,
+      "tile": 10,
+      "pub": {
+        "unit": "ft",
+        "name": "Las Lomas",
+        "src": "https://en.wikipedia.org/wiki/Las_Lomas%2C_California"
+      },
+      "peak": {
+        "name": "Fremont Peak",
+        "ft": 3173,
+        "m": 967,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q5501612"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 17,
+        "at": 0.867,
+        "h": [
+          31, 28, 27, 25, 28, 28, 29, 27, 31, 30, 30, 23, 26, 27, 26, 22, 22,
+          23, 23, 22, 3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
+          2, 8, 0, 7, 32, 38, 39, 38, 51, 52, 46, 53, 55, 60, 62, 67, 73, 78,
+          82, 77, 74, 61, 47, 33, 23, 6, 1, 6, 16, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6,
+          6, 6, 6, 6, 6, 6, 5, 5, 40, 48, 45, 44, 39, 23, 7, 37, 23, 19, 30, 10,
+          7, 8, 3, 14, 28, 26, 32, 33, 27, 43, 27, 31, 85, 69, 94, 114, 77, 78,
+          77, 45, 63, 83, 89, 92, 89, 92, 107, 112, 106, 77, 93, 140, 153, 135,
+          144, 133, 130, 144, 155, 145, 122, 137, 160, 141, 119, 110, 118, 128,
+          137, 154, 212, 255, 255, 208, 174, 241, 222, 219, 164, 182, 211, 212,
+          173, 117, 120, 128, 143, 130, 132, 112, 189, 172, 136, 188, 159, 202,
+          262, 281, 256, 235, 328, 301, 255, 352, 452, 390, 338, 355, 277, 350,
+          364, 341, 410, 484, 479, 497, 493, 516, 583, 669, 760, 777, 836, 955,
+          923, 847, 769, 784, 700, 702, 692, 675, 669, 663, 665, 670, 665, 645,
+          648, 653
+        ]
+      },
+      "six": [28398, 24259, 221649, 212610, 48403, 41860]
+    },
+    {
       "id": "malibu",
       "name": "Malibu",
       "region": "California",
@@ -16680,6 +19346,56 @@
         ]
       },
       "six": [145308, 47226, 2969, 145245, 48484, 480298]
+    },
+    {
+      "id": "santee",
+      "name": "Santee",
+      "region": "California",
+      "lat": 32.86972,
+      "lon": -116.97111,
+      "sea": false,
+      "month": 4,
+      "ft": 351,
+      "tile": 148,
+      "pub": {
+        "unit": "ft",
+        "name": "Santee",
+        "src": "https://en.wikipedia.org/wiki/Santee%2C_California"
+      },
+      "peak": {
+        "name": "Viejas Mountain",
+        "ft": 4189,
+        "m": 1277,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q7928264"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 17,
+        "at": 0.837,
+        "h": [
+          0, 0, 0, 0, 0, 1, 92, 91, 118, 124, 126, 114, 109, 95, 101, 105, 102,
+          101, 105, 106, 109, 115, 122, 121, 112, 115, 98, 111, 115, 119, 119,
+          119, 120, 122, 122, 123, 122, 120, 123, 123, 124, 118, 122, 105, 108,
+          123, 131, 134, 135, 136, 137, 138, 140, 142, 143, 144, 145, 147, 148,
+          149, 151, 154, 155, 156, 155, 158, 157, 153, 155, 157, 166, 172, 186,
+          200, 200, 246, 224, 234, 271, 227, 236, 274, 254, 221, 218, 247, 191,
+          240, 261, 250, 253, 249, 201, 209, 158, 213, 218, 239, 236, 205, 206,
+          171, 214, 172, 153, 133, 125, 139, 165, 170, 212, 245, 275, 215, 236,
+          205, 183, 154, 143, 142, 148, 196, 202, 234, 212, 177, 198, 215, 197,
+          178, 127, 123, 119, 119, 130, 121, 125, 138, 186, 121, 123, 123, 126,
+          142, 197, 197, 182, 208, 149, 132, 133, 134, 146, 217, 219, 251, 237,
+          248, 282, 243, 240, 249, 292, 294, 282, 298, 306, 342, 310, 309, 306,
+          326, 340, 366, 385, 388, 361, 362, 404, 390, 396, 393, 393, 408, 440,
+          453, 464, 452, 454, 345, 281, 235, 322, 309, 343, 464, 533, 501, 483,
+          549, 500, 470, 500, 515, 540, 545, 562, 640, 717, 736, 720, 762, 776,
+          799, 854, 922, 962, 1025, 1111, 1169, 1243, 1237, 1167, 1092, 1017,
+          952, 877, 823, 789, 770, 759, 752, 748, 746, 747, 756, 777, 818, 850,
+          875, 878
+        ]
+      },
+      "six": [16779, 199840, 9319, 6317, 154213, 120113]
     },
     {
       "id": "atarfe",
@@ -16887,6 +19603,60 @@
         ]
       },
       "six": [14816, 10274, 11931, 199914, 6369, 46018]
+    },
+    {
+      "id": "laporte",
+      "name": "Laporte",
+      "region": "Colorado",
+      "lat": 40.6339,
+      "lon": -105.149,
+      "sea": false,
+      "month": 5,
+      "ft": 5020,
+      "tile": 1569,
+      "pub": {
+        "unit": "m",
+        "name": "Laporte",
+        "src": "https://www.wikidata.org/wiki/Q1686401"
+      },
+      "peak": {
+        "name": "Greyrock Mountain",
+        "ft": 7616,
+        "m": 2321,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q14684547"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 11,
+        "at": -0.857,
+        "h": [
+          1919, 1933, 1922, 1910, 1944, 1978, 2007, 2075, 2124, 2171, 2149,
+          2153, 2148, 2089, 2077, 2103, 2162, 2290, 2198, 2110, 2106, 2127,
+          2093, 2121, 2104, 2033, 1955, 1953, 1998, 2039, 1978, 1954, 1882,
+          1821, 1799, 1882, 1801, 1758, 1788, 1816, 1821, 1853, 1801, 1724,
+          1659, 1672, 1746, 1844, 1901, 1921, 1838, 1787, 1747, 1737, 1683,
+          1618, 1617, 1618, 1622, 1713, 1815, 1855, 1769, 1728, 1725, 1695,
+          1685, 1712, 1704, 1689, 1657, 1650, 1638, 1628, 1621, 1614, 1609,
+          1606, 1602, 1600, 1598, 1594, 1587, 1586, 1586, 1585, 1584, 1580,
+          1580, 1580, 1579, 1578, 1577, 1577, 1575, 1574, 1573, 1572, 1573,
+          1571, 1569, 1569, 1568, 1565, 1610, 1628, 1636, 1639, 1622, 1597,
+          1577, 1568, 1562, 1556, 1555, 1555, 1554, 1557, 1557, 1562, 1569,
+          1553, 1550, 1547, 1545, 1546, 1545, 1544, 1544, 1543, 1542, 1540,
+          1539, 1539, 1536, 1537, 1536, 1535, 1534, 1532, 1533, 1531, 1529,
+          1529, 1531, 1531, 1528, 1528, 1527, 1527, 1525, 1522, 1522, 1522,
+          1522, 1521, 1522, 1521, 1521, 1520, 1519, 1518, 1518, 1518, 1517,
+          1516, 1516, 1516, 1514, 1514, 1513, 1517, 1516, 1515, 1515, 1515,
+          1507, 1508, 1508, 1506, 1506, 1506, 1505, 1504, 1503, 1504, 1506,
+          1503, 1501, 1501, 1502, 1501, 1501, 1503, 1506, 1504, 1496, 1498,
+          1496, 1497, 1497, 1495, 1496, 1495, 1495, 1493, 1491, 1492, 1491,
+          1491, 1489, 1488, 1488, 1488, 1487, 1486, 1485, 1484, 1488, 1484,
+          1484, 1484, 1484, 1487, 1483, 1491, 1492, 1492, 1494, 1492, 1489,
+          1488, 1488, 1488, 1489, 1488, 1487, 1486, 1486, 1485, 1485
+        ]
+      },
+      "six": [145254, 16079, 9357, 145308, 29044, 1188207]
     },
     {
       "id": "dakota-ridge",
@@ -17211,6 +19981,60 @@
         ]
       },
       "six": [28398, 6433, 143853, 10325, 558434, 179994]
+    },
+    {
+      "id": "williams",
+      "name": "Williams",
+      "region": "Arizona",
+      "lat": 35.24944,
+      "lon": -112.19,
+      "sea": false,
+      "month": 6,
+      "ft": 6770,
+      "tile": 2064,
+      "pub": {
+        "unit": "m",
+        "name": "Williams",
+        "src": "https://www.wikidata.org/wiki/Q79864"
+      },
+      "peak": {
+        "name": "Bill Williams Mountain",
+        "ft": 9259,
+        "m": 2822,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q24192701"
+      },
+      "land": {
+        "from": "south",
+        "to": "north",
+        "mi": 5,
+        "at": -0.703,
+        "h": [
+          2256, 2265, 2275, 2283, 2281, 2281, 2287, 2298, 2314, 2325, 2334,
+          2358, 2377, 2387, 2394, 2402, 2416, 2432, 2457, 2486, 2512, 2534,
+          2527, 2537, 2556, 2581, 2603, 2599, 2582, 2576, 2609, 2640, 2676,
+          2714, 2754, 2804, 2820, 2799, 2781, 2761, 2737, 2715, 2696, 2678,
+          2661, 2647, 2638, 2615, 2586, 2555, 2520, 2496, 2469, 2446, 2426,
+          2404, 2386, 2367, 2348, 2331, 2319, 2304, 2300, 2301, 2310, 2304,
+          2285, 2292, 2297, 2292, 2280, 2266, 2247, 2234, 2235, 2234, 2229,
+          2234, 2238, 2236, 2232, 2229, 2227, 2222, 2218, 2214, 2210, 2208,
+          2206, 2205, 2205, 2205, 2204, 2199, 2175, 2147, 2133, 2129, 2127,
+          2125, 2125, 2124, 2124, 2122, 2118, 2110, 2107, 2103, 2099, 2087,
+          2081, 2078, 2076, 2073, 2069, 2069, 2068, 2068, 2067, 2065, 2064,
+          2064, 2063, 2062, 2061, 2060, 2060, 2059, 2058, 2058, 2057, 2056,
+          2056, 2055, 2055, 2055, 2055, 2055, 2055, 2055, 2055, 2055, 2055,
+          2055, 2054, 2054, 2053, 2053, 2052, 2051, 2050, 2050, 2050, 2049,
+          2047, 2043, 2046, 2049, 2050, 2051, 2054, 2056, 2052, 2050, 2048,
+          2045, 2044, 2036, 2048, 2054, 2056, 2056, 2057, 2058, 2058, 2058,
+          2058, 2059, 2059, 2058, 2058, 2057, 2056, 2053, 2048, 2041, 2046,
+          2049, 2050, 2049, 2046, 2046, 2047, 2047, 2044, 2039, 2033, 2032,
+          2035, 2042, 2048, 2050, 2048, 2047, 2048, 2049, 2050, 2049, 2050,
+          2051, 2051, 2050, 2048, 2046, 2044, 2038, 2037, 2037, 2037, 2035,
+          2036, 2037, 2035, 2034, 2034, 2032, 2030, 2027, 2020, 2021, 2021,
+          2019, 2032, 2048, 2067, 2089, 2118, 2144, 2155, 2144, 2138
+        ]
+      },
+      "six": [204114, 42220, 43130, 180008, 233680, 46180]
     },
     {
       "id": "pajaro-dunes",
@@ -17816,6 +20640,55 @@
       "six": [42220, 326155, 1456567, 68263, 81526, 62587]
     },
     {
+      "id": "montara",
+      "name": "Montara",
+      "region": "California",
+      "lat": 37.53944,
+      "lon": -122.50639,
+      "sea": true,
+      "month": 1,
+      "ft": 98,
+      "tile": 55,
+      "pub": {
+        "unit": "ft",
+        "name": "Montara",
+        "src": "https://www.wikidata.org/wiki/Q2682480"
+      },
+      "peak": {
+        "name": "Montara Mountain",
+        "ft": 1901,
+        "m": 579,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q6904452"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 6,
+        "at": 0.736,
+        "h": [
+          -47, -47, -47, -47, -47, -47, -47, -47, -47, -47, -47, -47, -47, -47,
+          -47, -47, -46, -46, -46, -46, -45, -46, -46, -46, -45, -45, -45, -44,
+          -44, -44, -43, -43, -43, -43, -43, -43, -42, -42, -42, -42, -41, -41,
+          -41, -41, -40, -40, -40, -40, -39, -39, -39, -39, -38, -38, -38, -38,
+          -38, -37, -37, -37, -37, -37, -36, -36, -36, -36, -36, -35, -35, -35,
+          -35, -36, -36, -35, -35, -34, -33, -32, -30, -31, -30, -29, -28, -30,
+          -29, -29, -28, -28, -27, -25, -17, -21, -24, -25, -24, -24, -23, -23,
+          -22, -21, -19, -18, -16, -14, -10, -9, -5, -1, 7, 31, 39, 56, 62, 67,
+          69, 72, 71, 71, 66, 59, 55, 49, 50, 51, 51, 55, 64, 72, 79, 89, 95,
+          98, 110, 113, 126, 131, 151, 166, 151, 167, 140, 104, 87, 83, 89, 109,
+          138, 173, 200, 205, 182, 150, 126, 150, 106, 86, 76, 77, 78, 97, 130,
+          107, 92, 116, 121, 144, 151, 159, 162, 172, 145, 185, 226, 226, 242,
+          268, 295, 328, 362, 391, 392, 377, 364, 340, 321, 286, 296, 332, 320,
+          289, 290, 316, 348, 369, 378, 401, 414, 441, 451, 427, 446, 444, 447,
+          470, 482, 517, 541, 571, 587, 577, 554, 547, 517, 495, 463, 460, 418,
+          370, 342, 341, 309, 296, 337, 382, 416, 454, 476, 454, 420, 394, 367,
+          335, 323, 307, 268, 234, 233, 206, 171, 151, 145
+        ]
+      },
+      "six": [8234, 10094, 9156, 9100, 27459, 150566]
+    },
+    {
       "id": "william-rust-summit",
       "name": "William Rust Summit",
       "region": "California",
@@ -18001,6 +20874,57 @@
         ]
       },
       "six": [42220, 36204, 49972, 32055, 11935, 14850]
+    },
+    {
+      "id": "baldwin-park",
+      "name": "Baldwin Park",
+      "region": "California",
+      "lat": 34.08278,
+      "lon": -117.97111,
+      "sea": false,
+      "month": 4,
+      "ft": 374,
+      "tile": 108,
+      "pub": {
+        "unit": "ft",
+        "name": "Baldwin Park",
+        "src": "https://en.wikipedia.org/wiki/Baldwin_Park%2C_California"
+      },
+      "peak": {
+        "name": "San Gabriel Peak",
+        "ft": 6164,
+        "m": 1879,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q7414208"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 16,
+        "at": -0.828,
+        "h": [
+          1566, 1415, 1437, 1377, 1310, 1280, 1264, 1276, 1376, 1338, 1258,
+          1348, 1422, 1531, 1593, 1611, 1634, 1628, 1578, 1744, 1817, 1833,
+          1593, 1472, 1416, 1453, 1315, 1268, 1377, 1401, 1339, 1292, 1258,
+          1170, 1016, 1096, 1232, 1208, 1147, 1066, 1137, 1232, 1158, 1163,
+          1231, 1273, 1313, 1177, 1101, 1078, 1105, 1162, 1100, 1108, 998, 941,
+          1021, 911, 788, 737, 653, 549, 459, 332, 314, 312, 271, 244, 228, 222,
+          214, 202, 191, 185, 179, 173, 171, 166, 161, 158, 155, 152, 150, 147,
+          145, 142, 139, 137, 135, 131, 129, 126, 124, 122, 120, 118, 117, 116,
+          113, 112, 111, 99, 115, 111, 112, 115, 114, 91, 91, 112, 111, 111,
+          111, 110, 109, 109, 110, 109, 108, 108, 108, 108, 108, 108, 108, 107,
+          107, 106, 105, 107, 107, 104, 107, 107, 108, 108, 108, 107, 108, 107,
+          107, 108, 107, 108, 108, 108, 107, 107, 108, 108, 108, 108, 110, 112,
+          116, 125, 136, 156, 158, 148, 139, 131, 126, 125, 124, 122, 121, 120,
+          117, 124, 133, 134, 132, 131, 133, 135, 137, 139, 141, 144, 148, 152,
+          154, 158, 163, 168, 179, 183, 201, 222, 249, 260, 293, 278, 280, 335,
+          317, 259, 280, 265, 307, 252, 166, 201, 240, 308, 267, 242, 199, 221,
+          167, 193, 235, 228, 206, 180, 168, 162, 161, 150, 145, 160, 160, 129,
+          130, 129, 147, 153, 152, 135, 128, 128, 128, 124, 119, 115, 112, 112,
+          113, 111, 107
+        ]
+      },
+      "six": [145308, 64970, 199840, 14886, 322417, 8021]
     },
     {
       "id": "west-covina",
@@ -18397,6 +21321,52 @@
       "six": [49348, 6317, 48662, 5206, 8021, 4345]
     },
     {
+      "id": "seal-beach",
+      "name": "Seal Beach",
+      "region": "California",
+      "lat": 33.75917,
+      "lon": -118.0825,
+      "sea": false,
+      "month": 12,
+      "ft": 13,
+      "tile": 3,
+      "pub": {
+        "unit": "ft",
+        "name": "Seal Beach",
+        "src": "https://en.wikipedia.org/wiki/Seal_Beach%2C_California"
+      },
+      "peak": {
+        "name": "Signal Peak",
+        "ft": 1168,
+        "m": 356,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q7512690"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 22,
+        "at": 0.855,
+        "h": [
+          34, 32, 32, 31, 31, 31, 32, 31, 30, 29, 28, 30, 30, 27, 26, 26, 35,
+          24, 23, 21, 19, 18, 18, 17, 17, 16, 13, 17, 17, 16, 16, 16, 15, 15,
+          15, 14, 14, 13, 12, 11, 10, 10, 7, 10, 12, 10, 7, 9, 2, 8, 8, 8, 11,
+          12, 10, 9, 8, 6, 6, 7, 7, 8, 9, 9, 9, 10, 10, 10, 10, 10, 12, 10, 10,
+          11, 9, 13, 19, 29, 26, 27, 28, 28, 29, 23, 28, 28, 30, 32, 35, 37, 40,
+          41, 34, 26, 20, 18, 17, 13, 9, 7, 4, 6, 12, 16, 14, 16, 20, 25, 25,
+          18, 8, 5, 3, 4, 4, 2, 3, 2, 2, 3, 3, 3, 3, 4, 2, 3, 2, 3, 3, 3, 3, 3,
+          3, 4, 4, 5, 5, 4, 4, 4, 4, 5, 5, 3, 2, 4, 4, 1, 2, 5, 3, 7, 11, 11, 7,
+          9, 10, 10, 13, 15, 6, 6, 5, 5, 4, 5, 6, 4, 5, 5, 5, 5, 6, 4, 5, 16,
+          19, 20, 20, 19, 21, 21, 22, 21, 22, 23, 24, 24, 17, 25, 22, 18, 19, 2,
+          2, 1, 6, 29, 31, 32, 58, 61, 56, 55, 45, 29, 55, 59, 65, 71, 63, 112,
+          135, 147, 150, 173, 179, 175, 211, 231, 203, 245, 306, 353, 328, 310,
+          274, 223, 235, 233, 220, 256, 183, 258, 253, 238, 236, 278, 259, 216,
+          145
+        ]
+      },
+      "six": [4235, 9176, 5212, 145245, 4756, 4956]
+    },
+    {
       "id": "westminster-california",
       "name": "Westminster",
       "region": "California",
@@ -18441,6 +21411,54 @@
         ]
       },
       "six": [56832, 9319, 36204, 13858, 144530, 4457]
+    },
+    {
+      "id": "fullerton",
+      "name": "Fullerton",
+      "region": "California",
+      "lat": 33.88,
+      "lon": -117.92861,
+      "sea": false,
+      "month": 9,
+      "ft": 164,
+      "tile": 79,
+      "pub": {
+        "unit": "ft",
+        "name": "Fullerton",
+        "src": "https://en.wikipedia.org/wiki/Fullerton%2C_California"
+      },
+      "peak": {
+        "name": "Modjeska Peak",
+        "ft": 5499,
+        "m": 1676,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q6889476"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 29,
+        "at": 0.85,
+        "h": [
+          46, 43, 43, 43, 44, 47, 52, 55, 58, 54, 43, 49, 43, 54, 57, 58, 61,
+          62, 62, 62, 62, 55, 56, 57, 57, 58, 58, 59, 57, 63, 64, 64, 65, 65,
+          65, 64, 64, 64, 63, 62, 62, 61, 60, 59, 58, 57, 55, 54, 52, 51, 49,
+          47, 45, 44, 43, 42, 42, 41, 40, 39, 39, 39, 40, 40, 41, 42, 41, 41,
+          42, 41, 41, 43, 43, 43, 42, 42, 39, 42, 40, 40, 39, 41, 43, 44, 45,
+          47, 48, 48, 50, 49, 50, 47, 41, 46, 45, 51, 43, 57, 54, 56, 54, 67,
+          74, 79, 74, 54, 71, 129, 113, 105, 105, 88, 86, 86, 69, 65, 73, 72,
+          67, 70, 78, 57, 56, 54, 52, 53, 54, 55, 57, 59, 59, 59, 62, 62, 63,
+          63, 65, 65, 67, 69, 70, 68, 71, 72, 81, 113, 143, 150, 180, 194, 186,
+          230, 214, 157, 149, 163, 174, 152, 139, 135, 149, 173, 164, 155, 155,
+          159, 178, 203, 268, 286, 261, 219, 232, 221, 242, 274, 256, 222, 307,
+          378, 429, 349, 348, 332, 368, 301, 352, 287, 344, 388, 355, 439, 372,
+          380, 494, 589, 628, 452, 425, 422, 549, 602, 515, 572, 500, 479, 537,
+          603, 713, 872, 938, 775, 906, 1063, 1026, 1140, 1113, 1089, 1158,
+          1128, 1220, 1425, 1643, 1524, 1526, 1630, 1635, 1518, 1346, 1237,
+          1136, 1119, 1152, 981, 1155, 1235, 1126, 1006, 1037, 1245, 1053
+        ]
+      },
+      "six": [18209, 12937, 428606, 73044, 50340, 39782]
     },
     {
       "id": "upland",
@@ -18904,6 +21922,51 @@
       "six": [5196, 130222, 6317, 53809, 3454, 8021]
     },
     {
+      "id": "morro-bay",
+      "name": "Morro Bay",
+      "region": "California",
+      "lat": 35.37917,
+      "lon": -120.85333,
+      "sea": false,
+      "month": 9,
+      "ft": 62,
+      "tile": 8,
+      "pub": {
+        "unit": "ft",
+        "name": "Morro Bay",
+        "src": "https://www.wikidata.org/wiki/Q605491"
+      },
+      "peak": {
+        "name": "Hollister Peak",
+        "ft": 1411,
+        "m": 430,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q8520144"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 6,
+        "at": 0.743,
+        "h": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6,
+          8, 9, 10, 10, 9, 8, 9, 12, 42, 62, 70, 77, 72, 59, 57, 56, 45, 43, 49,
+          67, 89, 79, 70, 71, 73, 62, 56, 68, 89, 107, 122, 103, 78, 63, 69, 84,
+          89, 73, 52, 37, 27, 22, 20, 19, 16, 13, 13, 14, 12, 11, 9, 8, 7, 8, 7,
+          7, 7, 7, 8, 8, 8, 10, 28, 55, 53, 42, 40, 34, 21, 27, 21, 13, 13, 20,
+          22, 23, 23, 24, 53, 71, 77, 63, 52, 71, 71, 109, 122, 119, 129, 122,
+          161, 197, 228, 281, 367, 400, 374, 339, 279, 226, 207, 195, 175, 160,
+          137, 124, 106, 100, 95, 88, 76, 68, 52, 48, 48, 49, 50, 53, 66, 61,
+          64, 70, 86, 86, 73, 59
+        ]
+      },
+      "six": [9176, 4956, 3906, 4345, 41740, 129995]
+    },
+    {
       "id": "sierra-madre",
       "name": "Sierra Madre",
       "region": "California",
@@ -18952,6 +22015,55 @@
         ]
       },
       "six": [3108, 49348, 199840, 36204, 73044, 46020]
+    },
+    {
+      "id": "brea",
+      "name": "Brea",
+      "region": "California",
+      "lat": 33.92333,
+      "lon": -117.88889,
+      "sea": false,
+      "month": 7,
+      "ft": 361,
+      "tile": 116,
+      "pub": {
+        "unit": "ft",
+        "name": "Brea",
+        "src": "https://en.wikipedia.org/wiki/Brea%2C_California"
+      },
+      "peak": {
+        "name": "Mount Lowe",
+        "ft": 5606,
+        "m": 1709,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q6921904"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 29,
+        "at": -0.851,
+        "h": [
+          1305, 1462, 1307, 1275, 1228, 1196, 1229, 1109, 1175, 1296, 1414,
+          1528, 1706, 1584, 1468, 1434, 1375, 1533, 1700, 1634, 1470, 1238,
+          1164, 1184, 1114, 1108, 898, 817, 1030, 944, 1094, 960, 646, 664, 716,
+          541, 526, 378, 341, 309, 285, 262, 241, 220, 201, 184, 170, 153, 145,
+          141, 137, 136, 130, 126, 123, 119, 115, 112, 107, 104, 99, 99, 102,
+          102, 101, 102, 101, 98, 94, 97, 96, 95, 96, 96, 92, 95, 95, 95, 95,
+          94, 94, 94, 94, 95, 95, 96, 96, 98, 99, 100, 102, 102, 109, 115, 120,
+          126, 131, 138, 145, 170, 190, 176, 212, 268, 297, 242, 215, 269, 295,
+          329, 311, 273, 216, 187, 174, 177, 136, 116, 125, 120, 116, 114, 107,
+          106, 98, 104, 100, 109, 97, 95, 93, 92, 91, 91, 86, 83, 81, 81, 74,
+          63, 62, 72, 72, 73, 80, 72, 79, 103, 145, 128, 166, 147, 120, 103,
+          106, 105, 105, 106, 83, 83, 100, 100, 97, 99, 105, 127, 204, 137, 133,
+          126, 171, 180, 170, 141, 111, 116, 91, 80, 83, 87, 82, 87, 83, 102,
+          83, 86, 86, 88, 93, 96, 91, 90, 95, 98, 105, 108, 103, 116, 119, 122,
+          126, 128, 124, 123, 127, 131, 132, 132, 127, 131, 122, 129, 134, 137,
+          142, 146, 149, 139, 140, 152, 150, 147, 166, 159, 148, 151, 152, 167,
+          157, 125, 170, 152, 166, 191, 184, 149, 115, 147, 173, 183, 162
+        ]
+      },
+      "six": [57665, 36204, 1579017, 46020, 13893, 4940]
     },
     {
       "id": "placentia",
@@ -19478,6 +22590,50 @@
       "six": [29044, 1409, 36204, 3454, 480298, 144455]
     },
     {
+      "id": "redlands",
+      "name": "Redlands",
+      "region": "California",
+      "lat": 34.05472,
+      "lon": -117.1825,
+      "sea": false,
+      "month": 4,
+      "ft": 1358,
+      "tile": 415,
+      "pub": {
+        "unit": "ft",
+        "name": "Redlands",
+        "src": "https://en.wikipedia.org/wiki/Redlands%2C_California"
+      },
+      "peak": null,
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 10,
+        "at": -0.851,
+        "h": [
+          461, 462, 468, 469, 475, 478, 483, 488, 497, 505, 521, 550, 581, 631,
+          678, 726, 812, 902, 912, 866, 832, 771, 708, 640, 600, 582, 569, 565,
+          561, 560, 549, 547, 551, 540, 548, 539, 550, 552, 558, 567, 577, 592,
+          641, 696, 691, 735, 805, 857, 897, 894, 904, 905, 866, 814, 758, 677,
+          658, 620, 595, 561, 549, 520, 515, 517, 524, 538, 535, 535, 543, 553,
+          560, 578, 580, 596, 613, 648, 595, 598, 584, 530, 531, 518, 485, 474,
+          470, 464, 458, 455, 467, 479, 487, 472, 417, 401, 399, 396, 415, 445,
+          434, 437, 432, 428, 421, 421, 416, 420, 418, 417, 416, 416, 415, 414,
+          413, 413, 413, 413, 414, 415, 415, 415, 415, 416, 417, 419, 421, 422,
+          424, 429, 428, 430, 431, 432, 433, 434, 436, 438, 440, 441, 443, 444,
+          445, 446, 447, 448, 449, 449, 450, 450, 450, 451, 452, 452, 453, 453,
+          454, 451, 451, 455, 458, 459, 463, 464, 467, 469, 470, 472, 475, 477,
+          482, 484, 488, 489, 494, 496, 499, 502, 505, 507, 511, 519, 577, 598,
+          620, 650, 682, 701, 740, 821, 846, 829, 792, 812, 837, 874, 906, 971,
+          1009, 1052, 997, 985, 1001, 955, 922, 873, 899, 932, 998, 995, 1019,
+          986, 960, 1002, 984, 988, 896, 920, 1015, 996, 1043, 1034, 1034, 1131,
+          1194, 1293, 1201, 1167, 1177, 1138, 1193, 1203, 1142, 1049, 1042,
+          1010, 1004, 1103, 1182, 1245, 1213, 1144, 1123
+        ]
+      },
+      "six": [18209, 43115, 68993, 12727, 73044, 14850]
+    },
+    {
       "id": "loveland-pass",
       "name": "Loveland Pass",
       "region": "Colorado",
@@ -19773,6 +22929,56 @@
       "six": [3108, 36204, 506118, 48484, 5206, 244625]
     },
     {
+      "id": "burbank",
+      "name": "Burbank",
+      "region": "California",
+      "lat": 34.18028,
+      "lon": -118.32833,
+      "sea": false,
+      "month": 4,
+      "ft": 607,
+      "tile": 179,
+      "pub": {
+        "unit": "ft",
+        "name": "Burbank",
+        "src": "https://www.wikidata.org/wiki/Q39561"
+      },
+      "peak": {
+        "name": "Strawberry Peak",
+        "ft": 6167,
+        "m": 1880,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q7622468"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 16,
+        "at": 0.867,
+        "h": [
+          324, 414, 363, 249, 163, 189, 254, 302, 361, 346, 369, 428, 455, 443,
+          356, 428, 490, 483, 464, 474, 429, 324, 257, 197, 293, 265, 300, 348,
+          390, 304, 388, 339, 278, 307, 363, 431, 427, 395, 419, 372, 443, 334,
+          341, 397, 274, 265, 339, 377, 335, 269, 333, 378, 393, 412, 343, 258,
+          257, 291, 336, 348, 367, 324, 349, 383, 307, 268, 343, 333, 301, 314,
+          360, 377, 306, 340, 283, 232, 299, 247, 221, 248, 233, 205, 191, 179,
+          177, 186, 184, 179, 183, 187, 187, 188, 187, 188, 190, 188, 185, 185,
+          185, 185, 185, 185, 185, 183, 182, 181, 181, 181, 180, 181, 181, 181,
+          181, 180, 181, 180, 181, 180, 180, 179, 179, 180, 181, 180, 178, 184,
+          188, 196, 206, 216, 227, 237, 244, 252, 260, 310, 310, 358, 415, 436,
+          451, 428, 475, 634, 690, 733, 795, 814, 871, 797, 735, 644, 543, 557,
+          529, 586, 540, 494, 446, 406, 420, 434, 447, 460, 476, 491, 510, 527,
+          546, 563, 579, 590, 592, 619, 679, 724, 810, 829, 839, 954, 912, 918,
+          979, 1037, 1110, 998, 945, 870, 799, 698, 621, 780, 750, 686, 760,
+          788, 769, 784, 723, 793, 871, 972, 945, 1033, 1140, 1220, 1166, 1103,
+          1115, 1043, 1093, 1176, 1183, 1189, 1146, 1221, 1277, 1302, 1268,
+          1329, 1334, 1427, 1566, 1765, 1873, 1783, 1643, 1536, 1446, 1410,
+          1407, 1321, 1244, 1184, 1167, 1155, 1085, 1151, 1180, 1180, 1217
+        ]
+      },
+      "six": [7266, 244216, 32055, 53809, 46020, 120113]
+    },
+    {
       "id": "san-dimas",
       "name": "San Dimas",
       "region": "California",
@@ -19974,6 +23180,152 @@
       "six": [145308, 36204, 32055, 7089, 5020, 8021]
     },
     {
+      "id": "waldon",
+      "name": "Waldon",
+      "region": "California",
+      "lat": 37.92639,
+      "lon": -122.05556,
+      "sea": false,
+      "month": 4,
+      "ft": 92,
+      "tile": 28,
+      "pub": {
+        "unit": "ft",
+        "name": "Waldon",
+        "src": "https://www.wikidata.org/wiki/Q2199259"
+      },
+      "peak": {
+        "name": "Mount Diablo",
+        "ft": 3810,
+        "m": 1160,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q13359059"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 10,
+        "at": 0.83,
+        "h": [
+          88, 91, 91, 96, 104, 104, 115, 139, 123, 167, 130, 165, 146, 140, 169,
+          212, 224, 199, 206, 158, 133, 135, 169, 208, 215, 229, 241, 241, 196,
+          250, 245, 300, 257, 244, 236, 246, 245, 257, 230, 236, 296, 339, 332,
+          301, 276, 255, 223, 182, 170, 188, 211, 225, 269, 289, 318, 304, 300,
+          288, 246, 246, 187, 201, 187, 273, 324, 279, 208, 176, 179, 154, 170,
+          200, 246, 247, 234, 196, 192, 182, 144, 150, 118, 110, 128, 136, 96,
+          88, 86, 85, 94, 100, 105, 108, 127, 135, 130, 104, 82, 84, 64, 45, 38,
+          36, 33, 30, 27, 26, 26, 26, 26, 26, 24, 25, 25, 25, 27, 27, 27, 26,
+          27, 27, 28, 28, 29, 29, 30, 28, 31, 32, 31, 32, 33, 34, 35, 37, 38,
+          39, 41, 42, 43, 44, 45, 45, 46, 48, 49, 50, 51, 53, 54, 56, 56, 57,
+          58, 60, 61, 61, 63, 64, 67, 72, 76, 79, 81, 87, 94, 100, 120, 131,
+          131, 125, 129, 176, 212, 225, 240, 221, 242, 251, 267, 286, 299, 281,
+          255, 280, 306, 363, 378, 410, 438, 506, 574, 630, 590, 549, 523, 578,
+          585, 567, 545, 574, 580, 559, 561, 581, 623, 653, 665, 719, 715, 674,
+          753, 811, 887, 903, 914, 994, 1050, 1039, 1079, 1150, 1154, 1104,
+          1045, 1036, 979, 903, 836, 789, 730, 668, 630, 609, 579, 563, 515,
+          487, 455, 425, 386, 362, 353
+        ]
+      },
+      "six": [7266, 36204, 32055, 48484, 9100, 7120]
+    },
+    {
+      "id": "alum-rock",
+      "name": "Alum Rock",
+      "region": "California",
+      "lat": 37.3675,
+      "lon": -121.82528,
+      "sea": false,
+      "month": 3,
+      "ft": 151,
+      "tile": 47,
+      "pub": {
+        "unit": "ft",
+        "name": "Alum Rock",
+        "src": "https://www.wikidata.org/wiki/Q3461009"
+      },
+      "peak": {
+        "name": "Mount Hamilton",
+        "ft": 4350,
+        "m": 1327,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q1950508"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 12,
+        "at": 0.848,
+        "h": [
+          14, 15, 14, 13, 12, 12, 12, 11, 11, 10, 10, 10, 10, 10, 10, 9, 10, 9,
+          9, 9, 9, 9, 8, 8, 9, 9, 8, 8, 7, 7, 5, 9, 9, 7, 9, 7, 8, 8, 7, 8, 6,
+          8, 8, 8, 8, 8, 8, 8, 7, 8, 8, 8, 8, 8, 8, 8, 7, 8, 5, 9, 8, 8, 9, 9,
+          9, 10, 10, 11, 11, 11, 11, 12, 13, 13, 14, 15, 16, 17, 17, 18, 20, 17,
+          17, 16, 17, 21, 22, 22, 23, 23, 24, 25, 27, 28, 30, 31, 32, 32, 34,
+          36, 36, 35, 36, 37, 38, 38, 39, 39, 40, 41, 43, 44, 46, 48, 49, 50,
+          50, 49, 48, 48, 47, 47, 48, 48, 48, 47, 50, 56, 84, 93, 97, 92, 88,
+          89, 92, 103, 107, 106, 118, 132, 159, 136, 149, 171, 204, 221, 236,
+          241, 277, 302, 332, 312, 372, 412, 405, 417, 431, 473, 528, 549, 558,
+          572, 582, 591, 595, 540, 559, 529, 505, 474, 512, 528, 537, 553, 547,
+          526, 506, 479, 477, 522, 540, 554, 542, 532, 556, 545, 510, 582, 637,
+          657, 685, 682, 700, 726, 752, 783, 813, 825, 866, 814, 689, 654, 763,
+          769, 772, 786, 802, 825, 845, 779, 810, 837, 898, 925, 974, 1048,
+          1040, 1099, 1122, 1159, 1162, 1229, 1286, 1243, 1191, 1183, 1185,
+          1175, 1076, 1031, 1014, 933, 892, 917, 979, 999, 1056, 1022, 968,
+          1000, 1042
+        ]
+      },
+      "six": [7266, 17013, 36204, 6317, 7089, 120113]
+    },
+    {
+      "id": "carpinteria",
+      "name": "Carpinteria",
+      "region": "California",
+      "lat": 34.39917,
+      "lon": -119.51639,
+      "sea": false,
+      "month": 6,
+      "ft": 33,
+      "tile": 12,
+      "pub": {
+        "unit": "ft",
+        "name": "Carpinteria",
+        "src": "https://www.wikidata.org/wiki/Q588482"
+      },
+      "peak": {
+        "name": "La Cumbre Peak",
+        "ft": 3997,
+        "m": 1218,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q6462147"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 16,
+        "at": -0.816,
+        "h": [
+          663, 640, 758, 818, 882, 944, 982, 1026, 1027, 1024, 1044, 1046, 1014,
+          1067, 1102, 1172, 1136, 1131, 1118, 1094, 1129, 1144, 1199, 1166,
+          1080, 1046, 961, 941, 882, 992, 948, 1041, 1094, 1028, 944, 846, 883,
+          850, 793, 822, 859, 926, 848, 742, 746, 751, 601, 597, 587, 481, 464,
+          520, 542, 445, 395, 431, 490, 518, 420, 350, 351, 404, 350, 379, 405,
+          296, 231, 195, 206, 225, 156, 146, 154, 163, 146, 132, 114, 99, 98,
+          102, 99, 101, 99, 125, 171, 182, 123, 104, 113, 105, 77, 83, 86, 97,
+          71, 87, 43, 27, 24, 23, 23, 23, 19, 17, 17, 17, 17, 17, 17, 16, 16,
+          15, 14, 14, 12, 11, 10, 10, 10, 10, 12, 13, 14, 14, 15, 19, 24, 28,
+          29, 37, 42, 42, 45, 48, 51, 56, 67, 80, 64, 22, 18, 61, 77, 14, 0, 55,
+          0, 27, 4, 0, 0, 3, 13, 17, 22, 59, 95, 125, 152, 153, 153, 144, 90,
+          102, 114, 140, 168, 144, 54, 67, 120, 129, 144, 49, 164, 186, 185,
+          233, 237, 178, 110, 77, 154, 227, 205, 114, 81, 122, 193, 96, 88, 104,
+          215, 291, 237, 127, 57, 118, 174, 162, 193, 89, 87, 124, 248, 315,
+          289, 242, 235, 203, 142, 164, 147, 209, 151, 219, 191, 256, 279, 210,
+          158, 163, 105, 88, 19, 19, 18, 17, 16, 18, 18, 40, 167, 108, 111, 74,
+          121, 98, 75, 59, 55
+        ]
+      },
+      "six": [14886, 4940, 4345, 129995, 470678, 41708]
+    },
+    {
       "id": "el-rio",
       "name": "El Rio",
       "region": "California",
@@ -20020,6 +23372,212 @@
         ]
       },
       "six": [428606, 58412, 48662, 480298, 366894, 4345]
+    },
+    {
+      "id": "weldon",
+      "name": "Weldon",
+      "region": "California",
+      "lat": 35.6658,
+      "lon": -118.29,
+      "sea": false,
+      "month": 5,
+      "ft": 2654,
+      "tile": 809,
+      "pub": {
+        "unit": "ft",
+        "name": "Weldon",
+        "src": "https://en.wikipedia.org/wiki/Weldon%2C_California"
+      },
+      "peak": {
+        "name": "Brown Peak",
+        "ft": 8095,
+        "m": 2467,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q4976230"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 17,
+        "at": -0.86,
+        "h": [
+          1599, 1655, 1763, 1792, 1867, 1909, 1970, 1991, 2032, 2079, 2100,
+          2151, 2213, 2256, 2277, 2312, 2373, 2448, 2372, 2346, 2390, 2380,
+          2331, 2287, 2261, 2147, 2060, 2000, 2098, 2207, 2186, 2217, 2243,
+          2256, 2220, 2153, 2065, 1981, 1887, 1772, 1698, 1681, 1572, 1474,
+          1524, 1484, 1418, 1389, 1415, 1418, 1393, 1308, 1320, 1339, 1357,
+          1430, 1480, 1511, 1498, 1549, 1492, 1514, 1560, 1592, 1614, 1646,
+          1676, 1688, 1735, 1767, 1870, 1828, 1896, 1910, 1842, 1790, 1691,
+          1557, 1524, 1488, 1565, 1650, 1574, 1496, 1364, 1248, 1207, 1191,
+          1197, 1204, 1161, 1189, 1173, 1108, 1120, 1145, 1179, 1249, 1285,
+          1271, 1189, 1139, 1042, 1016, 985, 986, 985, 978, 938, 921, 912, 896,
+          893, 925, 976, 952, 862, 811, 810, 809, 809, 809, 809, 809, 809, 810,
+          811, 812, 813, 814, 815, 816, 817, 915, 914, 852, 849, 847, 831, 843,
+          915, 973, 1011, 1046, 1110, 1207, 1333, 1498, 1514, 1397, 1346, 1308,
+          1320, 1396, 1492, 1545, 1482, 1424, 1442, 1599, 1672, 1728, 1805,
+          1851, 1979, 1789, 1665, 1524, 1491, 1542, 1504, 1492, 1584, 1724,
+          1774, 1616, 1452, 1310, 1380, 1445, 1388, 1328, 1201, 1234, 1359,
+          1528, 1662, 1648, 1481, 1477, 1437, 1358, 1276, 1285, 1319, 1446,
+          1551, 1476, 1417, 1531, 1679, 1719, 1625, 1584, 1539, 1531, 1573,
+          1650, 1713, 1653, 1718, 1885, 1952, 1928, 1923, 1887, 1828, 1808,
+          1829, 1765, 1653, 1637, 1613, 1636, 1666, 1683, 1725, 1833, 1974,
+          2020, 2002, 1923, 1927, 1940, 2041, 2083, 2051, 2014, 1983, 1923, 1917
+        ]
+      },
+      "six": [73155, 9915, 16010, 12937, 64970, 1409]
+    },
+    {
+      "id": "santa-ana-california",
+      "name": "Santa Ana",
+      "region": "California",
+      "lat": 33.74083,
+      "lon": -117.88139,
+      "sea": false,
+      "month": 6,
+      "ft": 115,
+      "tile": 27,
+      "pub": {
+        "unit": "ft",
+        "name": "Santa Ana",
+        "src": "https://en.wikipedia.org/wiki/Santa_Ana%2C_California"
+      },
+      "peak": {
+        "name": "Signal Peak",
+        "ft": 1168,
+        "m": 356,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q7512690"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 12,
+        "at": 0.844,
+        "h": [
+          136, 114, 109, 100, 95, 96, 89, 82, 77, 76, 74, 70, 65, 63, 57, 48,
+          44, 56, 46, 38, 37, 37, 37, 37, 38, 38, 38, 39, 40, 40, 40, 40, 41,
+          41, 42, 43, 42, 43, 44, 44, 43, 43, 43, 42, 43, 44, 44, 43, 44, 44,
+          43, 43, 43, 43, 43, 42, 40, 40, 42, 43, 43, 44, 43, 43, 42, 45, 42,
+          42, 42, 41, 42, 41, 41, 41, 41, 42, 41, 40, 40, 39, 39, 39, 39, 39,
+          39, 37, 37, 38, 37, 37, 37, 36, 36, 36, 35, 35, 34, 33, 33, 33, 34,
+          32, 32, 31, 31, 31, 31, 31, 30, 30, 30, 32, 31, 31, 30, 29, 29, 29,
+          28, 28, 27, 26, 25, 25, 24, 24, 23, 23, 23, 22, 21, 21, 20, 19, 19,
+          18, 18, 17, 17, 17, 16, 15, 15, 15, 15, 14, 14, 14, 13, 13, 13, 14,
+          12, 11, 12, 11, 11, 11, 10, 11, 10, 11, 11, 12, 11, 16, 12, 13, 14,
+          14, 8, 10, 8, 8, 6, 5, 5, 5, 3, 7, 8, 9, 9, 7, 10, 17, 21, 20, 19, 21,
+          25, 29, 32, 40, 46, 53, 55, 63, 72, 73, 74, 85, 94, 125, 150, 157,
+          162, 154, 169, 157, 177, 186, 212, 200, 212, 244, 270, 245, 260, 256,
+          298, 329, 357, 331, 308, 298, 286, 280, 255, 230, 274, 284, 229, 214,
+          177, 236, 210, 177, 131, 135, 118
+        ]
+      },
+      "six": [59152, 13858, 154298, 67328, 300583, 980257]
+    },
+    {
+      "id": "yucaipa",
+      "name": "Yucaipa",
+      "region": "California",
+      "lat": 34.03028,
+      "lon": -117.04861,
+      "sea": false,
+      "month": 10,
+      "ft": 2618,
+      "tile": 777,
+      "pub": {
+        "unit": "ft",
+        "name": "Yucaipa",
+        "src": "https://en.wikipedia.org/wiki/Yucaipa%2C_California"
+      },
+      "peak": {
+        "name": "San Gorgonio Mountain",
+        "ft": 11503,
+        "m": 3506,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q3364408"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 16,
+        "at": 0.853,
+        "h": [
+          493, 481, 466, 451, 441, 462, 471, 482, 491, 507, 530, 571, 653, 741,
+          851, 856, 828, 778, 703, 662, 643, 586, 542, 526, 522, 527, 538, 542,
+          550, 544, 548, 569, 570, 584, 586, 577, 585, 611, 634, 690, 776, 806,
+          704, 695, 699, 713, 748, 750, 814, 819, 845, 854, 820, 795, 751, 728,
+          702, 662, 629, 592, 617, 655, 604, 591, 544, 571, 533, 512, 502, 466,
+          485, 507, 513, 565, 537, 535, 529, 523, 519, 526, 542, 555, 554, 560,
+          560, 570, 586, 572, 582, 582, 577, 578, 592, 610, 600, 599, 613, 621,
+          626, 634, 660, 663, 659, 659, 671, 684, 688, 696, 701, 709, 713, 718,
+          723, 727, 734, 740, 748, 756, 762, 769, 777, 784, 792, 800, 809, 819,
+          828, 840, 853, 863, 876, 889, 907, 929, 940, 965, 983, 992, 1020,
+          1050, 1034, 1084, 1040, 1025, 1038, 1058, 1106, 1125, 1107, 1144,
+          1240, 1257, 1241, 1195, 1201, 1220, 1238, 1264, 1287, 1311, 1355,
+          1443, 1477, 1480, 1471, 1559, 1601, 1706, 1844, 1970, 2123, 2237,
+          2338, 2433, 2479, 2526, 2462, 2385, 2406, 2358, 2316, 2253, 2213,
+          2262, 2250, 2138, 1976, 1925, 2089, 2017, 1969, 1977, 1994, 1920,
+          1898, 1897, 1958, 2041, 2151, 2242, 2261, 2339, 2376, 2436, 2528,
+          2554, 2577, 2623, 2662, 2740, 2822, 2943, 3025, 2975, 3112, 3204,
+          3222, 3224, 3219, 3310, 3413, 3471, 3488, 3459, 3354, 3212, 3094,
+          2979, 2874, 2804, 2741, 2699, 2766, 2759, 2732, 2745, 2767, 2876,
+          3002, 3057, 2947
+        ]
+      },
+      "six": [59152, 121308, 9176, 154340, 520456, 48548]
+    },
+    {
+      "id": "pine-valley",
+      "name": "Pine Valley",
+      "region": "California",
+      "lat": 32.82806,
+      "lon": -116.52639,
+      "sea": false,
+      "month": 7,
+      "ft": 3736,
+      "tile": 1125,
+      "pub": {
+        "unit": "ft",
+        "name": "Pine Valley",
+        "src": "https://en.wikipedia.org/wiki/Pine_Valley%2C_California"
+      },
+      "peak": {
+        "name": "Cuyamaca Peak",
+        "ft": 6512,
+        "m": 1985,
+        "unit": "ft",
+        "src": "https://en.wikipedia.org/wiki/Cuyamaca_Peak"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 11,
+        "at": -0.855,
+        "h": [
+          1509, 1527, 1559, 1585, 1611, 1670, 1745, 1813, 1835, 1846, 1813,
+          1819, 1845, 1843, 1790, 1808, 1897, 1970, 1955, 1921, 1867, 1802,
+          1767, 1777, 1792, 1783, 1754, 1707, 1681, 1647, 1605, 1571, 1536,
+          1503, 1481, 1456, 1441, 1472, 1459, 1458, 1464, 1460, 1443, 1433,
+          1440, 1441, 1391, 1335, 1276, 1244, 1230, 1214, 1231, 1242, 1265,
+          1303, 1307, 1318, 1295, 1272, 1270, 1243, 1248, 1275, 1265, 1272,
+          1281, 1297, 1312, 1359, 1388, 1388, 1391, 1411, 1426, 1416, 1401,
+          1377, 1356, 1332, 1285, 1251, 1244, 1269, 1265, 1243, 1237, 1235,
+          1250, 1255, 1267, 1262, 1257, 1266, 1268, 1274, 1291, 1273, 1264,
+          1250, 1268, 1230, 1210, 1207, 1185, 1200, 1203, 1176, 1161, 1141,
+          1122, 1113, 1109, 1105, 1111, 1113, 1117, 1122, 1124, 1123, 1125,
+          1126, 1130, 1136, 1143, 1148, 1158, 1170, 1185, 1196, 1208, 1213,
+          1209, 1212, 1222, 1246, 1265, 1272, 1298, 1324, 1344, 1332, 1338,
+          1325, 1325, 1353, 1393, 1389, 1425, 1418, 1405, 1411, 1356, 1301,
+          1253, 1172, 1148, 1194, 1159, 1110, 1080, 1062, 1059, 1064, 1079,
+          1081, 1056, 1075, 1049, 1064, 1044, 1027, 1023, 1019, 1013, 1012,
+          1010, 1011, 1010, 1010, 1012, 1015, 1018, 1024, 1039, 1097, 1135,
+          1155, 1138, 1132, 1122, 1106, 1073, 1039, 1032, 1039, 1071, 1091,
+          1127, 1149, 1106, 1086, 1099, 1104, 1057, 1037, 1032, 1032, 1054,
+          1075, 1066, 1047, 1039, 1017, 997, 993, 996, 999, 1005, 1012, 1024,
+          1030, 1038, 1049, 1086, 1099, 1101, 1114, 1127, 1135, 1140, 1142,
+          1118, 1074, 1090, 1128, 1079, 1038, 1025, 1005, 994
+        ]
+      },
+      "six": [8234, 216321, 18209, 145309, 56240, 68993]
     },
     {
       "id": "bootjack",
@@ -20495,6 +24053,60 @@
       "six": [3108, 6363, 9919, 49920, 144816, 8520]
     },
     {
+      "id": "mcgee-creek",
+      "name": "McGee Creek",
+      "region": "California",
+      "lat": 37.5728,
+      "lon": -118.791,
+      "sea": false,
+      "month": 7,
+      "ft": 7723,
+      "tile": 2349,
+      "pub": {
+        "unit": "ft",
+        "name": "McGee Creek",
+        "src": "https://www.wikidata.org/wiki/Q6007966"
+      },
+      "peak": {
+        "name": "Mount Morgan",
+        "ft": 13754,
+        "m": 4192,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q6922255"
+      },
+      "land": {
+        "from": "north",
+        "to": "south",
+        "mi": 14,
+        "at": 0.857,
+        "h": [
+          2242, 2241, 2209, 2184, 2175, 2160, 2146, 2138, 2132, 2126, 2126,
+          2135, 2140, 2138, 2139, 2137, 2128, 2127, 2128, 2132, 2137, 2138,
+          2138, 2131, 2138, 2135, 2138, 2140, 2142, 2134, 2148, 2148, 2144,
+          2155, 2161, 2171, 2178, 2180, 2172, 2186, 2191, 2183, 2172, 2165,
+          2155, 2141, 2139, 2142, 2138, 2117, 2117, 2128, 2128, 2130, 2126,
+          2121, 2132, 2131, 2128, 2131, 2147, 2155, 2158, 2149, 2162, 2163,
+          2161, 2163, 2174, 2183, 2190, 2194, 2191, 2184, 2189, 2168, 2161,
+          2151, 2149, 2148, 2141, 2140, 2143, 2139, 2131, 2131, 2129, 2127,
+          2124, 2119, 2115, 2114, 2110, 2106, 2102, 2104, 2107, 2111, 2111,
+          2106, 2101, 2096, 2088, 2085, 2086, 2093, 2096, 2112, 2128, 2140,
+          2177, 2219, 2243, 2240, 2247, 2272, 2278, 2285, 2292, 2313, 2349,
+          2368, 2355, 2337, 2370, 2396, 2340, 2336, 2348, 2374, 2444, 2467,
+          2557, 2590, 2640, 2714, 2775, 2795, 2897, 2868, 2933, 3040, 3029,
+          3065, 3136, 3127, 3129, 3237, 3193, 3242, 3223, 3284, 3321, 3310,
+          3345, 3425, 3379, 3374, 3373, 3327, 3321, 3302, 3248, 3171, 3119,
+          3111, 3118, 3120, 3149, 3113, 3073, 3074, 3047, 3095, 3141, 3140,
+          3196, 3243, 3334, 3437, 3496, 3559, 3520, 3387, 3309, 3312, 3348,
+          3400, 3598, 3572, 3460, 3371, 3293, 3207, 3144, 3118, 3149, 3162,
+          3141, 3153, 3116, 3093, 3129, 3123, 3166, 3157, 3154, 3155, 3163,
+          3189, 3238, 3303, 3354, 3448, 3539, 3619, 3726, 3809, 3820, 3945,
+          4016, 4057, 4121, 4185, 4114, 3996, 3915, 3833, 3751, 3721, 3717,
+          3704, 3651, 3518, 3414, 3316, 3257, 3228, 3222, 3159, 3151
+        ]
+      },
+      "six": [16079, 12936, 9419, 360310, 209725, 55960]
+    },
+    {
       "id": "mount-lukens",
       "name": "Mount Lukens",
       "region": "California",
@@ -20654,6 +24266,60 @@
       "six": [14816, 1360337, 144816, 59152, 8520, 225755]
     },
     {
+      "id": "bluff-lake",
+      "name": "Bluff Lake",
+      "region": "California",
+      "lat": 34.22054,
+      "lon": -116.96824,
+      "sea": false,
+      "month": 7,
+      "ft": 7582,
+      "tile": 2311,
+      "pub": {
+        "unit": "ft",
+        "name": "Bluff Lake",
+        "src": "https://www.wikidata.org/wiki/Q65118956"
+      },
+      "peak": {
+        "name": "San Gorgonio Mountain",
+        "ft": 11503,
+        "m": 3506,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q3364408"
+      },
+      "land": {
+        "from": "northwest",
+        "to": "southeast",
+        "mi": 14,
+        "at": 0.837,
+        "h": [
+          1428, 1474, 1487, 1533, 1500, 1493, 1512, 1512, 1532, 1549, 1570,
+          1604, 1633, 1662, 1685, 1680, 1606, 1563, 1565, 1571, 1619, 1662,
+          1627, 1622, 1634, 1636, 1590, 1600, 1609, 1582, 1661, 1718, 1766,
+          1809, 1862, 1893, 1878, 1841, 1881, 1923, 1919, 1899, 1879, 1860,
+          1841, 1829, 1832, 1809, 1764, 1756, 1759, 1747, 1771, 1806, 1873,
+          1886, 1924, 1907, 1931, 1888, 1823, 1831, 1821, 1787, 1786, 1749,
+          1753, 1785, 1796, 1760, 1729, 1767, 1740, 1780, 1820, 1833, 1876,
+          1942, 1965, 1999, 2038, 2062, 2115, 2179, 2254, 2179, 2231, 2300,
+          2415, 2504, 2561, 2499, 2445, 2452, 2353, 2212, 2188, 2229, 2144,
+          2100, 2048, 1994, 1974, 1932, 1963, 1893, 1978, 2078, 2177, 2261,
+          2280, 2272, 2292, 2308, 2318, 2316, 2321, 2323, 2330, 2318, 2311,
+          2314, 2321, 2332, 2339, 2366, 2394, 2392, 2406, 2416, 2417, 2394,
+          2363, 2352, 2357, 2321, 2322, 2226, 2101, 2018, 1904, 1858, 1797,
+          1750, 1720, 1697, 1677, 1645, 1622, 1624, 1625, 1574, 1590, 1626,
+          1674, 1716, 1745, 1805, 1876, 1879, 1870, 1883, 1900, 1907, 1930,
+          1954, 1979, 1998, 2018, 2044, 2071, 2091, 2116, 2132, 2148, 2192,
+          2257, 2303, 2329, 2304, 2328, 2388, 2434, 2458, 2517, 2600, 2687,
+          2748, 2802, 2888, 2974, 3047, 2995, 2979, 2975, 2916, 2925, 2998,
+          2911, 2837, 2839, 2813, 2855, 2907, 2951, 2941, 2969, 2964, 2951,
+          2920, 2917, 2950, 2988, 3096, 3144, 3201, 3315, 3416, 3426, 3433,
+          3473, 3498, 3417, 3347, 3314, 3218, 3186, 3277, 3314, 3303, 3242,
+          3224, 3139, 3058, 2989, 2906, 2810, 2745, 2702, 2613, 2686
+        ]
+      },
+      "six": [16079, 520398, 144816, 18460, 1650172, 59176]
+    },
+    {
       "id": "summit-lake-california",
       "name": "Summit Lake",
       "region": "Lassen Volcanic National Park, California",
@@ -20760,6 +24426,60 @@
         ]
       },
       "six": [8234, 3108, 11931, 29044, 46023, 143470]
+    },
+    {
+      "id": "mount-eddy",
+      "name": "Mount Eddy",
+      "region": "Shasta-Trinity National Forest, California",
+      "lat": 41.32,
+      "lon": -122.47917,
+      "sea": false,
+      "month": 8,
+      "ft": 9037,
+      "tile": 2747,
+      "pub": {
+        "unit": "ft",
+        "name": "Mount Eddy",
+        "src": "https://www.wikidata.org/wiki/Q4529821"
+      },
+      "peak": {
+        "name": "Shastina",
+        "ft": 12335,
+        "m": 3760,
+        "unit": "ft",
+        "src": "https://www.wikidata.org/wiki/Q652800"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 17,
+        "at": 0.859,
+        "h": [
+          2177, 2123, 2114, 2055, 2050, 1984, 1883, 1873, 1894, 1890, 1906,
+          1924, 1943, 1888, 1876, 1903, 1898, 1859, 1800, 1757, 1741, 1684,
+          1641, 1648, 1667, 1694, 1772, 1813, 1779, 1787, 1801, 1770, 1724,
+          1663, 1621, 1610, 1615, 1694, 1714, 1660, 1557, 1449, 1350, 1302,
+          1367, 1465, 1527, 1649, 1754, 1678, 1610, 1588, 1535, 1562, 1473,
+          1372, 1283, 1249, 1228, 1168, 1282, 1378, 1479, 1447, 1440, 1454,
+          1410, 1341, 1353, 1319, 1289, 1244, 1212, 1223, 1275, 1326, 1338,
+          1278, 1386, 1469, 1504, 1498, 1562, 1633, 1690, 1764, 1841, 1899,
+          1918, 1904, 1834, 1795, 1770, 1731, 1779, 1846, 1914, 1958, 1983,
+          2028, 2084, 2100, 2047, 2017, 2008, 2031, 2060, 2157, 2274, 2390,
+          2365, 2328, 2298, 2329, 2360, 2392, 2439, 2464, 2512, 2675, 2746,
+          2664, 2579, 2613, 2586, 2494, 2439, 2394, 2364, 2319, 2282, 2251,
+          2212, 2151, 2111, 2065, 2033, 1988, 1986, 1934, 1880, 1876, 1868,
+          1799, 1764, 1697, 1602, 1527, 1435, 1354, 1310, 1327, 1366, 1289,
+          1232, 1191, 1160, 1156, 1155, 1155, 1163, 1164, 1166, 1167, 1166,
+          1164, 1167, 1174, 1299, 1456, 1623, 1639, 1780, 1886, 1764, 1598,
+          1440, 1329, 1276, 1270, 1297, 1321, 1337, 1340, 1357, 1387, 1431,
+          1462, 1501, 1609, 1665, 1656, 1669, 1664, 1688, 1699, 1703, 1732,
+          1753, 1773, 1792, 1836, 1854, 1967, 2025, 2075, 2118, 2153, 2193,
+          2235, 2312, 2451, 2576, 2651, 2738, 2856, 2948, 3007, 3105, 3233,
+          3360, 3521, 3646, 3735, 3694, 3681, 3629, 3531, 3504, 3561, 3716,
+          3748, 3701, 3743, 3750, 3702, 3616, 3546, 3456, 3347, 3225
+        ]
+      },
+      "six": [57681, 144816, 1360290, 8520, 499398, 180010]
     },
     {
       "id": "hoosier-pass",
@@ -22044,6 +25764,114 @@
         ]
       },
       "six": [16139, 558575, 1432787, 3758, 72676, 16182]
+    },
+    {
+      "id": "boreas-pass",
+      "name": "Boreas Pass",
+      "region": "Colorado",
+      "lat": 39.4103,
+      "lon": -105.968,
+      "sea": false,
+      "month": 7,
+      "ft": 11481,
+      "tile": 3501,
+      "pub": {
+        "unit": "ft",
+        "name": "Boreas Pass",
+        "src": "https://www.wikidata.org/wiki/Q4944792"
+      },
+      "peak": {
+        "name": "Quandary Peak",
+        "ft": 14271,
+        "m": 4350,
+        "unit": "ft",
+        "src": "https://en.wikipedia.org/wiki/Quandary_Peak"
+      },
+      "land": {
+        "from": "west",
+        "to": "east",
+        "mi": 9,
+        "at": -0.825,
+        "h": [
+          3955, 3928, 3932, 3963, 3992, 4030, 4069, 4075, 4077, 4051, 3955,
+          3914, 3910, 3913, 3932, 4041, 4096, 4144, 4189, 4232, 4316, 4345,
+          4333, 4289, 4228, 4167, 4111, 4061, 4020, 3971, 3916, 3823, 3764,
+          3717, 3629, 3566, 3525, 3509, 3464, 3453, 3419, 3395, 3371, 3347,
+          3333, 3333, 3331, 3308, 3286, 3268, 3255, 3239, 3230, 3218, 3206,
+          3196, 3183, 3168, 3156, 3147, 3143, 3142, 3146, 3154, 3158, 3171,
+          3188, 3206, 3237, 3292, 3367, 3463, 3534, 3575, 3580, 3566, 3535,
+          3555, 3608, 3629, 3652, 3720, 3782, 3795, 3790, 3785, 3785, 3771,
+          3737, 3704, 3655, 3635, 3587, 3572, 3573, 3543, 3502, 3459, 3436,
+          3462, 3486, 3505, 3485, 3456, 3405, 3390, 3417, 3463, 3506, 3539,
+          3561, 3568, 3607, 3643, 3632, 3596, 3558, 3533, 3515, 3505, 3501,
+          3515, 3534, 3547, 3568, 3593, 3630, 3663, 3713, 3773, 3813, 3859,
+          3897, 3826, 3778, 3734, 3672, 3640, 3640, 3665, 3704, 3748, 3767,
+          3808, 3794, 3786, 3758, 3711, 3657, 3611, 3563, 3550, 3536, 3488,
+          3437, 3375, 3346, 3334, 3321, 3311, 3301, 3294, 3286, 3276, 3264,
+          3252, 3242, 3235, 3225, 3210, 3194, 3180, 3171, 3159, 3124, 3139,
+          3143, 3141, 3137, 3128, 3124, 3125, 3124, 3123, 3115, 3131, 3178,
+          3222, 3198, 3196, 3231, 3230, 3229, 3203, 3154, 3114, 3089, 3070,
+          3064, 3067, 3076, 3085, 3103, 3122, 3130, 3131, 3138, 3126, 3074,
+          3040, 3033, 3028, 3026, 3032, 3067, 3157, 3196, 3119, 3087, 3046,
+          3034, 3037, 3042, 3046, 3062, 3046, 3018, 2998, 3006, 3008, 3002,
+          2993, 2992, 2989, 2985, 2984, 2985, 2988, 2991, 2998, 3007
+        ]
+      },
+      "six": [43188, 68279, 1456635, 142956, 180010, 142775]
+    },
+    {
+      "id": "chasm-lake",
+      "name": "Chasm Lake",
+      "region": "Rocky Mountain National Park, Colorado",
+      "lat": 40.2584,
+      "lon": -105.6048,
+      "sea": false,
+      "month": 7,
+      "ft": 11794,
+      "tile": 3595,
+      "pub": {
+        "unit": "ft",
+        "name": "Chasm Lake",
+        "src": "https://www.wikidata.org/wiki/Q87993001"
+      },
+      "peak": {
+        "name": "Longs Peak",
+        "ft": 14260,
+        "m": 4345,
+        "unit": "m",
+        "src": "https://www.wikidata.org/wiki/Q1317383"
+      },
+      "land": {
+        "from": "southwest",
+        "to": "northeast",
+        "mi": 5,
+        "at": -0.118,
+        "h": [
+          3393, 3401, 3419, 3424, 3431, 3438, 3446, 3451, 3466, 3504, 3550,
+          3586, 3622, 3654, 3682, 3711, 3736, 3752, 3765, 3779, 3794, 3805,
+          3823, 3840, 3857, 3873, 3885, 3895, 3904, 3915, 3925, 3938, 3950,
+          3968, 3983, 3995, 4002, 4009, 4014, 4044, 4019, 3970, 3927, 3852,
+          3751, 3659, 3620, 3590, 3569, 3574, 3604, 3674, 3669, 3643, 3633,
+          3626, 3599, 3576, 3571, 3563, 3561, 3559, 3564, 3587, 3612, 3653,
+          3700, 3744, 3822, 3878, 3926, 3982, 4022, 4035, 4037, 4035, 4044,
+          4041, 3905, 3835, 3738, 3711, 3732, 3775, 3787, 3759, 3775, 3802,
+          3871, 3844, 3858, 3909, 3958, 4006, 3992, 3998, 4021, 4067, 4096,
+          4121, 4152, 4194, 4251, 4320, 4343, 4345, 4342, 4272, 3980, 3845,
+          3762, 3734, 3720, 3697, 3652, 3624, 3618, 3605, 3594, 3595, 3595,
+          3595, 3598, 3595, 3587, 3537, 3527, 3521, 3492, 3452, 3451, 3451,
+          3446, 3441, 3425, 3416, 3385, 3365, 3364, 3359, 3351, 3357, 3358,
+          3356, 3352, 3347, 3343, 3339, 3332, 3321, 3315, 3316, 3319, 3317,
+          3310, 3295, 3290, 3285, 3279, 3273, 3257, 3232, 3215, 3201, 3181,
+          3154, 3133, 3113, 3105, 3095, 3075, 3058, 3039, 3018, 3001, 2984,
+          2968, 2953, 2936, 2923, 2913, 2913, 2915, 2897, 2877, 2856, 2837,
+          2819, 2805, 2797, 2790, 2786, 2784, 2782, 2778, 2768, 2766, 2762,
+          2757, 2751, 2746, 2743, 2741, 2738, 2735, 2732, 2729, 2726, 2718,
+          2716, 2722, 2726, 2734, 2731, 2750, 2780, 2814, 2828, 2854, 2881,
+          2910, 2947, 2960, 2951, 2955, 2974, 3002, 3027, 3045, 3076, 3098,
+          3119, 3135, 3171, 3202, 3233, 3261, 3293, 3324, 3351, 3390
+        ]
+      },
+      "six": [212477, 46086, 43188, 974, 9612, 180010]
     }
   ]
 }

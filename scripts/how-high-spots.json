@@ -15129,18 +15129,6 @@
       "kind": "pass"
     },
     {
-      "id": "lake-junin",
-      "name": "Lake Junín",
-      "region": "Junin National Reservation, Peru",
-      "state": "Junín Department",
-      "country": "Peru",
-      "lat": -11.0201,
-      "lon": -76.1075,
-      "place": "Q941342",
-      "peak": "Q104836703",
-      "kind": "lake"
-    },
-    {
       "id": "chungara-lake",
       "name": "Chungará Lake",
       "region": "Arica y Parinacota Region, Chile",
@@ -17026,18 +17014,6 @@
       "kind": "site"
     },
     {
-      "id": "stone-man-pass",
-      "name": "Stone Man Pass",
-      "region": "Colorado",
-      "state": "Colorado",
-      "country": "United States",
-      "lat": 40.2594,
-      "lon": -105.653,
-      "place": "Q14685109",
-      "peak": "Q1317383",
-      "kind": "pass"
-    },
-    {
       "id": "tete-rousse-hut",
       "name": "Tête Rousse Hut",
       "region": "France",
@@ -17677,6 +17653,90 @@
       "lon": -72.585,
       "place": "Q113207967",
       "peak": "Q730030",
+      "kind": "lake"
+    },
+    {
+      "id": "boreas-pass",
+      "name": "Boreas Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.4103,
+      "lon": -105.968,
+      "place": "Q4944792",
+      "peak": "Q2122147",
+      "kind": "pass"
+    },
+    {
+      "id": "chasm-lake",
+      "name": "Chasm Lake",
+      "region": "Rocky Mountain National Park, Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 40.2584,
+      "lon": -105.6048,
+      "place": "Q87993001",
+      "peak": "Q1317383",
+      "kind": "lake"
+    },
+    {
+      "id": "fremont-pass",
+      "name": "Fremont Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.3664,
+      "lon": -106.187,
+      "place": "Q1455208",
+      "peak": "Q502645",
+      "kind": "pass"
+    },
+    {
+      "id": "lake-salinas",
+      "name": "Lake Salinas",
+      "region": "Salinas and Aguada Blanca National Reservation, Peru",
+      "state": "Arequipa Department",
+      "country": "Peru",
+      "lat": -16.36806,
+      "lon": -71.13583,
+      "place": "Q3848305",
+      "peak": "Q17777889",
+      "kind": "lake"
+    },
+    {
+      "id": "tennessee-pass",
+      "name": "Tennessee Pass",
+      "region": "Colorado",
+      "state": "Colorado",
+      "country": "United States",
+      "lat": 39.3214,
+      "lon": -106.311,
+      "place": "Q1511853",
+      "peak": "Q1788964",
+      "kind": "pass"
+    },
+    {
+      "id": "lake-junin",
+      "name": "Lake Junín",
+      "region": "Junin National Reservation, Peru",
+      "state": "Junín Department",
+      "country": "Peru",
+      "lat": -11.0201,
+      "lon": -76.1075,
+      "place": "Q941342",
+      "peak": "Q104836703",
+      "kind": "lake"
+    },
+    {
+      "id": "cottonwood-lakes",
+      "name": "Cottonwood Lakes",
+      "region": "John Muir Wilderness, California",
+      "state": "California",
+      "country": "United States",
+      "lat": 36.4972,
+      "lon": -118.2159,
+      "place": "Q123573459",
+      "peak": "Q235539",
       "kind": "lake"
     }
   ]
