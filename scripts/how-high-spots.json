@@ -17477,6 +17477,124 @@
       "place": "Q43418",
       "peak": "Q25208137",
       "kind": "town"
+    },
+    {
+      "id": "abra-pampa",
+      "name": "Abra Pampa",
+      "region": "Jujuy Province, Argentina",
+      "state": "Jujuy Province",
+      "country": "Argentina",
+      "lat": -22.71667,
+      "lon": -65.7,
+      "place": "Q55386",
+      "peak": "Q1055876",
+      "kind": "town"
+    },
+    {
+      "id": "sela-pass",
+      "name": "Sela Pass",
+      "region": "Arunachal Pradesh, India",
+      "state": "Arunachal Pradesh",
+      "country": "India",
+      "lat": 27.5035,
+      "lon": 92.1045,
+      "place": "Q7447387",
+      "peak": "Q20190872",
+      "kind": "pass"
+    },
+    {
+      "id": "dochula-pass",
+      "name": "Dochula Pass",
+      "region": "Bhutan",
+      "country": "Bhutan",
+      "lat": 27.49,
+      "lon": 89.75028,
+      "place": "Q24934773",
+      "peak": "Q20850797",
+      "kind": "pass"
+    },
+    {
+      "id": "tash-rabat",
+      "name": "Tash Rabat",
+      "region": "Naryn Region, Kyrgyzstan",
+      "state": "Naryn Region",
+      "country": "Kyrgyzstan",
+      "lat": 40.82306,
+      "lon": 75.28889,
+      "place": "Q1973845",
+      "peak": "Q4159804",
+      "kind": "site"
+    },
+    {
+      "id": "pele-la",
+      "name": "Pele La",
+      "region": "Wangdue Phodrang District, Bhutan",
+      "state": "Wangdue Phodrang District",
+      "country": "Bhutan",
+      "lat": 27.55,
+      "lon": 90.21667,
+      "place": "Q20926015",
+      "peak": "Q219986",
+      "kind": "pass"
+    },
+    {
+      "id": "chugchilan",
+      "name": "Chugchilán",
+      "region": "Cotopaxi Province, Ecuador",
+      "state": "Cotopaxi Province",
+      "country": "Ecuador",
+      "lat": -0.8,
+      "lon": -78.91667,
+      "place": "Q5115954",
+      "peak": "Q753140",
+      "kind": "town"
+    },
+    {
+      "id": "fotu-la",
+      "name": "Fotu La",
+      "region": "India",
+      "country": "India",
+      "lat": 34.28917,
+      "lon": 76.70167,
+      "place": "Q2675874",
+      "peak": "Q134878876",
+      "kind": "pass"
+    },
+    {
+      "id": "ura",
+      "name": "Ura",
+      "region": "Bumthang District, Bhutan",
+      "state": "Bumthang District",
+      "country": "Bhutan",
+      "lat": 27.4775,
+      "lon": 90.9047,
+      "place": "Q14212236",
+      "peak": "Q219986",
+      "kind": "town"
+    },
+    {
+      "id": "laguna-de-los-pozuelos-natural-monument",
+      "name": "Laguna de los Pozuelos natural monument",
+      "region": "Jujuy Province, Argentina",
+      "state": "Jujuy Province",
+      "country": "Argentina",
+      "lat": -22.35,
+      "lon": -66,
+      "place": "Q830120",
+      "peak": "Q21795986",
+      "kind": "lake"
+    },
+    {
+      "id": "tashkorgan",
+      "name": "Tashkorgan",
+      "region": "Xinjiang, China",
+      "state": "Xinjiang",
+      "country": "China",
+      "lat": 37.77056,
+      "lon": 75.22861,
+      "place": "Q979927",
+      "peak": "Q630579",
+      "kind": "town"
     }
   ]
 }

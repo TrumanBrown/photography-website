@@ -759,7 +759,16 @@
     "610067043": "White-throated tyrannulet: behind twigs",
     "7861544": "Dusky grouse: the grouse lost in a garden",
     "561404292": "Nepal sacred langur: through a window, blurred",
-    "490602103": "Nepal sacred langur: two animals, one from behind"
+    "490602103": "Nepal sacred langur: two animals, one from behind",
+    "341755415": "Andean avocet: small and far off",
+    "185180007": "Yellow-billed blue-magpie: small, by a hose and litter",
+    "267097524": "White-throated laughingthrush: from behind at a nest",
+    "213469832": "White-throated laughingthrush: camera text bottom right",
+    "186399517": "White-throated laughingthrush: camera text bottom right",
+    "213821325": "Yellow-billed blue-magpie: a feather, not the bird",
+    "231882337": "Yellow-billed blue-magpie: feathers, not the bird",
+    "175581537": "Yellow-billed blue-magpie: a signature bottom right",
+    "213553330": "Yellow-billed blue-magpie: camera text bottom right"
   },
   "checked": {
     "171346610": "2026-11-28, launch set",
@@ -2099,7 +2108,12 @@
     "621819898": "2026-11-29, sheet high2",
     "467250758": "2026-11-29, sheet high2",
     "341140609": "2026-11-29, sheet high2",
-    "251657770": "2026-11-29, sheet langur"
+    "251657770": "2026-11-29, sheet langur",
+    "623567014": "2026-11-29, sheet high4",
+    "386645737": "2026-11-29, sheet high4",
+    "51704774": "2026-11-29, sheet alt4",
+    "603809830": "2026-11-29, sheet alt4",
+    "494000067": "2026-11-29, sheet alt5"
   },
   "skipTaxa": [121026, 126088, 144831, 148030, 343241, 426255, 508151]
 }
