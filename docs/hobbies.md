@@ -1317,9 +1317,16 @@ beside them (Fall River and Milner passes on Trail Ridge Road, Mirror Lake in
 the Uintas). Summits mostly fail: the tiles round off a sharp top by
 more than 50 m, and the animals recorded near one live lower down.
 
-A second pass on 2026-11-29 tried 114 more places above 10,000 ft and six
-passed (Uyuni, Abra Pampa, Poon Hill, Dochula Pass, Monserrate above Bogotá
-and Mount Washburn). It listed busy high places the finder had skipped, took
+A second pass on 2026-11-29 tried 131 more places above 10,000 ft and 14
+passed every check. Of the 114 found from Wikidata's lists, six passed
+(Uyuni, Abra Pampa, Poon Hill, Dochula Pass, Monserrate above Bogotá and
+Mount Washburn); of 17 famous high places looked up by name on Wikidata
+(`--find`), eight did (Chinchero, Málaga Pass, Humantay Lake, Laguna de
+Limpiopungu, Chasm Lake, Lawn Lake, Boreas Pass and the Gaylor Lakes). The
+finder had missed most of them because they have no English Wikipedia
+article, which its search requires; their name, position and height come
+from Wikidata alone. With no records near them in the local copy, the API
+answered for them. It listed busy high places the finder had skipped, took
 off the list 53 spots already turned down that blocked one within 5 km, gave
 summits that top their range the highest named summit near them for the
 line's direction, asked the API once for thin passes, towns and lakes, and
@@ -1335,7 +1342,7 @@ The daily set then took 105 of the checked rounds after the launch fortnight
 (`scripts-local/hh-daily.mjs`: well-known places first, spread over heights
 and the world, about half in the US, none within 60 km of another daily
 spot), 120 in all, 11 of them above 10,000 ft. More spots holds as many of
-the rest as its high rounds allow (274 with 22 high on 2026-11-29, so 33
+the rest as its high rounds allow (356 with 29 high on 2026-11-29, so 33
 high rounds are needed for 400) and stays hidden until it reaches 400
 (`moreReady`, written by the builder). To grow it:
 
