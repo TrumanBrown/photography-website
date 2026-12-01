@@ -795,7 +795,7 @@ const { title = "Downstream" } = Astro.props;
 
   /* ---------- The answer card ---------- */
   /* The card's body scrolls inside it when it's taller than the room, and
-     the two keys stay at its foot, outside the scroll, so nothing runs
+     the keys stay at its foot, outside the scroll, so nothing runs
      under them. */
   .ds-card {
     position: absolute;
@@ -1272,9 +1272,11 @@ const { title = "Downstream" } = Astro.props;
       font-size: 24px;
       padding-top: 4px;
     }
+    /* Two keys a row, so Things to try sits under them, bottom left. */
     .ds-card-keys {
-      flex-wrap: nowrap;
-      gap: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 12px;
       margin-top: 0;
       padding: 8px 0 9px;
     }
@@ -1428,7 +1430,9 @@ const { title = "Downstream" } = Astro.props;
       top: 0;
     }
     .ds-card-keys {
+      display: flex;
       flex-wrap: wrap;
+      gap: 12px;
     }
     .ds-card-keys [data-ds-route-key] {
       display: inline-flex;

@@ -90,7 +90,7 @@ import {
   type Tier,
 } from "./day-list-reveal";
 import { TIER_RGB, entryFraction } from "./pixel-game";
-import { MORE_PER_DAY, dailyRound, dayOf } from "./puzzle-daily";
+import { MORE_PER_DAY, backKey, dailyRound, dayOf } from "./puzzle-daily";
 import {
   buySound,
   doneSound,
@@ -3058,7 +3058,7 @@ export function initDayList(root: HTMLElement): void {
     const canNext = mode === "extra" && extra.played.length < EXTRA_PER_DAY;
     const shareLabel = sharesNatively() ? "Share result" : "Copy result";
     // The title panel and its tabs are away once the answer is up, so the
-    // postcard is the way on to the other list.
+    // postcard is the way on to the other list, and back to Things to try.
     const actions =
       mode === "daily"
         ? `<button type="button" class="dl-key dl-key-amber" data-daylist-to-extra>Play more lists</button>
@@ -3088,6 +3088,7 @@ export function initDayList(root: HTMLElement): void {
           round.placeId
         }" target="_blank" rel="noopener noreferrer">See the place</a>
         <button type="button" class="dl-key" data-daylist-list aria-haspopup="dialog">The full list</button>
+        ${backKey("dl-key dl-post-exit")}
         <p class="dl-post-note dl-px15">${
           mode === "daily" ? "A new list turns up tomorrow" : extraRow()
         }</p>

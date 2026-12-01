@@ -505,7 +505,11 @@ The puzzles after Narrow nature share three files, so they look and behave like 
   grow without changing anyone's today (Narrow nature took today's day number modulo its set's
   size until November 2026, which meant holding new places back, and now counts from its own
   `EPOCH` with `dailyRound` like the rest). More rounds come from a pool kept apart from the daily set, so they never spoil a
-  future day.
+  future day. `backKey` is the "← Things to try" key at the end of every result: each puzzle's
+  title panel, with its back key, goes away once the answer is up, and until 2026-11-30 a
+  finished round in Narrow nature, Downstream or One day on Earth could only be left with the
+  browser's Back. A new puzzle's result carries it too. Out of place needs none, because its
+  title panel comes back for the set's result.
 
 ### One day on Earth
 
@@ -556,6 +560,12 @@ started before any repeat. The title panel has "Today's day" and "More days" key
 3 of 10 today" on More days. The card offers "Play more days" and "Copy result" on the daily,
 "Next day" and "Today's day" on an extra until the tenth, which shows the day's total ("That's all
 ten for today, 31,200 points. Ten more turn up tomorrow") and "Today's day". Extras have no share.
+Every card ends with "← Things to try". On a laptop the three keys stack in the card's right
+column and the note ("A new day turns up tomorrow", or the More count) sits under the score's
+parts; on a phone the keys go two by two with the note beside Things to try (`homeParts` moves
+it). The laptop layout keeps 190 px under the view for the card (`CARD_H`) and centres the view
+and the dial only as far as that allows; before 2026-11-30 the centring took about 40 px of it on
+a 1280x720 screen and pushed the note off the bottom.
 `/hobbies/earth-day/#more-days` opens on More days. Progress saves in `earth-day-v1` (today's day:
 close-ups bought, the dial, locked or not) and `earth-day-more-v1` (puzzle-daily's memory of what's
 been dealt and played, plus the More day on the board), so a reload in the middle of either puts
@@ -1082,7 +1092,8 @@ and "More spots", in a radio group (`initUnderlineTabs`), with How to play and
 the sound key beside them; the line by the name reads "1 · November 28" on
 today's spot and "Spot 3 of 10 today" on More. The answer card offers "Play
 more spots" on the daily, "Next spot" on an extra until the tenth, which
-shows the day's total and "Today's spot". Extras have no share. A link to
+shows the day's total and "Today's spot". Extras have no share. Every card
+ends with "← Things to try". A link to
 `/hobbies/how-high/#more-spots` opens on More spots. Saved progress:
 `how-high-v2` (today's spot: the day, cards shown, the flag in feet, locked
 in or not; the launch day's `how-high-v1`, with the flag in metres, still
@@ -1873,7 +1884,9 @@ still read as finished.
 group (`initUnderlineTabs` gives it the arrow keys), and the date line beside them says "List 3 of
 10 today" on More lists. They slide away with the title once the answer is up, so the postcard
 carries the way on: the daily one offers "Play more lists", and each extra one offers "Next list"
-until the tenth, which shows the day's total instead, and "Today's list". Extras have no share button, because the share string is about the daily list. A link to
+until the tenth, which shows the day's total instead, and "Today's list". Every postcard ends
+with "← Things to try"; on a phone its keys go two by two, with the note beside that last key when
+it's on its own. Extras have no share button, because the share string is about the daily list. A link to
 `/hobbies/narrow-nature/#more-lists` opens straight onto More lists.
 
 ### Accuracy rules
@@ -2319,7 +2332,8 @@ dynamic import, so the daily page doesn't download it until More drops is opened
 two keys, "Today's drop" and "More drops" (a radio group with `initUnderlineTabs`), and the date
 line beside them says "Drop 3 of 10 today" on More drops (on a phone, the score panel says "3 of
 10"). The answer card offers "Play more drops" on today's drop, "Next drop" on an extra until the
-tenth, which shows the day's total and "Today's drop". Extras have no share. A link to
+tenth, which shows the day's total and "Today's drop". Extras have no share. Every card ends with
+Whole river and "← Things to try". A link to
 `/hobbies/downstream/#more-drops` opens straight onto More drops.
 
 **The clues.** "First stream" names the first named stream (a lake doesn't count) and draws the
@@ -2367,8 +2381,8 @@ top right, and docked at the foot the free clue on one line, the three clue keys
 two guess keys, so Lock it in never leaves the screen. A phone under 600 px tall drops the rules
 line (How to play has it). The camera frames the drop and the clues in the room between them
 (`roomPlay`). At the answer the card docks at the foot (at most 56% of the screen, the score above
-the river list and the keys pinned to its bottom), Whole river waits top right on the map so the
-card's two keys have the room, and the map takes the rest. A phone on its side (520 px tall or
+the river list and the keys pinned to its bottom, two by two with Things to try under them), Whole
+river waits top right on the map so the card's keys have the room, and the map takes the rest. A phone on its side (520 px tall or
 less, wider than 4:3) puts the title on one line, the free clue, the clues and the guess keys in a
 column down the right and docks the card on the right with all three keys. Checked in WebKit at
 375x548, 390x664, 393x660, 430x740 and 740x340 with touch, and in Chromium at 1280x800,

@@ -52,6 +52,7 @@ import {
 import { createPinMotion } from "./pin-drop";
 import {
   MORE_PER_DAY,
+  backKey,
   dayNumber,
   dayOrder,
   pickMore,
@@ -1037,25 +1038,25 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
   /**
    * The way on from the answer, since the title and its keys have gone:
    * today's drop offers More drops and its share; a More drop offers the next
-   * one until the tenth, then the day's total and today's drop.
+   * one until the tenth, then the day's total and today's drop. Every one
+   * ends with the way back to Things to try.
    */
   function fillKeys(): void {
     const key = (data: string, text: string, amber = false) =>
       `<button type="button" class="dl-key dl-key-small${amber ? " dl-key-amber" : ""}" data-ds-${data}>${text}</button>`;
-    const whole = key("route-key", "Whole river");
+    const tail =
+      key("route-key", "Whole river") + backKey("dl-key dl-key-small");
     let total = "";
     if (mode === "daily") {
       const share = sharesNatively() ? "Share result" : "Copy result";
       cardKeys.innerHTML =
-        key("to-more", "Play more drops", true) + key("copy", share) + whole;
+        key("to-more", "Play more drops", true) + key("copy", share) + tail;
     } else if (more.played.length < MORE_PER_DAY) {
       cardKeys.innerHTML =
-        key("next", "Next drop", true) +
-        key("to-daily", "Today's drop") +
-        whole;
+        key("next", "Next drop", true) + key("to-daily", "Today's drop") + tail;
     } else {
       total = `That's all ten for today, ${count(morePoints())} points. Ten more turn up tomorrow`;
-      cardKeys.innerHTML = key("to-daily", "Today's drop", true) + whole;
+      cardKeys.innerHTML = key("to-daily", "Today's drop", true) + tail;
     }
     moreTotal.textContent = total;
     moreTotal.hidden = !total;

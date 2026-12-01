@@ -2253,7 +2253,8 @@ const MONTHS = [
   .dl.is-phone .dl-post-pts .dl-tot {
     font-size: 22px;
   }
-  /* The four keys in a two by two grid, the note under them. */
+  /* The keys two by two, the note under them. With an odd count the last
+     key, Things to try, sits bottom left and the note beside it. */
   .dl.is-phone .dl-post-acts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2275,6 +2276,11 @@ const MONTHS = [
     margin: 0;
     text-align: left;
     font-size: 14px;
+  }
+  .dl.is-phone .dl-post-exit:nth-child(odd of .dl-key) + .dl-post-note {
+    grid-column: auto;
+    align-self: center;
+    margin-bottom: 3px;
   }
   .dl.is-phone .dl-sheet {
     width: calc(100vw - 16px);

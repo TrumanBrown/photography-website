@@ -65,6 +65,7 @@ import {
 import { createPinMotion } from "./pin-drop";
 import {
   MORE_PER_DAY,
+  backKey,
   dayNumber,
   dayOrder,
   pickMore,
@@ -1952,7 +1953,7 @@ export function initHowHigh(root: HTMLElement): void {
       `<dt>${shown} of 6 animals</dt><dd class="hh-op"></dd><dd>up to ${count(capFor(shown))}</dd>` +
       `<dt>${feetText(a.off)} off</dt><dd class="hh-op">&times;</dd><dd>${acc}%</dd>` +
       `<dt class="hh-tot">Score</dt><dd class="hh-op"></dd><dd class="hh-tot">${count(a.score)}</dd></dl>` +
-      `<div class="hh-acts">${acts}<a class="dl-key" href="/hobbies/">Things to try</a></div>` +
+      `<div class="hh-acts">${acts}${backKey()}</div>` +
       `<p class="hh-tomorrow dl-px15">${mode === "daily" ? "A new spot tomorrow." : moreRow()}</p>` +
       creditsHtml();
   }

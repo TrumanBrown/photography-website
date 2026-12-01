@@ -120,7 +120,7 @@ const { title = "One day on Earth" } = Astro.props;
       tabindex="-1"
     >
       <dl class="ed-parts" data-ed-parts></dl>
-      <div class="ed-keys">
+      <div class="ed-keys" data-ed-keys>
         <button type="button" class="dl-key dl-key-amber" data-ed-to-more
           >Play more days</button
         >
@@ -133,6 +133,9 @@ const { title = "One day on Earth" } = Astro.props;
         <button type="button" class="dl-key" data-ed-copy>Copy result</button>
         <button type="button" class="dl-key" data-ed-to-daily hidden
           >Today's day</button
+        >
+        <a class="dl-key ed-exit" href="/hobbies/"
+          ><span aria-hidden="true">←</span> Things to try</a
         >
         <p class="dl-px15 ed-next" data-ed-note>A new day turns up tomorrow</p>
       </div>
@@ -647,12 +650,16 @@ const { title = "One day on Earth" } = Astro.props;
     outline: none;
   }
   /* Notes, the score's parts, then the keys, side by side: the card has
-     only the close-ups' row to sit in on a short laptop screen. */
+     only the close-ups' row to sit in on a short laptop screen. The note
+     sits under the parts there (homeParts), since the keys' column holds
+     three keys and no more. */
   .ed-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(230px, 300px) auto;
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: "notes parts keys";
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "notes parts keys"
+      "notes next keys";
     gap: 8px 28px;
     padding: 12px 18px 10px;
     overflow: visible;
@@ -744,10 +751,14 @@ const { title = "One day on Earth" } = Astro.props;
   }
   .ed-next {
     margin: 0 0 4px;
-    max-width: 190px;
     font-size: 18px;
     line-height: 1.05;
     color: var(--dim);
+  }
+  .ed-card > .ed-next {
+    grid-area: next;
+    margin: 4px 0 0;
+    font-size: 16px;
   }
   /* The guess sits in the dial's hub on a laptop and in the card's date
      row on a phone, where the small dial only has room for the date. */
@@ -1335,22 +1346,25 @@ const { title = "One day on Earth" } = Astro.props;
     font-size: 13px;
     line-height: 1.35;
   }
+  /* The keys two by two, the note under them. With an odd count the last
+     key, Things to try, sits bottom left and the note beside it. */
   .dl.ed-phone .ed-keys {
-    flex-direction: row;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 6px 10px;
     padding: 0;
   }
   .dl.ed-phone .ed-keys .dl-key {
-    flex: 1;
     height: 40px;
     font-size: 20px;
   }
   .dl.ed-phone .ed-next {
-    flex-basis: 100%;
-    max-width: none;
+    grid-column: 1 / -1;
     font-size: 15px;
+  }
+  .dl.ed-phone .ed-exit:nth-child(odd of .dl-key:not([hidden])) + .ed-next {
+    grid-column: auto;
   }
   .dl.ed-phone .ed-sheet-in h2 {
     font-size: 28px;

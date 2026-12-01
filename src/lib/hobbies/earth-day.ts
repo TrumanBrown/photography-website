@@ -213,6 +213,7 @@ export function initEarthDay(root: HTMLElement): void {
     toMore: q<HTMLButtonElement>("[data-ed-to-more]"),
     nextDay: q<HTMLButtonElement>("[data-ed-next-day]"),
     toDaily: q<HTMLButtonElement>("[data-ed-to-daily]"),
+    keys: q("[data-ed-keys]"),
     note: q("[data-ed-note]"),
     pops: q("[data-ed-pops]"),
     sheet: q("[data-ed-sheet]"),
@@ -452,6 +453,9 @@ export function initEarthDay(root: HTMLElement): void {
       const titleH = el.title.offsetHeight;
       const labH = big ? 28 : 24;
       const lockArea = big ? 92 : 80;
+      // The answer card's height: its three keys, or the score's parts and
+      // the note under them.
+      const CARD_H = 190;
       const top = e + titleH + gap;
       // The view as big as the height allows, then the dial column as wide
       // as the view's height lets its ring be.
@@ -461,8 +465,8 @@ export function initEarthDay(root: HTMLElement): void {
           top + e + gap + capH + 2 * pad + labH + 8 + (2 * pad - 3 * tg) / 8;
         const maxH = (H - fixed) / 0.625;
         // The card takes the close-ups' row after the answer, so that row
-        // keeps room for its notes, its score and its key.
-        const forCard = 2 * (H - e - top - gap - 190 - capH - 2 * pad);
+        // keeps room for its notes, its score and its keys.
+        const forCard = 2 * (H - e - top - gap - CARD_H - capH - 2 * pad);
         const vw = Math.max(240, Math.min(maxW, maxH, forCard));
         const cw = Math.floor(vw / P / 2) * 2;
         const css = cw * P;
@@ -485,7 +489,17 @@ export function initEarthDay(root: HTMLElement): void {
       const blockH = V.panelH + gap + th;
       const totalW = V.panelW + gap + side;
       const x0 = Math.max(e, (W - totalW) / 2);
-      const y0 = top + Math.max(0, (H - e - top - blockH) / 2.5);
+      // Centred under the title, but never so low that the card loses the
+      // room kept for it above (a short laptop's note ran off the screen).
+      const y0 =
+        top +
+        Math.max(
+          0,
+          Math.min(
+            (H - e - top - blockH) / 2.5,
+            H - e - top - V.panelH - gap - CARD_H,
+          ),
+        );
       place(el.title, x0, e);
       place(el.view, x0, y0, V.panelW, V.panelH);
       place(el.tiles, x0, y0 + V.panelH + gap, V.panelW, th);
@@ -554,6 +568,11 @@ export function initEarthDay(root: HTMLElement): void {
       el.lock.style.width = "";
     }
     if (phone && S.carded) el.score.style.cssText = "";
+    // The note sits beside Things to try on a phone, and under the score's
+    // parts on a laptop, where the keys' column has room for three keys.
+    if (phone && el.note.parentNode !== el.keys) el.keys.append(el.note);
+    if (!phone && el.note.previousElementSibling !== el.parts)
+      el.parts.after(el.note);
   }
 
   const PD = 2;

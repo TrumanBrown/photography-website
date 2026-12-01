@@ -193,6 +193,14 @@ export function shareText(
   return [`${name} ${list}, ${shortDate(date)}`, ...lines, url].join("\n");
 }
 
+/**
+ * The way back to Things to try from a result. Each puzzle's title panel,
+ * with its back key, goes away once the answer is up, so without this a
+ * finished round could only be left with the browser's Back.
+ */
+export const backKey = (cls = "dl-key"): string =>
+  `<a class="${cls}" href="/hobbies/"><span aria-hidden="true">←</span> Things to try</a>`;
+
 /** Share on a phone, where most plays are; copy everywhere else. */
 export const sharesNatively = (): boolean =>
   typeof navigator.share === "function" &&
