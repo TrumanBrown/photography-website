@@ -6,7 +6,7 @@
 
 A lightweight, self-hosted analytics pipeline that records pageviews, time-on-page and what visitors do on the front door's Weekdays side (the resume), then shows them in the **Analytics tab** of `/admin`. It's there so Truman can see whether the portfolio is doing anything for his resume: who opens it, for how long, and where they go next. No Google Analytics, no third parties, no cookies.
 
-Since 2026-12-04 the resume and the Weekdays side are off the site. The beacon no longer times a Weekdays side, the resume alert emails are off and `/api/resume` is gone, so the Job hunt sub-tab shows the visits from before then, plus any visit that still arrives on an old `?via=resume` link. Clicks on the title screen, the rail and the side projects are still counted. The sections below describe the job-hunt parts as they were built, marked where they've gone.
+Since 2026-12-04 the resume and the Weekdays side are off the site. The beacon no longer times a Weekdays side, the resume alert emails are off and `/api/resume` is gone, so the Job hunt sub-tab shows the visits from before then, plus any visit that still arrives on an old `?via=resume` link. Clicks on the title screen and About me are still counted. The sections below describe the job-hunt parts as they were built, marked where they've gone.
 
 The tab has four sub-tabs that share one range picker (last 7, 30 or 90 days).
 
@@ -175,7 +175,7 @@ All the Functions share one process, and Static Web Apps stops it after about fi
 
 ### Names on the front door
 
-Links and buttons carry `data-track`, and sections `data-track-section`. The names come from [src/lib/track-names.ts](../src/lib/track-names.ts) (`title:<key>`, `project:<repo>:<part>`, `rail:<label>`), which the admin panel also uses to turn them back into words. Names from the Weekdays side (`job:<org>-<role>`, `resume-pdf` and the like) keep their labels there so old visits still read well. A new link on the title screen, in the rail or on the side projects needs a `data-track` name, and a new kind of name needs a label in `trackLabel`. Names must match `^[a-z0-9][a-z0-9:._-]{0,59}$`, which [api/track/payload.js](../api/track/payload.js) checks.
+Links and buttons carry `data-track`, and sections `data-track-section`. The names come from [src/lib/track-names.ts](../src/lib/track-names.ts) (`title:<key>`, `about:<part>` and `about:<part>:<which>` on About me, `project:<repo>:<part>`, and `rail:<label>` from before), which the admin panel also uses to turn them back into words. Names from the Weekdays side (`job:<org>-<role>`, `resume-pdf` and the like) keep their labels there so old visits still read well. A new link on the title screen or About me needs a `data-track` name, and a new kind of name needs a label in `trackLabel`. Names must match `^[a-z0-9][a-z0-9:._-]{0,59}$`, which [api/track/payload.js](../api/track/payload.js) checks.
 
 ## Privacy model
 

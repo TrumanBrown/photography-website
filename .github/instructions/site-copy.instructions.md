@@ -50,6 +50,10 @@ thrown out rather than edited.
   which way something faces, or the flash. That's alt text talking; nobody describes their
   own photo that way.
 - **No summarising clause at the end** that restates what was just said.
+- **No labels about the words themselves.** A note doesn't say where it came from ("My words,
+  from the birding page") or that it's a draft, and a count isn't explained with trivia ("Three
+  tied at 8 photos each"). He called both "so much like AI" on About me (2026-12-04). A heading and
+  his words are enough.
 - Prefer a real detail or an opinion over a balanced description. "There's no gentle
   way up it" and "which I did not expect" read as a person; "offering a variety of
   subjects" does not.

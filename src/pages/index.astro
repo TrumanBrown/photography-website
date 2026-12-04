@@ -2,20 +2,20 @@
 /**
  * The front door. It opens on the title screen (TitleScreen.astro): my name
  * in the sky of a photo from the Cascades and three ways in, Photographs,
- * Things to try and Side projects. Side projects opens the page under it,
- * /#projects: the archive's frame with me in the rail, my line and the three
- * side projects. The archive itself is /photographs/.
+ * Things to try and About me. About me is the page under it, /#about
+ * (AboutSheet.astro), over the same photo. /#projects lands on its side
+ * projects and an old /#weekdays on its top. The archive is /photographs/.
  */
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import TitleScreen from "@/components/TitleScreen.astro";
-import Projects from "@/components/about/Projects.astro";
+import AboutSheet from "@/components/about/AboutSheet.astro";
 import { sortSessions, sessionSlug, splitSessionTitle } from "@/lib/sessions";
 import { sortHobbies, thingsToTryLine } from "@/lib/hobbies";
 import { jsonForScript } from "@/lib/html";
 import { instagramUrl } from "@/lib/instagram";
 import { defaultPreview } from "@/lib/og";
-import { INTRO, LINKS, PROJECTS_LINE } from "@/lib/about";
+import { ABOUT_LINE, LINKS } from "@/lib/about";
 import tarn from "@/lib/title/tarn.json";
 import { siteConfig } from "../../site.config";
 
@@ -108,60 +108,23 @@ const pageSchema = sitePhoto && {
     trips={sessions.length}
     places={places.size}
     thingsLine={thingsToTryLine(hobbies)}
-    projectsLine={PROJECTS_LINE}
+    aboutLine={ABOUT_LINE}
     linkedin={link("LinkedIn")}
     github={link("GitHub")}
     info={titleInfo}
   />
 
-  <div class="door">
-    <span id="projects" class="door-anchor" aria-hidden="true"></span>
-    <p class="dintro">{INTRO}</p>
-    <Projects />
-  </div>
+  <AboutSheet />
 </BaseLayout>
 
-<style>
-  /* One centered column, as wide as the footer's, so a wide screen keeps
-     the page together instead of leaving its right third empty. */
-  .door {
-    position: relative;
-    max-width: calc(1104px + var(--gutter) * 2);
-    margin-inline: auto;
-    padding: 28px 0 4vh;
-  }
-  /* Where /#projects lands: the top of the page. */
-  .door-anchor {
-    position: absolute;
-    top: 0;
-  }
-  .dintro {
-    margin: 0 var(--gutter);
-    max-width: 60ch;
-    font-size: 17px;
-    font-weight: 300;
-    line-height: 1.55;
-    color: var(--ink-3);
-  }
-  @media (max-width: 899px) {
-    .door {
-      padding-top: 18px;
-    }
-    .dintro {
-      font-size: 15px;
-    }
-  }
-</style>
-
 <script>
-  /* The tab says which page is showing: "Truman Brown | Side projects" under
-     the title screen. */
+  /* The tab says which page is showing: "Truman Brown | About me" under the
+     title screen. */
   const baseTitle = document.title;
   const nameTab = () => {
-    document.title =
-      location.hash === "#projects"
-        ? `${baseTitle} | Side projects`
-        : baseTitle;
+    document.title = /^#(about|projects|weekdays)$/.test(location.hash)
+      ? `${baseTitle} | About me`
+      : baseTitle;
   };
   nameTab();
   window.addEventListener("hashchange", nameTab);

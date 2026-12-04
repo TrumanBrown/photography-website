@@ -1,0 +1,1702 @@
+---
+/**
+ * About me, the page under the title screen at /#about (index.astro). Mock C
+ * from the About me round (mocks/about-me/), approved on 2026-12-04: a sheet
+ * of glass panels over the title screen's tarn photo, in its pixel type and
+ * colours. The counts, my a6700 turning in 3D with its three lenses, my
+ * favorite animals (each opening its page of photos, /animals/<slug>/), my
+ * hobbies, two notes and the side projects.
+ *
+ * Like the title screen it keeps its own look in both themes
+ * (site-design.instructions.md): the photo, the glass and the type are the
+ * same in light and dark.
+ */
+import { getCollection } from "astro:content";
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import me from "@/assets/about/me-everest.jpg";
+import poster from "@/assets/about/cozy-critter.jpg";
+import {
+  CAMERA,
+  COZY_VIDEO,
+  FIRST_CAMERA,
+  HOME,
+  INATURALIST_USER,
+  LENSES,
+  LINKS,
+  PROJECTS,
+  SALAMANDER_NOTE,
+  monthLabel,
+} from "@/lib/about";
+import { ANIMALS, photosOf, sameFile } from "@/lib/animals";
+import { coverFileOf } from "@/lib/archive";
+import {
+  BUILD_FETCH,
+  fetchSpeciesTotal,
+  loadOnce,
+} from "@/lib/hobbies/birding-inat";
+import { hobbySlug, isPuzzle, sortHobbies } from "@/lib/hobbies";
+import { instagramUrl } from "@/lib/instagram";
+import { countryOf } from "@/lib/places";
+import { sessionSlug, sortSessions, splitSessionTitle } from "@/lib/sessions";
+import { projectName } from "@/lib/track-names";
+import { DIR, SIZES } from "@/lib/title/frame";
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/content/sessions/**/images/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}",
+  { eager: true },
+);
+const imageFor = (slug: string, file: string) =>
+  images[`/src/content/sessions/${slug}/images/${file}`]?.default;
+
+const sessions = sortSessions(await getCollection("sessions"));
+const hobbies = sortHobbies(await getCollection("hobbies"));
+const fmt = (n: number) => n.toLocaleString("en-US");
+const all = sessions.flatMap((session, s) =>
+  session.data.images.map((image, i) => ({ session, image, s, i })),
+);
+const ratio = (i: { width: number; height: number }) => i.width / i.height;
+const photoHref = (slug: string, index: number) =>
+  `/sessions/${slug}/#photo-${index + 1}`;
+
+/* ---------- The counts ---------- */
+
+const places = new Set(
+  sessions.map((s) => s.data.location?.trim()).filter(Boolean),
+);
+const countries = new Set(
+  sessions.map((s) => countryOf(s.data.location ?? "")).filter(Boolean),
+);
+const firstMonth = sessions
+  .map((s) => s.data.date)
+  .sort()[0]
+  ?.slice(0, 7);
+// The species on my iNaturalist, read at build. If iNaturalist doesn't
+// answer, the species my captions name stand in, and the line says so.
+const inatSpecies = await loadOnce(`species-total:${INATURALIST_USER}`, () =>
+  fetchSpeciesTotal(INATURALIST_USER, BUILD_FETCH),
+).catch(() => null);
+const captionSpecies = new Set(
+  all.flatMap(({ image }) => {
+    const m = /\(([A-Z][a-z]+ [a-z-]+)\)/.exec(image.caption ?? "");
+    return m ? [m[1]] : [];
+  }),
+).size;
+const hobbyList = hobbies.filter((h) => !isPuzzle(h));
+const puzzles = hobbies.filter(isPuzzle);
+const stats = [
+  { n: fmt(all.length), label: "Photos", line: "on the site" },
+  {
+    n: fmt(sessions.length),
+    label: "Photo sessions",
+    line: firstMonth ? `since ${monthLabel(firstMonth)}` : "",
+  },
+  { n: fmt(places.size), label: "Places", line: "in the archive" },
+  { n: fmt(countries.size), label: "Countries", line: "so far" },
+  inatSpecies
+    ? { n: fmt(inatSpecies), label: "Species", line: "on my iNaturalist" }
+    : {
+        n: fmt(captionSpecies),
+        label: "Species",
+        line: "named in my captions",
+      },
+  {
+    n: fmt(hobbyList.length),
+    label: "Hobbies",
+    line: `and ${puzzles.length} daily puzzles`,
+  },
+];
+
+/* ---------- The camera and its lenses ---------- */
+
+const onCamera = (raw: string | undefined) => raw === CAMERA.exif;
+const bodyCount = all.filter(({ image }) =>
+  onCamera(image.exif?.camera),
+).length;
+const firstCount = all.filter(
+  ({ image }) => image.exif?.camera === FIRST_CAMERA.exif,
+).length;
+/* Three photos for each lens, each from a different session, newest first:
+   my picks for the lead photo where there are any, then any wide one. */
+const lenses = LENSES.map((lens) => {
+  const shot = all.filter(({ image }) => image.exif?.lens === lens.exif);
+  const wide = shot.filter(({ image }) => ratio(image) >= 1.2);
+  const picked = [
+    ...wide.filter(({ session, image }) =>
+      session.data.showcase.some((f) => sameFile(image.file, f)),
+    ),
+    ...wide,
+  ];
+  const seen = new Set<string>();
+  const photos = picked
+    .filter(({ session }) => {
+      const slug = sessionSlug(session);
+      if (seen.has(slug)) return false;
+      seen.add(slug);
+      return true;
+    })
+    .slice(0, 3)
+    .flatMap(({ session, image, i }) => {
+      const slug = sessionSlug(session);
+      const src = imageFor(slug, image.file);
+      return src
+        ? [
+            {
+              src,
+              href: photoHref(slug, i),
+              alt:
+                image.alt ||
+                image.caption ||
+                `Photograph from ${splitSessionTitle(session.data.title).label}`,
+            },
+          ]
+        : [];
+    });
+  return { ...lens, count: shot.length, photos };
+});
+
+/* ---------- My favorite animals ---------- */
+
+const animals = ANIMALS.map((group) => {
+  const photos = photosOf(group, sessions);
+  const cover = sessions.find((s) => sessionSlug(s) === group.cover.session);
+  const coverImage = cover?.data.images.find((i) =>
+    sameFile(i.file, group.cover.file),
+  );
+  const fallback = photos[0];
+  const pick =
+    coverImage && cover ? { session: cover, image: coverImage } : fallback;
+  const src = pick
+    ? imageFor(sessionSlug(pick.session), pick.image.file)
+    : undefined;
+  const caption = pick?.image.caption ?? "";
+  const m = /^(.*?) \(([^)]+)\)(.*)$/.exec(caption);
+  return {
+    group,
+    count: photos.length,
+    src,
+    alt: pick?.image.alt || caption || group.name,
+    caption: m
+      ? { name: m[1], latin: m[2], rest: m[3] }
+      : { name: caption, latin: "", rest: "" },
+    custom: pick === fallback ? null : group.cover,
+  };
+});
+
+/* ---------- Notes ---------- */
+
+const birding = hobbies.find((h) => hobbySlug(h) === "birding");
+const spark = birding?.data.spark;
+
+/* ---------- Side projects ---------- */
+
+// The newest session's header photograph, chosen the way its page chooses
+// its banner.
+const newest = sessions[0];
+const coverEntry = newest?.data.images.find(
+  (i) => i.file === coverFileOf(newest),
+);
+const sitePick = newest
+  ? (newest.data.images.find((i) => i.file === newest.data.banner) ??
+    (coverEntry && ratio(coverEntry) >= 1.2
+      ? coverEntry
+      : newest.data.images.reduce((a, b) => (ratio(b) > ratio(a) ? b : a))))
+  : undefined;
+const siteImage =
+  newest && sitePick ? imageFor(sessionSlug(newest), sitePick.file) : undefined;
+const siteLabel = newest ? splitSessionTitle(newest.data.title).label : "";
+const watchUrl = `https://www.youtube.com/watch?v=${COZY_VIDEO.youtubeId}`;
+
+/* ---------- Links and the photo behind ---------- */
+
+const instagram = instagramUrl();
+const link = (label: string) =>
+  LINKS.find((entry) => entry.label === label)?.href ?? "";
+const srcset = (kind: "land" | "tall") =>
+  Object.keys(SIZES[kind])
+    .map((w) => `${DIR}photo-${kind}-${w}.webp ${w}w`)
+    .join(", ");
+---
+
+<div class="world" aria-hidden="true">
+  <picture>
+    <source
+      media="(max-aspect-ratio: 4/5)"
+      sizes="max(103vw, 87vh)"
+      srcset={srcset("tall")}
+    />
+    <img
+      data-about-photo
+      src={`${DIR}photo-land-1920.webp`}
+      srcset={srcset("land")}
+      sizes="max(103vw, 156vh)"
+      width="1920"
+      height="1280"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+</div>
+
+<div class="sheet" data-about>
+  <span id="about" class="anchor" aria-hidden="true"></span>
+  <span id="weekdays" class="anchor" aria-hidden="true"></span>
+  <nav class="top" aria-label="Where to go">
+    <a
+      class="key-s glass px"
+      href="/"
+      data-about-back
+      data-track="about:title-screen">← Title screen</a
+    >
+    <span class="top-r">
+      <a
+        class="key-s glass px"
+        href="/photographs/"
+        data-open="page"
+        data-track="about:photographs">Photographs</a
+      >
+      <a
+        class="key-s glass px"
+        href="/hobbies/"
+        data-open="page"
+        data-track="about:things-to-try">Things to try</a
+      >
+    </span>
+  </nav>
+
+  <header class="who">
+    <a
+      class="avatar"
+      href="/sessions/mt-everest-may-2026/"
+      data-track="about:everest-photo"
+      aria-label="Me in front of Everest's north face. Opens the Everest session."
+    >
+      <Picture
+        src={me}
+        alt=""
+        widths={[160, 320]}
+        sizes="(min-width: 641px) 132px, 84px"
+        formats={["webp"]}
+        fallbackFormat="jpeg"
+        loading="lazy"
+      />
+    </a>
+    <div class="who-t">
+      <h1 class="name px25">Truman Brown</h1>
+      <p class="home px">{HOME}</p>
+      <nav class="links" aria-label="Elsewhere">
+        <a
+          class="glass"
+          href={link("GitHub")}
+          target="_blank"
+          rel="me noopener noreferrer"
+          data-track="about:github"
+          ><svg viewBox="0 0 16 16" aria-hidden="true"
+            ><path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+            ></path></svg
+          >GitHub</a
+        >
+        <a
+          class="glass"
+          href={link("LinkedIn")}
+          target="_blank"
+          rel="me noopener noreferrer"
+          data-track="about:linkedin"
+          ><svg viewBox="0 0 16 16" aria-hidden="true"
+            ><path
+              d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"
+            ></path></svg
+          >LinkedIn</a
+        >
+        <a
+          class="glass"
+          href={link("iNaturalist")}
+          target="_blank"
+          rel="me noopener noreferrer"
+          data-track="about:inaturalist">iNaturalist</a
+        >
+        {
+          instagram && (
+            <a
+              class="glass"
+              href={instagram}
+              target="_blank"
+              rel="me noopener noreferrer"
+              data-track="about:instagram"
+            >
+              Instagram
+            </a>
+          )
+        }
+        <button
+          type="button"
+          class="glass"
+          data-contact-open
+          data-track="about:write-to-me">Write to me</button
+        >
+      </nav>
+    </div>
+  </header>
+
+  <section class="stats glass" aria-label="Counts">
+    {
+      stats.map((s) => (
+        <div class="stat">
+          <b class="px25 tabular-nums">{s.n}</b>
+          <span class="px">{s.label}</span>
+          <small>{s.line}</small>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="equip glass panel" aria-labelledby="eq-h">
+    <div class="ph">
+      <h2 id="eq-h" class="px">Equipment</h2>
+      <span class="meta tabular-nums"
+        >{CAMERA.name} · {fmt(bodyCount)} photos</span
+      >
+    </div>
+    <div
+      class="slot"
+      data-cam
+      tabindex="0"
+      role="img"
+      aria-label={`A pixel ${CAMERA.name} you can turn. Drag it, or use the arrow keys.`}
+    >
+      <span class="wait px">Loading...</span>
+      <div class="slot-foot px">
+        <span>Drag to turn</span>
+        <button type="button" class="glass" data-cam-pause hidden>Pause</button>
+      </div>
+    </div>
+    <div class="lenses" role="radiogroup" aria-label="Lens" data-lenses>
+      {
+        lenses.map((lens, i) => (
+          <button
+            type="button"
+            class="lens glass"
+            role="radio"
+            aria-checked={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            data-lens={lens.id}
+            data-track={`about:lens:${lens.id}`}
+          >
+            <span class="l1 px">{lens.short}</span>
+            <span class="l2 tabular-nums">{fmt(lens.count)} photos</span>
+          </button>
+        ))
+      }
+    </div>
+    {
+      lenses.map((lens, i) => (
+        <div class="equipped" data-lens-photos={lens.id} hidden={i !== 0}>
+          <div class="eq-pics">
+            {lens.photos.map((p) => (
+              <a href={p.href} data-track={`about:lens-photo:${lens.id}`}>
+                <Picture
+                  src={p.src}
+                  alt={p.alt}
+                  widths={[240, 480]}
+                  sizes="(min-width: 1100px) 150px, 30vw"
+                  formats={["webp"]}
+                  fallbackFormat="jpeg"
+                  loading="lazy"
+                />
+              </a>
+            ))}
+          </div>
+          <p class="eq-line">
+            Sony {lens.exif}.
+            {i === 0 && firstCount > 0 && (
+              <>
+                {" "}
+                Before the a6700 I shot on a {FIRST_CAMERA.name}, which took{" "}
+                {fmt(firstCount)} of the photos here.
+              </>
+            )}
+          </p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="best glass panel" aria-labelledby="an-h">
+    <div class="ph">
+      <h2 id="an-h" class="px">Favorite animals</h2>
+    </div>
+    <ul class="beasts">
+      {
+        animals.map((a) => (
+          <li class="beast">
+            <a
+              href={`/animals/${a.group.slug}/`}
+              data-track={`about:animal:${a.group.slug}`}
+            >
+              <span class="pic">
+                {a.src && (
+                  <Picture
+                    src={a.src}
+                    alt={a.alt}
+                    widths={[320, 640]}
+                    sizes="(min-width: 1100px) 220px, 78vw"
+                    formats={["webp"]}
+                    fallbackFormat="jpeg"
+                    loading="lazy"
+                    style={
+                      a.custom
+                        ? `object-position:${a.custom.focus};transform-origin:${a.custom.focus};transform:scale(${a.custom.zoom ?? 1})`
+                        : undefined
+                    }
+                  />
+                )}
+                <span class="go glass px" aria-hidden="true">
+                  See all →
+                </span>
+              </span>
+              <span class="txt">
+                <span class="b-name px">{a.group.name}</span>
+                <span class="seen px tabular-nums">{fmt(a.count)} photos</span>
+                <span class="cap">
+                  {a.caption.name}
+                  {a.caption.latin && <i>({a.caption.latin})</i>}
+                  {a.caption.rest.replace(/^,\s*/, "· ")}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="skills glass panel" aria-labelledby="ho-h">
+    <div class="ph">
+      <h2 id="ho-h" class="px">Hobbies</h2>
+      <a class="meta" href="/hobbies/" data-open="page">Things to try →</a>
+    </div>
+    <ul class="skill-list">
+      {
+        hobbyList.map((h) => (
+          <li class="skill">
+            <a
+              href={`/hobbies/${hobbySlug(h)}/`}
+              data-track={`about:hobby:${hobbySlug(h)}`}
+            >
+              <b class="px">{h.data.title}</b>
+              <span class="sk-s">{h.data.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="daily">
+      {puzzles.length} daily puzzles:
+      <span class="pz">
+        {
+          puzzles.map((p) => (
+            <span>
+              <a href={`/hobbies/${hobbySlug(p)}/`}>{p.data.title}</a>
+            </span>
+          ))
+        }
+      </span>
+    </p>
+  </section>
+
+  <section class="notes glass panel" aria-labelledby="no-h">
+    <div class="ph"><h2 id="no-h" class="px">Notes</h2></div>
+    <div class="note-list">
+      {
+        spark && (
+          <div class="note">
+            <h3 class="px">
+              <a href="/hobbies/birding/">My spark bird</a>
+            </h3>
+            <p>{spark.story[0]}</p>
+          </div>
+        )
+      }
+      <div class="note">
+        <h3 class="px">Salamanders</h3>
+        <p>{SALAMANDER_NOTE}</p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="quests glass panel"
+    id="projects"
+    aria-labelledby="qu-h"
+    data-track-section="projects"
+  >
+    <div class="ph">
+      <h2 id="qu-h" class="px">Side projects</h2>
+      <a
+        class="meta"
+        href="https://github.com/TrumanBrown"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="github-profile">More on GitHub ↗</a
+      >
+    </div>
+    <ul class="quest-list">
+      {
+        PROJECTS.map((project) => (
+          <li
+            class="quest"
+            data-led-radar={project.media === "radar" ? "" : undefined}
+            data-project-video={project.media === "video" ? "" : undefined}
+            data-youtube-id={
+              project.media === "video" ? COZY_VIDEO.youtubeId : undefined
+            }
+            data-title={
+              project.media === "video" ? COZY_VIDEO.title : undefined
+            }
+          >
+            <div class:list={["qp", `qp-${project.media}`]}>
+              {project.media === "site" && newest && siteImage && (
+                <a
+                  href={`/sessions/${sessionSlug(newest)}/`}
+                  data-track={projectName(project, "session")}
+                  aria-label={`Open the newest session, ${siteLabel}`}
+                >
+                  <Picture
+                    src={siteImage}
+                    alt={sitePick?.alt || sitePick?.caption || siteLabel}
+                    widths={[480, 800]}
+                    sizes="(min-width: 1100px) 380px, 78vw"
+                    formats={["webp"]}
+                    fallbackFormat="jpeg"
+                    loading="lazy"
+                  />
+                </a>
+              )}
+              {project.media === "video" && (
+                <div class="qp-frame" data-project-video-frame>
+                  <a
+                    href={watchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-project-video-play
+                    data-track={projectName(project, "play")}
+                    aria-label={`Play ${COZY_VIDEO.title}`}
+                  >
+                    <Picture
+                      src={poster}
+                      alt=""
+                      widths={[480, 800]}
+                      sizes="(min-width: 1100px) 380px, 78vw"
+                      formats={["webp"]}
+                      fallbackFormat="jpeg"
+                      loading="lazy"
+                    />
+                  </a>
+                </div>
+              )}
+              {project.media === "radar" && (
+                <canvas
+                  width="320"
+                  height="320"
+                  role="img"
+                  aria-label="A 64 by 64 LED radar of the planes over Seattle."
+                />
+              )}
+            </div>
+            <h3 class="px">{project.name}</h3>
+            <p class="q-meta tabular-nums">
+              {project.lang} · since {monthLabel(project.since)}
+            </p>
+            <p>{project.blurb}</p>
+            {project.media === "radar" && <p class="sr-only" data-radar-says />}
+            <p class="ql">
+              {project.media === "video" && (
+                <button
+                  type="button"
+                  class="proj-play"
+                  data-project-video-play
+                  data-track={projectName(project, "play")}
+                >
+                  Play
+                </button>
+              )}
+              {project.media === "radar" && (
+                <button
+                  type="button"
+                  data-radar-pause
+                  data-track={projectName(project, "pause")}
+                >
+                  Pause
+                </button>
+              )}
+              <a
+                href={`https://github.com/TrumanBrown/${project.repo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track={projectName(project, "code")}
+              >
+                Code on GitHub ↗
+              </a>
+              {project.media === "video" && (
+                <a
+                  href={watchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track={projectName(project, "youtube")}
+                >
+                  YouTube ↗
+                </a>
+              )}
+              {project.media === "radar" && (
+                <span class="q-state" data-radar-state>
+                  Live
+                </span>
+              )}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</div>
+
+<style>
+  /* The title screen's colours: slate and snow from the photo, glass tinted
+     from its deep blue. */
+  .sheet,
+  .world {
+    --slate: #122a5b;
+    --snow: #f5f8fc;
+    --g-tint: 14 23 44;
+    --g-a: 0.34;
+    --t-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --spring: linear(
+      0,
+      0.009,
+      0.035 2.1%,
+      0.141 4.4%,
+      0.723 12.9%,
+      0.938 16.7%,
+      1.017 19.4%,
+      1.067,
+      1.077 23.6%,
+      1.068 25.4%,
+      1.002 31.8%,
+      0.991 34.4%,
+      0.999 41.9%,
+      1
+    );
+    --fp: 3px;
+  }
+  .px {
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .px25 {
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-weight: 400;
+  }
+
+  /* The photo, fixed behind everything, moving a little against the pointer. */
+  /* The photo runs 14px past each edge, inside a layer clipped to the
+     window, so the drift never shows an edge or widens a phone's page. */
+  .world {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #7fade2;
+  }
+  .world :global(img) {
+    position: absolute;
+    top: -14px;
+    left: -14px;
+    width: calc(100% + 28px);
+    height: calc(100% + 28px);
+    object-fit: cover;
+    object-position: 42% 40%;
+    transition: transform 900ms var(--t-ease);
+  }
+  .world::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(18 42 91 / 0) 40%,
+      rgb(18 42 91 / 0.35)
+    );
+  }
+
+  /* Glass, as the title screen's keys: tint from the photo, a bright rim. */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    border-radius: 14px;
+    background: rgb(var(--g-tint) / var(--g-a));
+    -webkit-backdrop-filter: blur(14px) saturate(1.7);
+    backdrop-filter: blur(14px) saturate(1.7);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      0 1px 2px rgb(4 12 28 / 0.14),
+      0 14px 34px -16px rgb(4 12 28 / 0.6);
+  }
+
+  .sheet {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 32px 40px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+    color: var(--snow);
+    font:
+      500 13px/1.45 "Title Franklin",
+      ui-sans-serif,
+      system-ui,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  :where(.sheet) a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(.sheet) button {
+    font: inherit;
+    color: inherit;
+  }
+  .sheet :focus-visible {
+    outline: 2px solid var(--snow);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgb(4 12 28 / 0.55);
+  }
+  .anchor {
+    position: absolute;
+    top: 0;
+  }
+  .top {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .top-r {
+    display: flex;
+    gap: 8px;
+  }
+  .key-s {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 21px;
+    white-space: nowrap;
+    transition: transform 70ms var(--t-ease);
+  }
+  .key-s:active {
+    transform: translateY(2px) scale(0.985);
+  }
+
+  /* The player: portrait, name, home. */
+  .who {
+    grid-column: 1 / span 7;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    padding: 8px 0 4px;
+  }
+  .avatar {
+    width: 132px;
+    flex: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 var(--fp) var(--slate),
+      0 0 0 calc(var(--fp) * 2) var(--snow),
+      0 14px 34px -12px rgb(4 12 28 / 0.6);
+  }
+  .avatar :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .name {
+    margin: 0;
+    font-size: 92px;
+    line-height: 0.86;
+    white-space: nowrap;
+    color: var(--snow);
+    text-shadow:
+      calc(-1 * var(--fp)) 0 0 var(--slate),
+      var(--fp) 0 0 var(--slate),
+      0 calc(-1 * var(--fp)) 0 var(--slate),
+      0 var(--fp) 0 var(--slate),
+      calc(-1 * var(--fp)) calc(-1 * var(--fp)) 0 var(--slate),
+      var(--fp) calc(-1 * var(--fp)) 0 var(--slate),
+      calc(-1 * var(--fp)) var(--fp) 0 var(--slate),
+      var(--fp) var(--fp) 0 var(--slate),
+      calc(2 * var(--fp)) calc(2 * var(--fp)) 0 rgb(18 42 91 / 0.55);
+  }
+  .home {
+    margin: 12px 0 0;
+    font-size: 22px;
+    text-shadow: 0 1px 0 rgb(4 12 28 / 0.45);
+  }
+  .links {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .links a,
+  .links button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    font:
+      500 12.5px/1 "Title Franklin",
+      sans-serif;
+    transition: transform 70ms var(--t-ease);
+  }
+  .links a:active,
+  .links button:active {
+    transform: translateY(2px) scale(0.985);
+  }
+  .links svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+  }
+
+  /* Counts. */
+  .stats {
+    grid-column: 8 / -1;
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 6px;
+  }
+  .stat {
+    padding: 10px 12px 12px;
+  }
+  .stat + .stat {
+    box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.14);
+  }
+  .stat:nth-child(4) {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  }
+  .stat:nth-child(5),
+  .stat:nth-child(6) {
+    box-shadow:
+      inset 1px 0 0 rgb(255 255 255 / 0.14),
+      inset 0 1px 0 rgb(255 255 255 / 0.14);
+  }
+  .stat b {
+    display: block;
+    font-size: 44px;
+    line-height: 0.9;
+    text-shadow: 0 2px 0 rgb(4 12 28 / 0.4);
+  }
+  .stat span {
+    display: block;
+    margin-top: 4px;
+    font-size: 17px;
+    line-height: 1;
+    color: rgb(245 248 252 / 0.9);
+  }
+  .stat small {
+    display: block;
+    margin-top: 3px;
+    font-size: 10.5px;
+    color: rgb(245 248 252 / 0.78);
+  }
+
+  .panel {
+    padding: 16px 18px 18px;
+  }
+  .ph {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 12px;
+  }
+  .ph h2 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1;
+    text-shadow: 0 1px 0 rgb(4 12 28 / 0.4);
+  }
+  .ph .meta {
+    font-size: 11.5px;
+    color: rgb(245 248 252 / 0.85);
+  }
+
+  /* Equipment. */
+  .equip {
+    grid-column: 1 / span 5;
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+  }
+  .slot {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    border-radius: 10px;
+    background: rgb(var(--g-tint) / 0.25);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      inset 0 2px 10px rgb(4 12 28 / 0.35);
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .slot:global(.dragging) {
+    cursor: grabbing;
+  }
+  /* The title screen's grid, faint, so the pixels sit on it. */
+  .slot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .slot :global(canvas) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 200ms linear;
+  }
+  .slot:global(.cam-ready) :global(canvas) {
+    opacity: 1;
+  }
+  .wait {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    font-size: 18px;
+    color: rgb(245 248 252 / 0.85);
+  }
+  .slot:global(.cam-ready) .wait {
+    display: none;
+  }
+  .slot-foot {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    color: rgb(245 248 252 / 0.88);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .slot-foot button {
+    pointer-events: auto;
+    height: 30px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    font-size: 16px;
+  }
+  .lenses {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .lens {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 12px 11px;
+    border: 0;
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform 70ms var(--t-ease),
+      background-color 120ms linear;
+  }
+  .lens .l1 {
+    font-size: 23px;
+    line-height: 1;
+    transition: transform 260ms var(--spring);
+  }
+  .lens .l2 {
+    font-size: 11.5px;
+    color: rgb(245 248 252 / 0.88);
+    transition: transform 260ms var(--spring);
+  }
+  .lens[aria-checked="true"] {
+    background: rgb(245 248 252 / 0.92);
+    color: var(--slate);
+  }
+  .lens[aria-checked="true"] .l2 {
+    color: rgb(18 42 91 / 0.88);
+  }
+  .lens:active {
+    transform: translateY(2px) scale(0.985);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lens:hover:not([aria-checked="true"]) .l1,
+    .lens:hover:not([aria-checked="true"]) .l2 {
+      transform: translateX(6px);
+    }
+  }
+  .equipped[hidden] {
+    display: none;
+  }
+  .eq-pics {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .eq-pics a {
+    display: block;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12);
+  }
+  .eq-pics :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .eq-line {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: rgb(245 248 252 / 0.88);
+  }
+
+  /* Favorite animals: each card opens its page of photos. */
+  .best {
+    grid-column: 6 / span 7;
+  }
+  .beasts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .beast > a {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgb(var(--g-tint) / 0.3);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .pic {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  .pic :global(picture),
+  .pic :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .go {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 18px;
+    transition: transform 160ms var(--t-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .beast > a:hover .go {
+      transform: translateX(-4px);
+    }
+  }
+  .beast > a:active .go {
+    transform: translateY(2px) scale(0.96);
+  }
+  .txt {
+    display: block;
+    padding: 9px 11px 11px;
+  }
+  .b-name {
+    display: block;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .seen {
+    display: block;
+    margin-top: 3px;
+    font-size: 16px;
+    line-height: 1;
+    color: rgb(245 248 252 / 0.85);
+  }
+  .cap {
+    display: block;
+    margin-top: 6px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: rgb(245 248 252 / 0.92);
+  }
+  .cap i {
+    font-style: normal;
+    color: rgb(245 248 252 / 0.75);
+  }
+
+  /* Hobbies, as keys: words only (a plate this small reads as dots). */
+  .skills {
+    grid-column: 6 / span 7;
+  }
+  .skill-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .skill a {
+    display: block;
+    height: 100%;
+    min-height: 76px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgb(var(--g-tint) / 0.3);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    transition:
+      transform 70ms var(--t-ease),
+      background-color 120ms linear;
+  }
+  .skill a:active {
+    transform: translateY(2px) scale(0.985);
+  }
+  .skill b {
+    display: block;
+    font-size: 21px;
+    line-height: 1;
+  }
+  .sk-s {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.3;
+    color: rgb(245 248 252 / 0.85);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .skill a:hover {
+      background: rgb(var(--g-tint) / 0.12);
+    }
+  }
+  .daily {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: rgb(245 248 252 / 0.88);
+  }
+  /* The commas sit straight after each name, whatever the markup's spacing:
+     a flex box drops the whitespace inside it. */
+  .pz > span {
+    display: inline-flex;
+  }
+  .pz > span:not(:last-child)::after {
+    content: ",";
+  }
+  .daily a,
+  .note h3 a {
+    text-decoration: underline;
+    text-decoration-color: rgb(245 248 252 / 0.4);
+    text-underline-offset: 3px;
+  }
+
+  /* Notes, two side by side. */
+  .notes {
+    grid-column: 1 / -1;
+  }
+  .note-list {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 14px 28px;
+  }
+  .note h3 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .note p {
+    margin: 0;
+    max-width: 68ch;
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgb(245 248 252 / 0.94);
+  }
+
+  /* Side projects, the whole width, so nothing sits empty beside them. */
+  .quests {
+    grid-column: 1 / -1;
+  }
+  .quest-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  /* Its own containing block, so the radar's screen-reader line stays inside
+     the phone's sideways scroller instead of widening the page. */
+  .quest {
+    position: relative;
+  }
+  .qp {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #050505;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .qp a,
+  .qp-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .qp :global(picture),
+  .qp :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .qp :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .qp canvas {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 100%;
+    width: auto;
+    aspect-ratio: 1;
+    image-rendering: pixelated;
+  }
+  .quest h3 {
+    margin: 10px 0 0;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .q-meta {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    color: rgb(245 248 252 / 0.8);
+  }
+  .quest p {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgb(245 248 252 / 0.94);
+  }
+  .quest .ql {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 14px;
+  }
+  .ql a,
+  .ql button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgb(245 248 252 / 0.4);
+    text-underline-offset: 3px;
+    font:
+      500 12.5px/1.6 "Title Franklin",
+      sans-serif;
+  }
+  .q-state {
+    margin-left: auto;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(245 248 252 / 0.8);
+  }
+  .quest:global(.is-live) .proj-play {
+    display: none;
+  }
+
+  /* The panels come in quickly, the way the title screen's menu does. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet > :not(.anchor) {
+      animation: rise 260ms var(--t-ease) backwards;
+    }
+    .sheet > .who {
+      animation-delay: 30ms;
+    }
+    .sheet > .stats {
+      animation-delay: 60ms;
+    }
+    .sheet > .equip {
+      animation-delay: 90ms;
+    }
+    .sheet > .best {
+      animation-delay: 120ms;
+    }
+    .sheet > .skills {
+      animation-delay: 150ms;
+    }
+    .sheet > .notes {
+      animation-delay: 180ms;
+    }
+    .sheet > .quests {
+      animation-delay: 210ms;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .world :global(img),
+    .lens,
+    .lens .l1,
+    .lens .l2,
+    .skill a,
+    .go,
+    .slot :global(canvas) {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1099px) {
+    .who,
+    .stats,
+    .equip,
+    .best,
+    .skills {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .stats {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .stat:nth-child(n) {
+      box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.14);
+    }
+    .stat:first-child {
+      box-shadow: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .sheet,
+    .world {
+      --fp: 2px;
+    }
+    .sheet {
+      padding: 14px 14px 32px;
+      gap: 12px;
+    }
+    .top .top-r {
+      display: none;
+    }
+    .who {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 4px 14px;
+      align-items: end;
+    }
+    .who-t {
+      display: contents;
+    }
+    .avatar {
+      grid-row: 1 / span 2;
+      align-self: center;
+      width: 84px;
+      border-radius: 10px;
+    }
+    .name {
+      grid-column: 2;
+      font-size: 50px;
+      white-space: normal;
+    }
+    .home {
+      grid-column: 2;
+      align-self: start;
+      font-size: 18px;
+      margin-top: 8px;
+    }
+    .links {
+      grid-column: 1 / -1;
+      margin-top: 12px;
+    }
+    .stats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .stat:nth-child(4) {
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+    }
+    .stat:nth-child(5),
+    .stat:nth-child(6) {
+      box-shadow:
+        inset 1px 0 0 rgb(255 255 255 / 0.14),
+        inset 0 1px 0 rgb(255 255 255 / 0.14);
+    }
+    .stat b {
+      font-size: 34px;
+    }
+    .panel {
+      padding: 14px 12px;
+    }
+    .beasts,
+    .quest-list {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 12px;
+      scrollbar-width: none;
+      margin: 0 -12px;
+      padding: 0 12px;
+    }
+    .beast,
+    .quest {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+    }
+    .skill-list {
+      grid-template-columns: 1fr 1fr;
+    }
+    .skill a {
+      min-height: 0;
+      padding: 12px;
+    }
+    .sk-s {
+      display: none;
+    }
+    .lens .l1 {
+      font-size: 19px;
+    }
+    .note-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<style is:global>
+  /* The site's footer, in the sheet's colours, over the bottom of the photo. */
+  .about-shell #site-footer {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+    border-color: rgb(255 255 255 / 0.2);
+    color: rgb(245 248 252 / 0.88);
+  }
+  .about-shell #site-footer a,
+  .about-shell #site-footer button {
+    color: rgb(245 248 252 / 0.88);
+  }
+  .about-shell #site-footer a:hover,
+  .about-shell #site-footer button:hover {
+    color: #f5f8fc;
+  }
+</style>
+
+<script>
+  import { initLedRadar } from "@/lib/led-radar";
+  import { embedSrc } from "@/lib/hobbies/hobby-video";
+  import type { Camera } from "@/lib/camera3d";
+  import type { Lens } from "@/lib/about";
+
+  const sheet = document.querySelector<HTMLElement>("[data-about]");
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const shown = () => Boolean(sheet && sheet.offsetParent !== null);
+
+  if (sheet) {
+    /* An old /#weekdays link (my resume, before December 2026) lands here
+       too, named for what it is now. */
+    if (location.hash === "#weekdays")
+      history.replaceState(history.state, "", "#about");
+
+    /* Back to the title screen without reloading the page: the title screen
+       listens for the address to change (src/lib/title/title.ts). */
+    sheet
+      .querySelector<HTMLAnchorElement>("[data-about-back]")
+      ?.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        history.pushState(null, "", "/");
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      });
+
+    /* The photo moves a touch against the pointer, like the title screen. */
+    const photo = document.querySelector<HTMLElement>("[data-about-photo]");
+    if (photo && !reduce() && matchMedia("(pointer: fine)").matches) {
+      let frame = 0;
+      window.addEventListener(
+        "pointermove",
+        (e: PointerEvent) => {
+          if (frame || !shown()) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            const x = (e.clientX / innerWidth - 0.5) * -12;
+            const y = (e.clientY / innerHeight - 0.5) * -8;
+            photo.style.transform = `translate(${x}px, ${y}px) scale(1.01)`;
+          });
+        },
+        { passive: true },
+      );
+    }
+
+    /* The lenses: a radio group that swaps the photos and the camera's lens. */
+    let cam: Camera | null = null;
+    const lensBox = sheet.querySelector<HTMLElement>("[data-lenses]");
+    const lensKeys = [
+      ...(lensBox?.querySelectorAll<HTMLElement>("[data-lens]") ?? []),
+    ];
+    let current = lensKeys[0]?.dataset.lens as Lens["id"] | undefined;
+    function pick(id: Lens["id"], focus = false): void {
+      if (id === current) return;
+      current = id;
+      for (const key of lensKeys) {
+        const on = key.dataset.lens === id;
+        key.setAttribute("aria-checked", String(on));
+        key.tabIndex = on ? 0 : -1;
+        if (on && focus) key.focus();
+      }
+      sheet!
+        .querySelectorAll<HTMLElement>("[data-lens-photos]")
+        .forEach((el) => (el.hidden = el.dataset.lensPhotos !== id));
+      cam?.setLens(id);
+    }
+    lensBox?.addEventListener("click", (e) => {
+      const key = (e.target as Element).closest<HTMLElement>("[data-lens]");
+      if (key) pick(key.dataset.lens as Lens["id"]);
+    });
+    lensBox?.addEventListener("keydown", (e) => {
+      const ids = lensKeys.map((k) => k.dataset.lens as Lens["id"]);
+      let i = ids.indexOf(current!);
+      if (e.key === "ArrowRight" || e.key === "ArrowDown")
+        i = (i + 1) % ids.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+        i = (i + ids.length - 1) % ids.length;
+      else return;
+      e.preventDefault();
+      pick(ids[i], true);
+    });
+
+    /* The camera loads three.js, so it waits until it's on screen and the
+       browser is idle. Under reduced motion it stays still until asked. */
+    const stage = sheet.querySelector<HTMLElement>("[data-cam]");
+    const pauseBtn = sheet.querySelector<HTMLButtonElement>("[data-cam-pause]");
+    if (stage) {
+      const io = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        const go = () =>
+          void import("@/lib/camera3d").then(({ mountCamera }) => {
+            const phone = innerWidth < 640;
+            cam = mountCamera(stage, {
+              lens: current ?? "18-135",
+              pixel: phone ? 3 : 4,
+              fit: phone ? 4.4 : 4.1,
+              palette: ["#122a5b", "#3c6198", "#8fb6e2", "#f5f8fc"],
+              accent: "#e0743a",
+            });
+            if (pauseBtn) {
+              pauseBtn.hidden = false;
+              pauseBtn.textContent = cam.paused ? "Turn" : "Pause";
+            }
+          });
+        if ("requestIdleCallback" in window)
+          requestIdleCallback(go, { timeout: 800 });
+        else setTimeout(go, 120);
+      });
+      io.observe(stage);
+      pauseBtn?.addEventListener("click", () => {
+        if (!cam) return;
+        cam.pause(!cam.paused);
+        pauseBtn.textContent = cam.paused ? "Turn" : "Pause";
+      });
+    }
+
+    sheet
+      .querySelectorAll<HTMLElement>("[data-led-radar]")
+      .forEach(initLedRadar);
+
+    /* Nothing loads from YouTube until someone presses play. Then the poster
+       becomes the privacy-enhanced player, starting at the top. */
+    sheet
+      .querySelectorAll<HTMLElement>("[data-project-video]")
+      .forEach((root) => {
+        const frame = root.querySelector<HTMLElement>(
+          "[data-project-video-frame]",
+        );
+        const id = root.dataset.youtubeId;
+        if (!frame || !id) return;
+        const play = (event: Event) => {
+          const e = event as MouseEvent;
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+          event.preventDefault();
+          if (root.classList.contains("is-live")) return;
+          const iframe = document.createElement("iframe");
+          iframe.src = embedSrc(id, {
+            start: 0,
+            autoplay: true,
+            origin: window.location.origin,
+          });
+          iframe.title = root.dataset.title ?? "Video";
+          iframe.allow =
+            "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          frame.replaceChildren(iframe);
+          root.classList.add("is-live");
+        };
+        root
+          .querySelectorAll("[data-project-video-play]")
+          .forEach((el) => el.addEventListener("click", play));
+      });
+  }
+</script>

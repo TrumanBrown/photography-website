@@ -2,11 +2,12 @@
  * The title screen at `/`: Truman's name in pixel letters in the sky of the
  * tarn photo, with the summit rising into the gap between "Truman" and
  * "Brown", glass keys for the three ways in (Photographs, Things to try,
- * Side projects) and three small ones (Write to me, LinkedIn, GitHub).
+ * About me) and three small ones (Write to me, LinkedIn, GitHub).
  *
- * The page under it is the side projects beside my rail (index.astro). Side
- * projects opens it at /#projects, on the same page: the title screen steps
- * aside for it and Back brings it back. Photographs and Things to try leave
+ * The page under it is About me (AboutSheet.astro), over the same photo.
+ * About me opens it at /#about, on the same page: the title screen steps
+ * aside for it and Back brings it back. /#projects and an old /#weekdays
+ * open it too. Photographs and Things to try leave
  * for their pages with the site's page change. A press grows the key's glass
  * over the screen first, the way a door opens in a game menu.
  *
@@ -34,7 +35,9 @@ import { createEagle } from "./eagle";
 import { createScene } from "./scene";
 
 const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
-const PROJECTS = "#projects";
+const ABOUT = "#about";
+/** The addresses that show About me instead of the title screen. */
+const under = (): boolean => /^#(about|projects|weekdays)$/.test(location.hash);
 
 /**
  * The key landing.ts reads its arrival note from (LANDING_KEY there; a test
@@ -77,15 +80,15 @@ export function initTitle(): void {
   if (!found) return;
   const html = document.documentElement;
   html.classList.add("title-ready");
-  if (location.hash !== PROJECTS) {
+  if (!under()) {
     boot(found);
     return;
   }
-  // Opened on #projects: nothing of the title screen is set up, or
+  // Opened on About me: nothing of the title screen is set up, or
   // downloaded, until the visitor comes back to it.
   html.classList.remove("title-on");
   const wake = () => {
-    if (location.hash === PROJECTS) return;
+    if (under()) return;
     window.removeEventListener("hashchange", wake);
     window.removeEventListener("popstate", wake);
     boot(found);
@@ -113,12 +116,12 @@ function boot(root: HTMLElement): void {
   const drawerOpen = () => Boolean(drawer?.classList.contains("on"));
   const reduced = prefersReducedMotion();
 
-  let on = location.hash !== PROJECTS;
+  let on = !under();
   html.classList.toggle("title-on", on);
 
   /* The photo and the land above the name have their sources in data-
      attributes; the inline script in TitleScreen.astro sets them while the
-     page parses unless it opened on #projects. This catches that case. */
+     page parses unless it opened on About me. This catches that case. */
   function loadPictures(): void {
     for (const el of root.querySelectorAll<
       HTMLImageElement | HTMLSourceElement
@@ -436,7 +439,7 @@ function boot(root: HTMLElement): void {
       return;
     }
     if (!d.sheet) {
-      // Side projects' sheet faded once the page showed; bring a full one back.
+      // About me's sheet faded once the page showed; bring a full one back.
       d.sheet = makeSheet();
       const r = d.item.getBoundingClientRect();
       const radius =
@@ -455,10 +458,10 @@ function boot(root: HTMLElement): void {
     window.setTimeout(done, 340);
   }
 
-  /** Into the side projects, under the glass, which then fades to show them. */
-  function goProjects(): void {
+  /** Into About me, under the glass, which then fades to show it. */
+  function goAbout(): void {
     setOn(false);
-    location.hash = PROJECTS;
+    location.hash = ABOUT;
     document.getElementById("main")?.focus({ preventScroll: true });
     const sheet = door?.sheet;
     if (!sheet || !door) return;
@@ -510,12 +513,12 @@ function boot(root: HTMLElement): void {
       const el = items[i];
       const key = el.dataset.key;
       // LinkedIn and GitHub open as links, Write to me as its drawer.
-      if (key !== "photographs" && key !== "things" && key !== "projects")
+      if (key !== "photographs" && key !== "things" && key !== "about")
         return false;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
         return false;
       const keys = e.detail === 0;
-      if (key === "projects") openDoor(el, keys, goProjects);
+      if (key === "about") openDoor(el, keys, goAbout);
       else openPage(el, (el as HTMLAnchorElement).href, keys);
       return true;
     },
@@ -604,7 +607,7 @@ function boot(root: HTMLElement): void {
     }
   }
   function sync(): void {
-    const want = location.hash !== PROJECTS;
+    const want = !under();
     if (want === on) return;
     setOn(want);
     if (want) closeDoor();
@@ -672,7 +675,7 @@ function boot(root: HTMLElement): void {
   scene.onLayout(place);
   /* Once the photo, the land over the name and the pixel fonts are in, the
      name is measured and fitted and the entrance plays, the first time the
-     title screen is up. Opened on #projects, none of it loads until then. */
+     title screen is up. Opened on About me, none of it loads until then. */
   let fonts: Promise<unknown> | null = null;
   let started = false;
   async function start(): Promise<void> {

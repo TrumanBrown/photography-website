@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { regionOf, regionSlug } from "./places";
+import { countryOf, regionOf, regionSlug } from "./places";
 
 describe("regionOf", () => {
   it("takes the broadest part of a comma-separated location", () => {
@@ -44,5 +44,17 @@ describe("regionSlug", () => {
   it("strips punctuation and accents to a safe URL", () => {
     expect(regionSlug("Limón Province")).toBe("lim-n-province");
     expect(regionSlug("  Spaced  Out  ")).toBe("spaced-out");
+  });
+});
+
+describe("countryOf", () => {
+  it("counts states as the United States and Scotland as the UK", () => {
+    expect(countryOf("Eastern Washington")).toBe("United States");
+    expect(countryOf("Southern Kauai, Hawaii")).toBe("United States");
+    expect(countryOf("Joshua Tree, Southwestern USA")).toBe("United States");
+    expect(countryOf("Loch Ness, Scotland")).toBe("United Kingdom");
+    expect(countryOf("Tibet, China")).toBe("China");
+    expect(countryOf("Limón Province, Costa Rica")).toBe("Costa Rica");
+    expect(countryOf("")).toBeUndefined();
   });
 });

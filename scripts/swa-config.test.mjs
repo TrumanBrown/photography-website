@@ -20,19 +20,16 @@ describe("staticwebapp.config.json", () => {
     }
   });
 
-  it("sends the old About me and resume addresses to the front door", () => {
-    // About me, Work and the resume came off the site on 2026-12-04. Links
-    // already handed out (old resume PDFs, LinkedIn) still land somewhere.
+  it("sends About me's short addresses to About me, and the resume's to the front door", () => {
+    // The resume came off the site on 2026-12-04, and About me came back that
+    // day as the page under the title screen. Links already handed out (old
+    // resume PDFs, LinkedIn) still land somewhere.
     const target = (route) =>
       config.routes.find((rule) => rule.route === route)?.redirect;
-    for (const route of [
-      "/about",
-      "/work",
-      "/contact",
-      "/resume",
-      "/cv",
-      "/Truman-Brown-Resume.pdf",
-    ]) {
+    for (const route of ["/about", "/work", "/contact"]) {
+      expect(target(route), route).toBe("/#about");
+    }
+    for (const route of ["/resume", "/cv", "/Truman-Brown-Resume.pdf"]) {
       expect(target(route), route).toBe("/");
     }
     expect(config.routes.some((rule) => rule.rewrite === "/api/resume")).toBe(

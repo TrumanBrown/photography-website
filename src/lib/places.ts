@@ -23,6 +23,36 @@ export function regionOf(location: string): string | undefined {
   return tail || undefined;
 }
 
+const US_STATES = new Set(
+  (
+    "alabama alaska arizona arkansas california colorado connecticut delaware " +
+    "florida georgia hawaii idaho illinois indiana iowa kansas kentucky " +
+    "louisiana maine maryland massachusetts michigan minnesota mississippi " +
+    "missouri montana nebraska nevada new-hampshire new-jersey new-mexico " +
+    "new-york north-carolina north-dakota ohio oklahoma oregon pennsylvania " +
+    "rhode-island south-carolina south-dakota tennessee texas utah vermont " +
+    "virginia washington west-virginia wisconsin wyoming"
+  )
+    .split(" ")
+    .map((state) => state.replace(/-/g, " ")),
+);
+const UK = new Set(["scotland", "england", "wales", "northern ireland"]);
+
+/**
+ * The country a session was in, from its region: a US state is the United
+ * States, Scotland is the United Kingdom, and anything else is already a
+ * country ("Tibet, China" is China).
+ */
+export function countryOf(location: string): string | undefined {
+  const region = regionOf(location);
+  if (!region) return undefined;
+  const key = region.toLowerCase();
+  if (US_STATES.has(key) || /\b(usa|united states)\b/.test(key))
+    return "United States";
+  if (UK.has(key)) return "United Kingdom";
+  return region;
+}
+
 export function regionSlug(region: string): string {
   return region
     .toLowerCase()

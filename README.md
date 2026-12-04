@@ -1,6 +1,6 @@
 # photography-website
 
-I'm [Truman Brown](https://trumanbrown.com/). This is the code for my site, trumanbrown.com: my wildlife, landscape and travel photography, a few nature games and my side projects.
+I'm [Truman Brown](https://trumanbrown.com/). This is the code for my site, trumanbrown.com: my wildlife, landscape and travel photography, a few nature games and an About me with my camera, favorite animals and side projects.
 
 [![Build and Deploy](https://github.com/TrumanBrown/photography-website/actions/workflows/build-and-deploy.yml/badge.svg?branch=main)](https://github.com/TrumanBrown/photography-website/actions/workflows/build-and-deploy.yml)
 [![Lint and Type Check](https://github.com/TrumanBrown/photography-website/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/TrumanBrown/photography-website/actions/workflows/lint.yml)
@@ -9,13 +9,13 @@ I'm [Truman Brown](https://trumanbrown.com/). This is the code for my site, trum
 <a href="https://trumanbrown.com/"><picture><img src="docs/images/title.jpg" alt="The title screen at trumanbrown.com: my name in pixel letters over a photo of me above a tarn in the Cascades, with glass keys for Photographs, Things to try and Side projects" width="49%"></picture></a>
 <a href="https://trumanbrown.com/photographs/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/photographs-dark.jpg"><img src="docs/images/photographs-light.jpg" alt="The photo archive at trumanbrown.com/photographs/: the session list and globe in the rail, a rotating lead photograph, and the first row of session cards" width="49%"></picture></a>
 
-Try it: [the title screen](https://trumanbrown.com/), [my side projects](https://trumanbrown.com/#projects) under it, [the photo archive](https://trumanbrown.com/photographs/), [Things to try](https://trumanbrown.com/hobbies/) (small interactive nature toys and five daily puzzles) and [Narrow nature](https://trumanbrown.com/hobbies/narrow-nature/), a daily puzzle where you guess where and when six species were seen together.
+Try it: [the title screen](https://trumanbrown.com/), [About me](https://trumanbrown.com/#about) under it, [the photo archive](https://trumanbrown.com/photographs/), [Things to try](https://trumanbrown.com/hobbies/) (small interactive nature toys and five daily puzzles) and [Narrow nature](https://trumanbrown.com/hobbies/narrow-nature/), a daily puzzle where you guess where and when six species were seen together.
 
 ## What's worth a look
 
 Three product calls, with why I made each one and what came of it.
 
-Until November 2026 the site opened straight onto my photo archive, so someone coming from my resume or LinkedIn saw no picture of me and no line on what I do. I made `/` a front door with one switch, Weekends for the photographs and hobbies and Weekdays for my resume and side projects, and moved the archive to `/photographs/` ([the decisions](docs/product-experience.md#a-front-door-with-me-in-it-november-2026)). Later that month a title screen went over it: my name in pixel type over a photo of me above a tarn in the Cascades, with the summit rising between the two words, and three doors, where Work opened the Weekdays side ([the title screen](docs/product-experience.md#a-title-screen-over-the-front-door-november-2026)). The front door's first four days had 60 views in 37 visits (some of them mine), a median of 13 seconds on the page, no referrer on 23 and nothing from LinkedIn, so a click from my resume looked the same as someone typing the address. So the resume's links got `?via=resume`, and the Analytics tab in `/admin` showed each Weekdays visit: how long it was on screen, how far down it got, what was clicked or copied, and the company when someone read from their company's network. It emailed me while a company was reading. None of it used cookies or stored anyone's IP address ([docs/analytics.md](docs/analytics.md)). In December 2026 I took the resume and the Weekdays side off the site, and the third door now opens my side projects ([the change](docs/product-experience.md#side-projects-in-place-of-work-december-2026)).
+Until November 2026 the site opened straight onto my photo archive, so someone coming from my resume or LinkedIn saw no picture of me and no line on what I do. I made `/` a front door with one switch, Weekends for the photographs and hobbies and Weekdays for my resume and side projects, and moved the archive to `/photographs/` ([the decisions](docs/product-experience.md#a-front-door-with-me-in-it-november-2026)). Later that month a title screen went over it: my name in pixel type over a photo of me above a tarn in the Cascades, with the summit rising between the two words, and three doors, where Work opened the Weekdays side ([the title screen](docs/product-experience.md#a-title-screen-over-the-front-door-november-2026)). The front door's first four days had 60 views in 37 visits (some of them mine), a median of 13 seconds on the page, no referrer on 23 and nothing from LinkedIn, so a click from my resume looked the same as someone typing the address. So the resume's links got `?via=resume`, and the Analytics tab in `/admin` showed each Weekdays visit: how long it was on screen, how far down it got, what was clicked or copied, and the company when someone read from their company's network. It emailed me while a company was reading. None of it used cookies or stored anyone's IP address ([docs/analytics.md](docs/analytics.md)). In December 2026 I took the resume and the Weekdays side off the site, and the third door now opens an About me in the title screen's look: my camera in 3D, my favorite animals with a page of photos each, my hobbies and side projects ([the change](docs/product-experience.md#about-me-over-the-title-screens-photo-december-2026)).
 
 Under the photographs, a vision model looks at each photo once, takes the species from my own iNaturalist observations and checks its facts against Wikipedia. That one record writes the site's captions and session descriptions, and three Instagram posts a day. The first Instagram captions read like alt text, so I rewrote a dozen of them by hand, and the generator learns from those rewrites ([two of them](#the-instagram-pipeline)). From October 10, 2026, when posting started, to October 27, the Instagram bio link sent 21 of the site's 208 visits, against 5 from every other site put together ([docs/photos.md](docs/photos.md), [docs/social.md](docs/social.md)).
 
@@ -186,7 +186,7 @@ photography-website/
 ├── src/
 │   ├── assets/                # committed images: stipple drawings, my portrait, fishing catch photos
 │   ├── components/            # Astro components (Header, ArchiveRail, Lightbox, PlateArt, …)
-│   │   ├── about/             # my rail and the side projects under the title screen
+│   │   ├── about/             # About me, the page under the title screen
 │   │   └── hobbies/           # interactive island mounts, one per hobby
 │   ├── content/               # content collections (sessions generated by prebuild, hobbies committed)
 │   ├── layouts/               # the page shell
@@ -197,12 +197,13 @@ photography-website/
 │   ├── pages/                 # one file or folder per route
 │   │   ├── .well-known/       # security.txt
 │   │   ├── admin/             # /admin/, the admin panel (its API needs GitHub sign-in)
+│   │   ├── animals/           # /animals/<slug>/, every photo of one of my favorite animals
 │   │   ├── hobbies/           # /hobbies/ (Things to try) and a page per hobby
 │   │   ├── og/                # /og/<slug>.jpg, preview images for the hobby pages
 │   │   ├── photographs/       # /photographs/, the photo archive
 │   │   ├── places/            # /places/<region>/, sessions by place
 │   │   ├── sessions/          # /sessions/<slug>/, one page per session
-│   │   ├── index.astro        # /, the title screen over my side projects
+│   │   ├── index.astro        # /, the title screen over About me
 │   │   ├── prints.astro       # /prints/, prints and licensing
 │   │   └── privacy.astro      # /privacy/
 │   └── styles/                # global.css, the Tailwind entry and the site's own styles

@@ -6,7 +6,6 @@ import { landingBootstrap } from "@/lib/landing";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import ArchiveRail from "@/components/ArchiveRail.astro";
-import MeRail from "@/components/about/MeRail.astro";
 import ContactForm from "@/components/ContactForm.astro";
 import { defaultPreview, previewUrl } from "@/lib/og";
 import ThemeToggle from "@/components/ThemeToggle.astro";
@@ -24,8 +23,8 @@ interface Props {
   activeSlug?: string;
   /**
    * Top-level section. 'photography' (default) shows the sessions rail and
-   * its phone bar; 'home' is the front door, the same frame with me in the
-   * rail; 'hobbies' swaps both for the header; 'game' is a game that takes
+   * its phone bar; 'home' is the front door, About me under the title screen
+   * with no rail or header of its own; 'hobbies' swaps both for the header; 'game' is a game that takes
    * the whole screen (Narrow nature), with no header or footer at all.
    */
   section?: "photography" | "hobbies" | "home" | "game";
@@ -122,14 +121,11 @@ const ogImageAbsolute = previewImage
           <slot />
         </main>
       ) : section === "home" ? (
-        <div id="page-shell" class="archive-shell home-shell">
-          <MeRail />
-          <div id="page-content" class="archive-main">
-            <main id="main" tabindex="-1" class="flex-1">
-              <slot />
-            </main>
-            <Footer />
-          </div>
+        <div id="page-shell" class="about-shell">
+          <main id="main" tabindex="-1">
+            <slot />
+          </main>
+          <Footer />
         </div>
       ) : section === "photography" ? (
         <div id="page-shell" class="archive-shell">
@@ -233,12 +229,6 @@ const ogImageAbsolute = previewImage
     }
     .archive-bar {
       display: none;
-    }
-    /* The front door's rail is a block above the page on a phone. */
-    @media (max-width: 899px) {
-      .home-shell {
-        display: block;
-      }
     }
     .archive-scrim {
       display: none;

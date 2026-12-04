@@ -244,7 +244,7 @@ which is why a Logic App starts the posting workflow on time.
 | Photo portfolio (static pages) | `src/pages/`, `src/components/`, built by Astro into `dist/` | this doc |
 | Build pipeline | `.github/workflows/build-and-deploy.yml`, `scripts/prebuild.mjs`, `scripts/sync-variants.mjs` | [cicd.md](cicd.md), [image-pipeline.md](image-pipeline.md) |
 | Blob containers (`originals`, `derivatives`, `variants`, `metadata`, `hobby-media`) | Azure Storage, defined in `infra/modules/storage.bicep` | [image-pipeline.md](image-pipeline.md) |
-| Front door and side projects | `src/pages/index.astro` (the title screen, and the side projects under it at `/#projects`), `src/components/TitleScreen.astro`, `src/lib/title/`, `src/components/about/`, `src/lib/about.ts`, the live flight radar in `src/lib/radar.ts` and `src/lib/led-radar.ts`. The archive is `src/pages/photographs/index.astro` | [product-experience.md](product-experience.md#side-projects-in-place-of-work-december-2026) |
+| Front door and About me | `src/pages/index.astro` (the title screen, and About me under it at `/#about`), `src/components/TitleScreen.astro`, `src/lib/title/`, `src/components/about/AboutSheet.astro`, `src/lib/about.ts`, the 3D camera in `src/lib/camera3d.ts`, the live flight radar in `src/lib/radar.ts` and `src/lib/led-radar.ts`. The animal pages are `src/pages/animals/[slug].astro` with `src/lib/animals.ts`. The archive is `src/pages/photographs/index.astro` | [product-experience.md](product-experience.md#about-me-over-the-title-screens-photo-december-2026) |
 | Contact form | `src/components/ContactForm.astro` (a sent message folds into an envelope and leaves the drawer: `src/lib/post-letter.ts`, `src/lib/postmark.ts`) + `api/contact/` (writes `contactmessages`, throttled via `contactratelimit`, emails a copy through Communication Services, `infra/modules/email.bicep`) | [security.md](security.md), [azure.md](azure.md#contact-form-email) |
 | Analytics | `src/lib/analytics.ts` + `api/track/` (writes `pageviews`) | [analytics.md](analytics.md) |
 | Admin panel | `src/pages/admin/`, `src/lib/admin.ts` + `api/sessionmgr/` | [admin.md](admin.md) |
@@ -347,6 +347,14 @@ Full image-pipeline mechanics: [image-pipeline.md](image-pipeline.md).
 **How it is wired:** each slide moves through three tiers: the already-cached grid thumbnail, a size-capped WebP bridge, then the full-size original (image data exactly as uploaded), which is fetched only for the photograph actually on screen. That keeps full resolution without making the first paint wait on a 20 MB file. Details, measurements and tradeoffs: [image-pipeline.md](image-pipeline.md#viewing-full-resolution-without-the-wait).
 
 **Opening and sharing:** the lightbox zooms out of the thumbnail you clicked and back into it on close (an instant fade under `prefers-reduced-motion`). The photo on screen is kept in the address as `#photo-N` with `history.replaceState`, so paging through photos adds no history entries, and a page loaded with that hash opens straight to the photo. A toolbar button copies the link, or opens the device share sheet on touch screens. All of it lives in [Lightbox.astro](../src/components/Lightbox.astro).
+
+### three.js: the camera on About me
+
+**What it is:** the common WebGL library (MIT), used for one thing: my a6700 and its three lenses turning in 3D on About me, drawn in big pixels ([src/lib/camera3d.ts](../src/lib/camera3d.ts)).
+
+**Why this one:** the camera is a few hundred meshes with an outline pass and a lens swap, which is a lot of raw WebGL to hand-write and keep working. three.js does the renderer, the geometry and the shader plumbing, and the page imports only the parts it uses.
+
+**How it is wired:** About me imports it with a dynamic `import()` once the camera's panel is on screen and the browser is idle, so the title screen and every other page never download it. The model is built in code from Sony's published sizes (there was no free a6700 model to download without an account). The shading is four colours from the tarn photo with a 4 x 4 ordered dither where they meet, so a surface turning towards the light changes a few pixels at a time instead of flipping colour all at once.
 
 ### Azure Blob Storage: the photo album
 

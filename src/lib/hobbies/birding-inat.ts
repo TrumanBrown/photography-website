@@ -159,6 +159,19 @@ async function getJson<T>(url: string, options: FetchOptions): Promise<T> {
   }
 }
 
+/** How many species someone has on iNaturalist, the number their profile shows. */
+export async function fetchSpeciesTotal(
+  userId: string,
+  options: FetchOptions = {},
+): Promise<number> {
+  const q = new URLSearchParams({ user_id: userId, per_page: "1" });
+  const data = await getJson<{ total_results?: number }>(
+    `${SPECIES_COUNTS}?${q.toString()}`,
+    options,
+  );
+  return data.total_results ?? 0;
+}
+
 /** Whether a photo can be downloaded right now, asked without downloading it. */
 export async function isReachable(
   url: string,

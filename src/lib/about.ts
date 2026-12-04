@@ -1,8 +1,9 @@
 /**
- * Everything the page under the title screen says about me
- * (src/pages/index.astro, /#projects): my line, the three side projects and
- * the links. My phone number and personal email are left out on purpose: the
- * repo and the site are public, so contact goes through "Write to me".
+ * Everything About me says (src/components/about/AboutSheet.astro, the page
+ * under the title screen at /#about): the camera and lenses, the notes, the
+ * three side projects and the links. My favorite animals are in animals.ts.
+ * My phone number and personal email are left out on purpose: the repo and
+ * the site are public, so contact goes through "Write to me".
  */
 
 export interface Project {
@@ -17,12 +18,41 @@ export interface Project {
   media: "site" | "video" | "radar";
 }
 
-/** The line over the side projects, in my own words. */
-export const INTRO =
-  "I try to keep the weekends busy and full of adventures. Typically, that's on a trail or the tides somewhere in the beautiful state of Washington. The other times, I'm building projects like this site.";
+/** The line under About me on the title screen. */
+export const ABOUT_LINE = "My camera, favorite animals and side projects";
 
-/** The line under Side projects on the title screen. */
-export const PROJECTS_LINE = "This site, cozy videos and an LED flight radar";
+export const HOME = "Seattle, Washington";
+
+/** My iNaturalist account, for the species count on About me. */
+export const INATURALIST_USER = "trumanbrown";
+
+/** My camera, as the photos' EXIF names it. */
+export const CAMERA = { name: "Sony a6700", exif: "ILCE-6700" };
+/** The camera before it, named in the line under the lenses. */
+export const FIRST_CAMERA = { name: "Sony ZV-E10", exif: "ZV-E10" };
+
+export interface Lens {
+  /** The model in camera.ts. */
+  id: "18-135" | "90" | "70-350";
+  /** On the lens's key. */
+  short: string;
+  /** As the photos' EXIF names it, which is how its photos are counted. */
+  exif: string;
+}
+
+export const LENSES: Lens[] = [
+  { id: "18-135", short: "18-135mm", exif: "E 18-135mm F3.5-5.6 OSS" },
+  { id: "90", short: "90mm macro", exif: "FE 90mm F2.8 Macro G OSS" },
+  { id: "70-350", short: "70-350mm", exif: "E 70-350mm F4.5-6.3 G OSS" },
+];
+
+/**
+ * Notes under the camera. The spark bird is the first paragraph of the story
+ * on the birding page (src/content/hobbies/birding.json), read from there so
+ * the words stay the same in both places.
+ */
+export const SALAMANDER_NOTE =
+  "I grew up searching for tiger salamanders in Minnesota as a kid, then didn't touch herping for years. Moving to Washington and seeing all the salamanders here is what got me back into it.";
 
 export const LINKS = [
   { label: "GitHub", href: "https://github.com/TrumanBrown" },

@@ -1,0 +1,393 @@
+---
+/**
+ * Every photo of one of my favorite animals, from every session
+ * (/animals/crabs/, /animals/salamanders/, /animals/mimic-insects/). About
+ * me's cards open these (AboutSheet.astro), and the groups are in
+ * src/lib/animals.ts. It's a session page made of one animal: the same
+ * banner, rows and lightbox, newest session first, with each photo's session
+ * under it.
+ */
+import { getCollection } from "astro:content";
+import { Picture, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Lightbox from "@/components/Lightbox.astro";
+import {
+  ANIMALS,
+  captionAnimal,
+  photosOf,
+  sameFile,
+  type AnimalGroup,
+} from "@/lib/animals";
+import {
+  formatExif,
+  sessionSlug,
+  sortSessions,
+  splitSessionTitle,
+} from "@/lib/sessions";
+import { siteConfig } from "../../../site.config";
+
+export function getStaticPaths() {
+  return ANIMALS.map((group) => ({
+    params: { slug: group.slug },
+    props: { group },
+  }));
+}
+
+interface Props {
+  group: AnimalGroup;
+}
+
+const { group } = Astro.props;
+const sessions = sortSessions(await getCollection("sessions"));
+const photos = photosOf(group, sessions);
+
+const allImages = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/content/sessions/**/images/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}",
+  { eager: true },
+);
+
+// As the session page: the lightbox opens a 1,600 px WebP first and the
+// original only once the photo is shown bigger than that.
+const VIEW_MAX_WIDTH = 1600;
+const resolved = (
+  await Promise.all(
+    photos.map(async ({ session, image }) => {
+      const slug = sessionSlug(session);
+      const mod =
+        allImages[`/src/content/sessions/${slug}/images/${image.file}`];
+      if (!mod) return null;
+      const view = await getImage({
+        src: mod.default,
+        width: Math.min(VIEW_MAX_WIDTH, mod.default.width),
+        format: "webp",
+      });
+      const index = session.data.images.indexOf(image);
+      return {
+        src: mod.default,
+        file: image.file,
+        caption: image.caption ?? "",
+        alt: image.alt || image.caption || group.name,
+        animal: captionAnimal(image.caption ?? ""),
+        exif: formatExif(image.exif),
+        fullUrl: image.fullUrl ?? mod.default.src,
+        fullWidth: image.width,
+        fullHeight: image.height,
+        ratio: image.width / image.height,
+        viewUrl: view.src,
+        session: splitSessionTitle(session.data.title).label,
+        href: `/sessions/${slug}/#photo-${index + 1}`,
+      };
+    }),
+  )
+).filter((r) => r !== null);
+
+// Justified rows, as on a session page.
+const TARGET_ROW_RATIO = 3.1;
+type Item = (typeof resolved)[number];
+const rows: { items: Item[]; pad: number }[] = [];
+let current: Item[] = [];
+let sum = 0;
+for (const img of resolved) {
+  current.push(img);
+  sum += img.ratio;
+  if (sum >= TARGET_ROW_RATIO) {
+    rows.push({ items: current, pad: 0 });
+    current = [];
+    sum = 0;
+  }
+}
+if (current.length)
+  rows.push({ items: current, pad: Math.max(0, TARGET_ROW_RATIO - sum) });
+
+const coverSession = sessions.find(
+  (s) => sessionSlug(s) === group.cover.session,
+);
+const coverImage = coverSession?.data.images.find((i) =>
+  sameFile(i.file, group.cover.file),
+);
+const banner =
+  coverSession && coverImage
+    ? allImages[
+        `/src/content/sessions/${group.cover.session}/images/${coverImage.file}`
+      ]?.default
+    : resolved[0]?.src;
+const bannerFocus = coverImage ? group.cover.focus : "center";
+const sessionCount = new Set(photos.map(({ session }) => session.id)).size;
+const noun = resolved.length === 1 ? "photograph" : "photographs";
+const description = `${resolved.length} ${noun} of ${group.name.toLowerCase()} from ${sessionCount} photo sessions, by ${siteConfig.ownerName}.`;
+const others = ANIMALS.filter((g) => g.slug !== group.slug);
+---
+
+<BaseLayout
+  title={group.name}
+  description={description}
+  ogImage={coverImage?.fullUrl}
+  ogImageAlt={coverImage?.alt ?? coverImage?.caption}
+>
+  <article class="animals">
+    <header class="banner">
+      {
+        banner && (
+          <Picture
+            src={banner}
+            alt={coverImage?.alt || coverImage?.caption || group.name}
+            widths={[600, 1000, 1600, 2000]}
+            width={Math.min(2000, banner.width)}
+            sizes="(min-width: 900px) 78vw, 100vw"
+            formats={["webp"]}
+            fallbackFormat="jpeg"
+            loading="eager"
+            fetchpriority="high"
+            class="banner-img"
+            style={`object-position:${bannerFocus}`}
+          />
+        )
+      }
+      <div class="banner-text">
+        <a class="back u-label" href="/#about">← About me</a>
+        <h1>{group.name}</h1>
+        <span class="meta u-label tabular-nums">
+          {resolved.length}
+          {noun} · {sessionCount} photo sessions
+        </span>
+      </div>
+    </header>
+
+    {
+      resolved.length === 0 ? (
+        <p class="note">Nothing here yet.</p>
+      ) : (
+        <ul id="gallery" class="photos">
+          {rows.map((row, rowIndex) => (
+            <li class="band" style={`--pad:${row.pad.toFixed(4)}`}>
+              <ul class="band-inner">
+                {row.items.map((img) => (
+                  <li style={`--ar:${img.ratio.toFixed(4)}`}>
+                    <figure>
+                      <a
+                        href={img.viewUrl}
+                        data-pswp-full={img.fullUrl}
+                        data-pswp-width={img.fullWidth}
+                        data-pswp-height={img.fullHeight}
+                        data-pswp-caption={img.caption}
+                        data-pswp-exif={img.exif}
+                        data-pswp-filename={img.file}
+                        class="frame"
+                        aria-label={img.alt}
+                      >
+                        <Picture
+                          src={img.src}
+                          alt={img.alt}
+                          widths={[480, 800, 1200, 1600]}
+                          width={Math.min(1600, img.src.width)}
+                          sizes="(min-width: 900px) 26vw, 100vw"
+                          formats={["webp"]}
+                          fallbackFormat="jpeg"
+                          loading={rowIndex === 0 ? "eager" : "lazy"}
+                          class="photo"
+                        />
+                      </a>
+                      <figcaption>
+                        <span class="who">{img.animal}</span>
+                        <a class="from" href={img.href}>
+                          {img.session}
+                        </a>
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+                {row.pad > 0 && <li class="pad" aria-hidden="true" />}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <Lightbox gallerySelector="#gallery" prints={siteConfig.prints} />
+
+    <nav aria-label="My other favorite animals" class="keep">
+      <p class="u-label">My other favorite animals</p>
+      <div class="keep-row">
+        {
+          others.map((g) => (
+            <a href={`/animals/${g.slug}/`} class="keep-link">
+              <span class="kt">{g.name} →</span>
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .banner {
+    position: relative;
+    margin: 0 var(--gutter);
+    height: clamp(260px, 52vh, 560px);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    background: var(--band);
+  }
+  .banner :global(.banner-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .banner::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 62%;
+    background: linear-gradient(
+      to top,
+      rgb(0 0 0 / 0.72),
+      rgb(0 0 0 / 0.42) 38%,
+      transparent
+    );
+    pointer-events: none;
+  }
+  .banner-text {
+    position: relative;
+    z-index: 1;
+    padding: 0 clamp(18px, 3vw, 34px) clamp(16px, 2.6vw, 28px);
+    color: #fff;
+    max-width: 70ch;
+  }
+  .banner-text .back,
+  .banner-text .meta {
+    color: rgb(255 255 255 / 0.82);
+  }
+  .banner-text .back {
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .banner-text .back:hover {
+    color: #fff;
+  }
+  .banner-text h1 {
+    font-size: clamp(23px, 3vw, 38px);
+    font-weight: 300;
+    margin: 0 0 8px;
+    line-height: 1.08;
+    letter-spacing: -0.014em;
+    color: #fff;
+  }
+  .note {
+    margin: 20px var(--gutter) 12vh;
+    color: var(--ink-3);
+    font-size: 15px;
+  }
+
+  .photos {
+    list-style: none;
+    margin: 0;
+    padding: 22px var(--gutter) 10vh;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .photos li {
+    margin: 0;
+  }
+  .band-inner {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 5px;
+  }
+  .band-inner > li {
+    flex: var(--ar) 1 0;
+    min-width: 0;
+  }
+  .band-inner > li.pad {
+    flex: var(--pad) 1 0;
+  }
+  .photos figure {
+    margin: 0;
+  }
+  .frame {
+    display: block;
+    text-decoration: none;
+  }
+  .frame :global(picture),
+  .frame :global(.photo) {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--band);
+    cursor: zoom-in;
+  }
+  /* Each photo says what it is and opens its session. */
+  .photos figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+    margin-top: 7px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .who {
+    color: var(--ink);
+  }
+  .from {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .from:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .keep {
+    border-top: 1px solid var(--rule);
+    margin: 0 var(--gutter);
+    padding: 18px 0 12vh;
+  }
+  .keep-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-top: 10px;
+  }
+  .keep-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .keep-link .kt {
+    font-size: 15px;
+  }
+  .keep-link:hover .kt {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 899px) {
+    .banner {
+      margin-inline: 0;
+      height: clamp(210px, 38vh, 320px);
+    }
+    .photos {
+      gap: 4vh;
+    }
+    .band-inner {
+      flex-direction: column;
+      gap: 4vh;
+    }
+    .band-inner > li {
+      flex: none;
+    }
+    .band-inner > li.pad {
+      display: none;
+    }
+  }
+</style>

@@ -71,9 +71,10 @@ describe("track names", () => {
     expect(trackLabel("job:microsoft-product-manager-ii-azure-local")).toBe(
       "a job on the resume",
     );
-    expect(trackLabel("title:projects")).toBe(
-      "Side projects on the title screen",
+    expect(trackLabel("about:animal:crabs")).toBe(
+      "an animal (crabs) on About me",
     );
+    expect(trackLabel("about:github")).toBe("GitHub on About me");
     expect(trackLabel(projectName(PROJECTS[0], "code"))).toBe(
       `${PROJECTS[0].name}: Code on GitHub`,
     );

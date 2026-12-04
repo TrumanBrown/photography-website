@@ -50,6 +50,7 @@ const CLICKS: Record<string, string> = {
   "rail:write-to-me": "Write to me in the rail",
   "title:photographs": "Photographs on the title screen",
   "title:things-to-try": "Things to try on the title screen",
+  "title:about": "About me on the title screen",
   "title:projects": "Side projects on the title screen",
   "title:work": "Work on the title screen",
   "title:resume-pdf": "Resume (PDF) on the title screen",
@@ -71,10 +72,31 @@ const PROJECT_PARTS: Record<string, string> = {
   pause: "Pause",
 };
 
+const ABOUT: Record<string, string> = {
+  "title-screen": "← Title screen",
+  photographs: "Photographs",
+  "things-to-try": "Things to try",
+  "everest-photo": "the Everest photo",
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  inaturalist: "iNaturalist",
+  instagram: "Instagram",
+  "write-to-me": "Write to me",
+  lens: "a lens",
+  "lens-photo": "a lens's photo",
+  animal: "an animal",
+  hobby: "a hobby",
+};
+
 /** Words for a section or click name, for the admin panel. */
 export function trackLabel(name: string): string {
   if (SECTIONS[name]) return SECTIONS[name];
   if (CLICKS[name]) return CLICKS[name];
+  if (name.startsWith("about:")) {
+    const [, what, which] = name.split(":");
+    const words = ABOUT[what] ?? what;
+    return `${which ? `${words} (${which})` : words} on About me`;
+  }
   if (name.startsWith("job:")) return "a job on the resume";
   for (const project of PROJECTS) {
     if (name === projectName(project)) return project.name;

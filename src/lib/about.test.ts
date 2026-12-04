@@ -1,10 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { INTRO, LINKS, monthLabel, PROJECTS, PROJECTS_LINE } from "./about";
+import {
+  ABOUT_LINE,
+  LENSES,
+  LINKS,
+  monthLabel,
+  PROJECTS,
+  SALAMANDER_NOTE,
+} from "./about";
 
 const everything = () =>
-  [INTRO, PROJECTS_LINE, ...PROJECTS.flatMap((p) => [p.name, p.blurb])].join(
-    "\n",
-  );
+  [
+    ABOUT_LINE,
+    SALAMANDER_NOTE,
+    ...LENSES.map((l) => l.short),
+    ...PROJECTS.flatMap((p) => [p.name, p.blurb]),
+  ].join("\n");
 
 describe("about me", () => {
   it("never carries my phone number or personal email", () => {
