@@ -20,12 +20,12 @@ export const siteConfig = {
   siteTitle: "Truman Brown",
 
   /**
-   * The front door's <meta description>, the line Google shows under my name,
-   * so it leads with my job. Also the fallback for a page without its own.
-   * LinkedIn's card shows only the title, photo and domain.
+   * The front door's <meta description>, the line Google shows under my name.
+   * Also the fallback for a page without its own. LinkedIn's card shows only
+   * the title, photo and domain.
    */
   siteDescription:
-    "Product manager on Azure Local at Microsoft. On weekends, wildlife and landscape photos from Washington and beyond, six nature toys and a daily puzzle.",
+    "Wildlife and landscape photos from Washington and beyond, six nature toys and five daily puzzles.",
 
   /** Apex domain (no scheme, no www). www is bound automatically by SWA. */
   domain: "trumanbrown.com",

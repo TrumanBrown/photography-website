@@ -2,8 +2,7 @@
 // events to Table Storage. No IP is ever stored: it's used for a daily-rotating
 // salted hash (so a visitor can't be tracked across days) and for a network and
 // place lookup against a local copy of DB-IP's data (api/shared/geo.js), then
-// dropped. No cookies, no third parties. A batch of events that shows someone
-// reading the resume can email Truman (api/shared/alert.js).
+// dropped. No cookies, no third parties.
 //
 // GET /api/track?warm=1 is the warm-up ping from the Logic App timer: it loads
 // the lookup and the Table SDK so no visitor waits for them, and records
@@ -14,7 +13,6 @@ const { clientIp } = require("../shared/client-ip");
 const { externalReferrerHost } = require("../shared/referrer");
 const { describeAgent } = require("../shared/user-agent");
 const { lookupPlace, warmGeo } = require("../shared/geo-service");
-const { maybeAlert } = require("../shared/alert");
 const { isBot } = require("../shared/bots");
 const { fromOtherSite } = require("../shared/cross-site");
 const {
@@ -114,12 +112,6 @@ module.exports = async function (context, req) {
         sid,
         pvid,
         evs: JSON.stringify(events),
-      });
-      await maybeAlert({
-        pageviews: client,
-        pvid,
-        events,
-        log: (message) => context.log.warn(message),
       });
     } else {
       const dur = Number(body.dur);

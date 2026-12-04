@@ -45,8 +45,8 @@ Two paths to the visitor: optimized responsive variants are generated during
 the Astro build and moved to Blob before deployment; full-resolution originals
 also stay in Blob and load only when the lightbox opens. SWA serves the HTML,
 CSS, JavaScript, and other small static assets, and runs the Functions in
-`api/` (the contact form, the analytics beacon, the admin API, link-preview
-images and the resume PDF). Every photo is stripped of its GPS
+`api/` (the contact form, the analytics beacon, the admin API and link-preview
+images). Every photo is stripped of its GPS
 position before it's readable by URL ([security.md](security.md#photo-locations)).
 
 The two identities exist so the workflows that run third-party code can only
@@ -75,7 +75,7 @@ All inside resource group `rg-photography-prod`, except the bootstrap identity (
 | ↳ Federated credentials `github-main`, `github-pull-request` | Trust JWTs from this specific repo + branch. No long-lived secrets. |
 | **Azure OpenAI account** `oai-photography-<env>-<suffix>` | Created only when `enableDescribeModel=true`. One model deployment (`gpt-6.1-sol`, US data zone) that the photo pipeline uses to look at each photo once and write captions and session descriptions ([docs/photos.md](photos.md)). API keys are disabled; workflows reach it through their OIDC login, with inference-only access. |
 | **Communication Services** `acs-photography-<env>-<suffix>` and **Email Communication Service** `email-photography-<env>-<suffix>` | Created only when `enableContactEmail=true`. Emails you a copy of each contact form message from an Azure-managed sending address (`DoNotReply@<id>.azurecomm.net`), so there's no DNS to set up. See [Contact form email](#contact-form-email). |
-| **Logic App** `logic-photography-<env>-warmup` | Created only when `enableApiWarmup=true`. Calls `GET /api/track?warm=1` every minute, so the Functions process never idles out and the resume PDF never waits on a cold start ([docs/analytics.md](analytics.md#warm-up-ping)). No secrets. |
+| **Logic App** `logic-photography-<env>-warmup` | Created only when `enableApiWarmup=true`. Calls `GET /api/track?warm=1` every minute, so the Functions process never idles out and no visitor waits on a cold start ([docs/analytics.md](analytics.md#warm-up-ping)). No secrets. |
 | **Logic App** `logic-photography-<env>-scheduler` | Created only when `enableSocialScheduler=true`. A timer that starts the Instagram posting and photo workflows on GitHub, because GitHub's own scheduler skips many runs ([docs/social.md](social.md#what-runs-automatically)). Uses the Static Web App's `GITHUB_TOKEN` setting. |
 | **App Service Domain** `yourdomain.com` | `.com` registration. Only created when `domainName` is set; first-time purchase needs `az appservice domain create --accept-terms` once. |
 | **Azure DNS zone** `yourdomain.com` | Holds `A` (apex → SWA), `CNAME` `www`, `TXT` (SWA ownership token). |

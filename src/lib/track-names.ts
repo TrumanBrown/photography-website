@@ -1,10 +1,13 @@
 /**
- * Names for what the Weekdays side reports to the analytics beacon, shared by
+ * Names for what the front door reports to the analytics beacon, shared by
  * the page's markup (data-track-section, data-track) and the admin panel,
  * which turns them back into words. A name is lowercase letters, digits and
  * : . _ - (api/track/payload.js checks the same pattern), at most 60 long.
+ *
+ * Names from the Weekdays side and the resume, which came off the site on
+ * 2026-12-04, keep their words so the admin panel can still read old visits.
  */
-import { LINKS, PROJECTS, WORK, type Job, type Project } from "./about";
+import { LINKS, PROJECTS, type Project } from "./about";
 
 export function slug(text: string): string {
   return text
@@ -15,10 +18,6 @@ export function slug(text: string): string {
 
 function cap(name: string): string {
   return name.slice(0, 60).replace(/-+$/, "");
-}
-
-export function jobSection(job: Job): string {
-  return cap(`job:${slug(job.org)}-${slug(job.role)}`);
 }
 
 export function projectName(project: Project, part?: string): string {
@@ -51,6 +50,7 @@ const CLICKS: Record<string, string> = {
   "rail:write-to-me": "Write to me in the rail",
   "title:photographs": "Photographs on the title screen",
   "title:things-to-try": "Things to try on the title screen",
+  "title:projects": "Side projects on the title screen",
   "title:work": "Work on the title screen",
   "title:resume-pdf": "Resume (PDF) on the title screen",
   "title:write-to-me": "Write to me on the title screen",
@@ -75,8 +75,7 @@ const PROJECT_PARTS: Record<string, string> = {
 export function trackLabel(name: string): string {
   if (SECTIONS[name]) return SECTIONS[name];
   if (CLICKS[name]) return CLICKS[name];
-  const job = WORK.find((entry) => jobSection(entry) === name);
-  if (job) return `${job.org}, ${job.role}`;
+  if (name.startsWith("job:")) return "a job on the resume";
   for (const project of PROJECTS) {
     if (name === projectName(project)) return project.name;
     for (const [part, words] of Object.entries(PROJECT_PARTS)) {

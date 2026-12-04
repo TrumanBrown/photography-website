@@ -33,23 +33,6 @@ export function sortHobbies(entries: Hobby[]): Hobby[] {
 }
 
 /**
- * The plates the front door's Things to try row shows: Narrow nature and
- * the hobbies. Eleven plates in one row would be too small to read, so the
- * newer puzzles are left to /hobbies/. Each keeps the view transition name
- * of its card there (`plate-<n>`, by its place in sortHobbies), so it lands
- * on its own card.
- */
-export function frontDoorPlates(
-  entries: Hobby[],
-): { entry: Hobby; vt: string }[] {
-  return sortHobbies(entries)
-    .map((entry, i) => ({ entry, vt: `plate-${i + 1}` }))
-    .filter(
-      ({ entry }) => !isPuzzle(entry) || hobbySlug(entry) === 'narrow-nature',
-    );
-}
-
-/**
  * The verb at the foot of each hobby card, on the home band and on /hobbies/,
  * so a card says it can be played and names the world rather than the widget.
  */

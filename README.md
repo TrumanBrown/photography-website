@@ -1,6 +1,6 @@
 # photography-website
 
-I'm [Truman Brown](https://trumanbrown.com/#weekdays), a product manager on Azure Local at Microsoft. This is the code for my site, trumanbrown.com: my resume, my wildlife, landscape and travel photography, and a few nature games.
+I'm [Truman Brown](https://trumanbrown.com/). This is the code for my site, trumanbrown.com: my wildlife, landscape and travel photography, a few nature games and my side projects.
 
 [![Build and Deploy](https://github.com/TrumanBrown/photography-website/actions/workflows/build-and-deploy.yml/badge.svg?branch=main)](https://github.com/TrumanBrown/photography-website/actions/workflows/build-and-deploy.yml)
 [![Lint and Type Check](https://github.com/TrumanBrown/photography-website/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/TrumanBrown/photography-website/actions/workflows/lint.yml)
@@ -9,13 +9,13 @@ I'm [Truman Brown](https://trumanbrown.com/#weekdays), a product manager on Azur
 <a href="https://trumanbrown.com/#weekdays"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/weekdays-dark.jpg"><img src="docs/images/weekdays-light.jpg" alt="The Weekdays side of the front door at trumanbrown.com: my resume under the Weekends and Weekdays switch, beside a rail with my portrait at Everest and links to GitHub, LinkedIn and the resume PDF" width="49%"></picture></a>
 <a href="https://trumanbrown.com/photographs/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/photographs-dark.jpg"><img src="docs/images/photographs-light.jpg" alt="The photo archive at trumanbrown.com/photographs/: the session list and globe in the rail, a rotating lead photograph, and the first row of session cards" width="49%"></picture></a>
 
-Try it: [the title screen](https://trumanbrown.com/), [my resume](https://trumanbrown.com/#weekdays) on the front door's Weekdays side, [the photo archive](https://trumanbrown.com/photographs/), [Things to try](https://trumanbrown.com/hobbies/) (small interactive nature toys and five daily puzzles) and [Narrow nature](https://trumanbrown.com/hobbies/narrow-nature/), a daily puzzle where you guess where and when six species were seen together.
+Try it: [the title screen](https://trumanbrown.com/), [my side projects](https://trumanbrown.com/#projects) under it, [the photo archive](https://trumanbrown.com/photographs/), [Things to try](https://trumanbrown.com/hobbies/) (small interactive nature toys and five daily puzzles) and [Narrow nature](https://trumanbrown.com/hobbies/narrow-nature/), a daily puzzle where you guess where and when six species were seen together.
 
 ## What's worth a look
 
 Three product calls, with why I made each one and what came of it.
 
-Until November 2026 the site opened straight onto my photo archive, so someone coming from my resume or LinkedIn saw no picture of me and no line on what I do. I made `/` a front door with one switch, Weekends for the photographs and hobbies and Weekdays for my resume and side projects, and moved the archive to `/photographs/` ([the decisions](docs/product-experience.md#a-front-door-with-me-in-it-november-2026)). Later that month a title screen went over it: my name in pixel type over a photo of me above a tarn in the Cascades, with the summit rising between the two words, and three doors, where Work opens the Weekdays side ([the title screen](docs/product-experience.md#a-title-screen-over-the-front-door-november-2026)). The front door's first four days had 60 views in 37 visits (some of them mine), a median of 13 seconds on the page, no referrer on 23 and nothing from LinkedIn, so a click from my resume looked the same as someone typing the address. Now the resume's links carry `?via=resume`, and the Analytics tab in `/admin` shows each Weekdays visit: how long it was on screen, how far down it got, what was clicked or copied, and the company when someone reads from their company's network. It emails me while a company is reading. None of it uses cookies or stores anyone's IP address ([docs/analytics.md](docs/analytics.md)).
+Until November 2026 the site opened straight onto my photo archive, so someone coming from my resume or LinkedIn saw no picture of me and no line on what I do. I made `/` a front door with one switch, Weekends for the photographs and hobbies and Weekdays for my resume and side projects, and moved the archive to `/photographs/` ([the decisions](docs/product-experience.md#a-front-door-with-me-in-it-november-2026)). Later that month a title screen went over it: my name in pixel type over a photo of me above a tarn in the Cascades, with the summit rising between the two words, and three doors, where Work opened the Weekdays side ([the title screen](docs/product-experience.md#a-title-screen-over-the-front-door-november-2026)). The front door's first four days had 60 views in 37 visits (some of them mine), a median of 13 seconds on the page, no referrer on 23 and nothing from LinkedIn, so a click from my resume looked the same as someone typing the address. So the resume's links got `?via=resume`, and the Analytics tab in `/admin` showed each Weekdays visit: how long it was on screen, how far down it got, what was clicked or copied, and the company when someone read from their company's network. It emailed me while a company was reading. None of it used cookies or stored anyone's IP address ([docs/analytics.md](docs/analytics.md)). In December 2026 I took the resume and the Weekdays side off the site, and the third door now opens my side projects ([the change](docs/product-experience.md#side-projects-in-place-of-work-december-2026)).
 
 Under the photographs, a vision model looks at each photo once, takes the species from my own iNaturalist observations and checks its facts against Wikipedia. That one record writes the site's captions and session descriptions, and three Instagram posts a day. The first Instagram captions read like alt text, so I rewrote a dozen of them by hand, and the generator learns from those rewrites ([two of them](#the-instagram-pipeline)). From October 10, 2026, when posting started, to October 27, the Instagram bio link sent 21 of the site's 208 visits, against 5 from every other site put together ([docs/photos.md](docs/photos.md), [docs/social.md](docs/social.md)).
 
@@ -60,7 +60,7 @@ The site is a static Astro build on Azure Static Web Apps, with the photos in Az
 
 - Frontend: Astro 7 and Tailwind v3, built to static pages ([docs/architecture.md](docs/architecture.md)).
 - Things to try: canvas toys drawn in code (aquarium, tide pooling, fishing, birding selfie-to-bird, herping night drive, hiking trail studio) and the daily puzzles on one pixel world: Narrow nature, Out of place, which hides one animal among five recorded at the same place, How high, which asks the height of a spot from the animals seen round it, Downstream, which follows a raindrop to the sea, and One day on Earth, which asks the date of a whole day of NASA's satellite pictures. Each card shows a stipple drawing made from my own photos. The night drive's ferns and trees are stippled from public-domain photos and drawn only where the headlights reach, and the tide pool's six beaches are built from CC0 scans of rock and sand with a WebGL water pass over them ([docs/hobbies.md](docs/hobbies.md)).
-- Dynamic API: the Functions in `api/`, bundled with Static Web Apps: the contact form, the admin API, the analytics beacon, link-preview images and the resume PDF ([docs/architecture.md](docs/architecture.md)).
+- Dynamic API: the Functions in `api/`, bundled with Static Web Apps: the contact form, the admin API, the analytics beacon and link-preview images ([docs/architecture.md](docs/architecture.md)).
 - Admin and analytics: a browser `/admin` panel behind GitHub sign-in, and cookieless traffic metrics ([docs/admin.md](docs/admin.md), [docs/analytics.md](docs/analytics.md)).
 - Hosting: Azure Static Web Apps, Free tier ([docs/azure.md](docs/azure.md)).
 - Storage: Azure Blob Storage, in `originals`, `derivatives`, `variants` and `hobby-media`, plus the private `metadata` and `incoming` ([docs/image-pipeline.md](docs/image-pipeline.md)).
@@ -119,9 +119,8 @@ twelfth of the domain's yearly fee. About $1.65 is photos sent to visitors, $1.5
 remaining 55 cents is storage space, the caption model, an alert rule and the
 posting timer. Emailing me a copy of each contact message adds a fraction of a
 cent a message, and it sends at most ten an hour, so spam can't run it up.
-Analytics adds about $2.10: a timer that pings the site every minute so the
-resume PDF opens without waiting for a server to start, and resume alerts,
-which share the contact email's hourly limit.
+Analytics adds about $2.10, mostly a timer that pings the site every minute
+so the API answers without waiting for a server to start.
 Details are in [docs/azure.md](docs/azure.md#monthly-cost).
 
 The line Azure calls Bandwidth is data leaving the storage account. Anything
@@ -177,18 +176,17 @@ photography-website/
 ├── api/                       # the Functions in api/, bundled with Static Web Apps
 │   ├── contact/               # "Write to me", and an email copy of each message
 │   ├── og/                    # link-preview images, counted as shares
-│   ├── resume/                # the resume PDF, counted as it's opened
 │   ├── sessionmgr/            # the admin API: sessions, messages, analytics
 │   ├── shared/                # helpers the functions share
 │   └── track/                 # the analytics beacon
 ├── docs/                      # detailed docs (this README is the index), images/ holds its screenshots
 ├── infra/                     # Bicep IaC, see docs/iac-bicep.md
-├── public/                    # files served as they are: the resume PDF, fonts, the title screen's photo layers, the birding face model, map tiles, the tide pool beaches
+├── public/                    # files served as they are: fonts, the title screen's photo layers, the birding face model, map tiles, the tide pool beaches
 ├── scripts/                   # prebuild, upload + bootstrap scripts, photos/ (captions), social/ (Instagram), tidepool/ (beaches)
 ├── src/
 │   ├── assets/                # committed images: stipple drawings, my portrait, fishing catch photos
 │   ├── components/            # Astro components (Header, ArchiveRail, Lightbox, PlateArt, …)
-│   │   ├── about/             # the front door's rail, resume and side projects
+│   │   ├── about/             # my rail and the side projects under the title screen
 │   │   └── hobbies/           # interactive island mounts, one per hobby
 │   ├── content/               # content collections (sessions generated by prebuild, hobbies committed)
 │   ├── layouts/               # the page shell
@@ -204,7 +202,7 @@ photography-website/
 │   │   ├── photographs/       # /photographs/, the photo archive
 │   │   ├── places/            # /places/<region>/, sessions by place
 │   │   ├── sessions/          # /sessions/<slug>/, one page per session
-│   │   ├── index.astro        # /, the title screen over the front door with its Weekends and Weekdays sides
+│   │   ├── index.astro        # /, the title screen over my side projects
 │   │   ├── prints.astro       # /prints/, prints and licensing
 │   │   └── privacy.astro      # /privacy/
 │   └── styles/                # global.css, the Tailwind entry and the site's own styles

@@ -1,5 +1,5 @@
 // The Functions' one copy of the network and place lookup (geo.js), shared by
-// /api/track, /api/resume and the warm-up ping. Managed Functions run every
+// /api/track and the warm-up ping. Managed Functions run every
 // function in one process, so whichever loads it first loads it for all.
 
 const { createGeo } = require("./geo");

@@ -125,20 +125,10 @@ async function beacon(body, headers = {}) {
   return context.res;
 }
 
-function whole(email) {
-  return `${email.content.subject}\n${email.content.plainText}`;
-}
-
-describe("/api/track resume alerts", () => {
-  it("emails counts for a resume visit, never the copied text or its link", async () => {
-    place = {
-      org: "Comcast Cable Communications, LLC",
-      orgKind: "home",
-      city: "Seattle",
-      region: "Washington",
-      country: "US",
-    };
-    const copied = "SEC test, see https://example.com/login";
+describe("/api/track", () => {
+  it("stores an old resume link's visit and its clicks without emailing", async () => {
+    // The resume and its alert emails came off the site on 2026-12-04.
+    place = { org: "Contoso Ltd", orgKind: "org", city: "Redmond" };
     await beacon({
       type: "pv",
       sid: "s1",
@@ -150,62 +140,18 @@ describe("/api/track resume alerts", () => {
       type: "ev",
       sid: "s1",
       pvid: "pv1",
-      events: [{ k: "copy", v: copied, s: "summary", t: 1200 }],
+      events: [
+        { k: "click", v: "title:projects", t: 900 },
+        { k: "copy", v: "Side projects", s: "intro", t: 1200 },
+      ],
     });
 
-    expect(sent).toHaveLength(1);
-    const email = whole(sent[0]);
-    expect(email).toContain("From: a link in your resume");
-    expect(email).toContain("So far: copied 1 thing");
-    expect(email).not.toContain("SEC test");
-    expect(email).not.toContain("example.com");
-    expect(email.match(/https?:\/\/\S+/g)).toEqual([
-      "https://trumanbrown.com/admin",
-    ]);
-
-    const batch = [...tables.get("pageviews").values()].find(
-      (row) => row.type === "ev",
+    const rows = [...tables.get("pageviews").values()];
+    expect(rows.find((row) => row.type === "pv")?.via).toBe("resume");
+    expect(JSON.parse(rows.find((row) => row.type === "ev").evs)).toHaveLength(
+      2,
     );
-    expect(JSON.parse(batch.evs)[0].v).toBe(copied);
-  });
-
-  it("leaves out the tags, referrers and link names a browser sends", async () => {
-    place = { org: "Contoso Ltd", orgKind: "org", city: "Redmond" };
-    await beacon({
-      type: "pv",
-      sid: "s2",
-      pvid: "pv2",
-      path: "/",
-      ref: "https://login.evil-example.net/reset",
-    });
-    await beacon({
-      type: "ev",
-      sid: "s2",
-      pvid: "pv2",
-      events: [{ k: "click", v: "login.evil-example.net", t: 900 }],
-    });
-    place = { ...place, city: "Bellevue" };
-    await beacon({
-      type: "pv",
-      sid: "s3",
-      pvid: "pv3",
-      path: "/",
-      via: "call-555-0100-now",
-    });
-    await beacon({
-      type: "ev",
-      sid: "s3",
-      pvid: "pv3",
-      events: [{ k: "click", v: "call-555-0100", t: 900 }],
-    });
-
-    expect(sent.map((email) => /^From: .*$/m.exec(whole(email))[0])).toEqual([
-      "From: another site",
-      "From: a tagged link",
-    ]);
-    const emails = sent.map(whole).join("\n");
-    expect(emails).toContain("So far: clicked 1 link");
-    expect(emails).not.toMatch(/evil-example|555-0100/);
+    expect(sent).toHaveLength(0);
   });
 
   it("records nothing another site's page sends through its readers' browsers", async () => {

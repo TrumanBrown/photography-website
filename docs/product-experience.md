@@ -47,6 +47,8 @@ The mobile header uses two rows below the desktop breakpoint. The full site name
 
 ### A front door with me in it (November 2026)
 
+The Weekdays side, the resume and About me described here came off the site in December 2026 ([below](#side-projects-in-place-of-work-december-2026)).
+
 Before this, `/` opened straight onto the archive. Someone arriving from a resume or LinkedIn landed in a photo archive with no picture of me and no line on what I do, and the site's own code, the best project I have, was one footer link. After a round of mocks (`mocks/portfolio/`, the design-mocks skill), direction A, "Weekends", became the front door ([src/pages/index.astro](../src/pages/index.astro)):
 
 - **The icon** is Mount Baker in lit dots on a dark LED panel, the way my balcFlights-LED panel draws, drawn on the 16 by 16 grid a tab icon uses so it stays sharp ([public/favicon.svg](../public/favicon.svg), and `apple-touch-icon.png` for phone home screens). It replaced the colorful sunset from when the site was only photographs. `public/favicon.ico` is the same drawing as 16, 32 and 48px PNGs in one ICO file, made from the SVG with sharp, because some link-preview fetchers ask for `/favicon.ico` whatever the page says.
@@ -84,6 +86,16 @@ How it stays fast:
 - `src/lib/title/` imports nothing from the rest of `src/lib`, so its script arrives as one file instead of a chain of them.
 
 How the layers were made: a local script kept with the mocks (`scripts-local/prep-welcome-r4.py`) split the photo into the sky, the land, me and the near trees, and measured how near each part is with Depth Anything V2 Small, run on my machine. Nothing is generated: every pixel is the photo's own, moved, unmixed from the sky or blurred. The layers are committed in `public/title/tarn-v1/` and served from `/title/` with a year's immutable caching, so a rebuild doesn't need the script. A new photo gets a new folder (`tarn-v2`) rather than new files under the old name. The eagle's frames came from `scripts-local/prep-welcome-bird.py`.
+
+### Side projects in place of Work (December 2026)
+
+In December 2026 I took my resume and the Weekdays side off the site.
+
+- **The title screen's third key is Side projects**, with "This site, cozy videos and an LED flight radar" under it. It opens the page under the title screen at `/#projects` the way Work opened `/#weekdays`: the glass grows over the screen, the page is put in place under it, the glass fades, and Back brings the title screen back. Opened straight on `/#projects`, the page still downloads nothing of the title screen. The small Resume (PDF) key is gone, so Write to me, LinkedIn and GitHub are left.
+- **The page under the title screen is my rail and the side projects.** The Weekends and Weekdays switch, the Weekends lead photo with its two rows, and the resume are gone, since the title screen's keys already go to Photographs and Things to try. My Weekends line stays above the three projects, as it ends on building projects like this site. The tab says "Truman Brown | Side projects" there.
+- **No About me or Resume links.** They came out of the rail, the archive's rail, the hobby header and the 404 page. `/about`, `/work`, `/contact`, `/resume`, `/cv` and `/Truman-Brown-Resume.pdf` redirect to `/` (302), so links already handed out still land on the site. The PDF and the `/api/resume` function that served and counted it are gone.
+- **Nothing says what my job is.** Google's description is now "Wildlife and landscape photos from Washington and beyond, six nature toys and five daily puzzles." The person data on `/` keeps my name, Seattle and my profiles, without a job title, employer or school. The contact drawer's line is "About my projects, a print, or a photo you'd like to use."
+- **Analytics.** The resume alert emails are off (`api/shared/alert.js` is gone) and the page no longer times a Weekdays side. Clicks on the title screen, the rail and the projects are still counted, and the Analytics tab in `/admin` still shows the Weekdays visits from before.
 
 ### Faster first photograph
 
@@ -160,7 +172,7 @@ A later review took five ideas from a reel about AI-built interfaces looking gen
 - **Design rules for agents.** [site-design.instructions.md](../.github/instructions/site-design.instructions.md) sits beside the copy rules and applies to every `.astro` and CSS file: tokens, weights, parts, motion, images, touch targets, and where Vercel's Web Interface Guidelines give way to house style (`...`, sentence case, first person).
 - **Places and 404 back on the system.** Light H1, `.u-label` meta line and back link, ink tokens. The places grid loads its first row eagerly, like the home page.
 - **Line breaks.** Headings wrap `balance` and everything else `pretty`, so rail and card titles no longer end on a lone "Rica".
-- **Touch.** The lead photo's arrows and Pause are at least 24px, and on touch screens they get 44px-tall hit areas that don't move the caption. "Things to try" stays on one line in the phone bar from 360px up. The hobby header does the same since November 2026: below 768px the theme word sits beside my name, so Photographs, Things to try and About me fit on one line from 360px up, tracked a little tighter (0.12em) under 420px, and each is a 24px row.
+- **Touch.** The lead photo's arrows and Pause are at least 24px, and on touch screens they get 44px-tall hit areas that don't move the caption. "Things to try" stays on one line in the phone bar from 360px up. The hobby header does the same since November 2026: below 768px the theme word sits beside my name, so Photographs and Things to try fit on one line from 360px up, tracked a little tighter (0.12em) under 420px, and each is a 24px row.
 - **The mail button.** The footer kept 96px free below its links so the fixed button didn't sit on "How this site is built". The button is gone now (November 2026) and so is the space.
 - **Contact form.** Name and email declare `autocomplete` (WCAG 1.3.5, which axe doesn't check), and the email field skips spellcheck.
 
@@ -199,4 +211,4 @@ npm test
 npm run build
 ```
 
-Then inspect `/` (the title screen, then both the Weekends and the Weekdays side, `/#weekdays`), `/photographs/`, one short session, one long session, `/hobbies`, each Hobbies route, `/admin`, and a missing route at 1440×900, 768×1024, and 390×844. Check keyboard focus, horizontal overflow, console/page errors, and the first image's `loading`/`fetchpriority` attributes. Open a session's lightbox on a photo with a long caption at 1440×900 and at 390×664 (a phone with its browser bars showing): the caption sits under the photograph and never touches it.
+Then inspect `/` (the title screen, then the side projects under it, `/#projects`), `/photographs/`, one short session, one long session, `/hobbies`, each Hobbies route, `/admin`, and a missing route at 1440×900, 768×1024, and 390×844. Check keyboard focus, horizontal overflow, console/page errors, and the first image's `loading`/`fetchpriority` attributes. Open a session's lightbox on a photo with a long caption at 1440×900 and at 390×664 (a phone with its browser bars showing): the caption sits under the photograph and never touches it.

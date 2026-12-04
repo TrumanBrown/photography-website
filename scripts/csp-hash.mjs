@@ -44,8 +44,8 @@ if (leadMatches.length !== 1) {
 }
 
 // The title screen at / gives its photo a source while the parser is still
-// working, unless the page opened on #weekdays (the resume's link), so that
-// visit never downloads it.
+// working, unless the page opened on #projects (the side projects under it),
+// so that visit never downloads it.
 const titleSource = read('src/components/TitleScreen.astro');
 const titleMatches = [...titleSource.matchAll(/<script\s+is:inline>([\s\S]*?)<\/script>/g)];
 if (titleMatches.length !== 1) {

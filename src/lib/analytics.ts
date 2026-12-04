@@ -7,18 +7,10 @@
 // Every page also reports its speed (Core Web Vitals), JavaScript errors, the
 // theme and viewport band, a theme toggle, photos viewed in the lightbox,
 // Narrow nature rounds and the first play of a hobby's toy. On the front door
-// it notes what happens on the Weekdays side (the resume): when it's shown,
-// how long it's on screen, which sections are reached and read, and what's
-// clicked and copied (docs/analytics.md).
+// it notes which keys and links are clicked (docs/analytics.md).
 
 import { onCLS, onFCP, onINP, onLCP, onTTFB, type Metric } from "web-vitals";
-import {
-  cleanCopy,
-  cleanVia,
-  createVisibleTimer,
-  OWNER_KEY,
-  type VisibleTimer,
-} from "./beacon";
+import { cleanVia, OWNER_KEY } from "./beacon";
 
 interface TrackEvent {
   k:
@@ -50,8 +42,6 @@ const MAX_EVENTS = 60;
 const MAX_ERRORS = 5;
 const BATCH = 20;
 const FLUSH_AFTER_MS = 3000;
-/** The alert to Truman waits for this much reading (api/shared/alert.js). */
-const ENGAGED_MS = 15000;
 const UNCAPPED = new Set<TrackEvent["k"]>(["wd", "dwell", "vital"]);
 
 function rand(): string {
@@ -66,7 +56,7 @@ function isOwner(): boolean {
   }
 }
 
-// Reads ?via= from a link Truman handed out (the resume's links carry
+// Reads ?via= from a link Truman handed out (his old resume's links carry
 // ?via=resume) and takes it out of the address bar, so a copied or shared
 // link doesn't carry it on.
 function takeVia(): string {
@@ -126,7 +116,7 @@ interface Events {
   since(): number;
   push(event: Omit<TrackEvent, "t"> & { t?: number }, now?: boolean): void;
   flush(): void;
-  /** Called at each flush to add running totals (Weekdays time, dwell). */
+  /** Called at each flush to add running totals. */
   onFlush(add: () => void): void;
 }
 
@@ -288,129 +278,11 @@ function trackPlay(events: Events): void {
   }
 }
 
-function trackWeekdays(events: Events): void {
-  const door = document.querySelector<HTMLElement>("[data-door]");
-  const panel = door?.querySelector<HTMLElement>('[data-panel="weekdays"]');
-  if (!door || !panel) return;
-
-  const timer = createVisibleTimer();
-  let showing = false;
-  let lastWd = 0;
-  let engagedSent = false;
-  let engagedCheck: number | undefined;
-
-  const sections = [
-    ...panel.querySelectorAll<HTMLElement>("[data-track-section]"),
-  ];
-  const dwell = new Map<
-    string,
-    { timer: VisibleTimer; inBand: boolean; sent: number }
-  >();
-  for (const el of sections) {
-    const name = el.dataset.trackSection;
-    if (name && !dwell.has(name)) {
-      dwell.set(name, { timer: createVisibleTimer(), inBand: false, sent: 0 });
-    }
-  }
-  const visible = () => showing && document.visibilityState === "visible";
-  function updateDwell(): void {
-    for (const entry of dwell.values())
-      entry.timer.set(entry.inBand && visible());
-  }
-
-  events.onFlush(() => {
-    const wd = Math.round(timer.total());
-    if (wd > lastWd) {
-      lastWd = wd;
-      events.push({ k: "wd", v: wd });
-    }
-    for (const [name, entry] of dwell) {
-      const ms = Math.round(entry.timer.total());
-      if (ms >= 1000 && ms > entry.sent) {
-        entry.sent = ms;
-        events.push({ k: "dwell", v: name, d: ms });
-      }
-    }
-  });
-
-  // Once Weekdays has been on screen for 15 seconds, send the running total
-  // straight away, so an alert to Truman can go out during the visit.
-  function watchEngaged(): void {
-    window.clearInterval(engagedCheck);
-    if (engagedSent || !visible()) return;
-    engagedCheck = window.setInterval(() => {
-      if (timer.total() >= ENGAGED_MS) {
-        engagedSent = true;
-        window.clearInterval(engagedCheck);
-        events.flush();
-      }
-    }, 2500);
-  }
-
-  function setShowing(next: boolean): void {
-    if (next === showing) return;
-    showing = next;
-    timer.set(visible());
-    updateDwell();
-    watchEngaged();
-    if (showing) events.push({ k: "show" });
-    else events.push({ k: "hide" }, true);
-  }
-
-  // The switch in index.astro announces each change, and marks the door with
-  // the side it's on in case it ran before this script did.
-  document.addEventListener("week:side", (event) => {
-    setShowing((event as CustomEvent<string>).detail === "weekdays");
-  });
-  if (door.dataset.side) setShowing(door.dataset.side === "weekdays");
-
-  document.addEventListener("visibilitychange", () => {
-    timer.set(visible());
-    updateDwell();
-    watchEngaged();
-  });
-  window.addEventListener("pagehide", () => {
-    timer.set(false);
-    for (const entry of dwell.values()) entry.timer.set(false);
-  });
-
-  if ("IntersectionObserver" in window && sections.length) {
-    // Each section and job once, the first time its top comes up the screen.
-    const reach = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting || !showing) continue;
-          const el = entry.target as HTMLElement;
-          reach.unobserve(el);
-          events.push({
-            k: "reach",
-            v: el.dataset.trackSection,
-            n: sections.indexOf(el),
-          });
-        }
-      },
-      { rootMargin: "0px 0px -25% 0px" },
-    );
-    // A section is being read while it crosses the middle of the screen.
-    const band = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const name = (entry.target as HTMLElement).dataset.trackSection;
-          const item = name ? dwell.get(name) : undefined;
-          if (item) item.inBand = entry.isIntersecting;
-        }
-        updateDwell();
-      },
-      { rootMargin: "-40% 0px -40% 0px" },
-    );
-    sections.forEach((el) => {
-      reach.observe(el);
-      band.observe(el);
-    });
-  }
-
-  // Clicks on anything named for tracking: the rail, the buttons and links on
-  // Weekdays. Sent at once, since a click often leaves the page.
+// Clicks on anything on the front door named for tracking: the title
+// screen's keys, the rail and the side projects. Sent at once, since a click
+// often leaves the page.
+function trackClicks(events: Events): void {
+  if (!document.getElementById("title-screen")) return;
   function onClick(event: MouseEvent): void {
     if (event.type === "auxclick" && event.button !== 1) return;
     const target = (event.target as Element | null)?.closest<HTMLElement>(
@@ -421,21 +293,6 @@ function trackWeekdays(events: Events): void {
   }
   document.addEventListener("click", onClick, { capture: true });
   document.addEventListener("auxclick", onClick, { capture: true });
-
-  document.addEventListener("copy", () => {
-    const selection = document.getSelection();
-    const node = selection?.anchorNode;
-    if (!selection || !node || !panel.contains(node)) return;
-    const text = cleanCopy(selection.toString());
-    if (!text) return;
-    const from = (
-      node instanceof Element ? node : node.parentElement
-    )?.closest<HTMLElement>("[data-track-section]");
-    events.push(
-      { k: "copy", v: text, s: from?.dataset.trackSection ?? "weekdays" },
-      true,
-    );
-  });
 }
 
 function track() {
@@ -477,9 +334,7 @@ function track() {
     }).catch(() => {});
   } catch {}
 
-  // Weekdays first: its timers stop on a hidden tab before web-vitals' own
-  // hidden handlers report, so the totals sent with them are already final.
-  trackWeekdays(events);
+  trackClicks(events);
   trackSpeed(events);
 
   // Time-on-page when the tab is hidden/closed. sendBeacon is reliable here.

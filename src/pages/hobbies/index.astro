@@ -6,8 +6,8 @@ import { isPuzzle, sortHobbies } from "@/lib/hobbies";
 
 const hobbies = sortHobbies(await getCollection("hobbies"));
 // Two groups, the daily puzzles above the hobbies. Each card's view
-// transition name follows its place in the whole list, which is what the
-// front door's plates land on (frontDoorPlates).
+// transition name follows its place in the whole list, so a link that lands
+// plates on their cards (data-land, open.ts) finds the right one.
 const cards = hobbies.map((entry, i) => ({ entry, vt: `plate-${i + 1}` }));
 const groups = [
   {

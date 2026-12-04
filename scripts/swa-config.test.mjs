@@ -20,26 +20,23 @@ describe("staticwebapp.config.json", () => {
     }
   });
 
-  it("sends About me to the front door's weekdays side", () => {
-    const about = config.routes.find((rule) => rule.route === "/about");
-    expect(about).toMatchObject({ redirect: "/#weekdays" });
-  });
-
-  it("sends the short typed addresses to the resume and to About me", () => {
+  it("sends the old About me and resume addresses to the front door", () => {
+    // About me, Work and the resume came off the site on 2026-12-04. Links
+    // already handed out (old resume PDFs, LinkedIn) still land somewhere.
     const target = (route) =>
       config.routes.find((rule) => rule.route === route)?.redirect;
-    // The PDF's own address, so the open is counted and tagged as typed.
-    expect(target("/resume")).toBe("/Truman-Brown-Resume.pdf?via=typed");
-    expect(target("/cv")).toBe("/Truman-Brown-Resume.pdf?via=typed");
-    expect(target("/work")).toBe("/#weekdays");
-    expect(target("/contact")).toBe("/#weekdays");
-  });
-});
-
-describe("resume PDF route", () => {
-  it("sends the PDF's address through /api/resume so opens are counted", () => {
-    const config = JSON.parse(readFileSync(new URL("../staticwebapp.config.json", import.meta.url), "utf8"));
-    const rule = config.routes.find((r) => r.route === "/Truman-Brown-Resume.pdf");
-    expect(rule?.rewrite).toBe("/api/resume");
+    for (const route of [
+      "/about",
+      "/work",
+      "/contact",
+      "/resume",
+      "/cv",
+      "/Truman-Brown-Resume.pdf",
+    ]) {
+      expect(target(route), route).toBe("/");
+    }
+    expect(config.routes.some((rule) => rule.rewrite === "/api/resume")).toBe(
+      false,
+    );
   });
 });

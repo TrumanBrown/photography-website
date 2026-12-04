@@ -6,6 +6,8 @@
 
 A lightweight, self-hosted analytics pipeline that records pageviews, time-on-page and what visitors do on the front door's Weekdays side (the resume), then shows them in the **Analytics tab** of `/admin`. It's there so Truman can see whether the portfolio is doing anything for his resume: who opens it, for how long, and where they go next. No Google Analytics, no third parties, no cookies.
 
+Since 2026-12-04 the resume and the Weekdays side are off the site. The beacon no longer times a Weekdays side, the resume alert emails are off and `/api/resume` is gone, so the Job hunt sub-tab shows the visits from before then, plus any visit that still arrives on an old `?via=resume` link. Clicks on the title screen, the rail and the side projects are still counted. The sections below describe the job-hunt parts as they were built, marked where they've gone.
+
 The tab has four sub-tabs that share one range picker (last 7, 30 or 90 days).
 
 **Job hunt**
@@ -71,13 +73,10 @@ analytics.ts (in BaseLayout) fires a beacon:
 Any page: analytics.ts batches events → POST /api/track { type:'ev', sid, pvid, events }
   vital (Core Web Vitals), err (script errors), theme (toggle pressed),
   photo (lightbox), nn (Narrow nature), toy (first press in a hobby's toy)
-On the front door, while the Weekdays side shows, also:
-  show / hide (the switch), reach (a section or job comes up the screen),
-  dwell (running total per section across the middle of the screen),
-  click (anything with data-track), copy (first 100 characters), and
-  wd (running total of time Weekdays was on screen in a visible tab,
-  sent at once when it passes 15 seconds)
-  - a batch that shows real reading can email Truman (Email alerts)
+On the front door (the title screen and the side projects under it), also:
+  click (anything with data-track)
+  (until 2026-12-04 the Weekdays side also sent show / hide, reach, dwell,
+  copy and wd, and a batch that showed real reading could email Truman)
   ↓
 Visitor leaves / switches tabs
   ↓
@@ -98,12 +97,6 @@ Someone pastes a link into Slack / Teams / LinkedIn
   ↓
 the app fetches og:image = /api/og?p=<page>&i=<image>
   - writes a "share" row with the app's name, redirects to the image
-  (a pasted PDF link is fetched from /api/resume and counted the same way)
-
-Someone opens /Truman-Brown-Resume.pdf, from anywhere
-  ↓
-staticwebapp.config.json rewrites it to /api/resume
-  - serves the PDF, then writes a "pdf" row (source, network, place, device)
 
 Logic App, every minute
   ↓
@@ -146,20 +139,11 @@ Email security tools (Microsoft Safe Links, Proofpoint, Mimecast) open every lin
 
 ### Tagged links
 
-Any link to the site can carry `?via=<tag>` (lowercase letters, digits and dashes, up to 32). The resume PDF's two site links use `?via=resume`; a LinkedIn profile could use `?via=linkedin`. The beacon sends the tag with the pageview and removes it from the address bar with `history.replaceState`, so a copied link doesn't carry it on. The panel shows `resume` as "Resume" and any other tag as "Link: <tag>".
+Any link to the site can carry `?via=<tag>` (lowercase letters, digits and dashes, up to 32). The old resume PDF's two site links used `?via=resume`, and copies already sent out still do; a LinkedIn profile could use `?via=linkedin`. The beacon sends the tag with the pageview and removes it from the address bar with `history.replaceState`, so a copied link doesn't carry it on. The panel shows `resume` as "Resume" and any other tag as "Link: <tag>".
 
 ### Email alerts
 
-[api/shared/alert.js](../api/shared/alert.js) emails Truman while someone is reading the resume. `/api/track` checks each event batch after storing it. A batch counts as reading when Weekdays has been on screen 15 seconds (the beacon sends its running total the moment it passes 15 seconds) or it has a click or a copy on the front door. Then it reads the visit's pageview row and sends an email when:
-
-- the visit came from the resume link (`via=resume`), on any network except a mail scanner's, or
-- the network is a company's own (`orgKind` `org`), with or without the tag.
-
-`mixed` owners (Microsoft, Google, Amazon, Oracle, IBM) only count through the resume rule, so coworkers browsing don't set it off. The email says where the visit came from, the network and its kind, the place, the device and what they've done so far, and links to `/admin`.
-
-Anyone can send `/api/track` a beacon, including one that claims `via=resume`, so the email never prints anything the browser sent. What they've done is counts: "16s on Weekdays, clicked 2 links, copied 1 thing". Where they came from is "a link in your resume", "a tagged link", a hiring system's name from [hiring-system.js](../api/shared/hiring-system.js), "another site", or "typed in, or a link that doesn't say". The copied text, link names, tags and referrer hosts are only in the Analytics tab, which escapes them. [api/track/index.test.cjs](../api/track/index.test.cjs) sends beacons through the endpoint with a copied link, a URL-like link name, a referrer and a tag, and checks none of them reach the email. A beacon another website made its reader's browser send (`Sec-Fetch-Site: cross-site`) is dropped before anything is written, so a stranger's page can't set off an alert from its readers' companies ([api/shared/cross-site.js](../api/shared/cross-site.js)).
-
-Limits, kept in the `contactratelimit` table: one email per network owner and city a day (`alert-YYYY-MM-DD` rows keyed by a hash), four an hour, ten a day, and never more than six of the hour's shared `notify-all` count. The contact form allows ten an hour on that count, so a visitor's message always has room. It sends through the contact form's Communication Services settings (`CONTACT_EMAIL_CONNECTION_STRING`, `CONTACT_EMAIL_FROM`, `CONTACT_NOTIFY_TO`); without them nothing is sent.
+Removed on 2026-12-04, with the resume. `api/shared/alert.js` emailed Truman while someone read the resume: a visit from the resume link, or from a company's own network, that kept Weekdays on screen for 15 seconds or clicked or copied something. It sent counts only, never what the browser wrote, at most one per network and city a day, four an hour and ten a day, sharing the contact form's hourly email count. It's in the git history if it's ever wanted again.
 
 ### Link shares
 
@@ -171,9 +155,7 @@ Apps cache previews (LinkedIn for about a week), so repeat shares of a page may 
 
 ### Resume PDF opens
 
-`staticwebapp.config.json` rewrites `/Truman-Brown-Resume.pdf` to [api/resume](../api/resume/index.js), so every link to the PDF keeps working and each open is counted. The function serves a copy of `public/Truman-Brown-Resume.pdf` that Build and Deploy puts beside it (`api/resume/resume.pdf`, gitignored), with `Cache-Control: no-cache` and an ETag, so each open still reaches it but a browser that already has this copy gets a 304 instead of the whole file. A `pdf` row keeps `via`, the referrer host (or `fromSite` when it was the site's own button), the network owner and place and the device. The PDF is sent first and the row is written a second later, so the open never waits on the lookup or the table, and nothing heavy runs in the process while the file goes out. The lookup gets up to ten seconds, enough for a cold load. Bots are dropped; preview fetches by chat apps become `share` rows. Only a load as a page counts (`Sec-Fetch-Dest: document`, or no such header): another site's hidden frame or image tag pointing at the PDF still gets the file but writes no row, so it can't log its readers' companies as opens. An open is greyed as a likely scanner when the owner is a mail-security service, or a cloud or mixed owner with no referrer. The short addresses `/resume` and `/cv` redirect to `/Truman-Brown-Resume.pdf?via=typed`, so an open from someone who typed one has `via` set to `typed`.
-
-To replace the PDF, replace `public/Truman-Brown-Resume.pdf` only; the build copies it.
+Removed on 2026-12-04. `/Truman-Brown-Resume.pdf`, `/resume` and `/cv` now redirect to `/` (`staticwebapp.config.json`), and `api/resume`, which served the PDF and wrote a `pdf` row per open, is gone. The Job hunt sub-tab still lists the opens recorded before then.
 
 ### Hiring systems
 
@@ -189,11 +171,11 @@ Every page loads Google's [web-vitals](https://github.com/GoogleChrome/web-vital
 
 ### Warm-up ping
 
-All the Functions share one process, and Static Web Apps stops it after about five minutes without a request. The next request then waits for a new process to start, and the lookup takes about five more seconds to load. So a Logic App ([infra/modules/warmup.bicep](../infra/modules/warmup.bicep), `enableApiWarmup`) calls `GET /api/track?warm=1` every minute. It loads the lookup and the Table SDK if needed and records nothing, and `/api/resume` uses the same loaded copies ([api/shared/geo-service.js](../api/shared/geo-service.js)). A deploy starts a new process too, so Build and Deploy calls the same address as its last step instead of leaving the first visitor to start it. Static Web Apps also swaps in a new process now and then on its own, which no ping can prevent, so the front door sends a `HEAD` to `/Truman-Brown-Resume.pdf` once it has loaded. A `HEAD` isn't counted, and it starts a new process while the visitor is still reading, before they press Resume (PDF). It holds no secrets, so it keeps running when the scheduler's GitHub token expires. Until November 2026 it ran every five minutes, right at the idle limit, and about every other run took five seconds on a new process. A resume opened in that gap sat blank. The PDF also doesn't wait on the lookup, and the files are unpacked off the main thread, so a load never stalls the other functions.
+All the Functions share one process, and Static Web Apps stops it after about five minutes without a request. The next request then waits for a new process to start, and the lookup takes about five more seconds to load. So a Logic App ([infra/modules/warmup.bicep](../infra/modules/warmup.bicep), `enableApiWarmup`) calls `GET /api/track?warm=1` every minute. It loads the lookup and the Table SDK if needed and records nothing ([api/shared/geo-service.js](../api/shared/geo-service.js)). A deploy starts a new process too, so Build and Deploy calls the same address as its last step instead of leaving the first visitor to start it. Static Web Apps also swaps in a new process now and then on its own, which no ping can prevent. Until 2026-12-04 the front door sent a `HEAD` to the resume PDF to wake it before anyone pressed Resume (PDF). It holds no secrets, so it keeps running when the scheduler's GitHub token expires. Until November 2026 it ran every five minutes, right at the idle limit, and about every other run took five seconds on a new process. A resume opened in that gap sat blank. The PDF also doesn't wait on the lookup, and the files are unpacked off the main thread, so a load never stalls the other functions.
 
-### Names on the Weekdays side
+### Names on the front door
 
-Sections carry `data-track-section` and links and buttons carry `data-track`. The names come from [src/lib/track-names.ts](../src/lib/track-names.ts) (`job:<org>-<role>`, `project:<repo>:<part>`, `rail:<label>`), which the admin panel also uses to turn them back into words. A new link on the Weekdays side or in the rail needs a `data-track` name, and a new kind of name needs a label in `trackLabel`. Names must match `^[a-z0-9][a-z0-9:._-]{0,59}$`, which [api/track/payload.js](../api/track/payload.js) checks.
+Links and buttons carry `data-track`, and sections `data-track-section`. The names come from [src/lib/track-names.ts](../src/lib/track-names.ts) (`title:<key>`, `project:<repo>:<part>`, `rail:<label>`), which the admin panel also uses to turn them back into words. Names from the Weekdays side (`job:<org>-<role>`, `resume-pdf` and the like) keep their labels there so old visits still read well. A new link on the title screen, in the rail or on the side projects needs a `data-track` name, and a new kind of name needs a label in `trackLabel`. Names must match `^[a-z0-9][a-z0-9:._-]{0,59}$`, which [api/track/payload.js](../api/track/payload.js) checks.
 
 ## Privacy model
 
@@ -202,10 +184,9 @@ This follows the **cookieless, no-PII** approach used by privacy-first analytics
 - **No IP address is ever stored.** To count unique visitors, the `/api/track` function computes `sha256(ip + user-agent + date + salt)` and stores only the first 16 hex chars. The same IP is looked up in the local DB-IP databases for the network owner and city. Then the raw IP is discarded.
 - **Network owner and place, not identity.** Each pageview keeps the owner of the visitor's network, its kind, and the network's city, region and country. For most visitors that's their internet provider and a nearby city. It's a company's name only when they browse from a network that company owns.
 - **Device class only.** Phone, tablet or desktop, the operating system's name and the browser's family. No versions, screen sizes or other fingerprinting detail.
-- **Weekdays events are about the page, not the person.** Which sections came up the screen and for how long, which named links were pressed, and up to 100 characters of text copied from the page. Nothing typed by the visitor is recorded.
+- **Front door events are about the page, not the person.** Which named keys and links were pressed. Until 2026-12-04 the Weekdays side also sent which sections came up the screen and for how long, and up to 100 characters of text copied from the page. Nothing typed by the visitor is recorded.
 - **Site health is about the page too.** Load and response times, the browser's own error messages (cut to 200 characters, addresses reduced to their path), light or dark mode and a viewport band, never an exact screen size.
 - **Shares come from apps, not people.** A preview fetch is the app's server; it carries no visitor data.
-- **Alerts go to one inbox, as counts.** The email holds where the visit came from, the network, place and device, the time on Weekdays, and how many links were clicked and how many times text was copied. It never holds the copied text, link names, tags or referrer hosts.
 - **No cross-day tracking.** The hash includes the current date, so the same visitor produces a *different* hash tomorrow, by design. This means "unique visitors" is counted per-day; a visitor returning on a later day counts again. This is the privacy feature, not a bug.
 - **No cookies / no localStorage identifiers.** The only client state is an ephemeral `sessionStorage` session id used to correlate a pageview with its duration beacon and events; it's cleared when the tab closes. The `tb_owner` flag exists only in browsers that have signed in to `/admin`, and it turns tracking off rather than identifying anyone.
 - **Referrers stored as hostname only** (e.g. `google.com`, capped at 100 characters), never full URLs with query strings.
@@ -225,7 +206,6 @@ Visitors get the plain-language version of this on the site's privacy page ([src
 
 - **`ANALYTICS_SALT`** is set automatically by the Infra workflow and mixed into visitor hashes. Manual deployments may omit it; the Functions then derive a secret fallback from the required storage connection string rather than using a public constant. Changing either value can split unique-visitor counts for that day.
 - `/api/track` uses the same `AZURE_STORAGE_CONNECTION_STRING` app setting as the contact form.
-- Email alerts use the contact form's `CONTACT_EMAIL_CONNECTION_STRING`, `CONTACT_EMAIL_FROM` and `CONTACT_NOTIFY_TO` settings.
 - The warm-up ping is `enableApiWarmup` in [infra/main.parameters.json](../infra/main.parameters.json); the Infra workflow deploys it.
 
 ## Files
@@ -236,8 +216,8 @@ Visitors get the plain-language version of this on the site's privacy page ([src
 - [src/lib/analytics.ts](../src/lib/analytics.ts), the client beacon (bundled into every page via BaseLayout), with [src/lib/beacon.ts](../src/lib/beacon.ts) and [src/lib/track-names.ts](../src/lib/track-names.ts).
 - [api/sessionmgr/analytics.js](../api/sessionmgr/analytics.js), `?type=analytics` aggregation (admin-only), including `buildWeekdays`.
 - [api/sessionmgr/insights.js](../api/sessionmgr/insights.js), the Job hunt, Site health and Photos and hobbies sections.
-- [api/shared/alert.js](../api/shared/alert.js), [share-app.js](../api/shared/share-app.js), [hiring-system.js](../api/shared/hiring-system.js), [geo-service.js](../api/shared/geo-service.js), [rows.js](../api/shared/rows.js), [bots.js](../api/shared/bots.js) and [own-host.js](../api/shared/own-host.js).
-- [api/og](../api/og/index.js) and [api/resume](../api/resume/index.js), the preview-image redirect and the PDF.
+- [api/shared/share-app.js](../api/shared/share-app.js), [hiring-system.js](../api/shared/hiring-system.js), [geo-service.js](../api/shared/geo-service.js), [rows.js](../api/shared/rows.js), [bots.js](../api/shared/bots.js) and [own-host.js](../api/shared/own-host.js).
+- [api/og](../api/og/index.js), the preview-image redirect.
 - [src/lib/og.ts](../src/lib/og.ts) and [src/pages/og/[slug].jpg.ts](../src/pages/og/[slug].jpg.ts), preview images.
 - [infra/modules/warmup.bicep](../infra/modules/warmup.bicep), the warm-up Logic App.
 - [src/lib/admin.ts](../src/lib/admin.ts), the Analytics tab rendering.

@@ -88,7 +88,6 @@ flowchart TB
             FTRK["/api/track"]
             FMGR["/api/sessionmgr"]
             FOG["/api/og"]
-            FRES["/api/resume"]
             AUTHN["Built-in auth<br/>(GitHub OAuth + API allowlist)"]
         end
         IDENT["Build identity<br/>OIDC, blob access only"]
@@ -130,11 +129,9 @@ flowchart TB
     BROWSER -- "hobby photos" --> HMEDIA
     BROWSER -- "POST pageview" --> FTRK
     BROWSER -- "POST message" --> FCON
-    BROWSER -- "open resume PDF" --> FRES
     APPS -- "fetch og:image" --> FOG
     BROWSER -- "hobby grid" --> INAT
     FTRK -- "no IP, daily hash" --> TPV
-    FRES -- "count the open" --> TPV
     FOG -- "count the share" --> TPV
     FCON -- "store message" --> TMSG
     FCON -- "rate limit (hashed IP)" --> TRL
@@ -151,7 +148,7 @@ flowchart TB
     class CAM,STAGE,CODE author;
     class REPO,SECRETS github;
     class PRE,BUILD,SYNCV,DEPLOY build;
-    class STATIC,FCON,FTRK,FMGR,FOG,FRES,AUTHN,IDENT,MON,DNS azure;
+    class STATIC,FCON,FTRK,FMGR,FOG,AUTHN,IDENT,MON,DNS azure;
     class INC,ORIG,DERIV,VAR,META,HMEDIA,TMSG,TPV,TRL store;
     class BROWSER,ADMIN,APPS runtime;
     class INAT third;
@@ -162,7 +159,7 @@ flowchart TB
 Two phases matter, and the split is the key to the whole design:
 
 - **Build time (write path).** Photos and code go in, and the GitHub Actions pipeline turns them into a static site, pushing the heavy images to Blob Storage. None of this runs while a visitor is on the site.
-- **Run time (read path).** A visitor's browser loads static HTML from the CDN and talks to the Functions in `api/` for the only dynamic bits: recording a pageview, sending a contact message, counting resume PDF opens and link previews, and (for you, signed in) editing sessions at `/admin`.
+- **Run time (read path).** A visitor's browser loads static HTML from the CDN and talks to the Functions in `api/` for the only dynamic bits: recording a pageview, sending a contact message and counting link previews, and (for you, signed in) editing sessions at `/admin`.
 
 ### What happens on a build
 
@@ -247,7 +244,7 @@ which is why a Logic App starts the posting workflow on time.
 | Photo portfolio (static pages) | `src/pages/`, `src/components/`, built by Astro into `dist/` | this doc |
 | Build pipeline | `.github/workflows/build-and-deploy.yml`, `scripts/prebuild.mjs`, `scripts/sync-variants.mjs` | [cicd.md](cicd.md), [image-pipeline.md](image-pipeline.md) |
 | Blob containers (`originals`, `derivatives`, `variants`, `metadata`, `hobby-media`) | Azure Storage, defined in `infra/modules/storage.bicep` | [image-pipeline.md](image-pipeline.md) |
-| Front door and About me | `src/pages/index.astro` (Weekends and Weekdays), `src/components/about/`, `src/lib/about.ts`, the live flight radar in `src/lib/radar.ts` and `src/lib/led-radar.ts`. The archive is `src/pages/photographs/index.astro` | [product-experience.md](product-experience.md#a-front-door-with-me-in-it-november-2026) |
+| Front door and side projects | `src/pages/index.astro` (the title screen, and the side projects under it at `/#projects`), `src/components/TitleScreen.astro`, `src/lib/title/`, `src/components/about/`, `src/lib/about.ts`, the live flight radar in `src/lib/radar.ts` and `src/lib/led-radar.ts`. The archive is `src/pages/photographs/index.astro` | [product-experience.md](product-experience.md#side-projects-in-place-of-work-december-2026) |
 | Contact form | `src/components/ContactForm.astro` (a sent message folds into an envelope and leaves the drawer: `src/lib/post-letter.ts`, `src/lib/postmark.ts`) + `api/contact/` (writes `contactmessages`, throttled via `contactratelimit`, emails a copy through Communication Services, `infra/modules/email.bicep`) | [security.md](security.md), [azure.md](azure.md#contact-form-email) |
 | Analytics | `src/lib/analytics.ts` + `api/track/` (writes `pageviews`) | [analytics.md](analytics.md) |
 | Admin panel | `src/pages/admin/`, `src/lib/admin.ts` + `api/sessionmgr/` | [admin.md](admin.md) |

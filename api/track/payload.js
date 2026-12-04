@@ -1,5 +1,5 @@
 // Rules for what /api/track accepts beyond a plain pageview: the `via` tag on
-// links Truman hands out (the resume's links carry ?via=resume), the theme and
+// links Truman hands out (his old resume's links carry ?via=resume), the theme and
 // viewport band on a pageview, and batches of events from src/lib/analytics.ts
 // (docs/analytics.md lists each kind). Everything is checked against a short
 // pattern or capped. The only free text stored is up to 100 characters copied

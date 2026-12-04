@@ -7,7 +7,7 @@
 The site has no visitor accounts or custom user database. An `/admin` panel uses
 **SWA built-in GitHub authentication** plus a server-side username allowlist,
 see [docs/admin.md](admin.md). The Functions in `api/` handle contact messages,
-analytics, the resume PDF, link previews and admin operations, so the runtime
+analytics, link previews and admin operations, so the runtime
 surface is intentionally narrow but not zero. What we focus on:
 
 - Lock down the storage account so attackers can't enumerate or modify it.
@@ -24,17 +24,13 @@ surface is intentionally narrow but not zero. What we focus on:
 - **No raw network identifier stored.** Unique visitors are counted via a daily-salted `sha256(ip + ua + date + salt)` hash; the raw IP and user-agent are never persisted. No cookies or persistent client identifiers.
 - **Input is bounded and sanitized** (path/referrer length caps, duration sanity range, bot-UA filtering). Referrers are reduced to hostname only.
 - **Fails silently**: the function always returns 204 and never surfaces errors to the page, so analytics can't break the site.
-- **Only from the site's own pages.** Any website can make its readers' browsers send a beacon here (a no-cors `fetch` or `sendBeacon` sends `text/plain`, and the Functions still parse that body as JSON), and the beacon would carry each reader's address and so their company. A beacon whose browser says `Sec-Fetch-Site: cross-site` is dropped ([api/shared/cross-site.js](../api/shared/cross-site.js)), so another site can't plant pageviews or resume alerts from its readers' networks. A page can't set that header. Requests without it (curl, older browsers) are treated as before, and those come from the sender's own address.
+- **Only from the site's own pages.** Any website can make its readers' browsers send a beacon here (a no-cors `fetch` or `sendBeacon` sends `text/plain`, and the Functions still parse that body as JSON), and the beacon would carry each reader's address and so their company. A beacon whose browser says `Sec-Fetch-Site: cross-site` is dropped ([api/shared/cross-site.js](../api/shared/cross-site.js)), so another site can't plant pageviews from its readers' networks. A page can't set that header. Requests without it (curl, older browsers) are treated as before, and those come from the sender's own address.
 - Worst-case abuse is a flood of fake pageview rows in the `pageviews` table (cosmetic, cheap to clear). No data exposure, no write access to anything else.
 - **Event batches are checked field by field** ([api/track/payload.js](../api/track/payload.js)): known kinds only, names matched against a short pattern, numbers capped, at most 20 events a batch. The only free text kept is up to 100 characters copied from the page and browser error messages cut to 200 characters with addresses reduced to their path. The admin panel escapes all of it.
-- **Resume alerts can't be used to spam the inbox**: one per network and city a day, four an hour, ten a day, and never more than six of the hour's shared email count, so the contact form keeps its room ([api/shared/alert.js](../api/shared/alert.js)).
-- **Or to phish it.** Anyone can send a beacon that claims `?via=resume`, so the email never prints anything the browser sent: no copied text, link names, `?via` tags or referrer hosts. What the visitor did is counts ("clicked 2 links, copied 1 thing"), where they came from is the alert's own words, and the network, place and device come from the lookup and fixed names. The full detail stays in `/admin`, escaped. [api/track/index.test.cjs](../api/track/index.test.cjs) sends a copy event with a link through the endpoint and checks the email has neither.
 
-### Preview images and the resume PDF
+### Preview images
 
-`/api/og` and `/api/resume` are anonymous GET endpoints. `/api/og` only redirects to an image path on the site or to the site's own Blob account, so it isn't an open redirect, and it writes one small `share` row per fetch. `/api/resume` serves one fixed file bundled with the function and writes one `pdf` row per open. Neither stores an IP address. A flood of requests costs table rows, the same as `/api/track`.
-
-The resume counts an open only when the browser loads it as a page (`Sec-Fetch-Dest: document`, or no such header, as from chat apps and mail scanners). Another site's hidden frame or image tag pointing at the PDF would otherwise log its own readers' companies as resume opens. The PDF also sends `X-Frame-Options: DENY` and `frame-ancestors 'none'`, the headers it had as a static file, so no other site can show it in a frame.
+`/api/og` is an anonymous GET endpoint. It only redirects to an image path on the site or to the site's own Blob account, so it isn't an open redirect, and it writes one small `share` row per fetch. It doesn't store an IP address. A flood of requests costs table rows, the same as `/api/track`.
 
 Paths in `share` rows and pageviews come from requests anyone can send, and `/admin` shows them as links. A path with a backslash, a space or a control character becomes `/` ([api/shared/rows.js](../api/shared/rows.js), `normalizePath` in [api/sessionmgr/analytics.js](../api/sessionmgr/analytics.js)), because a browser reads `/\evil.example` as `//evil.example`, another site.
 
@@ -53,7 +49,7 @@ Paths in `share` rows and pageviews come from requests anyone can send, and `/ad
 
 ### HTTP security headers
 
-Delivered via [staticwebapp.config.json](../staticwebapp.config.json) `globalHeaders` block, applied to every static file. Static Web Apps doesn't add them to a function's response (checked with `curl` on 2026-11-27), so the functions set their own: `/api/sessionmgr` sends `Cache-Control: no-store`, `nosniff` and `Cross-Origin-Resource-Policy: same-origin`, so contact messages and analytics are never kept in a browser or proxy cache, and `/api/resume` sends the frame headers below.
+Delivered via [staticwebapp.config.json](../staticwebapp.config.json) `globalHeaders` block, applied to every static file. Static Web Apps doesn't add them to a function's response (checked with `curl` on 2026-11-27), so the functions set their own: `/api/sessionmgr` sends `Cache-Control: no-store`, `nosniff` and `Cross-Origin-Resource-Policy: same-origin`, so contact messages and analytics are never kept in a browser or proxy cache.
 
 | Header | Value | Why |
 |---|---|---|

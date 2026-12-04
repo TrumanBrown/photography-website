@@ -193,11 +193,6 @@ jobs:
           path: .cache/astro
           key: astro-cache-v2-${{ github.run_id }}
 
-      # /api/resume serves the resume PDF so each open is counted, from a copy
-      # beside it; public/ stays the one source (docs/analytics.md).
-      - name: Put the resume PDF beside its function
-        run: cp public/Truman-Brown-Resume.pdf api/resume/resume.pdf
-
       - name: Deploy to Azure Static Web Apps
         if: env.CAN_USE_AZURE == 'true'
         id: swa
@@ -211,9 +206,9 @@ jobs:
           skip_app_build: true
 
       # A deploy starts a new Functions process, which loads only on its first
-      # request. Make that this one, so a resume opened right after a deploy
-      # doesn't wait for the process to start (docs/analytics.md, "Warm-up
-      # ping"). The warm-up timer would otherwise get there within a minute.
+      # request. Make that this one, so a visitor right after a deploy doesn't
+      # wait for the process to start (docs/analytics.md, "Warm-up ping"). The
+      # warm-up timer would otherwise get there within a minute.
       - name: Warm the new Functions process
         if: env.CAN_USE_AZURE == 'true' && github.event_name != 'pull_request'
         continue-on-error: true

@@ -13,8 +13,8 @@ const zlib = require("zlib");
 const { promisify } = require("util");
 const { orgKind } = require("./org-kind");
 
-// Unpacking 137 MB on the main thread froze every function in the process,
-// the resume PDF included, for a second or more. This runs it off the thread.
+// Unpacking 137 MB on the main thread froze every function in the process
+// for a second or more. This runs it off the thread.
 const gunzip = promisify(zlib.gunzip);
 
 const POINTER = "geo/current.json";

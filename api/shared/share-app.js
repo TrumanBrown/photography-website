@@ -1,6 +1,6 @@
 // Names the app behind a link-preview fetch. When someone pastes a link into
 // Slack, Teams, LinkedIn and the like, that app's servers fetch the page's
-// preview image (/api/og) or, for a pasted PDF link, the PDF (/api/resume).
+// preview image (/api/og).
 // The fetcher's user agent says which app it was. Search engines fetch the
 // same files while indexing, and are named so they aren't counted as shares.
 

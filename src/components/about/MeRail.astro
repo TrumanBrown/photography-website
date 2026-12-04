@@ -8,7 +8,7 @@
 import { Picture } from "astro:assets";
 import me from "@/assets/about/me-everest.jpg";
 import ThemeToggle from "@/components/ThemeToggle.astro";
-import { LINKS, RESUME_PDF } from "@/lib/about";
+import { LINKS } from "@/lib/about";
 import { instagramUrl } from "@/lib/instagram";
 import { railName } from "@/lib/track-names";
 import { siteConfig } from "../../../site.config";
@@ -20,7 +20,7 @@ const links = [
 ];
 ---
 
-<aside class="rail me-rail" aria-label="About me">
+<aside class="rail me-rail" aria-label="Truman Brown">
   <div class="rail-top">
     <h1 class="me-h">
       <a class="me" href="/" aria-current="page" data-track="rail:name"
@@ -39,12 +39,6 @@ const links = [
         href="/hobbies/"
         data-open="page"
         data-track="rail:things-to-try">Things to try</a
-      >
-      <a
-        class="rail-link"
-        href="/#weekdays"
-        data-week-link
-        data-track="rail:about-me">About me</a
       >
     </nav>
     <span class="rail-theme"><ThemeToggle /></span>
@@ -86,13 +80,6 @@ const links = [
           </a>
         ))
       }
-      <a
-        class="me-link"
-        href={RESUME_PDF}
-        target="_blank"
-        rel="noopener"
-        data-track="rail:resume-pdf">Resume (PDF) ↗</a
-      >
       <button
         type="button"
         class="me-link"
@@ -215,8 +202,7 @@ const links = [
 
   /* On a phone the rail is a block above the page: one row with the name,
      the theme word, Photographs and Things to try, the way the archive's
-     phone bar has them, then the photo beside where I live and the links.
-     About me stays hidden, since the switch is right under it. */
+     phone bar has them, then the photo beside where I live and the links. */
   @media (max-width: 899px) {
     .rail {
       position: static;
@@ -262,9 +248,6 @@ const links = [
       text-decoration-color: var(--ink-2);
       text-decoration-thickness: 1px;
       text-underline-offset: 4px;
-    }
-    .rail-link[data-week-link] {
-      display: none;
     }
     .me-pic {
       grid-area: pic;

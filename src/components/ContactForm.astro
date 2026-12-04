@@ -1,7 +1,7 @@
 ---
 /**
  * "Write to me": a drawer from the right, opened by any [data-contact-open]
- * (the footer, the rails, the Weekdays side, /prints) or the contact:open
+ * (the footer, the rails, the title screen, /prints) or the contact:open
  * event (the lightbox's Prints button), either of which can start the
  * message. Posts to /api/contact, which keeps the message in Table Storage
  * and emails me a copy. A hidden "website" field catches bots. Once it's
@@ -27,8 +27,8 @@
     </button>
   </div>
   <p class="cf-lede">
-    About my work or projects, a print, or a photo you'd like to use. I'll get
-    back to you soon.
+    About my projects, a print, or a photo you'd like to use. I'll get back to
+    you soon.
   </p>
 
   <form id="contact-form" action="/api/contact" method="POST" class="cf-form">

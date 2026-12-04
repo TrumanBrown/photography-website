@@ -1,15 +1,15 @@
 ---
 /**
- * The three side projects on the front door's Weekdays side, side by side in
- * one row, each with something live rather than a screenshot:
+ * The three side projects on the page under the title screen (/#projects),
+ * side by side in one row, each with something live rather than a screenshot:
  * - trumanbrown.com: the newest session's header photograph, opening it.
  * - cozy-vibe-vids: one of the videos, which loads from YouTube's
  *   privacy-enhanced player only when someone presses play.
  * - balcFlights-LED: the panel's radar, drawn live from the same flight API
  *   (src/lib/led-radar.ts), or its sample when the feed has no planes.
  *
- * Every picture is the same 3:2 frame, and the line under each name uses the
- * Work rows' org line, so the dates read the same as the jobs above. On a
+ * Every picture is the same 3:2 frame, with the language and the month it
+ * started on the line under each name. On a
  * phone the three slide sideways with the next one showing at the edge, and
  * a count, a 1px progress rule and arrows under them say there's more.
  */
@@ -243,7 +243,7 @@ const SIZES = "(min-width: 900px) 360px, min(80vw, 340px)";
     border-bottom: 1px solid var(--rule);
   }
 
-  /* Three across, one row, so the projects take less room than the work. */
+  /* Three across, one row. */
   .projs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

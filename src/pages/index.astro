@@ -2,104 +2,29 @@
 /**
  * The front door. It opens on the title screen (TitleScreen.astro): my name
  * in the sky of a photo from the Cascades and three ways in, Photographs,
- * Things to try and Work. Under it is the page that was here before, the
- * archive's frame with me in the rail and one switch at the top between my
- * weekends (the lead photograph, then the ways into Photographs and Things
- * to try) and my weekdays (the resume and the side projects). Work, and
- * "About me" anywhere on the site, come here as /#weekdays, which shows that
- * page on its Weekdays side. The archive itself is /photographs/.
+ * Things to try and Side projects. Side projects opens the page under it,
+ * /#projects: the archive's frame with me in the rail, my line and the three
+ * side projects. The archive itself is /photographs/.
  */
 import { getCollection } from "astro:content";
-import type { ImageMetadata } from "astro";
-import { Picture } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import LeadPhoto from "@/components/LeadPhoto.astro";
 import TitleScreen from "@/components/TitleScreen.astro";
-import PlateArt from "@/components/PlateArt.astro";
-import Resume from "@/components/about/Resume.astro";
 import Projects from "@/components/about/Projects.astro";
 import { sortSessions, sessionSlug, splitSessionTitle } from "@/lib/sessions";
-import { buildLeadFrames, coverFileOf, type LeadItem } from "@/lib/archive";
-import {
-  sortHobbies,
-  hobbySlug,
-  thingsToTryLine,
-  frontDoorPlates,
-} from "@/lib/hobbies";
+import { sortHobbies, thingsToTryLine } from "@/lib/hobbies";
 import { jsonForScript } from "@/lib/html";
 import { instagramUrl } from "@/lib/instagram";
 import { defaultPreview } from "@/lib/og";
-import {
-  LINKS,
-  PROJECTS,
-  RESUME_PDF,
-  ROLE,
-  WEEKDAYS,
-  WEEKENDS,
-  WORK,
-  firstYear,
-} from "@/lib/about";
+import { INTRO, LINKS, PROJECTS_LINE } from "@/lib/about";
 import tarn from "@/lib/title/tarn.json";
 import { siteConfig } from "../../site.config";
 
-const images = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/content/sessions/**/images/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}",
-  { eager: true },
-);
-const imageFor = (slug: string, file: string) =>
-  images[`/src/content/sessions/${slug}/images/${file}`]?.default;
-
 const sessions = sortSessions(await getCollection("sessions"));
 const hobbies = sortHobbies(await getCollection("hobbies"));
-const doorPlates = frontDoorPlates(hobbies);
 const totalPhotos = sessions.reduce((n, s) => n + s.data.images.length, 0);
 const places = new Set(
   sessions.map((s) => s.data.location?.trim()).filter(Boolean),
 );
-const fmt = (n: number) => n.toLocaleString("en-US");
-
-const lead: LeadItem[] = buildLeadFrames(sessions).flatMap((frame) => {
-  const image = imageFor(frame.slug, frame.file);
-  return image
-    ? [
-        {
-          slug: frame.slug,
-          title: frame.title,
-          location: frame.location,
-          image,
-          alt:
-            frame.alt ??
-            `Photograph from ${splitSessionTitle(frame.title).label}`,
-        },
-      ]
-    : [];
-});
-
-const newest = sessions.slice(0, 5).flatMap((entry, index) => {
-  const image = imageFor(sessionSlug(entry), coverFileOf(entry));
-  return image
-    ? [
-        {
-          image,
-          label: splitSessionTitle(entry.data.title).label,
-          // The archive gives the same session's card the same name, so the
-          // print moves onto it (global.css, "cards").
-          vt: `print-${index + 1}`,
-        },
-      ]
-    : [];
-});
-
-const counts = {
-  weekends: [
-    `${fmt(sessions.length)} sessions`,
-    `${fmt(totalPhotos)} photographs`,
-    places.size > 1 ? `${places.size} places` : null,
-  ]
-    .filter(Boolean)
-    .join(" · "),
-  weekdays: `${WORK.length} roles since ${firstYear(WORK)} · ${PROJECTS.length} side projects`,
-};
 
 /* The title screen's "i": the photo behind it, in its session. Its number is
    its place in the session's grid, as the lightbox counts it (#photo-4). */
@@ -133,10 +58,7 @@ const personSchema = {
   "@type": "Person",
   name: siteConfig.ownerName,
   url: siteOrigin,
-  jobTitle: "Product manager",
-  worksFor: { "@type": "Organization", name: "Microsoft" },
   homeLocation: { "@type": "Place", name: "Seattle, Washington" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "University of Minnesota" },
   sameAs: [
     ...LINKS.map((link) => link.href),
     ...(instagram ? [instagram] : []),
@@ -186,146 +108,16 @@ const pageSchema = sitePhoto && {
     trips={sessions.length}
     places={places.size}
     thingsLine={thingsToTryLine(hobbies)}
-    role={ROLE}
-    resume={RESUME_PDF}
+    projectsLine={PROJECTS_LINE}
     linkedin={link("LinkedIn")}
     github={link("GitHub")}
     info={titleInfo}
   />
 
-  <div class="door" data-door>
-    <span id="weekdays" class="week-anchor" aria-hidden="true"></span>
-    <div class="dhead">
-      <div
-        class="utabs week"
-        role="radiogroup"
-        aria-label="Weekends or weekdays"
-        data-utabs
-        data-week
-      >
-        <button
-          type="button"
-          role="radio"
-          aria-checked="true"
-          data-value="weekends"
-          aria-controls="panel-weekends"
-        >
-          <span class="week-t">Weekends</span>
-          <span class="week-s">Photographs and things to try</span>
-        </button>
-        <button
-          type="button"
-          role="radio"
-          aria-checked="false"
-          data-value="weekdays"
-          aria-controls="panel-weekdays"
-        >
-          <span class="week-t">Weekdays</span>
-          <span class="week-s">Resume and side projects</span>
-        </button>
-      </div>
-      <span
-        class="u-label tabular-nums dcount"
-        data-week-count
-        data-weekends={counts.weekends}
-        data-weekdays={counts.weekdays}>{counts.weekends}</span
-      >
-    </div>
-
-    <section
-      class="panel"
-      id="panel-weekends"
-      data-panel="weekends"
-      aria-label="Weekends"
-    >
-      <p class="dintro">{WEEKENDS}</p>
-      {lead.length > 0 && <LeadPhoto items={lead} lazy />}
-      <div class="doors">
-        <a
-          class="drow"
-          href="/photographs/#sessions"
-          data-open="page"
-          data-land="prints"
-        >
-          <span class="drow-h">
-            <span class="drow-t"><span class="draw">Photographs</span></span>
-            <span class="u-label tabular-nums"
-              >{fmt(sessions.length)} sessions, newest first</span
-            >
-            <span class="drow-go">All sessions →</span>
-          </span>
-          <span class="strip" style={`--n:${newest.length}`}>
-            {
-              newest.map(({ image, vt }) => (
-                <span class="print" style={`--vt-name:${vt}`}>
-                  <i class="s1" aria-hidden="true" />
-                  <i class="s2" aria-hidden="true" />
-                  <Picture
-                    src={image}
-                    alt=""
-                    widths={[240, 400]}
-                    sizes="(min-width: 900px) 14vw, 40vw"
-                    formats={["webp"]}
-                    fallbackFormat="jpeg"
-                    loading="lazy"
-                    class="print-img"
-                  />
-                </span>
-              ))
-            }
-          </span>
-        </a>
-        <a class="drow" href="/hobbies/" data-open="page" data-land="plates">
-          <span class="drow-h">
-            <span class="drow-t"><span class="draw">Things to try</span></span>
-            <span class="u-label">{thingsToTryLine(hobbies)}</span>
-            <span class="drow-go">Try one →</span>
-          </span>
-          <span class="strip plates" style={`--n:${doorPlates.length}`}>
-            {
-              doorPlates.map(({ entry, vt }) => (
-                <PlateArt slug={hobbySlug(entry)} size="mini" vt={vt} />
-              ))
-            }
-          </span>
-        </a>
-      </div>
-    </section>
-
-    <section
-      class="panel"
-      id="panel-weekdays"
-      data-panel="weekdays"
-      aria-label="Weekdays"
-      hidden
-    >
-      <p class="dintro" data-track-section="intro">{WEEKDAYS}</p>
-      <p class="dacts">
-        <a
-          class="btn btn-ink"
-          href={RESUME_PDF}
-          target="_blank"
-          rel="noopener"
-          data-track="resume-pdf">Resume (PDF)</a
-        >
-        <button
-          type="button"
-          class="btn"
-          data-contact-open
-          data-track="write-to-me">Write to me</button
-        >
-        <a
-          class="btn"
-          href="https://www.linkedin.com/in/trumanbrown/"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track="linkedin">LinkedIn ↗</a
-        >
-      </p>
-      <Resume>
-        <Projects />
-      </Resume>
-    </section>
+  <div class="door">
+    <span id="projects" class="door-anchor" aria-hidden="true"></span>
+    <p class="dintro">{INTRO}</p>
+    <Projects />
   </div>
 </BaseLayout>
 
@@ -336,312 +128,42 @@ const pageSchema = sitePhoto && {
     position: relative;
     max-width: calc(1104px + var(--gutter) * 2);
     margin-inline: auto;
-    padding-bottom: 4vh;
+    padding: 28px 0 4vh;
   }
-  /* Where /#weekdays lands: just above the switch, so a link from another
-     page shows the switch and the resume under it. */
-  .week-anchor {
+  /* Where /#projects lands: the top of the page. */
+  .door-anchor {
     position: absolute;
     top: 0;
   }
-  .dhead {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 8px 24px;
-    flex-wrap: wrap;
-    padding: 24px var(--gutter) 0;
-  }
-
-  /* The switch: the site's underline tabs at heading size, each with a line
-     saying what's behind it, so the second side can't be missed. */
-  .utabs.week {
-    gap: 40px;
-  }
-  .utabs.week > [role="radio"] {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    min-height: 0;
-    padding: 0 0 12px;
-    color: var(--ink-2);
-    text-align: left;
-  }
-  .utabs.week > [role="radio"][aria-checked="true"],
-  .utabs.week > [role="radio"]:hover {
-    color: var(--ink);
-  }
-  .week-t {
-    font-size: clamp(24px, 2.4vw, 30px);
-    font-weight: 300;
-    line-height: 1.1;
-    letter-spacing: -0.012em;
-  }
-  .week-s {
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-  }
-  .utabs.week :global(.utabs-bar) {
-    height: 2px;
-    bottom: -1px;
-  }
-  .dcount {
-    padding-bottom: 14px;
-  }
-
-  .panel[hidden] {
-    display: none;
-  }
-  /* Without script, /#weekdays still shows the weekdays. Once the switch is
-     wired (html.week-ready), it decides. */
-  :global(html:not(.week-ready))
-    .door:has(#weekdays:target)
-    [data-panel="weekends"] {
-    display: none;
-  }
-  :global(html:not(.week-ready))
-    .door:has(#weekdays:target)
-    [data-panel="weekdays"] {
-    display: block;
-  }
-
   .dintro {
-    margin: 22px var(--gutter) 0;
+    margin: 0 var(--gutter);
     max-width: 60ch;
     font-size: 17px;
     font-weight: 300;
     line-height: 1.55;
     color: var(--ink-3);
   }
-  .panel :global(.lead) {
-    padding-top: 18px;
-  }
-
-  .doors {
-    padding: 6vh var(--gutter) 2vh;
-  }
-  .drow {
-    display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 14px 26px;
-    align-items: start;
-    padding: 22px 0 26px;
-    border-top: 1px solid var(--rule);
-    color: inherit;
-    text-decoration: none;
-  }
-  .drow:hover {
-    text-decoration: none;
-  }
-  .drow-h {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .drow-t {
-    font-size: 21px;
-    font-weight: 300;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-  .drow-go {
-    margin-top: 10px;
-    font-size: 13px;
-    color: var(--ink);
-  }
-  .strip {
-    display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: 16px;
-  }
-  .print {
-    position: relative;
-    display: block;
-    margin: 0 6px 6px 0;
-  }
-  .print i {
-    position: absolute;
-    inset: 0;
-    display: block;
-    transition: transform 260ms var(--ease);
-  }
-  .print i.s1 {
-    background: var(--stack-1);
-    transform: translate(6px, 6px);
-  }
-  .print i.s2 {
-    background: var(--stack-2);
-    transform: translate(3px, 3px);
-  }
-  .drow:hover .print i.s1 {
-    transform: translate(8px, 8px);
-  }
-  .drow:hover .print i.s2 {
-    transform: translate(4px, 4px);
-  }
-  .print :global(.print-img) {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    background: var(--band);
-  }
-  .strip.plates :global(.plate) {
-    aspect-ratio: 1 / 1;
-  }
-
-  /* The resume is the first thing someone looking for it sees on this side:
-     the page's one filled button, before "Write to me" and LinkedIn. */
-  .dacts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 18px var(--gutter) 0;
-  }
-
   @media (max-width: 899px) {
-    .dhead {
+    .door {
       padding-top: 18px;
     }
-    .utabs.week {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      width: 100%;
-      gap: 16px;
-    }
-    .utabs.week > [role="radio"] {
-      white-space: normal;
-    }
-    .week-t {
-      font-size: 24px;
-    }
-    .week-s {
-      font-size: 9px;
-      line-height: 1.4;
-    }
-    .dcount {
-      display: none;
-    }
     .dintro {
-      margin-top: 16px;
       font-size: 15px;
-    }
-    .drow {
-      grid-template-columns: 1fr;
-      padding: 18px 0 20px;
-    }
-    .drow-go {
-      margin-top: 0;
-    }
-    .strip {
-      grid-template-columns: repeat(var(--n), 42%);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 6px;
-      margin-right: calc(-1 * var(--gutter));
-      scrollbar-width: none;
-    }
-    .strip.plates {
-      grid-template-columns: repeat(var(--n), 30%);
-    }
-    .strip > :global(*) {
-      scroll-snap-align: start;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .print i {
-      transition: none;
     }
   }
 </style>
 
 <script>
-  import { initUnderlineTabs, prefersReducedMotion } from "@/lib/motion";
-
-  const door = document.querySelector<HTMLElement>("[data-door]");
-  const tabs = door?.querySelector<HTMLElement>("[data-week]");
-  const count = door?.querySelector<HTMLElement>("[data-week-count]");
-  type Side = "weekends" | "weekdays";
-  const panels = {
-    weekends: door?.querySelector<HTMLElement>('[data-panel="weekends"]'),
-    weekdays: door?.querySelector<HTMLElement>('[data-panel="weekdays"]'),
+  /* The tab says which page is showing: "Truman Brown | Side projects" under
+     the title screen. */
+  const baseTitle = document.title;
+  const nameTab = () => {
+    document.title =
+      location.hash === "#projects"
+        ? `${baseTitle} | Side projects`
+        : baseTitle;
   };
-
-  if (door && tabs && panels.weekends && panels.weekdays) {
-    let current: Side = "weekends";
-
-    /* The new side comes in from the side its tab sits on (Cult UI's
-       direction-aware tabs, as the site's underline tabs already are). */
-    const baseTitle = document.title;
-
-    function show(side: Side, animate: boolean): void {
-      tabs!
-        .querySelectorAll<HTMLElement>('[role="radio"]')
-        .forEach((tab) =>
-          tab.setAttribute("aria-checked", String(tab.dataset.value === side)),
-        );
-      if (count) count.textContent = count.dataset[side] ?? "";
-      // The tab says which side is showing: "Truman Brown | Work" on weekdays.
-      document.title = side === "weekdays" ? `${baseTitle} | Work` : baseTitle;
-      // The analytics beacon times the Weekdays side (src/lib/analytics.ts).
-      door!.dataset.side = side;
-      document.dispatchEvent(new CustomEvent("week:side", { detail: side }));
-      if (side === current && !panels[side]!.hidden) return;
-      const dir = side === "weekdays" ? 1 : -1;
-      panels[current]!.hidden = true;
-      panels[side]!.hidden = false;
-      current = side;
-      if (animate && !prefersReducedMotion()) {
-        panels[side]!.animate(
-          [
-            { opacity: 0, transform: `translateX(${16 * dir}px)` },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 240, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
-        );
-      }
-    }
-
-    const fromHash = (): Side =>
-      location.hash === "#weekdays" ? "weekdays" : "weekends";
-    show(fromHash(), false);
-    document.documentElement.classList.add("week-ready");
-    initUnderlineTabs(tabs);
-
-    tabs.addEventListener("utabs:change", (event) => {
-      const side = (event as CustomEvent<string>).detail as Side;
-      show(side, true);
-      history.replaceState(
-        history.state,
-        "",
-        side === "weekdays" ? "#weekdays" : location.pathname + location.search,
-      );
-    });
-
-    /* "About me" in the rail while already here. */
-    window.addEventListener("hashchange", () => show(fromHash(), true));
-  }
-
-  /* Both Resume (PDF) links open through a function that counts each open
-     (api/resume). Static Web Apps sometimes swaps in a new Functions process,
-     and the first request to it waits a second or more for it to start. A HEAD
-     while the visitor reads wakes it first, and a HEAD isn't counted. */
-  const resumeLink = document.querySelector<HTMLAnchorElement>(
-    'a[data-track="resume-pdf"]',
-  );
-  if (resumeLink) {
-    const wake = () => {
-      fetch(resumeLink.href, { method: "HEAD", cache: "no-store" }).catch(
-        () => {},
-      );
-    };
-    if ("requestIdleCallback" in window)
-      requestIdleCallback(wake, { timeout: 2000 });
-    else setTimeout(wake, 500);
-  }
+  nameTab();
+  window.addEventListener("hashchange", nameTab);
+  window.addEventListener("popstate", nameTab);
 </script>

@@ -2,8 +2,8 @@
 /**
  * The title screen at `/` (src/lib/title/title.ts): the tarn photo from the
  * Cascades, his name in pixel letters in its sky with the summit rising
- * between the words, and glass keys over the water. The front door that was
- * here before sits under it (index.astro); Work opens its Weekdays side.
+ * between the words, and glass keys over the water. The page under it
+ * (index.astro) is the side projects, which the Side projects key opens.
  *
  * Its own look, unlike the rest of the site (site-design.instructions.md):
  * colours from the photo, Jersey pixel type, glass. Truman picked it from the
@@ -17,8 +17,7 @@ interface Props {
   trips: number;
   places: number;
   thingsLine: string;
-  role: string;
-  resume: string;
+  projectsLine: string;
   linkedin: string;
   github: string;
   /** The photo's session, for the "i": its place, month, size and the photo's number. */
@@ -30,8 +29,7 @@ const {
   trips,
   places,
   thingsLine,
-  role,
-  resume,
+  projectsLine,
   linkedin,
   github,
   info,
@@ -50,7 +48,7 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
     {
       /* The photo and the land above the name get their sources from the
         script just below, which skips them when the page opens on
-        #weekdays (the resume's link), so that visit never downloads them,
+        #projects (the side projects), so that visit never downloads them,
         or the pixel fonts. It runs before the first layout (an inline
         script waits for the stylesheets) and sets title-ready and title-on,
         which decide what shows. title.ts sets the sources if the title
@@ -112,7 +110,7 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
       (function () {
         var root = document.documentElement;
         root.classList.add("title-ready");
-        if (location.hash === "#weekdays") return;
+        if (location.hash === "#projects") return;
         root.classList.add("title-on");
         var els = document.querySelectorAll("#title-screen [data-srcset]");
         for (var i = 0; i < els.length; i++) {
@@ -150,23 +148,15 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
         </a>
         <a
           class="t-key t-glass"
-          href="/#weekdays"
-          data-key="work"
-          data-track="title:work"
+          href="/#projects"
+          data-key="projects"
+          data-track="title:projects"
         >
-          <span class="t-label">Work</span>
-          <span class="t-line">{role}</span>
+          <span class="t-label">Side projects</span>
+          <span class="t-line">{projectsLine}</span>
         </a>
       </div>
       <div class="t-smalls">
-        <a
-          class="t-small t-glass"
-          href={resume}
-          target="_blank"
-          rel="noopener"
-          data-key="resume"
-          data-track="title:resume-pdf">Resume (PDF)</a
-        >
         <button
           type="button"
           class="t-small t-glass"
@@ -349,27 +339,29 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
       U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
 
-  /* The title screen covers the page until Work (or /#weekdays) asks for the
-     page under it. The inline script sets title-ready and title-on before the
-     first layout; without script, /#weekdays decides through :target. */
-  html:not(.title-ready):has(#weekdays:target) #title-screen,
+  /* The title screen covers the page until Side projects (or /#projects) asks
+     for the page under it. The inline script sets title-ready and title-on
+     before the first layout; without script, /#projects decides through
+     :target. */
+  html:not(.title-ready):has(#projects:target) #title-screen,
   html.title-ready:not(.title-on) #title-screen {
     display: none;
   }
-  html:not(.title-ready):not(:has(#weekdays:target)) #page-shell,
-  html:not(.title-ready):not(:has(#weekdays:target)) .skip-link,
+  html:not(.title-ready):not(:has(#projects:target)) #page-shell,
+  html:not(.title-ready):not(:has(#projects:target)) .skip-link,
   html.title-on #page-shell,
   html.title-on .skip-link {
     display: none;
   }
-  html:not(.title-ready):not(:has(#weekdays:target)),
+  html:not(.title-ready):not(:has(#projects:target)),
   html.title-on {
     overflow: hidden;
   }
 
   /* The pixel faces apply only once the inline script has shown the screen.
      The name is parsed before that script, and a page still arriving over the
-     network can be styled in between, which fetched Jersey 25 on /#weekdays.
+     network can be styled in between, which fetched Jersey 25 on the page
+     under it.
      Without script, the noscript style above sets them. */
   html.title-on #title-screen .t-name {
     font-family: "Jersey 25", ui-sans-serif, sans-serif;
@@ -678,7 +670,7 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
     transform: translateY(2px) scale(0.985);
   }
 
-  /* The small keys: Resume (PDF), Write to me, LinkedIn and GitHub. */
+  /* The small keys: Write to me, LinkedIn and GitHub. */
   #title-screen .t-small {
     --g-r: 10px;
     --g-blur: 10px;
@@ -905,7 +897,7 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
     padding: 0 12px;
     white-space: nowrap;
   }
-  /* A 375 px phone: Resume (PDF) and Write to me stay on one line each. */
+  /* A 375 px phone: Write to me stays on one line. */
   @media (max-width: 389px) {
     #title-screen.phone .t-small:not(.t-icon) {
       font-size: 18px;
