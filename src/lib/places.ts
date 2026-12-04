@@ -38,18 +38,22 @@ const US_STATES = new Set(
 );
 const UK = new Set(["scotland", "england", "wales", "northern ireland"]);
 
+const names = (set: Set<string>) => new RegExp(`\\b(${[...set].join("|")})\\b`);
+const IN_US = names(new Set([...US_STATES, "usa", "united states"]));
+const IN_UK = names(new Set([...UK, "united kingdom"]));
+
 /**
- * The country a session was in, from its region: a US state is the United
- * States, Scotland is the United Kingdom, and anything else is already a
- * country ("Tibet, China" is China).
+ * The country a session was in, from its region: one naming a US state
+ * ("Central Oregon", "California and Arizona", "Washington coast") is the
+ * United States, Scotland is the United Kingdom, and anything else is
+ * already a country ("Tibet, China" is China).
  */
 export function countryOf(location: string): string | undefined {
   const region = regionOf(location);
   if (!region) return undefined;
   const key = region.toLowerCase();
-  if (US_STATES.has(key) || /\b(usa|united states)\b/.test(key))
-    return "United States";
-  if (UK.has(key)) return "United Kingdom";
+  if (IN_US.test(key)) return "United States";
+  if (IN_UK.test(key)) return "United Kingdom";
   return region;
 }
 

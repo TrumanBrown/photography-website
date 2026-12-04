@@ -53,6 +53,10 @@ describe("countryOf", () => {
     expect(countryOf("Southern Kauai, Hawaii")).toBe("United States");
     expect(countryOf("Joshua Tree, Southwestern USA")).toBe("United States");
     expect(countryOf("Loch Ness, Scotland")).toBe("United Kingdom");
+    expect(countryOf("Central Oregon")).toBe("United States");
+    expect(countryOf("Washington coast")).toBe("United States");
+    expect(countryOf("California and Arizona")).toBe("United States");
+    expect(countryOf("Scotland, United Kingdom")).toBe("United Kingdom");
     expect(countryOf("Tibet, China")).toBe("China");
     expect(countryOf("Limón Province, Costa Rica")).toBe("Costa Rica");
     expect(countryOf("")).toBeUndefined();
