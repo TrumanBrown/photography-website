@@ -112,7 +112,9 @@ const banner =
         `/src/content/sessions/${group.cover.session}/images/${coverImage.file}`
       ]?.default
     : resolved[0]?.src;
-const bannerFocus = coverImage ? group.cover.focus : "center";
+const bannerFocus = coverImage
+  ? (group.cover.banner ?? group.cover.focus)
+  : "center";
 const sessionCount = new Set(photos.map(({ session }) => session.id)).size;
 const noun = resolved.length === 1 ? "photograph" : "photographs";
 const description = `${resolved.length} ${noun} of ${group.name.toLowerCase()} from ${sessionCount} photo sessions, by ${siteConfig.ownerName}.`;

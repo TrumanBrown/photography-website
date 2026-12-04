@@ -25,10 +25,13 @@ export interface AnimalGroup {
   cover: {
     session: string;
     file: string;
-    /** CSS object-position for the square card and the wide banner. */
+    /** CSS object-position for the square card. */
     focus: string;
-    /** How far the card zooms into the focus, for a small animal. */
+    /** How far the card zooms in, and round which point, for a small animal. */
     zoom?: number;
+    zoomAt?: string;
+    /** CSS object-position for the animal page's wide banner, if not focus. */
+    banner?: string;
   };
 }
 
@@ -61,8 +64,11 @@ export const ANIMALS: AnimalGroup[] = [
     cover: {
       session: "costa-rica-tapir-valley-august-2026",
       file: "DSC07495",
-      focus: "50% 14%",
+      // A portrait photo: the card zooms onto the body, the banner shows it whole.
+      focus: "50% 0%",
       zoom: 1.45,
+      zoomAt: "52% 63%",
+      banner: "50% 40%",
     },
   },
 ];

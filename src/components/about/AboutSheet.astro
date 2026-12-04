@@ -447,7 +447,7 @@ const srcset = (kind: "land" | "tall") =>
                     loading="lazy"
                     style={
                       a.custom
-                        ? `object-position:${a.custom.focus};transform-origin:${a.custom.focus};transform:scale(${a.custom.zoom ?? 1})`
+                        ? `object-position:${a.custom.focus};transform-origin:${a.custom.zoomAt ?? a.custom.focus};transform:scale(${a.custom.zoom ?? 1})`
                         : undefined
                     }
                   />
