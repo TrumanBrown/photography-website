@@ -117,6 +117,7 @@ Then run `gh workflow run build-and-deploy.yml`. A run cancelled by a newer push
 - 2026-10-13: "this should default to images that fit" (`d663abf`).
 - 2026-10-14: "sometimes I can't unselect an image for rotation" (`8bb7e80`); only his rotation picks show (`f33405c`).
 - 2026-10-14: split the Tibet session in two or three, "keep images full res, keep captions the same".
+- 2026-11-17: a photo listed in /admin by file name alone is no use: "it is pointless to give a file name that I can't find easy". Any photo the admin names gets its thumbnail and a link that opens it (Analytics, Photos opened: `/sessions/<slug>/#photo-N`). The fix sat uncommitted for a month, and on 2026-12-16 he asked again: "the admin panel isn't useful unless i can quickly see info like this".
 
 ## Hard-won lessons
 

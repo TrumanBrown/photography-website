@@ -30,7 +30,7 @@ The tab has four sub-tabs that share one range picker (last 7, 30 or 90 days).
 - **Light, dark and screens**: by visit, the share in dark mode, whether the theme came from the device or an earlier toggle, toggle presses, and viewport width bands.
 
 **Photos and hobbies**
-- **Photos opened** and **By gallery**: lightbox opens per photo and per session or hobby gallery, with time on screen and zooms.
+- **Photos opened** and **By gallery**: lightbox opens per photo and per session or hobby gallery, with time on screen and zooms. Each session photo has its admin thumbnail and links to its session page with that photo open (`#photo-N`), and each gallery links to its page. Hobby photos link to their hobby page. The API only passes on a `/sessions/<slug>/` or `/hobbies/<slug>/` path, since paths come from visitors' beacons.
 - **Narrow nature**: visits, players, rounds finished from today's list and More lists, More lists dealt, and the average score.
 - **Things to try**: per hobby page, visits, how many pressed something in its toy, and median time on the page.
 

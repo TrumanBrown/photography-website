@@ -246,8 +246,9 @@ interface HealthData {
 }
 
 interface PlayData {
-  photos: { key: string; opens: number; totalMs: number; zooms: number }[];
-  galleries: { page: string; opens: number; photos: number; totalMs: number }[];
+  /** path is the session or hobby page the photo was opened on, or empty. */
+  photos: { key: string; path?: string; opens: number; totalMs: number; zooms: number }[];
+  galleries: { page: string; path?: string; opens: number; photos: number; totalMs: number }[];
   narrowNature: {
     visits: number;
     played: number;
@@ -971,20 +972,48 @@ function hobbyName(slug: string): string {
   return slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, ' ');
 }
 
+const LINK = 'underline decoration-neutral-300 underline-offset-2 dark:decoration-neutral-600';
+
+/** Where a gallery lives: its session page, else the page the photo was opened on. */
+function galleryHref(page: string, path = ''): string {
+  const session = sessions.find((s) => s.thumbSlug === page);
+  return session ? `/sessions/${encodeURIComponent(session.thumbSlug)}/` : path;
+}
+
+/**
+ * A photo row: a thumbnail and a link that opens that photo in the session's
+ * lightbox (#photo-N, numbered in the order the admin index shares with the
+ * page). Hobby photos link to their page, which has no admin thumbnails.
+ */
+function photoCell(key: string, path = ''): string {
+  const cut = key.indexOf('/');
+  const page = cut > 0 ? key.slice(0, cut) : '';
+  const file = cut > 0 ? key.slice(cut + 1) : key;
+  const session = sessions.find((s) => s.thumbSlug === page);
+  const index = session ? session.images.indexOf(file) : -1;
+  const href = galleryHref(page, path) + (index >= 0 ? `#photo-${index + 1}` : '');
+  const thumb = session && index >= 0 ? thumbUrl(blobHost, session.thumbSlug, file) : '';
+  const text = `<span class="${href ? LINK : ''}">${esc(file)}</span><span class="block text-xs ${MUTED}">${esc(page)}</span>`;
+  if (!href) return text;
+  const picture = thumb
+    ? `<img src="${esc(thumb)}" alt="" width="48" height="48" loading="lazy" decoding="async" class="h-12 w-12 shrink-0 bg-neutral-100 object-cover dark:bg-neutral-800">`
+    : `<span class="h-12 w-12 shrink-0 bg-neutral-100 dark:bg-neutral-800" aria-hidden="true"></span>`;
+  return `<a href="${esc(href)}" target="_blank" rel="noopener" class="flex items-start gap-3">${picture}<span class="min-w-0">${text}</span></a>`;
+}
+
 function renderPlay(play: PlayData | undefined) {
   const photos = document.getElementById('photos-rows');
   if (photos) {
     photos.innerHTML = play?.photos.length
       ? play.photos
-          .map((p) => {
-            const [page, file] = p.key.split('/');
-            return `<tr>
-              ${cell(`${esc(file ?? p.key)}<span class="block text-xs ${MUTED}">${esc(page ?? '')}</span>`)}
+          .map(
+            (p) => `<tr>
+              ${cell(photoCell(p.key, p.path))}
               ${cell(String(p.opens), true)}
               ${cell(esc(fmtDuration(p.totalMs)), true)}
               ${cell(String(p.zooms), true)}
-            </tr>`;
-          })
+            </tr>`,
+          )
           .join('')
       : emptyRow(4, 'No photos opened in this period.');
   }
@@ -992,14 +1021,15 @@ function renderPlay(play: PlayData | undefined) {
   if (galleries) {
     galleries.innerHTML = play?.galleries.length
       ? play.galleries
-          .map(
-            (g) => `<tr>
-              ${cell(esc(g.page))}
+          .map((g) => {
+            const href = galleryHref(g.page, g.path);
+            return `<tr>
+              ${cell(href ? `<a href="${esc(href)}" target="_blank" rel="noopener" class="${LINK}">${esc(g.page)}</a>` : esc(g.page))}
               ${cell(String(g.opens), true)}
               ${cell(String(g.photos), true)}
               ${cell(esc(fmtDuration(g.totalMs)), true)}
-            </tr>`,
-          )
+            </tr>`;
+          })
           .join('')
       : emptyRow(4, 'No galleries opened in this period.');
   }
@@ -1309,6 +1339,8 @@ async function loadSessions() {
     }));
     blobHost = data.blobHost || '';
     renderList();
+    // Analytics may have loaded first; its photo rows need the sessions to link.
+    if (lastAnalytics) renderPlay(lastAnalytics.play);
   } catch (err: any) {
     loadingEl.classList.add('hidden');
     errorEl.textContent = err.message;

@@ -293,13 +293,37 @@ describe("Photos and hobbies", () => {
   it("counts photo opens, time and zooms", () => {
     expect(result.play.photos[0]).toEqual({
       key: "mt-baker-fall-2026/DSC1.jpg",
+      path: "/sessions/mt-baker-fall-2026/",
       opens: 2,
       totalMs: 12000,
       zooms: 1,
     });
     expect(result.play.galleries).toEqual([
-      { page: "mt-baker-fall-2026", opens: 3, photos: 2, totalMs: 14000 },
+      {
+        page: "mt-baker-fall-2026",
+        path: "/sessions/mt-baker-fall-2026/",
+        opens: 3,
+        photos: 2,
+        totalMs: 14000,
+      },
     ]);
+  });
+
+  it("links a photo only back to a session or hobby page", () => {
+    const { play } = buildAnalytics(
+      [
+        pv(T0, "x1", "x1a", { path: "/hobbies/fishing/" }),
+        ev(T0 + 1000, "x1", "x1a", [
+          { k: "photo", v: "fishing/perch.jpg", d: 900 },
+        ]),
+        pv(T0 + 2000, "x1", "x1b", { path: "/photographs/" }),
+        ev(T0 + 3000, "x1", "x1b", [{ k: "photo", v: "stray/a.jpg", d: 900 }]),
+      ],
+      { dayKeys, ownHost: "trumanbrown.com" },
+    );
+    const pathOf = (key) => play.photos.find((p) => p.key === key).path;
+    expect(pathOf("fishing/perch.jpg")).toBe("/hobbies/fishing/");
+    expect(pathOf("stray/a.jpg")).toBe("");
   });
 
   it("follows Narrow nature rounds", () => {

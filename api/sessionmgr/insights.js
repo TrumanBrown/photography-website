@@ -351,6 +351,8 @@ function buildLooks(records, eventsByPageview) {
 // ---------------------------------------------------------------------------
 // Photos and hobbies.
 // ---------------------------------------------------------------------------
+const GALLERY_PATH = /^\/(?:sessions|hobbies)\/[a-z0-9_-]+\/$/;
+
 function buildPlay(records, eventsByPageview, durations) {
   const photos = new Map();
   const galleries = new Map();
@@ -389,14 +391,19 @@ function buildPlay(records, eventsByPageview, durations) {
     }
     if (record.path === "/hobbies/narrow-nature/" && record.sid)
       nn.visits.add(record.sid);
+    // The page a photo was opened on, so /admin can link back to it. The path
+    // comes from the visitor's beacon, so only a gallery page's shape passes.
+    const galleryPath = GALLERY_PATH.test(record.path) ? record.path : "";
     for (const event of events) {
       if (event.k === "photo") {
         const row = photos.get(event.v) || {
           key: event.v,
+          path: "",
           opens: 0,
           totalMs: 0,
           zooms: 0,
         };
+        if (!row.path) row.path = galleryPath;
         row.opens++;
         row.totalMs += Number(event.d) || 0;
         if (event.z) row.zooms++;
@@ -404,10 +411,12 @@ function buildPlay(records, eventsByPageview, durations) {
         const page = event.v.split("/")[0];
         const gallery = galleries.get(page) || {
           page,
+          path: "",
           opens: 0,
           photos: new Set(),
           totalMs: 0,
         };
+        if (!gallery.path) gallery.path = galleryPath;
         gallery.opens++;
         gallery.photos.add(event.v);
         gallery.totalMs += Number(event.d) || 0;
@@ -432,6 +441,7 @@ function buildPlay(records, eventsByPageview, durations) {
     galleries: [...galleries.values()]
       .map((row) => ({
         page: row.page,
+        path: row.path,
         opens: row.opens,
         photos: row.photos.size,
         totalMs: row.totalMs,
