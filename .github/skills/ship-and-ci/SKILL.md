@@ -44,6 +44,7 @@ He pastes `.../actions/runs/<id>` and asks why it failed.
 | No jobs, `startup_failure`         | "likely failed because of a workflow file issue", yet the same commit ran fine before and after: a GitHub outage (2026-11-11)             | check githubstatus.com, nothing to fix; the next run catches up                                                                          |
 | Build Azure/static-web-apps-deploy | fails in about 15 seconds, before any repo step, pulling the deploy image from Microsoft's registry: 401, then 429 (2026-06-16)           | the registry, not the repo; rerun or let the next run take it                                                                            |
 | Social post, Photo captions        |                                                                                                                                           | see instagram-posting and photo-captions                                                                                                 |
+| Dependabot Updates (security)      | "the available update path would downgrade astro": the patched `css-what` is a new major that `svgo` and `css-select` don't allow (2026-12-15) | an npm `overrides` entry in package.json, checked against the new major's API and written up in docs/security.md                        |
 
 4. Fix it, push, watch the next run, then tell him the cause, the fix, the commit, and whether he has to redo anything. His admin edits are safe in Blob; the next green build ships them.
 

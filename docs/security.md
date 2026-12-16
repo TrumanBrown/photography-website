@@ -277,6 +277,13 @@ One scoped npm override keeps `@typescript-eslint/typescript-estree` on
 uses the same API, and lint runs with the override. Remove the override when
 the parser's own dependency range includes a patched release.
 
+A second override pins `css-what` to 8.1.0 or newer for two advisories
+(GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff, 2026-12-15). Astro pulls it in only
+through `svgo` and `css-select`, whose ranges stop at 7.x, so Dependabot's
+security update job failed instead of opening a pull request. Version 8 has the same API and only
+drops CommonJS and Node below 20.19, and the site doesn't turn on Astro's svgo
+optimizer anyway. Remove the override when `svgo`'s range includes 8.1.
+
 Run both `npm audit` and `npm audit --omit=dev` after dependency changes,
 alongside the tests, lint, Astro check and production build. Check the API
 dependencies separately with `npm audit --prefix api`.
