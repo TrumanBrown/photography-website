@@ -213,6 +213,26 @@ describe("Instagram client", () => {
         other.calls.filter((c) => c.path.endsWith("/media_publish")),
       ).toHaveLength(1);
     });
+
+    it("treats 'The requested resource does not exist' on a ready container the same way", async () => {
+      const gone = [
+        400,
+        {
+          error: {
+            message: "The requested resource does not exist",
+            code: 24,
+            error_subcode: 2207006,
+          },
+        },
+      ];
+      const { fetchImpl } = graph({ publishes: [gone, [200, { id: "m1" }]] });
+      expect(await clientFor(fetchImpl).publish("c1")).toBe("m1");
+
+      const never = graph({ publishes: [gone, gone, gone, gone] });
+      await expect(clientFor(never.fetchImpl).publish("c1")).rejects.toThrow(
+        "Instagram API 400 (code 24, subcode 2207006): The requested resource does not exist",
+      );
+    });
   });
 });
 

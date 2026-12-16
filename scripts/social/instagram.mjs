@@ -15,26 +15,38 @@ import { redact } from "../photos/redact.mjs";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * Waits between publish attempts when Instagram answers "Media ID is not
- * available" (code 9007, subcode 2207027) for a container it has already
- * reported FINISHED. Its publish side can lag its status side by a few
- * seconds; about a minute of retrying covers it.
+ * Waits between publish attempts when Instagram refuses to publish a container
+ * it has already reported FINISHED (see notReadyToPublish). Its publish side
+ * can lag its status side; about a minute of retrying covers most of it.
  */
 export const PUBLISH_RETRY_WAITS = [3000, 5000, 10000, 20000, 30000];
 
-/** Instagram's "the media is not ready for publishing, please wait for a moment". */
+/**
+ * Instagram's answers to media_publish that mean "not yet" for a container it
+ * already reported FINISHED: "Media ID is not available" (code 9007, subcode
+ * 2207027), and "The requested resource does not exist" (code 24, subcode
+ * 2207006), which failed the Dec 8 and Dec 15 2026 stories before the same
+ * container published half an hour later.
+ */
 export function notReadyToPublish(e) {
   return (
     e?.code === 9007 ||
     e?.subcode === 2207027 ||
-    /media id is not available/i.test(e?.message ?? "")
+    /media id is not available/i.test(e?.message ?? "") ||
+    (e?.code === 24 && e?.subcode === 2207006)
   );
 }
 
 export class GraphError extends Error {
   constructor(status, error) {
+    const codes =
+      error?.code == null
+        ? ""
+        : ` (code ${error.code}${error.error_subcode ? `, subcode ${error.error_subcode}` : ""})`;
     super(
-      redact(`Instagram API ${status}: ${error?.message ?? "request failed"}`),
+      redact(
+        `Instagram API ${status}${codes}: ${error?.message ?? "request failed"}`,
+      ),
     );
     this.name = "GraphError";
     this.status = status;

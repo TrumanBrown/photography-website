@@ -30,6 +30,7 @@ import {
   NotDue,
   PAUSE_MS,
   busyShots,
+  firstFailureToday,
   openPoster,
   reconcile,
   recordPosted,
@@ -191,16 +192,27 @@ export async function runStory({
     client = makeClient(token);
   }
 
+  const stuck = [];
   for (const day of [yesterday, today])
-    await reconcile({
-      store,
-      client: publishing ? client : null,
-      day,
-      today,
-      now,
-      dayPath: storyDayFile,
-      ledger: STORY_LEDGER,
-    });
+    stuck.push(
+      ...(await reconcile({
+        store,
+        client: publishing ? client : null,
+        day,
+        today,
+        now,
+        dayPath: storyDayFile,
+        ledger: STORY_LEDGER,
+      })),
+    );
+  // Today's story was left for this run and still won't publish. It keeps
+  // the day's story taken, so there's nothing else to do in this run.
+  if (stuck.length) {
+    const msg = `The story Instagram accepted earlier today still won't publish. Each run tries it again. ${stuck[0]}`;
+    if (await firstFailureToday(store, storyDayFile(today)))
+      return { outcome: "failed", alert: msg };
+    log(`${msg} Already reported today.`);
+  }
 
   // --force skips the wait for the day's time, never the one-a-day rule.
   const allowed = (d) => {
@@ -372,22 +384,21 @@ export async function runStory({
       });
     }
     // Otherwise the container stays in flight for the next run to settle.
-    if (
-      notReadyToPublish(e) &&
-      (status === "FINISHED" || status === "IN_PROGRESS")
-    )
+    // A ready story Instagram won't publish yet is left for the next run
+    // without failing this one: that run publishes it, or fails if it can't.
+    if (notReadyToPublish(e) && status === "FINISHED") {
+      log(
+        `Instagram accepted the story but kept answering that it couldn't publish it yet, even after a minute of retrying. It's kept as it is, and the next run publishes it. ${reason}`,
+      );
+      return { outcome: "in-flight" };
+    }
+    if (notReadyToPublish(e) && status === "IN_PROGRESS")
       log(
         "Instagram accepted the story but wouldn't publish it yet. It's kept as it is, and the next run publishes it.",
       );
 
     // Fail the run (GitHub emails) once a day; later failures that day are quiet.
-    const alreadyReported = (await store.readJson(storyDayFile(today)))?.data
-      ?.failureAlerted;
-    await updateJson(store, storyDayFile(today), (d) => ({
-      ...d,
-      failureAlerted: true,
-    }));
-    if (!alreadyReported) throw e;
+    if (await firstFailureToday(store, storyDayFile(today))) throw e;
     log(`The story failed again today; already reported. ${reason}`);
     return { outcome: "failed" };
   } finally {
@@ -411,6 +422,10 @@ async function main() {
   });
   if (local && result.media)
     info(`Rendered file: ${join(ROOT, ".cache/social/state", result.media)}`);
+  if (result.alert) {
+    console.error(result.alert);
+    process.exitCode = 1;
+  }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

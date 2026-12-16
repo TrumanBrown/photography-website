@@ -250,9 +250,10 @@ describe("runStory", () => {
     height: 1920,
     photo: { width: 1080, height: 1620 },
   });
-  function fakeClient({ failPublishOnce = false } = {}) {
+  function fakeClient({ failPublishOnce = false, notReadyTimes = 0 } = {}) {
     const log = [];
     let failed = false;
+    let notReady = 0;
     const published = new Set();
     return {
       log,
@@ -273,6 +274,15 @@ describe("runStory", () => {
           if (failPublishOnce && !failed) {
             failed = true;
             throw new Error("socket hang up");
+          }
+          if (notReady < notReadyTimes) {
+            notReady++;
+            throw Object.assign(
+              new Error(
+                "Instagram API 400 (code 24, subcode 2207006): The requested resource does not exist",
+              ),
+              { code: 24, subcode: 2207006 },
+            );
           }
           published.add(id);
           return `m-${id}`;
@@ -340,6 +350,27 @@ describe("runStory", () => {
     );
     const after = (await store.readJson(storyDayFile(TODAY))).data;
     expect(after.attempts[0].state).toBe("published");
+    expect(client.log.filter((l) => l[0] === "story")).toHaveLength(1);
+  });
+
+  it("leaves a story Instagram won't publish yet for the next run, and alerts only if that run can't publish it", async () => {
+    const client = fakeClient({ notReadyTimes: 2 });
+    const later = (min) => new Date(+due + min * 60000);
+    expect(await run(client, due)).toEqual({ outcome: "in-flight" });
+    const day = (await store.readJson(storyDayFile(TODAY))).data;
+    expect(day.attempts[0].state).toBe("container");
+    expect(day.failureAlerted).toBeUndefined();
+
+    const second = await run(client, later(30));
+    expect(second.outcome).toBe("failed");
+    expect(second.alert).toMatch(/still won't publish.*code 24/);
+
+    expect((await run(client, later(60))).alert).toBeUndefined();
+    const after = (await store.readJson(storyDayFile(TODAY))).data;
+    expect(after.attempts[0].state).toBe("published");
+    expect(
+      Object.keys((await store.readJson(STORY_LEDGER)).data.posted),
+    ).toEqual(["tall"]);
     expect(client.log.filter((l) => l[0] === "story")).toHaveLength(1);
   });
 

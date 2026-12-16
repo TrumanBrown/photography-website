@@ -18,7 +18,8 @@
  * missing or unreadable file) counts against the photo; two strikes and it's
  * left out (`npm run social -- retry` clears them). Anything else (expired
  * token, rate limits, outages) pauses posting for two hours and alerts at most
- * once a day, without blaming the photo.
+ * once a day, without blaming the photo. A ready post Instagram won't publish
+ * yet is left for the next run, and alerts only if that run can't publish it.
  *
  * When SOCIAL_LIVE isn't "true" it does everything except publish.
  * Logs say what happened, never what was posted or where.
@@ -152,8 +153,19 @@ async function nextShot(store, photos, settings, busy) {
 }
 
 /**
+ * Marks a day record as reported. True only for the day's first failure,
+ * which fails the run so GitHub emails; later ones that day stay quiet.
+ */
+export async function firstFailureToday(store, path) {
+  const already = (await store.readJson(path))?.data?.failureAlerted;
+  await updateJson(store, path, (d) => ({ ...d, failureAlerted: true }));
+  return !already;
+}
+
+/**
  * Finish, or write off, anything an earlier run left half done. Stories use
- * it with their own day records (`dayPath`) and ledger.
+ * it with their own day records (`dayPath`) and ledger. Returns why each
+ * ready container from today still wouldn't publish, so the run can report it.
  */
 export async function reconcile({
   store,
@@ -164,6 +176,7 @@ export async function reconcile({
   dayPath = dayFile,
   ledger = "ledger.json",
 }) {
+  const stuck = [];
   const rec = (await store.readJson(dayPath(day)))?.data;
   for (const a of rec?.attempts ?? []) {
     let patch = null;
@@ -187,8 +200,9 @@ export async function reconcile({
             mediaId,
             publishedAt: new Date().toISOString(),
           };
-        } catch {
-          // Leave it in flight; the next run asks again.
+        } catch (e) {
+          // Left in flight; the next run asks again.
+          stuck.push(redact(e).slice(0, 300));
         }
       } else if (status === "FINISHED") {
         // Ready but never published, from an earlier day: let it lapse.
@@ -226,6 +240,7 @@ export async function reconcile({
       );
     }
   }
+  return stuck;
 }
 
 export async function runPost({
@@ -273,14 +288,17 @@ export async function runPost({
   }
 
   // Only a live run settles posts in flight. A dry run never publishes anything.
+  const stuck = [];
   for (const day of [yesterday, today])
-    await reconcile({
-      store,
-      client: settings.live ? client : null,
-      day,
-      today,
-      now,
-    });
+    stuck.push(
+      ...(await reconcile({
+        store,
+        client: settings.live ? client : null,
+        day,
+        today,
+        now,
+      })),
+    );
 
   // One email per missed day: a dropped schedule never fails on its own.
   // Only full days after going live count; the switch-on day may start late.
@@ -302,6 +320,15 @@ export async function runPost({
       alert =
         "No post was published yesterday. Check this workflow's recent runs.";
     }
+  }
+
+  // A post left for this run that still won't publish fails the run once a
+  // day. Posting carries on with the other slots meanwhile.
+  if (stuck.length) {
+    const msg = `A post Instagram accepted earlier today still won't publish. Each run tries it again. ${stuck[0]}`;
+    if (await firstFailureToday(store, dayFile(today)))
+      alert = alert ? `${alert} ${msg}` : msg;
+    else log(`${msg} Already reported today.`);
   }
 
   const todayRec = (await store.readJson(dayFile(today)))?.data ?? {
@@ -465,22 +492,21 @@ export async function runPost({
       });
     }
     // Otherwise the container stays in flight for the next run to settle.
-    if (
-      notReadyToPublish(e) &&
-      (status === "FINISHED" || status === "IN_PROGRESS")
-    )
+    // A ready post Instagram won't publish yet is left for the next run
+    // without failing this one: that run publishes it, or fails if it can't.
+    if (notReadyToPublish(e) && status === "FINISHED") {
+      log(
+        `Instagram accepted the post but kept answering that it couldn't publish it yet, even after a minute of retrying. It's kept as it is, and the next run publishes it. ${reason}`,
+      );
+      return { outcome: "in-flight", alert };
+    }
+    if (notReadyToPublish(e) && status === "IN_PROGRESS")
       log(
         "Instagram accepted the post but kept answering that it wasn't ready to publish, even after a minute of retrying. It's kept as it is, and the next run publishes it.",
       );
 
     // Fail the run (GitHub emails) once a day; later failures that day are quiet.
-    const alreadyReported = (await store.readJson(dayFile(today)))?.data
-      ?.failureAlerted;
-    await updateJson(store, dayFile(today), (d) => ({
-      ...d,
-      failureAlerted: true,
-    }));
-    if (!alreadyReported) throw e;
+    if (await firstFailureToday(store, dayFile(today))) throw e;
     log(`Posting failed again today; already reported. ${reason}`);
     return { outcome: "failed", alert };
   } finally {

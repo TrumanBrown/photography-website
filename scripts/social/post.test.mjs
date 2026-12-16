@@ -15,6 +15,7 @@ const TODAY = "2026-10-14";
 function fakeClient({
   failPublishOnce = false,
   notReadyOnce = false,
+  notReadyTimes = notReadyOnce ? 1 : 0,
   statusAfterFailure = "FINISHED",
   limitError = null,
   readyStatus = "FINISHED",
@@ -22,6 +23,7 @@ function fakeClient({
 } = {}) {
   const log = [];
   let failed = false;
+  let notReady = 0;
   const published = new Set();
   return {
     log,
@@ -47,8 +49,8 @@ function fakeClient({
           failed = true;
           throw new Error("socket hang up");
         }
-        if (notReadyOnce && !failed) {
-          failed = true;
+        if (notReady < notReadyTimes) {
+          notReady++;
           throw Object.assign(
             new Error("Instagram API 400: Media ID is not available"),
             { code: 9007, subcode: 2207027 },
@@ -209,22 +211,37 @@ describe("runPost", () => {
     ).toEqual(["s1"]);
   });
 
-  it("explains a post Instagram still wouldn't publish, and publishes it on the next run", async () => {
+  it("leaves a post Instagram wouldn't publish yet for the next run, without failing", async () => {
     const client = fakeClient({ notReadyOnce: true });
     const lines = [];
-    await expect(
-      run(client, at(TODAY, "08:35"), { log: (l) => lines.push(l) }),
-    ).rejects.toThrow(/Media ID is not available/);
+    const res = await run(client, at(TODAY, "08:35"), {
+      log: (l) => lines.push(l),
+    });
+    expect(res).toMatchObject({ outcome: "in-flight", alert: null });
     expect(lines.join(" ")).toMatch(/next run publishes it/);
     const day = (await store.readJson(`days/${TODAY}.json`)).data;
     expect(day.attempts[0].state).toBe("container");
     expect(day.pausedUntil).toBeUndefined();
+    expect(day.failureAlerted).toBeUndefined();
 
-    await run(client, at(TODAY, "09:05"));
+    expect((await run(client, at(TODAY, "09:05"))).alert).toBeNull();
     const after = (await store.readJson(`days/${TODAY}.json`)).data;
     expect(after.attempts[0].state).toBe("published");
     expect(client.log.filter((l) => l[0] === "create")).toHaveLength(1);
     expect((await store.readJson("ledger.json")).data.failed ?? {}).toEqual({});
+  });
+
+  it("alerts once when the next run can't publish that post either", async () => {
+    const client = fakeClient({ notReadyTimes: 3 });
+    expect((await run(client, at(TODAY, "08:35"))).outcome).toBe("in-flight");
+    expect((await run(client, at(TODAY, "09:05"))).alert).toMatch(
+      /still won't publish/,
+    );
+    expect((await run(client, at(TODAY, "09:35"))).alert).toBeNull();
+    expect((await run(client, at(TODAY, "10:05"))).alert).toBeNull();
+    const day = (await store.readJson(`days/${TODAY}.json`)).data;
+    expect(day.attempts[0].state).toBe("published");
+    expect(client.log.filter((l) => l[0] === "create")).toHaveLength(1);
   });
 
   it("treats a lost publish response as published when Instagram says so", async () => {
