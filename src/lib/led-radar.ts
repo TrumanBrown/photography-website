@@ -340,11 +340,12 @@ export function initLedRadar(root: HTMLElement): void {
   });
   document.addEventListener("visibilitychange", sync);
   window.addEventListener("resize", () => {
-    if (!raf) draw(true);
+    if (!raf && canvas.clientWidth) draw(true);
   });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver((entries) => {
       onScreen = entries.some((entry) => entry.isIntersecting);
+      if (onScreen && !raf) draw(true);
       sync();
     }).observe(root);
   } else {
@@ -352,5 +353,7 @@ export function initLedRadar(root: HTMLElement): void {
     sync();
   }
   tell();
-  draw(true);
+  // Under the title screen About me isn't laid out, so the panel is drawn
+  // the first time it shows rather than while the title screen comes in.
+  if (canvas.clientWidth) draw(true);
 }

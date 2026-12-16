@@ -781,11 +781,25 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
   let first = true;
   let raf = 0;
   let visible = true;
+  // The shaders compile in the background before the first frame, where the
+  // browser can (KHR_parallel_shader_compile), so drawing the first frame
+  // doesn't hold the page while they build. Elsewhere it draws at once.
+  let compiled = !renderer.extensions.has("KHR_parallel_shader_compile");
+  if (!compiled)
+    void renderer
+      .compileAsync(scene, camera)
+      .catch(() => undefined)
+      .then(() => {
+        compiled = true;
+        dirty = true;
+        loop();
+      });
   new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
     if (visible) loop();
   }).observe(el);
   function loop(): void {
+    if (!compiled) return;
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(frame);
   }

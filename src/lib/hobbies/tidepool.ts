@@ -167,7 +167,14 @@ function loadImg(url: string): Promise<HTMLImageElement> {
     p = new Promise((res, rej) => {
       const im = new Image();
       im.decoding = "async";
-      im.onload = () => res(im);
+      // Decoded before it's drawn: a canvas drawImage of an image not yet
+      // decoded decodes it on the main thread, which held the page for
+      // 76 ms in the middle of the crab's opening scene (Brave, 2026-12-16).
+      im.onload = () =>
+        im.decode().then(
+          () => res(im),
+          () => res(im),
+        );
       im.onerror = () => rej(new Error(url));
       im.src = url;
     });

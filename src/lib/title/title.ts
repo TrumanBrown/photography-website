@@ -51,6 +51,37 @@ const prefersReducedMotion = (): boolean =>
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
+ * Whether frames come at the screen's own pace again, from the times of the
+ * frames since a wait began: two in a row after at least four, or 700 ms in
+ * any case. The browser runs a frame or two ahead of the GPU, so counting
+ * frames alone passes while it's still compiling shaders for something drawn
+ * for the first time, and the long frame then lands on whatever moves next.
+ */
+export function paced(times: number[], cap = 700): boolean {
+  const n = times.length;
+  if (n && times[n - 1] - times[0] > cap) return true;
+  if (n < 4) return false;
+  let fastest = Infinity;
+  for (let i = 1; i < n; i++)
+    fastest = Math.min(fastest, times[i] - times[i - 1]);
+  const ok = (i: number) => times[i] - times[i - 1] < fastest * 1.6 + 2;
+  return ok(n - 1) && ok(n - 2);
+}
+
+/** Waits for paced frames (see paced). */
+function settle(): Promise<void> {
+  return new Promise((resolve) => {
+    const times: number[] = [];
+    const step = (now: number) => {
+      times.push(now);
+      if (paced(times)) resolve();
+      else requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/**
  * Leave for another page with the site's plain page change (open.ts): both
  * pages opt in to a cross-document view transition for this one navigation,
  * and the note tells the next page to fade and rise into place.
@@ -142,6 +173,8 @@ function boot(root: HTMLElement): void {
   let menuW = 400;
   let uiK = 1;
   let plan = { size: 164 };
+  /** True while the first layout runs, just before the entrance. */
+  let firstLayout = false;
   const dpr = () => window.devicePixelRatio || 1;
 
   function framePhoto(g: Geo, w0: number, h0: number): Want {
@@ -302,12 +335,14 @@ function boot(root: HTMLElement): void {
       min: g.kind === "tall" ? 0.3 : 0.14,
       max: 0.72,
     });
-    // The bend at the glass's edges is a finishing touch: drawn once the page
-    // is idle, so the name and the keys come in on a free main thread.
+    // The bend at the glass's edges is a finishing touch. The first time, it's
+    // drawn before the entrance (and warmed up with it, see warm); after a
+    // resize, once the page is idle.
     const bend = () => {
       for (const el of items) lens(el, reduced);
     };
-    if (typeof requestIdleCallback === "function")
+    if (firstLayout) bend();
+    else if (typeof requestIdleCallback === "function")
       requestIdleCallback(bend, { timeout: 1500 });
     else setTimeout(bend, 600);
     if (nav.sel >= 0) moveSel(nav.sel, true);
@@ -409,11 +444,17 @@ function boot(root: HTMLElement): void {
           fill: "forwards",
         },
       ),
-      ui.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 140,
-        easing: "linear",
-        fill: "forwards",
-      }),
+      // Each piece on its own, as in the entrance: fading the box around the
+      // glass would cut its blur off from the photo and the frost would drop.
+      ...[
+        ...ui.querySelectorAll<HTMLElement>(".t-glass, .t-frame, .t-cursor"),
+      ].map((el) =>
+        el.animate([{ opacity: 0 }], {
+          duration: 140,
+          easing: "linear",
+          fill: "forwards",
+        }),
+      ),
     ];
     door = { item, anims, sheet, keys };
     window.setTimeout(() => {
@@ -466,12 +507,49 @@ function boot(root: HTMLElement): void {
     const sheet = door?.sheet;
     if (!sheet || !door) return;
     door.sheet = null;
-    const fade = sheet.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 200,
-      easing: "linear",
-      fill: "forwards",
+    // About me paints for the first time under the glass: its photo decodes
+    // and Chromium compiles shaders for its own glass panels. The fade waits
+    // for both (at most 600 ms), so the stalls land on the still, frosted
+    // frame instead of in the fade.
+    const aboutPhoto =
+      document.querySelector<HTMLImageElement>("[data-about-photo]");
+    const decodedPhoto = aboutPhoto
+      ? aboutPhoto.decode().catch(() => undefined)
+      : Promise.resolve();
+    const cap = new Promise((r) => window.setTimeout(r, 600));
+    void Promise.race([
+      Promise.all([decodedPhoto, settle()]).then(settle),
+      cap,
+    ]).then(() => {
+      const fade = sheet.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 200,
+        easing: "linear",
+        fill: "forwards",
+      });
+      fade.onfinish = () => sheet.remove();
     });
-    fade.onfinish = () => sheet.remove();
+  }
+
+  /* The door's glass is drawn once at 1% after the title screen has settled,
+     growing as a real door does. It blurs more than the keys do, and the
+     first time Chromium draws it it compiles shaders for it: 150 to 230 ms
+     in Brave on a 2026 laptop, most of the door's 320 ms. */
+  function rehearseDoor(): void {
+    if (reduced || opening || door || !on) return;
+    const sheet = makeSheet();
+    sheet.style.opacity = "0.01";
+    const r = mainKeys[0]?.getBoundingClientRect();
+    const grow = sheet.animate(
+      [
+        { clipPath: r ? sheetAt(r, 10) : "inset(45% round 10px)" },
+        { clipPath: "inset(0px 0px 0px 0px round 0px)" },
+      ],
+      { duration: 320, easing: EASE },
+    );
+    void grow.finished
+      .catch(() => undefined)
+      .then(settle)
+      .then(() => sheet.remove());
   }
 
   function openPage(item: HTMLElement, href: string, keys: boolean): void {
@@ -628,17 +706,28 @@ function boot(root: HTMLElement): void {
 
   /* ---------- The entrance: the name rises from behind the summit ---------- */
 
-  function enter(): void {
-    root.classList.remove("wait");
+  /* Everything the entrance shows is drawn once at 1% opacity first. The
+     first time Chromium draws the glass (its blur, saturation, bend and rim)
+     and the name, it compiles shaders for them, which held the entrance's
+     first frame for a quarter of a second in Brave on a 2026 laptop. */
+  function warm(): Promise<void> {
+    if (reduced) return Promise.resolve();
+    root.classList.add("warm");
+    return settle();
+  }
+
+  function enter(): Animation[] {
+    root.classList.remove("wait", "warm");
     // A slow line: past the stylesheet's own fallback, just show it.
-    if (reduced || performance.now() > 3500) return;
+    if (reduced || performance.now() > 3500) return [];
     const spring =
       getComputedStyle(root).getPropertyValue("--spring").trim() || "ease-out";
+    const anims: Animation[] = [];
     const rise = (
       el: HTMLElement,
       kf: Keyframe[],
       o: KeyframeAnimationOptions,
-    ) => el.animate(kf, { fill: "backwards", ...o });
+    ) => anims.push(el.animate(kf, { fill: "backwards", ...o }));
     // From half a letter lower, so it comes up from behind the summit and the
     // far ridges (the land is in front of it) as it fades in.
     rise(
@@ -660,16 +749,23 @@ function boot(root: HTMLElement): void {
         { duration: 460, delay: 160 + j * 45, easing: spring },
       ),
     );
-    rise(smallsBox, [{ opacity: 0 }, { opacity: 1 }], {
-      duration: 220,
-      delay: 330,
-      easing: "linear",
-    });
-    rise(chips, [{ opacity: 0 }, { opacity: 1 }], {
-      duration: 200,
-      delay: 500,
-      easing: "linear",
-    });
+    // Each glass piece fades on its own: a fading box around them would cut
+    // their blur off from the photo until it finished, and the frost would
+    // pop in at the end.
+    for (const el of smallsBox.querySelectorAll<HTMLElement>(".t-small"))
+      rise(el, [{ opacity: 0 }, { opacity: 1 }], {
+        duration: 220,
+        delay: 330,
+        easing: "linear",
+      });
+    for (const el of chips.querySelectorAll<HTMLElement>(".t-chip"))
+      if (!el.hidden)
+        rise(el, [{ opacity: 0 }, { opacity: 1 }], {
+          duration: 200,
+          delay: 500,
+          easing: "linear",
+        });
+    return anims;
   }
 
   scene.onLayout(place);
@@ -688,8 +784,26 @@ function boot(root: HTMLElement): void {
     if (started || !on) return;
     started = true;
     measure();
+    firstLayout = true;
     scene.layout();
-    requestAnimationFrame(enter);
+    firstLayout = false;
+    await warm();
+    requestAnimationFrame(() => {
+      const anims = enter();
+      // The moving land is set up once the entrance is over: making it takes
+      // the GPU a frame or two, which would show as a stutter in the rise.
+      // The door's glass is rehearsed once that's done too.
+      void Promise.all(
+        anims.map((a) => a.finished.catch(() => undefined)),
+      ).then(() => {
+        scene.plate();
+        window.setTimeout(() => {
+          if (typeof requestIdleCallback === "function")
+            requestIdleCallback(rehearseDoor, { timeout: 1000 });
+          else rehearseDoor();
+        }, 1500);
+      });
+    });
   }
   if (on) void start();
 }

@@ -10,7 +10,7 @@ import {
   type Geo,
 } from "./frame";
 import { CAPH, fitName, JERSEY_100, shapeOf, snapFloor } from "./fit";
-import { ARRIVAL_KEY } from "./title";
+import { ARRIVAL_KEY, paced } from "./title";
 
 /** Lay the photo out the way the title screen does on a desktop. */
 function desk(vw: number, vh: number, zoom = 1): Geo {
@@ -96,4 +96,27 @@ describe("fitting the name to the summit", () => {
 
 it("leaves its page-change note under the key landing.ts reads", () => {
   expect(ARRIVAL_KEY).toBe(LANDING_KEY);
+});
+
+describe("waiting for the GPU before something moves", () => {
+  const frames = (gaps: number[], start = 100) =>
+    gaps.reduce((t, g) => [...t, t[t.length - 1] + g], [start]);
+
+  it("waits out a frame held up by shader compiles, then two at the screen's pace", () => {
+    // 120 Hz, then a 117 ms frame as the GPU compiles, as Brave did on the laptop.
+    const t = frames([8.3, 116.6, 8.5, 8.3]);
+    expect(paced(t.slice(0, 4))).toBe(false);
+    expect(paced(t)).toBe(true);
+  });
+
+  it("goes after four frames when nothing holds them up, at 60 or 30 Hz", () => {
+    expect(paced(frames([16.7, 16.7]))).toBe(false);
+    expect(paced(frames([16.7, 16.7, 16.6]))).toBe(true);
+    expect(paced(frames([33.3, 33.4, 33.3]))).toBe(true);
+  });
+
+  it("never waits longer than 700 ms", () => {
+    expect(paced(frames([300, 300, 300]))).toBe(true);
+    expect(paced(frames([300, 300]))).toBe(false);
+  });
 });

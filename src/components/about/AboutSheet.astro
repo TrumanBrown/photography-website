@@ -1628,10 +1628,23 @@ const srcset = (kind: "land" | "tall") =>
     });
 
     /* The camera loads three.js, so it waits until it's on screen and the
-       browser is idle. Under reduced motion it stays still until asked. */
+       browser is idle, and not while something is moving (the title
+       screen's glass fading off About me): setting it up holds the main
+       thread for a moment, which showed as a stall in that fade. Under
+       reduced motion it stays still until asked. */
     const stage = sheet.querySelector<HTMLElement>("[data-cam]");
     const pauseBtn = sheet.querySelector<HTMLButtonElement>("[data-cam-pause]");
     if (stage) {
+      const whenStill = (fn: () => void, since = performance.now()) => {
+        const moving = document
+          .getAnimations()
+          .some((a) => a.playState === "running");
+        if (moving && performance.now() - since < 3000)
+          window.setTimeout(() => whenStill(fn, since), 150);
+        else if ("requestIdleCallback" in window)
+          requestIdleCallback(fn, { timeout: 800 });
+        else setTimeout(fn, 120);
+      };
       const io = new IntersectionObserver((entries) => {
         if (!entries[0].isIntersecting) return;
         io.disconnect();
@@ -1650,9 +1663,7 @@ const srcset = (kind: "land" | "tall") =>
               pauseBtn.textContent = cam.paused ? "Turn" : "Pause";
             }
           });
-        if ("requestIdleCallback" in window)
-          requestIdleCallback(go, { timeout: 800 });
-        else setTimeout(go, 120);
+        whenStill(go);
       });
       io.observe(stage);
       pauseBtn?.addEventListener("click", () => {

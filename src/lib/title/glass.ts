@@ -7,6 +7,7 @@
  * they keep the frosted glass.
  */
 import { clamp, mirror, type Geo, type Kind } from "./frame";
+import { shrunk } from "./bitmap";
 
 let lumMap: { kind: Kind; w: number; h: number; L: Float32Array } | null = null;
 
@@ -50,9 +51,9 @@ function readLum(
 }
 
 /**
- * Read the brightness ahead of time, with the photo shrunk off the main
- * thread (createImageBitmap's resize), so placing the keys doesn't resample
- * a full-size photo on it. Falls back to lumOf's own read.
+ * Read the brightness ahead of time, with the photo decoded and shrunk off
+ * the main thread (bitmap.ts), so placing the keys doesn't resample a
+ * full-size photo on it. Falls back to lumOf's own read.
  */
 export async function prepareLum(
   photo: HTMLImageElement,
@@ -62,11 +63,7 @@ export async function prepareLum(
   const w = 160;
   const h = Math.round(160 / g.fr.aspect);
   try {
-    const small = await createImageBitmap(photo, {
-      resizeWidth: w,
-      resizeHeight: h,
-      resizeQuality: "medium",
-    });
+    const small = await shrunk(photo.currentSrc, w, h);
     readLum(small, g, w, h);
     small.close();
   } catch {

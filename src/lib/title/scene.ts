@@ -31,6 +31,7 @@ import {
   type Want,
 } from "./frame";
 import { loadImg, makePlate, type Plate, type PlateHost } from "./plate";
+import { shrunk } from "./bitmap";
 
 export interface Spring {
   x: number;
@@ -76,6 +77,8 @@ export interface Scene {
   spans(y: number): Run[];
   /** Reads the land's outline ahead of time, off the main thread where it can. */
   prepare(): Promise<void>;
+  /** Sets up the moving land in WebGL, once the entrance is over. */
+  plate(): void;
   nearBox(): { x: number; y: number; w: number; h: number };
   setActive(on: boolean): void;
 }
@@ -165,6 +168,7 @@ export function createScene(
     freeze,
     spans,
     prepare: () => prepare(),
+    plate: () => plate(),
     nearBox,
     setActive,
   };
@@ -425,8 +429,16 @@ export function createScene(
 
   // Made after the entrance (creating a context and the first upload can
   // take a frame or two), so the photo paints and the name rises on a free
-  // main thread.
+  // main thread. title.ts calls plate() once the entrance is over.
   let glWanted = false;
+  function plate(): void {
+    if (o.reduced || glWanted) return;
+    void S.ready.then(() => {
+      if ("requestIdleCallback" in window)
+        requestIdleCallback(startGL, { timeout: 400 });
+      else startGL();
+    });
+  }
   function startGL(): void {
     glWanted = true;
     if (gl || o.reduced || !S.active) return;
@@ -538,11 +550,7 @@ export function createScene(
     const W = 960;
     const H = Math.round((W * me.naturalHeight) / me.naturalWidth);
     try {
-      const small = await createImageBitmap(me, {
-        resizeWidth: W,
-        resizeHeight: H,
-        resizeQuality: "medium",
-      });
+      const small = await shrunk(me.currentSrc, W, H);
       buildSil(small);
       small.close();
     } catch {
@@ -588,15 +596,7 @@ export function createScene(
   );
   void painted.then(() => root.classList.add("painted"));
   S.ready = Promise.all([painted, decoded(me)]);
-  void S.ready.then(() => {
-    loadNear();
-    if (o.reduced) return;
-    window.setTimeout(() => {
-      if ("requestIdleCallback" in window)
-        requestIdleCallback(startGL, { timeout: 400 });
-      else startGL();
-    }, 900);
-  });
+  void S.ready.then(loadNear);
 
   let resizeFrame = 0;
   window.addEventListener("resize", () => {

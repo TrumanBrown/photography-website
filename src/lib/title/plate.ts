@@ -4,7 +4,16 @@
  * name show through where there's no land. The sky, the name and Truman are
  * plain layers moved by CSS transforms (scene.ts); only the land needs this.
  */
-import { boxOf, DIR, FRAMES, pickSize, type Geo, type Kind } from "./frame";
+import {
+  boxOf,
+  DIR,
+  FRAMES,
+  pickSize,
+  SIZES,
+  type Geo,
+  type Kind,
+} from "./frame";
+import { blobOf } from "./bitmap";
 
 export interface PlateHost {
   geo: Geo;
@@ -135,37 +144,50 @@ export function makePlate(
   const tImg = texture(0);
   const tDep = texture(1);
   let kind: Kind | null = null;
-  let src: HTMLImageElement | null = null;
-  let depth: HTMLImageElement | null = null;
+  let land: { blob: Blob; w: number } | null = null;
   let ready = false;
   let lost = false;
   let dpr = 1;
-  const scratch = document.createElement("canvas");
+  let uploads = 0;
 
   // The land is resampled to exactly the screen's pixels, so fine detail (the
   // trees, the grass) doesn't shimmer as it moves. Premultiplied all the way,
-  // so its soft edges never pick up a dark rim.
-  function upload(): void {
-    if (!src || !depth) return;
+  // so its soft edges never pick up a dark rim. The resample happens off the
+  // main thread (bitmap.ts); only the finished bitmap is handed to the GPU.
+  async function upload(): Promise<boolean> {
+    if (!land) return false;
+    const n = ++uploads;
     const geo = host.geo;
     let w = Math.max(1, Math.round(boxOf(geo).w * dpr));
     let h = Math.max(1, Math.round(geo.h * dpr));
     const cap = g.getParameter(g.MAX_TEXTURE_SIZE) as number;
-    const k = Math.min(1, cap / w, cap / h, src.naturalWidth / w);
+    const k = Math.min(1, cap / w, cap / h, land.w / w);
     w = Math.round(w * k);
     h = Math.round(h * k);
-    scratch.width = w;
-    scratch.height = h;
-    const c = scratch.getContext("2d")!;
-    c.clearRect(0, 0, w, h);
-    c.imageSmoothingEnabled = true;
-    c.imageSmoothingQuality = "high";
-    c.drawImage(src, 0, 0, w, h);
+    const { blob } = land;
+    const bmp = await createImageBitmap(blob, {
+      resizeWidth: w,
+      resizeHeight: h,
+      resizeQuality: "high",
+      premultiplyAlpha: "premultiply",
+    }).catch(() =>
+      // A browser without the resize options takes it at its own size.
+      createImageBitmap(blob, { premultiplyAlpha: "premultiply" }),
+    );
+    // A newer upload (the window changed again) or a lost context wins.
+    if (n !== uploads || lost) {
+      bmp.close();
+      return false;
+    }
     g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     g.activeTexture(g.TEXTURE0);
     g.bindTexture(g.TEXTURE_2D, tImg);
-    g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, scratch);
+    g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, bmp);
     g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    bmp.close();
+    return true;
+  }
+  function uploadDepth(bmp: ImageBitmap): void {
     g.activeTexture(g.TEXTURE1);
     g.bindTexture(g.TEXTURE_2D, tDep);
     g.texImage2D(
@@ -174,27 +196,31 @@ export function makePlate(
       g.LUMINANCE,
       g.LUMINANCE,
       g.UNSIGNED_BYTE,
-      depth,
+      bmp,
     );
-    scratch.width = scratch.height = 1;
+    bmp.close();
   }
   function start(): void {
     const k = host.geo.kind;
     if (k === kind) return;
     kind = k;
     ready = false;
+    land = null;
     sceneEl.classList.remove("gl");
     const size = pickSize(FRAMES[k].sizes, host.geo.w * dpr);
     Promise.all([
-      loadImg(`${DIR}land-${k}-${size}.webp`),
-      loadImg(`${DIR}depth-${k}.png`),
+      blobOf(`${DIR}land-${k}-${size}.webp`),
+      blobOf(`${DIR}depth-${k}.png`).then((b) => createImageBitmap(b)),
       host.loadMoving(k, size),
-    ]).then(
-      ([land, dep]) => {
-        if (kind !== k || lost) return;
-        src = land;
-        depth = dep;
-        upload();
+    ])
+      .then(async ([blob, dep]) => {
+        if (kind !== k || lost) {
+          dep.close();
+          return;
+        }
+        land = { blob, w: SIZES[k][size][0] };
+        uploadDepth(dep);
+        if (!(await upload()) || kind !== k) return;
         ready = true;
         draw();
         // Swap only once the front layer has painted over the photo (two
@@ -211,9 +237,8 @@ export function makePlate(
             });
           });
         });
-      },
-      (e) => console.warn("Title land", e),
-    );
+      })
+      .catch((e) => console.warn("Title land", e));
   }
   function draw(): void {
     if (!ready || lost) return;
@@ -240,8 +265,9 @@ export function makePlate(
       // Resample after the window settles; until then the old texture stretches.
       window.clearTimeout(upTimer);
       upTimer = window.setTimeout(() => {
-        upload();
-        draw();
+        void upload().then((ok) => {
+          if (ok) draw();
+        });
       }, 140);
     }
   }

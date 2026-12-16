@@ -493,6 +493,17 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
       visibility: visible;
     }
   }
+  /* Just before the entrance, everything it shows is drawn once at 1%, so
+     the GPU has the glass and the name ready when they rise (warm in
+     title.ts). */
+  #title-screen.wait.warm .t-plane,
+  #title-screen.wait.warm .t-ui {
+    visibility: visible;
+  }
+  #title-screen.wait.warm .t-name,
+  #title-screen.wait.warm .t-glass {
+    opacity: 0.01;
+  }
 
   /* ---------- The name: white pixel letters with a slate outline ---------- */
 
