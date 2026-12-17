@@ -88,6 +88,15 @@ About me opens included, follows the rules below.
 - UI transitions run 150 to 320ms on `var(--ease)`, animate `transform` and `opacity` only, and
   list their properties (never `transition: all`). Each one needs a
   `prefers-reduced-motion: reduce` version that settles instantly.
+- Motion ships smooth and quick the first time, in Chrome, Edge, Brave, Firefox and Safari, on a
+  desktop and on a phone. Truman shouldn't have to come back and say it's laggy: "i shouldn't have
+  to tell you this. you shouldn't made these original naimations smoother, quicker, and suitable
+  for all browsers and mobile etc the first time" (2026-12-17). Nothing is drawn for the first
+  time while something moves (a blur, a shadow, a canvas, a picture that hasn't decoded), heavy
+  setup (WebGL, three.js, a page under a door) happens while the screen is still, and before it's
+  pushed the motion is measured with `node scripts/motion-check.mjs` on the built site: no gap
+  over 34ms between frames while it moves, at desktop and phone sizes, and none over 50ms with
+  the CPU slowed four times. How, and what usually causes a gap, is in the site-motion skill.
 - Hover effects (card skim, rail peek, plate boil) are for fine pointers. Nothing on a touch
   screen depends on them.
 - Feedback a visitor sets off (a stamp, a points pop, a badge) lands beside the thing it's about:

@@ -1394,8 +1394,11 @@ const srcset = (kind: "land" | "tall") =>
       animation-delay: 210ms;
     }
     @keyframes rise {
+      /* 1%, not 0: at 0 the browser can skip drawing a panel, and the first
+         draw of its glass then lands mid-rise. Held at its first frame under
+         the title screen's door, it's drawn there instead (title.ts). */
       from {
-        opacity: 0;
+        opacity: 0.01;
         transform: translateY(10px) scale(0.99);
       }
     }
@@ -1636,9 +1639,11 @@ const srcset = (kind: "land" | "tall") =>
     const pauseBtn = sheet.querySelector<HTMLButtonElement>("[data-cam-pause]");
     if (stage) {
       const whenStill = (fn: () => void, since = performance.now()) => {
+        // Paused counts too: About me's panels wait paused under the title
+        // screen's glass and rise as it clears.
         const moving = document
           .getAnimations()
-          .some((a) => a.playState === "running");
+          .some((a) => a.playState === "running" || a.playState === "paused");
         if (moving && performance.now() - since < 3000)
           window.setTimeout(() => whenStill(fn, since), 150);
         else if ("requestIdleCallback" in window)

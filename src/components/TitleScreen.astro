@@ -417,6 +417,9 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
   #title-screen .t-world {
     position: absolute;
     inset: 0;
+    /* Its own layer from the start: a door pushes it in, and promoting it
+       only then rastered the whole photo again in the door's first frame. */
+    will-change: transform;
   }
   #title-screen .t-photo,
   #title-screen .t-front,
@@ -501,7 +504,9 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
     visibility: visible;
   }
   #title-screen.wait.warm .t-name,
-  #title-screen.wait.warm .t-glass {
+  #title-screen.wait.warm .t-glass,
+  #title-screen.wait.warm .t-menu.has-sel .t-frame,
+  #title-screen.wait.warm .t-menu.has-sel .t-cursor {
     opacity: 0.01;
   }
 
@@ -938,9 +943,9 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
     background: rgb(14 23 44 / 0.2);
     -webkit-backdrop-filter: blur(24px) saturate(1.6);
     backdrop-filter: blur(24px) saturate(1.6);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.35),
-      0 20px 50px -20px rgb(4 12 28 / 0.6);
+    /* Only the top highlight: an outer shadow would sit outside the clip-path
+       that shapes the door, so it never showed, but it had to be drawn. */
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
   }
 
   @media (prefers-reduced-motion: reduce) {

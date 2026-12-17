@@ -77,8 +77,8 @@ export interface Scene {
   spans(y: number): Run[];
   /** Reads the land's outline ahead of time, off the main thread where it can. */
   prepare(): Promise<void>;
-  /** Sets up the moving land in WebGL, once the entrance is over. */
-  plate(): void;
+  /** Sets up the moving land in WebGL, once the entrance is over. Resolves once it has taken over. */
+  plate(): Promise<void>;
   nearBox(): { x: number; y: number; w: number; h: number };
   setActive(on: boolean): void;
 }
@@ -431,13 +431,23 @@ export function createScene(
   // take a frame or two), so the photo paints and the name rises on a free
   // main thread. title.ts calls plate() once the entrance is over.
   let glWanted = false;
-  function plate(): void {
-    if (o.reduced || glWanted) return;
+  let glDone: Promise<void> | null = null;
+  let markDone = (): void => {};
+  function plate(): Promise<void> {
+    if (o.reduced) return Promise.resolve();
+    if (glDone) return glDone;
+    // Resolves once the moving land has taken over, or after 4 s at most
+    // (no WebGL, a failed load, or the page went to About me meanwhile).
+    glDone = new Promise<void>((resolve) => {
+      markDone = resolve;
+      window.setTimeout(resolve, 4000);
+    });
     void S.ready.then(() => {
       if ("requestIdleCallback" in window)
         requestIdleCallback(startGL, { timeout: 400 });
       else startGL();
     });
+    return glDone;
   }
   function startGL(): void {
     glWanted = true;
@@ -454,9 +464,11 @@ export function createScene(
           aim(x, y);
         }
         kick();
+        markDone();
       },
       () => S.ready,
     );
+    if (!gl) markDone();
     gl?.layout();
   }
 

@@ -86,6 +86,8 @@ export function createEagle(
     topControls: () => HTMLElement[];
     first: number;
     every: number;
+    /** Resolves once the title screen has finished setting up. */
+    settled: Promise<unknown>;
   },
 ): Eagle {
   const cv = scene.bird;
@@ -344,18 +346,31 @@ export function createEagle(
   });
 
   // Its frames load once the photo has painted, so on a slow line they never
-  // compete with it; the first crossing still comes `first` ms after the start.
+  // compete with it. The first crossing comes `first` ms after the start, and
+  // never before the title screen has finished setting up (`settled`): that
+  // compiles shaders on the GPU, and the eagle would hitch through it.
   const t0 = performance.now();
-  void scene.ready.then(() => {
-    const im = new Image();
-    im.decoding = "async";
-    im.onload = () => {
-      sheet = im;
-      schedule(Math.max(600, o.first - (performance.now() - t0)));
-    };
-    im.onerror = () => console.warn("Title eagle frames");
-    im.src = meta.src;
-  });
+  const loaded = scene.ready.then(
+    () =>
+      new Promise<void>((resolve) => {
+        const im = new Image();
+        im.decoding = "async";
+        // Decoded before its first frame is drawn, not during it.
+        im.onload = () =>
+          void im
+            .decode()
+            .catch(() => undefined)
+            .then(() => {
+              sheet = im;
+              resolve();
+            });
+        im.onerror = () => console.warn("Title eagle frames");
+        im.src = meta.src;
+      }),
+  );
+  void Promise.all([loaded, o.settled]).then(() =>
+    schedule(Math.max(600, o.first - (performance.now() - t0))),
+  );
 
   return {
     get paused() {

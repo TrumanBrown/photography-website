@@ -417,7 +417,12 @@ function boot(root: HTMLElement): void {
    * in toward the summit and the keys fade, then `go` runs (about 300 ms to
    * cover). Rapid presses: one door at a time.
    */
-  function openDoor(item: HTMLElement, keys: boolean, go: () => void): void {
+  function openDoor(
+    item: HTMLElement,
+    keys: boolean,
+    go: () => void,
+    covered = false,
+  ): void {
     if (opening) return;
     if (reduced) {
       go();
@@ -457,10 +462,23 @@ function boot(root: HTMLElement): void {
       ),
     ];
     door = { item, anims, sheet, keys };
-    window.setTimeout(() => {
-      opening = false;
-      go();
-    }, 280);
+    if (!covered) {
+      window.setTimeout(() => {
+        opening = false;
+        go();
+      }, 280);
+      return;
+    }
+    // Showing a page under the glass lays it out, which holds the main thread
+    // for a moment, so it waits until the glass covers the screen and the
+    // push-in under it is finished: the stall lands on a still frame.
+    void anims[0].finished
+      .catch(() => undefined)
+      .then(() => {
+        anims[1].finish();
+        opening = false;
+        go();
+      });
   }
 
   /** Back from a door: the glass shrinks back into its key and the scene settles. */
@@ -507,6 +525,17 @@ function boot(root: HTMLElement): void {
     const sheet = door?.sheet;
     if (!sheet || !door) return;
     door.sheet = null;
+    // About me's panels rise in as it shows (AboutSheet.astro). Under the
+    // glass they'd play through the page's first paint and stutter, so they
+    // wait at their first frame and rise as the glass clears.
+    const about = document.querySelector<HTMLElement>("[data-about]");
+    const rises = about
+      ? document.getAnimations().filter((a) => {
+          const t = (a.effect as KeyframeEffect | null)?.target;
+          return t instanceof Element && about.contains(t);
+        })
+      : [];
+    for (const a of rises) a.pause();
     // About me paints for the first time under the glass: its photo decodes
     // and Chromium compiles shaders for its own glass panels. The fade waits
     // for both (at most 600 ms), so the stalls land on the still, frosted
@@ -521,6 +550,7 @@ function boot(root: HTMLElement): void {
       Promise.all([decodedPhoto, settle()]).then(settle),
       cap,
     ]).then(() => {
+      for (const a of rises) a.play();
       const fade = sheet.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: 200,
         easing: "linear",
@@ -534,10 +564,12 @@ function boot(root: HTMLElement): void {
      growing as a real door does. It blurs more than the keys do, and the
      first time Chromium draws it it compiles shaders for it: 150 to 230 ms
      in Brave on a 2026 laptop, most of the door's 320 ms. */
-  function rehearseDoor(): void {
-    if (reduced || opening || door || !on) return;
+  function rehearseDoor(): Promise<void> {
+    if (reduced || opening || door || !on) return Promise.resolve();
     const sheet = makeSheet();
     sheet.style.opacity = "0.01";
+    // scripts/motion-check.mjs doesn't count what's only drawn to warm the GPU.
+    sheet.dataset.rehearsal = "";
     const r = mainKeys[0]?.getBoundingClientRect();
     const grow = sheet.animate(
       [
@@ -546,7 +578,7 @@ function boot(root: HTMLElement): void {
       ],
       { duration: 320, easing: EASE },
     );
-    void grow.finished
+    return grow.finished
       .catch(() => undefined)
       .then(settle)
       .then(() => sheet.remove());
@@ -596,7 +628,7 @@ function boot(root: HTMLElement): void {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
         return false;
       const keys = e.detail === 0;
-      if (key === "about") openDoor(el, keys, goAbout);
+      if (key === "about") openDoor(el, keys, goAbout, true);
       else openPage(el, (el as HTMLAnchorElement).href, keys);
       return true;
     },
@@ -626,6 +658,13 @@ function boot(root: HTMLElement): void {
 
   /* ---------- The eagle, Pause and Tilt ---------- */
 
+  /** Resolves once the title screen has finished setting up (see start). */
+  const settled = (() => {
+    let resolve = (): void => {};
+    const promise = new Promise<void>((r) => (resolve = r));
+    return { promise, resolve };
+  })();
+
   const eagle = reduced
     ? null
     : createEagle(scene, {
@@ -642,6 +681,7 @@ function boot(root: HTMLElement): void {
           ),
         first: 2600,
         every: 32000,
+        settled: settled.promise,
       });
   if (eagle) {
     pauseBtn.hidden = false;
@@ -713,11 +753,21 @@ function boot(root: HTMLElement): void {
   function warm(): Promise<void> {
     if (reduced) return Promise.resolve();
     root.classList.add("warm");
+    root.dataset.rehearsal = "";
+    // The selection's frame and cursor too: a tap selects a key and opens its
+    // door in the same frame, and drawing their glow and shadow for the first
+    // time then held that frame for about 40 ms.
+    if (nav.sel < 0) {
+      menu.classList.add("has-sel");
+      moveSel(0, true);
+    }
     return settle();
   }
 
   function enter(): Animation[] {
     root.classList.remove("wait", "warm");
+    delete root.dataset.rehearsal;
+    if (nav.sel < 0) menu.classList.remove("has-sel");
     // A slow line: past the stylesheet's own fallback, just show it.
     if (reduced || performance.now() > 3500) return [];
     const spring =
@@ -790,19 +840,22 @@ function boot(root: HTMLElement): void {
     await warm();
     requestAnimationFrame(() => {
       const anims = enter();
-      // The moving land is set up once the entrance is over: making it takes
-      // the GPU a frame or two, which would show as a stutter in the rise.
-      // The door's glass is rehearsed once that's done too.
-      void Promise.all(
-        anims.map((a) => a.finished.catch(() => undefined)),
-      ).then(() => {
-        scene.plate();
-        window.setTimeout(() => {
-          if (typeof requestIdleCallback === "function")
-            requestIdleCallback(rehearseDoor, { timeout: 1000 });
-          else rehearseDoor();
-        }, 1500);
-      });
+      // In turn, while nothing moves: the moving land once the entrance is
+      // over (making it takes the GPU a frame or two), then the door's glass,
+      // and only then is the eagle free to fly. Each compiles shaders on the
+      // GPU, which would hitch anything moving at the time.
+      void Promise.all(anims.map((a) => a.finished.catch(() => undefined)))
+        .then(() => scene.plate())
+        .then(
+          () =>
+            new Promise<void>((resolve) => {
+              if (typeof requestIdleCallback === "function")
+                requestIdleCallback(() => resolve(), { timeout: 600 });
+              else window.setTimeout(resolve, 100);
+            }),
+        )
+        .then(rehearseDoor)
+        .then(settled.resolve);
     });
   }
   if (on) void start();

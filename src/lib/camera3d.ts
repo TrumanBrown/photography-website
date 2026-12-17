@@ -784,7 +784,8 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
   // The shaders compile in the background before the first frame, where the
   // browser can (KHR_parallel_shader_compile), so drawing the first frame
   // doesn't hold the page while they build. Elsewhere it draws at once.
-  let compiled = !renderer.extensions.has("KHR_parallel_shader_compile");
+  const parallel = renderer.extensions.has("KHR_parallel_shader_compile");
+  let compiled = !parallel;
   if (!compiled)
     void renderer
       .compileAsync(scene, camera)
@@ -868,8 +869,14 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
       const g = lensGroup(id);
       if (!lensHolder.children.includes(g)) {
         lensHolder.add(g);
-        renderer.compile(scene, camera);
+        // In the background where the browser can, since the camera is
+        // turning meanwhile; a blocking compile held its frames.
+        const done = parallel
+          ? renderer.compileAsync(scene, camera).catch(() => undefined)
+          : (renderer.compile(scene, camera), Promise.resolve());
         lensHolder.remove(g);
+        void done.then(() => idle(next));
+        return;
       }
       idle(next);
     };

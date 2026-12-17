@@ -7,7 +7,9 @@ ask whether to push.
 
 1. Run the checks that cover the change. CI runs `npm test`, `npm run lint` and `npm run check`
    ([lint.yml](workflows/lint.yml)). ESLint errors under `mocks/` are local only; that folder is
-   gitignored.
+   gitignored. Anything that moves also passes `node scripts/motion-check.mjs` on the built site,
+   at desktop and phone sizes, before it's pushed: it has to be smooth the first time
+   ([site-motion](skills/site-motion/SKILL.md#measure-it-before-it-ships)).
 2. Commit on the current branch (normally `main`) with only the files the change touched. Leave
    untracked scratch files out.
 3. Push, then watch the runs it starts (`gh run list`, `gh run watch`) and fix anything that fails.
