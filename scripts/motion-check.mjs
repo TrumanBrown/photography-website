@@ -31,6 +31,8 @@
  *                                moved by script, like the title screen's eagle:
  *                                --moving .t-bird)
  *   --save <file.json>           keep the trace, to open in DevTools' Performance panel
+ *   --headed                     open a real window instead of running headless, to
+ *                                rule out a headless-only result (it shows on screen)
  *   --all-moving                 count the whole watch as motion. Canvas and worker
  *                                animations (the hobby scenes, the globe) aren't
  *                                visible to document.getAnimations()
@@ -71,6 +73,7 @@ function options(argv) {
     allMoving: false,
     moving: "",
     save: "",
+    headed: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -88,6 +91,7 @@ function options(argv) {
     else if (a === "--all-moving") o.allMoving = true;
     else if (a === "--moving") o.moving = next();
     else if (a === "--save") o.save = next();
+    else if (a === "--headed") o.headed = true;
     else if (!a.startsWith("--")) o.url = a;
     else throw new Error(`Unknown option ${a}`);
   }
@@ -481,11 +485,45 @@ function analyse(events, o, startName) {
   };
 }
 
-async function measure(o, size, chromium, exe) {
+/**
+ * Playwright starts Chromium with the back/forward cache, RenderDocument and
+ * paint holding switched off, which changes how one page hands over to the
+ * next: the old and new pages then share a compositor, and after a
+ * cross-document view transition Chromium holds the new page's frames until a
+ * 300 ms timer runs out (crbug.com/537790296). Visitors' browsers have all
+ * three on, so turn them back on, or every page change reads 300 ms slow.
+ */
+function launchArgs(require) {
+  let defaults = [];
+  try {
+    const dir = dirname(require.resolve("playwright-core/package.json"));
+    ({ chromiumSwitches: defaults } = require(
+      join(dir, "lib/server/chromium/chromiumSwitches.js"),
+    ));
+    defaults = defaults(false, undefined, false);
+  } catch {
+    defaults = [];
+  }
+  const off = defaults.find((a) => a.startsWith("--disable-features="));
+  const keepOn = new Set(["RenderDocument", "PaintHolding"]);
+  const features = off
+    ? off
+        .slice("--disable-features=".length)
+        .split(",")
+        .filter((f) => !keepOn.has(f))
+    : [];
+  return {
+    ignore: ["--disable-back-forward-cache", off].filter(Boolean),
+    args: features.length ? [`--disable-features=${features.join(",")}`] : [],
+  };
+}
+
+async function measure(o, size, chromium, exe, launch) {
   const browser = await chromium.launch({
     executablePath: exe || undefined,
-    headless: true,
-    args: ["--headless=new"],
+    headless: !o.headed,
+    ignoreDefaultArgs: launch.ignore,
+    args: [...(o.headed ? [] : ["--headless=new"]), ...launch.args],
   });
   try {
     const ctx = await browser.newContext(SIZES[size]);
@@ -554,11 +592,12 @@ async function main() {
     return 1;
   }
   const exe = browserExe(o);
+  const launch = launchArgs(require);
   const label = exe ? exe.split("\\").pop().replace(".exe", "") : "chromium";
   let failed = false;
   for (const size of o.size.split(",")) {
     for (let run = 1; run <= o.runs; run++) {
-      const r = await measure(o, size, chromium, exe);
+      const r = await measure(o, size, chromium, exe, launch);
       const s = SIZES[size];
       console.log(
         `${label} ${size} ${s.viewport.width}x${s.viewport.height} @${s.deviceScaleFactor}, ${o.warm ? "warm" : "cold"}, CPU ${o.cpu}x${o.click ? `, press ${o.click}` : ""}${o.runs > 1 ? `, run ${run}` : ""}`,

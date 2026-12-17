@@ -393,6 +393,10 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
   const { canvas, surface } = options;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
+  // Tiles live where the map canvas does. The games keep it on the CPU to
+  // read each frame back, and drawing a tile left on the GPU into it reads
+  // that tile back every frame: up to 42 ms a frame in Brave (2026-12-17).
+  const tilesOnCpu = ctx.getContextAttributes?.().willReadFrequently === true;
 
   let width = 0;
   let height = 0;
@@ -512,7 +516,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     const out = tile.painted ?? document.createElement("canvas");
     out.width = tile.w;
     out.height = tile.h;
-    const octx = out.getContext("2d");
+    const octx = out.getContext("2d", { willReadFrequently: tilesOnCpu });
     if (!octx) return null;
     const img = octx.createImageData(tile.w, tile.h);
     const lut = palette.lut;

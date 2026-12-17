@@ -131,9 +131,8 @@ export function initTitle(): void {
 /**
  * Fetch a page a key opens ahead of the press (a <link rel="prefetch">, which
  * the browser keeps for the navigation), so the door doesn't hold its glass
- * while the page comes over the network: 330 to 370 ms on a first visit to
- * Photographs (2026-12-17). Not for About me, which is this page, nor when
- * the visitor has asked to save data.
+ * while the page comes over the network. Not for About me, which is this
+ * page, nor when the visitor has asked to save data.
  */
 const fetchedAhead = new Set<string>();
 function fetchAhead(el: HTMLElement): void {
