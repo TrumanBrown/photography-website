@@ -1,11 +1,13 @@
 // @ts-check
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import autoprefixer from 'autoprefixer';
 import tailwindcss from 'tailwindcss';
 import sitemap from '@astrojs/sitemap';
 import { siteConfig } from './site.config';
+import { addModulePreloads } from './scripts/modulepreload.mjs';
 
 const SESSIONS_DIR = 'src/content/sessions';
 
@@ -79,6 +81,17 @@ export default defineConfig({
         return lastmod ? { ...item, lastmod } : item;
       },
     }),
+    // Each page lists every script its scripts import, so they load at once
+    // rather than in rounds (scripts/modulepreload.mjs).
+    {
+      name: 'modulepreload',
+      hooks: {
+        'astro:build:done': ({ dir, logger }) => {
+          const pages = addModulePreloads(fileURLToPath(dir));
+          logger.info(`Module preloads added to ${pages} pages`);
+        },
+      },
+    },
   ],
   vite: {
     css: {
