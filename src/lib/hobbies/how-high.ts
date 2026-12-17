@@ -3,8 +3,10 @@
  * one month, and you guess how high the spot is.
  *
  * The animals arrive the widest-ranging first. Each card says where half of
- * its sightings are by height and adds a bar in its colour to the gauge
- * beside the mountain, so the bands overlap and narrow as you go. Each card
+ * its sightings are by height, and picking one draws that band across the
+ * mountain. Nothing on the gauge adds the cards up: their bars and the
+ * bracket where they overlap come only with the answer, since drawn while
+ * guessing they gave it away (Truman, 2026-12-17). Each card
  * after the first costs 500 points, priced on the card. You plant a flag on
  * the mountain's west flank (drag, tap, arrow keys), then lock it in.
  *
@@ -608,9 +610,12 @@ export function initHowHigh(root: HTMLElement): void {
       );
     }
     let busy = false;
+    // The bars and their overlap only come once the made-up mountain has
+    // gone: drawn while guessing they gave the answer away (Truman,
+    // 2026-12-17: "it makes it too easy").
+    if (!ans || ans.goneT < 1) return busy;
     const bands: number[][] = [];
     cards.forEach((sp, i) => {
-      if (!(i < shown || done)) return;
       const k = prefersReducedMotion()
         ? 1
         : clamp((t - (lanes[i] ?? -1e9)) / 260, 0, 1);
@@ -1349,7 +1354,6 @@ export function initHowHigh(root: HTMLElement): void {
       document.activeElement && li.contains(document.activeElement);
     const flip = () => {
       shown++;
-      lanes[i] = performance.now();
       picked = null;
       fillSlot(li, i);
       const nx = tray!.children[i + 1] as HTMLElement | undefined;
@@ -1840,7 +1844,10 @@ export function initHowHigh(root: HTMLElement): void {
       layout();
     }
     syncTag();
-    // The real land sweeps in on the whole gauge, west to east...
+    // The real land sweeps in on the whole gauge, west to east, and the six
+    // bars grow on the gauge one after another...
+    const t0 = performance.now();
+    lanes = cards.map((_, i) => t0 + i * 70);
     await tween(
       560,
       (k) => {
@@ -2158,27 +2165,21 @@ export function initHowHigh(root: HTMLElement): void {
           rect(f, 5, gy(k * 1000), 8, gy(k * 1000) + 1, k ? c.snow : c.amber);
         const p = (t % 2600) / 2600;
         if (n === 0) {
+          // A card's range, as the two dotted lines picking it draws.
           const bands = [
             [200, 4200],
             [900, 3400],
             [1500, 2600],
           ];
-          bands.forEach((b, i) => {
-            const k = clamp((p - i * 0.22) / 0.12, 0, 1);
-            if (k <= 0) return;
-            const ya = gy(b[1]);
-            const yb = gy(b[0]);
-            const mid = (ya + yb) / 2;
-            const half = (((yb - ya) / 2) * Math.ceil(k * 4)) / 4;
-            rect(
-              f,
-              11 + i * 4,
-              Math.round(mid - half),
-              14 + i * 4,
-              Math.round(mid + half),
-              laneCols[i],
-            );
-          });
+          const i = Math.min(2, Math.floor(p * 3));
+          if ((p * 3) % 1 > 0.12)
+            for (const h of bands[i]) {
+              const y = gy(h);
+              for (let x = 26; x < W; x += 3) {
+                px(f, x, y + 1, P.ink);
+                px(f, x, y, laneCols[i]);
+              }
+            }
         } else if (n === 1) {
           const hh =
             Math.round(

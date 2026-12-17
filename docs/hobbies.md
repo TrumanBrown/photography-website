@@ -1025,10 +1025,13 @@ is live.
 
 **How a round plays.** The animals arrive the widest-ranging first. Each card
 shows the animal's photo and name, and where half of its sightings are by
-height ("Half its sightings 400 to 4,600 ft"). Each card adds a bar in its
-colour to the height gauge on the left of the mountain, and a bracket beside
-the bars marks where all the shown bars overlap, so the bands narrow as you
-go. The first card is free; every card after it costs 500 points (5,000 down
+height ("Half its sightings 400 to 4,600 ft"), and hovering or tapping a
+card draws that band across the mountain as two dotted lines in its colour.
+Nothing on the gauge adds the cards up while you guess: each card's bar on
+the gauge, and the bracket marking where the bars overlap, come only with the
+answer, as the real land sweeps in. They used to grow on the gauge as each
+card turned, and Truman took them out on 2026-12-17: "it makes it too easy".
+The first card is free; every card after it costs 500 points (5,000 down
 to 2,500), priced on the card before you pay. You plant a flag on the
 mountain's west flank by dragging, tapping a height, the arrow keys (50 ft,
 500 ft with Shift or Page Up and Page Down) or the arrow buttons under the

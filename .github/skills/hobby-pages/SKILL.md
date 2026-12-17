@@ -122,6 +122,7 @@ On a phone, the result of a tap must land on screen. Tap the last item in every 
 - 2026-11-28, once all five were live: "we can't just have one a day, especially for the water ways, etc. those are so quick, we need like 10 a day if possible. make sure there is enough data to do a max of 10 a day for each hobby", "put anything in feet not meters, this is based in the USA", and "add fun little noises when revealing a guess or locking in a guess". Every daily puzzle gets Narrow nature's daily round plus ten more a day from its own pool, every number a visitor reads in US units (`src/lib/units.ts`), and the shared 8-bit cues in `src/lib/hobbies/puzzle-sound.ts` with a mute key.
 - 2026-11-29, How high after its data audit: keep the names with "Pass" in them (Stelvio Pass, Monarch Pass, the Colorado passes): "a pass says mountain, not how high".
 - 2026-11-30, on a finished Narrow nature round: "user has no way to exit the puzzle games once completed without going back in browser. not good, fix it for all". Every daily puzzle's result now ends with "← Things to try" (lesson 42).
+- 2026-12-17, How high's gauge, where each card added a bar in its colour and a bracket marked where they overlapped: "don't shjwo these side bars for each animal during how high, it makes it too easy". Asked how far to take it, he kept the bars on the answer screen, where they grow in with the real land, and kept the two dotted lines a picked card draws across the mountain. While guessing, the cards' own "Half its sightings" ranges are the only clue.
 
 ## Hard-won lessons
 
