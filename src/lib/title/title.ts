@@ -128,6 +128,32 @@ export function initTitle(): void {
   window.addEventListener("popstate", wake);
 }
 
+/**
+ * Fetch a page a key opens ahead of the press (a <link rel="prefetch">, which
+ * the browser keeps for the navigation), so the door doesn't hold its glass
+ * while the page comes over the network: 330 to 370 ms on a first visit to
+ * Photographs (2026-12-17). Not for About me, which is this page, nor when
+ * the visitor has asked to save data.
+ */
+const fetchedAhead = new Set<string>();
+function fetchAhead(el: HTMLElement): void {
+  if (!(el instanceof HTMLAnchorElement)) return;
+  const url = new URL(el.href, location.href);
+  if (url.origin !== location.origin || url.pathname === location.pathname)
+    return;
+  if (fetchedAhead.has(url.pathname)) return;
+  const saving = (
+    navigator as Navigator & { connection?: { saveData?: boolean } }
+  ).connection?.saveData;
+  if (saving) return;
+  fetchedAhead.add(url.pathname);
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.as = "document";
+  link.href = url.pathname;
+  document.head.append(link);
+}
+
 function boot(root: HTMLElement): void {
   const html = document.documentElement;
   const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
@@ -599,6 +625,12 @@ function boot(root: HTMLElement): void {
 
   /* ---------- The menu ---------- */
 
+  // A key pointed at, focused or pressed fetches its page at once, in case
+  // that comes before the screen has settled.
+  for (const el of mainKeys)
+    for (const type of ["pointerenter", "focus", "pointerdown"])
+      el.addEventListener(type, () => fetchAhead(el), { passive: true });
+
   let bobTimer = 0;
   const nav = createMenu({
     items,
@@ -855,7 +887,10 @@ function boot(root: HTMLElement): void {
             }),
         )
         .then(rehearseDoor)
-        .then(settled.resolve);
+        .then(() => {
+          settled.resolve();
+          for (const el of mainKeys) fetchAhead(el);
+        });
     });
   }
   if (on) void start();
