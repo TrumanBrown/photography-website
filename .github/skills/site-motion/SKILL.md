@@ -133,6 +133,7 @@ When he sends a reel or a video, get the video itself, transcribe the audio, sam
 
 ## Gotchas
 
+- Open since 2026-12-17: the page change from the title screen into /photographs/ goes over budget on a cold load of the live site, 54 to 59 ms in most runs and once 796 ms (`motion-check.mjs` with `--click '#title-screen [data-key="photographs"]'`). In the traced runs the archive's first full layout (58 ms) ran in the middle of the transition, right after a resource finished loading, likely the Libre Franklin font arriving cold. Warm runs stay at 15 to 30 ms.
 - `style-src 'unsafe-inline'` is what lets `open.ts` and `landingBootstrap` inject the `@view-transition` rule. Tightening `style-src` would break the page change.
 - A cross-document view transition needs both pages to opt in. The opt-in is removed on `pagehide` so Back doesn't fade, and Firefox gets only the rise.
 - `:hover` sticks after a tap, and several older CSS hover rules (card sheets, title underlines) aren't wrapped in `@media (hover: hover)`.

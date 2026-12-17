@@ -301,7 +301,22 @@ function analyse(events, o, startName) {
     marks.push(e);
   }
   marks.sort((a, b) => a.ts - b.ts);
-  const start = marks.find((m) => m.name === startName);
+  let start = marks.find((m) => m.name === startName);
+  if (!start && startName === "mc:nav") {
+    // A new renderer can start before the trace reaches it (seen with --cpu 4),
+    // losing the page's first mark: start at its main thread's first event.
+    const pids = new Set(marks.map((m) => m.pid));
+    let first = Infinity;
+    for (const e of events)
+      if (
+        pids.has(e.pid) &&
+        e.ph === "X" &&
+        thread.get(`${e.pid}:${e.tid}`) === "CrRendererMain" &&
+        e.ts < first
+      )
+        first = e.ts;
+    if (first < Infinity) start = { ts: first };
+  }
   if (!start) return { error: `no ${startName} mark in the trace` };
   const t0 = start.ts;
   const t1 = t0 + o.watch * 1000;
