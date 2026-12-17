@@ -60,7 +60,7 @@ Where the patterns came from: Cult UI (rolling number, direction-aware tabs, the
 
 1. Build and serve it: `npm run build`, then `npx astro preview --port 4418 --host 127.0.0.1`. The dev server resizes images on first request and its toolbar runs audits mid-animation, so its numbers mean nothing.
 2. Measure the load and every press the change touches, cold, at both sizes (the default): `node scripts/motion-check.mjs http://127.0.0.1:4418/ --click '[data-key="about"]'`. Add `--cpu 4` once, `--runs 3` when a result is near the line (runs vary by 10 to 20 ms), and `--hover` to tell a mouse's press from a tap. Canvas and worker motion isn't visible to `document.getAnimations()`: name the element with `--moving '.t-bird'`, or use `--all-moving` for a hobby scene. `--save trace.json` keeps the trace for DevTools' Performance panel.
-3. Budget: no gap over 34 ms (two frames at 60 Hz) while it moves, at desktop and phone sizes; none over 50 ms with `--cpu 4`. Measure the live site the same way before changing anything, so the reply can say before and after.
+3. Budget: no gap over 34 ms (two frames at 60 Hz) while it moves, at desktop and phone sizes; none over 50 ms with `--cpu 4`. The gap in which one page gives way to the next is reported as the page change, with a budget of 150 ms (250 ms with `--cpu 4`): the new page has to exist before it can show, so a page change holds still across it, as the hobby scenes and the title screen's doors do. Measure the live site the same way before changing anything, so the reply can say before and after. Measure on mains power: on battery Chromium browsers cap themselves at 30 frames a second (energy saver), and every gap reads 33 ms.
 4. Check it works in Firefox and Safari's engine. They can't be traced this way, so open it in Playwright's Firefox and WebKit (ship-and-ci gotchas) and check it shows, finishes and logs no errors.
 5. Things drawn only to warm the GPU (nearly transparent rehearsals) carry `data-rehearsal`, so the check doesn't count them as motion.
 
@@ -74,6 +74,10 @@ What has caused every gap so far, and the fix:
 | Showing a page (About me) lays it out and paints it while something moves over it                       | show it while the screen is still, hold its own entrance at the first frame, and play both together (`goAbout`)                                |
 | WebGL, three.js or other setup starts mid-motion, often from `requestIdleCallback`, which fires during compositor animations | start it when nothing runs or waits paused (`document.getAnimations()`), and compile shaders with `compileAsync` where the browser can          |
 | An invisible shadow or effect still drawn (an outer shadow outside a `clip-path`)                       | remove it                                                                                                                                         |
+| A big canvas redrawn on the GPU (100 ms and more a drawing) holds up a worker's frames on the same GPU thread | draw it on the CPU (`getContext("2d", { willReadFrequently: true })`), as hiking's trail and tide pooling's beach do                         |
+| WebGL compiled and linked while something moves (`getProgramParameter` right after `linkProgram` waits for it) | `KHR_parallel_shader_compile`: poll `COMPLETION_STATUS_KHR` and draw once it's ready (`tidepool-water.ts`)                                 |
+| Thousands of circles filled as one path                                                                  | fill each as its own circle (`landingBootstrap`)                                                                                                   |
+| A page's own loop, or a watcher on `<html>`'s classes, running under a scene that covers it               | keep still while `covered()`, and react only to the change you care about                                                                          |
 
 ## Rapid clicks and reduced motion
 
