@@ -78,6 +78,7 @@ Judge smoothness on `npm run build && npm run preview` or the live site, never t
 - 2026-10-14, second look: "the legs get left behind in the fly"; the crab "pauses slightly before pinching"; "the fish pauses for some reason after first turn"; "make the fish moving slightly before the cast, and the cast puts the lure too close"; "the hand looks a little to olow quality, and the zoom in is slightly too big".
 - 2026-10-15: scenes sometimes didn't show, lagged or froze. Fixed by the worker and the warming work below.
 - 2026-11-12, on the site review's idea to play each scene once per browser: "i dont think we should hide them from users ever, we spent a lot of time on them. maybe speed them up a bit, particularly when you first click it freezes a tiny bit sometimes, and maybe clicking again should make it go way faster but should still go through the animation".
+- 2026-12-17, after the stalls came out (lesson 11): "this is good, the hobby scenes are much better now. again, i shouldn't have had to tell you this, you should've made them this smooth on the original pass." A scene, or any change to a hobby page under one, is measured with `scripts/motion-check.mjs` before it ships (site-motion, "Measure it before it ships").
 
 ## Hard-won lessons
 
