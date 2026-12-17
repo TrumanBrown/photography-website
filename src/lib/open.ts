@@ -469,6 +469,8 @@ function prefetchPage(href: string, early = false): void {
     .then((html) => {
       const assets = [
         ...html.matchAll(/<script type="module" src="([^"]+)"/g),
+        // Everything those scripts import, listed by scripts/modulepreload.mjs.
+        ...html.matchAll(/<link rel="modulepreload" href="([^"]+)"/g),
         ...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g),
       ].map((match) => match[1]);
       for (const url of new Set(assets))
