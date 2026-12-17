@@ -424,13 +424,21 @@ async function play(m: PlayRequest, mine: number) {
 function resume(m: ResumeRequest, mine: number) {
   if (mine !== generation) return;
   stopCurrent();
+  // Nothing for other cards (the page's band of hobbies warms its own) until
+  // this scene is done: reading a plate between its frames held them for 56
+  // to 73 ms (2026-12-17).
+  hold(true);
+  const fail = () => {
+    hold(false);
+    post({ type: "failed" });
+  };
   const s = m.note.scene;
   const scene = SCENES[m.slug];
   let carried: { path: string; at: number; dots: unknown; prep: unknown };
   try {
     carried = JSON.parse(m.carried ?? "null");
   } catch {
-    return post({ type: "failed" });
+    return fail();
   }
   if (
     !s ||
@@ -439,7 +447,7 @@ function resume(m: ResumeRequest, mine: number) {
     carried.path !== m.note.path ||
     carried.at !== m.note.at
   )
-    return post({ type: "failed" });
+    return fail();
   const dots = unpack(carried.dots) as DotField;
   const prep = unpack(carried.prep);
   const colors = {
@@ -448,7 +456,7 @@ function resume(m: ResumeRequest, mine: number) {
     paper: m.paper,
   };
   const sink = sinkFor(colors);
-  if (!sink) return post({ type: "failed" });
+  if (!sink) return fail();
   // Until the page stops covering itself with the frame it opened on, the
   // scene goes no further than its hold: it never jumps on, out of sight.
   let uncovered = false;
@@ -470,7 +478,7 @@ function resume(m: ResumeRequest, mine: number) {
       zoom: () => pushZoom(Date.now() - m.note.at),
     });
   } catch {
-    return post({ type: "failed" });
+    return fail();
   }
   const end = stage.run.duration;
   let t = 0;
@@ -482,7 +490,7 @@ function resume(m: ResumeRequest, mine: number) {
     if (stopped) return;
     if (sink.lost) {
       stopped = true;
-      return post({ type: "failed" });
+      return fail();
     }
     // On from where the last page left it, by the clock, but not past the
     // hold until the page is uncovered.
@@ -497,7 +505,7 @@ function resume(m: ResumeRequest, mine: number) {
       sendLook(stage.draw(t));
     } catch {
       stopped = true;
-      return post({ type: "failed" });
+      return fail();
     }
     if (!shown) {
       shown = true;
@@ -506,6 +514,7 @@ function resume(m: ResumeRequest, mine: number) {
     if (t >= end) {
       stopped = true;
       blank();
+      hold(false);
       return post({ type: "done" });
     }
     id = frame(tick);
@@ -517,6 +526,7 @@ function resume(m: ResumeRequest, mine: number) {
       stopped = true;
       cancelFrame(id);
       blank();
+      hold(false);
     },
     hurry() {
       rate = Math.max(rate, HURRIED);

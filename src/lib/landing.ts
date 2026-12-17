@@ -322,12 +322,11 @@ export const landingBootstrap = `
             var xyr = op[2];
             pen.globalAlpha = op[1];
             pen.fillStyle = op[0];
-            pen.beginPath();
             for (var j = 0; j + 2 < xyr.length; j += 3) {
-              pen.moveTo(xyr[j] + xyr[j + 2], xyr[j + 1]);
+              pen.beginPath();
               pen.arc(xyr[j], xyr[j + 1], xyr[j + 2], 0, 2 * Math.PI);
+              pen.fill();
             }
-            pen.fill();
           }
           frame.className = 'landing-frame';
           frame.setAttribute('aria-hidden', 'true');

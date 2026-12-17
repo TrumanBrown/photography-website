@@ -37,7 +37,9 @@
  *
  * Budget: while something moves, no gap over 34 ms between frames on screen
  * (two frames at 60 Hz), at desktop and phone sizes; with --cpu 4, none over
- * 50 ms. It exits 1 when a run is over budget.
+ * 50 ms. The one gap in which a page gives way to the next is reported as the
+ * page change, with its own budget: 150 ms, 250 ms with --cpu 4. It exits 1
+ * when a run is over budget.
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import {
@@ -185,8 +187,9 @@ function browserExe(o) {
    CSS or Web Animations start and stop moving something a visitor can see.
    Hidden elements, and anything marked data-rehearsal (drawn nearly
    transparent only to warm the GPU), don't count. */
-const probe = (watch) => `(() => {
+const probe = (watch, all) => `(() => {
   const watched = ${JSON.stringify(watch)};
+  const all = ${all ? "true" : "false"};
   let moving = false;
   const set = (m, what) => {
     if (m === moving) return;
@@ -226,6 +229,7 @@ const probe = (watch) => `(() => {
   };
 
   const tick = () => {
+    if (all) return;
     try {
       const a = document.getAnimations().find(live);
       const w = a || watched === "" ? null : [...document.querySelectorAll(watched)].find((el) => shows(el, true));
@@ -235,6 +239,7 @@ const probe = (watch) => `(() => {
   };
   requestAnimationFrame(tick);
   addEventListener("pagehide", () => set(false, ""));
+  addEventListener("pointerdown", () => performance.mark("mc:press"), { capture: true, once: true });
 })();`;
 
 const CATEGORIES = [
@@ -302,6 +307,12 @@ function analyse(events, o, startName) {
   }
   marks.sort((a, b) => a.ts - b.ts);
   let start = marks.find((m) => m.name === startName);
+  // A press is watched from the moment the pointer went down, not from when
+  // the script asked for it (the mouse first travels to the target).
+  if (start && startName === "mc:act") {
+    const press = marks.find((m) => m.name === "mc:press" && m.ts >= start.ts);
+    if (press) start = press;
+  }
   if (!start && startName === "mc:nav") {
     // A new renderer can start before the trace reaches it (seen with --cpu 4),
     // losing the page's first mark: start at its main thread's first event.
@@ -360,15 +371,50 @@ function analyse(events, o, startName) {
     .map((e) => e.ts + e.dur)
     .sort((a, b) => a - b);
   const budget = o.cpu > 1 ? 50 : 34;
+  // The gap in which one document gives way to the next can't be closed: the
+  // new page has to exist before it can show. It gets its own budget, and a
+  // page change should hold still across it (the hobby scenes do).
+  const changeBudget = o.cpu > 1 ? 250 : 150;
+  // From the old page's last frame to the first frame after the new page's
+  // first commit: frames in between still show the old page.
+  const commits = events
+    .filter(
+      (e) =>
+        e.ph === "X" &&
+        e.name === "Commit" &&
+        thread.get(`${e.pid}:${e.tid}`) === "CrRendererMain",
+    )
+    .map((e) => e.ts + e.dur)
+    .sort((a, b) => a - b);
+  const changeSpans = marks
+    .filter((m) => m.name === "mc:nav")
+    .map((m) => {
+      const commit = commits.find((t) => t > m.ts) ?? m.ts;
+      const before = shown.filter((t) => t <= m.ts).at(-1) ?? m.ts;
+      const after = shown.find((t) => t > commit) ?? commit;
+      return [before, after];
+    });
   let worst = 0;
+  let worstChange = 0;
   const lines = [];
   for (const [a, b, what] of spans) {
     const pts = [a, ...shown.filter((t) => t > a && t <= b)];
     let w = 0;
     let wAt = a;
     const over = [];
+    const changes = [];
     for (let i = 1; i < pts.length; i++) {
       const g = pts[i] - pts[i - 1];
+      const change = changeSpans.find(
+        ([x, y]) => pts[i - 1] >= x && pts[i] <= y,
+      );
+      if (change) {
+        if (pts[i] === change[1]) {
+          worstChange = Math.max(worstChange, change[1] - change[0]);
+          changes.push(`${at(change[0])} s +${ms(change[1] - change[0])}`);
+        }
+        continue;
+      }
       if (g > w) {
         w = g;
         wAt = pts[i - 1];
@@ -378,6 +424,7 @@ function analyse(events, o, startName) {
     worst = Math.max(worst, w);
     lines.push(
       `  moving ${at(a)}-${at(b)} s${what ? ` (${what})` : ""}: ${pts.length - 1} frames, longest gap ${ms(w)} ms at ${at(wAt)} s` +
+        (changes.length ? `; page change ${changes.join(", ")}` : "") +
         (over.length
           ? `; over ${budget} ms: ${over.slice(0, 6).join(", ")}`
           : ""),
@@ -424,6 +471,8 @@ function analyse(events, o, startName) {
   return {
     worst: ms(worst),
     budget,
+    change: ms(worstChange),
+    changeBudget,
     moved: spans.length > 0,
     lines,
     longs: longs.sort(),
@@ -440,7 +489,7 @@ async function measure(o, size, chromium, exe) {
   });
   try {
     const ctx = await browser.newContext(SIZES[size]);
-    await ctx.addInitScript({ content: probe(o.moving) });
+    await ctx.addInitScript({ content: probe(o.moving, o.allMoving) });
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -524,10 +573,14 @@ async function main() {
           "  no frames in the trace (is the browser drawing with a GPU?)",
         );
       for (const l of r.lines) console.log(l);
-      const ok = !r.moved || r.worst <= r.budget;
+      const ok =
+        !r.moved || (r.worst <= r.budget && r.change <= r.changeBudget);
       if (!ok) failed = true;
       console.log(
-        `  ${ok ? "within budget" : "OVER BUDGET"}: longest gap while moving ${r.worst} ms (budget ${r.budget} ms)`,
+        `  ${ok ? "within budget" : "OVER BUDGET"}: longest gap while moving ${r.worst} ms (budget ${r.budget} ms)` +
+          (r.change
+            ? `, page change ${r.change} ms (budget ${r.changeBudget} ms)`
+            : ""),
       );
       for (const l of r.longs.slice(0, 8)) console.log(l);
       if (r.compile)

@@ -144,11 +144,22 @@ export interface Water {
     rings: Ring[],
   ): void;
   resize(w: number, h: number): void;
+  /** Runs `fn` once the water can draw (at once if it already can). */
+  onReady(fn: () => void): void;
   readonly ok: boolean;
 }
 
-/** WebGL water on `canvas`, or null where WebGL isn't there. */
-export function createWater(canvas: HTMLCanvasElement): Water | null {
+/**
+ * WebGL water on `canvas`, or null where WebGL isn't there. Where the
+ * browser can (KHR_parallel_shader_compile), the shaders compile and link in
+ * the background and nothing is drawn until they're ready: a blocking link
+ * held the GPU for 85 ms in the middle of the opening scene (2026-12-17).
+ * If the link then fails, `onFail` runs and the water draws nothing more.
+ */
+export function createWater(
+  canvas: HTMLCanvasElement,
+  onFail?: () => void,
+): Water | null {
   // The buffer is kept so a reveal can copy the scene outside a frame.
   const gl = canvas.getContext("webgl", {
     alpha: false,
@@ -157,11 +168,14 @@ export function createWater(canvas: HTMLCanvasElement): Water | null {
     premultipliedAlpha: false,
   });
   if (!gl) return null;
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
   const shader = (type: number, src: string) => {
     const s = gl.createShader(type)!;
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+    // Checking now would wait for the compile; with the extension the link
+    // status below reports a failure instead.
+    if (!parallel && !gl.getShaderParameter(s, gl.COMPILE_STATUS))
       throw new Error(gl.getShaderInfoLog(s) ?? "shader");
     return s;
   };
@@ -171,11 +185,10 @@ export function createWater(canvas: HTMLCanvasElement): Water | null {
     gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
     gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    if (!parallel && !gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
   } catch {
     return null;
   }
-  gl.useProgram(prog);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(
@@ -183,9 +196,6 @@ export function createWater(canvas: HTMLCanvasElement): Water | null {
     new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
     gl.STATIC_DRAW,
   );
-  const loc = gl.getAttribLocation(prog, "p");
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const tex = (unit: number) => {
     const t = gl.createTexture()!;
     gl.activeTexture(gl.TEXTURE0 + unit);
@@ -198,23 +208,74 @@ export function createWater(canvas: HTMLCanvasElement): Water | null {
   };
   const sceneTex = tex(0);
   const depthTex = tex(1);
-  const u = (n: string) => gl.getUniformLocation(prog, n);
-  const U = {
-    scene: u("uScene"),
-    depth: u("uDepth"),
-    view: u("uView"),
-    field: u("uField"),
-    px: u("uPx"),
-    t: u("uT"),
-    scale: u("uScale"),
-    dark: u("uDark"),
-    ring: u("uRing"),
+  type Uniforms = Record<
+    | "scene"
+    | "depth"
+    | "view"
+    | "field"
+    | "px"
+    | "t"
+    | "scale"
+    | "dark"
+    | "ring",
+    WebGLUniformLocation | null
+  >;
+  let U: Uniforms | null = null;
+  let failed = false;
+  /** The program, once linked; its attribute and uniforms are set up then. */
+  const linked = (): Uniforms | null => {
+    if (U || failed) return U;
+    if (
+      parallel &&
+      !gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)
+    )
+      return null;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      failed = true;
+      onFail?.();
+      return null;
+    }
+    gl.useProgram(prog);
+    const loc = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const u = (n: string) => gl.getUniformLocation(prog, n);
+    U = {
+      scene: u("uScene"),
+      depth: u("uDepth"),
+      view: u("uView"),
+      field: u("uField"),
+      px: u("uPx"),
+      t: u("uT"),
+      scale: u("uScale"),
+      dark: u("uDark"),
+      ring: u("uRing"),
+    };
+    gl.uniform1i(U.scene, 0);
+    gl.uniform1i(U.depth, 1);
+    return U;
   };
-  gl.uniform1i(U.scene, 0);
-  gl.uniform1i(U.depth, 1);
+  if (!parallel) linked();
+  // Ask after the link each frame (that doesn't wait), and tell whoever
+  // needs to draw once it's ready.
+  const waiting: (() => void)[] = [];
+  const watch = (): void => {
+    if (linked() || failed) {
+      if (!failed) for (const fn of waiting.splice(0)) fn();
+      return;
+    }
+    requestAnimationFrame(watch);
+  };
+  if (parallel) requestAnimationFrame(watch);
   const rings = new Float32Array(16);
   return {
-    ok: true,
+    get ok() {
+      return !failed;
+    },
+    onReady(fn) {
+      if (U) fn();
+      else if (!failed) waiting.push(fn);
+    },
     setDepth(img) {
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, depthTex);
@@ -240,18 +301,20 @@ export function createWater(canvas: HTMLCanvasElement): Water | null {
       gl.viewport(0, 0, w, h);
     },
     draw(view, fw, fh, t, dark, rs) {
+      const L = linked();
+      if (!L) return;
       const now = performance.now();
       rings.fill(0);
       rs.slice(-4).forEach((r, i) => {
         rings.set([r.x, r.y, (now - r.at) / 1000, r.strength], i * 4);
       });
-      gl.uniform4f(U.view, view.x, view.y, view.w, view.h);
-      gl.uniform2f(U.field, fw, fh);
-      gl.uniform2f(U.px, 1 / canvas.width, 1 / canvas.height);
-      gl.uniform1f(U.t, t);
-      gl.uniform1f(U.scale, canvas.width / view.w);
-      gl.uniform1f(U.dark, dark ? 1 : 0);
-      gl.uniform4fv(U.ring, rings);
+      gl.uniform4f(L.view, view.x, view.y, view.w, view.h);
+      gl.uniform2f(L.field, fw, fh);
+      gl.uniform2f(L.px, 1 / canvas.width, 1 / canvas.height);
+      gl.uniform1f(L.t, t);
+      gl.uniform1f(L.scale, canvas.width / view.w);
+      gl.uniform1f(L.dark, dark ? 1 : 0);
+      gl.uniform4fv(L.ring, rings);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
   };
@@ -261,7 +324,9 @@ export function createWater(canvas: HTMLCanvasElement): Water | null {
  * The same water without WebGL: the scene with a cool tint where it's deep.
  * `tint` is the depth map drawn once into a canvas the size of the field.
  */
-export function waterTint(depth: HTMLImageElement): HTMLCanvasElement {
+export function waterTint(
+  depth: CanvasImageSource & { naturalWidth: number; naturalHeight: number },
+): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = depth.naturalWidth;
   c.height = depth.naturalHeight;

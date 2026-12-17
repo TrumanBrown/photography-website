@@ -22,7 +22,7 @@
  * rocks, splashes, focus ring and the wave that brings a new beach draw on
  * the top canvas. Mounted by TidePool.astro through [data-tp-*] hooks.
  */
-import { whenUncovered } from "../covered";
+import { covered, whenUncovered } from "../covered";
 import {
   SPECIES,
   type TidepoolSpecies,
@@ -160,24 +160,35 @@ const SHY = 0.77;
 
 // -------------------------------------------------------------- loading
 
-const imgs = new Map<string, Promise<HTMLImageElement>>();
-function loadImg(url: string): Promise<HTMLImageElement> {
+/**
+ * A decoded picture: an ImageBitmap that also answers naturalWidth and
+ * naturalHeight, as the <img> it replaced did.
+ */
+type Pic = ImageBitmap & {
+  readonly naturalWidth: number;
+  readonly naturalHeight: number;
+};
+const imgs = new Map<string, Promise<Pic>>();
+function loadImg(url: string): Promise<Pic> {
   let p = imgs.get(url);
   if (!p) {
-    p = new Promise((res, rej) => {
-      const im = new Image();
-      im.decoding = "async";
-      // Decoded before it's drawn: a canvas drawImage of an image not yet
-      // decoded decodes it on the main thread, which held the page for
-      // 76 ms in the middle of the crab's opening scene (Brave, 2026-12-16).
-      im.onload = () =>
-        im.decode().then(
-          () => res(im),
-          () => res(im),
-        );
-      im.onerror = () => rej(new Error(url));
-      im.src = url;
-    });
+    // Decoded from the file on a worker (createImageBitmap of a Blob). An
+    // <img> drawn into a canvas, even after decode(), was decoded again, on
+    // the main thread or for the GPU, while the crab's opening scene played
+    // over this page: frames of 60 to 160 ms (2026-12-16 and 17).
+    p = fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(url);
+        return res.blob();
+      })
+      .then((blob) => createImageBitmap(blob))
+      .then(
+        (bmp) =>
+          Object.assign(bmp, {
+            naturalWidth: bmp.width,
+            naturalHeight: bmp.height,
+          }) as Pic,
+      );
     imgs.set(url, p);
   }
   return p;
@@ -185,12 +196,12 @@ function loadImg(url: string): Promise<HTMLImageElement> {
 
 interface BeachArt {
   data: BeachData;
-  base: HTMLImageElement;
-  depth: HTMLImageElement;
+  base: Pic;
+  depth: Pic;
   labels: Uint8Array;
   labW: number;
   labH: number;
-  rocks: { top: HTMLImageElement; under: HTMLImageElement }[];
+  rocks: { top: Pic; under: Pic }[];
   tint: HTMLCanvasElement | null;
 }
 const beachArt = new Map<BeachId, Promise<BeachArt>>();
@@ -211,23 +222,21 @@ function loadBeach(id: BeachId): Promise<BeachArt> {
         ),
       ] as Promise<unknown>[]);
       const c = document.createElement("canvas");
-      c.width = (lab as HTMLImageElement).naturalWidth;
-      c.height = (lab as HTMLImageElement).naturalHeight;
+      c.width = (lab as Pic).naturalWidth;
+      c.height = (lab as Pic).naturalHeight;
       const x = c.getContext("2d", { willReadFrequently: true })!;
-      x.drawImage(lab as HTMLImageElement, 0, 0);
+      x.drawImage(lab as Pic, 0, 0);
       const px = x.getImageData(0, 0, c.width, c.height).data;
       const labels = new Uint8Array(c.width * c.height);
       for (let i = 0; i < labels.length; i++) labels[i] = px[i * 4];
       return {
         data,
-        base: base as HTMLImageElement,
-        depth: depth as HTMLImageElement,
+        base: base as Pic,
+        depth: depth as Pic,
         labels,
         labW: c.width,
         labH: c.height,
-        rocks: (rocks as [HTMLImageElement, HTMLImageElement][]).map(
-          ([top, under]) => ({ top, under }),
-        ),
+        rocks: (rocks as [Pic, Pic][]).map(([top, under]) => ({ top, under })),
         tint: null,
       };
     })();
@@ -238,8 +247,8 @@ function loadBeach(id: BeachId): Promise<BeachArt> {
 }
 
 interface AnimalArt {
-  img: HTMLImageElement;
-  hmap: HTMLImageElement;
+  img: Pic;
+  hmap: Pic;
 }
 const animalArt = new Map<string, Promise<AnimalArt>>();
 function loadAnimal(id: string): Promise<AnimalArt> {
@@ -262,7 +271,7 @@ const WEED_FILES = [
   "sea-lettuce-1",
   "sea-lettuce-2",
 ];
-let weedArt: Promise<Record<string, HTMLImageElement>> | null = null;
+let weedArt: Promise<Record<string, Pic>> | null = null;
 function loadWeeds() {
   weedArt ??= Promise.all(
     WEED_FILES.map((n) => loadImg(`${ART_BASE}/weeds/${n}.webp`)),
@@ -331,8 +340,8 @@ type RockMode = "rest" | "over" | "up" | "back" | "heave";
 interface RockState {
   d: Rock;
   i: number;
-  top: HTMLImageElement;
-  under: HTMLImageElement;
+  top: Pic;
+  under: Pic;
   dark: { top: HTMLCanvasElement; under: HTMLCanvasElement };
   shadow: HTMLCanvasElement;
   e: number;
@@ -380,7 +389,7 @@ interface Drop {
   sand: boolean;
 }
 
-function darkCopy(img: HTMLImageElement): HTMLCanvasElement {
+function darkCopy(img: Pic): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = img.naturalWidth;
   c.height = img.naturalHeight;
@@ -413,7 +422,7 @@ function softShadow(
 export function initTidepool(root: HTMLElement): void {
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s);
   const frame = $<HTMLElement>("[data-tp-frame]");
-  const waterCanvas = $<HTMLCanvasElement>("[data-tp-water]");
+  let waterCanvas = $<HTMLCanvasElement>("[data-tp-water]");
   const canvas = $<HTMLCanvasElement>("[data-tp-canvas]");
   const card = $<HTMLElement>("[data-tp-card]");
   const revealCanvas = $<HTMLCanvasElement>("[data-tp-reveal]");
@@ -463,16 +472,29 @@ export function initTidepool(root: HTMLElement): void {
   );
   const isDark = () => document.documentElement.classList.contains("dark");
 
-  // The bottom layer: water over the beach in WebGL, or a tint in 2D.
+  // The bottom layer: water over the beach in WebGL, or a tint in 2D. The
+  // WebGL water may link in the background; once it can draw, the scene is
+  // drawn again, and if it can't link, the 2D water takes over on a fresh
+  // canvas (one canvas can't hold both kinds of context).
   let water: Water | null = null;
+  let flat: CanvasRenderingContext2D | null = null;
+  const toFlat = (): void => {
+    water = null;
+    const fresh = waterCanvas!.cloneNode(false) as HTMLCanvasElement;
+    waterCanvas!.replaceWith(fresh);
+    waterCanvas = fresh;
+    flat = fresh.getContext("2d");
+    underDirty = true;
+    kick();
+  };
   try {
-    water = createWater(waterCanvas);
+    water = createWater(waterCanvas, toFlat);
   } catch {
     water = null;
   }
-  const flat = water ? null : waterCanvas.getContext("2d");
+  if (!water) flat = waterCanvas.getContext("2d");
   const under = document.createElement("canvas");
-  const uctx = under.getContext("2d")!;
+  const uctx = under.getContext("2d", { willReadFrequently: true })!;
 
   // ------------------------------------------------------------ journal
   const discovered: Set<string> = (() => {
@@ -533,7 +555,7 @@ export function initTidepool(root: HTMLElement): void {
   let animals: Animal[] = [];
   let rocks: RockState[] = [];
   let clumps: WeedClump[] = [];
-  let weeds: Record<string, HTMLImageElement> | null = null;
+  let weeds: Record<string, Pic> | null = null;
   const drops: Drop[] = [];
   const rings: Ring[] = [];
   let focus:
@@ -2267,16 +2289,22 @@ export function initTidepool(root: HTMLElement): void {
   new IntersectionObserver(
     (en) => {
       for (const x of en) onscreen = x.isIntersecting;
-      if (onscreen && !document.hidden) start();
+      if (onscreen && !document.hidden && !covered()) start();
       else stop();
     },
     { threshold: 0.05 },
   ).observe(frame);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
-    else if (onscreen) start();
+    else if (onscreen && !covered()) start();
   });
+  // The beach is drawn again for the other theme. <html>'s classes change for
+  // other reasons too (a hobby card's scene coming off the page), and a
+  // rebuild then cost 60 ms as the scene ended (2026-12-17).
+  let wasDark = isDark();
   new MutationObserver(() => {
+    if (isDark() === wasDark) return;
+    wasDark = isDark();
     underDirty = true;
     kick();
   }).observe(document.documentElement, {
@@ -2299,7 +2327,17 @@ export function initTidepool(root: HTMLElement): void {
     say("The beach didn't load. Try reloading the page."),
   );
   t0 = performance.now();
-  start();
+  // Registered here, once everything it touches exists: without the parallel
+  // compile extension (Firefox) the water is ready at once and this runs now.
+  water?.onReady(() => {
+    underDirty = true;
+    kick();
+  });
+  // Under a hobby card's opening scene the page keeps to one still frame
+  // (src/lib/covered.ts): the water moving under it cost the scene 13 to 36
+  // ms a frame. whenUncovered above starts it once the scene is gone.
+  if (covered()) kick();
+  else start();
 
   // For the screenshot and tap checks.
   (window as unknown as { __tp?: unknown }).__tp = {

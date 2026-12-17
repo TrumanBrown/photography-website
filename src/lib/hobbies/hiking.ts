@@ -135,7 +135,10 @@ export function initHikeBuilder(root: HTMLElement): void {
   );
   const exportStatus = required<HTMLElement>(root, "[data-hike-export-status]");
 
-  const context = canvas.getContext("2d");
+  // Drawn on the CPU. On the GPU each full drawing of the trail took 100 to
+  // 170 ms there, and the hobby card's opening scene, drawn by a worker on
+  // the same GPU thread, stalled behind it (2026-12-17).
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) return;
   const ctx: CanvasRenderingContext2D = context;
 

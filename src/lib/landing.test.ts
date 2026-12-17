@@ -760,15 +760,11 @@ describe("landingBootstrap", () => {
       { style: "#fbfaf8", rect: [0, 0, 2400, 1400] },
     ]);
     expect(result.painted.scale).toEqual([2, 2]);
+    // Each dot its own circle: as one path of thousands of circles the CPU
+    // took 92 ms to fill it, on the page's way in (2026-12-17).
     expect(result.painted.fills).toEqual([
-      {
-        style: "#16150f",
-        alpha: 1,
-        dots: [
-          [10, 20, 3],
-          [40, 50, 4.5],
-        ],
-      },
+      { style: "#16150f", alpha: 1, dots: [[10, 20, 3]] },
+      { style: "#16150f", alpha: 1, dots: [[40, 50, 4.5]] },
       { style: "#b3301c", alpha: 0.5, dots: [[100, 120, 2]] },
     ]);
     // Over the worker's canvas, which comes up underneath it.
