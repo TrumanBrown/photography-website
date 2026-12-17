@@ -78,6 +78,8 @@ What has caused every gap so far, and the fix:
 | WebGL compiled and linked while something moves (`getProgramParameter` right after `linkProgram` waits for it)               | `KHR_parallel_shader_compile`: poll `COMPLETION_STATUS_KHR` and draw once it's ready (`tidepool-water.ts`)                                     |
 | Thousands of circles filled as one path                                                                                      | fill each as its own circle (`landingBootstrap`)                                                                                               |
 | A page's own loop, or a watcher on `<html>`'s classes, running under a scene that covers it                                  | keep still while `covered()`, and react only to the change you care about                                                                      |
+| A canvas on the GPU drawn into one kept on the CPU (or the other way) moves its pixels across every frame                    | keep them on the same side: Narrow nature's map tiles follow the map canvas (`day-list-map.ts`)                                                |
+| Something waits for a page's scripts, which arrive in rounds as each import is found                                         | every page lists its scripts as modulepreloads (`scripts/modulepreload.mjs`), and a hover fetches them ahead (`prefetchPage` in `open.ts`)     |
 
 ## Rapid clicks and reduced motion
 
