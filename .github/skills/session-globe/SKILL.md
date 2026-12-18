@@ -76,6 +76,7 @@ Measure smoothness on `npm run build && npm run preview` or on the live site, ne
 - `landingBootstrap` is one of four inline scripts with a SHA-256 hash in the CSP. Any edit, even whitespace, needs `npm run check:csp` and the new hash in `staticwebapp.config.json` (ship-and-ci).
 - The landing note must match the path, trailing slash included, and be under 10 seconds old, or it's ignored.
 - A two or three frame hitch remains on slow CPUs as the globe lifts out of the rail.
+- Measured live on 2026-12-17 with `scripts/motion-check.mjs --click '#orb-spin' --all-moving --watch 5000` (desktop; the rail is a drawer on phones): the spin and flight run at 31 to 37 ms at worst, the slowest frame as the banner opens, whose `clip-path` is set every frame and redrawn. `drawGlobe` itself is cheap: a full-screen benchmark of the flight's zoom took the GPU 2.2 ms a frame (median), and drawing straight segments or one stroke per kind of line didn't change it. The first frame on a brand-new full-screen canvas cost 60 to 130 ms in that benchmark; the real flight hasn't shown it (its canvas is made at take-off), but check for it if the flight changes.
 - `isMapped` is used only in tests, so nothing warns at build time about an unmapped location.
 - Don't count places from the local `src/content/sessions/`; it's stale. Production had 65 sessions on 2026-10-15.
 
