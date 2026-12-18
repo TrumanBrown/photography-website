@@ -6,13 +6,15 @@
 
 A lightweight, self-hosted analytics pipeline that records pageviews, time-on-page and what visitors do on the front door's Weekdays side (the resume), then shows them in the **Analytics tab** of `/admin`. It's there so Truman can see whether the portfolio is doing anything for his resume: who opens it, for how long, and where they go next. No Google Analytics, no third parties, no cookies.
 
-Since 2026-12-04 the resume and the Weekdays side are off the site. The beacon no longer times a Weekdays side, the resume alert emails are off and `/api/resume` is gone, so the Job hunt sub-tab shows the visits from before then, plus any visit that still arrives on an old `?via=resume` link. Clicks on the title screen and About me are still counted. The sections below describe the job-hunt parts as they were built, marked where they've gone.
+Since 2026-12-04 the resume and the Weekdays side are off the site. The beacon no longer times a Weekdays side, the resume alert emails are off and `/api/resume` is gone. Clicks on the title screen and About me are still counted. The sections below describe the job-hunt parts as they were built, marked where they've gone.
+
+On 2026-12-18 Truman sent the site around work and wanted to see where each visitor came from. The visit list had only shown visits that opened Weekdays or came in on a `?via=` link, so a plain link added to the totals and nothing else. It now lists every visit, and the sub-tab is called Visitors.
 
 The tab has four sub-tabs that share one range picker (last 7, 30 or 90 days).
 
-**Job hunt**
-- **Weekdays and resume visits**: one row per visit that opened the Weekdays side of the front door (the resume) or came in on a tagged link such as the resume PDF's `?via=resume`. Each row shows when, where it came from (a hiring system by name, like Greenhouse), the network owner and its kind, the network's city, the device, how long Weekdays was on screen, how far down they got, what they clicked and copied, and where they went next. A row opens to show every step with its time from arrival and the three sections read longest. Totals above it count Weekdays visits, resume visits, the median time on Weekdays, Resume (PDF) clicks, visits that copied something and likely email link scanners, and list the network owners seen most.
-- **Companies coming back**: company networks (`org` and `mixed` owners) that visited in the range, with visits, distinct days, resume visits, total time on Weekdays, their usual place and when they were last seen. Two or more days is marked "came back".
+**Visitors**
+- **Visits**: one row per visit, newest first. Each row shows when, where it came from (the referring site, a hiring system by name like Greenhouse, a `?via=` tag, or Direct), the network owner and its kind, the network's city, the device, the time on the site, the page it landed on, what they clicked and where they went next. A row opens to show every page with the time spent on it, and every click, photo looked at, Narrow nature round, toy tried, theme switch and script error, each with its time from arrival. Visits from before 2026-12-04 also show Weekdays reading and copying, and the three sections read longest. Totals above it count visits, the median time on the site, visits that clicked something and likely email link scanners, plus the old Weekdays, resume, PDF and copy counts while the range still holds visits from before 2026-12-04. Under them is a list of the network owners seen most.
+- **Companies coming back**: company networks (`org` and `mixed` owners) that visited in the range, leaving out likely link scanners, with visits, distinct days, resume visits, total time on Weekdays, their usual place and when they were last seen. Two or more days is marked "came back".
 - **What gets read**: how long each Weekdays section, job and project spent across the middle of the screen, summed over visits, with the median.
 - **Link shares**: each time Slack, Teams, LinkedIn, iMessage, WhatsApp, Discord, X or Facebook fetched a page's preview image or the PDF, with the app and the page.
 - **Resume PDF opens**: every open of `/Truman-Brown-Resume.pdf`, from the site's buttons or any link elsewhere, with source, network owner, place and device. Likely email scanners are greyed.
@@ -34,7 +36,7 @@ The tab has four sub-tabs that share one range picker (last 7, 30 or 90 days).
 - **Narrow nature**: visits, players, rounds finished from today's list and More lists, More lists dealt, and the average score.
 - **Things to try**: per hobby page, visits, how many pressed something in its toy, and median time on the page.
 
-Truman's own visits are left out: signing in to `/admin` sets a `tb_owner` flag in that browser's localStorage, and the beacon sends nothing while it's `"1"`. The Job hunt sub-tab says whether the current browser is counted and has a button to switch it. Sign in to `/admin` once on each device you browse the site from.
+Truman's own visits are left out: signing in to `/admin` sets a `tb_owner` flag in that browser's localStorage, and the beacon sends nothing while it's `"1"`. The Visitors sub-tab says whether the current browser is counted and has a button to switch it. Sign in to `/admin` once on each device you browse the site from.
 
 ## Why it's built this way
 
@@ -44,7 +46,7 @@ The front door's first numbers couldn't say. From November 5 to 9, 2026, `/` had
 
 What it leaves out, agreed with Truman:
 
-- No separate PDF or link per company, and no names or email addresses.
+- No separate PDF or link per company, and no names or email addresses. Asked again on 2026-12-18 whether the site could name coworkers he'd sent it to, Truman ruled out one link per person: "im not sending out custom links so dont build around that". The site can't learn a name any other way, and `/privacy/` tells visitors they're counted without the site knowing who they are.
 - No cookies, no following anyone across days or devices, no session replay, mouse tracking or heatmaps.
 - Nothing that slows the front door or needs a cookie banner, and no visitor's IP sent to a third party.
 - No company shown with more certainty than the data has. A Comcast address is home internet, not a lead, which is why every network owner gets a kind.
@@ -87,10 +89,10 @@ navigator.sendBeacon → POST /api/track { type:'dur', sid, pvid, dur }
   GET /api/sessionmgr?type=analytics&days=30  (admin-only)
   - reads the selected date partitions plus the preceding comparison period
   - pairs duration rows to pageviews by pageview id
-  - groups each visit's pageviews and events into a Weekdays row
+  - groups each visit's pageviews, durations and events into a visit row
   - returns totals, daily trends, visit quality, page engagement, acquisition,
-    measurement coverage, previous-period summaries, the Weekdays visits and
-    the Job hunt, Site health and Photos and hobbies sections
+    measurement coverage, previous-period summaries, the visit list and
+    the Visitors, Site health and Photos and hobbies sections
     (api/sessionmgr/insights.js)
 
 Someone pastes a link into Slack / Teams / LinkedIn
@@ -135,7 +137,7 @@ The lists are name patterns; add to them when an owner lands in the wrong kind. 
 
 ### Link scanners
 
-Email security tools (Microsoft Safe Links, Proofpoint, Mimecast) open every link in a message in a real browser, so a resume sent by email can produce a `?via=resume` visit nobody made. `isLikelyScanner` in [api/sessionmgr/analytics.js](../api/sessionmgr/analytics.js) marks a visit as one when its owner is a `scanner`, or when it's `cloud` or `mixed` with no click, no copy, one page and under five seconds on Weekdays. Those rows are greyed and left out of the totals. The rule runs when the panel loads, so changing it reclassifies old visits too.
+Email security tools (Microsoft Safe Links, Proofpoint, Mimecast) open every link in a message in a real browser, so a link sent by email can produce a visit nobody made. `isLikelyScanner` in [api/sessionmgr/analytics.js](../api/sessionmgr/analytics.js) marks a visit as one when its owner is a `scanner`, or when it's `cloud` or `mixed` with no click, no copy, one page and under five seconds on the site (on Weekdays, for visits from before 2026-12-04). A visit with no time recorded counts as under five seconds once it's 30 minutes old, since a page's time only arrives when the visitor leaves. Those rows are greyed and left out of the totals. The rule runs when the panel loads, so changing it reclassifies old visits too.
 
 ### Tagged links
 
@@ -155,7 +157,7 @@ Apps cache previews (LinkedIn for about a week), so repeat shares of a page may 
 
 ### Resume PDF opens
 
-Removed on 2026-12-04. `/Truman-Brown-Resume.pdf`, `/resume` and `/cv` now redirect to `/` (`staticwebapp.config.json`), and `api/resume`, which served the PDF and wrote a `pdf` row per open, is gone. The Job hunt sub-tab still lists the opens recorded before then.
+Removed on 2026-12-04. `/Truman-Brown-Resume.pdf`, `/resume` and `/cv` now redirect to `/` (`staticwebapp.config.json`), and `api/resume`, which served the PDF and wrote a `pdf` row per open, is gone. The Visitors sub-tab still lists the opens recorded before then.
 
 ### Hiring systems
 
@@ -215,7 +217,7 @@ Visitors get the plain-language version of this on the site's privacy page ([src
 - [scripts/sync-geo-db.mjs](../scripts/sync-geo-db.mjs), the monthly DB-IP refresh run by Build and Deploy.
 - [src/lib/analytics.ts](../src/lib/analytics.ts), the client beacon (bundled into every page via BaseLayout), with [src/lib/beacon.ts](../src/lib/beacon.ts) and [src/lib/track-names.ts](../src/lib/track-names.ts).
 - [api/sessionmgr/analytics.js](../api/sessionmgr/analytics.js), `?type=analytics` aggregation (admin-only), including `buildWeekdays`.
-- [api/sessionmgr/insights.js](../api/sessionmgr/insights.js), the Job hunt, Site health and Photos and hobbies sections.
+- [api/sessionmgr/insights.js](../api/sessionmgr/insights.js), the Visitors, Site health and Photos and hobbies sections.
 - [api/shared/share-app.js](../api/shared/share-app.js), [hiring-system.js](../api/shared/hiring-system.js), [geo-service.js](../api/shared/geo-service.js), [rows.js](../api/shared/rows.js), [bots.js](../api/shared/bots.js) and [own-host.js](../api/shared/own-host.js).
 - [api/og](../api/og/index.js), the preview-image redirect.
 - [src/lib/og.ts](../src/lib/og.ts) and [src/pages/og/[slug].jpg.ts](../src/pages/og/[slug].jpg.ts), preview images.
@@ -232,7 +234,8 @@ Visitors get the plain-language version of this on the site's privacy page ([src
 - **Comparisons** use the immediately preceding period of the same length. “Last 7 days” compares with the prior 7 days; “Last 90 days” scans 180 daily partitions in total.
 - **Acquisition** counts pageviews by stored referrer host. New events drop apex/www self-referrals at ingestion, and the dashboard reclassifies historical self-referrals as `Direct / internal`.
 - Numbers exclude bots and `/admin` views.
-- **A company name needs a company network.** Home wifi, phones, VPNs, iCloud Private Relay and companies behind Zscaler-type proxies don't reveal the company, and recruiting agencies rarely own networks. `mixed` owners (Microsoft, Google, Amazon) may be an employee, a server or a link scanner. Truman works at Microsoft, so coworkers show up as Microsoft too.
+- **A company name needs a company network.** Home wifi, phones, VPNs, iCloud Private Relay and companies behind Zscaler-type proxies don't reveal the company, and recruiting agencies rarely own networks. `mixed` owners (Microsoft, Google, Amazon) may be an employee, a server or a link scanner. Truman works at Microsoft, so coworkers show up as Microsoft too, and a link opened from Teams or Outlook usually arrives with no referrer, so it shows as Direct.
+- **Time on the site** in the visit list adds up each page's measured time, which arrives when the visitor hides the tab or leaves. A visit with no time yet shows "Still open" for its first 30 minutes and isn't greyed as a scanner until then.
 - **The place is the network's, not the person's.** DB-IP Lite often gives the provider's nearby hub city, and it's less accurate than the paid data.
 - **"From the resume" means a link in the PDF was clicked.** Typing the address shows as Direct. Someone who downloads the PDF from the site and then clicks its link also counts.
 - **Time on Weekdays** counts only while Weekdays is showing in a visible tab, and arrives when the visitor switches sides, hides the tab or leaves. A browser that dies without any of those reports nothing for that pageview.

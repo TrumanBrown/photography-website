@@ -262,9 +262,12 @@ interface PlayData {
 
 interface WeekdaysStep {
   at: number;
-  kind: 'page' | 'show' | 'hide' | 'reach' | 'click' | 'copy';
+  kind: 'page' | 'show' | 'hide' | 'reach' | 'click' | 'copy' | 'err' | 'theme' | 'photo' | 'nn' | 'toy';
   value?: string;
   section?: string;
+  ms?: number;
+  d?: number;
+  z?: boolean;
 }
 
 interface WeekdaysVisit {
@@ -281,6 +284,8 @@ interface WeekdaysVisit {
   browser: string;
   weekdays: boolean;
   weekdaysMs: number;
+  timeMs: number;
+  open: boolean;
   furthest: string;
   clicks: string[];
   copies: { section: string; text: string }[];
@@ -294,6 +299,9 @@ interface WeekdaysVisit {
 
 interface WeekdaysData {
   totals: {
+    visits: number;
+    medianTimeMs: number;
+    clickVisits: number;
     weekdaysVisits: number;
     resumeVisits: number;
     scannerVisits: number;
@@ -1062,7 +1070,7 @@ function renderPlay(play: PlayData | undefined) {
   }
 }
 
-// --- Weekdays and resume visits --------------------------------------------
+// --- Visits -----------------------------------------------------------------
 
 // The admin page never counts itself (analytics.ts skips /admin), and from the
 // first sign-in this browser isn't counted on the public pages either. "0"
@@ -1136,7 +1144,7 @@ function deviceLabel(visit: WeekdaysVisit): string {
 function stepText(step: WeekdaysStep, index: number): string {
   switch (step.kind) {
     case 'page':
-      return `${index === 0 ? 'Arrived on' : 'Opened'} ${step.value ?? ''}`;
+      return `${index === 0 ? 'Arrived on' : 'Opened'} ${step.value ?? ''}${step.ms ? ` (${fmtDuration(step.ms)})` : ''}`;
     case 'show':
       return 'Opened Weekdays';
     case 'hide':
@@ -1147,6 +1155,17 @@ function stepText(step: WeekdaysStep, index: number): string {
       return `Clicked ${trackLabel(step.value ?? '')}`;
     case 'copy':
       return `Copied “${step.value ?? ''}” from ${trackLabel(step.section ?? 'weekdays')}`;
+    case 'err':
+      return `Hit a script error: ${step.value ?? ''}`;
+    case 'theme':
+      return `Switched to ${step.value ?? ''} mode`;
+    case 'photo':
+      return `Looked at ${step.value ?? ''} for ${fmtDuration(step.d ?? 0)}${step.z ? ', zoomed in' : ''}`;
+    case 'nn':
+      if (step.value === 'more') return 'Dealt a Narrow nature More list';
+      return `Finished ${step.value === 'daily' ? 'today’s Narrow nature list' : 'a Narrow nature More list'}, score ${step.d ?? 0}`;
+    case 'toy':
+      return `Tried the ${step.value ?? ''} toy`;
     default:
       return step.kind;
   }
@@ -1168,17 +1187,21 @@ function renderWeekdays(data: WeekdaysData | undefined) {
     cards.innerHTML = '';
     owners.textContent = '';
     body.innerHTML =
-      '<tr><td colspan="9" class="px-3 py-8 text-center text-neutral-500 dark:text-neutral-400">No Weekdays data yet.</td></tr>';
+      '<tr><td colspan="9" class="px-3 py-8 text-center text-neutral-500 dark:text-neutral-400">No visits yet.</td></tr>';
     return;
   }
   const t = data.totals;
+  // The resume-era cards stay only while the range still holds visits from
+  // before 2026-12-04.
   cards.innerHTML =
-    weekdaysCard('Opened Weekdays', String(t.weekdaysVisits), 'visits') +
-    weekdaysCard('From the resume', String(t.resumeVisits), 'clicked a link in the PDF') +
-    weekdaysCard('Median time', fmtDuration(t.medianWeekdaysMs), 'on Weekdays, on screen') +
-    weekdaysCard('Opened the PDF', String(t.pdfClicks), 'visits that clicked Resume (PDF)') +
-    weekdaysCard('Copied text', String(t.copyVisits), 'visits that copied something') +
-    weekdaysCard('Link scanners', String(t.scannerVisits), 'greyed, left out of the rest');
+    weekdaysCard('Visits', String(t.visits ?? 0), 'not counting link scanners') +
+    weekdaysCard('Median time', fmtDuration(t.medianTimeMs ?? 0), 'on the site, per visit') +
+    weekdaysCard('Clicked something', String(t.clickVisits ?? 0), 'on the title screen or About me') +
+    weekdaysCard('Link scanners', String(t.scannerVisits), 'greyed, left out of the rest') +
+    (t.weekdaysVisits ? weekdaysCard('Opened Weekdays', String(t.weekdaysVisits), 'before Dec 4') : '') +
+    (t.resumeVisits ? weekdaysCard('From the resume', String(t.resumeVisits), 'clicked a link in the PDF') : '') +
+    (t.pdfClicks ? weekdaysCard('Opened the PDF', String(t.pdfClicks), 'visits that clicked Resume (PDF)') : '') +
+    (t.copyVisits ? weekdaysCard('Copied text', String(t.copyVisits), 'visits that copied something') : '');
 
   owners.innerHTML = data.owners.length
     ? `<span class="text-neutral-500 dark:text-neutral-400">Networks seen most:</span> ${data.owners
@@ -1191,7 +1214,7 @@ function renderWeekdays(data: WeekdaysData | undefined) {
 
   if (!data.visits.length) {
     body.innerHTML =
-      '<tr><td colspan="9" class="px-3 py-8 text-center text-neutral-500 dark:text-neutral-400">No Weekdays or resume visits in this period.</td></tr>';
+      '<tr><td colspan="9" class="px-3 py-8 text-center text-neutral-500 dark:text-neutral-400">No visits in this period.</td></tr>';
     return;
   }
 
@@ -1220,6 +1243,9 @@ function renderWeekdays(data: WeekdaysData | undefined) {
               visit.read.map((r) => `${trackLabel(r.name)} (${fmtDuration(r.ms)})`).join(', '),
             )}</span></li>`
           : '');
+      const time = visit.timeMs
+        ? esc(fmtDuration(visit.timeMs))
+        : `<span class="text-neutral-500 dark:text-neutral-400">${visit.open ? 'Still open' : '—'}</span>`;
       return `<tr class="${visit.scanner ? 'opacity-50' : ''}">
           <td class="whitespace-nowrap px-3 py-2 align-top">
             <button type="button" data-visit-toggle="${i}" aria-expanded="false" aria-controls="visit-steps-${i}" class="text-left underline decoration-neutral-300 underline-offset-2 hover:decoration-neutral-700 dark:decoration-neutral-600">${esc(fmtWhen(visit.start))}</button>
@@ -1229,8 +1255,8 @@ function renderWeekdays(data: WeekdaysData | undefined) {
           <td class="px-3 py-2 align-top">${network}</td>
           <td class="px-3 py-2 align-top">${esc([visit.city, visit.region, visit.country].filter(Boolean).join(', ') || '—')}</td>
           <td class="px-3 py-2 align-top text-xs">${esc(deviceLabel(visit))}</td>
-          <td class="px-3 py-2 text-right align-top tabular-nums">${visit.weekdays ? esc(fmtDuration(visit.weekdaysMs)) : '<span class="text-neutral-500 dark:text-neutral-400">Didn’t open</span>'}</td>
-          <td class="px-3 py-2 align-top">${visit.furthest ? esc(trackLabel(visit.furthest)) : '—'}</td>
+          <td class="px-3 py-2 text-right align-top tabular-nums">${time}</td>
+          <td class="px-3 py-2 align-top">${esc(visit.pages[0] || '—')}</td>
           <td class="px-3 py-2 align-top">${did.length ? esc(did.join(', ')) : '—'}</td>
           <td class="px-3 py-2 align-top">${esc(then)}</td>
         </tr>

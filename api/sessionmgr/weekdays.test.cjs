@@ -87,17 +87,19 @@ describe("Weekdays visits", () => {
       { k: "hide", t: 25000 },
       { k: "wd", v: 10000, t: 25000 },
     ]),
-    // A visit that never saw Weekdays and wasn't tagged: not a row.
+    // A plain visit that never saw Weekdays and wasn't tagged.
     pv(T0 + 400000, "s5", "p7", { path: "/photographs/" }),
   ];
   const { weekdays } = buildAnalytics(entities, {
     dayKeys,
     ownHost: "trumanbrown.com",
+    now: T0 + 86400000,
   });
-  const bySource = (n) => weekdays.visits[n];
+  const bySource = (n) => weekdays.visits[n + 1];
 
-  it("makes one row per Weekdays or tagged visit, newest first", () => {
+  it("makes one row per visit, newest first", () => {
     expect(weekdays.visits.map((visit) => visit.pages)).toEqual([
+      ["/photographs/"],
       ["/"],
       ["/"],
       ["/", "/hobbies/"],
@@ -166,6 +168,9 @@ describe("Weekdays visits", () => {
 
   it("adds up totals without the scanner", () => {
     expect(weekdays.totals).toEqual({
+      visits: 4,
+      medianTimeMs: 0,
+      clickVisits: 1,
       weekdaysVisits: 2,
       resumeVisits: 2,
       scannerVisits: 1,
@@ -191,9 +196,75 @@ describe("Weekdays visits", () => {
   it("ignores a broken event row", () => {
     const result = buildAnalytics(
       [pv(T0, "s9", "p9"), { ...ev(T0, "s9", "p9", []), evs: "{not json" }],
-      { dayKeys, ownHost: "trumanbrown.com" },
+      { dayKeys, ownHost: "trumanbrown.com", now: T0 + 86400000 },
     );
-    expect(result.weekdays.visits).toEqual([]);
+    expect(result.weekdays.visits.map((visit) => visit.steps)).toEqual([
+      [{ at: 0, kind: "page", value: "/" }],
+    ]);
+  });
+});
+
+describe("Plain visits", () => {
+  const microsoft = {
+    org: "Microsoft Corporation",
+    orgKind: "mixed",
+    city: "Redmond",
+  };
+  function dur(ms, sid, pvid, value) {
+    return {
+      partitionKey: `pv-${DAY}`,
+      rowKey: key(ms, `${pvid}-dur`),
+      type: "dur",
+      sid,
+      pvid,
+      dur: value,
+    };
+  }
+  const entities = [
+    // A coworker who read the home page for 40 seconds and looked at a photo.
+    pv(T0, "c1", "q1", microsoft),
+    ev(T0 + 2000, "c1", "q1", [
+      { k: "vital", v: "LCP", d: 900, t: 1200 },
+      { k: "photo", v: "mt-hood/IMG_1.jpg", d: 12000, z: true, t: 30000 },
+    ]),
+    dur(T0 + 40000, "c1", "q1", 40000),
+    // The same network opening the link for two seconds: Safe Links.
+    pv(T0 + 60000, "c2", "q2", microsoft),
+    dur(T0 + 62000, "c2", "q2", 2000),
+    // A coworker who just opened it and hasn't left yet.
+    pv(T0 + 120000, "c3", "q3", microsoft),
+  ];
+  const build = (now) =>
+    buildAnalytics(entities, { dayKeys, ownHost: "trumanbrown.com", now })
+      .weekdays.visits;
+
+  it("keeps time on the site and what they looked at", () => {
+    const reader = build(T0 + 600000).find((visit) => visit.timeMs === 40000);
+    expect(reader).toMatchObject({ scanner: false, open: false });
+    expect(reader.steps).toEqual([
+      { at: 0, kind: "page", value: "/", ms: 40000 },
+      {
+        at: 30000,
+        kind: "photo",
+        value: "mt-hood/IMG_1.jpg",
+        d: 12000,
+        z: true,
+      },
+    ]);
+  });
+
+  it("greys a two-second visit from a mixed network", () => {
+    const quick = build(T0 + 600000).find((visit) => visit.timeMs === 2000);
+    expect(quick.scanner).toBe(true);
+  });
+
+  it("doesn't grey a visit that may still be open", () => {
+    const fresh = build(T0 + 600000).find((visit) => !visit.timeMs);
+    expect(fresh).toMatchObject({ scanner: false, open: true });
+    const later = build(T0 + 120000 + 31 * 60000).find(
+      (visit) => !visit.timeMs,
+    );
+    expect(later).toMatchObject({ scanner: true, open: false });
   });
 });
 
@@ -214,6 +285,8 @@ describe("isLikelyScanner", () => {
     expect(isLikelyScanner(base)).toBe(true);
     expect(isLikelyScanner({ ...base, clicks: ["linkedin"] })).toBe(false);
     expect(isLikelyScanner({ ...base, weekdaysMs: 8000 })).toBe(false);
+    expect(isLikelyScanner({ ...base, timeMs: 8000 })).toBe(false);
+    expect(isLikelyScanner({ ...base, open: true })).toBe(false);
     expect(isLikelyScanner({ ...base, pages: ["/", "/photographs/"] })).toBe(
       false,
     );

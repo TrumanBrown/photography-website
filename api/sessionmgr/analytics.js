@@ -176,21 +176,27 @@ function parseEvents(value) {
 
 const PDF_CLICKS = new Set(['resume-pdf', 'rail:resume-pdf']);
 const SCANNER_SECONDS = 5;
-const MAX_VISIT_ROWS = 300;
+const MAX_VISIT_ROWS = 500;
+// A page's time arrives only when the visitor hides the tab or leaves, so a
+// visit this recent with no time yet may still be someone reading.
+const OPEN_MS = 30 * 60 * 1000;
+// Speed readings and section dwell times aren't things a visitor did.
+const QUIET_EVENTS = new Set(['wd', 'vital', 'dwell']);
 
 // Email security tools (Safe Links, Proofpoint, Mimecast) open every link in
 // a message in a real browser from a server. Such a visit comes from a mail
 // security owner, or from a cloud or mixed owner with no click or copy, one
-// page and under five seconds on Weekdays. Decided here rather than when the
+// page and under five seconds on the site. Decided here rather than when the
 // row is written, so the rule can change without losing anything.
 function isLikelyScanner(visit) {
   if (visit.orgKind === 'scanner') return true;
   if (visit.orgKind !== 'cloud' && visit.orgKind !== 'mixed') return false;
+  if (visit.open) return false;
   return (
     visit.clicks.length === 0 &&
     visit.copies.length === 0 &&
     visit.pages.length <= 1 &&
-    visit.weekdaysMs < SCANNER_SECONDS * 1000
+    Math.max(visit.timeMs || 0, visit.weekdaysMs || 0) < SCANNER_SECONDS * 1000
   );
 }
 
@@ -201,9 +207,10 @@ function median(values) {
   return sorted.length % 2 ? sorted[middle] : Math.round((sorted[middle - 1] + sorted[middle]) / 2);
 }
 
-// One row per visit that showed the Weekdays side or came in on a tagged link
-// (?via=resume), with who, where, how long, what they did and where they went.
-function buildWeekdays(records, eventsByPageview, days, ownHost, out = {}) {
+// One row per visit, newest first, with where it came from, who, where, how
+// long, what they did and where they went. Visits from before 2026-12-04 may
+// also have the Weekdays side's reading and copying.
+function buildWeekdays(records, eventsByPageview, days, ownHost, out = {}, durations = new Map(), now = Date.now()) {
   const daySet = new Set(days);
   const byVisit = new Map();
   for (const record of records) {
@@ -220,7 +227,6 @@ function buildWeekdays(records, eventsByPageview, days, ownHost, out = {}) {
     const shownAt = pageviews.findIndex((pv) =>
       (eventsByPageview.get(pv.pvid) || []).some((event) => event.k === 'show'),
     );
-    if (shownAt === -1 && !via) continue;
 
     const first = pageviews[0];
     const start = first.timestamp;
@@ -230,18 +236,27 @@ function buildWeekdays(records, eventsByPageview, days, ownHost, out = {}) {
     const clicks = [];
     const copies = [];
     let weekdaysMs = 0;
+    let timeMs = 0;
+    let timed = false;
 
     for (const pv of pageviews) {
-      steps.push({ at: Math.max(0, pv.timestamp - start), kind: 'page', value: pv.path });
+      const pageStep = { at: Math.max(0, pv.timestamp - start), kind: 'page', value: pv.path };
+      const pageMs = durations.get(pv.pvid);
+      if (Number.isFinite(pageMs)) {
+        pageStep.ms = pageMs;
+        timeMs += pageMs;
+        timed = true;
+      }
+      steps.push(pageStep);
       let pageWeekdaysMs = 0;
       for (const event of eventsByPageview.get(pv.pvid) || []) {
         const t = Number(event.t) || 0;
-        if (event.k === 'wd') {
-          pageWeekdaysMs = Math.max(pageWeekdaysMs, Number(event.v) || 0);
-          continue;
-        }
+        if (event.k === 'wd') pageWeekdaysMs = Math.max(pageWeekdaysMs, Number(event.v) || 0);
+        if (QUIET_EVENTS.has(event.k)) continue;
         const step = { at: Math.max(0, pv.timestamp + t - start), kind: event.k };
         if (event.v !== undefined) step.value = String(event.v);
+        if (Number.isFinite(event.d)) step.d = event.d;
+        if (event.z === true) step.z = true;
         if (event.k === 'copy') step.section = event.s || 'weekdays';
         steps.push(step);
         if (event.k === 'reach' && !reached.has(event.v)) reached.set(event.v, Number(event.n) || 0);
@@ -276,6 +291,8 @@ function buildWeekdays(records, eventsByPageview, days, ownHost, out = {}) {
       browser: first.browser,
       weekdays: shownAt !== -1,
       weekdaysMs,
+      timeMs,
+      open: !timed && now - pageviews[pageviews.length - 1].timestamp < OPEN_MS,
       furthest,
       clicks,
       copies,
@@ -316,6 +333,9 @@ function buildWeekdays(records, eventsByPageview, days, ownHost, out = {}) {
 
   return {
     totals: {
+      visits: people.length,
+      medianTimeMs: median(people.filter((row) => row.timeMs > 0).map((row) => row.timeMs)),
+      clickVisits: people.filter((row) => row.clicks.length > 0).length,
       weekdaysVisits: people.filter((row) => row.weekdays).length,
       resumeVisits: people.filter((row) => row.via === 'resume').length,
       scannerVisits: rows.length - people.length,
@@ -388,6 +408,7 @@ function buildAnalytics(entities, options) {
 
   const currentSummary = summarize(records, durations, current, ownHost);
   const previousSummary = summarize(records, durations, previous, ownHost);
+  const now = Number.isFinite(options.now) ? options.now : Date.now();
   return {
     days: current.length,
     period: {
@@ -406,17 +427,17 @@ function buildAnalytics(entities, options) {
       pagesPerVisit: previousSummary.pagesPerVisit,
       singlePageVisitRatePct: previousSummary.singlePageVisitRatePct,
     },
-    ...buildSections(records, eventsByPageview, durations, shareRows, pdfRows, current, ownHost),
+    ...buildSections(records, eventsByPageview, durations, shareRows, pdfRows, current, ownHost, now),
   };
 }
 
-// Everything on the Job hunt, Site health and Photos and hobbies sub-tabs,
+// Everything on the Visitors, Site health and Photos and hobbies sub-tabs,
 // for the current period only.
-function buildSections(records, eventsByPageview, durations, shareRows, pdfRows, days, ownHost) {
+function buildSections(records, eventsByPageview, durations, shareRows, pdfRows, days, ownHost, now) {
   const daySet = new Set(days);
   const current = records.filter((record) => daySet.has(record.day));
   const out = { scannerSids: new Set(), weekdaysMsBySid: new Map(), readPvids: [] };
-  const weekdays = buildWeekdays(records, eventsByPageview, days, ownHost, out);
+  const weekdays = buildWeekdays(records, eventsByPageview, days, ownHost, out, durations, now);
   weekdays.companies = insights.buildCompanies(current, out);
   weekdays.read = insights.buildRead(out.readPvids, eventsByPageview);
   return {
