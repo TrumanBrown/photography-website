@@ -75,7 +75,10 @@ jobs:
           OVERWRITE: ${{ inputs.overwrite && '--overwrite' || '' }}
           # PHOTOS_HOLD_WEBSITE=true makes every run a dry run, scheduled ones
           # included, while you review a change to how the copy is written.
+          # PHOTOS_HOLD_WEBSITE=descriptions holds only the descriptions, so
+          # captions still go live.
           DRY_RUN: ${{ (inputs.dry_run || vars.PHOTOS_HOLD_WEBSITE == 'true') && '--no-write' || '' }}
+          HOLD_DESCRIPTIONS: ${{ vars.PHOTOS_HOLD_WEBSITE == 'descriptions' && '--hold-descriptions' || '' }}
           HOLD: ${{ vars.PHOTOS_HOLD_WEBSITE }}
           AZURE_STORAGE_ACCOUNT: ${{ secrets.AZURE_STORAGE_ACCOUNT }}
           # Keyless Azure OpenAI: the Azure sign-in above is the credential.
@@ -103,8 +106,10 @@ jobs:
         run: |
           if [ "$HOLD" = "true" ]; then
             echo "::notice::Website copy is on hold (PHOTOS_HOLD_WEBSITE=true): captions and descriptions are written privately, not to the site."
+          elif [ "$HOLD" = "descriptions" ]; then
+            echo "::notice::Session descriptions are on hold (PHOTOS_HOLD_WEBSITE=descriptions): captions go to the site, new descriptions are written privately."
           fi
-          node scripts/photos/catalog.mjs --limit "$LIMIT" $OVERWRITE $DRY_RUN
+          node scripts/photos/catalog.mjs --limit "$LIMIT" $OVERWRITE $DRY_RUN $HOLD_DESCRIPTIONS
 
       # While the website copy is held (or on a dry run), leave the drafts as a
       # page to download, so they can be read without signing in to Azure:
@@ -112,7 +117,7 @@ jobs:
       # captions and descriptions and links to the public originals, nothing else.
       - name: Write the preview page
         id: preview
-        if: ${{ !cancelled() && (inputs.dry_run || vars.PHOTOS_HOLD_WEBSITE == 'true') }}
+        if: ${{ !cancelled() && (inputs.dry_run || vars.PHOTOS_HOLD_WEBSITE == 'true' || vars.PHOTOS_HOLD_WEBSITE == 'descriptions') }}
         env:
           AZURE_STORAGE_ACCOUNT: ${{ secrets.AZURE_STORAGE_ACCOUNT }}
         run: node scripts/photos/cli.mjs preview --no-open

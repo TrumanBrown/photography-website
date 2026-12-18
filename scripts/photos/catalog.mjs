@@ -17,6 +17,8 @@
  *     --limit <n>      most photos to analyse this run (default 300)
  *     --only <slug>    just this session (repeatable)
  *     --no-write       render everything but leave _session.json files alone
+ *     --hold-descriptions  write captions but leave descriptions as they are
+ *                      (PHOTOS_HOLD_WEBSITE=descriptions)
  *     --overwrite      replace descriptions and captions even where they
  *                      differ from what this pipeline last wrote
  *     --no-instagram   skip stage 6
@@ -160,6 +162,7 @@ function parseArgs(argv) {
     provider: null,
     instagram: true,
     write: true,
+    holdDescriptions: false,
     overwrite: false,
     only: [],
   };
@@ -171,6 +174,7 @@ function parseArgs(argv) {
     else if (a === "--provider") out.provider = argv[++i];
     else if (a === "--only") out.only.push(argv[++i]);
     else if (a === "--no-write") out.write = false;
+    else if (a === "--hold-descriptions") out.holdDescriptions = true;
     else if (a === "--overwrite") out.overwrite = true;
     else if (a === "--no-instagram") out.instagram = false;
   }
@@ -950,7 +954,9 @@ async function main() {
     rec.alts = Object.fromEntries(alts);
     if (!sidecars) continue;
     const text = {
-      description: rec.description,
+      // Held while a change to how they're written is reviewed; the one on
+      // the site stays, and is still the pipeline's to replace later.
+      description: args.holdDescriptions ? undefined : rec.description,
       title: plan.needTitle ? rec.title : undefined,
       location: plan.needLocation ? rec.location : undefined,
     };
