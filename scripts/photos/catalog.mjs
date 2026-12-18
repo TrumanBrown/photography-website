@@ -467,6 +467,16 @@ async function main() {
   const gaveUp = (s) =>
     (s.unreadable || (s.failures ?? 0) >= 3) &&
     !(s.redo && s.redo > (s.failedAt ?? ""));
+  // Same-moment observations for a photo, less any turned down for it with
+  // `npm run photos -- unmatch` (a frog's silhouette matched to a katydid).
+  const momentCandidates = (s) =>
+    timeCandidates(
+      s.clock,
+      index,
+      catalog.offsets[s.session] ?? 0,
+      5,
+      s.notInat ?? [],
+    );
   // The same-moment check (tier 2) only happens while a photo is analysed, so
   // an organism photo without an identification gets another look when an
   // observation of the same moment appears that its last look can't have
@@ -480,10 +490,10 @@ async function main() {
         ? Boolean(s.analysis.clock)
         : Boolean(catalog.files[s.pick]?.facts?.clock);
     return (
-      unseenCandidates(
-        timeCandidates(s.clock, index, catalog.offsets[s.session] ?? 0),
-        { analysedAt: s.analysis.at, hadClock },
-      ).length > 0
+      unseenCandidates(momentCandidates(s), {
+        analysedAt: s.analysis.at,
+        hadClock,
+      }).length > 0
     );
   };
   const needsAnalysis = (s) =>
@@ -547,11 +557,7 @@ async function main() {
 
     // Tier 2: an observation made at the same moment, confirmed by eye (the model's).
     if (!s.inat && index && s.clock && provider !== "mock") {
-      const cands = timeCandidates(
-        s.clock,
-        index,
-        catalog.offsets[s.session] ?? 0,
-      );
+      const cands = momentCandidates(s);
       const shown = [];
       for (const c of cands) {
         const taxon = await taxonFor(c.obs.taxon);

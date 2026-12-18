@@ -389,6 +389,11 @@ describe("iNaturalist matching", () => {
     expect(c.map((x) => x.obsId)).toEqual(["2", "1"]);
   });
 
+  it("never offers an observation unmatched from the photo again", () => {
+    const c = timeCandidates("2026-09-04T17:21:00", index, 120, 5, ["2"]);
+    expect(c.map((x) => x.obsId)).toEqual(["1"]);
+  });
+
   it("takes a looser copy when the clocks agree across a time-zone slip", () => {
     // 16 bits from the frame: too far on looks alone.
     const copy = flip(frame, 4);

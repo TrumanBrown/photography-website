@@ -137,14 +137,21 @@ Rules for every field:
 - No em dashes, no emoji, no exclamation marks, no hashtags.`;
 }
 
-/** Confirm a same-moment observation shows the same organism (tier 2 matching). */
+/**
+ * Confirm a same-moment observation shows the same organism (tier 2 matching).
+ * The model names image 1 on its own before comparing, and a silhouette never
+ * matches: shown a katydid logged four minutes later, it matched a frog's
+ * shadow through a leaf with high confidence three times out of three
+ * (Tenorio, 2026-12-17).
+ */
 export function comparePrompt(labels) {
   return `Image 1 is a photograph. Images 2 to ${labels.length + 1} are photos from iNaturalist observations the same photographer made within a few minutes of it:
 ${labels.map((l, i) => `- Image ${i + 2}: observation of ${l}`).join("\n")}
 
 Does any of them show the same animal or plant as image 1 (the same individual, or at least clearly the same species with matching markings)? Reply with JSON only:
-{"match": <image number 2-${labels.length + 1}, or null>, "confidence": "high" | "medium" | "low"}
-Answer null if image 1's main subject isn't an organism or if none clearly match.`;
+{"image1": "<a plain name for what image 1 shows, judged on its own>", "match": <image number 2-${labels.length + 1}, or null>, "confidence": "high" | "medium" | "low"}
+Answer null if image 1's main subject isn't an organism or if none clearly match.
+If image 1 shows its subject only as a silhouette or a shadow, answer null.`;
 }
 
 /**

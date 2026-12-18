@@ -306,12 +306,16 @@ export function timeCandidates(
   index,
   offsetMinutes = 0,
   windowMinutes = 5,
+  skip = [],
 ) {
   const t = clockMs(shotClock);
   if (t == null) return [];
   const target = t + offsetMinutes * 60000;
   return Object.entries(index?.observations ?? {})
-    .filter(([, o]) => o.quality === "research" && o.clock)
+    .filter(
+      ([obsId, o]) =>
+        o.quality === "research" && o.clock && !skip.includes(obsId),
+    )
     .map(([obsId, o]) => ({
       obsId,
       obs: o,

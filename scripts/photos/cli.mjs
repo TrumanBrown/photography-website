@@ -9,6 +9,8 @@
  *                                            current text is shown under the new one
  *   npm run photos -- redo <photo>           look at this photo again on the next run
  *   npm run photos -- redo --session <slug>  ...or every photo in a session
+ *   npm run photos -- unmatch <photo>        take a wrong same-moment iNaturalist match off a
+ *                                            photo for good; the next run looks at it again
  *   npm run photos -- redescribe <slug>      rewrite this session's description next run
  *
  * <photo> is a session/file id ("gunn-peak-june-2026/DSC01234.JPEG") or any
@@ -188,6 +190,27 @@ async function main() {
     );
     return;
   }
+  if (command === "unmatch") {
+    if (!rest[0]) throw new Error("Usage: npm run photos -- unmatch <photo>");
+    let obs = null;
+    await updateJson(store, "catalog.json", (catalog) => {
+      const [[, s]] = findShots(catalog, rest[0]);
+      if (s.inat?.via !== "moment")
+        throw new Error(
+          s.inat
+            ? "That's your own photo on the observation. Fix the identification on iNaturalist instead."
+            : "That photo isn't matched to an observation.",
+        );
+      obs = s.inat.obs;
+      s.notInat = [...new Set([...(s.notInat ?? []), obs])];
+      delete s.inat;
+      return catalog;
+    });
+    console.log(
+      `Took observation ${obs} off that photo for good. The next run looks at it again without it.`,
+    );
+    return;
+  }
   if (command === "redescribe") {
     if (!rest[0]) throw new Error("Usage: npm run photos -- redescribe <slug>");
     await updateJson(store, "catalog.json", (catalog) => {
@@ -202,7 +225,7 @@ async function main() {
     return;
   }
   console.log(
-    "Commands: status, preview [session], redo <photo> | --session <slug>, redescribe <slug>. Add --local for trial state.",
+    "Commands: status, preview [session], redo <photo> | --session <slug>, unmatch <photo>, redescribe <slug>. Add --local for trial state.",
   );
 }
 
