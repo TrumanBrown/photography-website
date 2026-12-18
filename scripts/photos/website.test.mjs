@@ -14,6 +14,7 @@ import {
   SHAPES,
   sessionDigest,
   shapeFor,
+  takeFor,
   sharedPhrase,
   shortCaptionFor,
   slugPlace,
@@ -684,6 +685,40 @@ describe("session descriptions", () => {
         },
       ),
     ).toEqual([]);
+  });
+
+  it("takes each page's kind of remark, not the same formula on every one", () => {
+    // v9 ended nearly all 68 on "such a", "I love", "so cool" or "crazy".
+    const as = (slug) => ({ session: { ...crarc, slug } });
+    expect(takeFor("session-d").id).toBe("plain");
+    expect(takeFor("session-a").id).toBe("doing");
+    expect(takeFor("session-c").id).toBe("love");
+    // A plain judgement is his take, as in the targets he picked.
+    expect(
+      check(
+        "Sylvia's tree frogs and a heron in Guayacán. The canal looks even better at night.",
+        as("session-d"),
+      ),
+    ).toEqual([]);
+    expect(
+      check(
+        "Sylvia's tree frogs and a heron in Guayacán. Such a cool spot for frogs.",
+        as("session-d"),
+      ).join(" "),
+    ).toMatch(/take is plain/);
+    // What an animal does counts on a `doing` page, and only there.
+    const doing =
+      "Sylvia's tree frogs and a heron in Guayacán. The tree frogs climb the thin twigs above the stream.";
+    expect(check(doing, as("session-a"))).toEqual([]);
+    expect(check(doing, as("session-c")).join(" ")).toMatch(/only reports/);
+  });
+
+  it("leaves out an animal it can't name instead of a vague stand-in", () => {
+    expect(
+      check(
+        "Sylvia's tree frogs and dark birds in Guayacán. Such a cool spot for frogs.",
+      ).join(" "),
+    ).toMatch(/"dark birds"/);
   });
 
   it("never mentions someone in the photos, who might be him", () => {

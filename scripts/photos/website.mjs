@@ -801,10 +801,67 @@ export const SHAPES = [
 ];
 
 export function shapeFor(slug) {
-  let h = 0;
-  for (const ch of String(slug ?? "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return SHAPES[h % SHAPES.length];
+  return SHAPES[slugHash(slug) % SHAPES.length];
 }
+
+function slugHash(text) {
+  let h = 0;
+  for (const ch of String(text ?? "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h;
+}
+
+/**
+ * The kind of thing he says after the search part, picked per session like
+ * the shape. Left to itself every draft reached for "such a", "I love", "so
+ * cool" or "it's crazy how" about an animal's colours (v9, 2026-12-17), while
+ * two of the ten targets he picked have none of those ("The old stone clock
+ * towers look even better at night"). `plain` holds the formula words back.
+ */
+export const TAKES = [
+  {
+    id: "such",
+    ask: 'His reaction to one specific thing, with "such a" or "so": "the tapir is such a unique looking animal, almost like a pig with a little trunk".',
+    example:
+      "Glass frogs along a stream in Guayacán. They're such strange frogs, you can see right through their bellies.",
+  },
+  {
+    id: "love",
+    ask: '"I love" and the specific thing he loves about the place or an animal: "I love the colored bands in the mountains, they almost look painted on".',
+    example:
+      "Granite spires and tarns at Gunn Peak in the Central Cascades. I love how blue the tarns get up there.",
+  },
+  {
+    id: "plain",
+    ask: 'What stood out, said plainly the way he would, with no "such", "so cool", "I love" or "crazy": "even with the clouds that low, the peaks still showed up in the tarns", "the old stone clock towers look even better at night".',
+    example:
+      "Stone bridges and canals in Bruges, Belgium. The old town looks even better at night with the lights on the water.",
+  },
+  {
+    id: "doing",
+    ask: 'Something an animal there was doing or does, in plain words, with at most a short "so cool" after it: "the clingfish holds onto the rocks with its belly, so cool".',
+    example:
+      "Black oystercatchers and harbor seals on the rocks at Cape Flattery. The oystercatchers pry limpets right off the rocks with their bills.",
+  },
+];
+
+export function takeFor(slug) {
+  return TAKES[slugHash(`take:${slug}`) % TAKES.length];
+}
+
+// The formula the `plain` take keeps out.
+const FORMULA = /\b(?:such an?|so cool|i love|crazy|cool how)\b/i;
+
+// His take, not a report of the scenery: an opinion word, or a plain
+// judgement ("look even better", "still showed up").
+const TAKE_WORDS = new RegExp(
+  `${OPINION.source}|\\b(?:even|still|better|best|looks?|looked|right|straight|how)\\b`,
+  "i",
+);
+
+// A species that couldn't be named, described instead of left out: "a duck
+// and dark birds", "shaggy horned animals" (v9, 2026-12-17).
+const VAGUE =
+  /\b(?:dark|shaggy|horned|small|large|big|brown|black|white|gr[ae]y|colou?rful|various|other)\s+(?:horned\s+)?(?:birds|animals|creatures|critters|mammals|wildlife)\b/i;
 
 const words = (text) =>
   norm(text)
@@ -893,8 +950,10 @@ How to write it:
 - Start with the place or the animals, the way a search result reads, not with what he did ("Saw", "Spotted", "Found", "Visited", "I photographed", "Got to see", "I love"). Swapping one of those for another on every page reads as generated.${notes ? " His notes can open it when they say what he did." : ""}
 - Name two or three animals at most: the ones there were the most of, or the one that stood out. Never a list of everything, and no "There were also..." or "along with..." tacked on the end.
 - Never say where an animal sat or what it was on or in ("perched on branches", "clung to leaves", "rested in hands", "in clear containers"). That's the picture, not the trip.${notes ? "\n- His notes are the description: keep almost his exact words, and add the place if they don't name it." : ""}
-- Then one thing he'd point out, said his way: what's cool or crazy about an animal or the place, from the captions ("the tapir is such a unique looking animal", "I love how the peaks still showed up in the tarns", "the cliffs go straight up from the river, crazy"). His repeated words are fine ("such a", "so", "I love", "almost looks like") as long as they're about something specific. Never a quip, wordplay or a punchline, never "beautiful", and no "lol" on the website.
+- Then one thing he'd point out about the place or an animal, from the captions. On this page: ${takeFor(session.slug).ask} Not an animal's colors or markings every time: the place, what an animal was doing, or how the trip went count too. Never a quip, wordplay or a punchline, never "beautiful", and no "lol" on the website.
 - No sentence that only reports the scenery or the weather ("Low clouds hid the upper slopes", "The castle rises above rocky slopes covered in shrubs"). That's alt text. If the weather matters, say it as part of the trip ("mostly in fog").
+- An animal that isn't identified is left out, or named with a plain word for what it is ("a duck", "a heron"). Never a vague stand-in like "dark birds" or "shaggy horned animals".
+- The month is in the title right above it, so leave it out unless the season is the point ("snow still on the peaks in August").
 - Plain words people search with ("tarn" for a small mountain lake, "fall colors", "wildflowers", "tide pools"). First person is fine.
 - Never mention a person in the photos ("a hiker", "people on the trail", "a street performer"). It might be him.
 - Don't talk about photos as photos: no "these photos", "this session", "frames", "shots", "images", "the rest". Never describe a picture: not the background, the blur, the framing, which way something faces, poses ("with its bill raised"), the flash or the light.
@@ -912,28 +971,28 @@ ${
     : ""
 }
 
-Two examples of the shape, from made-up trips (don't copy their wording):
-- "Red-eyed tree frogs and glass frogs along a rainforest stream in Guayacán. The glass frogs are so cool, you can see right through them."
-- "Granite spires and tarns at Gunn Peak in the Central Cascades, with snow still in the gullies in June. I love how blue the tarns get up there."
+An example of this page's kind, from a made-up trip (don't copy its wording):
+- "${takeFor(session.slug).example}"
 
 ${voiceGuide ? `How Truman writes (follow it):\n${voiceGuide}\n\n` : ""}${voiceRules ? `The site's copy rules (follow them too):\n${voiceRules}\n\n` : ""}Reply with JSON only: { ${shape.join(", ")} }${feedback ? `\n\nYour previous draft was rejected: ${feedback} Fix that.` : ""}`;
 }
 
 // His habits, each on only some descriptions: [pattern, the most other
-// sessions that may share it, how to name it in the feedback].
+// sessions that may share it, how to name it in the feedback]. At v9's
+// looser shares every page ended on one of them (2026-12-17).
 const HABITS_ACROSS = [
   // His own words, which he repeats: fine on a good share of pages.
-  [/\bi love\b/i, 0.35, "I love"],
-  [/\bsuch an?\b/i, 0.5, "such a"],
+  [/\bi love\b/i, 0.3, "I love"],
+  [/\bsuch an?\b/i, 0.35, "such a"],
   [/\bi (?:really )?like\b/i, 0.3, "I like"],
   // The model's, which turn into a template.
-  [/\bso cool\b/i, 0.2, "so cool"],
+  [/\bcool\b/i, 0.15, "cool"],
   [/\bmy favou?rite\b/i, 0.15, "my favorite"],
   [/\balso saw\b/i, 0.2, "Also saw"],
   [/\balmost looks? like\b/i, 0.2, "almost looks like"],
   [/\blittle\b/i, 0.25, "little"],
   [/\b(?:can'?t|couldn'?t) get over\b/i, 0.1, "can't get over"],
-  [/\bcrazy\b/i, 0.2, "crazy"],
+  [/\bcrazy\b/i, 0.12, "crazy"],
   [/\btoo\.(?:\s|$)/i, 0.25, "...too."],
 ];
 
@@ -1012,16 +1071,46 @@ export function descriptionProblems(
   // report of the weather or the scenery. His notes are his voice already.
   if (!notes && text.length >= 60) {
     const sentences = text.split(/(?<=[.?!])\s+/).filter(Boolean);
-    const flat = sentences.slice(1).find((x) => !OPINION.test(x));
+    // On a `doing` page, a plain sentence about one of the trip's animals is
+    // the take ("the clingfish holds onto the rocks with its belly").
+    const heads = [
+      ...(digest.species ?? []),
+      ...(digest.groups ?? []),
+      ...(digest.unnamed ?? []),
+    ]
+      .map((s) =>
+        norm(String(s.name).replace(/\s*\(.*\)$/, ""))
+          .split(/\s+/)
+          .pop()
+          ?.replace(/(?:es|s)$/, ""),
+      )
+      .filter((w) => w && w.length >= 3);
+    const aboutAnimal = (x) =>
+      takeFor(session?.slug).id === "doing" &&
+      heads.some((h) => norm(x).includes(h));
+    const flat = sentences
+      .slice(1)
+      .find((x) => !TAKE_WORDS.test(x) && !aboutAnimal(x));
     if (flat)
       problems.push(
         `"${flat}" only reports the scenery or the weather, which reads like alt text. Say what he thought of something specific instead, the way he would, or leave it out.`,
       );
-    else if (!OPINION.test(text))
+    else if (!TAKE_WORDS.test(text) && !sentences.slice(1).some(aboutAnimal))
       problems.push(
-        `There's nothing of Truman in it. After the place and the main animal, add one thing he'd point out, the way he says it ("such a", "so", "I love how", "almost looks like").`,
+        `There's nothing of Truman in it. After the place and the main animal, add one thing he'd point out: ${takeFor(session?.slug).ask}`,
+      );
+    const formula =
+      takeFor(session?.slug).id === "plain" && FORMULA.exec(text)?.[0];
+    if (formula)
+      problems.push(
+        `It says "${formula}", and this page's take is plain: what stood out, said without "such", "so cool", "I love" or "crazy".`,
       );
   }
+  const vague = VAGUE.exec(text)?.[0];
+  if (vague)
+    problems.push(
+      `It says "${vague}". Leave out an animal that isn't identified, or call it what it is in a plain word ("a duck", "a heron").`,
+    );
   const handled = HANDLED.exec(text)?.[0];
   if (handled)
     problems.push(
