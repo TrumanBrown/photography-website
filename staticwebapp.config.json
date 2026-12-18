@@ -15,7 +15,8 @@
     ".avif": "image/avif",
     ".webp": "image/webp",
     ".wasm": "application/wasm",
-    ".bin": "application/octet-stream"
+    ".bin": "application/octet-stream",
+    ".wav": "audio/wav"
   },
   "routes": [
     {
