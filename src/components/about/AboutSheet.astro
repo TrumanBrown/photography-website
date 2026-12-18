@@ -16,6 +16,14 @@ import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import me from "@/assets/about/me-everest.jpg";
 import poster from "@/assets/about/cozy-critter.jpg";
+/* The camera's first frame as a still (scripts/camera-poster.mjs), inlined so
+   it shows with the panel while three.js loads. */
+const camPosters = import.meta.glob<string>(
+  "/src/assets/about/camera-poster-*.png",
+  { eager: true, query: "?inline", import: "default" },
+);
+const camPoster = (size: "desk" | "phone") =>
+  camPosters[`/src/assets/about/camera-poster-${size}.png`];
 import {
   CAMERA,
   COZY_VIDEO,
@@ -362,14 +370,35 @@ const srcset = (kind: "land" | "tall") =>
     <div
       class="slot"
       data-cam
+      data-chunk="camera3d"
       tabindex="0"
       role="img"
-      aria-label={`A pixel ${CAMERA.name} you can turn. Drag it, or use the arrow keys.`}
+      aria-label={`A pixel ${CAMERA.name} you can turn. Drag it, or use the arrow keys. Space presses the shutter.`}
     >
-      <span class="wait px">Loading...</span>
+      {
+        camPoster("desk") && camPoster("phone") ? (
+          <picture class="cam-poster" aria-hidden="true">
+            <source media="(max-width: 639px)" srcset={camPoster("phone")} />
+            <img src={camPoster("desk")} alt="" />
+          </picture>
+        ) : (
+          <span class="wait px">Loading...</span>
+        )
+      }
       <div class="slot-foot px">
         <span>Drag to turn</span>
-        <button type="button" class="glass" data-cam-pause hidden>Pause</button>
+        <span class="cam-keys">
+          <button
+            type="button"
+            class="glass"
+            data-cam-shoot
+            data-track="about:shoot"
+            hidden>Shoot</button
+          >
+          <button type="button" class="glass" data-cam-pause hidden
+            >Pause</button
+          >
+        </span>
       </div>
     </div>
     <div class="lenses" role="radiogroup" aria-label="Lens" data-lenses>
@@ -997,6 +1026,32 @@ const srcset = (kind: "land" | "tall") =>
   }
   .slot:global(.cam-ready) .wait {
     display: none;
+  }
+  /* Same frame as the camera's first, so the swap doesn't show. */
+  .cam-poster,
+  .cam-poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .slot:global(.cam-ready) .cam-poster {
+    visibility: hidden;
+    transition: visibility 0s linear 220ms;
+  }
+  .slot :global(.cam-flash) {
+    position: absolute;
+    inset: 0;
+    background: #f5f8fc;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    will-change: opacity;
+  }
+  .cam-keys {
+    display: flex;
+    gap: 6px;
   }
   .slot-foot {
     position: absolute;
@@ -1634,9 +1689,39 @@ const srcset = (kind: "land" | "tall") =>
        browser is idle, and not while something is moving (the title
        screen's glass fading off About me): setting it up holds the main
        thread for a moment, which showed as a stall in that fade. Under
-       reduced motion it stays still until asked. */
+       reduced motion it stays still until asked. Its poster shows the same
+       first frame meanwhile. */
     const stage = sheet.querySelector<HTMLElement>("[data-cam]");
     const pauseBtn = sheet.querySelector<HTMLButtonElement>("[data-cam-pause]");
+    const shootBtn = sheet.querySelector<HTMLButtonElement>("[data-cam-shoot]");
+    /* Its script is fetched as soon as About me opens, or its key on the
+       title screen is pointed at, so it's here by the time About me is
+       still. A modulepreload fetches and parses it without running it. The
+       build writes the script's address into data-chunk
+       (scripts/modulepreload.mjs); the title screen alone never fetches it. */
+    const chunk = stage?.dataset.chunk ?? "";
+    let fetched = false;
+    const fetchCamera = () => {
+      const conn = (
+        navigator as Navigator & { connection?: { saveData?: boolean } }
+      ).connection;
+      if (fetched || !chunk.startsWith("/") || conn?.saveData) return;
+      fetched = true;
+      const link = document.createElement("link");
+      link.rel = "modulepreload";
+      link.href = chunk;
+      document.head.append(link);
+    };
+    const aboutOpen = () => /^#(about|projects)$/.test(location.hash);
+    if (aboutOpen()) fetchCamera();
+    window.addEventListener("hashchange", () => {
+      if (aboutOpen()) fetchCamera();
+    });
+    for (const type of ["pointerover", "focusin"])
+      document.addEventListener(type, (e) => {
+        if ((e.target as Element | null)?.closest?.('[data-key="about"]'))
+          fetchCamera();
+      });
     if (stage) {
       const whenStill = (fn: () => void, since = performance.now()) => {
         // Paused counts too: About me's panels wait paused under the title
@@ -1667,6 +1752,7 @@ const srcset = (kind: "land" | "tall") =>
               pauseBtn.hidden = false;
               pauseBtn.textContent = cam.paused ? "Turn" : "Pause";
             }
+            if (shootBtn) shootBtn.hidden = false;
           });
         whenStill(go);
       });
@@ -1676,6 +1762,7 @@ const srcset = (kind: "land" | "tall") =>
         cam.pause(!cam.paused);
         pauseBtn.textContent = cam.paused ? "Turn" : "Pause";
       });
+      shootBtn?.addEventListener("click", () => cam?.shoot());
     }
 
     sheet

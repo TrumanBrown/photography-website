@@ -6,7 +6,9 @@
  * has arrived, so a page's scripts load in rounds: four on Narrow nature,
  * which held its opening reveal about 85 ms on the live site (2026-12-17).
  * Only static imports are listed. A dynamic import() stays lazy, as its
- * author meant (the About me camera's three.js, the hobby scenes).
+ * author meant (the About me camera's three.js, the hobby scenes). A page can
+ * still ask for one early: data-chunk="camera3d" becomes the built chunk's
+ * address, and the page's script preloads it when it's about to be needed.
  *
  * Runs at the end of `astro build` (the integration in astro.config.mjs).
  */
@@ -51,6 +53,18 @@ export function addPreloads(html, importsOf) {
   return html.replace("</head>", `${links}</head>`);
 }
 
+const CHUNK_REF = /\bdata-chunk="([\w-]+)"/g;
+
+/** Each data-chunk="name" made the address of the one built chunk by that name. */
+export function addChunkRefs(html, files) {
+  return html.replace(CHUNK_REF, (whole, name) => {
+    const found = files.filter(
+      (f) => f.startsWith(`${name}.`) && f.endsWith(".js"),
+    );
+    return found.length === 1 ? `data-chunk="/_astro/${found[0]}"` : whole;
+  });
+}
+
 function* htmlFiles(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
@@ -74,10 +88,16 @@ export function addModulePreloads(dist) {
     }
     return cache.get(name);
   };
+  let files = [];
+  try {
+    files = readdirSync(join(dist, "_astro"));
+  } catch {
+    // No scripts built: nothing to point at.
+  }
   let pages = 0;
   for (const file of htmlFiles(dist)) {
     const html = readFileSync(file, "utf8");
-    const next = addPreloads(html, importsOf);
+    const next = addChunkRefs(addPreloads(html, importsOf), files);
     if (next === html) continue;
     writeFileSync(file, next);
     pages++;

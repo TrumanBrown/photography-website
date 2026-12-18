@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addPreloads, chunkImports } from "./modulepreload.mjs";
+import { addChunkRefs, addPreloads, chunkImports } from "./modulepreload.mjs";
 
 describe("chunkImports", () => {
   it("finds static imports and re-exports but leaves import() lazy", () => {
@@ -42,5 +42,28 @@ describe("addPreloads", () => {
   it("leaves a page without module scripts alone", () => {
     const html = "<html><head></head><body><p>hi</p></body></html>";
     expect(addPreloads(html, importsOf)).toBe(html);
+  });
+});
+
+describe("addChunkRefs", () => {
+  it("points a lazy chunk's name at its built address, only when it's one file", () => {
+    const files = [
+      "camera3d.DR1exj4V.js",
+      "camera3d.DR1exj4V.js.map",
+      "three.A.js",
+      "gl.B.js",
+      "gl.C.js",
+    ];
+    expect(addChunkRefs('<div data-cam data-chunk="camera3d">', files)).toBe(
+      '<div data-cam data-chunk="/_astro/camera3d.DR1exj4V.js">',
+    );
+    // Two by that name, or none: left as it was, and the page's script
+    // falls back to loading it when it's needed.
+    expect(addChunkRefs('<i data-chunk="gl">', files)).toBe(
+      '<i data-chunk="gl">',
+    );
+    expect(addChunkRefs('<i data-chunk="nope">', files)).toBe(
+      '<i data-chunk="nope">',
+    );
   });
 });

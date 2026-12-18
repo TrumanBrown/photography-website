@@ -26,6 +26,7 @@ import {
   MeshBasicMaterial,
   Object3D,
   PerspectiveCamera,
+  Raycaster,
   Scene,
   Shape,
   ShaderMaterial,
@@ -37,6 +38,18 @@ import {
   WebGLRenderer,
 } from "three";
 import type { Lens } from "@/lib/about";
+import {
+  DIAL_STEP,
+  FLASH_GAP_MS,
+  FLASH_MS,
+  REVIEW_MS,
+  SCREEN_OPEN,
+  dialAngle,
+  flashLevel,
+  hingeAngle,
+  pressDepth,
+  reviewLevel,
+} from "@/lib/camera-moves";
 
 type LensId = Lens["id"];
 type Part =
@@ -46,6 +59,7 @@ type Part =
   | "dark"
   | "glass"
   | "screen"
+  | "lcd"
   | "barrel"
   | "ring"
   | "badge"
@@ -196,24 +210,35 @@ function buildBody(): Group {
   g.add(part(lamp, "glass", (m) => m.position.set(-24, 22, zf + 0.4)));
 
   // Top: mode dial, the rear control dial in the corner, the shutter button
-  // on the grip with the front dial round it, C1 and record.
-  g.add(
-    part(ribbedCyl(12.6, 6.5, 44, 0.45), "ring", (m) =>
-      m.position.set(-18, 39.5, -2),
-    ),
+  // on the grip with the front dial round it, C1 and record. The mode dial
+  // and the shutter sit in their own groups so a press can turn or push them
+  // (`act` names what a tap on them does).
+  const mode = new Group();
+  mode.position.set(-18, 39.5, -2);
+  mode.userData.act = "mode";
+  mode.add(part(ribbedCyl(12.6, 6.5, 44, 0.45), "ring"));
+  mode.add(part(cyl(10.6, 0.8, 48), "body", (m) => m.position.set(0, 3.6, 0)));
+  // An index mark on the dial's top, so a turn shows.
+  mode.add(
+    part(new BoxGeometry(2.4, 1, 6), "white", (m) => m.position.set(0, 4, 7)),
   );
-  g.add(part(cyl(10.6, 0.8, 48), "body", (m) => m.position.set(-18, 43.1, -2)));
+  g.add(mode);
   g.add(
     part(ribbedCyl(11.5, 5.4, 48, 0.4), "ring", (m) =>
       m.position.set(-45, 33.6, -13),
     ),
   );
   g.add(
-    part(ribbedCyl(9.6, 3.2, 40, 0.35), "ring", (m) =>
-      m.position.set(-45, 33.6, 30),
-    ),
+    part(ribbedCyl(9.6, 3.2, 40, 0.35), "ring", (m) => {
+      m.position.set(-45, 33.6, 30);
+      m.userData.act = "shutter";
+    }),
   );
-  g.add(part(cyl(5.2, 3.2, 32), "metal", (m) => m.position.set(-45, 35.8, 30)));
+  const shutter = new Group();
+  shutter.position.set(-45, 35.8, 30);
+  shutter.userData.act = "shutter";
+  shutter.add(part(cyl(5.2, 3.2, 32), "metal"));
+  g.add(shutter);
   g.add(part(cyl(3.6, 1.8, 24), "body", (m) => m.position.set(-33, 37.8, 9)));
   g.add(part(cyl(3.2, 1.6, 24), "badge", (m) => m.position.set(-4, 32.8, -8)));
   // Hot shoe over the mount.
@@ -229,15 +254,21 @@ function buildBody(): Group {
   );
 
   // Back: the screen, the EVF eyecup at top left seen from behind (+x), the
-  // thumb rest and the control wheel.
-  g.add(
-    part(slab(roundRect(78, 52, 3.5, 13, -6), zb - 6.5, zb + 0.6, 1.2), "body"),
-  );
-  g.add(
-    part(new BoxGeometry(70, 44, 0.6), "screen", (m) =>
-      m.position.set(13, -6, zb - 6.6),
+  // thumb rest and the control wheel. The screen hangs on a hinge at its
+  // left edge seen from behind, like the a6700's vari-angle screen, so a tap
+  // swings it out.
+  const hinge = new Group();
+  hinge.position.set(52, 0, zb - 3);
+  hinge.userData.act = "screen";
+  const panel = slab(roundRect(78, 52, 3.5, 13, -6), zb - 6.5, zb + 0.6, 1.2);
+  panel.translate(-52, 0, -(zb - 3));
+  hinge.add(part(panel, "body"));
+  hinge.add(
+    part(new BoxGeometry(70, 44, 0.6), "lcd", (m) =>
+      m.position.set(13 - 52, -6, -3.6),
     ),
   );
+  g.add(hinge);
   g.add(
     part(slab(roundRect(30, 22, 5, 42, 21), zb - 9, zb + 0.4, 2), "rubber"),
   );
@@ -533,12 +564,12 @@ const VS = `
  */
 const FS = `
   uniform vec3 uC0; uniform vec3 uC1; uniform vec3 uC2; uniform vec3 uC3;
-  uniform vec3 uLight; uniform float uBias;
+  uniform vec3 uLight; uniform float uBias; uniform float uFlash;
   varying vec3 vN;
   float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
   float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
   void main() {
-    float l = max(dot(normalize(vN), normalize(uLight)), 0.0) * 0.85 + uBias;
+    float l = max(dot(normalize(vN), normalize(uLight)), 0.0) * 0.85 + uBias + uFlash;
     l += (bayer4(gl_FragCoord.xy) - 0.5) * 0.16;
     vec3 c = l > 0.86 ? uC3 : l > 0.52 ? uC2 : l > 0.22 ? uC1 : uC0;
     gl_FragColor = vec4(c, 1.0);
@@ -552,6 +583,7 @@ const BIAS: Record<Part, number> = {
   dark: -0.7,
   glass: -0.12,
   screen: -0.45,
+  lcd: -0.45,
   barrel: 0.2,
   ring: -0.02,
   badge: 0.3,
@@ -572,14 +604,23 @@ export interface CameraOptions {
 export interface Camera {
   setLens(id: LensId): void;
   pause(paused: boolean): void;
+  /** Press the shutter: the button dips, a flash, the shot on the screen. */
+  shoot(): void;
   readonly paused: boolean;
 }
+
+type Act = "shutter" | "mode" | "screen";
 
 export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.imageRendering = "pixelated";
   el.appendChild(canvas);
+  // The flash: the panel lights up white for a moment over the camera.
+  const flash = document.createElement("div");
+  flash.className = "cam-flash";
+  flash.setAttribute("aria-hidden", "true");
+  el.appendChild(flash);
   const renderer = new WebGLRenderer({
     canvas,
     antialias: false,
@@ -614,6 +655,8 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
     accent.clone().lerp(new Color("#ffffff"), 0.35),
   ];
   const mats = new Map<Part, ShaderMaterial>();
+  // One uniform for every part, so the flash lights the whole camera.
+  const lit = { value: 0 };
   function matFor(p: Part): ShaderMaterial {
     let m = mats.get(p);
     if (!m) {
@@ -628,6 +671,7 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
           uC3: { value: cols[3] },
           uLight: { value: light },
           uBias: { value: BIAS[p] },
+          uFlash: lit,
         },
       });
       mats.set(p, m);
@@ -661,6 +705,17 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
     }
   }
   dress(body);
+  // The parts a tap works.
+  const group = (act: Act) =>
+    body.children.find(
+      (o): o is Group => o instanceof Group && o.userData.act === act,
+    )!;
+  const shutterBtn = group("shutter");
+  const modeDial = group("mode");
+  const hinge = group("screen");
+  const shutterY = shutterBtn.position.y;
+  const hingeZ = hinge.position.z;
+  const lcdBias = matFor("lcd").uniforms.uBias;
 
   const lenses = new Map<LensId, Group>();
   function lensGroup(id: LensId): Group {
@@ -687,8 +742,14 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
     yaw: number;
     pitch: number;
     t: number;
+    t0: number;
     lx: number;
   } | null = null;
+  // Pressed parts: when each was pressed, and where the moving ones are going.
+  let shotAt = -Infinity;
+  let flashAt = -Infinity;
+  const screen = { from: 0, to: 0, now: 0, at: -Infinity };
+  const dial = { from: 0, to: 0, now: 0, at: -Infinity };
 
   function resize(): void {
     const w = el.clientWidth;
@@ -714,6 +775,7 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
       yaw,
       pitch,
       t: performance.now(),
+      t0: performance.now(),
       lx: e.clientX,
     };
     el.setPointerCapture(e.pointerId);
@@ -721,7 +783,10 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
     loop();
   });
   el.addEventListener("pointermove", (e) => {
-    if (!drag) return;
+    if (!drag) {
+      if (e.pointerType === "mouse") hover(e.clientX, e.clientY);
+      return;
+    }
     const now = performance.now();
     vyaw = ((e.clientX - drag.lx) * 0.012) / Math.max(8, now - drag.t);
     drag.t = now;
@@ -733,14 +798,35 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
     );
     dirty = true;
   });
-  const end = () => {
+  const end = (e: PointerEvent) => {
+    const d = drag;
     drag = null;
     el.classList.remove("dragging");
+    // A press that barely moved is a tap on whatever part is under it.
+    if (
+      d &&
+      e.type === "pointerup" &&
+      Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6 &&
+      performance.now() - d.t0 < 600
+    ) {
+      const act = actAt(e.clientX, e.clientY);
+      if (act) {
+        yaw = d.yaw;
+        pitch = d.pitch;
+        vyaw = 0;
+        press(act);
+      }
+    }
     loop();
   };
   el.addEventListener("pointerup", end);
   el.addEventListener("pointercancel", end);
   el.addEventListener("keydown", (e) => {
+    if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      if (!e.repeat) shoot();
+      return;
+    }
     const step = e.shiftKey ? 0.6 : 0.26;
     if (e.key === "ArrowLeft") yaw -= step;
     else if (e.key === "ArrowRight") yaw += step;
@@ -752,6 +838,114 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
     dirty = true;
     loop();
   });
+
+  // What a tap at (x, y) on the page lands on: the first part the ray from
+  // the eye meets, so a part hidden behind the body can't be pressed. The
+  // shutter is small on a phone, so a tap within 18 px of it counts while
+  // it's in view.
+  const ray = new Raycaster();
+  const ndc = new Vector2();
+  const at = new Vector3();
+  // Open, the screen shows nearly edge-on, so any tap on the camera that
+  // isn't on another control folds it back.
+  function firstAct(): Act | null {
+    rig.rotation.set(pitch, yaw, 0, "XYZ");
+    scene.updateMatrixWorld();
+    const parts: Mesh[] = [];
+    model.traverse((o) => {
+      if (o instanceof Mesh && o.userData.part) parts.push(o);
+    });
+    const hit = ray.intersectObjects(parts, false)[0];
+    if (!hit) return null;
+    for (let o: Object3D | null = hit.object; o; o = o.parent)
+      if (o.userData.act) return o.userData.act as Act;
+    return screen.to !== 0 ? "screen" : null;
+  }
+  function actAt(x: number, y: number): Act | null {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    ndc.set(
+      ((x - r.left) / r.width) * 2 - 1,
+      -((y - r.top) / r.height) * 2 + 1,
+    );
+    ray.setFromCamera(ndc, camera);
+    const act = firstAct();
+    if (act) return act;
+    shutterBtn.getWorldPosition(at).project(camera);
+    const sx = r.left + ((at.x + 1) / 2) * r.width;
+    const sy = r.top + ((1 - at.y) / 2) * r.height;
+    if (Math.hypot(x - sx, y - sy) > 18) return null;
+    ndc.set(at.x, at.y);
+    ray.setFromCamera(ndc, camera);
+    return firstAct() === "shutter" ? "shutter" : null;
+  }
+  // A mouse over a part that does something gets a pointing hand.
+  let hoverAt = 0;
+  function hover(x: number, y: number): void {
+    const now = performance.now();
+    if (now - hoverAt < 80) return;
+    hoverAt = now;
+    el.style.cursor = actAt(x, y) ? "pointer" : "";
+  }
+
+  function shoot(): void {
+    const now = performance.now();
+    shotAt = now;
+    if (!reduce() && now - flashAt >= FLASH_GAP_MS) {
+      flashAt = now;
+      flash.animate([{ opacity: 0.7 }, { opacity: 0 }], {
+        duration: FLASH_MS,
+        easing: "cubic-bezier(0.3, 0, 0.6, 1)",
+      });
+    }
+    dirty = true;
+    loop();
+  }
+  function press(act: Act): void {
+    if (act === "shutter") return shoot();
+    const part = act === "screen" ? screen : dial;
+    part.from = part.now;
+    part.to =
+      act === "screen"
+        ? part.to === 0
+          ? SCREEN_OPEN
+          : 0
+        : part.to + DIAL_STEP;
+    if (reduce()) {
+      part.now = part.to;
+      part.at = -Infinity;
+    } else part.at = performance.now();
+    dirty = true;
+    loop();
+  }
+  /** Moves each pressed part to where it is at `now`; true while any moves. */
+  function pressed(now: number): boolean {
+    const sinceShot = now - shotAt;
+    shutterBtn.position.y = shutterY - 1.6 * pressDepth(sinceShot);
+    lcdBias.value = BIAS.lcd + 1.25 * reviewLevel(sinceShot);
+    lit.value = reduce() ? 0 : 0.9 * flashLevel(now - flashAt);
+    for (const [part, ease] of [
+      [screen, hingeAngle],
+      [dial, dialAngle],
+    ] as const) {
+      if (part.at === -Infinity) continue;
+      part.now = ease(part.from, part.to, now - part.at);
+      if (Math.abs(part.now - part.to) < 1e-4) {
+        part.now = part.to;
+        part.at = -Infinity;
+      }
+    }
+    hinge.rotation.y = screen.now;
+    // Out from the back a little before it swings, clear of the eyecup.
+    hinge.position.z = hingeZ - 5 * Math.min(1, (screen.now / SCREEN_OPEN) * 4);
+    modeDial.rotation.y = dial.now;
+    return (
+      sinceShot < REVIEW_MS ||
+      lit.value > 0 ||
+      screen.at !== -Infinity ||
+      dial.at !== -Infinity
+    );
+  }
 
   const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
   const easeIn = (t: number) => t * t;
@@ -804,9 +998,12 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(frame);
   }
-  const moving = () => !paused || drag || swap || Math.abs(vyaw) > 0.00004;
+  let busy = false;
+  const moving = () =>
+    !paused || drag || swap || busy || Math.abs(vyaw) > 0.00004;
   function frame(now: number): void {
-    const dt = Math.min(64, now - last) / 1000;
+    // The first frame doesn't turn yet, so it matches the poster it covers.
+    const dt = first ? 0 : Math.min(64, now - last) / 1000;
     last = now;
     if (!drag) {
       if (Math.abs(vyaw) > 0.00004) {
@@ -818,6 +1015,9 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
         dirty = true;
       }
     }
+    const wasBusy = busy;
+    busy = pressed(now);
+    if (busy || wasBusy) dirty = true;
     if (swap) {
       // 130 ms off with a twist, 150 ms on with the twist back.
       const t = now - swap.t0;
@@ -863,6 +1063,16 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
       "requestIdleCallback" in window
         ? requestIdleCallback(fn, { timeout: 1500 })
         : setTimeout(fn, 200);
+    // The flash's first draw compiled shaders on the press (27 ms, a late
+    // frame), so it's drawn once at 1% while the page is idle.
+    if (!reduce())
+      idle(() => {
+        flash.dataset.rehearsal = "";
+        const a = flash.animate([{ opacity: 0.01 }, { opacity: 0 }], {
+          duration: 80,
+        });
+        a.onfinish = a.oncancel = () => delete flash.dataset.rehearsal;
+      });
     const next = () => {
       const id = ids.shift();
       if (!id) return;
@@ -894,6 +1104,7 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
       paused = p;
       loop();
     },
+    shoot,
     get paused() {
       return paused;
     },

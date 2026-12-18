@@ -84,6 +84,7 @@ const ABOUT: Record<string, string> = {
   "write-to-me": "Write to me",
   lens: "a lens",
   "lens-photo": "a lens's photo",
+  shoot: "the camera's Shoot",
   animal: "an animal",
   hobby: "a hobby",
 };
