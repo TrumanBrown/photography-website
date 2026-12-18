@@ -380,18 +380,27 @@ const first = resolved[0];
       a.alt = frames[index].alt;
     }
 
+    let pending = 0;
     function show(next: number) {
       if (!frames.length) return;
       index = (next + frames.length) % frames.length;
       const frame = frames[index];
       const back = front === a ? b! : a!;
+      const ticket = ++pending;
 
+      // Decoded before it fades in: otherwise the fade's first frame decodes
+      // it, which held a phone's frame for 67 ms (2026-12-17).
       back.onload = () => {
-        back.classList.add("on");
-        front.classList.remove("on");
-        front.setAttribute("aria-hidden", "true");
-        back.removeAttribute("aria-hidden");
-        front = back;
+        const swap = () => {
+          if (ticket !== pending) return;
+          back.classList.add("on");
+          front.classList.remove("on");
+          front.setAttribute("aria-hidden", "true");
+          back.removeAttribute("aria-hidden");
+          front = back;
+        };
+        if (back.decode) back.decode().then(swap, swap);
+        else swap();
       };
       back.src = frame.src;
       back.srcset = frame.srcset;

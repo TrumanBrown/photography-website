@@ -8,6 +8,7 @@ import tailwindcss from 'tailwindcss';
 import sitemap from '@astrojs/sitemap';
 import { siteConfig } from './site.config';
 import { addModulePreloads } from './scripts/modulepreload.mjs';
+import hoverMedia from './scripts/postcss-hover-media.mjs';
 
 const SESSIONS_DIR = 'src/content/sessions';
 
@@ -96,7 +97,8 @@ export default defineConfig({
   vite: {
     css: {
       postcss: {
-        plugins: [tailwindcss(), autoprefixer()],
+        // Hover looks show only where there's a mouse (scripts/postcss-hover-media.mjs).
+        plugins: [tailwindcss(), hoverMedia(), autoprefixer()],
       },
     },
     build: {

@@ -14,6 +14,8 @@
  * the tab is hidden.
  */
 
+import { covered } from "../covered";
+
 export const SOUND_KEY = "puzzle-sound";
 /** Overall level before the limiter. Cues are mixed to sit well under it. */
 const VOLUME = 0.75;
@@ -29,6 +31,8 @@ let ctx: AudioContext | null = null;
 let out: GainNode | null = null;
 let noiseBuf: AudioBuffer | null = null;
 let muted = readMuted();
+/** Set by the first gesture: cues sound only after it. */
+let unlocked = false;
 let lastTick = -1;
 const watchers = new Set<(muted: boolean) => void>();
 
@@ -68,38 +72,75 @@ export function onMuted(fn: (muted: boolean) => void): () => void {
  */
 export function unlockSound(): void {
   if (muted) return;
+  unlocked = true;
   const c = audio(true);
   if (c && c.state === "suspended") c.resume().catch(() => {});
 }
 
+/**
+ * Opening the audio device holds the main thread: `new AudioContext()` took
+ * 81 to 84 ms in Brave on Windows (2026-12-17), and made on a puzzle's first
+ * tap it held the frame that starts the pin drop for 80 to 127 ms. So the
+ * context is made ahead, once the page is idle and nothing on it moves. Made
+ * without a gesture it waits suspended (Chromium logs a console note saying
+ * so), and nothing sounds until `unlockSound()` runs in the first tap, as
+ * before.
+ */
+function prepareSound(): void {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  const later = (fn: () => void) =>
+    typeof window.requestIdleCallback === "function"
+      ? window.requestIdleCallback(fn, { timeout: 3000 })
+      : window.setTimeout(fn, 1500);
+  const attempt = () =>
+    later(() => {
+      if (ctx || muted) return;
+      const moving =
+        covered() ||
+        document.hidden ||
+        (typeof document.getAnimations === "function" &&
+          document.getAnimations().some((a) => a.playState === "running"));
+      if (moving) window.setTimeout(attempt, 500);
+      else make();
+    });
+  attempt();
+}
+
+/** The context and its limiter, made once. */
+function make(): AudioContext | null {
+  if (ctx) return ctx;
+  const AC =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext })
+      .webkitAudioContext;
+  if (!AC) return null;
+  try {
+    ctx = new AC({ latencyHint: "interactive" });
+  } catch {
+    return null;
+  }
+  const limit = ctx.createDynamicsCompressor();
+  limit.threshold.value = -16;
+  limit.knee.value = 8;
+  limit.ratio.value = 6;
+  limit.attack.value = 0.002;
+  limit.release.value = 0.12;
+  out = ctx.createGain();
+  out.gain.value = VOLUME;
+  out.connect(limit);
+  limit.connect(ctx.destination);
+  return ctx;
+}
+
 function audio(create = false): AudioContext | null {
   if (muted || typeof window === "undefined") return null;
-  if (!ctx) {
-    if (!create) return null;
-    const AC =
-      window.AudioContext ??
-      (window as unknown as { webkitAudioContext?: typeof AudioContext })
-        .webkitAudioContext;
-    if (!AC) return null;
-    try {
-      ctx = new AC({ latencyHint: "interactive" });
-    } catch {
-      return null;
-    }
-    const limit = ctx.createDynamicsCompressor();
-    limit.threshold.value = -16;
-    limit.knee.value = 8;
-    limit.ratio.value = 6;
-    limit.attack.value = 0.002;
-    limit.release.value = 0.12;
-    out = ctx.createGain();
-    out.gain.value = VOLUME;
-    out.connect(limit);
-    limit.connect(ctx.destination);
-  }
-  if (ctx.state === "suspended") ctx.resume().catch(() => {});
+  // A context made ahead (prepareSound) stays silent until the first gesture.
+  if (!unlocked) return null;
+  if (!ctx && !(create && make())) return null;
+  const c = ctx!;
+  if (c.state === "suspended") c.resume().catch(() => {});
   if (typeof document !== "undefined" && document.hidden) return null;
-  return ctx;
+  return c;
 }
 
 interface Tone {
@@ -466,3 +507,5 @@ export function soundKey(className = "dl-key dl-key-small"): HTMLButtonElement {
   onMuted(show);
   return b;
 }
+
+prepareSound();

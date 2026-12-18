@@ -89,6 +89,29 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
     return content?.data?.msrc || src;
   });
 
+  /* PhotoSwipe puts the current photograph on screen before it has decoded,
+     to show it loading, so the first frame after the opening zoom waited on
+     the decode (20 to 45 ms on a laptop, 2026-12-17). The grid thumbnail is
+     already up while it loads, so each image is decoded first, as PhotoSwipe
+     does for the slides beside it. */
+  const decoding = new WeakSet<HTMLImageElement>();
+  const decoded = new WeakSet<HTMLImageElement>();
+  lightbox.on("contentAppendImage", (event) => {
+    const img = event.content.element;
+    if (!(img instanceof HTMLImageElement) || !img.decode || decoded.has(img))
+      return;
+    event.preventDefault();
+    if (decoding.has(img)) return;
+    decoding.add(img);
+    img
+      .decode()
+      .catch(() => undefined)
+      .finally(() => {
+        decoded.add(img);
+        event.content.appendImage();
+      });
+  });
+
   lightbox.on("uiRegister", function () {
     /* Each photograph has its own address (#photo-12), so the link copied
        here opens straight onto it. On a phone with a share sheet this is
@@ -236,8 +259,37 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
      cheap version until you reach them, so flicking through a session doesn't
      queue up tens of megabytes you never look at. It's checked again every
      time a photograph comes on screen, because PhotoSwipe rebuilds slides it
-     has dropped on the capped copy (see createUpgrader). */
-  const upgrade = createUpgrader();
+     has dropped on the capped copy (see createUpgrader). The swap itself waits
+     for a moment when nothing in the lightbox moves: showing a 6,000 px
+     original for the first time costs the GPU a long frame. */
+  const lightboxStill = () =>
+    new Promise<void>((resolve) => {
+      // Never more than this: the photo always ends on its original.
+      const giveUp = performance.now() + 1500;
+      const check = () => {
+        const pswp = lightbox.pswp;
+        const busy =
+          pswp &&
+          pswp.element?.isConnected &&
+          (pswp.opener.isOpening ||
+            pswp.opener.isClosing ||
+            pswp.animations.activeAnimations.length > 0 ||
+            pswp.gestures.isDragging ||
+            pswp.gestures.isZooming ||
+            // The loading spinner spins forever, even hidden: not motion.
+            pswp.element
+              .getAnimations({ subtree: true })
+              .some(
+                (a) =>
+                  a.playState === "running" &&
+                  a.effect?.getTiming().iterations !== Infinity,
+              ));
+        if (busy && performance.now() < giveUp) requestAnimationFrame(check);
+        else resolve();
+      };
+      check();
+    });
+  const upgrade = createUpgrader(undefined, lightboxStill);
 
   lightbox.on("afterInit", () => {
     const pswp = lightbox.pswp;

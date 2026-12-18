@@ -41,6 +41,27 @@ describe("createUpgrader", () => {
     expect(img.srcset).toBe("");
   });
 
+  it("holds a loaded original until the lightbox is still", async () => {
+    const { load, pending } = controlledLoad();
+    let still: () => void = () => undefined;
+    const whenStill = vi.fn(
+      () => new Promise<void>((resolve) => (still = resolve)),
+    );
+    const upgrade = createUpgrader(load, whenStill);
+    const img = shown();
+
+    upgrade(img, FULL);
+    expect(load).toHaveBeenCalledWith(FULL);
+    pending[0].resolve();
+    await settle();
+    expect(whenStill).toHaveBeenCalledTimes(1);
+    expect(img.src).toBe(CAPPED);
+
+    still();
+    await settle();
+    expect(img.src).toBe(FULL);
+  });
+
   it("fetches the original once per image, however often its slide comes back", async () => {
     const { load, pending } = controlledLoad();
     const upgrade = createUpgrader(load);

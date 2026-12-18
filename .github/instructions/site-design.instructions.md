@@ -98,7 +98,8 @@ About me opens included, follows the rules below.
   over 34ms between frames while it moves, at desktop and phone sizes, and none over 50ms with
   the CPU slowed four times. How, and what usually causes a gap, is in the site-motion skill.
 - Hover effects (card skim, rail peek, plate boil) are for fine pointers. Nothing on a touch
-  screen depends on them.
+  screen depends on them. The build puts every `:hover` rule behind `@media (hover: hover)`
+  (`scripts/postcss-hover-media.mjs`), so a tap on a phone never leaves a hover look behind.
 - Feedback a visitor sets off (a stamp, a points pop, a badge) lands beside the thing it's about:
   never on a photograph or an animal, and never in the middle of the screen (the first-find stamp
   sits in its own row beside the photo, [specimen.ts](../../src/lib/hobbies/specimen.ts)).

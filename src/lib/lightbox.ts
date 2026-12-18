@@ -30,8 +30,17 @@ export const loadOriginal: LoadImage = (url) =>
  * capped copy again, so it has to be upgraded again too. The original is
  * normally in the browser's cache by then (a year, immutable), so that costs
  * nothing.
+ *
+ * The swap waits for `whenStill`. The first frame that shows a 6,000 px
+ * original takes the GPU 40 to 60 ms to upload and draw, which stalled the
+ * opening zoom when the original arrived during it (2026-12-17). Fetching
+ * isn't delayed, and on a photo that's simply being looked at the swap is
+ * immediate.
  */
-export function createUpgrader(load: LoadImage = loadOriginal) {
+export function createUpgrader(
+  load: LoadImage = loadOriginal,
+  whenStill: () => Promise<void> = () => Promise.resolve(),
+) {
   const started = new WeakSet<ShownImage>();
 
   return function upgrade(
@@ -42,14 +51,16 @@ export function createUpgrader(load: LoadImage = loadOriginal) {
     if (!img || !full || img.src === full || started.has(img)) return;
 
     started.add(img);
-    load(full).then(
-      () => {
-        img.src = full;
-        img.srcset = "";
-      },
-      // Leave the capped copy up rather than break the slide, and try again
-      // the next time this photograph is on screen.
-      () => started.delete(img),
-    );
+    load(full)
+      .then(whenStill)
+      .then(
+        () => {
+          img.src = full;
+          img.srcset = "";
+        },
+        // Leave the capped copy up rather than break the slide, and try again
+        // the next time this photograph is on screen.
+        () => started.delete(img),
+      );
   };
 }

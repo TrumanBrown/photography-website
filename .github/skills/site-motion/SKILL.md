@@ -80,6 +80,8 @@ What has caused every gap so far, and the fix:
 | A page's own loop, or a watcher on `<html>`'s classes, running under a scene that covers it                                  | keep still while `covered()`, and react only to the change you care about                                                                      |
 | A canvas on the GPU drawn into one kept on the CPU (or the other way) moves its pixels across every frame                    | keep them on the same side: Narrow nature's map tiles follow the map canvas (`day-list-map.ts`)                                                |
 | Something waits for a page's scripts, which arrive in rounds as each import is found                                         | every page lists its scripts as modulepreloads (`scripts/modulepreload.mjs`), and a hover fetches them ahead (`prefetchPage` in `open.ts`)     |
+| `new AudioContext()` on the first tap opens the audio device on the main thread (80 ms)                                      | make it once the page is idle and still, and only resume it on the tap (`prepareSound` in `puzzle-sound.ts`)                                   |
+| A photo shown before it's decoded (a crossfade, PhotoSwipe's current slide), or a huge original swapped in mid-motion        | `img.decode()` before it shows (`LeadPhoto.astro`, `contentAppendImage` in `Lightbox.astro`), and swap big images when nothing moves           |
 
 ## Rapid clicks and reduced motion
 
@@ -142,7 +144,7 @@ When he sends a reel or a video, get the video itself, transcribe the audio, sam
 
 - `style-src 'unsafe-inline'` is what lets `open.ts` and `landingBootstrap` inject the `@view-transition` rule. Tightening `style-src` would break the page change.
 - A cross-document view transition needs both pages to opt in. The opt-in is removed on `pagehide` so Back doesn't fade, and Firefox gets only the rise.
-- `:hover` sticks after a tap, and several older CSS hover rules (card sheets, title underlines) aren't wrapped in `@media (hover: hover)`.
+- A tap used to leave its `:hover` look behind on phones (a button stayed tinted, card sheets stayed spread). Since 2026-12-17 the build puts every `:hover` selector behind `@media (hover: hover)` (`scripts/postcss-hover-media.mjs`, in astro.config.mjs's PostCSS), so write plain `:hover` rules; anything a touch screen needs still can't sit behind hover.
 - Reduced motion is read once at load in LeadPhoto, Lightbox and the aquarium, but live in PlateArt and `prefersReducedMotion()`.
 - `[hidden]` loses to a `display` rule; use `:not([hidden])` or a scoped `[hidden] { display: none !important }`.
 - The contact drawer and its round mail button predate the design rules. Don't copy them.

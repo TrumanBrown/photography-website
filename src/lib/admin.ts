@@ -1994,7 +1994,7 @@ function photoTile(state: EditorState, file: string): HTMLElement {
   zoom.tabIndex = -1;
   zoom.setAttribute('aria-label', `Preview ${file}`);
   zoom.className =
-    'absolute right-1 top-1 hidden rounded bg-black/70 px-1.5 py-0.5 text-[11px] text-white group-hover:block group-focus-within:block';
+    'absolute right-1 top-1 hidden rounded bg-black/70 px-1.5 py-0.5 text-[11px] text-white group-hover:block group-focus-within:block [@media(hover:none)]:block';
   zoom.textContent = '⤢';
   zoom.addEventListener('click', (event) => {
     event.stopPropagation();
