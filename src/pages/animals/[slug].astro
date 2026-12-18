@@ -327,13 +327,16 @@ const others = ANIMALS.filter((g) => g.slug !== group.slug);
     background: var(--band);
     cursor: zoom-in;
   }
-  /* Each photo says what it is and opens its session. */
+  /* Each photo says what it is, with its session under it. Side by side, the
+     session ran into the next photo's animal ("Costa RicaRhinoceros
+     katydid"), so the two stack and keep clear of the photo to the right. */
   .photos figcaption {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 2px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
     margin-top: 7px;
+    padding-right: 14px;
     font-size: 12.5px;
     line-height: 1.35;
   }
