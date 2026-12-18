@@ -865,6 +865,22 @@ describe("session descriptions", () => {
       }).join(" "),
     ).toMatch(/already say "my favorite"/);
     expect(check(fav, { others: ["B.", "C.", "D.", "E.", "F."] })).toEqual([]);
+    // "I like" is the same habit as "I love", and the way out is this
+    // page's kind of remark. A page asked for "I love" may still say it.
+    const loves = ["I love A.", "I love B.", "C.", "D.", "E."];
+    const liked =
+      "Sylvia's tree frogs and a heron in Guayacán. I like how bright the frogs are.";
+    expect(
+      check(liked, { others: loves, session: { ...crarc, slug: "session-d" } })
+        .join(" ")
+        .match(/already say "I love"\. On this page: Something he noticed/),
+    ).toBeTruthy();
+    expect(
+      check(liked.replace("I like", "I love"), {
+        others: loves,
+        session: { ...crarc, slug: "session-c" },
+      }),
+    ).toEqual([]);
     expect(
       check(
         "Such a little frog on such a little twig in Guayacán, I love it.",

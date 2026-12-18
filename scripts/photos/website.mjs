@@ -832,7 +832,7 @@ export const TAKES = [
   },
   {
     id: "plain",
-    ask: 'What stood out, said plainly the way he would, with no "such", "so cool", "I love" or "crazy": "even with the clouds that low, the peaks still showed up in the tarns", "the old stone clock towers look even better at night".',
+    ask: 'Something he noticed, said plainly the way he would, with no "such", "so cool", "I love", "I like" or "crazy": "even with the clouds that low, the peaks still showed up in the tarns", "the old stone clock towers look even better at night". Say what about it, not that it "stood out".',
     example:
       "Stone bridges and canals in Bruges, Belgium. The old town looks even better at night with the lights on the water.",
   },
@@ -849,7 +849,8 @@ export function takeFor(slug) {
 }
 
 // The formula the `plain` take keeps out.
-const FORMULA = /\b(?:such an?|so cool|i love|crazy|cool how)\b/i;
+const FORMULA =
+  /\b(?:such an?|so cool|i (?:really )?(?:love|like)|crazy|cool how)\b/i;
 
 // His take, not a report of the scenery: an opinion word, or a plain
 // judgement ("look even better", "still showed up").
@@ -904,7 +905,8 @@ export function descriptionPrompt({
   feedback = null,
 }) {
   const overused = HABITS_ACROSS.filter(
-    ([habit, share]) =>
+    ([habit, share, , mine]) =>
+      mine !== takeFor(session.slug).id &&
       others.length >= 3 &&
       others.filter((o) => habit.test(o)).length >= others.length * share,
   ).map(([, , said]) => `"${said}"`);
@@ -950,7 +952,7 @@ How to write it:
 - Start with the place or the animals, the way a search result reads, not with what he did ("Saw", "Spotted", "Found", "Visited", "I photographed", "Got to see", "I love"). Swapping one of those for another on every page reads as generated.${notes ? " His notes can open it when they say what he did." : ""}
 - Name two or three animals at most: the ones there were the most of, or the one that stood out. Never a list of everything, and no "There were also..." or "along with..." tacked on the end.
 - Never say where an animal sat or what it was on or in ("perched on branches", "clung to leaves", "rested in hands", "in clear containers"). That's the picture, not the trip.${notes ? "\n- His notes are the description: keep almost his exact words, and add the place if they don't name it." : ""}
-- Then one thing he'd point out about the place or an animal, from the captions. On this page: ${takeFor(session.slug).ask} Not an animal's colors or markings every time: the place, what an animal was doing, or how the trip went count too. Never a quip, wordplay or a punchline, never "beautiful", and no "lol" on the website.
+${notes ? "- Add nothing to his notes: no remark of your own after them." : `- Then one thing he'd point out about the place or an animal, from the captions. On this page: ${takeFor(session.slug).ask} Not an animal's colors or markings every time: the place, what an animal was doing, or how the trip went count too.`} Never a quip, wordplay or a punchline, never "beautiful", and no "lol" on the website.
 - No sentence that only reports the scenery or the weather ("Low clouds hid the upper slopes", "The castle rises above rocky slopes covered in shrubs"). That's alt text. If the weather matters, say it as part of the trip ("mostly in fog").
 - An animal that isn't identified is left out, or named with a plain word for what it is ("a duck", "a heron"). Never a vague stand-in like "dark birds" or "shaggy horned animals".
 - The month is in the title right above it, so leave it out unless the season is the point ("snow still on the peaks in August").
@@ -978,13 +980,15 @@ ${voiceGuide ? `How Truman writes (follow it):\n${voiceGuide}\n\n` : ""}${voiceR
 }
 
 // His habits, each on only some descriptions: [pattern, the most other
-// sessions that may share it, how to name it in the feedback]. At v9's
-// looser shares every page ended on one of them (2026-12-17).
+// sessions that may share it, how to name it in the feedback, the take it
+// belongs to]. At v9's looser shares every page ended on one of them
+// (2026-12-17).
 const HABITS_ACROSS = [
   // His own words, which he repeats: fine on a good share of pages.
-  [/\bi love\b/i, 0.3, "I love"],
-  [/\bsuch an?\b/i, 0.35, "such a"],
-  [/\bi (?:really )?like\b/i, 0.3, "I like"],
+  // "I love" and "I like" are one habit: capped apart, the model swapped
+  // one for the other (v10 draft, 2026-12-17).
+  [/\bi (?:really )?(?:love|like)\b/i, 0.3, "I love", "love"],
+  [/\bsuch an?\b/i, 0.35, "such a", "such"],
   // The model's, which turn into a template.
   [/\bcool\b/i, 0.15, "cool"],
   [/\bmy favou?rite\b/i, 0.15, "my favorite"],
@@ -993,6 +997,7 @@ const HABITS_ACROSS = [
   [/\blittle\b/i, 0.25, "little"],
   [/\b(?:can'?t|couldn'?t) get over\b/i, 0.1, "can't get over"],
   [/\bcrazy\b/i, 0.12, "crazy"],
+  [/\b(?:st(?:and|ood)s?|sticks?) out\b/i, 0.08, "stands out"],
   [/\btoo\.(?:\s|$)/i, 0.25, "...too."],
 ];
 
@@ -1172,14 +1177,18 @@ export function descriptionProblems(
       "It has scientific names in brackets. Use common names only; the captions have the rest.",
     );
   // His habits, spread out across sessions like across posts.
-  for (const [habit, share, said] of HABITS_ACROSS) {
+  // A page is never turned away for the remark it was asked for, and the
+  // way out is this page's kind of remark, not a synonym.
+  const take = takeFor(session?.slug);
+  for (const [habit, share, said, mine] of HABITS_ACROSS) {
     if (
+      mine !== take.id &&
       habit.test(text) &&
       others.length >= 3 &&
       others.filter((o) => habit.test(o)).length >= others.length * share
     )
       problems.push(
-        `Enough other sessions already say "${said}". Say it another way.`,
+        `Enough other sessions already say "${said}". On this page: ${take.ask}`,
       );
   }
   const littles = (text.match(/\blittle\b/gi) ?? []).length;
