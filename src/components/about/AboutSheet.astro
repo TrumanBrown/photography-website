@@ -379,7 +379,7 @@ const srcset = (kind: "land" | "tall") =>
         camPoster("desk") && camPoster("phone") ? (
           <picture class="cam-poster" aria-hidden="true">
             <source media="(max-width: 639px)" srcset={camPoster("phone")} />
-            <img src={camPoster("desk")} alt="" />
+            <img src={camPoster("desk")} alt="" draggable="false" />
           </picture>
         ) : (
           <span class="wait px">Loading...</span>
@@ -1035,6 +1035,15 @@ const srcset = (kind: "land" | "tall") =>
     width: 100%;
     height: 100%;
     image-rendering: pixelated;
+  }
+  .cam-poster {
+    pointer-events: none;
+  }
+  .slot:global(.cam-still) .slot-foot > span:first-child {
+    visibility: hidden;
+  }
+  .slot:global(.cam-still) {
+    cursor: default;
   }
   .slot:global(.cam-ready) .cam-poster {
     visibility: hidden;
@@ -1735,11 +1744,20 @@ const srcset = (kind: "land" | "tall") =>
           requestIdleCallback(fn, { timeout: 800 });
         else setTimeout(fn, 120);
       };
-      const io = new IntersectionObserver((entries) => {
-        if (!entries[0].isIntersecting) return;
-        io.disconnect();
-        const go = () =>
-          void import("@/lib/camera3d").then(({ mountCamera }) => {
+      /* Where it got to, for the note below if it never draws. */
+      let step = "waiting";
+      let started = false;
+      /* A press on the still, before the camera is ready, starts it at once,
+         and the drag carries on into it (it used to ignore drags and look
+         frozen, 2026-12-18). */
+      let held: PointerEvent | null = null;
+      const go = () => {
+        if (started) return;
+        started = true;
+        step = "loading";
+        void import("@/lib/camera3d")
+          .then(({ mountCamera }) => {
+            step = "drawing";
             const phone = innerWidth < 640;
             cam = mountCamera(stage, {
               lens: current ?? "18-135",
@@ -1748,13 +1766,50 @@ const srcset = (kind: "land" | "tall") =>
               palette: ["#122a5b", "#3c6198", "#8fb6e2", "#f5f8fc"],
               accent: "#e0743a",
             });
+            if (held) cam.grab(held);
             if (pauseBtn) {
               pauseBtn.hidden = false;
               pauseBtn.textContent = cam.paused ? "Turn" : "Pause";
             }
             if (shootBtn) shootBtn.hidden = false;
+          })
+          .catch((e: unknown) => {
+            // No WebGL, or the script didn't load: the still stays, and
+            // nothing invites a drag it can't answer.
+            stage.classList.add("cam-still");
+            step = `failed (${String((e as Error)?.message ?? e).slice(0, 80)})`;
+            report();
           });
+      };
+      /* Shown in the admin panel's errors (docs/analytics.md) if it's on
+         screen for 8 s and still hasn't drawn, with how far it got. */
+      let reported = false;
+      const report = () => {
+        if (reported || stage.classList.contains("cam-ready")) return;
+        reported = true;
+        const err = new Error(`About me camera not drawn: ${step}`);
+        if (typeof reportError === "function") reportError(err);
+        else
+          setTimeout(() => {
+            throw err;
+          });
+      };
+      stage.addEventListener("pointerdown", (e) => {
+        if (cam || e.button !== 0) return;
+        if ((e.target as Element).closest("button, a")) return;
+        held = e;
+        stage.setPointerCapture(e.pointerId);
+        io.disconnect();
+        go();
+      });
+      const release = () => (held = null);
+      stage.addEventListener("pointerup", release);
+      stage.addEventListener("pointercancel", release);
+      const io = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
         whenStill(go);
+        setTimeout(report, 8000);
       });
       io.observe(stage);
       pauseBtn?.addEventListener("click", () => {

@@ -38,6 +38,7 @@ import {
   WebGLRenderer,
 } from "three";
 import type { Lens } from "@/lib/about";
+import { prepareShutter, shutterSound } from "@/lib/camera-sound";
 import {
   DIAL_STEP,
   FLASH_GAP_MS,
@@ -604,8 +605,10 @@ export interface CameraOptions {
 export interface Camera {
   setLens(id: LensId): void;
   pause(paused: boolean): void;
-  /** Press the shutter: the button dips, a flash, the shot on the screen. */
+  /** Press the shutter: the button dips, a flash, a click, the shot on the screen. */
   shoot(): void;
+  /** Carry on a drag that began on the still before the camera was ready. */
+  grab(e: { clientX: number; clientY: number }): void;
   readonly paused: boolean;
 }
 
@@ -891,6 +894,7 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
   function shoot(): void {
     const now = performance.now();
     shotAt = now;
+    shutterSound();
     if (!reduce() && now - flashAt >= FLASH_GAP_MS) {
       flashAt = now;
       flash.animate([{ opacity: 0.7 }, { opacity: 0 }], {
@@ -980,15 +984,21 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
   // doesn't hold the page while they build. Elsewhere it draws at once.
   const parallel = renderer.extensions.has("KHR_parallel_shader_compile");
   let compiled = !parallel;
+  // Safari can leave shaders unfinished until something is drawn, so on an
+  // iPhone the wait never ended and the first frame never came (2026-12-18).
+  // After 300 ms it draws anyway, compiling what's left on the spot.
+  const settled = <T>(p: Promise<T>, ms: number) =>
+    Promise.race([p, new Promise<void>((r) => setTimeout(r, ms))]);
   if (!compiled)
-    void renderer
-      .compileAsync(scene, camera)
-      .catch(() => undefined)
-      .then(() => {
-        compiled = true;
-        dirty = true;
-        loop();
-      });
+    void settled(
+      renderer.compileAsync(scene, camera).catch(() => undefined),
+      300,
+    ).then(() => {
+      if (compiled) return;
+      compiled = true;
+      dirty = true;
+      loop();
+    });
   new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
     if (visible) loop();
@@ -1063,6 +1073,9 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
       "requestIdleCallback" in window
         ? requestIdleCallback(fn, { timeout: 1500 })
         : setTimeout(fn, 200);
+    // The click's audio device opens ahead too (`new AudioContext()` holds
+    // the main thread for about 80 ms), silent until the first press.
+    idle(prepareShutter);
     // The flash's first draw compiled shaders on the press (27 ms, a late
     // frame), so it's drawn once at 1% while the page is idle.
     if (!reduce())
@@ -1082,7 +1095,10 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
         // In the background where the browser can, since the camera is
         // turning meanwhile; a blocking compile held its frames.
         const done = parallel
-          ? renderer.compileAsync(scene, camera).catch(() => undefined)
+          ? settled(
+              renderer.compileAsync(scene, camera).catch(() => undefined),
+              1500,
+            )
           : (renderer.compile(scene, camera), Promise.resolve());
         lensHolder.remove(g);
         void done.then(() => idle(next));
@@ -1105,6 +1121,20 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
       loop();
     },
     shoot,
+    grab(e) {
+      const now = performance.now();
+      drag = {
+        x: e.clientX,
+        y: e.clientY,
+        yaw,
+        pitch,
+        t: now,
+        t0: now,
+        lx: e.clientX,
+      };
+      el.classList.add("dragging");
+      loop();
+    },
     get paused() {
       return paused;
     },

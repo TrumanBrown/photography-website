@@ -81,6 +81,7 @@ What has caused every gap so far, and the fix:
 | A canvas on the GPU drawn into one kept on the CPU (or the other way) moves its pixels across every frame                    | keep them on the same side: Narrow nature's map tiles follow the map canvas (`day-list-map.ts`)                                                |
 | Something waits for a page's scripts, which arrive in rounds as each import is found                                         | every page lists its scripts as modulepreloads (`scripts/modulepreload.mjs`), and a hover fetches them ahead (`prefetchPage` in `open.ts`)     |
 | `new AudioContext()` on the first tap opens the audio device on the main thread (80 ms)                                      | make it once the page is idle and still, and only resume it on the tap (`prepareSound` in `puzzle-sound.ts`)                                   |
+| three.js `compileAsync` before a first frame never resolving in Safari, which can leave shaders unfinished until something draws | cap the wait and draw anyway (300 ms in `camera3d.ts`, front-door lesson 19)                                                                    |
 | A photo shown before it's decoded (a crossfade, PhotoSwipe's current slide), or a huge original swapped in mid-motion        | `img.decode()` before it shows (`LeadPhoto.astro`, `contentAppendImage` in `Lightbox.astro`), and swap big images when nothing moves           |
 
 ## Rapid clicks and reduced motion
