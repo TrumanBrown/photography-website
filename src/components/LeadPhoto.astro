@@ -213,6 +213,9 @@ const first = resolved[0];
     object-fit: contain;
     opacity: 0;
     transition: opacity 900ms ease;
+    /* Its own layer from the start, so a crossfade's first frame doesn't
+       draw the photo again (up to 40 ms on a phone, 2026-12-17). */
+    will-change: opacity;
   }
   .plate img.on {
     opacity: 1;
