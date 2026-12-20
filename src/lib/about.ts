@@ -81,7 +81,7 @@ export const PROJECTS: Project[] = [
     since: "2026-10",
     media: "video",
     blurb:
-      "I put cozy videos on the TV while I work from home, so I started making my own, exactly the way I like them. Each one is 10 hours of one calm place, animated in code.",
+      "I put cozy videos on the TV while I work from home, so I started making my own. My code generates a whole Minecraft world, builds a railway through it with towns and a castle along the way, then records the train going around it in the game. The cozy rooms are paintings I animate in code.",
   },
   {
     name: "balcFlights-LED",
@@ -94,10 +94,10 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-/** The cozy-vibe-vids upload shown beside it, played only when pressed. */
+/** The newest cozy-vibe-vids upload, shown beside it and played only when pressed. */
 export const COZY_VIDEO = {
-  youtubeId: "wBFn90W5qh4",
-  title: "welcome home, critter. PNW friends in the rain",
+  youtubeId: "_9GOToPG_aQ",
+  title: "Calm train ride through my Minecraft kingdom",
 };
 
 const MONTHS = [

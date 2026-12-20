@@ -15,7 +15,7 @@ import { getCollection } from "astro:content";
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import me from "@/assets/about/me-everest.jpg";
-import poster from "@/assets/about/cozy-critter.jpg";
+import poster from "@/assets/about/cozy-kingdom-rail.jpg";
 /* The camera's first frame as a still (scripts/camera-poster.mjs), inlined so
    it shows with the panel while three.js loads. */
 const camPosters = import.meta.glob<string>(
@@ -1363,6 +1363,11 @@ const srcset = (kind: "land" | "tall") =>
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* The 3:2 frame crops a 16:9 YouTube thumbnail, and this channel's
+     thumbnails put their title on the left, so the crop comes off the right. */
+  .qp-video :global(img) {
+    object-position: left center;
   }
   .qp :global(iframe) {
     position: absolute;
