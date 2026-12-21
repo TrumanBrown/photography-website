@@ -183,7 +183,7 @@ keep what they fetched; that can't be recalled.
 
 What we do (cheap, reasonable):
 - Visible "© <Year> <Owner Name>" footer on every page, and the all-rights-reserved notice for photographs in the [README](../README.md#license).
-- `robots.txt` allows search engines to crawl page URLs but doesn't promote the blob origin.
+- `robots.txt` allows search engines to crawl page URLs but doesn't promote the blob origin. It blocks Anthropic's crawlers (ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai) from the whole site, to match the repo's MITNC-1.0 license. Robots rules are a request, so a crawler that ignores them still gets in.
 - Blob containers can't be listed, so only photos a page links to can be found.
 
 What we don't do (expensive, low value):

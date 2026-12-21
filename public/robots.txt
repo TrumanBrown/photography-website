@@ -2,5 +2,12 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+Disallow: /
+
 Sitemap: https://trumanbrown.com/sitemap-index.xml
 Sitemap: https://trumanbrown.com/image-sitemap.xml

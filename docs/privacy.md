@@ -129,7 +129,7 @@ node scripts/location.mjs blobs                                 # public photos 
 | A photo of you, your camera, favorite animals, hobbies and side projects | About me, the page under the title screen (`/#about`), from [src/lib/about.ts](../src/lib/about.ts), [src/lib/animals.ts](../src/lib/animals.ts) and [src/assets/about/](../src/assets/about/), and the animal pages at `/animals/<slug>/`. No phone number or personal email; contact goes through the form. The species count is read from your public iNaturalist profile at build time. The resume, its PDF and the job history came off the site on 2026-12-04, though they stay in the repo's git history. |
 | The video of your tank, and so your YouTube channel | The aquarium page plays it in YouTube's privacy-enhanced player and links to it on YouTube (`video` in [aquarium-keeping.json](../src/content/hobbies/aquarium-keeping.json)) |
 | What the site keeps about visitors, in plain words | `/privacy/` ([src/pages/privacy.astro](../src/pages/privacy.astro)), linked from the footer and under the contact form's Send button. Update it, and its "Last updated" date, whenever the contact form, analytics, browser storage or the outside hosts a page loads from change |
-| The site's full set of pages | Indexable by search engines (`robots.txt` allows it) |
+| The site's full set of pages | Indexable by search engines (`robots.txt` allows it, except Anthropic's crawlers, which it blocks) |
 
 ## Specifically NOT collected, exposed, or stored
 

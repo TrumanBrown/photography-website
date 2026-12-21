@@ -5,6 +5,7 @@ I'm [Truman Brown](https://trumanbrown.com/). This is the code for my site, trum
 [![Build and Deploy](https://github.com/TrumanBrown/photography-website/actions/workflows/build-and-deploy.yml/badge.svg?branch=main)](https://github.com/TrumanBrown/photography-website/actions/workflows/build-and-deploy.yml)
 [![Lint and Type Check](https://github.com/TrumanBrown/photography-website/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/TrumanBrown/photography-website/actions/workflows/lint.yml)
 [![CodeQL](https://github.com/TrumanBrown/photography-website/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/TrumanBrown/photography-website/actions/workflows/codeql.yml)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 <a href="https://trumanbrown.com/"><picture><img src="docs/images/title.jpg" alt="The title screen at trumanbrown.com: my name in pixel letters over a photo of me above a tarn in the Cascades, with glass keys for Photographs, Things to try and About me" width="49%"></picture></a>
 <a href="https://trumanbrown.com/photographs/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/photographs-dark.jpg"><img src="docs/images/photographs-light.jpg" alt="The photo archive at trumanbrown.com/photographs/: the session list and globe in the rail, a rotating lead photograph, and the first row of session cards" width="49%"></picture></a>
@@ -216,8 +217,8 @@ photography-website/
 
 ## License
 
-The **source code** in this repository is licensed under the MIT License. See [LICENSE](LICENSE).
+The **source code** in this repository is licensed under the MIT + NO CLAUDE License (MITNC-1.0). See [LICENSE](LICENSE).
 
 The **photographs, graphics, and written content** are not covered by that license. All photographs and images on the site are © Truman Brown, all rights reserved, and are not licensed for reuse. The photos themselves are not stored in this repository; they live in Azure Blob Storage and are served to the site at build time.
 
-Third-party content carries its own terms: the tide-pooling and herping reveal cards show Creative Commons photos from iNaturalist with attribution shown in the card, and those remain under their respective CC licenses. The tide pool's beaches and animals and the night drive's roadside are built from CC0 and public-domain images, credited in [docs/hobbies.md](docs/hobbies.md).
+Third-party content carries its own terms: the tide-pooling and herping reveal cards show Creative Commons photos from iNaturalist with attribution shown in the card, and those remain under their respective CC licenses. The tide pool's beaches and animals and the night drive's roadside are built from CC0 and public-domain images, credited in [docs/hobbies.md](docs/hobbies.md). The humanizer skill in `.github/skills/humanizer/` is a copy of blader/humanizer and keeps its own MIT license.
