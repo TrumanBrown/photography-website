@@ -153,7 +153,7 @@ Then run `gh workflow run build-and-deploy.yml`. A run cancelled by a newer push
 ## Gotchas
 
 - `npm run prebuild:remote` isn't read-only. It publishes the inbox, strips GPS in place, uploads derivatives, copies and thumbnails, rewrites the manifest, and its downloads are billed as egress. Don't run it just to look.
-- Admin Save sends every field it loaded. Saving between a caption run and the rebuild after it can put older text back, and the pipeline then treats that text as his edit. Edit after the post-caption build.
+- Admin Save sends every field it loaded. Saving between a caption run and the rebuild after it can put older text back, and the pipeline then treats that text as his edit. Edit after the post-caption build. On 2026-12-20 he picked covers for the five Tenerife and Portugal sessions in an /admin page opened before captions arrived, and the saves blanked all 90 captions and five descriptions. Blank fields go back to the pipeline (`ours()` in `scripts/photos/sidecars.mjs`), so `gh workflow run photos.yml` restored them in a minute without touching his picks. Text that isn't blank stays his and needs `overwrite`.
 - A session made only of iPhone HEIC photos may get the build date unless its sidecar has a `date`, because the HEIC derivative carries no EXIF.
 - The uploader doesn't lower-case folder names. Re-uploading identical files gives them new ETags, so they're downloaded and copied again.
 - `places/<region>/` hubs exist only for regions with two or more sessions, and nothing links to them except the sitemap.
