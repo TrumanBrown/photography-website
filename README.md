@@ -196,7 +196,7 @@ photography-website/
 │   │   ├── scenes/            # the scene each hobby card plays when it's clicked
 │   │   └── title/             # the title screen at /: its photo's moving layers, the name, the glass keys, the eagle
 │   ├── pages/                 # one file or folder per route
-│   │   ├── .well-known/       # security.txt
+│   │   ├── .well-known/       # security.txt and tdmrep.json
 │   │   ├── admin/             # /admin/, the admin panel (its API needs GitHub sign-in)
 │   │   ├── animals/           # /animals/<slug>/, every photo of one of my favorite animals
 │   │   ├── hobbies/           # /hobbies/ (Things to try) and a page per hobby
@@ -219,6 +219,6 @@ photography-website/
 
 The **source code** in this repository is licensed under the MIT + NO CLAUDE License (MITNC-1.0). See [LICENSE](LICENSE).
 
-The **photographs, graphics, and written content** are not covered by that license. All photographs and images on the site are © Truman Brown, all rights reserved, and are not licensed for reuse. The photos themselves are not stored in this repository; they live in Azure Blob Storage and are served to the site at build time.
+The **photographs, graphics, and written content** are not covered by that license. All photographs and images on the site are © Truman Brown, all rights reserved, and are not licensed for reuse. No one may use the photos or writing on the site to train AI. The photos themselves are not stored in this repository; they live in Azure Blob Storage and are served to the site at build time.
 
 Third-party content carries its own terms: the tide-pooling and herping reveal cards show Creative Commons photos from iNaturalist with attribution shown in the card, and those remain under their respective CC licenses. The tide pool's beaches and animals and the night drive's roadside are built from CC0 and public-domain images, credited in [docs/hobbies.md](docs/hobbies.md). The humanizer skill in `.github/skills/humanizer/` is a copy of blader/humanizer and keeps its own MIT license.

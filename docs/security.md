@@ -61,6 +61,7 @@ Delivered via [staticwebapp.config.json](../staticwebapp.config.json) `globalHea
 | `X-Frame-Options` | `DENY` | Other sites can't iframe yours (clickjacking). |
 | `Cross-Origin-Opener-Policy` | `same-origin` | A page this site opens, or one that opens it, can't reach back into it through `window.opener` (tab-nabbing, cross-window leaks). The site's own new-tab links already use `noopener`. |
 | `Cross-Origin-Resource-Policy` | `same-site` | Other sites can't embed the site's own files (scripts, fonts, plates). The photos come from Blob Storage, which this header doesn't cover. |
+| `tdm-reservation` | `1` | Reserves text and data mining, AI training included, for every page and file on the site, in the machine-readable form EU law asks for ([W3C TDMRep](https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/)). See "Hotlinking and scraping" below. |
 
 The `/admin` routes add `Cache-Control: no-store` and `X-Robots-Tag: noindex, nofollow`, so the admin shell is never cached by a browser or proxy and never listed by a search engine. `Cross-Origin-Embedder-Policy` is left off: it would block the iNaturalist photos on the hobby pages, which don't send the header it needs.
 
@@ -184,6 +185,7 @@ keep what they fetched; that can't be recalled.
 What we do (cheap, reasonable):
 - Visible "© <Year> <Owner Name>" footer on every page, and the all-rights-reserved notice for photographs in the [README](../README.md#license).
 - `robots.txt` allows search engines to crawl page URLs but doesn't promote the blob origin. It blocks Anthropic's crawlers (ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai) from the whole site, to match the repo's MITNC-1.0 license. Robots rules are a request, so a crawler that ignores them still gets in.
+- No AI training on the photos or writing. The code in the repo is MITNC-1.0, but the photos and the site's text stay all rights reserved, because MITNC would let anyone except Anthropic reuse and sell them. `/prints/` and the README say no one may use them to train AI, and the site says it three machine-readable ways from W3C TDMRep: the `tdm-reservation: 1` header above, a `tdm-reservation` meta tag in every page's head ([BaseLayout.astro](../src/layouts/BaseLayout.astro)), and [/.well-known/tdmrep.json](https://trumanbrown.com/.well-known/tdmrep.json) ([tdmrep.json.ts](../src/pages/.well-known/tdmrep.json.ts)). Blob Storage can't send a custom header, so the photo files themselves carry only what the pages around them say.
 - Blob containers can't be listed, so only photos a page links to can be found.
 
 What we don't do (expensive, low value):
