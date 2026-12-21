@@ -1,6 +1,6 @@
 ---
 name: photo-sessions
-description: "Adding, splitting, renaming and fixing photo sessions end to end: staging/ folders and iCloud zips, scripts/upload-session.sh, the private incoming container, the build's prebuild (GPS removal, HEIC and RAW conversion, build copies), the caption run that follows, _session.json sidecars, the admin panel (/admin: cover, header, rotation, captions, display order, Rebuild Site) and the checks after a deploy. Use when: Truman uploads or stages new photos or asks for a new session; a session needs splitting, merging or renaming, or photos need moving between sessions; a title, location, date, cover, header or rotation pick is wrong; the admin panel misbehaves (can't unselect a photo, thumbnails too small, frames that don't fit); a build fails after an upload or an admin save; location data turns up in a photo; or checking that a new session went live with full-res originals, captions and a globe pin."
+description: "Adding, splitting, renaming and fixing photo sessions end to end: staging/ folders and iCloud zips, scripts/upload-session.sh, the private incoming container, the build's prebuild (GPS removal, HEIC and RAW conversion, build copies), the caption run that follows, _session.json sidecars, the admin panel (/admin: cover, header, rotation, captions, display order, Rebuild Site) and the checks after a deploy. Use when: Truman uploads or stages new photos or asks for a new session; one zip from several places needs sorting into sessions by location, with the videos left out; a session needs splitting, merging or renaming, or photos need moving between sessions; a title, location, date, cover, header or rotation pick is wrong; the admin panel misbehaves (can't unselect a photo, thumbnails too small, frames that don't fit); a build fails after an upload or an admin save; location data turns up in a photo; or checking that a new session went live with full-res originals, captions and a globe pin."
 argument-hint: 'session folder or slug and the job, e.g. "staging/olympic-winter-2026: upload it" or "split tibet-spring-2026 by date"'
 ---
 
@@ -62,6 +62,19 @@ The long versions: [staging/README.md](../../../staging/README.md), [docs/image-
 - Pin: the home page line `N sessions · M photographs · P places` matches the counts in the globe caption. A gap means the gazetteer doesn't know a `location`.
 - Judge all of this on trumanbrown.com. The local `src/content/sessions/` holds stale copies, and fixtures have no Blob originals.
 
+## Sort a mixed zip into sessions by place
+
+When he hands over one iCloud zip covering several places, split it before uploading. First done on 2026-12-20: one zip of 90 photos and 24 videos became five sessions (four on Tenerife, one in Portugal).
+
+1. Check the zip with Python's `zipfile` (`testzip()`), then extract only the photos into a work folder in `staging/`, streaming each one out as it is and keeping its SHA-256. Videos (`.MOV`, `.MP4`, Live Photo clips) stay in the zip. The site doesn't take them.
+2. Read camera, capture time and GPS with `exifr`, and decode every photo with sharp (`failOn: 'warning'`) to catch damage (lesson 11). Sony files carry no GPS, so expect only the odd iPhone photo to have a position.
+3. Read the iPhone videos even though they won't be uploaded. Each has an ISO 6709 position (`+28.5664-016.2676/`) and a creation time (`2026-12-07T12:53:34+0000`) in its bytes, so a regex over the file gives a day-by-day timeline. Then place the Sony photos by time.
+4. Check the camera clock against that timeline before trusting its offset tag. In December 2026 the Sony was still on Seattle time for two days, then tagged `-01:00` while its clock showed local time. Frames matched to the minute with iPhone videos showed which.
+5. Make a contact sheet per day and look at it: landmarks confirm the place, and a frame from somewhere else stands out (a Lisbon night shot at the end of a Cabo da Roca day).
+6. Show him an HTML preview of the proposed sessions with counts, titles and folder names, and ask about anything small or mixed. His smallest session had 9 photos, so he merged two 2-photo days into a regional session.
+7. Move the files into their named folders (a rename on the same disk), check every SHA-256 against the zip, and write `_session.json` with `title`, `date` and `location`. Then add gazetteer entries (session-globe), add any hikes to `trails`, and upload.
+8. Thumbnails and sheets go in the session folder, never `staging/`, so nothing re-encoded sits beside the originals.
+
 ## Split, merge or rename a session
 
 This was done for the Tibet trip on 2026-10-14: one session became Lhasa, Shannan and Shigatse, and Nagqu, split by capture date. Blob has no rename, so:
@@ -118,6 +131,7 @@ Then run `gh workflow run build-and-deploy.yml`. A run cancelled by a newer push
 - 2026-10-14: "sometimes I can't unselect an image for rotation" (`8bb7e80`); only his rotation picks show (`f33405c`).
 - 2026-10-14: split the Tibet session in two or three, "keep images full res, keep captions the same".
 - 2026-11-17: a photo listed in /admin by file name alone is no use: "it is pointless to give a file name that I can't find easy". Any photo the admin names gets its thumbnail and a link that opens it (Analytics, Photos opened: `/sessions/<slug>/#photo-N`). The fix sat uncommitted for a month, and on 2026-12-16 he asked again: "the admin panel isn't useful unless i can quickly see info like this".
+- 2026-12-20, sorting a mixed iCloud zip by place: "make sure to keep original quality and do not lose quality no matter what." Staged files are the zip's bytes, checked by SHA-256. He merged two 2-photo days into "North coast, Tenerife" rather than giving them their own sessions, and kept the one Lisbon night shot with Cabo da Roca under "Cabo da Roca and Lisbon".
 
 ## Hard-won lessons
 

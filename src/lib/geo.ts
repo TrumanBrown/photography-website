@@ -66,6 +66,12 @@ const GAZETTEER: Record<string, Coords> = {
   // Europe
   "scottish highlands, scotland": { lat: 57.12, lon: -4.71 },
   "stockholm, sweden": { lat: 59.33, lon: 18.07 },
+  "anaga rural park, tenerife, spain": { lat: 28.55, lon: -16.21 },
+  "masca, tenerife, spain": { lat: 28.3, lon: -16.84 },
+  "north coast, tenerife, spain": { lat: 28.41, lon: -16.55 },
+  "teide national park, tenerife, spain": { lat: 28.27, lon: -16.64 },
+  "tenerife, spain": { lat: 28.29, lon: -16.63 },
+  "cabo da roca and lisbon, portugal": { lat: 38.78, lon: -9.5 },
 
   // Broad fallbacks, so somewhere new still lands on the right continent.
   california: { lat: 36.78, lon: -119.42 },
@@ -82,6 +88,8 @@ const GAZETTEER: Record<string, Coords> = {
   norway: { lat: 60.47, lon: 8.47 },
   sweden: { lat: 60.13, lon: 18.64 },
   scotland: { lat: 56.49, lon: -4.2 },
+  spain: { lat: 40.46, lon: -3.75 },
+  portugal: { lat: 39.4, lon: -8.22 },
   iceland: { lat: 64.96, lon: -19.02 },
   ecuador: { lat: -1.83, lon: -78.18 },
   peru: { lat: -9.19, lon: -75.02 },

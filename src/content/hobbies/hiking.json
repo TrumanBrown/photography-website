@@ -9,6 +9,12 @@
   "trails": {
     "heading": "Trails I've walked",
     "hikes": [
+      { "session": "tenerife-masca-gorge-december-2026" },
+      { "session": "tenerife-teide-national-park-december-2026" },
+      {
+        "session": "tenerife-anaga-rural-park-december-2026",
+        "photo": "DSC02335.JPG"
+      },
       { "session": "mt-baker-fall-2026" },
       { "session": "north-cascades-july-2026" },
       { "session": "sunrise-rainier-july-2026" },

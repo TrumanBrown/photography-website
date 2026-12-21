@@ -29,6 +29,27 @@ describe("coordsFor", () => {
       lon: -4.2,
     });
     expect(coordsFor("Stockholm, Sweden")).toEqual({ lat: 59.33, lon: 18.07 });
+    // The December 2026 trip: four Tenerife pins and one in Portugal.
+    expect(coordsFor("Anaga Rural Park, Tenerife, Spain")).toEqual({
+      lat: 28.55,
+      lon: -16.21,
+    });
+    expect(coordsFor("Masca, Tenerife, Spain")).toEqual({
+      lat: 28.3,
+      lon: -16.84,
+    });
+    expect(coordsFor("North coast, Tenerife, Spain")).toEqual({
+      lat: 28.41,
+      lon: -16.55,
+    });
+    expect(coordsFor("Teide National Park, Tenerife, Spain")).toEqual({
+      lat: 28.27,
+      lon: -16.64,
+    });
+    expect(coordsFor("Cabo da Roca and Lisbon, Portugal")).toEqual({
+      lat: 38.78,
+      lon: -9.5,
+    });
   });
 
   it("ignores case and accents", () => {
