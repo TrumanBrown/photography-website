@@ -143,6 +143,11 @@ next build publishes it to `originals/<session>/` and the site picks it up: pass
 `--build` to start that build straight away (or click "Run workflow" in GitHub
 Actions), or wait for the hourly cron, which GitHub often skips.
 
+It sends six files at a time (`UPLOAD_JOBS` in the environment or `.env` changes
+that). Each file is its own `az` call, and starting `az` and signing in takes
+longer than sending a 20 MB photo, so one at a time left the connection idle
+most of the time: 90 photos took 7 min 46 s that way.
+
 Do not include both a converted source and another image that would produce the
 same filename, such as `DSC0123.ARW` and `DSC0123.jpg`. Prebuild rejects that
 ambiguous pair. In `_session.json`, refer to converted photos by their original

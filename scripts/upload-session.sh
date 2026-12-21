@@ -462,31 +462,44 @@ if [ -n "$access" ] && [ "$access" != "None" ] && [ "$access" != "off" ]; then
 fi
 
 # az storage blob upload-batch's --pattern doesn't support brace expansion, so
-# we upload from the per-session manifest built above. A single connection per
-# file is plenty fast for personal session sizes and gives clear per-file output.
-uploaded=0
-failed=0
+# we upload from the per-session manifest built above, one az call per file.
+# Each call spends seconds starting az and signing in, longer than a 20 MB
+# photo takes to send, so UPLOAD_JOBS calls run at once (default 6).
+UPLOAD_JOBS="${UPLOAD_JOBS:-6}"
+RESULTS="$WORKDIR/results"
+: > "$RESULTS"
+running=0
 for i in "${!planned[@]}"; do
   session="${planned[$i]}"
   echo
   echo "Uploading $session..."
   while IFS=$'\t' read -r path blobname <&3; do
-    echo "  → $blobname"
-    if az storage blob upload \
-      --account-name "$STORAGE_ACCOUNT" \
-      --auth-mode login \
-      --container-name "$CONTAINER" \
-      --name "$DESTINATION/$session/$blobname" \
-      --file "$path" \
-      --overwrite true \
-      --output none 2>/dev/null; then
-      uploaded=$((uploaded + 1))
-    else
-      echo "    [FAILED] $blobname" >&2
-      failed=$((failed + 1))
+    if [ "$running" -ge "$UPLOAD_JOBS" ]; then
+      wait -n || true
+      running=$((running - 1))
     fi
+    (
+      if az storage blob upload \
+        --account-name "$STORAGE_ACCOUNT" \
+        --auth-mode login \
+        --container-name "$CONTAINER" \
+        --name "$DESTINATION/$session/$blobname" \
+        --file "$path" \
+        --overwrite true \
+        --output none 2>/dev/null; then
+        echo "  → $session/$blobname"
+        echo ok >> "$RESULTS"
+      else
+        echo "    [FAILED] $session/$blobname" >&2
+        echo failed >> "$RESULTS"
+      fi
+    ) &
+    running=$((running + 1))
   done 3< "$WORKDIR/manifest.$i"
 done
+wait
+uploaded=$(grep -c '^ok$' "$RESULTS" || true)
+failed=$(grep -c '^failed$' "$RESULTS" || true)
 
 echo
 echo "Upload summary: $uploaded succeeded, $failed failed"
