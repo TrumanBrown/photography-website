@@ -11,6 +11,7 @@
  */
 import catchesJson from '@/lib/hobbies/fishing-catches.json';
 import { FISH_BY_ID } from '@/lib/hobbies/fishing-species';
+import sheet from '@/lib/hobbies/fishing-sheet.json';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Lightbox from '@/components/Lightbox.astro';
@@ -77,6 +78,7 @@ const groups = [
 ];
 ---
 
+<link rel="preload" as="image" href={sheet.src} />
 <section data-fishing aria-label="Fishing map" class="not-prose">
   <div class="mb-4 md:hidden">
     <div class="utabs" role="radiogroup" aria-label="Choose a state" data-utabs>
@@ -115,25 +117,40 @@ const groups = [
         </div>
       </div>
     </div>
-    <div data-fish-map="wa">
-      <div class="u-label mb-1 hidden md:block">Washington</div>
-      <div
-        class="overflow-hidden border border-rule bg-paper"
-        tabindex="0"
-        role="application"
-        aria-label="Pixel map of Washington fishing waters. Tap a fish to see its species. Arrow keys pick a water, Enter opens it.">
-        <canvas
-          data-fish-canvas="wa"
-          class="block w-full"
-          aria-hidden="true"></canvas>
+    <div data-fish-map="wa" class="space-y-3">
+      <div>
+        <div class="u-label mb-1 hidden md:block">Washington</div>
+        <div
+          class="overflow-hidden border border-rule bg-paper"
+          tabindex="0"
+          role="application"
+          aria-label="Pixel map of Washington fishing waters. Tap a fish to see its species. Arrow keys pick a water, Enter opens it.">
+          <canvas
+            data-fish-canvas="wa"
+            class="block w-full"
+            aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <div>
+        <div class="u-label mb-1">Around Seattle</div>
+        <div
+          class="overflow-hidden border border-rule bg-paper"
+          tabindex="0"
+          role="application"
+          aria-label="Zoomed pixel map of Puget Sound and the waters around Seattle. Tap a fish to see its species. Arrow keys pick a water, Enter opens it.">
+          <canvas
+            data-fish-canvas="seattle"
+            class="block w-full"
+            aria-hidden="true"></canvas>
+        </div>
       </div>
     </div>
   </div>
   <p class="sr-only" aria-live="polite" data-fish-live></p>
   <p class="mt-2 max-w-[72ch] text-xs leading-relaxed text-ink-2">
     Each fish marks a lake or river I've fished. Tap one, or pick it with the arrow keys and press Enter, to see what
-    swims there. The boxed Twin Cities area gets its own zoomed map, since that area is small and I spent most of my
-    time there.
+    swims there. The boxed Twin Cities and Seattle areas get their own zoomed maps, since my spots there sit so
+    close together.
   </p>
 
   <!-- species panel -->
@@ -171,9 +188,9 @@ const groups = [
                   <div class="flex items-center justify-center border-b border-rule bg-band py-2">
                     <canvas
                       data-fish-sprite={card.fishId}
-                      width="84"
-                      height="48"
-                      style="image-rendering: pixelated; width: 84px; height: 48px"
+                      width="48"
+                      height="24"
+                      style="image-rendering: pixelated; width: 96px; height: 48px"
                       aria-hidden="true"
                     />
                   </div>

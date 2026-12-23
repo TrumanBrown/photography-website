@@ -11,6 +11,10 @@
  *   - paints a small bit of saltwater for WA's Sound/Canal,
  *   - projects each named water's marker position.
  *
+ * The Seattle map is close enough in to need a real shoreline, so its land,
+ * lakes, salt water and rivers come from the US Census (TIGERweb, public
+ * domain) instead of Natural Earth.
+ *
  * Output: src/lib/hobbies/fishing-geo.json  (masks as digit strings + markers).
  * The runtime imports that — no Natural Earth data ships to the browser.
  *
@@ -29,13 +33,33 @@ const SOURCES = {
   riversNA: NE + 'ne_10m_rivers_north_america.geojson',
 };
 
+const TIGER = 'https://tigerweb.geo.census.gov/arcgis/rest/services/';
+const SEATTLE_BBOX = [-123.05, 47.05, -121.6, 48.21]; // Puget Sound from Olympia to Arlington, and out to the Cascade foothills
+/** Everything a TIGERweb layer has in the Seattle map's box, as GeoJSON. */
+const tiger = (layer, where, simplify) =>
+  `${TIGER}${layer}/query?${new URLSearchParams({
+    where,
+    geometry: [SEATTLE_BBOX[0] - 0.05, SEATTLE_BBOX[1] - 0.05, SEATTLE_BBOX[2] + 0.05, SEATTLE_BBOX[3] + 0.05].join(','),
+    geometryType: 'esriGeometryEnvelope', spatialRel: 'esriSpatialRelIntersects', inSR: '4326', outSR: '4326',
+    outFields: 'NAME,MTFCC', f: 'geojson', resultRecordCount: '1000', maxAllowableOffset: String(simplify),
+  })}`;
+const SEATTLE_RIVERS = ['Snoqualmie', 'Skykomish', 'Snohomish', 'Sammamish', 'Green', 'Cedar', 'White', 'Puyallup', 'Stillaguamish', 'Tolt', 'Skokomish', 'Pilchuck', 'Carbon', 'Nisqually'];
+const SEATTLE = {
+  seaLand: tiger('Generalized_ACS2023/State_County/MapServer/7', "STATE='53'", 0.0005),
+  seaWater: tiger('TIGERweb/Hydro/MapServer/1', "AREAWATER > 600000 AND MTFCC <> 'H3010'", 0.0005),
+  // A river is a line where it's narrow and a shape where it's wide.
+  seaRivers: tiger('TIGERweb/Hydro/MapServer/0', SEATTLE_RIVERS.map((n) => `NAME = '${n} Riv'`).join(' OR '), 0.001),
+  seaWide: tiger('TIGERweb/Hydro/MapServer/1', SEATTLE_RIVERS.map((n) => `NAME = '${n} Riv'`).join(' OR '), 0.001),
+};
+
 const METRO_BBOX = [-94.0, 44.72, -92.75, 45.38]; // Twin Cities metro [minLon, minLat, maxLon, maxLat]
 const STATES = {
-  mn: { name: 'Minnesota', gw: 120, insetBox: METRO_BBOX, markerFilter: (w) => w.state === 'mn' && !w.metro },
-  wa: { name: 'Washington', gw: 132, markerFilter: (w) => w.state === 'wa' },
+  mn: { name: 'Minnesota', gw: 120, insetBox: METRO_BBOX, insetName: 'Twin Cities', markerFilter: (w) => w.state === 'mn' && !w.metro },
+  wa: { name: 'Washington', gw: 132, insetBox: SEATTLE_BBOX, insetName: 'Seattle', markerFilter: (w) => w.state === 'wa' && !w.seattle },
 };
 const INSETS = {
   metro: { name: 'Minnesota', gw: 132, bbox: METRO_BBOX, markerFilter: (w) => !!w.metro },
+  seattle: { name: 'Washington', gw: 132, bbox: SEATTLE_BBOX, tiger: true, markerFilter: (w) => !!w.seattle },
 };
 const MAJOR_RIVER = /mississippi|minnesota|red river|st\.? croix|rainy|columbia|snake|yakima|skagit|cowlitz|spokane|wenatchee|snoqualmie/i;
 
@@ -74,6 +98,37 @@ function bboxOf(pts) {
   let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
   for (const p of pts) { if (p[0] < a) a = p[0]; if (p[1] < b) b = p[1]; if (p[0] > c) c = p[0]; if (p[1] > d) d = p[1]; }
   return [a, b, c, d];
+}
+
+/** The Census shapes for a map cut from TIGERweb: a test for what each point is. */
+function tigerCells(data, proj, cw) {
+  const polys = (fc, keep) =>
+    fc.features.filter((f) => f.geometry && keep(f.properties)).map((f) => {
+      const parts = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+      const rings = parts.flat().map((r) => r.map(proj));
+      return { rings, bb: bboxOf(rings.flat()) };
+    });
+  // Even-odd over every ring, so islands in a sound and holes in the land work out.
+  const inAny = (list, x, y) =>
+    list.some((p) => x >= p.bb[0] && x <= p.bb[2] && y >= p.bb[1] && y <= p.bb[3] && p.rings.reduce((n, r) => n + (pointInRing(x, y, r) ? 1 : 0), 0) % 2 === 1);
+  const land = polys(data.seaLand, () => true);
+  const salt = polys(data.seaWater, (p) => p.MTFCC === 'H2051' || p.MTFCC === 'H2053');
+  const lakes = polys(data.seaWater, (p) => p.MTFCC === 'H2030' || p.MTFCC === 'H2040');
+  const river = [];
+  for (const f of [...data.seaRivers.features, ...data.seaWide.features]) {
+    const { type, coordinates: c } = f.geometry;
+    const lines = type === 'LineString' ? [c] : type === 'MultiPolygon' ? c.flat() : c;
+    for (const line of lines) {
+      const pts = line.map(proj);
+      for (let i = 1; i < pts.length; i++) river.push([...pts[i - 1], ...pts[i]]);
+    }
+  }
+  const half = cw * 0.62;
+  return (x, y) => {
+    if (inAny(salt, x, y) || !inAny(land, x, y)) return 4;
+    if (inAny(lakes, x, y)) return 2;
+    return river.some((s) => segDistSq(x, y, ...s) <= half * half) ? 3 : 1;
+  };
 }
 
 function buildState(key, cfg, data, waters) {
@@ -145,10 +200,12 @@ function buildState(key, cfg, data, waters) {
   const cw = 100 / gw, ch = H / gh;
   const stateBB = bboxOf(stateRing);
   const cells = new Array(gw * gh);
+  const census = cfg.tiger ? tigerCells(data, proj, cw) : null;
   for (let gy = 0; gy < gh; gy++) {
     const py = (gy + 0.5) * ch;
     for (let gx = 0; gx < gw; gx++) {
       const px = (gx + 0.5) * cw;
+      if (census) { cells[gy * gw + gx] = census(px, py); continue; }
       let code = 0;
       const inState = px >= stateBB[0] && px <= stateBB[2] && py >= stateBB[1] && py <= stateBB[3] && pointInRing(px, py, stateRing);
       if (inState) {
@@ -168,13 +225,27 @@ function buildState(key, cfg, data, waters) {
     }
   }
 
-  const markers = waters.filter(pick).map((w) => ({ id: w.id, fx: +tx(w.lon).toFixed(2), fy: +ty(w.lat).toFixed(2) }));
+  // On the Census map a fish sits on its water: the nearest cell of its kind.
+  const wet = { lake: 2, river: 3, sound: 4 };
+  const settle = (w) => {
+    const x = tx(w.lon), y = ty(w.lat);
+    if (!census) return [x, y];
+    let best = [x, y], far = Infinity;
+    for (let i = 0; i < cells.length; i++) {
+      if (cells[i] !== wet[w.kind]) continue;
+      const cx = ((i % gw) + 0.5) * cw, cy = (Math.floor(i / gw) + 0.5) * ch;
+      const d = (cx - x) ** 2 + (cy - y) ** 2;
+      if (d < far) { far = d; best = [cx, cy]; }
+    }
+    return best;
+  };
+  const markers = waters.filter(pick).map((w) => { const [x, y] = settle(w); return { id: w.id, fx: +x.toFixed(2), fy: +y.toFixed(2) }; });
   const counts = cells.reduce((m, c) => ((m[c] = (m[c] || 0) + 1), m), {});
   console.log(`  ${cfg.name}: ${gw}x${gh}  land=${counts[1] || 0} lake=${counts[2] || 0} river=${counts[3] || 0} sound=${counts[4] || 0}  lakes=${lakeRings.length} segs=${segs.length}`);
   const result = { name: cfg.name, gw, gh, H: +H.toFixed(2), cells: cells.join(''), markers };
   if (cfg.insetBox) {
     const [a, b, c, d] = cfg.insetBox; // [minLon, minLat, maxLon, maxLat]
-    result.inset = { x: +tx(a).toFixed(2), y: +ty(d).toFixed(2), w: +(tx(c) - tx(a)).toFixed(2), h: +(ty(b) - ty(d)).toFixed(2) };
+    result.inset = { name: cfg.insetName, x: +tx(a).toFixed(2), y: +ty(d).toFixed(2), w: +(tx(c) - tx(a)).toFixed(2), h: +(ty(b) - ty(d)).toFixed(2) };
   }
   return result;
 }
@@ -182,7 +253,7 @@ function buildState(key, cfg, data, waters) {
 async function main() {
   console.log('Loading sources…');
   const data = {};
-  for (const [k, url] of Object.entries(SOURCES)) data[k] = await cached(k, url);
+  for (const [k, url] of Object.entries({ ...SOURCES, ...SEATTLE })) data[k] = await cached(k, url);
   const waters = JSON.parse(await readFile('src/lib/hobbies/fishing-waters.json', 'utf8')).waters;
 
   const out = { generated: new Date().toISOString(), states: {}, insets: {} };

@@ -95,6 +95,12 @@
       }
     },
     {
+      "route": "/fishing/*",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
       "route": "/tidepool/*",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"

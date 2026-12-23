@@ -11,7 +11,7 @@
  * The pixel art keeps its own land and water colours, a step darker in dark
  * mode, and sits on the page's paper: the canvas leaves everything outside the
  * state clear. What goes on top of the art follows the page: the Twin Cities
- * box is a 1px ink rule with a tracked caption, names sit on paper tags in
+ * and Seattle boxes are a 1px ink rule with a tracked caption, names sit on paper tags in
  * Libre Franklin 400, and the only ring is round the fish the arrow keys are on.
  *
  * Mounted by src/components/hobbies/Fishing.astro via [data-fish-*] hooks.
@@ -21,7 +21,7 @@ import { covered, whenUncovered } from '../covered';
 import geo from './fishing-geo.json';
 import watersJson from './fishing-waters.json';
 import { FISH_BY_ID, type FishSpecies } from './fishing-species';
-import { drawFish } from './fishing-sprites';
+import { drawFish, loadFish } from './fishing-sprites';
 import {
   aimLeap,
   createAirLayer,
@@ -43,7 +43,7 @@ import {
 } from './fishing-leap';
 
 interface Marker { id: string; fx: number; fy: number; }
-interface StateGeo { name: string; gw: number; gh: number; H: number; cells: string; markers: Marker[]; inset?: { x: number; y: number; w: number; h: number }; }
+interface StateGeo { name: string; gw: number; gh: number; H: number; cells: string; markers: Marker[]; inset?: { name: string; x: number; y: number; w: number; h: number }; }
 interface Water { id: string; state: string; name: string; kind: string; r: number; species: string[]; }
 
 const INSET_KEYS = ((geo as unknown as { insets?: Record<string, StateGeo> }).insets ?? {}) as Record<string, StateGeo>;
@@ -91,11 +91,12 @@ export function initFishing(root: HTMLElement): void {
     const row = document.createElement('div');
     row.className = 'flex items-start gap-3';
     const cv = document.createElement('canvas');
-    cv.width = 64; cv.height = 38;
+    // Two screen pixels to each of the fish's.
+    cv.width = 44; cv.height = 22;
     cv.className = 'shrink-0 bg-band';
-    cv.style.width = '64px'; cv.style.height = '38px'; cv.style.imageRendering = 'pixelated';
+    cv.style.width = '88px'; cv.style.height = '44px'; cv.style.imageRendering = 'pixelated';
     const c = cv.getContext('2d');
-    if (c) { c.imageSmoothingEnabled = false; drawFish(c, f.category, 32, 20, 2.3, f.color, f.accent, -1); }
+    if (c) drawFish(c, f.id, 22, 11, 2.05);
     const txt = document.createElement('div');
     txt.className = 'min-w-0';
     const nm = document.createElement('div');
@@ -222,15 +223,13 @@ export function initFishing(root: HTMLElement): void {
     });
   });
 
-  // catch-gallery sprite thumbnails
-  root.querySelectorAll<HTMLCanvasElement>('[data-fish-sprite]').forEach((cv) => {
-    const f = FISH_BY_ID[cv.dataset.fishSprite ?? ''];
-    const c = cv.getContext('2d');
-    if (f && c) {
-      c.imageSmoothingEnabled = false;
-      const u = Math.max(2, Math.floor(cv.width / 26));
-      drawFish(c, f.category, cv.width / 2, cv.height / 2, u, f.color, f.accent, -1);
-    }
+  // The fish themselves, on every map and beside each photo of a catch.
+  void loadFish().then(() => {
+    root.querySelectorAll<HTMLCanvasElement>('[data-fish-sprite]').forEach((cv) => {
+      const c = cv.getContext('2d');
+      if (c) drawFish(c, cv.dataset.fishSprite ?? '', cv.width / 2, cv.height / 2, 2.2);
+    });
+    paintAll();
   });
 
   // animation loop (shared; pauses offscreen / hidden)
@@ -298,10 +297,13 @@ function makeView(
   }
 
   const water: Array<{ gx: number; gy: number }> = [];
+  // On open salt water the shimmer is broken into glints: whole, it crossed
+  // Puget Sound as one solid bar.
+  const glint = (gx: number, gy: number) => (gx * 7 + gy * 13) % 11 < 3;
   for (let gy = 0; gy < s.gh; gy++) {
     for (let gx = 0; gx < s.gw; gx++) {
       const c = s.cells[gy * s.gw + gx];
-      if (c === '2' || c === '3' || c === '4') water.push({ gx, gy });
+      if (c === '2' || c === '3' || (c === '4' && glint(gx, gy))) water.push({ gx, gy });
     }
   }
 
@@ -317,7 +319,8 @@ function makeView(
   // The leaps. Positions are art px on this map, and the motion itself comes
   // from fishing-leap.ts in CSS px, so every map moves at the same pace.
   type Mark = (typeof marks)[number];
-  const sizeOf = (m: Mark) => 1.05 + m.r * 1.05;
+  // A zoomed map has the room for bigger ones.
+  const sizeOf = (m: { r: number }) => (1.05 + m.r * 1.05) * (alwaysLabel ? 1.3 : 1);
   /** The waterline, art px under a fish's centre: where its shadow sits. */
   const below = (u: number) => u * 2.6;
   const bobOf = (m: Mark, now: number) => (reduce ? 0 : Math.sin(now / 520 + m.px) * 1.3);
@@ -412,7 +415,7 @@ function makeView(
       cv.height = 2 * Math.ceil(u * 5) + 2;
       const c = cv.getContext('2d')!;
       c.imageSmoothingEnabled = false;
-      drawFish(c, m.sp.category, cv.width / 2, cv.height / 2, u, m.sp.color, m.sp.accent, dir);
+      drawFish(c, m.sp.id, cv.width / 2, cv.height / 2, u, dir);
       sprites.set(id, cv);
     }
     return cv;
@@ -563,9 +566,11 @@ function makeView(
   /**
    * A name on a paper tag, centred on x with its baseline at y (CSS px).
    * Caps are the site's .u-label: 10px, tracked, upper case, in ink-2. Given
-   * more spots, it takes the first that keeps clear of every fish.
+   * more spots, it takes the first that keeps clear of every fish and of the
+   * names already up, `placed`.
    */
-  function tag(text: string, x: number, y: number, caps = false, spots: Array<(w: number) => [number, number]> = []): void {
+  type Tag = { left: number; base: number; w: number };
+  function tag(text: string, x: number, y: number, caps = false, spots: Array<(w: number) => [number, number]> = [], placed: Tag[] = []): void {
     if (!canvasFontIsReady()) return;
     const { ink } = theme();
     ctx.save();
@@ -579,13 +584,15 @@ function makeView(
       return { left, base: Math.round(Math.max(12, Math.min(cssH - 5, cy))) };
     };
     const clear = ({ left, base }: { left: number; base: number }) =>
+      placed.every((o) => left + w + 10 < o.left || left > o.left + o.w + 10 || base < o.base - 15 || base > o.base + 15) &&
       marks.every((m) => {
-        const u = (1.05 + m.r * 1.05) * k;
-        const x0 = m.px * k - u * 10, x1 = m.px * k + u * 10, y0 = m.py * k - u * 5, y1 = m.py * k + u * 5;
+        const u = sizeOf(m) * k;
+        const x0 = m.px * k - u * 8.5, x1 = m.px * k + u * 8.5, y0 = m.py * k - u * 3, y1 = m.py * k + u * 3;
         return x1 < left - 4 || x0 > left + w + 4 || y1 < base - 10 || y0 > base + 4;
       });
     const all = [place([x, y]), ...spots.map((spot) => place(spot(w)))];
     const at = all.find(clear) ?? all[0];
+    placed.push({ ...at, w });
     ctx.fillStyle = ink.paper;
     ctx.fillRect(at.left - 4, at.base - 10, Math.ceil(w) + 8, 14);
     ctx.fillStyle = caps ? ink.ink2 : ink.ink;
@@ -632,7 +639,7 @@ function makeView(
     for (const m of marks) {
       const bob = reduce ? 0 : Math.sin(now / 520 + m.px) * 1.3;
       bobs.set(m, bob);
-      const u = 1.05 + m.r * 1.05;
+      const u = sizeOf(m);
       const big = hover === m;
       const lp = leaps.get(m);
       let y = m.py + bob;
@@ -668,7 +675,7 @@ function makeView(
         actx.rect(0, 0, W, cut);
         actx.clip();
       }
-      drawFish(actx, m.sp.category, m.px, y, big ? u * 1.3 : u, m.sp.color, m.sp.accent, -1);
+      drawFish(actx, m.sp.id, m.px, y, big ? u * 1.3 : u);
       if (cut < Infinity) actx.restore();
     }
 
@@ -691,26 +698,33 @@ function makeView(
       ctx.lineWidth = 1;
       ctx.strokeRect(rx + half, ry + half, rw, rh);
       // Under the box, or beside or over it when a fish is in the way.
-      tag('Twin Cities', rx + rw / 2, ry + rh + 14, true, [
+      tag(s.inset.name, rx + rw / 2, ry + rh + 14, true, [
         (w) => [rx - 8 - w / 2, ry + rh / 2 + 4],
         () => [rx + rw / 2, ry - 6],
         (w) => [rx + rw + 8 + w / 2, ry + rh / 2 + 4],
       ]);
     }
     if (alwaysLabel) {
+      // Under its fish, or over or beside it when another name is there. The
+      // spot is picked from where the fish rests, so a bob can't swap it.
+      const placed: Tag[] = [];
       for (const m of marks) {
-        const u = 1.05 + m.r * 1.05;
-        tag(WATERS[m.id].name, m.px * k, (m.py + (bobs.get(m) ?? 0) + u * 4) * k + 13);
+        const x = m.px * k, y = m.py * k, u = sizeOf(m) * k;
+        tag(WATERS[m.id].name, x, y + u * 4 + 13, false, [
+          () => [x, y - u * 4 - 5],
+          (w) => [x + u * 9 + 6 + w / 2, y + 4],
+          (w) => [x - u * 9 - 6 - w / 2, y + 4],
+        ], placed);
       }
     } else if (hover) {
       // Above where the focus ring would be, so the two never cross.
-      const u = 1.05 + hover.r * 1.05;
+      const u = sizeOf(hover);
       tag(WATERS[hover.id].name, hover.px * k, (hover.py - u * 6.5) * k - 10);
     }
     // The one ring: round the fish the arrow keys are on, ink outside and
     // paper inside so it reads on land and water in both themes.
     if (chosen && keyboardFocused()) {
-      const u = 1.05 + chosen.r * 1.05;
+      const u = sizeOf(chosen);
       const rad = u * 6.5 * k + 3;
       const x = chosen.px * k, y = chosen.py * k;
       ctx.lineWidth = 2;
