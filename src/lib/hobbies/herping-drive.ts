@@ -15,6 +15,7 @@
  * thins a drawing dot by dot rather than fading it.
  */
 import type { HerpCategory } from "./herping-species";
+import road from "./herping-road.json";
 
 /* ----------------------------------------------------------- the dot file */
 
@@ -104,6 +105,64 @@ export const ROAD = {
 /** How far ahead anything is drawn, metres. */
 export const FAR = 95;
 
+/* --------------------------------------------------------------- the bends */
+
+/**
+ * The road's shape is a real forest road's, about four and a half miles of
+ * it, as the turn and the slope of every few metres and nothing else: which
+ * road isn't written down anywhere on purpose. Its ends meet, so it goes
+ * round for ever, and each new road (`salt`) starts somewhere else on it.
+ */
+const ROAD_M = road.step * road.bend.length;
+/** Where the first drive sets off: a short straight, then a run of bends. */
+const START = 2005;
+const RAD = Math.PI / 180;
+/** The turn of the road at `z`, radians a metre, and its slope. */
+function shapeAt(z: number, salt: number): [number, number] {
+  const at = (((z + START + (salt - 1) * 1733) % ROAD_M) + ROAD_M) % ROAD_M;
+  const p = at / road.step;
+  const i = Math.floor(p) % road.bend.length;
+  const j = (i + 1) % road.bend.length;
+  const k = p - Math.floor(p);
+  // Turns eased a little: at 7 mph a hairpin still has to fit the windscreen.
+  const bend = road.bend[i] + (road.bend[j] - road.bend[i]) * k;
+  const grade = road.grade[i] + (road.grade[j] - road.grade[i]) * k;
+  return [(bend * RAD * 0.8) / road.step, grade / 100];
+}
+
+/** Where the road goes from the car, for every metre ahead. */
+export interface Bend {
+  /** How far across it has gone, metres (right is +). */
+  dx: Float32Array;
+  /** How far up, against the slope the car is on. */
+  dh: Float32Array;
+  /** Which way the driver is looking, metres across per metre ahead. */
+  look: number;
+}
+
+export function bendAhead(z: number, salt: number): Bend {
+  const n = FAR + 3;
+  const dx = new Float32Array(n);
+  const dh = new Float32Array(n);
+  // The slope under the car, over its own length and a bit.
+  let under = 0;
+  for (let k = -4; k <= 6; k += 2) under += shapeAt(z + k, salt)[1] / 6;
+  let turn = 0;
+  for (let i = 1; i < n; i++) {
+    const [bend, grade] = shapeAt(z + i - 0.5, salt);
+    turn += bend;
+    dx[i] = dx[i - 1] + Math.sin(Math.max(-1.1, Math.min(1.1, turn)));
+    dh[i] = dh[i - 1] + (grade - under);
+  }
+  return { dx, dh, look: (dx[16] / 16) * 0.75 };
+}
+
+const between = (v: Float32Array, dz: number): number => {
+  const p = Math.max(0, Math.min(v.length - 1.001, dz));
+  const i = Math.floor(p);
+  return v[i] + (v[i + 1] - v[i]) * (p - i);
+};
+
 /** The pen: the drawn dots' radius, and the area one dot stands for at full density. */
 export const PEN = 0.75;
 export const PEN_AREA = 0.866 * (2.15 * PEN) ** 2;
@@ -117,12 +176,47 @@ export interface Camera {
   horizon: number;
   /** Where the car is along the road, metres. */
   z: number;
+  /** The road's shape ahead; straight and flat without it. */
+  bend?: Bend;
+  /** The column straight ahead of the car: the driver looks into a bend. */
+  cx: number;
+  /** For each metre ahead, the highest row the nearer road reaches: anything lower is over the crest. */
+  crest?: Float32Array;
 }
 
-export function camera(W: number, H: number, z: number): Camera {
+export function camera(
+  W: number,
+  H: number,
+  z: number,
+  salt: number | null = null,
+): Camera {
   // A phone's frame is nearly square: a longer lens, so the verges fill it.
-  return { W, H, f: W * (W < 600 ? 1.05 : 0.6), horizon: H * 0.42, z };
+  const f = W * (W < 600 ? 1.05 : 0.6);
+  const c: Camera = { W, H, f, horizon: H * 0.42, z, cx: W / 2 };
+  if (salt === null) return c;
+  c.bend = bendAhead(z, salt);
+  c.cx = W / 2 - c.bend.look * f;
+  c.crest = new Float32Array(c.bend.dh.length).fill(H);
+  for (let i = 2; i < c.crest.length; i++)
+    c.crest[i] = Math.min(
+      c.crest[i - 1],
+      c.horizon + ((ROAD.camH - c.bend.dh[i - 1]) * f) / (i - 1),
+    );
+  return c;
 }
+
+/** How far across from the car a point `x` across the road is, `dz` ahead. */
+export const across = (c: Camera, x: number, dz: number): number =>
+  x - ROAD.camX + (c.bend ? between(c.bend.dx, dz) : 0);
+
+/** How far the road has risen above the car's own slope by `dz` ahead. */
+export const rise = (c: Camera, dz: number): number =>
+  c.bend ? between(c.bend.dh, dz) : 0;
+
+/** Whether the road between here and there hides a row of the screen. */
+export const overCrest = (c: Camera, y: number, dz: number): boolean =>
+  !!c.crest &&
+  y > c.crest[Math.max(0, Math.min(c.crest.length - 1, Math.floor(dz)))] + 1.5;
 
 /** Distance ahead of the car to the bottom of the screen. */
 export function nearest(c: Camera): number {
@@ -136,10 +230,11 @@ export function project(
   h: number,
   z: number,
 ): { x: number; y: number; s: number } {
-  const s = c.f / (z - c.z);
+  const dz = z - c.z;
+  const s = c.f / dz;
   return {
-    x: c.W / 2 + (x - ROAD.camX) * s,
-    y: c.horizon + (ROAD.camH - h) * s,
+    x: c.cx + across(c, x, dz) * s,
+    y: c.horizon + (ROAD.camH - h - rise(c, dz)) * s,
     s,
   };
 }

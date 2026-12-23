@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
+  across,
+  bendAhead,
   buildTile,
   camera,
   critterArt,
@@ -9,7 +11,10 @@ import {
   eyeshine,
   FERNS,
   LIMBS,
+  overCrest,
   parseDrive,
+  project,
+  rise,
   ROAD,
   spotDistance,
   TRUNKS,
@@ -102,5 +107,45 @@ describe("eyeshine", () => {
     let x = 0;
     while (spotDistance(c, beam, beam.x + x, beam.y) < 1.2) x += 2;
     expect(at(x)).toBeGreaterThan(0.1);
+  });
+});
+
+describe("the bends", () => {
+  it("goes round for ever without a jump", () => {
+    for (let z = 0; z < 7300; z += 37) {
+      const a = bendAhead(z, 1);
+      const b = bendAhead(z + 0.05, 1);
+      // A frame's drive moves the road ahead by very little.
+      expect(Math.abs(a.dx[60] - b.dx[60])).toBeLessThan(0.5);
+      expect(Math.abs(a.dh[60] - b.dh[60])).toBeLessThan(0.1);
+      expect(Math.abs(a.look)).toBeLessThan(0.8);
+    }
+  });
+
+  it("puts the road where the dots, the animals and a tap all agree", () => {
+    const c = camera(900, 560, 400, 2);
+    for (const dz of [3, 12, 40, 80]) {
+      const p = project(c, 1, 0, c.z + dz);
+      expect(p.x).toBeCloseTo(c.cx + across(c, 1, dz) * (c.f / dz), 4);
+      expect(p.y).toBeCloseTo(
+        c.horizon + ((ROAD.camH - rise(c, dz)) * c.f) / dz,
+        4,
+      );
+    }
+  });
+
+  it("hides what's over a crest and nothing in front of it", () => {
+    let hidden = 0;
+    for (let z = 0; z < 7000; z += 60) {
+      const c = camera(900, 560, z, 1);
+      expect(overCrest(c, project(c, 0, 0, z + 4).y, 4)).toBe(false);
+      if (overCrest(c, project(c, 0, 0, z + 90).y, 90)) hidden++;
+    }
+    expect(hidden).toBeGreaterThan(0);
+  });
+
+  it("is straight and flat without a road", () => {
+    const c = camera(900, 560, 0);
+    expect([c.cx, across(c, ROAD.camX, 50), rise(c, 50)]).toEqual([450, 0, 0]);
   });
 });

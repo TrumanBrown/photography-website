@@ -41,6 +41,7 @@ import {
 import { stampFind, upgradePhoto } from "./specimen";
 import { journalHop, type HopSprite } from "./journal-hop";
 import {
+  across,
   buildTile,
   type Camera,
   camera,
@@ -56,10 +57,13 @@ import {
   MARK,
   markArea,
   nearest,
+  overCrest,
   paleness,
   parseDrive,
   PEN,
   type Prop,
+  project,
+  rise,
   ROAD,
   spotAt,
   spotDistance,
@@ -454,8 +458,12 @@ export function initHerping(root: HTMLElement): void {
   }
 
   /* --------------------------------------------------------- the world */
+  /** The camera, worked out again only when the car or the frame moves. */
+  let shape: Camera | null = null;
   function cam(): Camera {
-    return camera(W, H, carZ);
+    if (shape?.z !== carZ || shape.W !== W || shape.H !== H)
+      shape = camera(W, H, carZ, salt);
+    return shape;
   }
 
   function ensureTiles(): void {
@@ -515,9 +523,7 @@ export function initHerping(root: HTMLElement): void {
         ? dir * (ROAD.half - 0.65 + Math.random() * 0.6)
         : (Math.random() * 2 - 1) * (ROAD.half - 0.4);
       const dz = z - carZ;
-      const s = c.f / dz;
-      const sx = W / 2 + (x - ROAD.camX) * s;
-      const sy = c.horizon + ROAD.camH * s;
+      const { x: sx, y: sy } = project(c, x, 0, z);
       const crowded = animals.some(
         (o) => Math.abs(o.z - z) < 3 && Math.abs(o.x - x) < 1.2,
       );
@@ -598,7 +604,7 @@ export function initHerping(root: HTMLElement): void {
   function groundAt(c: Camera, x: number, y: number) {
     if (y <= c.horizon + 1) return null;
     const dz = (c.f * ROAD.camH) / (y - c.horizon);
-    return { xr: ((x - W / 2) * dz) / c.f, dz };
+    return { xr: ((x - c.cx) * dz) / c.f, dz };
   }
 
   /**
@@ -614,20 +620,22 @@ export function initHerping(root: HTMLElement): void {
     oz: number,
     shift: number,
   ): void {
-    const { camX, camH } = ROAD;
+    const { camH } = ROAD;
     for (let i = 0, j = 0; i < count; i++, j += MARK) {
       const dz = m[j + 2] + oz - c.z;
       if (dz < 1 || dz > FAR) continue;
       let rank = m[j + 6] + shift;
       if (rank >= 1) rank -= 1;
-      const xr = m[j] + ox - camX;
+      const xr = across(c, m[j] + ox, dz);
       const keep = keepShare(markArea(c, m[j + 5], m[j + 3], xr, dz), m[j + 4]);
       if (rank >= keep) continue;
       const s = c.f / dz;
-      const x = W / 2 + xr * s;
-      const y = c.horizon + (camH - m[j + 1]) * s;
+      const x = c.cx + xr * s;
+      const up = m[j + 1] + rise(c, dz);
+      const y = c.horizon + (camH - up) * s;
       if (x < -2 || x > W + 2 || y < -2 || y > H + 2) continue;
-      const lit = lightAt(c, beam, xr, m[j + 1], dz, x, y);
+      if (overCrest(c, y, dz)) continue;
+      const lit = lightAt(c, beam, xr, up, dz, x, y);
       if (rank >= keep * lit * 1.1) continue;
       push(x, y, PEN * (dz < 5 ? 1.15 : 1));
     }
@@ -651,8 +659,10 @@ export function initHerping(root: HTMLElement): void {
     const s = c.f / dz;
     const hPx = prop.metres * scale * s;
     const wPx = hPx * prop.aspect;
-    const bx = W / 2 + (px - ROAD.camX) * s;
-    const by = c.horizon + (ROAD.camH - lift) * s;
+    const xr0 = across(c, px, dz);
+    const up = lift + rise(c, dz);
+    const bx = c.cx + xr0 * s;
+    const by = c.horizon + (ROAD.camH - up) * s;
     const left = bx - wPx / 2;
     const top = by - hPx;
     if (left > W || left + wPx < 0 || top > H || by < 0 || hPx < 3) return;
@@ -693,7 +703,6 @@ export function initHerping(root: HTMLElement): void {
     const shift = threshold(seed);
     const wm = prop.metres * scale * prop.aspect;
     const hm = prop.metres * scale;
-    const xr0 = px - ROAD.camX;
     room(size.n);
     for (let i = 0; i < size.n; i++) {
       let rank = ranks[i] + shift;
@@ -703,11 +712,12 @@ export function initHerping(root: HTMLElement): void {
       const x = left + u * wPx;
       const y = top + V[i] * hPx;
       if (x < -2 || x > W + 2 || y < -2 || y > H + 2) continue;
+      if (overCrest(c, y, dz)) continue;
       const lit = lightAt(
         c,
         beam,
         xr0 + (u - 0.5) * wm,
-        (1 - V[i]) * hm + lift,
+        (1 - V[i]) * hm + up,
         dz,
         x,
         y,
@@ -737,8 +747,9 @@ export function initHerping(root: HTMLElement): void {
   function placeAnimal(c: Camera, a: Animal): number {
     const dz = a.z - c.z;
     const s = c.f / Math.max(0.5, dz);
-    a.sx = W / 2 + (a.x - ROAD.camX) * s;
-    a.sy = c.horizon + ROAD.camH * s;
+    const far = Math.max(0.5, dz);
+    a.sx = c.cx + across(c, a.x, far) * s;
+    a.sy = c.horizon + (ROAD.camH - rise(c, far)) * s;
     // Further off it's drawn larger than the road would make it, up to 1.7x
     // from 26 m out, so you can tell what it is before it's at your bumper.
     const t = Math.min(1, Math.max(0, (dz - 4) / 22));
@@ -750,8 +761,8 @@ export function initHerping(root: HTMLElement): void {
     const dz = placeAnimal(c, a);
     if (dz < 0.8 || dz > FAR) return;
     const k = a.len / ART_PX;
-    const lit = lightAt(c, beam, a.x - ROAD.camX, 0, dz, a.sx, a.sy);
-    if (lit < 0.02) return;
+    const lit = lightAt(c, beam, across(c, a.x, dz), 0, dz, a.sx, a.sy);
+    if (lit < 0.02 || overCrest(c, a.sy, dz)) return;
     const turn =
       (a.wiggle > 0
         ? Math.sin(a.wiggle * 22) * 0.14 * Math.min(1, a.wiggle)
@@ -854,8 +865,8 @@ export function initHerping(root: HTMLElement): void {
       const k = a.len / ART_PX;
       const e = a.art.eyes;
       const [hx, hy] = toScreen(a, e[0], 0, 0, k);
-      const shine = eyeshine(c, beam, a.x - ROAD.camX, dz, hx, hy);
-      if (shine < 0.03) continue;
+      const shine = eyeshine(c, beam, across(c, a.x, dz), dz, hx, hy);
+      if (shine < 0.03 || overCrest(c, a.sy, dz)) continue;
       const flick = reduceMotion
         ? 1
         : 0.85 + 0.15 * Math.sin(now / 110 + a.seed);
@@ -1286,8 +1297,9 @@ export function initHerping(root: HTMLElement): void {
   /** How lit an animal is, body or eyes, for tapping and for Enter. */
   function seen(c: Camera, a: Animal, at: { x: number; y: number }) {
     const dz = placeAnimal(c, a);
-    if (dz < 0.8 || dz > FAR) return { body: 0, eyes: 0 };
-    const xr = a.x - ROAD.camX;
+    if (dz < 0.8 || dz > FAR || overCrest(c, a.sy, dz))
+      return { body: 0, eyes: 0 };
+    const xr = across(c, a.x, dz);
     return {
       body: lightAt(c, at, xr, 0, dz, a.sx, a.sy),
       eyes: eyeshine(c, at, xr, dz, a.sx, a.sy),
@@ -1425,6 +1437,7 @@ export function initHerping(root: HTMLElement): void {
   // A new road: another stretch of forest, new animals on it.
   resetBtn?.addEventListener("click", () => {
     salt++;
+    shape = null;
     tiles.clear();
     populate();
     kick();
