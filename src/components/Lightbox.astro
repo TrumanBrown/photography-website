@@ -433,6 +433,15 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
     }
   }
 
+  /* The toolbar sits over the photo on a tall one, so it gets a soft fade
+     behind it, and the download icon the white of the icons beside it. */
+  .pswp__top-bar {
+    background: linear-gradient(rgb(0 0 0 / 0.55), transparent);
+  }
+  .pswp__button--download-button .pswp__icn {
+    color: var(--pswp-icon-color);
+  }
+
   /* A word, not an icon, in the toolbar's own colour and size. */
   .pswp__button--link-button,
   .pswp__button--print-button {

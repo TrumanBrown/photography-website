@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   buildLeadFrames,
@@ -197,5 +198,17 @@ describe("sitePhotoOf", () => {
     });
     expect(photo?.src).toBe("https://blob.example/originals/b.jpg");
     expect(photo?.alt).toBe("Mount Baker cover photograph");
+  });
+});
+
+describe("the archive's filter", () => {
+  it("really takes the sessions it hides off the list", () => {
+    // Preflight is off, so a row's own `display` wins over the browser's
+    // [hidden] rule unless the site says so itself.
+    const css = readFileSync(
+      new URL("../styles/global.css", import.meta.url),
+      "utf8",
+    );
+    expect(css).toMatch(/^\[hidden\] \{\s*display: none !important;/m);
   });
 });

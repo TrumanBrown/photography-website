@@ -8,7 +8,6 @@ import Footer from "@/components/Footer.astro";
 import ArchiveRail from "@/components/ArchiveRail.astro";
 import ContactForm from "@/components/ContactForm.astro";
 import { defaultPreview, previewUrl } from "@/lib/og";
-import ThemeToggle from "@/components/ThemeToggle.astro";
 
 interface Props {
   title?: string;
@@ -139,22 +138,19 @@ const ogImageAbsolute = previewImage
             hidden
           />
           <div id="page-content" class="archive-main">
-            <div class="archive-bar">
-              <a class="bar-me" href="/" data-open="page">
-                {siteConfig.ownerName}
-              </a>
-              <span class="bar-acts">
-                <ThemeToggle class="bar-theme" />
-                {siteConfig.sections.hobbies && (
-                  <a class="bar-link" href="/hobbies/" data-open="page">
-                    Things to try
-                  </a>
-                )}
-                <button id="rail-open" class="bar-button" type="button">
-                  Sessions
-                </button>
-              </span>
-            </div>
+            {/* On a phone the rail is a drawer, so its links move up here. */}
+            <Header section={section} />
+            <nav class="archive-bar" aria-label="Sessions">
+              <button
+                id="rail-open"
+                class="bar-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="archive-rail"
+              >
+                Sessions <span aria-hidden="true">→</span>
+              </button>
+            </nav>
             <main id="main" tabindex="-1" class="flex-1">
               <slot />
             </main>
@@ -238,49 +234,30 @@ const ogImageAbsolute = previewImage
     @media (max-width: 899px) {
       /* Keep anything you tab to clear of the sticky bar. */
       html {
-        scroll-padding-top: 60px;
+        scroll-padding-top: 54px;
       }
       .archive-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 14px var(--gutter, 18px);
+        display: block;
         border-bottom: 1px solid var(--rule);
         position: sticky;
         top: 0;
         background: var(--paper);
         z-index: 30;
       }
-      .archive-bar .bar-me {
-        color: var(--ink);
-        text-decoration: none;
-        font-size: 11px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-      }
-      .archive-bar .bar-acts {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-      .archive-bar .bar-link {
-        font-size: 10px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--ink);
-        text-decoration: none;
-        border-bottom: 1px solid var(--ink-2);
-      }
       .archive-bar .bar-button {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 44px;
+        align-items: center;
+        padding: 0 16px;
         font: inherit;
-        font-size: 10px;
+        font-size: 11px;
         letter-spacing: 0.16em;
         text-transform: uppercase;
         background: none;
-        border: 1px solid var(--ink);
+        border: 0;
         color: var(--ink);
-        padding: 7px 11px;
         cursor: pointer;
       }
       /* :not([hidden]) matters — a bare display:block here would override the
@@ -294,13 +271,9 @@ const ogImageAbsolute = previewImage
         z-index: 50;
       }
     }
-    /* Left to wrap, "Things to try" breaks after "to" and its underline sits
-       under "try" alone. From 360px up there's room for every label on one
-       line; only the name stacks. */
-    @media (min-width: 360px) and (max-width: 899px) {
-      .archive-bar .bar-link,
-      .archive-bar .bar-button {
-        white-space: nowrap;
+    @media (min-width: 900px) {
+      .archive-main > .site-header {
+        display: none;
       }
     }
   </style>
@@ -314,15 +287,17 @@ const ogImageAbsolute = previewImage
   <script>
     const open = document.getElementById("rail-open");
     const scrim = document.getElementById("archive-scrim");
+    const close = document.getElementById("rail-close");
     function setOpen(next: boolean) {
+      if (document.body.classList.contains("rail-open") === next) return;
       document.body.classList.toggle("rail-open", next);
       if (scrim) scrim.hidden = !next;
+      open?.setAttribute("aria-expanded", String(next));
+      (next ? close : open)?.focus({ preventScroll: true });
     }
     open?.addEventListener("click", () => setOpen(true));
     scrim?.addEventListener("click", () => setOpen(false));
-    document
-      .getElementById("rail-close")
-      ?.addEventListener("click", () => setOpen(false));
+    close?.addEventListener("click", () => setOpen(false));
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") setOpen(false);
     });

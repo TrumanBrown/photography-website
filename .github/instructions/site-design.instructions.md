@@ -125,9 +125,12 @@ About me opens included, follows the rules below.
   dragged photo covers its caption, never the reverse. Check a long caption on a phone with its
   browser bars showing (390×664) as well as on a desktop.
 - Photography pages sit in the archive shell (rail plus main) and use `var(--gutter)`. Hobby
-  pages use the header. The shell switches to the phone bar below 900px.
-- Every `<img>` has `width` and `height`. Images on the first screen (the first row of cards,
-  the first gallery photo) get `loading="eager"` and `fetchpriority="high"`, the rest are lazy.
+  pages use the header. Below 900px the shell shows that same header, with the Sessions row under
+  it: one header on every page of a phone.
+- Every `<img>` has `width` and `height`. The one biggest picture on the first screen gets
+  `fetchpriority="high"`, and nothing else does: marked the same, the first row of cards took the
+  lead photo's share of a slow line. Cards on the first screen are `loading="eager"` at low
+  priority, the rest are lazy.
   A light/dark image pair stays lazy on purpose: a lazy image that's `display: none` is never
   fetched (`PlateArt`).
 - Controls are at least 24px in both directions (WCAG 2.5.8). For touch, grow the hit area with

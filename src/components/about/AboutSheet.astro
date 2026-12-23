@@ -744,6 +744,7 @@ const srcset = (kind: "land" | "tall") =>
     top: -14px;
     left: -14px;
     width: calc(100% + 28px);
+    max-width: none;
     height: calc(100% + 28px);
     object-fit: cover;
     object-position: 42% 40%;
@@ -773,6 +774,15 @@ const srcset = (kind: "land" | "tall") =>
       inset 0 0 0 1px rgb(255 255 255 / 0.08),
       0 1px 2px rgb(4 12 28 / 0.14),
       0 14px 34px -16px rgb(4 12 28 / 0.6);
+  }
+
+  /* These sit on the bright sky, so their glass is darker for the small white
+     words on it (4.5:1 over the brightest cloud). */
+  .key-s,
+  .links a,
+  .links button,
+  .stats {
+    --g-a: 0.58;
   }
 
   .sheet {
@@ -879,7 +889,16 @@ const srcset = (kind: "land" | "tall") =>
   .home {
     margin: 12px 0 0;
     font-size: 22px;
-    text-shadow: 0 1px 0 rgb(4 12 28 / 0.45);
+    /* The name's outline, a pixel thinner. */
+    text-shadow:
+      -2px 0 0 var(--slate),
+      2px 0 0 var(--slate),
+      0 -2px 0 var(--slate),
+      0 2px 0 var(--slate),
+      -2px -2px 0 var(--slate),
+      2px -2px 0 var(--slate),
+      -2px 2px 0 var(--slate),
+      2px 2px 0 var(--slate);
   }
   .links {
     margin-top: 10px;
@@ -952,7 +971,7 @@ const srcset = (kind: "land" | "tall") =>
     display: block;
     margin-top: 3px;
     font-size: 10.5px;
-    color: rgb(245 248 252 / 0.78);
+    color: rgb(245 248 252 / 0.9);
   }
 
   .panel {
@@ -1296,6 +1315,12 @@ const srcset = (kind: "land" | "tall") =>
   }
   .pz > span:not(:last-child)::after {
     content: ",";
+    margin-right: 0.35em;
+  }
+  /* Room for a thumb: 24px tall without spreading the lines. */
+  .daily a {
+    display: inline-block;
+    line-height: 24px;
   }
   .daily a,
   .note h3 a {

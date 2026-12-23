@@ -13,8 +13,8 @@ import { siteConfig } from "../../site.config";
     <p class="mt-2 text-sm text-ink-3">
       That page doesn't exist. It may have moved when a session got a new name.
     </p>
-    <p class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
-      <a href="/" class="u-label">← Front door</a>
+    <p class="ways mt-6 flex flex-wrap justify-center gap-x-6 gap-y-1">
+      <a href="/" class="u-label">← Title screen</a>
       <a href="/#about" class="u-label">About me</a>
       <a href="/photographs/" class="u-label">All sessions</a>
       {
@@ -27,3 +27,10 @@ import { siteConfig } from "../../site.config";
     </p>
   </section>
 </BaseLayout>
+
+<style>
+  /* Tall enough for a thumb. */
+  .ways a {
+    line-height: 28px;
+  }
+</style>

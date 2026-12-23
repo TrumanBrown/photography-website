@@ -74,7 +74,7 @@ const skim = (
         formats={["webp"]}
         fallbackFormat="jpeg"
         loading={priority ? "eager" : "lazy"}
-        fetchpriority={priority ? "high" : "auto"}
+        fetchpriority={priority ? "low" : undefined}
         class="shot-img"
       />
       {

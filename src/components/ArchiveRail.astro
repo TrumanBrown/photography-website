@@ -396,12 +396,19 @@ await Promise.all(
       height: auto;
       width: 290px;
       transform: translateX(-100%);
-      transition: transform 280ms ease;
+      /* Hidden once it's out of the way: its shadow drew a line down the edge
+         of the screen, and Tab went through every session in it. */
+      visibility: hidden;
+      transition:
+        transform 280ms ease,
+        visibility 0s 280ms;
       box-shadow: 1px 0 0 var(--rule);
       z-index: 60;
     }
     :global(body.rail-open) .rail {
       transform: none;
+      visibility: visible;
+      transition: transform 280ms ease;
     }
     .rail-close {
       display: block;
@@ -609,10 +616,6 @@ await Promise.all(
       list.scrollTop = top - list.clientHeight / 2 + current.offsetHeight / 2;
     }
   }
-
-  document.getElementById("rail-close")?.addEventListener("click", () => {
-    document.body.classList.remove("rail-open");
-  });
 
   /* ---- globe ---- */
   const orb = document.getElementById("orb");

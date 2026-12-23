@@ -31,6 +31,13 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Preflight is off, so nothing else says this, and any class with a display
+   of its own would keep a hidden element on the page. The archive's filter
+   once hid every row and showed them all (2026-12-22). */
+[hidden] {
+  display: none !important;
+}
+
 @layer base {
   :root {
     /* Follows the site's own theme (html.dark), not the system's, so

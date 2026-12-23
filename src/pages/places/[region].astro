@@ -1,10 +1,11 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import type { ImageMetadata } from "astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SessionCard from "@/components/SessionCard.astro";
 import { sortSessions, sessionSlug } from "@/lib/sessions";
 import { groupByRegion, countLine, type RegionGroup } from "@/lib/places";
+import { PLACE_LINES } from "@/lib/place-lines";
 import { jsonForScript } from "@/lib/html";
 import { siteConfig } from "../../../site.config";
 
@@ -42,21 +43,14 @@ function resolveCover(
   return mod.default;
 }
 
-const toLabel = (entry: CollectionEntry<"sessions">) => entry.data.location;
-// Sub-locations still carry the region ("Limón Province, Costa Rica"), which
-// reads badly once they're listed under a heading that already names it.
-const trimRegion = (location: string) =>
-  location.replace(new RegExp(`,?\\s*${group.region}\\s*$`, "i"), "").trim();
-const places = [
-  ...new Set(
-    sessions.map(toLabel).filter(Boolean).map(trimRegion).filter(Boolean),
-  ),
-];
+const line = PLACE_LINES[group.slug];
 const years = [...new Set(sessions.map((s) => s.data.date.slice(0, 4)))].sort();
 const yearRange = years.length > 1 ? `${years[0]}–${years.at(-1)}` : years[0];
 
 const title = `${group.region} photography`;
-const description = `Photographs from ${group.region}, ${yearRange}. ${countLine(group)}.`;
+const description = line
+  ? `Photographs from ${group.region}. ${line}`
+  : `Photographs from ${group.region}, ${yearRange}. ${countLine(group)}.`;
 
 const cover = sessions[0];
 const coverFile = cover?.data.cover ?? cover?.data.images[0]?.file;
@@ -97,13 +91,7 @@ const breadcrumb = {
       <p class="u-label tabular-nums">
         {countLine(group)}{yearRange && <span> · {yearRange}</span>}
       </p>
-      {
-        places.length > 0 && (
-          <p class="max-w-prose text-sm text-ink-3">
-            Every session I've shot in {group.region}: {places.join(", ")}.
-          </p>
-        )
-      }
+      {line && <p class="max-w-prose text-sm text-ink-3">{line}</p>}
     </header>
 
     <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
