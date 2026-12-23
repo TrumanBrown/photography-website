@@ -223,6 +223,11 @@ const { title = "One day on Earth" } = Astro.props;
   .ed .dl-ui > * {
     position: absolute;
   }
+  /* Every panel's place comes from the script (layout). Until it has run they
+     would all sit in the top left corner and then jump. */
+  .ed:not(.is-set) .dl-ui {
+    visibility: hidden;
+  }
 
   /* ---------- Title and score ---------- */
 

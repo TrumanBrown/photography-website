@@ -25,6 +25,13 @@ interface Props {
 const { title = "Out of place" } = Astro.props;
 ---
 
+<!-- Every photo here comes from iNaturalist's photo host, so connect to it
+     while the script is still on its way. -->
+<link
+  rel="preconnect"
+  href="https://inaturalist-open-data.s3.amazonaws.com"
+  crossorigin="anonymous"
+/>
 <div class="dl op" data-op>
   <div class="op-map dl-map" data-op-map aria-hidden="true">
     <canvas></canvas>
@@ -34,7 +41,10 @@ const { title = "Out of place" } = Astro.props;
   <div class="dl-ui" data-op-ui>
     <header class="dl-panel op-title" data-op-title>
       <div class="op-trow">
-        <a class="dl-key dl-back op-back" href="/hobbies/"
+        <a
+          class="dl-key dl-back op-back"
+          href="/hobbies/"
+          aria-label="Things to try"
           ><span aria-hidden="true">←</span>
           <span class="op-back-word">Things to try</span></a
         >
@@ -377,10 +387,10 @@ const { title = "Out of place" } = Astro.props;
     white-space: nowrap;
   }
   .op-price {
-    color: var(--red);
+    color: #c23420;
   }
   html.dark .op-price {
-    color: #ff8a73;
+    color: #ff9c88;
   }
   .op-clue[aria-pressed="true"] {
     --k-face: var(--amber);
@@ -1147,7 +1157,10 @@ const { title = "Out of place" } = Astro.props;
   .op.is-answer .op-lock {
     visibility: hidden;
   }
-  .op.is-answer:not(.op-phone) .op-title {
+  /* On a phone the map is only as tall as three of these panels, so the score
+     goes too: the answer's card has the points. */
+  .op.is-answer .op-title,
+  .op.op-phone.is-answer .op-score {
     translate: 0 calc(-100% - 40px);
     visibility: hidden;
     transition:

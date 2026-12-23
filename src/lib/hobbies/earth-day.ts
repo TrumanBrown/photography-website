@@ -532,6 +532,7 @@ export function initEarthDay(root: HTMLElement): void {
     if (S.carded) placeCard();
     syncTilePics();
     drawView();
+    root.classList.add("is-set");
   }
 
   const dialRect = () => (S.carded ? L.smallDial : L.dial);

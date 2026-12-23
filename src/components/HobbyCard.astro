@@ -7,15 +7,16 @@ interface Props {
   entry: CollectionEntry<"hobbies">;
   /** The name its plate moves under in a page change (PlateArt). */
   vt?: string;
+  first?: boolean;
 }
 
-const { entry, vt } = Astro.props;
+const { entry, vt, first } = Astro.props;
 const slug = hobbySlug(entry);
 const { title, summary, plateNote } = entry.data;
 ---
 
 <a href={`/hobbies/${slug}/`} class="hcard" data-open="hobby">
-  <PlateArt slug={slug} size="card" vt={vt} />
+  <PlateArt slug={slug} size="card" vt={vt} first={first} />
   <h2 class="t"><span class="draw">{title}</span></h2>
   {plateNote && <span class="m">{plateNote}</span>}
   <p class="d">{summary}</p>

@@ -199,6 +199,8 @@ export interface PixelMapOptions {
   pixelScale?: () => number;
   /** The widest the world is drawn, width over height. */
   maxAspect?: number;
+  /** The narrowest the world is drawn; a narrower canvas shows its middle. */
+  minAspect?: number;
   shownWidth?: () => number;
 }
 
@@ -250,6 +252,7 @@ export function pixelMap(o: PixelMapOptions): WorldMap | null {
     colours: () => ENCODED,
     pixelScale: o.pixelScale ?? (() => 0.25),
     maxAspect: o.maxAspect ?? 2,
+    minAspect: o.minAspect,
     shownWidth: o.shownWidth,
     drawOverlay(ctx, wm) {
       const c = ctx.canvas;

@@ -63,6 +63,7 @@ import {
   type LonLat,
   type MapFrame,
 } from "./pixel-game";
+import { shortTurn } from "./day-list-map";
 import {
   MORE_PER_DAY,
   dailyRound,
@@ -380,6 +381,22 @@ export function initOutOfPlace(root: HTMLElement): void {
   const unit = () => (phone ? 2 : 4);
   const snap = (v: number) => Math.round(v / unit()) * unit();
 
+  /**
+   * A hand's home from its place the short way round: a whole turn over when
+   * that's nearer, so the stowaway leaves one side of the map and comes back
+   * in at the other. Not on a map with sea either side of the world, where
+   * nothing comes back in.
+   */
+  function homeOf(hand: Hand): { at: LonLat; bbox: Box } {
+    const { at: spot, bbox } = hand.home;
+    const turn = m.round ? shortTurn(hand.place.at.lon, spot.lon) : 0;
+    if (!turn) return { at: spot, bbox };
+    return {
+      at: { lon: spot.lon + turn, lat: spot.lat },
+      bbox: { ...bbox, w: bbox.w + turn, e: bbox.e + turn },
+    };
+  }
+
   /* ------------------------------------------------------------ the map */
 
   const map = pixelMap({
@@ -586,7 +603,14 @@ export function initOutOfPlace(root: HTMLElement): void {
       const p = g.at(s.from.lon, s.from.lat);
       const q2 = g.at(s.to.lon, s.to.lat);
       const col = tierRgb(s.tier);
-      dotted(f, p.x, p.y, q2.x, q2.y, col, 0);
+      const turn = m.round ? shortTurn(s.from.lon, s.to.lon) : 0;
+      if (turn) {
+        // Out at one edge of the map and back in at the other.
+        const over = g.at(s.to.lon + turn, s.to.lat);
+        const back = g.at(s.from.lon - turn, s.from.lat);
+        dotted(f, p.x, p.y, over.x, over.y, col, 0);
+        dotted(f, back.x, back.y, q2.x, q2.y, col, 0);
+      } else dotted(f, p.x, p.y, q2.x, q2.y, col, 0);
       outlined(f, square(p.x, p.y, 2), f.P.bound);
       outlined(f, square(q2.x, q2.y, 2), col);
     }
@@ -693,7 +717,8 @@ export function initOutOfPlace(root: HTMLElement): void {
       const c = m.project(p.lon, p.lat);
       return { x: c.x - 10, y: c.y - 10, w: 20, h: 20 };
     };
-    blocks.push(end(h.data.place.at), end(h.data.home.at));
+    const home = h.ans ? { at: h.ans.to, bbox: h.ans.box } : homeOf(h.data);
+    blocks.push(end(h.data.place.at), end(home.at));
     const V = {
       x0: Math.max(0, -r.left) + 4,
       y0: Math.max(0, -r.top) + 4,
@@ -796,10 +821,10 @@ export function initOutOfPlace(root: HTMLElement): void {
       el.style.transform = `translate(${snap(b.x)}px,${snap(b.y)}px)`;
     };
     if (h.placeLabel) {
-      put(h.placeLabel, h.data.place.bbox, h.data.home.at, size * 1.6 + 6);
+      put(h.placeLabel, h.data.place.bbox, home.at, size * 1.6 + 6);
     }
     if (h.homeLabel) {
-      put(h.homeLabel, h.data.home.bbox, h.data.place.at, size / 2 + 6);
+      put(h.homeLabel, home.bbox, h.data.place.at, size / 2 + 6);
     }
   }
 
@@ -1309,13 +1334,14 @@ export function initOutOfPlace(root: HTMLElement): void {
   function room(): { top: number; bottom: number } {
     const vh = root.clientHeight || innerHeight;
     if (phone) {
-      const t = titleEl!.getBoundingClientRect();
-      return { top: t.bottom + 6, bottom: 6 };
+      // The panels over the map are away for an answer.
+      const over = root.classList.contains("is-answer") ? 0 : titleRest();
+      return { top: over + 6, bottom: 6 };
     }
     let top = short ? 64 : 110;
     const c = cluesEl!.getBoundingClientRect();
     if (!root.classList.contains("is-answer") && c.bottom) {
-      top = Math.max(c.bottom, titleEl!.getBoundingClientRect().bottom) + 6;
+      top = Math.max(c.bottom, titleRest()) + 6;
     }
     let low = vh;
     for (const n of short
@@ -1364,12 +1390,12 @@ export function initOutOfPlace(root: HTMLElement): void {
       );
     }
     const place = hand.place;
-    const home = hand.home;
+    const home = homeOf(hand);
     const a: Answer = {
       from: place.at,
       to: home.at,
       box: home.bbox,
-      km: home.km,
+      km: hand.home.km,
       frac: entryFraction(place.at, home.at, home.bbox),
       plan,
       t0: -1e9,
@@ -1407,6 +1433,7 @@ export function initOutOfPlace(root: HTMLElement): void {
       animate: !instant,
       ms: 620,
       room: room(),
+      free: true,
     });
     const moves: Promise<void>[] = [];
     locals.forEach((i, n) => {
@@ -1485,8 +1512,8 @@ export function initOutOfPlace(root: HTMLElement): void {
     const mx = clamp((e0 - w0) * 0.3, 2, 16);
     const my = clamp((n0 - s0) * 0.3, 1.5, 9);
     const frame: Box = {
-      w: Math.max(-180, w0 - mx),
-      e: Math.min(180, e0 + mx),
+      w: m.round ? w0 - mx : Math.max(-180, w0 - mx),
+      e: m.round ? e0 + mx : Math.min(180, e0 + mx),
       s: Math.max(-85, s0 - my),
       n: Math.min(85, n0 + my),
     };
@@ -1494,7 +1521,12 @@ export function initOutOfPlace(root: HTMLElement): void {
     await fly(el, stowTk, 460, !instant);
     h.room = room();
     h.frame = frame;
-    await m.fit(frame, { animate: !instant, ms: 820, room: h.room });
+    await m.fit(frame, {
+      animate: !instant,
+      ms: 820,
+      room: h.room,
+      free: true,
+    });
 
     stowTk.ride = true;
     if (instant) {
@@ -1690,7 +1722,12 @@ export function initOutOfPlace(root: HTMLElement): void {
     afterEl!.querySelector(".op-how-we")!.addEventListener("toggle", () => {
       if (!H?.frame || phone) return;
       H.room = room();
-      void m.fit(H.frame, { animate: !reduced(), ms: 360, room: H.room });
+      void m.fit(H.frame, {
+        animate: !reduced(),
+        ms: 360,
+        room: H.room,
+        free: true,
+      });
     });
   }
 
@@ -1771,11 +1808,15 @@ export function initOutOfPlace(root: HTMLElement): void {
       if (keyed) nextKey.focus({ preventScroll: true });
       return;
     }
+    // Next hand works from the moment it shows, whether or not the points
+    // have finished counting.
+    h.busy = false;
     await wait(160);
     const d = Math.min(a.plan.count, 500 + points / 2);
     await tween(
       d,
       (k) => {
+        if (H !== h) return;
         const v = points * countEase(a.plan, k);
         const s = count(k >= 1 ? points : Math.floor(v / 10) * 10);
         if (s !== got.textContent && points > 0) tickSound(0.6 + 0.4 * k, true);
@@ -1787,8 +1828,7 @@ export function initOutOfPlace(root: HTMLElement): void {
         return Math.round(k * steps) / steps;
       },
     );
-    h.busy = false;
-    if (keyed) nextKey.focus({ preventScroll: true });
+    if (keyed && H === h) nextKey.focus({ preventScroll: true });
   }
 
   function next(): void {
@@ -1987,6 +2027,11 @@ export function initOutOfPlace(root: HTMLElement): void {
    * tall as 0.56 of their width when there's room, shrinking before the map
    * does, so Lock it in and every card stay on one screen.
    */
+  /** The title's bottom edge at rest: offsets ignore its slide. */
+  function titleRest(): number {
+    return titleEl!.offsetTop + titleEl!.offsetHeight;
+  }
+
   function layout(answer = false): void {
     const vw = document.documentElement.clientWidth || innerWidth;
     const vh = root.clientHeight || innerHeight;
@@ -1998,20 +2043,15 @@ export function initOutOfPlace(root: HTMLElement): void {
     if (!phone) {
       root.style.removeProperty("--map-h");
       root.style.removeProperty("--ph");
-      const t = titleEl!.getBoundingClientRect();
-      const r = root.getBoundingClientRect();
-      root.style.setProperty(
-        "--clues-top",
-        `${Math.round(t.bottom - r.top + 14)}px`,
-      );
+      // Where the title rests, not where it is: it slides off the top for an
+      // answer, and is still on its way back when the next hand is laid out.
+      const under = `${titleRest() + 14}px`;
+      root.style.setProperty("--clues-top", under);
       root.style.setProperty(
         "--clues-left",
-        `${Math.round(t.right - r.left + 14)}px`,
+        `${titleEl!.offsetLeft + titleEl!.offsetWidth + 14}px`,
       );
-      root.style.setProperty(
-        "--how-top",
-        `${Math.round(t.bottom - r.top + 14)}px`,
-      );
+      root.style.setProperty("--how-top", under);
       m.redraw();
       return;
     }
@@ -2107,7 +2147,7 @@ export function initOutOfPlace(root: HTMLElement): void {
       fitNames();
       if (H?.frame && H.over) {
         H.room = room();
-        void m.fit(H.frame, { animate: false, room: H.room });
+        void m.fit(H.frame, { animate: false, room: H.room, free: true });
       }
     }, 80);
   });

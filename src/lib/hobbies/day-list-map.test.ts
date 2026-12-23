@@ -9,7 +9,9 @@ import {
   levelFor,
   projectAt,
   scaleBar,
+  shortTurn,
   worldBase,
+  worldCopies,
 } from "./day-list-map";
 import relief from "./day-list-relief.json";
 
@@ -48,7 +50,37 @@ describe("clampView", () => {
   });
 });
 
+describe("an answer by the date line", () => {
+  it("can sit in the middle of the map", () => {
+    // Fiji to Samoa, 178° E to 172° W.
+    const box = { w: 174, e: 192, s: -20, n: -10 };
+    const v = fitView(box, 1440, 900, 0, MAX_ZOOM, {}, 1440, true);
+    expect(projectAt(v, 1440, 900, 183, 0).x).toBeCloseTo(720);
+    // Held inside the edges, it can't.
+    const held = fitView(box, 1440, 900, 0);
+    expect(projectAt(held, 1440, 900, 183, 0).x).toBeGreaterThan(1000);
+  });
+
+  it("is reached the short way round", () => {
+    expect(shortTurn(-157, 138)).toBe(-360);
+    expect(shortTurn(172, -65)).toBe(360);
+    expect(shortTurn(10, 120)).toBe(0);
+  });
+
+  it("draws the world again on the side the view runs past", () => {
+    expect(worldCopies(0.5, 0.5)).toEqual([0]);
+    expect(worldCopies(1, 0.1)).toEqual([0, 1]);
+    expect(worldCopies(-0.1, 0.05)).toEqual([-1]);
+    expect(worldCopies(0.7, 0.5)).toEqual([0, 1]);
+  });
+});
+
 describe("worldBase", () => {
+  it("shows a phone the middle of a world that keeps its shape", () => {
+    expect(worldBase(390, 844, 2, 1.6)).toBeCloseTo(1350.4);
+    expect(worldBase(1440, 900, 2, 1.6)).toBe(1440);
+  });
+
   it("fills the canvas up to the widest shape allowed", () => {
     expect(worldBase(1280, 800)).toBe(1280);
     expect(worldBase(1280, 800, 2)).toBe(1280);

@@ -25,18 +25,16 @@ const load = (name: string) => {
 };
 
 describe("the roadside props", () => {
-  const light = load("herping-drive.bin");
-  const dark = load("herping-drive-dark.bin");
+  const props = load("herping-drive-dark.bin");
 
-  it("read the same props in both themes, every one the road asks for", () => {
-    expect(light?.map((p) => p.name)).toEqual(dark?.map((p) => p.name));
-    expect(light?.map((p) => p.name)).toEqual(
+  it("has every one the road asks for", () => {
+    expect(props?.map((p) => p.name)).toEqual(
       expect.arrayContaining([...FERNS, ...TRUNKS, ...DITCH, ...LIMBS]),
     );
   });
 
   it("keep every dot inside its drawing, smallest size first", () => {
-    for (const prop of [...light!, ...dark!]) {
+    for (const prop of props!) {
       expect(prop.mask.length).toBe(prop.maskW * prop.maskH);
       for (let k = 1; k < prop.sizes.length; k++)
         expect(prop.sizes[k].h).toBeGreaterThan(prop.sizes[k - 1].h);

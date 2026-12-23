@@ -25,8 +25,7 @@
 import { covered, whenUncovered } from "../covered";
 import { makeRenderer } from "../scenes/gl";
 import type { Sink } from "../scenes/pen";
-import driveUrl from "@/assets/hobbies/herping/herping-drive.bin?url";
-import driveDarkUrl from "@/assets/hobbies/herping/herping-drive-dark.bin?url";
+import driveUrl from "@/assets/hobbies/herping/herping-drive-dark.bin?url";
 import {
   SPECIES,
   type HerpSpecies,
@@ -420,8 +419,7 @@ export function initHerping(root: HTMLElement): void {
       red: s.getPropertyValue("--ink").trim() || "#16150f",
     };
   };
-  let palette = colors();
-  let dark = document.documentElement.classList.contains("dark");
+  const palette = colors();
   const noLabels = () => null;
   const gl = makeRenderer(canvas, false);
   let out: Dots | null = null;
@@ -446,10 +444,9 @@ export function initHerping(root: HTMLElement): void {
     });
   } else out = makeOut();
 
-  function loadTheme(): void {
-    const url = dark ? driveDarkUrl : driveUrl;
-    void loadProps(url).then((p) => {
-      if (!p || (dark ? driveDarkUrl : driveUrl) !== url) return;
+  function loadRoadside(): void {
+    void loadProps(driveUrl).then((p) => {
+      if (!p) return;
       props = p;
       tiles.clear();
       kick();
@@ -493,13 +490,11 @@ export function initHerping(root: HTMLElement): void {
   }
 
   /**
-   * How much of an animal's inside is dotted. Dots are light on the dark
-   * page and ink on paper, so a pale animal is dense in dark mode and a dark
-   * one is dense in light mode.
+   * How much of an animal's inside is dotted. The road is dark in both themes
+   * and the dots are light, so a pale animal is dense and a dark one sparse.
    */
   function inkTone(sp: HerpSpecies): number {
-    const pale = paleness(sp.color);
-    return dark ? pale : 1 - pale;
+    return paleness(sp.color);
   }
 
   function spawnAnimal(initial: boolean): void {
@@ -1084,7 +1079,9 @@ export function initHerping(root: HTMLElement): void {
     inked.c.setTransform(1, 0, 0, 1, 0, 0);
     inked.c.drawImage(color, 0, 0);
     inked.c.globalCompositeOperation = "source-in";
-    inked.c.fillStyle = palette.ink;
+    // It lands on the page, outside the drive, so in the page's own ink.
+    inked.c.fillStyle =
+      getComputedStyle(root).getPropertyValue("--ink").trim() || palette.ink;
     inked.c.fillRect(0, 0, inked.cv.width, inked.cv.height);
     return { color, ink: inked.cv, size };
   }
@@ -1433,22 +1430,6 @@ export function initHerping(root: HTMLElement): void {
     kick();
   });
 
-  // Follow the theme toggle: the other theme's drawings, in its ink.
-  new MutationObserver(() => {
-    const next = colors();
-    if (next.ink === palette.ink && next.paper === palette.paper) return;
-    palette = next;
-    dark = document.documentElement.classList.contains("dark");
-    for (const a of animals)
-      a.art = critterArt(a.sp.category, ART_PX, inkTone(a.sp), a.seed, 1.6);
-    out = makeOut();
-    loadTheme();
-    kick();
-  }).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
-
   const ro = new ResizeObserver(() => {
     const before = W;
     fit();
@@ -1476,7 +1457,7 @@ export function initHerping(root: HTMLElement): void {
 
   /* -------------------------------------------------------------- init */
   fit();
-  loadTheme();
+  loadRoadside();
   updateJournal();
   // The journal saves in the order things were found, so its last entry is
   // the most recent new find.

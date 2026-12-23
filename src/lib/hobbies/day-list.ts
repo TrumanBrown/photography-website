@@ -36,6 +36,7 @@ import { PRESS_DOWN_MS, createPinMotion } from "./pin-drop";
 import {
   MAX_ZOOM,
   answerView,
+  shortTurn,
   createWorldMap,
   graticuleStep,
   type Box,
@@ -1087,7 +1088,19 @@ export function initDayList(root: HTMLElement): void {
    * sea, never again a world away (rasterRing's `once`).
    */
   let once = false;
-  const narrowWorld = () => m.worldWidth / m.view.k < m.width - 1;
+  const narrowWorld = () => !m.round;
+  /**
+   * The place's box, a whole turn over when that's the short way from the
+   * pin: a pin in Hawaii reaches Japan off one side of the map and back in at
+   * the other. Not on a world with sea either side, where nothing comes back
+   * in: there the line crosses the world.
+   */
+  function placeBox(): Box {
+    const b = round.bbox;
+    const turn =
+      pin && done && !narrowWorld() ? shortTurn(pin.lon, (b.w + b.e) / 2) : 0;
+    return turn ? { ...b, w: b.w + turn, e: b.e + turn } : b;
+  }
   /** Its copy a world over, when that's the one on the frame. */
   function fxIn(lon: number): number {
     let x = fx(lon);
@@ -1637,7 +1650,7 @@ export function initDayList(root: HTMLElement): void {
 
   /** The place's box on the frame, never smaller than 5 pixels. */
   function boxPx() {
-    const b = round.bbox;
+    const b = placeBox();
     const a = at(b.w, b.n);
     const z = at(b.e, b.s);
     const grow = (lo: number, hi: number): [number, number] => {
@@ -2189,7 +2202,7 @@ export function initDayList(root: HTMLElement): void {
 
   /** The pin and the place together, which the answer frames. */
   function answerBox(): Box {
-    const b = round.bbox;
+    const b = placeBox();
     if (!pin) return b;
     return {
       w: Math.min(b.w, pin.lon),
@@ -2230,6 +2243,7 @@ export function initDayList(root: HTMLElement): void {
       wm.height,
       answerRoom,
       baseW,
+      true,
     );
     const v = wm.view;
     return (
@@ -2271,8 +2285,8 @@ export function initDayList(root: HTMLElement): void {
   zoomOutBtn?.addEventListener("click", () => m.zoomBy(0.5));
   viewBtn?.addEventListener("click", () => {
     if (viewBtn.dataset.action === "answer") {
-      void m.fit(answerBox(), { room: answerRoom });
-    } else void m.reset();
+      void m.fit(answerBox(), { room: answerRoom, free: true });
+    } else void m.whole();
   });
 
   /* ------------------------------------------------------------ the hand */
@@ -3315,20 +3329,8 @@ export function initDayList(root: HTMLElement): void {
   /** The answer, as it stands once everything has landed. */
   function settledAnswer(): Answer {
     const pinAt = { ...pin! };
-    const b = round.bbox;
-    const place = { lat: (b.s + b.n) / 2, lon: (b.w + b.e) / 2 };
-    // The short way round: a pin in Hawaii reaches Japan off one side of the
-    // map and back in at the other. Not on a world with sea either side,
-    // where nothing comes back in: there it crosses the world, as the
-    // camera does.
-    let toLon = place.lon;
-    if (!narrowWorld()) {
-      if (toLon - pinAt.lon > 180) toLon -= 360;
-      else if (pinAt.lon - toLon > 180) toLon += 360;
-    }
-    const shift = toLon - place.lon;
-    const box = { w: b.w + shift, e: b.e + shift, s: b.s, n: b.n };
-    const to = { lon: toLon, lat: place.lat };
+    const box = placeBox();
+    const to = { lon: (box.w + box.e) / 2, lat: (box.s + box.n) / 2 };
     return {
       pin: pinAt,
       to,
@@ -3407,7 +3409,11 @@ export function initDayList(root: HTMLElement): void {
       // A round restored as the page loads: let the map take its size first.
       if (!animate) await frames2();
       if (mine !== generation) return;
-      await m.fit(answerBox(), { animate: false, room: answerRoom });
+      await m.fit(answerBox(), {
+        animate: false,
+        room: answerRoom,
+        free: true,
+      });
       if (mine !== generation) return;
       ans = settledAnswer();
       // Reduced motion plays only the hit; a round restored plays nothing.
@@ -3448,6 +3454,7 @@ export function initDayList(root: HTMLElement): void {
       animate: true,
       ms: CAMERA_MS,
       room: answerRoom,
+      free: true,
     });
     if (mine !== generation) return;
 
@@ -4030,7 +4037,11 @@ export function initDayList(root: HTMLElement): void {
   addEventListener("resize", () => {
     layout();
     if (done && pin && !revealing)
-      void m.fit(answerBox(), { animate: false, room: answerRoom });
+      void m.fit(answerBox(), {
+        animate: false,
+        room: answerRoom,
+        free: true,
+      });
   });
   layout();
   void setMode(location.hash === "#more-lists" ? "extra" : "daily", false);

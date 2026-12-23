@@ -9,8 +9,11 @@ interface Props {
    * plate (global.css, "cards"). Unused otherwise.
    */
   vt?: string;
+  /** The first plate on the page: the biggest picture on a phone's screen. */
+  first?: boolean;
 }
-const { slug, size, vt } = Astro.props;
+const { slug, size, vt, first = false } = Astro.props;
+const fetchpriority = first ? "high" : undefined;
 const plate = plateFor(slug, size);
 // The card plate, finer, is what a hobby's opening scene is drawn from, even
 // from the home page's mini plates (src/lib/scenes/).
@@ -29,6 +32,7 @@ const card = size === "card" ? plate : plateFor(slug, "card");
         width={plate.width}
         height={plate.height}
         loading="lazy"
+        fetchpriority={fetchpriority}
         decoding="async"
       />
       <img
@@ -40,6 +44,7 @@ const card = size === "card" ? plate : plateFor(slug, "card");
         width={plate.width}
         height={plate.height}
         loading="lazy"
+        fetchpriority={fetchpriority}
         decoding="async"
       />
     </span>

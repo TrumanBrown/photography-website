@@ -204,14 +204,9 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
 
   /* ------------------------------------------------------------ sizing */
 
-  // A tall screen would stretch the world, so there the map keeps at least
-  // 1.6:1 and runs past both sides of the screen; only the middle shows.
   function sizeMap(): void {
     const W = root.clientWidth || innerWidth;
     const H = root.clientHeight || innerHeight;
-    const w = Math.max(W, Math.round(H * 1.6));
-    surface.style.left = `${Math.round((W - w) / 2)}px`;
-    surface.style.width = `${w}px`;
     root.classList.toggle("ds-phone", phone());
     // Panels are drawn for a 1440 x 900 screen and grow with a bigger one, so
     // a big laptop screen shows them at the same share (Narrow nature's
@@ -225,12 +220,13 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     );
   }
   sizeMap();
-  const offX = () => surface.offsetLeft;
 
   const map = pixelMap({
     canvas,
     surface,
-    shownWidth: () => Math.min(innerWidth, surface.offsetWidth),
+    // A tall screen would squeeze the world, so there it keeps at least 1.6:1
+    // and the screen shows its middle.
+    minAspect: 1.6,
     pixelScale: () => (phone() ? 0.5 : 0.25),
     focusPoint: () => pin ?? dropPt,
     onTap: (at) => {
@@ -533,7 +529,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     const u = unit();
     const w = el.offsetWidth;
     const h = el.offsetHeight;
-    const cx = clamp(x + offX(), 4, innerWidth - 4 - w);
+    const cx = clamp(x, 4, innerWidth - 4 - w);
     const cy = clamp(y, 4, m.height - 4 - h);
     el.style.transform = `translate(${Math.round(cx / u) * u}px,${Math.round(cy / u) * u}px)`;
   }
@@ -611,7 +607,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     const banner = ui.querySelector<HTMLElement>(".dl-banner");
     if (banner) {
       const r = banner.getBoundingClientRect();
-      const sx = x + offX();
+      const sx = x;
       if (sx < r.right + 8 && sx + w > r.left - 8 && y < r.bottom + 8)
         y = Math.max(r.bottom + 10, pp.y + 22);
     }

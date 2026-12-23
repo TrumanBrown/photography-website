@@ -19,6 +19,13 @@ interface Props {
 const { title = "How high" } = Astro.props;
 ---
 
+<!-- Every photo here comes from iNaturalist's photo host, so connect to it
+     while the script is still on its way. -->
+<link
+  rel="preconnect"
+  href="https://inaturalist-open-data.s3.amazonaws.com"
+  crossorigin="anonymous"
+/>
 <div class="dl hh" data-hh>
   <div class="hh-scene">
     <canvas class="hh-canvas" data-hh-canvas aria-hidden="true"></canvas>
@@ -864,22 +871,40 @@ const { title = "How high" } = Astro.props;
   /* The hand steps up to a row of small cards over the result. */
   .hh.hh-done:not(.hh-phone) .hh-tray {
     flex: none;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: none;
     gap: 14px;
     margin-top: 8px;
   }
   .hh.hh-done:not(.hh-phone) .hh-slot {
-    height: clamp(118px, 17vh, calc(150 * var(--hud-b)));
+    height: clamp(52px, 7.6vh, calc(68 * var(--hud-b)));
+  }
+  /* The name sits beside the photo, where a long one has room to be read:
+     under a photo this small it lost letters ("Subtropica"). */
+  .hh.hh-done:not(.hh-phone) .hh-face {
+    flex-direction: row;
+    padding: 4px;
+  }
+  .hh.hh-done:not(.hh-phone) .hh-pic {
+    flex: 0 0 38%;
   }
   .hh.hh-done:not(.hh-phone) .hh-band {
     display: none;
   }
   /* Names on the small cards stay at the smallest size the page uses. */
   .hh.hh-done:not(.hh-phone) .hh-name {
-    height: 36px;
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    margin: 0 0 0 3px;
+    padding: 2px 6px;
     font-size: 13px;
-    line-height: 1.1;
+    line-height: 1.12;
+  }
+  .hh.hh-done:not(.hh-phone) .hh-name > span {
+    -webkit-line-clamp: 3;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   /* ---------- Phone (the script sets .hh-phone from the screen; .is-phone would

@@ -214,7 +214,9 @@ The toy places them along a road it
 builds in code and draws only the dots its headlights reach
 ([docs/hobbies.md](../../../docs/hobbies.md#reference-implementation-the-herping-island-night-drive)).
 
-- **One file per theme.** `stipple.py herping-drive` writes every prop at every
+- **One file per theme, one of them used.** The night drive is dark in both themes
+  since 2026-12-22, so only the `-dark.bin` is kept in the repo; delete the other
+  after a run. `stipple.py herping-drive` writes every prop at every
   size into `<site>/<name>.bin` (ink on paper) and `<name>-dark.bin`
   (scratchboard). `build_drive` documents the format and
   `src/lib/hobbies/herping-drive.ts` `parseDrive` reads it. A contact sheet of

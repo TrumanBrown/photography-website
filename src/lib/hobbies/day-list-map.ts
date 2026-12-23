@@ -97,30 +97,57 @@ const clamp = (v: number, lo: number, hi: number) =>
  * The world's width in CSS pixels at zoom 1 on a `width` by `height` canvas.
  * It fills the canvas, stretched a little if it must, unless the canvas is
  * wider than `maxAspect` to 1: then the world keeps that shape, centred, and
- * the sea runs on either side of it.
+ * the sea runs on either side of it. A canvas narrower than `minAspect` to 1
+ * (a phone) shows the middle of a wider world rather than a squeezed one.
  */
 export function worldBase(
   width: number,
   height: number,
   maxAspect = Infinity,
+  minAspect = 0,
 ): number {
-  return Math.min(width, maxAspect * height);
+  return Math.max(Math.min(width, maxAspect * height), minAspect * height);
 }
 
 /**
  * Keep zoom in range and the view inside the world. `across` is the canvas's
  * width over the world's at zoom 1 (worldBase); while the world is narrower
- * than the canvas it stays in the middle.
+ * than the canvas it stays in the middle. An answer's view is `free` of the
+ * east and west edges, so a place by the date line can sit in the middle: the
+ * world comes round again past them, or the sea runs on where there's sea.
  */
-export function clampView(view: View, maxZoom = MAX_ZOOM, across = 1): View {
+export function clampView(
+  view: View,
+  maxZoom = MAX_ZOOM,
+  across = 1,
+  free = false,
+): View {
   const k = clamp(view.k, 1, maxZoom);
   const halfU = (0.5 * across) / k;
   const halfV = 0.5 / k;
-  return {
-    k,
-    cu: halfU >= 0.5 ? 0.5 : clamp(view.cu, halfU, 1 - halfU),
-    cv: clamp(view.cv, halfV, 1 - halfV),
-  };
+  const cu = free
+    ? across > 1.001
+      ? clamp(view.cu, 0, 1)
+      : clamp(view.cu, -0.5, 1.5)
+    : halfU >= 0.5
+      ? 0.5
+      : clamp(view.cu, halfU, 1 - halfU);
+  return { k, cu, cv: clamp(view.cv, halfV, 1 - halfV) };
+}
+
+/**
+ * Degrees to add to a longitude to reach it the short way round from `from`:
+ * 0, or a whole turn east or west.
+ */
+export function shortTurn(from: number, to: number): number {
+  return to - from > 180 ? -360 : from - to > 180 ? 360 : 0;
+}
+
+/** The copies of the world a view reaches into, 0 being the map's own. */
+export function worldCopies(cu: number, halfU: number): number[] {
+  const first = Math.floor(cu - halfU + 1e-9);
+  const last = Math.ceil(cu + halfU - 1e-9) - 1;
+  return Array.from({ length: last - first + 1 }, (_, i) => first + i);
 }
 
 /**
@@ -163,6 +190,7 @@ export function fitView(
   maxZoom = FIT_MAX_ZOOM,
   inset: Inset = {},
   worldW = width,
+  free = false,
 ): View {
   const { top = 0, right = 0, bottom = 0 } = inset;
   const u0 = (box.w + 180) / 360;
@@ -186,6 +214,7 @@ export function fitView(
     { k: 1 / span, cu: (u0 + u1) / 2 + shiftU, cv: (v0 + v1) / 2 - shiftV },
     maxZoom,
     width / worldW,
+    free,
   );
 }
 
@@ -203,6 +232,7 @@ export function answerView(
   height: number,
   room: Inset = {},
   worldW = width,
+  free = false,
 ): View {
   return fitView(
     box,
@@ -212,6 +242,7 @@ export function answerView(
     FIT_MAX_ZOOM,
     { right: 40, ...room },
     worldW,
+    free,
   );
 }
 
@@ -341,6 +372,8 @@ export interface WorldMapOptions {
   pixelScale?: () => number;
   /** The widest the world is drawn, width over height (see worldBase). */
   maxAspect?: number;
+  /** The narrowest the world is drawn; a narrower canvas shows its middle. */
+  minAspect?: number;
   /**
    * How much of the canvas's width is on screen, centred, when the canvas
    * runs past both sides of the screen. The view keeps that part inside the
@@ -356,6 +389,8 @@ export interface WorldMap {
   /** Pixels across the whole world at the current zoom. */
   readonly worldWidth: number;
   readonly palette: Palette;
+  /** Whether the world fills the canvas, and so can come round again. */
+  readonly round: boolean;
   project(lon: number, lat: number): Point;
   unproject(x: number, y: number): LonLat;
   redraw(): void;
@@ -363,10 +398,18 @@ export interface WorldMap {
   /** Slide the view by a number of CSS pixels. */
   panBy(dx: number, dy: number): void;
   reset(animate?: boolean): Promise<void>;
+  /** The whole world, centred on the answer if that runs past the edge. */
+  whole(): Promise<void>;
   /** Frame `box` the way the reveal does (answerView), `room` kept clear. */
   fit(
     box: Box,
-    options?: { animate?: boolean; ms?: number; room?: Inset },
+    options?: {
+      animate?: boolean;
+      ms?: number;
+      room?: Inset;
+      /** Past the world's east and west edges if need be (clampView). */
+      free?: boolean;
+    },
   ): Promise<void>;
   /** Pan just enough to bring a point into view. */
   show(at: LonLat): void;
@@ -405,6 +448,8 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
   let baseW = 0;
   let dpr = 1;
   let view: View = { k: 1, cu: 0.5, cv: 0.5 };
+  // Framing an answer: the view may pass the world's edges until it's reset.
+  let free = false;
   let frame = 0;
   let tick = 0;
   let palette = readPalette();
@@ -455,7 +500,10 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     Math.min(width, Math.max(1, options.shownWidth?.() ?? width));
   /** The shown width over the world's, for clampView. */
   const across = () => (baseW ? shown() / baseW : 1);
-  const clampHere = (next: View) => clampView(next, MAX_ZOOM, across());
+  const clampHere = (next: View) => clampView(next, MAX_ZOOM, across(), free);
+  const round = () => baseW >= width - 1;
+  /** Whether there's more of the world than the canvas shows. */
+  const movable = () => view.k > 1.001 || baseW > width + 1;
 
   const project = (lon: number, lat: number): Point =>
     projectAt(view, width, height, lon, lat, baseW);
@@ -536,18 +584,25 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     return out;
   }
 
-  /** Draw one level's tiles that are ready; ask for missing ones if `fetch`. */
-  function drawLevel(level: number, fetch: boolean): boolean {
+  /**
+   * Draw one level's tiles that are ready; ask for missing ones if `fetch`.
+   * `copy` is which time round the world it is, and without `show` it only
+   * asks. True when every tile in view is in.
+   */
+  function drawLevel(
+    level: number,
+    fetch: boolean,
+    copy = 0,
+    show = true,
+  ): boolean {
+    const cu = view.cu - copy;
     const lv = RELIEF.levels[level];
     const T = RELIEF.tile;
     const worldW = baseW * view.k;
     const halfU = width / 2 / worldW;
     const halfV = 0.5 / view.k;
-    const tx0 = Math.max(0, Math.floor(((view.cu - halfU) * lv.w) / T));
-    const tx1 = Math.min(
-      lv.cols - 1,
-      Math.floor(((view.cu + halfU) * lv.w) / T),
-    );
+    const tx0 = Math.max(0, Math.floor(((cu - halfU) * lv.w) / T));
+    const tx1 = Math.min(lv.cols - 1, Math.floor(((cu + halfU) * lv.w) / T));
     const ty0 = Math.max(0, Math.floor(((view.cv - halfV) * lv.h) / T));
     const ty1 = Math.min(
       lv.rows - 1,
@@ -559,7 +614,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
         // Snap edges to device pixels, overlapping by a hair, so no seams.
         const tw = Math.min(T, lv.w - tx * T);
         const th = Math.min(T, lv.h - ty * T);
-        const x0 = ((tx * T) / lv.w - view.cu) * worldW + width / 2;
+        const x0 = ((tx * T) / lv.w - cu) * worldW + width / 2;
         const y0 = ((ty * T) / lv.h - view.cv) * height * view.k + height / 2;
         const x1 = x0 + (tw / lv.w) * worldW;
         const y1 = y0 + (th / lv.h) * height * view.k;
@@ -571,7 +626,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
         if (lv.land[ty * lv.cols + tx] !== "1") {
           // Open water at this level. Painting it keeps a coarser level's
           // softer coastline from showing through.
-          if (level > 0) {
+          if (level > 0 && show) {
             ctx!.fillStyle = palette.water;
             ctx!.fillRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
           }
@@ -585,7 +640,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
           continue;
         }
         tile.used = tick;
-        ctx!.drawImage(img, sx0, sy0, sx1 - sx0, sy1 - sy0);
+        if (show) ctx!.drawImage(img, sx0, sy0, sx1 - sx0, sy1 - sy0);
       }
     }
     return complete;
@@ -607,14 +662,14 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
 
   /* ----------------------------------------------------------- drawing */
 
-  function drawCoastFallback(): void {
+  function drawCoastFallback(copy = 0): void {
     ctx!.fillStyle = palette.land;
     ctx!.strokeStyle = palette.coast;
     ctx!.lineWidth = 0.8;
     for (const ring of LAND) {
       ctx!.beginPath();
       ring.forEach(([lon, lat], i) => {
-        const p = project(lon, lat);
+        const p = project(lon + copy * 360, lat);
         if (i === 0) ctx!.moveTo(p.x, p.y);
         else ctx!.lineTo(p.x, p.y);
       });
@@ -636,7 +691,8 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     ctx!.lineWidth = 1;
     ctx!.beginPath();
     for (let lon = Math.ceil(west / step) * step; lon <= east; lon += step) {
-      if (lon <= -180 || lon >= 180) continue;
+      if (Math.abs(lon) % 360 === 180) continue;
+      if (Math.abs(lon) > 180 && !(free && round())) continue;
       const x = Math.round(project(lon, 0).x) + 0.5;
       ctx!.moveTo(x, 0);
       ctx!.lineTo(x, height);
@@ -666,24 +722,36 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     // never shows a blank; finer levels sharpen it as they arrive. The level
     // under the target loads too: a quarter as many tiles, so after a big
     // zoom it fills the view sooner.
-    const base = drawLevel(0, true);
-    if (!base) drawCoastFallback();
-    for (let level = 1; level <= target; level++) {
-      drawLevel(level, level >= target - 1);
+    // Once every tile of the level in view is in, it hides the ones under it,
+    // so only it is drawn: on a slow phone the rest was most of a frame.
+    const copies =
+      free && round()
+        ? worldCopies(view.cu, width / 2 / (baseW * view.k))
+        : [0];
+    for (const copy of copies) {
+      const base = drawLevel(0, true, copy, false);
+      if (target > 0 && drawLevel(target, true, copy)) continue;
+      if (base) drawLevel(0, false, copy);
+      else drawCoastFallback(copy);
+      for (let level = 1; level <= target; level++) {
+        drawLevel(level, level >= target - 1, copy);
+      }
     }
     drawGraticule();
-    borders.draw(
-      ctx!,
-      {
-        width,
-        height,
-        k: view.k,
-        cu: view.cu,
-        cv: view.cv,
-        worldW: baseW * view.k,
-      },
-      { ink: palette.ink, dark: palette.dark },
-    );
+    for (const copy of copies) {
+      borders.draw(
+        ctx!,
+        {
+          width,
+          height,
+          k: view.k,
+          cu: view.cu - copy,
+          cv: view.cv,
+          worldW: baseW * view.k,
+        },
+        { ink: palette.ink, dark: palette.dark },
+      );
+    }
     options.drawOverlay?.(ctx!, map);
     evict();
   }
@@ -699,7 +767,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     view = clampHere(next);
     surface.classList.toggle("is-zoomed", view.k > 1.001);
     // One finger scrolls the page until there's something to pan.
-    surface.style.touchAction = view.k > 1.001 ? "none" : "pan-y";
+    surface.style.touchAction = movable() ? "none" : "pan-y";
     redraw();
     options.onView?.(map);
   }
@@ -747,6 +815,29 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
       };
       anim = requestAnimationFrame(step);
     });
+  }
+
+  /**
+   * Move to a view the short way. While the world comes round again, the view
+   * a whole turn over is the same picture, so start from the one nearest.
+   * Without `past`, the view keeps inside the edges again once it's there.
+   */
+  function travel(to: View, ms: number, past: boolean): Promise<void> {
+    if (past) free = true;
+    if (free && round()) {
+      view = { ...view, cu: view.cu + Math.round(to.cu - view.cu) };
+    }
+    return animateTo(to, ms).then(() => {
+      if (past) return;
+      const inside = clampView(view, MAX_ZOOM, across());
+      if (Math.abs(inside.cu - view.cu) < 1e-6) free = false;
+    });
+  }
+
+  /** Out to the whole world, still centred on an answer past its edge. */
+  function whole(): Promise<void> {
+    const past = free && round() && clampView(view).cu !== view.cu;
+    return animateTo({ k: 1, cu: past ? view.cu : 0.5, cv: 0.5 }, 420);
   }
 
   function zoomAt(k: number, at: Point): void {
@@ -838,7 +929,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     if (!down) return;
     const slop = e.pointerType === "mouse" ? TAP_SLOP.mouse : TAP_SLOP.touch;
     if (!moved && Math.hypot(p.x - down.x, p.y - down.y) > slop) moved = true;
-    if (moved && view.k > 1.001) {
+    if (moved && movable()) {
       surface.classList.add("is-panning");
       setView({
         ...view,
@@ -932,8 +1023,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     const at = focus ? project(focus.lon, focus.lat) : undefined;
     if (e.key === "+" || e.key === "=") zoomBy(2, at);
     else if (e.key === "-" || e.key === "_") zoomBy(0.5, at);
-    else if (e.key === "0") void animateTo({ k: 1, cu: 0.5, cv: 0.5 }, 320);
-    else return;
+    else if (e.key === "0") void whole(); else return;
     e.preventDefault();
   });
 
@@ -946,7 +1036,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     dpr = Math.min(scale || 1, 2);
     width = rect.width;
     height = rect.height;
-    baseW = worldBase(width, height, options.maxAspect);
+    baseW = worldBase(width, height, options.maxAspect, options.minAspect);
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
     setView(view);
@@ -990,6 +1080,9 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     get palette() {
       return palette;
     },
+    get round() {
+      return round();
+    },
     project,
     unproject,
     redraw,
@@ -1002,18 +1095,21 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
         cv: view.cv + dy / (height * view.k),
       });
     },
+    whole,
     reset: (animate = true) =>
-      animateTo({ k: 1, cu: 0.5, cv: 0.5 }, animate ? 420 : 0),
-    fit: (box, { animate = true, ms = 650, room } = {}) =>
-      animateTo(
+      travel({ k: 1, cu: 0.5, cv: 0.5 }, animate ? 420 : 0, false),
+    fit: (box, { animate = true, ms = 650, room, free: past = false } = {}) =>
+      travel(
         answerView(
           box,
           width ? shown() : 600,
           height || 300,
           room,
           baseW || width || 600,
+          past,
         ),
         animate ? ms : 0,
+        past,
       ),
     show(at) {
       const p = project(at.lon, at.lat);

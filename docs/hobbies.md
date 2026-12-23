@@ -430,7 +430,7 @@ A road-cruising game: you drive slowly down a forest road at night, about 7 mph,
 - [src/components/hobbies/HerpingNight.astro](../src/components/hobbies/HerpingNight.astro), the road canvas in a paper frame and its caption, plus the same shared journal row and reveal card as tide pooling, and the mounting `<script>`. The caption is the page's one line of controls (steer by mouse, drag or arrow keys, then tap or press Enter) and the stewardship advice. The intro above says what the toy is and ends "Take the wheel.", without repeating the controls.
 - [src/lib/hobbies/herping.ts](../src/lib/hobbies/herping.ts), the engine: loading the props, driving, drawing each frame, the crossing animals, the eyeshine, rain, tap and keyboard play, the reveal card and the journal.
 - [src/lib/hobbies/herping-drive.ts](../src/lib/hobbies/herping-drive.ts), the parts with no DOM: reading the prop file, the camera, the light at a point (`lowBeam`, `spotAt`, `lightAt`, `eyeshine`), building each 20 m stretch of road (`buildTile`), the fence, and stippling an animal from its outline (`critterArt`). Tested in [herping-drive.test.ts](../src/lib/hobbies/herping-drive.test.ts), including that eyeshine is brightest where the spotlight is.
-- [src/assets/hobbies/herping/](../src/assets/hobbies/herping/), the props: `herping-drive.bin` (ink on paper) and `herping-drive-dark.bin` (scratchboard), about 380 KB each. A visitor downloads only their theme's, imported with `?url` so it gets a hashed `/_astro/` address and the year-long cache. `staticwebapp.config.json` serves `.bin` as `application/octet-stream`.
+- [src/assets/hobbies/herping/](../src/assets/hobbies/herping/), the props: `herping-drive-dark.bin` (scratchboard, pale ink on black), about 380 KB. The road is dark in both themes, so there's no ink-on-paper copy: it's night, and a white road in light mode read as a blank page. `HerpingNight.astro` sets the dark tokens on the frame and `herping.ts` reads them from it. The file is imported with `?url` so it gets a hashed `/_astro/` address and the year-long cache. `staticwebapp.config.json` serves `.bin` as `application/octet-stream`.
 - [src/lib/hobbies/herping-species.ts](../src/lib/hobbies/herping-species.ts), the 20-species PNW roster, salamander-forward (12 of the 20 are salamanders or newts) and led by the animals I've logged, each with a `category` (the outline it's stippled from), `color` (how densely), `size`, `rarity`, `eyeshine` colour and two or three facts.
 - [src/lib/hobbies/herping-photos.json](../src/lib/hobbies/herping-photos.json), the CC-licensed reveal photos. If one fails to load, the card shows the animal stippled instead.
 
@@ -1733,6 +1733,10 @@ for the answer.
   room than that the postcard follows the map and the page scrolls (`is-post-flow`).
 - **Laptops and tablets.** The map is the whole screen. A screen taller than 1.6:1 gets a 1.6:1 map
   with sea under it, and one wider than 2:1 gets a 2:1 world with sea either side (`maxAspect`).
+- **Answers across the Pacific.** Once the answer is up, the camera may pass the date line and the
+  world comes round again (`free` on `fit`, `worldCopies`), so a pin in Japan and a place in Hawaii
+  are framed close together with the line straight between them. Out of place frames its stowaways
+  the same way. A world with sea either side isn't repeated: there the line crosses the map.
   The hand, the months, Lock it in and the postcard are drawn for a 1440x900 screen and grow with a
   bigger one (`--hud-b`: the smaller of the width over 1440 and the height over 900, from 1 to 1.6),
   so a big laptop screen shows them at the same share of the screen. A 1985x1148 window draws them
@@ -2058,7 +2062,9 @@ nothing per play and keeps working if the API is down.
 **Scoped styles.** The cards, the labels on the map, the postcard and the full list are all built
 by the script at runtime, so Astro's scoped styles never reach them. The component uses
 `<style is:global>` with every selector namespaced under `dl-` instead. The same block declares
-the title screen's Jersey 15 and 25 faces (`public/fonts/`) for this page.
+the title screen's Jersey 15 and 25 faces (`public/fonts/`) for this page. Jersey 15's own 6 is an
+8 with one pixel column missing, so 1,600 and 1,800 looked the same at the sizes these pages print
+them. `scripts/jersey-digits.py` redrew its 6 and 9 with open ends into `jersey-15-2.woff2`.
 
 ---
 
@@ -2378,8 +2384,8 @@ nothing. The pixel speaker beside How to play mutes them (`soundKey`), remembere
 puzzle.
 
 **The phone layout.** Under 980 px wide the map fills the screen at half resolution (2 px map
-pixels), keeps at least 1.6:1 and runs past both sides on a tall phone, and everything sits over
-it: a small title with the back arrow, How to play, the sound key and the two set keys, the score
+pixels), keeps the world at least 1.6:1 (`minAspect` in day-list-map.ts, so a tall phone sees its
+middle and drags for the rest, even zoomed right out), and everything sits over it: a small title with the back arrow, How to play, the sound key and the two set keys, the score
 top right, and docked at the foot the free clue on one line, the three clue keys in a row and the
 two guess keys, so Lock it in never leaves the screen. A phone under 600 px tall drops the rules
 line (How to play has it). The camera frames the drop and the clues in the room between them

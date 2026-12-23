@@ -34,7 +34,10 @@ const { title = "Downstream" } = Astro.props;
   <div class="dl-ui">
     <header class="dl-panel ds-title">
       <div class="ds-trow">
-        <a class="dl-key dl-key-small dl-back" href="/hobbies/"
+        <a
+          class="dl-key dl-key-small dl-back"
+          href="/hobbies/"
+          aria-label="Things to try"
           ><span aria-hidden="true">←</span>
           <span class="ds-back-word">Things to try</span></a
         >
@@ -222,9 +225,7 @@ const { title = "Downstream" } = Astro.props;
     --water-hi: #c4ecff;
   }
   .ds .dl-map {
-    top: 0;
-    bottom: 0;
-    height: 100%;
+    inset: 0;
   }
 
   /* ---------- Title and score ---------- */
@@ -657,7 +658,10 @@ const { title = "Downstream" } = Astro.props;
   }
   .ds-clue-cost em {
     font-style: normal;
-    color: var(--red);
+    color: #c23420;
+  }
+  html.dark .ds-clue-cost em {
+    color: #ff9c88;
   }
   .ds-clue-key:disabled {
     --k-face: var(--key-lo);

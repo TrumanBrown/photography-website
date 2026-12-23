@@ -47,6 +47,11 @@ import { SPECIES } from "@/lib/hobbies/tidepool-species";
     border: 1px solid var(--rule);
     background: var(--band);
     outline-offset: 2px;
+    /* The shape fit() in tidepool.ts gives it, so the page below doesn't jump
+       down when the script arrives. The width has to be said too: with a
+       height set, the ratio would work it out from that instead. */
+    width: 100%;
+    aspect-ratio: 2400 / 1500;
   }
   .tp-layer {
     position: absolute;
@@ -76,6 +81,10 @@ import { SPECIES } from "@/lib/hobbies/tidepool-species";
   @media (max-width: 559px) {
     .tp-pan {
       display: block;
+    }
+    .tp-frame {
+      aspect-ratio: 2 / 3;
+      max-height: 620px;
     }
   }
   .tp-say {
@@ -109,6 +118,8 @@ import { SPECIES } from "@/lib/hobbies/tidepool-species";
   .tp-three {
     margin: 0 0 12px;
     border-top: 1px solid var(--rule);
+    /* Room for today's three, which the script writes. */
+    min-height: 78px;
   }
   .tp-three :global(.tp-three-head) {
     display: flex;
@@ -150,6 +161,9 @@ import { SPECIES } from "@/lib/hobbies/tidepool-species";
     color: var(--ink);
   }
   @media (max-width: 639px) {
+    .tp-three {
+      min-height: 186px;
+    }
     .tp-three :global(.tp-three-list) {
       grid-template-columns: 1fr;
     }

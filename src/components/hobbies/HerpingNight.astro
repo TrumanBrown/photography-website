@@ -50,7 +50,11 @@ import { SPECIES } from "@/lib/hobbies/herping-species";
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  /* It's night on the road whatever the page's theme, so the frame carries the
+     dark theme's ink and paper (global.css) and herping.ts reads them here. */
   .hp-frame {
+    --paper: #121211;
+    --ink: #ece9e1;
     overflow: hidden;
     border: 1px solid var(--rule);
     background: var(--paper);
