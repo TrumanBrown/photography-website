@@ -209,11 +209,16 @@ export function initHikes(root: HTMLElement): void {
   let backed = "";
   function paintBack(): void {
     // The same sky over the same stage is already there.
-    const key = [W, H, unit, walk.sky, isDark()].join();
+    const key = [W, H, unit, walk.sky, walk.dip, isDark()].join();
     if (key === backed) return;
     backed = key;
     const f = buffer(W, H);
-    paintSky(f, skyOf(walk, isDark()), footing({ W, H }).sky + 6, isDark());
+    paintSky(
+      f,
+      skyOf(walk, isDark()),
+      footing({ W, H }).sky + 6 - (walk.dip ?? 0),
+      isDark(),
+    );
     show(f, sky);
     size(sky, W, H);
   }
@@ -339,7 +344,11 @@ export function initHikes(root: HTMLElement): void {
     slide(
       view,
       -viewShift(pos, data.width, W) * unit,
-      (at.sky - data.horizon + Math.max(-6, Math.min(6, climb))) * unit,
+      (at.sky -
+        (walk.dip ?? 0) -
+        data.horizon +
+        Math.max(-6, Math.min(6, climb))) *
+        unit,
     );
     slide(
       hikerEl,
@@ -748,13 +757,14 @@ export function initHikes(root: HTMLElement): void {
   ): void {
     if (!kept || !ground) return;
     const at = { x: 46, y: Math.round(h * 0.8), sky: Math.round(h * 0.52) };
+    const dip = walk.dip ?? 0;
     const paste = (f: Pixels, x: number, y: number) =>
       ctx.drawImage(show(f), Math.round(x), Math.round(y));
     const s = buffer(w, h);
-    paintSky(s, skyOf(walk, isDark()), at.sky + 6, isDark());
+    paintSky(s, skyOf(walk, isDark()), at.sky + 6 - dip, isDark());
     paste(s, 0, 0);
     const p = Math.max(pos, info.prints[front]?.at ?? 0);
-    paste(kept.view, -viewShift(p, data.width, w), at.sky - data.horizon);
+    paste(kept.view, -viewShift(p, data.width, w), at.sky - dip - data.horizon);
     const x = Math.round(EDGE + p * CORE);
     paste(kept.ground, at.x - x, at.y - ground.y[x]);
     const me = buffer(HIKER.W, HIKER.H);

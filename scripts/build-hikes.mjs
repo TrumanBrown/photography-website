@@ -33,6 +33,7 @@ import {
   kmBetween,
   sleep,
 } from "./how-high-lib.mjs";
+import { realView } from "./real-view.mjs";
 
 const VERSION = 1;
 const CACHE = join(homedir(), ".cache/puzzles/hikes");
@@ -58,6 +59,225 @@ const HORIZON = 128;
  * starts with, `layers` draws a cliff's bands that many m apart: the height tiles can't see into a gorge this narrow.
  */
 const HIKES = [
+  {
+    id: "easy-pass",
+    session: "north-cascades-july-2026",
+    name: "Easy Pass",
+    where: "North Cascades, Washington",
+    bbox: [48.56, -120.86, 48.605, -120.78],
+    route: [
+      [48.58817, -120.80298],
+      [48.57217, -120.8439],
+    ],
+    from: 0.42,
+    ends: ["Below the pass", "The pass"],
+    eye: 1,
+    look: 240,
+    real: { tall: 1.15, trees: "tree" },
+    cover: [
+      [1560, "conifer"],
+      [1800, "alpine"],
+      [9999, "meadow"],
+    ],
+    front: "DSC03851.JPEG",
+    stops: [
+      [0.3, "DSC03923.JPEG"],
+      [0.56, "DSC03897.JPEG"],
+      [0.78, "DSC03841.JPEG"],
+      [0.9, "DSC03851.JPEG"],
+      [1, "DSC03890.JPEG"],
+    ],
+  },
+  {
+    id: "green-mountain",
+    session: "north-cascades-july-2025",
+    name: "Green Mountain",
+    where: "Glacier Peak Wilderness, Washington",
+    bbox: [48.265, -121.26, 48.3, -121.225],
+    route: [
+      [48.26803, -121.23705],
+      [48.2916, -121.23861],
+    ],
+    ends: ["Trailhead", "The lookout"],
+    eye: 1,
+    look: 143,
+    real: { tall: 1.5, trees: "tree" },
+    cover: [
+      [1330, "conifer"],
+      [9999, "meadow"],
+    ],
+    front: "DSC04479.JPEG",
+    stops: [
+      [0.18, "DSC04403.JPEG"],
+      [0.4, "DSC04418.JPEG"],
+      [0.58, "DSC04428.JPEG"],
+      [0.72, "DSC04449.JPG"],
+      [0.84, "DSC04453.JPEG"],
+      [0.92, "DSC04459.JPG"],
+      [1, "DSC04479.JPEG"],
+    ],
+  },
+  {
+    id: "gunn-peak",
+    session: "gunn-peak-june-2026",
+    name: "Gunn Peak",
+    where: "Central Cascades, Washington",
+    bbox: [47.78, -121.52, 47.84, -121.41],
+    route: [
+      [47.79394, -121.46234],
+      [47.811, -121.455],
+    ],
+    from: 0.3,
+    ends: ["In the trees", "The ridge"],
+    eye: 1,
+    look: 157,
+    real: { tall: 1.35, trees: "tree" },
+    cover: [
+      [1250, "conifer"],
+      [1480, "meadow"],
+      [9999, "alpine"],
+    ],
+    front: "DSC01993.JPEG",
+    stops: [
+      [0.24, "DSC01799.JPEG"],
+      [0.42, "DSC01857.JPEG"],
+      [0.56, "DSC01935.JPEG"],
+      [0.68, "DSC01969.JPEG"],
+      [0.79, "DSC01983.JPEG"],
+      [0.9, "DSC01993.JPEG"],
+      [1, "DSC02013.JPEG"],
+    ],
+  },
+  {
+    id: "white-chuck",
+    session: "cascades-wa-aug-2025",
+    name: "White Chuck Mountain",
+    where: "Central Cascades, Washington",
+    bbox: [48.19, -121.46, 48.235, -121.39],
+    route: [
+      [48.22192, -121.4439],
+      [48.21144, -121.42358],
+    ],
+    ends: ["The road", "Under the summit"],
+    eye: [48.2086, -121.4168],
+    look: 140,
+    real: { tall: 1.5, trees: "tree" },
+    cover: [
+      [1420, "conifer"],
+      [1620, "meadow"],
+      [9999, "alpine"],
+    ],
+    front: "DSC06013.JPEG",
+    stops: [
+      [0.2, "DSC05979.JPEG"],
+      [0.4, "DSC05980.JPEG"],
+      [0.58, "DSC06013.JPEG"],
+      [0.7, "DSC06033.JPEG"],
+      [0.84, "DSC06049.JPEG"],
+      [1, "DSC06105.JPEG"],
+    ],
+  },
+  {
+    id: "granite-mountain",
+    session: "late-winter-washington-hikes-and-birds-2026",
+    name: "Granite Mountain",
+    where: "Snoqualmie Pass, Washington",
+    bbox: [47.39, -121.5, 47.425, -121.465],
+    route: [
+      [47.39784, -121.48649],
+      [47.41769, -121.48135],
+    ],
+    from: 0.55,
+    ends: ["Up in the snow", "The lookout"],
+    eye: 1,
+    look: 199,
+    real: { tall: 1.7, trees: "tree", snowline: 900 },
+    cover: [[9999, "deepsnow"]],
+    front: "DSC05707.JPEG",
+    stops: [
+      [0.35, "DSC05574.JPEG"],
+      [0.62, "DSC05613.JPEG"],
+      [0.84, "DSC05672.JPEG"],
+      [1, "DSC05707.JPEG"],
+    ],
+  },
+  {
+    id: "the-watchman",
+    session: "crater-lake-oregon-sep-2025",
+    name: "The Watchman",
+    where: "Crater Lake, Oregon",
+    bbox: [42.935, -122.19, 42.955, -122.155],
+    route: [
+      [42.94579, -122.16871],
+      [42.94295, -122.1724],
+    ],
+    ends: ["The overlook", "The top"],
+    eye: 1,
+    look: 100,
+    // Up a little, so the lake and Wizard Island show over the trail.
+    dip: 36,
+    real: { tall: 0.8, trees: "tree", bare: "tan" },
+    cover: [[9999, "pumice"]],
+    front: "DSC06490.JPEG",
+    stops: [
+      [0.3, "DSC06484.JPEG"],
+      [0.68, "DSC06490.JPEG"],
+      [1, "DSC06558.JPEG"],
+    ],
+  },
+  {
+    id: "litlefjellet",
+    session: "andalsnes-norway-aug-2025",
+    name: "Litlefjellet",
+    where: "Romsdal, Norway",
+    bbox: [62.49, 7.76, 62.525, 7.83],
+    route: [
+      [62.50525, 7.79799],
+      [62.50727, 7.79119],
+    ],
+    ends: ["The start", "The top"],
+    eye: 1,
+    look: 215,
+    real: { tall: 0.8, bare: "rock" },
+    cover: [[9999, "fjell"]],
+    sky: "haze",
+    front: "DSC05745.JPEG",
+    stops: [
+      [0.3, "DSC05714.JPEG"],
+      [0.55, "DSC05715.JPG"],
+      [0.8, "DSC05745.JPEG"],
+      [1, "DSC05763.JPEG"],
+    ],
+  },
+  {
+    id: "everest-north-side",
+    session: "mt-everest-may-2026",
+    name: "Everest's north side",
+    where: "Rongbuk, Tibet",
+    bbox: [28.13, 86.82, 28.21, 86.88],
+    route: [
+      [28.19823, 86.82658],
+      [28.19594, 86.82598],
+      [28.19271, 86.82777],
+      [28.1913, 86.82859],
+    ],
+    join: 80,
+    ends: ["The tents", "The monument"],
+    eye: 1,
+    look: 130,
+    real: { tall: 1, bare: "tan", grass: "dry", snowline: 5900 },
+    cover: [[9999, "moraine"]],
+    front: "DSC09305.JPEG",
+    stops: [
+      [0.14, "DSC09282.JPEG"],
+      [0.3, "DSC09296.JPEG"],
+      [0.46, "DSC09305.JPEG"],
+      [0.6, "DSC09327.JPEG"],
+      [0.74, "DSC09339.JPEG"],
+      [0.88, "DSC09351.JPEG"],
+      [1, "DSC09387.JPEG"],
+    ],
+  },
   {
     id: "yellow-aster-butte",
     session: "mt-baker-fall-2026",
@@ -348,7 +568,7 @@ async function paths(id, bbox) {
 }
 
 /** The shortest way along mapped paths through every point of the route. */
-function follow(ways, route) {
+function follow(ways, route, join = 0) {
   const nodes = new Map();
   const edges = new Map();
   const join2 = (a, b, w) => {
@@ -361,6 +581,7 @@ function follow(ways, route) {
     const road = /service|unclassified|residential|tertiary/.test(
       e.tags.highway,
     );
+    e.highwayEnds = [e.nodes[0], e.nodes.at(-1)];
     e.nodes.forEach((n, i) => {
       nodes.set(n, { lat: e.geometry[i].lat, lon: e.geometry[i].lon });
       if (!i) return;
@@ -370,6 +591,17 @@ function follow(ways, route) {
       join2(n, e.nodes[i - 1], w);
     });
   }
+  // Paths mapped with a gap between them, where one starts beside another.
+  if (join)
+    for (const e of ways)
+      for (const n of e.highwayEnds ?? [])
+        for (const [m, at] of nodes) {
+          const gap = kmBetween(nodes.get(n), at) * 1000;
+          if (m !== n && gap < join) {
+            join2(n, m, gap / 1000);
+            join2(m, n, gap / 1000);
+          }
+        }
   // Only the network the start is on: a stray path beside a waypoint isn't it.
   const nearest = (p, among) => {
     let best = null;
@@ -596,13 +828,39 @@ for (const h of HIKES) {
     continue;
   }
   const ways = await paths(h.id, h.bbox);
-  const { line, off } = follow(ways.elements, h.route);
-  const { points, km } = along(line, N);
+  const { line, off } = follow(ways.elements, h.route, h.join);
+  // `from` leaves out the start of a trail none of the photos are from.
+  const whole = along(line, 2000);
+  const { points, km } = h.from
+    ? along(whole.points.slice(Math.round(h.from * 1999)), N)
+    : along(line, N);
   const raw = (await heights(points, 14)).map((v) => Math.max(0, v));
   const hs = h.down ? downhill(raw) : smooth(raw, 3);
-  const i = Math.round(h.eye * (N - 1));
-  const eye = points[i];
-  const px = await view(h, eye, hs[i] + 25);
+  let px;
+  let kinds;
+  if (h.real) {
+    // The newer engine (real-view.mjs): land cover from a satellite map.
+    const at = Array.isArray(h.eye)
+      ? { lat: h.eye[0], lon: h.eye[1] }
+      : points[Math.round(h.eye * (N - 1))];
+    const [ground] = await heights([at], 14);
+    const v = await realView({
+      eye: at,
+      ground,
+      bearing: h.look,
+      W: PW,
+      H: PH,
+      span: SPAN,
+      horizon: HORIZON,
+      near: 0.3,
+      ...h.real,
+    });
+    px = Buffer.from(v.px);
+    kinds = v.kinds;
+  } else {
+    const i = Math.round(h.eye * (N - 1));
+    px = await view(h, points[i], hs[i] + 25);
+  }
   const png = await sharp(px, { raw: { width: PW, height: PH, channels: 1 } })
     .png({ compressionLevel: 9, palette: false })
     .toBuffer();
@@ -618,15 +876,18 @@ for (const h of HIKES) {
     where: h.where,
     ends: h.ends,
     view: `/${OUT.replace("public/", "")}/${h.id}.png`,
-    eye: h.eye,
-    scrub: h.far.scrub,
+    ...(kinds ? { kinds } : { scrub: h.far.scrub }),
     ...(h.sea ? { sea: true } : {}),
     // Only for the shape of the drawing: how steep the trail looks.
     metres: Math.round(km * 1000),
     cover: h.cover,
     ...(h.by ? { by: h.by } : {}),
     ...(h.sky ? { sky: h.sky } : {}),
-    heights: hs.map((v) => Math.round(v)),
+    ...(h.dip ? { dip: h.dip } : {}),
+    // To the metre, or finer on a trail with hardly a climb.
+    heights: hs.map((v) =>
+      top - Math.min(...hs) < 60 ? Math.round(v * 10) / 10 : Math.round(v),
+    ),
     front: h.front,
     stops: h.stops.map(([at, photo]) => ({ at, photo })),
   });
@@ -657,6 +918,12 @@ for (const h of HIKES) {
       .toFile(join(preview, `${h.id}.png`));
   }
 }
+// The picker's order: a mix, the strongest first.
+const ORDER =
+  "burroughs-mountain gunn-peak masca-gorge everest-north-side yellow-aster-butte the-watchman tiger-leaping-gorge green-mountain litlefjellet sauk-mountain granite-mountain guajara easy-pass roque-de-taborno white-chuck gods-thumb".split(
+    " ",
+  );
+walks.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 writeFileSync(
   file,
   JSON.stringify({

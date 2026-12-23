@@ -40,7 +40,8 @@ export const LAND: Record<string, string[]> = {
   meadow: ["#4d6a30", "#6b8b3c", "#8aa84a", "#a9c25c"],
   pasture: ["#5f6632", "#7f8641", "#9fa253", "#bcbb6c"],
   dry: ["#6f5f36", "#948048", "#b69d5d", "#d2ba79"],
-  crop: ["#6b7434", "#8e9645", "#aeb057", "#cbc873"],
+  /** Tenerife's cliffs and Tiger Leaping Gorge, on the hiking page. */
+  dusty: ["#51472f", "#76693f", "#968654", "#b7a56c"],
   rock: ["#4b4a4c", "#6a6663", "#8f887c", "#b1a896"],
   tan: ["#6a5642", "#8f765a", "#b39873", "#d2ba92"],
   red: ["#6b3a2a", "#94543a", "#b9734e", "#d6966c"],

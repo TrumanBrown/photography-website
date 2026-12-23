@@ -6,13 +6,18 @@
  * past each other (hiking.ts), so nothing is redrawn while he walks.
  */
 import { grain } from "./how-high-scene";
+import {
+  NAVY,
+  hex,
+  mix,
+  moon,
+  paintKinds,
+  type Pixels,
+  type RGB,
+} from "./real-view";
 
-export type RGB = [number, number, number];
-export interface Pixels {
-  W: number;
-  H: number;
-  d: Uint8ClampedArray;
-}
+export type { Pixels, RGB };
+
 export interface Walk {
   id: string;
   session: string;
@@ -20,36 +25,22 @@ export interface Walk {
   where: string;
   ends: string[];
   view: string;
-  scrub: string;
+  /** What the kinds in the view's bytes are, for the newer views. */
+  kinds?: string[];
+  /** What the older views' third kind is; their others are always the same. */
+  scrub?: string;
   sea?: boolean;
   metres: number;
   cover: [number, string][];
   by?: string;
   sky?: string;
+  /** How far the view is slid up, scene px, to look down on something. */
+  dip?: number;
   /** The photo a postcard starts with. */
   front: string;
   heights: number[];
   stops: { at: number; photo: string }[];
 }
-
-const hex = (h: string): RGB => [
-  parseInt(h.slice(1, 3), 16),
-  parseInt(h.slice(3, 5), 16),
-  parseInt(h.slice(5, 7), 16),
-];
-const mix = (a: RGB, b: RGB, k: number): RGB => [
-  a[0] + (b[0] - a[0]) * k,
-  a[1] + (b[1] - a[1]) * k,
-  a[2] + (b[2] - a[2]) * k,
-];
-/** The same colour by moonlight. */
-const NAVY: RGB = [10, 20, 48];
-const moon = (c: RGB, bright = 1): RGB =>
-  mix(
-    [c[0] * 0.48 * bright, c[1] * 0.56 * bright, c[2] * 0.72 * bright],
-    NAVY,
-    0.24,
-  );
 
 /* ------------------------------------------------------------- the sky */
 
@@ -118,49 +109,18 @@ export function paintSky(
 
 /* ------------------------------------------------------------ the view */
 
-/** Dark, shaded, plain and lit, for each kind of land in a panorama. */
-const LAND: Record<string, string[]> = {
-  sea: ["#2f68b5", "#3a74bf", "#3f7fcf", "#8fbbe9"],
-  tree: ["#163a20", "#21502c", "#2e6438", "#3f8040"],
-  rock: ["#4b4a4c", "#6a6663", "#8f887c", "#b1a896"],
-  snow: ["#9db3d6", "#c3d3ea", "#e9f0f9", "#ffffff"],
-  fall: ["#5d3a26", "#8a4a2b", "#a9662f", "#c08a3e"],
-  meadow: ["#4d6a30", "#6b8b3c", "#8aa84a", "#a9c25c"],
-  lava: ["#5a4a40", "#80685a", "#a68a72", "#c5a988"],
-  dry: ["#51472f", "#76693f", "#968654", "#b7a56c"],
-  laurel: ["#2c4a26", "#3f6a30", "#55843b", "#76a04a"],
-  coast: ["#3c5a33", "#557a3f", "#74984c", "#97b562"],
-};
-const KINDS = ["", "sea", "tree", "", "rock", "snow"];
-
-/** Colours a panorama's bytes (kind * 32 + light * 8 + haze) for a theme. */
+/** Colours a walk's panorama for a theme. */
 export function paintView(
   bytes: ArrayLike<number>,
   stride: number,
   f: Pixels,
-  w: Pick<Walk, "scrub" | "sky">,
+  w: Pick<Walk, "kinds" | "scrub" | "sky">,
   dark: boolean,
 ): void {
   const sky = skyOf(w, dark);
-  const air = sky[sky.length - 1];
-  const lut: (RGB | null)[] = [];
-  for (let b = 0; b < 256; b++) {
-    const name = b >> 5 === 3 ? w.scrub : KINDS[b >> 5];
-    if (!name || !LAND[name]) {
-      lut.push(null);
-      continue;
-    }
-    const c = hex(LAND[name][(b >> 3) & 3]);
-    lut.push(mix(dark ? moon(c, 1.3) : c, air, ((b & 7) / 7) * 0.72));
-  }
-  for (let i = 0; i < f.W * f.H; i++) {
-    const c = lut[bytes[i * stride]];
-    if (!c) continue;
-    f.d[i * 4] = c[0];
-    f.d[i * 4 + 1] = c[1];
-    f.d[i * 4 + 2] = c[2];
-    f.d[i * 4 + 3] = 255;
-  }
+  const scrub = w.scrub === "dry" ? "dusty" : (w.scrub ?? "meadow");
+  const kinds = w.kinds ?? ["sea", "tree", scrub, "rock", "snow"];
+  paintKinds(bytes, stride, f, kinds, sky[sky.length - 1], dark);
 }
 
 /* ---------------------------------------------------------- the ground */
@@ -197,7 +157,11 @@ export function layGround(w: Pick<Walk, "heights" | "metres" | "sea">): Ground {
   const lo = Math.min(...w.heights);
   const hi = Math.max(...w.heights);
   const relief = Math.max(1, hi - lo);
-  const tall = Math.min(340, Math.max(150, (relief / w.metres) * CORE));
+  const tall = Math.min(
+    340,
+    // A flat walk stays nearly flat.
+    Math.max(Math.min(150, relief * 1.5), (relief / w.metres) * CORE),
+  );
   const W = CORE + EDGE * 2;
   const H = Math.ceil(tall + UNDER + OVER);
   const y = new Float32Array(W);
@@ -231,6 +195,44 @@ interface Cover {
   plants: [kind: string, chance: number, low: number, high: number][];
 }
 const COVER: Record<string, Cover> = {
+  deepsnow: {
+    ground: ["#b4c6e2", "#d6e2f2", "#f6f9fd"],
+    fleck: ["#ffffff", "#c4d3ea", "#9fb4d6"],
+    rock: 0.36,
+    plants: [
+      ["snowfir", 0.06, 14, 40],
+      ["boulder", 0.03, 3, 8],
+    ],
+  },
+  pumice: {
+    ground: ["#7d6b55", "#9d8a6f", "#bba98a"],
+    fleck: ["#7f8558", "#d3c4a4", "#5f5142"],
+    rock: 0.16,
+    plants: [
+      ["fir", 0.045, 16, 38],
+      ["boulder", 0.09, 3, 9],
+      ["tuft", 0.08, 2, 4],
+    ],
+  },
+  fjell: {
+    ground: ["#5b5a35", "#7c7440", "#9a8d4d"],
+    fleck: ["#b9813a", "#a4a552", "#4d5a33", "#c7b56c"],
+    rock: 0.02,
+    plants: [
+      ["boulder", 0.12, 4, 13],
+      ["tuft", 0.22, 2, 5],
+      ["bush", 0.05, 3, 7],
+    ],
+  },
+  moraine: {
+    ground: ["#6f6352", "#8f8069", "#ab9b80"],
+    fleck: ["#c9bba0", "#5a5144", "#7d7f86"],
+    rock: 0.1,
+    plants: [
+      ["boulder", 0.2, 3, 12],
+      ["snow", 0.012, 8, 20],
+    ],
+  },
   conifer: {
     ground: ["#254226", "#35592f", "#48703a"],
     fleck: ["#5b8442", "#1d3620", "#6d5a3c"],
@@ -371,6 +373,8 @@ const COVER: Record<string, Cover> = {
   },
 };
 const PLANT = {
+  /** A fir with snow on the side the wind comes from. */
+  snowfir: ["#14301f", "#27503a", "#b9cbe4", "#f3f7fd"],
   fir: ["#12301c", "#1f4a29", "#2f6635", "#4a8344"],
   pine: ["#1f3a20", "#31552a", "#4a7235", "#6b8f45"],
   bush: ["#24401f", "#386029", "#537f36", "#7ba14b"],
@@ -400,8 +404,14 @@ function patch(x: number, y: number): number {
 }
 
 /** A conifer standing on (x, y): tiers of boughs, lit from the left. */
-function fir(f: Pixels, C: Shades, x: number, y: number, tall: number): void {
-  const s = C.fir;
+function fir(
+  f: Pixels,
+  C: Shades,
+  x: number,
+  y: number,
+  tall: number,
+  s = C.fir,
+): void {
   const base = Math.max(2, Math.round(tall * 0.08));
   for (let r = 0; r < base; r++) {
     put(f, x, y - r, C.trunk[1]);
@@ -492,6 +502,7 @@ function plant(
 ): void {
   const g = grain(x, y);
   if (kind === "fir") fir(f, C, x, y, tall);
+  else if (kind === "snowfir") fir(f, C, x, y, tall, C.snowfir);
   else if (kind === "pine") pine(f, C, x, y, tall);
   else if (kind === "palm") {
     for (let r = 0; r < tall; r++) {

@@ -436,15 +436,20 @@ export async function realView({
   tall = 1,
   lift = 25,
   trees,
+  bare,
+  grass,
+  snowline = Infinity,
   near = 0.035,
   stands = true,
 }) {
   const eyeH = ground + lift;
   const perDeg = W / span;
   const steps = [];
-  for (let d = near; d < 95; d *= 1.0105) steps.push(d);
+  for (let d = near; d < 120; d *= 1.0105) steps.push(d);
   const tone = await tones(eye, ground, 14);
   if (trees) tone.tree = trees;
+  if (bare) tone.bare = bare;
+  if (grass) tone.grass = grass;
   const M = 6; // columns past each edge, for slopes
   const cols = W + M * 2;
   const grid = steps.map(() => new Float32Array(cols));
@@ -552,8 +557,13 @@ export async function realView({
       for (let y = y0; y < y1; y++) {
         const n = noise(x, y);
         let k = kind;
+        // A winter view: snow over everything but water and most of the trees.
+        if (z > snowline + patch(x / 9, y / 4) * 260 && k !== "sea")
+          if (k !== tone.tree || patch(x / 4 + 9, y / 2.4) + n * 0.2 > 0.14)
+            k = "snow";
         if (
-          steep > 1.0 + patch(x / 5 + 40, y / 5) * 0.5 &&
+          steep >
+            (k === tone.tree ? 0.84 : 1) + patch(x / 5 + 40, y / 5) * 0.5 &&
           k !== "snow" &&
           k !== "sea"
         )
@@ -580,7 +590,8 @@ export async function realView({
         }
         put(x, y, k, l, haze);
       }
-      if (!stands || water) continue;
+      // Nothing stands on a cliff.
+      if (!stands || water || steep > 0.8) continue;
       const metre = (d * 1000 * Math.PI) / 180 / perDeg; // of ground a column is across
       const deep = (steps[Math.min(steps.length - 1, j + 1)] - d) * 1000;
       const roll = noise(x * 31 + 7, j * 17 + 3);
