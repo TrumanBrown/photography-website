@@ -154,7 +154,7 @@ import { info, redact, warn } from "./redact.mjs";
  * redone: the first for sessions with no note of Truman's, the second for the
  * ones whose description is his note.
  */
-const DESCRIPTION_VERSION = 12;
+const DESCRIPTION_VERSION = 13;
 const NOTED_VERSION = 11;
 
 /** Bump to read converted photos' originals again (those still without a capture time). */

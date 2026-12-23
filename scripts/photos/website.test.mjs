@@ -737,6 +737,11 @@ describe("session descriptions", () => {
         "Sylvia's tree frogs and a heron in Guayacán. Low clouds above the stream.",
       ).join(" "),
     ).toMatch(/second sentence/);
+    for (const label of [
+      "Guayacán, Costa Rica: Sylvia's tree frogs and a heron.",
+      "Guayacán, Costa Rica, with Sylvia's tree frogs and a heron.",
+    ])
+      expect(check(label).join(" ")).toMatch(/label and a list/);
   });
 
   it("doesn't take a species or a place for a remark", () => {
@@ -779,13 +784,10 @@ describe("session descriptions", () => {
     for (const [text, said] of [
       ["Sylvia's tree frogs in Guayacán and a hiker on the trail.", "a hiker"],
       [
-        "A heron by the canal in Guayacán, with a street performer nearby.",
+        "A heron by the canal and a street performer in Guayacán.",
         "a street performer",
       ],
-      [
-        "Sylvia's tree frogs in Guayacán, with two people watching.",
-        "two people",
-      ],
+      ["Sylvia's tree frogs and two people in Guayacán.", "two people"],
     ])
       expect(check(text).join(" ")).toContain(`("${said}")`);
   });

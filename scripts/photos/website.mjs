@@ -919,9 +919,10 @@ export function descriptionPrompt({
     ? `- His notes are the description: keep almost his exact words, and add the place if they don't name it. Add nothing to them, no remark of your own.
 - One or two sentences, under ${limit} characters. His notes can open it when they say what he did.
 - Never a quip, wordplay or a punchline, and no "lol" on the website.`
-    : `- One plain sentence with no verb: the place, and two or three things there ("Brick churches, wooden ships and barnacle geese in Stockholm, Sweden."). Under ${limit} characters.
+    : `- One plain sentence with no verb: two or three things there, then the place ("Brick churches, wooden ships and barnacle geese in Stockholm, Sweden.", "Snowy peaks, alpine tarns and a gray-crowned rosy-finch on Gunn Peak, Washington."). Under ${limit} characters. The place is said once.
+- Never a label and a list: no colon, and no "Stockholm, Sweden, with brick churches...". The title above already starts with the place.
 - Nothing after it. No opinion, no remark, no detail about one animal, no "such a", "so", "I love", "I like", "crazy" or "cool", no "is", "has" or "looks". Only Truman can say what he thought of it, and he hasn't.
-- Pick what there was the most of or what someone would come to the page for, landmarks and animals both when there are both. When the place itself is the point, start with it ("Crater Lake, Oregon, and its wooded island at twilight.").`;
+- Pick what there was the most of or what someone would come to the page for, landmarks and animals both when there are both. Only when one place is the whole point, start with it and join the rest with "and its" ("Crater Lake, Oregon, and its wooded island at twilight.").`;
 
   return `Write the line at the top of one trip's page on Truman's photography site. It's also the page's search snippet, and Google reads it to decide which searches the page and its photos show up for, so it has to say clearly what and where: the place, the landmarks and the main animals by name.${heading ? ` The page shows "${heading}" right above it.` : ""}
 
@@ -939,7 +940,7 @@ ${notes ? `His own notes about this trip, the only source for what he was doing,
 
 How to write it:
 ${how}
-- Start with the place, the landmarks or the animals, the way a search result reads, not with what he did ("Saw", "Spotted", "Visited", "I photographed").${notes ? " Unless his notes do." : ""}
+- Start with the landmarks, the animals or the place, the way a search result reads, not with what he did ("Saw", "Spotted", "Visited", "I photographed").${notes ? " Unless his notes do." : ""}
 - Name two or three animals at most: the ones there were the most of. Never a list of everything, and no "along with..." tacked on the end.
 - Never say where an animal sat or what it was on or in ("perched on branches", "in clear containers"). That's the picture, not the trip.
 - An animal that isn't identified is left out, or named with a plain word for what it is ("a duck", "a heron"). Never a vague stand-in like "dark birds".
@@ -1057,6 +1058,10 @@ export function descriptionProblems(
         ),
       text,
     );
+    if (/:|,\s+with\b/.test(text))
+      problems.push(
+        'It reads as a label and a list. Say the things first and then the place: "Brick churches and wooden ships in Stockholm, Sweden."',
+      );
     const remark = REMARK.exec(bare)?.[0];
     if (remark)
       problems.push(
