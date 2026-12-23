@@ -50,6 +50,10 @@ describe("speciesName", () => {
     expect(speciesName("Salish Sea Sandpirate")).toBe("Salish Sea sandpirate");
     expect(speciesName("Banff Springs Snail")).toBe("Banff Springs snail");
     expect(speciesName("Cape Protea Chafer")).toBe("Cape protea chafer");
+    expect(speciesName("Canary Islands Common Kestrel")).toBe(
+      "Canary Islands common kestrel",
+    );
+    expect(speciesName("Island Canary")).toBe("Island canary");
   });
 
   it("starts lowercase plant names with a capital and leaves scientific names alone", () => {

@@ -251,6 +251,17 @@ describe("first lines", () => {
     });
     // An empty line for something unnamed says nothing at all.
     expect(normaliseLine({ line: "" })).toBeNull();
+    // Someone in the frame: the line for the alt text, and one without them.
+    const ridge = "A hiker on a ridge below Everest";
+    expect(
+      normaliseLine({ line: ridge, shown: "the ridge below Everest." }),
+    ).toEqual({ text: ridge, shown: "The ridge below Everest" });
+    expect(
+      normaliseLine({ line: ridge, shown: "Someone below Everest" }).shown,
+    ).toBe("");
+    expect(
+      normaliseLine({ line: "Everest in fog", shown: "Everest in fog" }),
+    ).toEqual({ text: "Everest in fog" });
   });
 
   it("cuts the background if the model slips it in", () => {

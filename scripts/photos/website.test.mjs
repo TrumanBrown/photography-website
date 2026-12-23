@@ -7,14 +7,12 @@ import {
   captionFor,
   descriptionProblems,
   doingOf,
+  mentionsSomeone,
   openerOf,
   placeAfter,
   placeLabel,
   plural,
-  SHAPES,
   sessionDigest,
-  shapeFor,
-  takeFor,
   sharedPhrase,
   shortCaptionFor,
   slugPlace,
@@ -116,6 +114,73 @@ describe("website captions", () => {
       line: { text: "Mount Baker above dark forested ridges" },
     };
     expect(shortCaptionFor(peak)).toBe(captionFor(peak));
+  });
+
+  it("leaves whoever is in the photo to the alt text", () => {
+    const tarn = {
+      analysis: {
+        group: "landscape",
+        subject: "Tarn",
+        scene: "with a person reflected in it",
+        count: 1,
+        landmark: "Mount Baker",
+      },
+      session: baker,
+      line: {
+        text: "A hiker reflected in a tarn below Mount Baker",
+        shown: "A tarn below Mount Baker",
+      },
+    };
+    expect(captionFor(tarn)).toBe(
+      "A hiker reflected in a tarn below Mount Baker, Yellow Aster Butte",
+    );
+    expect(shortCaptionFor(tarn)).toBe(
+      "A tarn below Mount Baker, Yellow Aster Butte",
+    );
+    // With no second line, or one that slipped, the landmark is enough.
+    for (const shown of ["", undefined, "Two people below Mount Baker"])
+      expect(shortCaptionFor({ ...tarn, line: { ...tarn.line, shown } })).toBe(
+        "Mount Baker, Yellow Aster Butte",
+      );
+    expect(
+      shortCaptionFor({
+        ...tarn,
+        analysis: { ...tarn.analysis, landmark: "" },
+        line: { text: "A hiker in fog", shown: "" },
+      }),
+    ).toBe("Yellow Aster Butte");
+    // An animal beside a hand is still the animal.
+    expect(
+      shortCaptionFor({
+        analysis: {
+          group: "insect",
+          subject: "Black millipede",
+          scene: "beside a hand",
+          count: 1,
+        },
+        session: crarc,
+        line: { text: "A black millipede beside a hand on a root" },
+      }),
+    ).toBe("A black millipede, Guayacán");
+  });
+
+  it("knows a person from a name with one in it", () => {
+    for (const text of [
+      "Waterfront buildings above crowds at night",
+      "Mount Rainier above hikers on a ridge",
+      "A wrapped candy bar held in one hand",
+      "A photographer on a ledge in fog",
+    ])
+      expect(mentionsSomeone(text)).toBe(true);
+    for (const text of [
+      "The Old Man of Storr in fog",
+      "Dead man's fingers on a log",
+      "Man-made canal at night",
+      "Rocky ridge above palms",
+      "The visitor center at Paradise",
+      "Gods Thumb above the ocean",
+    ])
+      expect(mentionsSomeone(text)).toBe(false);
   });
 
   it("tells doing from sitting", () => {
@@ -650,89 +715,75 @@ describe("session descriptions", () => {
   const check = (description, extra = {}) =>
     descriptionProblems({ description }, { session: crarc, digest, ...extra });
 
-  it("passes a grounded description that says what and where, then one thing in his words", () => {
+  it("says what and where in one plain line, and nothing else", () => {
+    for (const text of [
+      "Sylvia's tree frogs at night in Guayacán, and a heron by the canal.",
+      "Guayacán, Costa Rica, and its Sylvia's tree frogs at night.",
+    ])
+      expect(check(text)).toEqual([]);
+    // What 71 of 73 pages ended on (2026-12-22).
+    for (const [text, said] of [
+      ["the tree frog has such bright orange toes", "has"],
+      ["so bright on those thin twigs", "so"],
+      ["I love the ones by the stream", "I"],
+      ["crazy how thin the twigs were", "crazy"],
+      ["the canal looks even better at night", "looks"],
+    ])
+      expect(
+        check(`Sylvia's tree frogs at night in Guayacán, ${text}.`).join(" "),
+      ).toContain(`It adds a remark ("${said}")`);
     expect(
       check(
-        "Sylvia's tree frogs at night in Guayacán, and a heron by the canal. Such a cool spot for frogs.",
-      ),
-    ).toEqual([]);
+        "Sylvia's tree frogs and a heron in Guayacán. Low clouds above the stream.",
+      ).join(" "),
+    ).toMatch(/second sentence/);
+  });
+
+  it("doesn't take a species or a place for a remark", () => {
+    const birds = {
+      ...digest,
+      species: [
+        { name: "love bird", count: 1, scientific: "", kind: "" },
+        { name: "Pretty Lake", count: 1, scientific: "", kind: "" },
+      ],
+    };
     expect(
-      check(
-        "Sylvia's tree frogs at night in Guayacán, so bright on those thin twigs above the stream.",
+      descriptionProblems(
+        { description: "A love bird beside the canal at night in Guayacán." },
+        { session: crarc, digest: birds },
       ),
     ).toEqual([]);
   });
 
-  it("sounds like him after the search part, not like alt text", () => {
-    // All search and no Truman (2026-11-27: "still reads like AI").
+  it("leaves his own notes in his own words", () => {
     expect(
       check(
-        "Sylvia's tree frogs at night in Guayacán, on thin twigs above the stream, and a heron by the canal.",
-      ).join(" "),
-    ).toMatch(/nothing of Truman/);
-    expect(
-      check(
-        "Sylvia's tree frogs and a heron in Guayacán. Low clouds hid the trees above the stream.",
-      ).join(" "),
-    ).toMatch(/"Low clouds hid the trees above the stream\." only reports/);
-    // His notes are his voice already.
-    expect(
-      check(
-        "Drove out to Guayacán at night for the Sylvia's tree frogs. Waited by the stream for a heron.",
+        "Drove out to Guayacán at night for the Sylvia's tree frogs, such a cool spot. Waited by the stream for a heron.",
         {
           notes:
-            "Drove out at night for the frogs. Waited by the stream for a heron.",
+            "Drove out at night for the frogs, such a cool spot. Waited by the stream for a heron.",
         },
       ),
     ).toEqual([]);
   });
 
-  it("takes each page's kind of remark, not the same formula on every one", () => {
-    // v9 ended nearly all 68 on "such a", "I love", "so cool" or "crazy".
-    const as = (slug) => ({ session: { ...crarc, slug } });
-    expect(takeFor("session-d").id).toBe("plain");
-    expect(takeFor("session-a").id).toBe("doing");
-    expect(takeFor("session-c").id).toBe("love");
-    // A plain judgement is his take, as in the targets he picked.
-    expect(
-      check(
-        "Sylvia's tree frogs and a heron in Guayacán. The canal looks even better at night.",
-        as("session-d"),
-      ),
-    ).toEqual([]);
-    expect(
-      check(
-        "Sylvia's tree frogs and a heron in Guayacán. Such a cool spot for frogs.",
-        as("session-d"),
-      ).join(" "),
-    ).toMatch(/take is plain/);
-    // What an animal does counts on a `doing` page, and only there.
-    const doing =
-      "Sylvia's tree frogs and a heron in Guayacán. The tree frogs climb the thin twigs above the stream.";
-    expect(check(doing, as("session-a"))).toEqual([]);
-    expect(check(doing, as("session-c")).join(" ")).toMatch(/only reports/);
-  });
-
   it("leaves out an animal it can't name instead of a vague stand-in", () => {
     expect(
-      check(
-        "Sylvia's tree frogs and dark birds in Guayacán. Such a cool spot for frogs.",
-      ).join(" "),
+      check("Sylvia's tree frogs and dark birds at night in Guayacán.").join(
+        " ",
+      ),
     ).toMatch(/"dark birds"/);
   });
 
   it("never mentions someone in the photos, who might be him", () => {
     for (const [text, said] of [
+      ["Sylvia's tree frogs in Guayacán and a hiker on the trail.", "a hiker"],
       [
-        "Sylvia's tree frogs in Guayacán and a hiker on the trail, so cool.",
-        "a hiker",
-      ],
-      [
-        "A heron by the canal in Guayacán, with a street performer nearby, so cool.",
+        "A heron by the canal in Guayacán, with a street performer nearby.",
         "a street performer",
       ],
       [
-        "Sylvia's tree frogs in Guayacán, such a cool spot with two people watching.",
+        "Sylvia's tree frogs in Guayacán, with two people watching.",
         "two people",
       ],
     ])
@@ -758,7 +809,7 @@ describe("session descriptions", () => {
       expect(check(text).join(" ")).toMatch(/opens with what he did/);
     expect(
       check(
-        "Sylvia's tree frogs at night in Guayacán, and a heron by the canal. Such a cool spot.",
+        "Sylvia's tree frogs at night in Guayacán, and a heron by the canal.",
       ),
     ).toEqual([]);
     expect(
@@ -773,7 +824,10 @@ describe("session descriptions", () => {
 
   it("stays short and never turns into an inventory", () => {
     const long = `Sylvia's tree frogs at night in Guayacán. ${"The stream ran fast and cold under the trees. ".repeat(7)}`;
-    expect(check(long).join(" ")).toMatch(/over 320 characters/);
+    expect(check(long).join(" ")).toMatch(/over 170 characters/);
+    expect(check(long, { notes: long }).join(" ")).toMatch(
+      /over 320 characters/,
+    );
     expect(
       check(
         "Sylvia's tree frogs at night in Guayacán. There were also herons by the canal.",
@@ -812,7 +866,7 @@ describe("session descriptions", () => {
       descriptionProblems(
         {
           description:
-            "Boat-billed herons and green ibises along the canals in Guayacán, and one anhinga. Such a cool mix of birds.",
+            "Boat-billed herons, green ibises and an anhinga on the canals in Guayacán.",
         },
         { session: crarc, digest: many },
       ),
@@ -846,7 +900,7 @@ describe("session descriptions", () => {
 
   it("keeps it about the trip, not the pictures, and in plain punctuation", () => {
     const plain =
-      "A Sylvia's tree frog on a twig at night in Guayacán, and a heron by the canal, so cool.";
+      "A Sylvia's tree frog on a twig at night in Guayacán, and a heron by the canal.";
     expect(check(plain)).toEqual([]);
     expect(check(`${plain} These photos are mostly frogs.`).join(" ")).toMatch(
       /talks about the photos/,
@@ -856,41 +910,10 @@ describe("session descriptions", () => {
     expect(check(plain.replace("twig", "twig, likely (?)"))).toEqual([]);
   });
 
-  it("spreads the model's favourite phrases across pages, and little once a page", () => {
-    const fav =
-      "The Sylvia's tree frog was my favorite, so bright on that twig in Guayacán.";
+  it("says little once at most", () => {
     expect(
-      check(fav, {
-        others: ["A was my favorite.", "B.", "C.", "D.", "E.", "F."],
-      }).join(" "),
-    ).toMatch(/already say "my favorite"/);
-    expect(check(fav, { others: ["B.", "C.", "D.", "E.", "F."] })).toEqual([]);
-    // "I like" is the same habit as "I love", and the way out is this
-    // page's kind of remark. A page asked for "I love" may still say it.
-    const loves = ["I love A.", "I love B.", "C.", "D.", "E."];
-    const liked =
-      "Sylvia's tree frogs and a heron in Guayacán. I like how bright the frogs are.";
-    expect(
-      check(liked, { others: loves, session: { ...crarc, slug: "session-d" } })
-        .join(" ")
-        .match(/already say "I love"\. On this page: Something he noticed/),
-    ).toBeTruthy();
-    expect(
-      check(liked.replace("I like", "I love"), {
-        others: loves,
-        session: { ...crarc, slug: "session-c" },
-      }),
-    ).toEqual([]);
-    expect(
-      check(
-        "Such a little frog on such a little twig in Guayacán, I love it.",
-      ).join(" "),
+      check("A little frog on a little twig at night in Guayacán.").join(" "),
     ).toMatch(/"little" 2 times/);
-    expect(
-      check(
-        "I really dig the Sylvia's tree frog on that twig in Guayacán, so bright.",
-      ).join(" "),
-    ).toMatch(/I really dig/);
   });
 
   it("keeps lol off the website and opens differently from the rest", () => {
@@ -1037,7 +1060,7 @@ describe("session descriptions", () => {
   it("doesn't count a shared species name as copied wording", () => {
     expect(
       check(
-        "A Sylvia's tree frog on a thin twig at night in Guayacán, and a heron by the canal. Such a cool spot.",
+        "A Sylvia's tree frog on a thin twig at night in Guayacán, and a heron by the canal.",
         {
           others: [
             "Elsewhere there was a Sylvia's tree frog on a thin twig after dark.",
@@ -1045,18 +1068,5 @@ describe("session descriptions", () => {
         },
       ),
     ).toEqual([]);
-  });
-
-  it("gives sessions different shapes, the same one every run", () => {
-    expect(shapeFor("gunn-peak-june-2026")).toBe(
-      shapeFor("gunn-peak-june-2026"),
-    );
-    const used = new Set(
-      ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"].map((x) =>
-        shapeFor(`session-${x}`),
-      ),
-    );
-    expect(used.size).toBeGreaterThan(2);
-    expect(SHAPES).toContain(shapeFor("anything"));
   });
 });

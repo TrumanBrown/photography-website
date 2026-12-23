@@ -18,7 +18,7 @@
  * code supplies.
  */
 import { tidy } from "./text.mjs";
-import { backdropIn, withoutPose } from "./website.mjs";
+import { backdropIn, mentionsSomeone, withoutPose } from "./website.mjs";
 
 /** Bump when the prompt changes enough that every first line should be rewritten. */
 export const LINE_VERSION = 5;
@@ -35,7 +35,8 @@ Rules:
 - Never pose or orientation: which way it faces or looks, a head turned, a bill, tail or wings raised or lowered, perched upright, in profile. Nobody searches for those.
 - Never the background blur or the framing: no "against", "background", "blurred", "frame", "foreground". For a view, what's behind the subject is the scene, so name it plainly ("Mount Baker beyond a ridge").
 - Words people search: "tarn" for a small lake or pond in the mountains, "reflected in" for a reflection, "fall colors" for autumn foliage, "wildflowers", "at sunset", "in fog", "at night".
-- People, objects and views: when the notes give a landmark and it's behind them, it's usually the point, so keep it ("a hiker below Everest"). Only a landmark from the notes.
+- Objects and views: when the notes give a landmark and it's behind them, it's usually the point, so keep it ("Prayer flags below Everest"). Only a landmark from the notes.
+- Someone in the photo, or a hand, or their legs: "line" says so, because it's what a blind visitor hears ("A hiker on a ridge below Mount Rainier"). Then add "shown", the caption everyone else reads, without them: the place or the thing, never who's there. Not "a hiker", "someone", "hands" or "silhouette", and nothing that hints at them ("The ridge below Mount Rainier"). Only when there is someone; leave it out otherwise.
 - Body parts take "with" ("with its mouth open"), and only when that's what it's doing.
 - Never vague words like "object", "item", "surface", "something".
 - Never "illuminated", "majestic", "towering", "nestled", "lush", "vibrant", "stunning", "breathtaking".
@@ -51,12 +52,14 @@ Examples:
 - "rising above red and yellow shrubs" (Mount Baker) -> line "Mount Baker above fall-colored shrubs"
 - "Gull facing right on wet stones" -> line "A gull on the stony shore"
 - "Illuminated city skyline overlooking a river with a lit boat" (at night) -> line "The skyline across the river at night"
-- "Person standing on a ridge in front of a snow-covered peak" (landmark Mount Rainier) -> line "A hiker on a ridge below Mount Rainier"
+- "Person standing on a ridge in front of a snow-covered peak" (landmark Mount Rainier) -> line "A hiker on a ridge below Mount Rainier", shown "The ridge below Mount Rainier"
+- "Hand holding a wrapped granola bar above a valley" (from Kendall Katwalk) -> line "A granola bar in one hand above the valley", shown "Granola bar above the valley"
+- "Two hikers on a switchback beside a waterfall" -> line "Two hikers beside a waterfall", shown "Switchback beside a waterfall"
 
 Items:
 ${items.map((x) => `- id ${x.id}: ${x.named ? `named "${x.named}"; ` : ""}subject "${x.subject}"; scene "${x.scene}"; conditions "${x.conditions || "none"}"; ${x.landmark ? `landmark "${x.landmark}"; ` : ""}place "${x.place}"; description "${x.description}"`).join("\n")}
 
-Reply with JSON only: {"items": [{"id": "...", "action": "..."}, {"id": "...", "line": "..."}]}`;
+Reply with JSON only: {"items": [{"id": "...", "action": "..."}, {"id": "...", "line": "..."}, {"id": "...", "line": "...", "shown": "..."}]}`;
 }
 
 /** What the prompt forbids, caught in case the model slips. */
@@ -92,9 +95,24 @@ export function normaliseLine(raw, { named = false, plural = false } = {}) {
     return { action: "" };
   if (!text || text.length > 70 || NEVER.test(text) || backdropIn(text))
     return null;
+  // The caption without the person in it. Kept even when it's no good, so the
+  // photo isn't asked about again every run.
+  const extra = {};
+  if (!named && mentionsSomeone(text)) {
+    const shown = tidy(raw?.shown ?? "")
+      .replace(/[.]+$/, "")
+      .trim();
+    const good =
+      shown &&
+      shown.length <= 70 &&
+      !NEVER.test(shown) &&
+      !backdropIn(shown) &&
+      !mentionsSomeone(shown);
+    extra.shown = good ? shown.charAt(0).toUpperCase() + shown.slice(1) : "";
+  }
   if (named) text = text.replace(/^\p{Lu}(?!\p{Lu})/u, (c) => c.toLowerCase());
   else text = text.charAt(0).toUpperCase() + text.slice(1);
-  return named ? { action: text } : { text };
+  return named ? { action: text } : { text, ...extra };
 }
 
 /** Offline stand-in so the pipeline runs without a model. */

@@ -42,6 +42,9 @@ export const CAPTION_MAX = 125;
  */
 export const DESCRIPTION_TARGET = 240;
 export const DESCRIPTION_MAX = 320;
+/** A description with no note of his behind it: one plain phrase. */
+export const PLAIN_TARGET = 130;
+export const PLAIN_MAX = 170;
 
 const MONTHS = [
   "January",
@@ -538,9 +541,41 @@ function subjectParts({ analysis: a, taxon, session, lexicon }) {
  * a fern frond") stays in the alt text, which is `captionFor`. An animal with
  * no identification keeps the words that describe it ("A beetle with yellow
  * spots") and loses the rest. Landscapes, plants and places keep the whole
- * line, since there the scene is the subject.
+ * line, since there the scene is the subject. Someone in the frame stays in
+ * the alt text too: here the caption is the line written without them
+ * (`shown` in lines.mjs), or just what's left, the animal or the place.
  */
 export function shortCaptionFor(opts) {
+  const text = shortLine(opts);
+  const { session, max = CAPTION_MAX, place = placeLabel(session) } = opts;
+  const { level, ctx, subject } = subjectParts({
+    analysis: opts.analysis ?? {},
+    taxon: opts.taxon ?? null,
+    session,
+    lexicon: opts.lexicon ?? [],
+  });
+  if (!mentionsSomeone(text, level ? subject : "")) return text;
+  const shown = withoutPose(opts.line?.shown ?? "");
+  const said =
+    shown &&
+    !mentionsSomeone(shown) &&
+    clean(shown, { ...ctx, first: true }) &&
+    !backdropIn(shown)
+      ? shown
+      : level ||
+          (ANIMALS.has(opts.analysis?.group) && !mentionsSomeone(subject))
+        ? subject
+        : (opts.analysis?.landmark ?? "");
+  if (!said) return place || text;
+  const after = placeAfter(said, place, level ? subject : "").replace(
+    /^Near\b/,
+    "near",
+  );
+  const whole = tidy(after ? `${said}, ${after}` : said);
+  return whole.length <= max ? whole : tidy(said);
+}
+
+function shortLine(opts) {
   const full = captionFor(opts);
   const a = opts.analysis ?? {};
   const { session, max = CAPTION_MAX, place = placeLabel(session) } = opts;
@@ -581,6 +616,21 @@ export function shortCaptionFor(opts) {
       : subject;
   const brief = beforeScene(described);
   return brief ? finish(brief, brief) : full;
+}
+
+/**
+ * Someone in a caption: "a hiker on the ridge", "beside a hand", "above
+ * visitors". Never him or anyone else in what a visitor reads under a photo
+ * ("dont ever say 'man at blank'", 2026-11-12). "Man-made", "dead man's
+ * fingers" and the Old Man of Storr aren't people.
+ */
+const SOMEONE =
+  /(?<!\b(?:old|dead) )\b(?:(?:m[ae]n|wom[ae]n)(?!-|'s fingers| o' ?war)|persons?|people|hikers?|climbers?|backpackers?|tourists?|visitors|kids?|child|children|boys?|girls?|fisherm[ae]n|photographers?|performers?|crowds?|someone|hands?(?!-))\b/i;
+
+/** Whether a caption mentions someone; `subject` is a species name to ignore. */
+export function mentionsSomeone(text, subject = "") {
+  const said = String(text ?? "");
+  return SOMEONE.test(subject ? said.replace(subject, " ") : said);
 }
 
 /** Groups that are animals, whose captions lead with the animal. */
@@ -789,73 +839,12 @@ const monthYear = (date) => {
   return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : "";
 };
 
-/**
- * Shapes a description can take. Each session gets one, picked from its slug,
- * so sixty descriptions don't all walk the same steps.
- */
-export const SHAPES = [
-  "Two sentences: the place and the main subjects, then one thing he'd point out about them, said his way.",
-  "One sentence: the place and the main subject, then his short reaction after a comma.",
-  "Two sentences: the place and what it was like (the landmark, the season, the fog), then his take on the animal or sight that stood out.",
-  'A short fragment naming the place and the main subject ("Mount Baker and the tarns at Yellow Aster Butte."), then one short sentence in his words.',
-];
-
-export function shapeFor(slug) {
-  return SHAPES[slugHash(slug) % SHAPES.length];
-}
-
-function slugHash(text) {
-  let h = 0;
-  for (const ch of String(text ?? "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return h;
-}
-
-/**
- * The kind of thing he says after the search part, picked per session like
- * the shape. Left to itself every draft reached for "such a", "I love", "so
- * cool" or "it's crazy how" about an animal's colours (v9, 2026-12-17), while
- * two of the ten targets he picked have none of those ("The old stone clock
- * towers look even better at night"). `plain` holds the formula words back.
- */
-export const TAKES = [
-  {
-    id: "such",
-    ask: 'His reaction to one specific thing, with "such a" or "so": "the tapir is such a unique looking animal, almost like a pig with a little trunk".',
-    example:
-      "Glass frogs along a stream in Guayacán. They're such strange frogs, you can see right through their bellies.",
-  },
-  {
-    id: "love",
-    ask: '"I love" and the specific thing he loves about the place or an animal: "I love the colored bands in the mountains, they almost look painted on".',
-    example:
-      "Granite spires and tarns at Gunn Peak in the Central Cascades. I love how blue the tarns get up there.",
-  },
-  {
-    id: "plain",
-    ask: 'Something he noticed, said plainly the way he would, with no "such", "so cool", "I love", "I like" or "crazy": "even with the clouds that low, the peaks still showed up in the tarns", "the old stone clock towers look even better at night". Say what about it, not that it "stood out".',
-    example:
-      "Stone bridges and canals in Bruges, Belgium. The old town looks even better at night with the lights on the water.",
-  },
-  {
-    id: "doing",
-    ask: 'Something an animal there was doing or does, in plain words, with at most a short "so cool" after it: "the clingfish holds onto the rocks with its belly, so cool".',
-    example:
-      "Black oystercatchers and harbor seals on the rocks at Cape Flattery. The oystercatchers pry limpets right off the rocks with their bills.",
-  },
-];
-
-export function takeFor(slug) {
-  return TAKES[slugHash(`take:${slug}`) % TAKES.length];
-}
-
-// The formula the `plain` take keeps out.
-const FORMULA =
-  /\b(?:such an?|so cool|i (?:really )?(?:love|like)|crazy|cool how)\b/i;
-
-// His take, not a report of the scenery: an opinion word, or a plain
-// judgement ("look even better", "still showed up").
-const TAKE_WORDS = new RegExp(
-  `${OPINION.source}|\\b(?:even|still|better|best|looks?|looked|right|straight|how)\\b`,
+// A page with no note of his says what and where, and stops: a remark, an
+// opinion or a second clause about a detail is the model talking. Every one of
+// the 71 it wrote ended on one, and three in a row gave the site away
+// (2026-12-22). A plain phrase has no "is", "has" or "looks" in it either.
+const REMARK = new RegExp(
+  `${OPINION.source}|\\b(?:I|my|such|so|even|almost|how|is|are|was|were|has|have|had|does|do|did|looks?|looked|gets?|got|makes?|made|feels?|felt)\\b`,
   "i",
 );
 
@@ -887,10 +876,11 @@ export function sharedPhrase(text, others = [], n = 6) {
 }
 
 /**
- * One text-only call per session, from every photo's caption plus the
- * identifications and Truman's own notes about the trip, written in his
- * voice. `needTitle` / `needLocation` ask for those too, for a session nobody
- * has titled yet.
+ * One text-only call per session. With a note of Truman's about the trip, the
+ * description is his note. Without one it's a single plain phrase, the place
+ * and two or three things there, because anything more would be made up.
+ * `needTitle` / `needLocation` ask for those too, for a session nobody has
+ * titled yet.
  */
 export function descriptionPrompt({
   session,
@@ -904,25 +894,20 @@ export function descriptionPrompt({
   needLocation = false,
   feedback = null,
 }) {
-  const overused = HABITS_ACROSS.filter(
-    ([habit, share, , mine]) =>
-      mine !== takeFor(session.slug).id &&
-      others.length >= 3 &&
-      others.filter((o) => habit.test(o)).length >= others.length * share,
-  ).map(([, , said]) => `"${said}"`);
   const list = (items, fmt) =>
     items.length ? items.map(fmt).join("; ") : "(none)";
   const heading = [hasRealTitle(session) ? session.title : "", session.location]
     .filter(Boolean)
     .join(" · ");
   const facts = [
-    `Identified on iNaturalist (the only species he may name): ${list(digest.species, (s) => `${s.name}${s.count > 1 ? ` x${s.count}` : ""}`)}`,
+    `Identified on iNaturalist (the only species to name): ${list(digest.species, (s) => `${s.name}${s.count > 1 ? ` x${s.count}` : ""}`)}`,
     `Identified only to a group: ${list(digest.groups, (g) => `${g.name}${g.count > 1 ? ` x${g.count}` : ""}`)}`,
     `Settings: ${list(digest.settings, (x) => x.name)}`,
     `Light and weather that stood out: ${list(digest.conditions, (c) => c.name)}`,
   ];
+  const limit = notes ? DESCRIPTION_TARGET : PLAIN_TARGET;
   const shape = [
-    `"description": "1 or 2 short sentences, under ${DESCRIPTION_TARGET} characters"`,
+    `"description": "${notes ? "1 or 2 short sentences" : "1 short sentence"}, under ${limit} characters"`,
     needTitle
       ? `"title": "Place, Region, Month Year, e.g. \\"Sauk Mountain, Washington, June 2026\\". Take the place from the folder name (${session.slug}) and the month from ${monthYear(session.date) || "the photos"}."`
       : "",
@@ -930,8 +915,15 @@ export function descriptionPrompt({
       ? `"location": "the broader region, e.g. \\"North Cascades, Washington\\" or \\"Limón Province, Costa Rica\\""`
       : "",
   ].filter(Boolean);
+  const how = notes
+    ? `- His notes are the description: keep almost his exact words, and add the place if they don't name it. Add nothing to them, no remark of your own.
+- One or two sentences, under ${limit} characters. His notes can open it when they say what he did.
+- Never a quip, wordplay or a punchline, and no "lol" on the website.`
+    : `- One plain sentence with no verb: the place, and two or three things there ("Brick churches, wooden ships and barnacle geese in Stockholm, Sweden."). Under ${limit} characters.
+- Nothing after it. No opinion, no remark, no detail about one animal, no "such a", "so", "I love", "I like", "crazy" or "cool", no "is", "has" or "looks". Only Truman can say what he thought of it, and he hasn't.
+- Pick what there was the most of or what someone would come to the page for, landmarks and animals both when there are both. When the place itself is the point, start with it ("Crater Lake, Oregon, and its wooded island at twilight.").`;
 
-  return `Write the short paragraph at the top of one trip's page on Truman's photography site. It's also the page's search snippet, and Google reads it to decide which searches the page and its photos show up for, so it has to say clearly what and where: the place, the landmarks and the main animals by name. Then it says one thing the way Truman would tell a friend about the trip. Not like a brochure, alt text or an AI summary.${heading ? ` The page shows "${heading}" right above it.` : ""}
+  return `Write the line at the top of one trip's page on Truman's photography site. It's also the page's search snippet, and Google reads it to decide which searches the page and its photos show up for, so it has to say clearly what and where: the place, the landmarks and the main animals by name.${heading ? ` The page shows "${heading}" right above it.` : ""}
 
 What he photographed (${digest.photos} photos), as captioned:
 ${digest.captions.map((c) => `- ${c}`).join("\n")}
@@ -943,26 +935,21 @@ ${digest.highlights
   .join("\n")}
 
 ${facts.join("\n")}
-${notes ? `His own notes about this trip, the only source for what he was doing, who with, or how it went: "${notes}"` : "He hasn't left notes about this trip, so say nothing about what he was doing beyond what the trip name and the captions show."}
+${notes ? `His own notes about this trip, the only source for what he was doing, who with, or how it went: "${notes}"` : "He hasn't left notes about this trip."}
 
 How to write it:
-- Keep it short: one or two sentences, under ${DESCRIPTION_TARGET} characters. The caption under each photo already names what's in it, so this only says what the trip was.
-- The first sentence is what search results show: name the place and the main subjects in it ("Mount Baker and the tarns at Yellow Aster Butte", "Hummingbirds and red-eyed tree frogs in Bijagua").
-- ${shapeFor(session.slug)} Don't walk through the photos one by one.
-- Start with the place or the animals, the way a search result reads, not with what he did ("Saw", "Spotted", "Found", "Visited", "I photographed", "Got to see", "I love"). Swapping one of those for another on every page reads as generated.${notes ? " His notes can open it when they say what he did." : ""}
-- Name two or three animals at most: the ones there were the most of, or the one that stood out. Never a list of everything, and no "There were also..." or "along with..." tacked on the end.
-- Never say where an animal sat or what it was on or in ("perched on branches", "clung to leaves", "rested in hands", "in clear containers"). That's the picture, not the trip.${notes ? "\n- His notes are the description: keep almost his exact words, and add the place if they don't name it." : ""}
-${notes ? "- Add nothing to his notes: no remark of your own after them." : `- Then one thing he'd point out about the place or an animal, from the captions. On this page: ${takeFor(session.slug).ask} Not an animal's colors or markings every time: the place, what an animal was doing, or how the trip went count too.`} Never a quip, wordplay or a punchline, never "beautiful", and no "lol" on the website.
-- No sentence that only reports the scenery or the weather ("Low clouds hid the upper slopes", "The castle rises above rocky slopes covered in shrubs"). That's alt text. If the weather matters, say it as part of the trip ("mostly in fog").
-- An animal that isn't identified is left out, or named with a plain word for what it is ("a duck", "a heron"). Never a vague stand-in like "dark birds" or "shaggy horned animals".
+${how}
+- Start with the place, the landmarks or the animals, the way a search result reads, not with what he did ("Saw", "Spotted", "Visited", "I photographed").${notes ? " Unless his notes do." : ""}
+- Name two or three animals at most: the ones there were the most of. Never a list of everything, and no "along with..." tacked on the end.
+- Never say where an animal sat or what it was on or in ("perched on branches", "in clear containers"). That's the picture, not the trip.
+- An animal that isn't identified is left out, or named with a plain word for what it is ("a duck", "a heron"). Never a vague stand-in like "dark birds".
 - The month is in the title right above it, so leave it out unless the season is the point ("snow still on the peaks in August").
-- Plain words people search with ("tarn" for a small mountain lake, "fall colors", "wildflowers", "tide pools"). First person is fine.
+- Plain words people search with ("tarn" for a small mountain lake, "fall colors", "wildflowers", "tide pools").
 - Never mention a person in the photos ("a hiker", "people on the trail", "a street performer"). It might be him.
-- Don't talk about photos as photos: no "these photos", "this session", "frames", "shots", "images", "the rest". Never describe a picture: not the background, the blur, the framing, which way something faces, poses ("with its bill raised"), the flash or the light.
-- Common names only, no scientific names in brackets (the caption under each photo has those). Mid-sentence they're lowercase except proper nouns: "a turquoise-browed motmot", "an Ecuadorian hermit crab". Name species only from the identified list. Anything else gets plain words ("a heron", "a small toad").
-- One paragraph. No place line at the end like an Instagram post.
-- Only what the captions, the facts and his notes support. Don't invent events, companions, waiting, weather, how long he was there, numbers, or anything off camera. No "today" or "last week".
-- No emoji, hashtags, exclamation marks, long dashes, questions (a hedging "(?)" is fine), marketing words, or a last line that sums up.${overused.length ? `\n- Already said on enough other trips' pages, so not here: ${overused.join(", ")}.` : ""}
+- Don't talk about photos as photos: no "these photos", "this session", "shots". Never describe a picture: not the background, the blur, the framing, which way something faces, poses, the flash or the light.
+- Common names only, no scientific names in brackets. Mid-sentence they're lowercase except proper nouns: "a turquoise-browed motmot", "an Ecuadorian hermit crab". Name species only from the identified list.
+- Only what the captions, the facts and his notes support. Don't invent events, weather, numbers, or anything off camera.
+- No emoji, hashtags, exclamation marks, long dashes, questions or marketing words.
 - Don't open with: ${avoidOpeners.length ? avoidOpeners.map((o) => `"${o}"`).join(", ") : "(nothing yet)"}.
 ${
   others.length
@@ -972,34 +959,8 @@ ${
         .join("\n")}\n`
     : ""
 }
-
-An example of this page's kind, from a made-up trip (don't copy its wording):
-- "${takeFor(session.slug).example}"
-
-${voiceGuide ? `How Truman writes (follow it):\n${voiceGuide}\n\n` : ""}${voiceRules ? `The site's copy rules (follow them too):\n${voiceRules}\n\n` : ""}Reply with JSON only: { ${shape.join(", ")} }${feedback ? `\n\nYour previous draft was rejected: ${feedback} Fix that.` : ""}`;
+${notes && voiceGuide ? `How Truman writes (follow it):\n${voiceGuide}\n\n` : ""}${voiceRules ? `The site's copy rules (follow them too):\n${voiceRules}\n\n` : ""}Reply with JSON only: { ${shape.join(", ")} }${feedback ? `\n\nYour previous draft was rejected: ${feedback} Fix that.` : ""}`;
 }
-
-// His habits, each on only some descriptions: [pattern, the most other
-// sessions that may share it, how to name it in the feedback, the take it
-// belongs to]. At v9's looser shares every page ended on one of them
-// (2026-12-17).
-const HABITS_ACROSS = [
-  // His own words, which he repeats: fine on a good share of pages.
-  // "I love" and "I like" are one habit: capped apart, the model swapped
-  // one for the other (v10 draft, 2026-12-17).
-  [/\bi (?:really )?(?:love|like)\b/i, 0.3, "I love", "love"],
-  [/\bsuch an?\b/i, 0.35, "such a", "such"],
-  // The model's, which turn into a template.
-  [/\bcool\b/i, 0.15, "cool"],
-  [/\bmy favou?rite\b/i, 0.15, "my favorite"],
-  [/\balso saw\b/i, 0.2, "Also saw"],
-  [/\balmost looks? like\b/i, 0.2, "almost looks like"],
-  [/\blittle\b/i, 0.25, "little"],
-  [/\b(?:can'?t|couldn'?t) get over\b/i, 0.1, "can't get over"],
-  [/\bcrazy\b/i, 0.12, "crazy"],
-  [/\b(?:st(?:and|ood)s?|sticks?) out\b/i, 0.08, "stands out"],
-  [/\btoo\.(?:\s|$)/i, 0.25, "...too."],
-];
 
 // Talking about the pictures instead of the trip.
 const PHOTO_TALK =
@@ -1052,10 +1013,11 @@ export function descriptionProblems(
 ) {
   const problems = [];
   const text = String(description ?? "").trim();
-  if (text.length < 60) problems.push("It's too short.");
-  if (text.length > DESCRIPTION_MAX)
+  const longest = notes ? DESCRIPTION_MAX : PLAIN_MAX;
+  if (text.length < 40) problems.push("It's too short.");
+  if (text.length > longest)
     problems.push(
-      `It's over ${DESCRIPTION_MAX} characters. Keep it to one or two short sentences.`,
+      `It's over ${longest} characters. Keep it to one ${notes ? "or two short sentences" : "short sentence"}.`,
     );
   const did = notes ? null : DID_OPENER.exec(text)?.[0];
   if (did)
@@ -1072,43 +1034,33 @@ export function descriptionProblems(
     problems.push(
       `It mentions someone in the photos ("${person}"). It might be Truman himself, so leave them out and talk about the place.`,
     );
-  // His voice after the search part: the second sentence is his take, not a
-  // report of the weather or the scenery. His notes are his voice already.
-  if (!notes && text.length >= 60) {
-    const sentences = text.split(/(?<=[.?!])\s+/).filter(Boolean);
-    // On a `doing` page, a plain sentence about one of the trip's animals is
-    // the take ("the clingfish holds onto the rocks with its belly").
-    const heads = [
+  // Without a note of his, what and where is all there is to say.
+  if (!notes) {
+    if (text.split(/(?<=[.?!])\s+/).filter(Boolean).length > 1)
+      problems.push(
+        "It has a second sentence. Stop after the place and what was there.",
+      );
+    // Names aren't remarks: "a great blue heron", "Cool, California".
+    const names = [
       ...(digest.species ?? []),
       ...(digest.groups ?? []),
-      ...(digest.unnamed ?? []),
+      ...allowedNames(session).map((name) => ({ name })),
     ]
-      .map((s) =>
-        norm(String(s.name).replace(/\s*\(.*\)$/, ""))
-          .split(/\s+/)
-          .pop()
-          ?.replace(/(?:es|s)$/, ""),
-      )
-      .filter((w) => w && w.length >= 3);
-    const aboutAnimal = (x) =>
-      takeFor(session?.slug).id === "doing" &&
-      heads.some((h) => norm(x).includes(h));
-    const flat = sentences
-      .slice(1)
-      .find((x) => !TAKE_WORDS.test(x) && !aboutAnimal(x));
-    if (flat)
+      .map((x) => String(x.name).replace(/\s*\(.*\)$/, ""))
+      .filter(Boolean)
+      .sort((x, y) => y.length - x.length);
+    const bare = names.reduce(
+      (acc, name) =>
+        acc.replace(
+          new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"),
+          " ",
+        ),
+      text,
+    );
+    const remark = REMARK.exec(bare)?.[0];
+    if (remark)
       problems.push(
-        `"${flat}" only reports the scenery or the weather, which reads like alt text. Say what he thought of something specific instead, the way he would, or leave it out.`,
-      );
-    else if (!TAKE_WORDS.test(text) && !sentences.slice(1).some(aboutAnimal))
-      problems.push(
-        `There's nothing of Truman in it. After the place and the main animal, add one thing he'd point out: ${takeFor(session?.slug).ask}`,
-      );
-    const formula =
-      takeFor(session?.slug).id === "plain" && FORMULA.exec(text)?.[0];
-    if (formula)
-      problems.push(
-        `It says "${formula}", and this page's take is plain: what stood out, said without "such", "so cool", "I love" or "crazy".`,
+        `It adds a remark ("${remark}"). Only the place and two or three things there, with nothing said about them.`,
       );
   }
   const vague = VAGUE.exec(text)?.[0];
@@ -1176,21 +1128,6 @@ export function descriptionProblems(
     problems.push(
       "It has scientific names in brackets. Use common names only; the captions have the rest.",
     );
-  // His habits, spread out across sessions like across posts.
-  // A page is never turned away for the remark it was asked for, and the
-  // way out is this page's kind of remark, not a synonym.
-  const take = takeFor(session?.slug);
-  for (const [habit, share, said, mine] of HABITS_ACROSS) {
-    if (
-      mine !== take.id &&
-      habit.test(text) &&
-      others.length >= 3 &&
-      others.filter((o) => habit.test(o)).length >= others.length * share
-    )
-      problems.push(
-        `Enough other sessions already say "${said}". On this page: ${take.ask}`,
-      );
-  }
   const littles = (text.match(/\blittle\b/gi) ?? []).length;
   if (littles > 1)
     problems.push(`It says "little" ${littles} times; once at most.`);

@@ -84,6 +84,7 @@ import {
   descriptionPrompt,
   hasRealTitle,
   humanize,
+  mentionsSomeone,
   openerOf,
   placeLabel,
   sessionDigest,
@@ -148,8 +149,13 @@ import { createClient } from "../social/instagram.mjs";
 import { CROP_VERSION, placeCrop } from "../social/render.mjs";
 import { info, redact, warn } from "./redact.mjs";
 
-/** Bump when the description prompt changes enough that every session should be redone. */
-const DESCRIPTION_VERSION = 11;
+/**
+ * Bump when the description prompt changes enough that every session should be
+ * redone: the first for sessions with no note of Truman's, the second for the
+ * ones whose description is his note.
+ */
+const DESCRIPTION_VERSION = 12;
+const NOTED_VERSION = 11;
 
 /** Bump to read converted photos' originals again (those still without a capture time). */
 const CAPTURE_VERSION = 2;
@@ -649,6 +655,8 @@ async function main() {
     s.analysis &&
     (s.line?.v !== LINE_VERSION ||
       s.line?.at !== s.analysis.at ||
+      // Lines from before `shown` that have someone in them (2026-12-22).
+      (s.line?.shown === undefined && mentionsSomeone(s.line?.text)) ||
       Boolean(s.line?.hidden) !== hidesPlace(s) ||
       redrafting(s, s.line?.written));
   // The name the model writes after, for an identified organism; "" otherwise.
@@ -809,7 +817,7 @@ async function main() {
     // the way captions are worded does.
     const facts = complete
       ? sha({
-          v: DESCRIPTION_VERSION,
+          v: tripNote(session.slug) ? NOTED_VERSION : DESCRIPTION_VERSION,
           notes: tripNote(session.slug),
           shots: list
             .map((s) => [

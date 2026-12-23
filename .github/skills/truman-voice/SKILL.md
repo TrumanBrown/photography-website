@@ -112,8 +112,8 @@ What he never writes:
 | Where | How much of the voice |
 |---|---|
 | Instagram captions | All of it, in a mix of shapes, with one emoji at the end of about half. Format and generator rules: [caption-voice](../caption-voice/SKILL.md) |
-| Website photo captions | Not his voice: they're the alt text and what image search reads. Specific and plain: the name, what it's doing and what it's on, what's in front of a view, in searchable words ("reflected in a tarn", "fall colors"). No poses or background blur ([lines.mjs](../../../scripts/photos/lines.mjs)) |
-| Session descriptions | The place, landmarks and main animal by name in the first sentence, for search, then one thing he'd point out in his own words, one of four kinds picked per session so they don't all end the same: "such a" or "so", "I love", a plain remark ("The old stone clock towers look even better at night"), or what an animal does. His trip notes, when there are any, nearly word for word. Never "lol" or emoji, and never a person in the photos ([website.mjs](../../../scripts/photos/website.mjs) `descriptionPrompt`). On 2026-11-27 the search-only ones "still read like AI, not like my voice", and he picked this over his full voice |
+| Website photo captions | Not his voice: they're the alt text and what image search reads. Never a person in the visible one. Specific and plain: the name, what it's doing and what it's on, what's in front of a view, in searchable words ("reflected in a tarn", "fall colors"). No poses or background blur ([lines.mjs](../../../scripts/photos/lines.mjs)) |
+| Session descriptions | His only when he left a note about the trip: his note, nearly word for word, with the place added. Without one, a single plain sentence of the place and two or three things there, for search, and nothing after it ([website.mjs](../../../scripts/photos/website.mjs) `descriptionPrompt`). Until 2026-12-22 the model added one thing "he'd point out", which 71 of 73 pages ended on and which read as AI. Never "lol" or emoji, and never a person in the photos |
 | Hobby intros and longer site prose | First person, contractions, underselling: [site-copy.instructions.md](../../instructions/site-copy.instructions.md). No "lol", no emoji |
 | His own story retold on the site (the spark bird) | His words, order and speech style, with grammar and punctuation corrected: "make it similar to my speech style but corrected grammar and punctuation" (2026-06-29). No "lol", no emoji |
 | Buttons, labels, errors | [site-copy.instructions.md](../../instructions/site-copy.instructions.md) only |
@@ -144,8 +144,8 @@ When writing anything in his voice:
   when a change here should rewrite the posts already planned.
 - The session description prompt in
   [website.mjs](../../../scripts/photos/website.mjs) carries "How he writes"
-  too. Bump `DESCRIPTION_VERSION` in catalog.mjs to rewrite every
-  description with a change here.
+  for a trip he left a note on. Bump `NOTED_VERSION` in catalog.mjs to rewrite
+  those with a change here.
 - What text in his voice may claim (no made-up hike, boat or waiting) is
   checked in [claims.mjs](../../../scripts/photos/claims.mjs), for both.
 - When he rewrites another post, add it to caption-voice's "His rewrites" and

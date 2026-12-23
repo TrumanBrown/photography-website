@@ -16,6 +16,7 @@ const PLACE_PHRASES = [
   "Banff Springs",
   "Baja California",
   "Canary Islands",
+  "Caroline Islands",
   "Cape May",
   "Central American",
   "Christmas Island",

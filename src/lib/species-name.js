@@ -120,6 +120,9 @@ export function speciesName(common, { midSentence = false } = {}) {
     /^[A-Z]{2,}$/.test(word) ||
     (PLACE_PREFIX.has(word) && i < words.length - 1) ||
     (i > 0 && PLACE_PREFIX.has(words[i - 1])) ||
+    // "Canary Islands common kestrel": the Islands and what they're called.
+    (i > 0 && word === "Islands") ||
+    words[i + 1] === "Islands" ||
     (TITLES.has(word) && i < words.length - 1 && possessive(words[i + 1])) ||
     // Demonyms ahead of the noun: Ecuadorian, Caribbean, Chinese.
     (i < words.length - 1 &&
