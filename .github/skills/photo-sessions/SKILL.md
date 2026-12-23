@@ -52,7 +52,7 @@ The long versions: [staging/README.md](../../../staging/README.md), [docs/image-
 5. Photo captions takes 15 to 30 minutes and then starts a second build. It fills in a blank title and location.
 6. Truman sets the cover, header and rotation in /admin, saves, and presses Rebuild Site. Don't pick for him unless he asks.
 7. Check the result (below), and add a gazetteer entry if the globe has no pin for the new place (session-globe).
-8. If it was a hike, add `{ "session": "<slug>" }` to `trails` in `src/content/hobbies/hiking.json` so it shows under Trails I've walked on /hobbies/hiking/ (hobby-pages). Ask him when it isn't clear it was a hike.
+8. If it was a hike, add `{ "session": "<slug>" }` to `trails` in `src/content/hobbies/hiking.json` so it shows under Trails I've walked on /hobbies/hiking/ (hobby-pages). If the photos show which trail it was, it can be walked too ("Add a hike" in docs/hobbies.md). Ask him when it isn't clear it was a hike.
 
 ### After the deploy
 

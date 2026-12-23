@@ -1,1080 +1,954 @@
+/**
+ * The hiking page's toy: pick one of my hikes and a small hiker walks its
+ * real trail past the photos I took on it, with the real view behind him,
+ * and at the end it makes a postcard.
+ *
+ * Every layer is drawn once per hike and theme (hiking-scene.ts) and then
+ * only slides: the walk moves transforms and nothing is painted while he
+ * walks, or at all while he stands still. The ground is painted in short
+ * slices, the part you can see first.
+ *
+ * Each photo waits in the tray under the picture once he's passed it. The
+ * tray is the page's lightbox gallery, so a photo opens at full resolution.
+ */
 import { canvasFontReady } from "../canvas-font";
-import { covered } from "../covered";
+import { covered, whenUncovered } from "../covered";
+import { stampLandFrames } from "../motion";
+import { plateUrl } from "../plate-dots";
+import { makePostmark, postmarkCentre } from "../postmark";
+import { CARD, POSTMARK, drawPostcard, stampPostcard } from "./hiking-postcard";
 import {
-  BIOMES,
-  calculateHikeStats,
-  cloneHike,
-  createDefaultHike,
-  generateTerrainProfile,
-  normalizeHikeState,
-  randomizeHike,
-  resizeTerrainForDistance,
-  suggestFeaturePosition,
-  trailFeatureById,
-  type BiomeId,
-  type FeatureId,
-  type HikeState,
-  type LightId,
-  type PlacedFeature,
-  type SeasonId,
-  type WeatherId,
-} from "./hiking-model";
+  CORE,
+  EDGE,
+  HIKER,
+  drawHiker,
+  layGround,
+  paintGround,
+  paintSky,
+  paintView,
+  skyOf,
+  type Ground,
+  type Pixels,
+  type Pose,
+  type Walk,
+} from "./hiking-scene";
 import {
-  POSTMARK,
-  darkUnderPostmark,
-  makePostmark,
-  pointOnTrail,
-  postmarkCentre,
-  renderHikePostcard,
-  renderHikeScene,
-  stampPostcard,
-  terrainElevationFromCanvasY,
-  terrainAnchorPoint,
-  lakeSurface,
-  momentColors,
-  renderMomentArt,
-} from "./hiking-renderer";
-import { prefersReducedMotion, stamp, stampLandFrames } from "@/lib/motion";
-import {
-  COUNT_OFF_MS,
-  countOffDelay,
-  countOffFrames,
-  createDrops,
-} from "./hiking-drop";
+  LOOK_MS,
+  STRIDE,
+  feetText,
+  footing,
+  outline,
+  reached,
+  shortCaption,
+  step,
+  stopAt,
+  viewShift,
+} from "./hiking-walk";
+import data from "./hiking-walks.json";
 
-const STORAGE_KEY = "trail-studio-v2";
-const LEGACY_STORAGE_KEY = "trail-studio-v1";
-const MAX_HISTORY = 32;
-const MAX_MOMENTS = 10;
-const FULL_NOTE = "Trail full. Remove a moment below to add another.";
+const WALKS = data.walks as unknown as Walk[];
 
-function required<T extends Element>(root: ParentNode, selector: string): T {
-  const element = root.querySelector<T>(selector);
-  if (!element) throw new Error(`Missing hike builder element: ${selector}`);
-  return element;
+/** A photo on a walk, as PixelHike.astro builds it. */
+export interface Print {
+  at: number;
+  thumb: string;
+  srcset: string;
+  /** The 1,600 px copy the lightbox opens on, and the original. */
+  view: string;
+  full: string;
+  w: number;
+  h: number;
+  caption: string;
+  alt: string;
+  exif: string;
+  file: string;
+}
+export interface HikeInfo {
+  date: string;
+  count: number;
+  href: string;
+  prints: Print[];
 }
 
-function loadState(): HikeState {
-  try {
-    const saved =
-      localStorage.getItem(STORAGE_KEY) ??
-      localStorage.getItem(LEGACY_STORAGE_KEY);
-    return saved ? normalizeHikeState(JSON.parse(saved)) : createDefaultHike();
-  } catch {
-    return createDefaultHike();
+const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+/** Every pose, side by side on one strip that slides behind a window. */
+const POSES: Pose[] = [0, 1, 2, 3, 4, 5, 6, 7, "stand", "camera", "cheer"];
+/** A finished stretch of ground on its own canvas, scene px wide. */
+const TILE = 344;
+
+const need = <T extends HTMLElement>(root: HTMLElement, name: string): T => {
+  const el = root.querySelector<T>(`[data-walk-${name}]`);
+  if (!el) throw new Error(`hiking: no ${name}`);
+  return el;
+};
+const buffer = (W: number, H: number): Pixels => ({
+  W,
+  H,
+  d: new Uint8ClampedArray(W * H * 4),
+});
+function show(f: Pixels, canvas = document.createElement("canvas")) {
+  canvas.width = f.W;
+  canvas.height = f.H;
+  canvas
+    .getContext("2d")!
+    .putImageData(new ImageData(f.d as ImageDataArray, f.W, f.H), 0, 0);
+  return canvas;
+}
+/** The panoramas' bytes, kept once read. */
+const views = new Map<string, Promise<Uint8ClampedArray>>();
+function viewBytes(url: string): Promise<Uint8ClampedArray> {
+  let got = views.get(url);
+  if (!got) {
+    got = (async () => {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const c = document.createElement("canvas");
+      c.width = data.width;
+      c.height = data.height;
+      const ctx = c.getContext("2d", { willReadFrequently: true })!;
+      ctx.drawImage(img, 0, 0);
+      return ctx.getImageData(0, 0, c.width, c.height).data;
+    })();
+    got.catch(() => views.delete(url));
+    views.set(url, got);
   }
+  return got;
 }
 
-function slugify(value: string): string {
-  const slug = value
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 48);
-  return slug || "my-imagined-trail";
-}
+export function initHikes(root: HTMLElement): void {
+  const top = need(root, "top");
+  const stage = need(root, "stage");
+  const world = need(root, "world");
+  const hikerEl = need(root, "hiker");
+  const print = need(root, "print");
+  const printButton = need<HTMLButtonElement>(root, "print-open");
+  const printCaption = need(root, "print-caption");
+  const go = need<HTMLButtonElement>(root, "go");
+  const slider = need<HTMLInputElement>(root, "at");
+  const tray = need(root, "tray");
+  const session = need<HTMLAnchorElement>(root, "session");
+  const live = need(root, "live");
+  const height = need(root, "height");
+  const makeCard = need<HTMLButtonElement>(root, "card");
+  const infos = JSON.parse(root.dataset.hikes ?? "{}") as Record<
+    string,
+    HikeInfo
+  >;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const isDark = () => document.documentElement.classList.contains("dark");
 
-function statesMatch(first: HikeState, second: HikeState): boolean {
-  return JSON.stringify(first) === JSON.stringify(second);
-}
-
-export function initHikeBuilder(root: HTMLElement): void {
-  const canvas = required<HTMLCanvasElement>(root, "[data-hike-canvas]");
-  const regionLabel = required<HTMLElement>(root, "[data-hike-region-label]");
-  const stageStat = required<HTMLElement>(root, "[data-hike-stage-stat]");
-  const saveState = required<HTMLElement>(root, "[data-hike-save-state]");
-  const itinerary = required<HTMLElement>(root, "[data-hike-itinerary]");
-  const featureCount = required<HTMLElement>(root, "[data-hike-feature-count]");
-  const terrainControls = required<HTMLElement>(
-    root,
-    "[data-hike-terrain-controls]",
-  );
-  const terrainSummary = required<HTMLElement>(
-    root,
-    "[data-hike-terrain-summary]",
-  );
-  const nameInput = required<HTMLInputElement>(root, "[data-hike-name]");
-  const distanceInput = required<HTMLInputElement>(
-    root,
-    "[data-hike-distance]",
-  );
-  const distanceLabel = required<HTMLElement>(
-    root,
-    "[data-hike-distance-label]",
-  );
-  const distanceStat = required<HTMLElement>(root, "[data-hike-distance-stat]");
-  const gainStat = required<HTMLElement>(root, "[data-hike-gain-stat]");
-  const effortStat = required<HTMLElement>(root, "[data-hike-effort-stat]");
-  const seasonSelect = required<HTMLSelectElement>(root, "[data-hike-season]");
-  const weatherSelect = required<HTMLSelectElement>(
-    root,
-    "[data-hike-weather]",
-  );
-  const undoButton = required<HTMLButtonElement>(root, "[data-hike-undo]");
-  const shuffleButton = required<HTMLButtonElement>(
-    root,
-    "[data-hike-shuffle]",
-  );
-  const resetButton = required<HTMLButtonElement>(root, "[data-hike-reset]");
-  const walkButton = required<HTMLButtonElement>(root, "[data-hike-walk]");
-  const walkLabel = required<HTMLElement>(walkButton, "span");
-  const developButton = required<HTMLButtonElement>(
-    root,
-    "[data-hike-develop]",
-  );
-  const dialog = required<HTMLDialogElement>(root, "[data-hike-dialog]");
-  const dialogTitle = required<HTMLElement>(root, "[data-hike-dialog-title]");
-  const closeButton = required<HTMLButtonElement>(root, "[data-hike-close]");
-  const postcard = required<HTMLCanvasElement>(root, "[data-hike-postcard]");
-  const shareButton = required<HTMLButtonElement>(root, "[data-hike-share]");
-  const downloadButton = required<HTMLButtonElement>(
-    root,
-    "[data-hike-download]",
-  );
-  const exportStatus = required<HTMLElement>(root, "[data-hike-export-status]");
-
-  // Drawn on the CPU. On the GPU each full drawing of the trail took 100 to
-  // 170 ms there, and the hobby card's opening scene, drawn by a worker on
-  // the same GPU thread, stalled behind it (2026-12-17).
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  if (!context) return;
-  const ctx: CanvasRenderingContext2D = context;
-
-  const biomeButtons =
-    root.querySelectorAll<HTMLButtonElement>("[data-hike-biome]");
-  const featureButtons = root.querySelectorAll<HTMLButtonElement>(
-    "[data-hike-feature]",
-  );
-  const lightButtons =
-    root.querySelectorAll<HTMLButtonElement>("[data-hike-light]");
-  const colorButtons =
-    root.querySelectorAll<HTMLButtonElement>("[data-hike-color]");
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  let state = loadState();
-  let activeAnchor: number | null = null;
-  let hoveredAnchor: number | null = null;
-  let activePlacedFeatureId: string | null = null;
-  let hoveredPlacedFeatureId: string | null = null;
-  let dragSnapshot: HikeState | null = null;
-  let continuousSnapshot: HikeState | null = null;
-  let hikerProgress: number | null = null;
-  let walkingSince: number | null = null;
-  let cssWidth = 0;
-  let cssHeight = 0;
-  let dpr = 1;
-  let saveTimer = 0;
+  let walk = WALKS[0];
+  let info = infos[walk.id];
+  let ground: Ground | null = null;
+  let pos = 0;
+  /** How far he's been: the photos up to here are yours. */
+  let furthest = 0;
+  let walking = false;
+  /** The photo that's up, if one is. */
+  let up: number | null = null;
+  let holding = 0;
   let raf = 0;
-  let lastFrame = 0;
-  let onscreen = true;
-  const undoStack: HikeState[] = [];
+  let last = 0;
+  let visible = true;
+  /** Counts up whenever what's going on is replaced, so old work stops. */
+  let job = 0;
+  let scene = 0;
 
-  // Trail moments thrown from their buttons onto the trail (hiking-drop.ts).
-  const drops = createDrops({
-    canvas,
-    view: () => ({ width: cssWidth, height: cssHeight, dpr }),
-    state: () => state,
-    ground: (drawn, x) => pointOnTrail(drawn, x, cssWidth, cssHeight),
-    art: (artCtx, drawn, feature) =>
-      renderMomentArt(artCtx, drawn, feature, cssWidth, cssHeight),
-    ink: (drawn) => momentColors(drawn),
-    lake: (drawn, feature) => lakeSurface(drawn, feature, cssWidth, cssHeight),
-    onLand: ({ type, x, id }) => commitFeature(type, x, id, true),
-    onBounce: () => showFull(),
-  });
+  /* ---------------------------------------------------- size and layers */
 
-  /**
-   * One more moment than the trail holds bounced off. Say so where the eye
-   * is: a "Full" stamp on the scene, the ten moments on the trail nudging in
-   * turn, and the line under the scene saying how to make room.
-   */
-  let countOff: Animation[] = [];
-  /** A note that stays under the scene until the next change, in place of
-   *  "Saved on this device": the trail being full. */
-  let heldNote = "";
-  function showFull(): void {
-    heldNote = FULL_NOTE;
-    saveState.textContent = FULL_NOTE;
-    const stage = canvas.parentElement;
-    if (stage)
-      stamp(stage, "Full", {
-        unit: `${MAX_MOMENTS} of ${MAX_MOMENTS}`,
-        className: "stamp-ink hike-full-stamp",
-      });
-    if (reduceMotion || prefersReducedMotion()) return;
-    for (const run of countOff) run.cancel();
-    countOff = [];
-    itinerary
-      .querySelectorAll<HTMLElement>(".hike-tag")
-      .forEach((tag, index) => {
-        if (typeof tag.animate !== "function") return;
-        countOff.push(
-          tag.animate(countOffFrames(), {
-            duration: COUNT_OFF_MS,
-            delay: countOffDelay(index),
-          }),
+  let unit = 3;
+  let W = 360;
+  let H = 187;
+  const sky = document.createElement("canvas");
+  let view: HTMLCanvasElement | null = null;
+  let land: HTMLElement | null = null;
+  /** The pixels behind the layers, kept for the postcard. */
+  let kept: { view: Pixels; ground: Pixels } | null = null;
+
+  const hikerStrip = document.createElement("canvas");
+  hikerEl.append(hikerStrip);
+  let posed = "";
+  function drawPoses(): void {
+    if (posed === String(isDark())) return;
+    posed = String(isDark());
+    const strip = buffer(HIKER.W * POSES.length, HIKER.H);
+    POSES.forEach((pose, i) => {
+      const one = buffer(HIKER.W, HIKER.H);
+      drawHiker(one, pose, isDark());
+      for (let y = 0; y < HIKER.H; y++)
+        strip.d.set(
+          one.d.subarray(y * HIKER.W * 4, (y + 1) * HIKER.W * 4),
+          (y * strip.W + i * HIKER.W) * 4,
         );
-      });
-  }
-
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    localStorage.removeItem(LEGACY_STORAGE_KEY);
-  } catch {
-    saveState.textContent = "Local save unavailable";
-  }
-
-  function remember(snapshot: HikeState): void {
-    if (statesMatch(snapshot, state)) return;
-    undoStack.push(snapshot);
-    if (undoStack.length > MAX_HISTORY) undoStack.shift();
-    undoButton.disabled = undoStack.length === 0;
-  }
-
-  function scheduleSave(): void {
-    heldNote = "";
-    saveState.textContent = "Saving locally...";
-    window.clearTimeout(saveTimer);
-    saveTimer = window.setTimeout(() => {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        localStorage.removeItem(LEGACY_STORAGE_KEY);
-        saveState.textContent = heldNote || "Saved on this device";
-      } catch {
-        saveState.textContent = "Local save unavailable";
-      }
-    }, 180);
-  }
-
-  function resetWalk(): void {
-    walkingSince = null;
-    hikerProgress = null;
-    walkButton.disabled = false;
-    walkLabel.textContent = "Walk the trail";
-  }
-
-  function render(now = performance.now()): void {
-    if (!cssWidth || !cssHeight) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.imageSmoothingEnabled = true;
-    // A moment that's just landed draws its ground part way reshaped and
-    // its art coming in (hiking-drop.ts). Everything else as it is.
-    const drawn = drops.drawn(state, now);
-    renderHikeScene(ctx, drawn, {
-      width: cssWidth,
-      height: cssHeight,
-      mode: "builder",
-      now,
-      hikerProgress,
-      activeAnchor,
-      hoveredAnchor,
-      activeFeatureId: activePlacedFeatureId,
-      hoveredFeatureId: hoveredPlacedFeatureId,
-      landing: drops.painter(drawn, now),
     });
-    drops.paintBits(ctx, now);
+    show(strip, hikerStrip);
   }
 
-  function syncComputed(): void {
-    const biome = BIOMES.find((item) => item.id === state.biome) ?? BIOMES[0];
-    const stats = calculateHikeStats(state);
-    regionLabel.textContent = biome.label;
-    const peaks = state.terrain.filter(
-      (height, index) =>
-        index > 0 &&
-        index < state.terrain.length - 1 &&
-        height > state.terrain[index - 1] &&
-        height > state.terrain[index + 1],
-    ).length;
-    stageStat.textContent = `${stats.distanceMiles.toFixed(1)} mi · ${peaks} ${peaks === 1 ? "mountain" : "mountains"} · ${stats.elevationFeet.toLocaleString("en-US")} ft`;
-    distanceLabel.textContent = `${stats.distanceMiles.toFixed(1)} mi`;
-    distanceStat.textContent = stats.distanceMiles.toFixed(1);
-    gainStat.textContent = stats.elevationFeet.toLocaleString("en-US");
-    effortStat.textContent = stats.effort;
-    dialogTitle.textContent = state.routeName;
-    canvas.setAttribute(
-      "aria-label",
-      `${state.routeName}, an editable ${biome.label} landscape with ${state.features.length} trail moments`,
-    );
+  const size = (el: HTMLElement, w: number, h: number) => {
+    el.style.width = `${w * unit}px`;
+    el.style.height = `${h * unit}px`;
+  };
+  /** Whole device pixels, so the art never shimmers as it slides. */
+  const snap = (v: number) => {
+    const d = window.devicePixelRatio || 1;
+    return Math.round(v * d) / d;
+  };
+  const slide = (el: HTMLElement, x: number, y: number) => {
+    el.style.transform = `translate3d(${snap(x)}px, ${snap(y)}px, 0)`;
+  };
+
+  function measure(): void {
+    const box = stage.getBoundingClientRect();
+    const d = window.devicePixelRatio || 1;
+    unit = Math.max(1, Math.round((box.width < 700 ? 2 : 3) * d)) / d;
+    W = Math.ceil(box.width / unit);
+    H = Math.ceil(box.height / unit);
   }
 
-  function syncItinerary(): void {
-    itinerary.replaceChildren();
-    const sorted = [...state.features].sort(
-      (first, second) => first.x - second.x,
-    );
-    for (const feature of sorted) {
-      const details = trailFeatureById(feature.type);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "hike-tag";
-      button.setAttribute("aria-label", `Remove ${details.label}`);
-      button.title = `${details.effect}. Click to remove.`;
-      const label = document.createElement("span");
-      label.textContent = details.label;
-      const remove = document.createElement("span");
-      remove.className = "hike-tag-x";
-      remove.setAttribute("aria-hidden", "true");
-      remove.textContent = "×";
-      button.append(label, remove);
-      button.addEventListener("click", () => {
-        const next = cloneHike(state);
-        next.features = next.features.filter((item) => item.id !== feature.id);
-        applyState(next);
-      });
-      itinerary.append(button);
+  let backed = "";
+  function paintBack(): void {
+    // The same sky over the same stage is already there.
+    const key = [W, H, unit, walk.sky, isDark()].join();
+    if (key === backed) return;
+    backed = key;
+    const f = buffer(W, H);
+    paintSky(f, skyOf(walk, isDark()), footing({ W, H }).sky + 6, isDark());
+    show(f, sky);
+    size(sky, W, H);
+  }
+
+  function resizeLayers(): void {
+    if (view) size(view, data.width, data.height);
+    if (land && ground) {
+      size(land, ground.W, ground.H);
+      for (const tile of land.children)
+        size(tile as HTMLElement, (tile as HTMLCanvasElement).width, ground.H);
     }
-    if (sorted.length === 0) {
-      const empty = document.createElement("span");
-      empty.className = "hike-empty";
-      empty.textContent = "An open trail";
-      itinerary.append(empty);
-    }
-    const full = state.features.length >= MAX_MOMENTS;
-    featureCount.textContent = full
-      ? `Full · ${MAX_MOMENTS} / ${MAX_MOMENTS} moments`
-      : `${state.features.length} / ${MAX_MOMENTS} moments`;
-    // A full trail shows on the buttons before anyone presses one: their "+"
-    // fades, and a screen reader hears the count with each button.
-    root.classList.toggle("is-full", full);
-    featureButtons.forEach((button) => {
-      if (full) button.setAttribute("aria-describedby", featureCount.id);
-      else button.removeAttribute("aria-describedby");
+    size(hikerEl, HIKER.W, HIKER.H);
+    size(hikerStrip, HIKER.W * POSES.length, HIKER.H);
+  }
+
+  const idle = () =>
+    new Promise<void>((r) => {
+      if (document.hidden) setTimeout(r, 0);
+      else requestAnimationFrame(() => setTimeout(r, 0));
     });
-  }
-
-  function terrainControlLabel(index: number): string {
-    if (index === 0) return "Trailhead";
-    if (index === state.terrain.length - 1) return "Finish";
-    const before = state.terrain[index - 1];
-    const current = state.terrain[index];
-    const after = state.terrain[index + 1];
-    if (current > before && current > after) {
-      const summit = state.terrain
-        .slice(1, index + 1)
-        .filter((height, position) => {
-          const absolute = position + 1;
-          return (
-            height > state.terrain[absolute - 1] &&
-            height > state.terrain[absolute + 1]
-          );
-        }).length;
-      return `Summit ${summit}`;
-    }
-    if (current < before && current < after) return "Saddle";
-    return index < state.terrain.length / 2 ? "Approach" : "Descent";
-  }
-
-  function syncTerrainControls(): HTMLInputElement[] {
-    terrainSummary.textContent = `Fine-tune ${state.terrain.length} terrain points`;
-    const existing = terrainControls.querySelectorAll<HTMLInputElement>(
-      "[data-hike-terrain]",
-    );
-    if (existing.length !== state.terrain.length) {
-      terrainControls.replaceChildren();
-      state.terrain.forEach((height, index) => {
-        const label = document.createElement("label");
-        label.className = "hike-point";
-        const name = document.createElement("span");
-        name.textContent = terrainControlLabel(index);
-        const input = document.createElement("input");
-        input.type = "range";
-        input.className = "range";
-        input.min = "8";
-        input.max = "96";
-        input.value = String(Math.round(height * 100));
-        input.dataset.hikeTerrain = String(index);
-        input.setAttribute("aria-label", name.textContent);
-        label.append(name, input);
-        terrainControls.append(label);
-      });
-    }
-    const inputs = Array.from(
-      terrainControls.querySelectorAll<HTMLInputElement>("[data-hike-terrain]"),
-    );
-    inputs.forEach((input, index) => {
-      input.value = String(Math.round(state.terrain[index] * 100));
-      const label = input.previousElementSibling;
-      const controlLabel = terrainControlLabel(index);
-      if (label) label.textContent = controlLabel;
-      input.setAttribute("aria-label", controlLabel);
-    });
-    return inputs;
-  }
-
-  function syncUI(): void {
-    // Landscape and light are radio groups (.utabs); the bar follows
-    // aria-checked, so setting it here also moves the underline.
-    biomeButtons.forEach((button) => {
-      button.setAttribute(
-        "aria-checked",
-        String(button.dataset.hikeBiome === state.biome),
-      );
-    });
-    lightButtons.forEach((button) => {
-      button.setAttribute(
-        "aria-checked",
-        String(button.dataset.hikeLight === state.light),
-      );
-    });
-    colorButtons.forEach((button) => {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.hikeColor === state.hikerColor),
-      );
-    });
-    syncTerrainControls();
-    if (document.activeElement !== nameInput) nameInput.value = state.routeName;
-    distanceInput.value = String(state.distance);
-    seasonSelect.value = state.season;
-    weatherSelect.value = state.weather;
-    undoButton.disabled = undoStack.length === 0;
-    syncComputed();
-    syncItinerary();
-  }
-
-  function applyState(
-    next: HikeState,
-    snapshot = cloneHike(state),
-    landed = false,
-  ): void {
-    // Anything else that changes the trail finishes the landings first.
-    if (!landed) drops.settle();
-    state = normalizeHikeState(next);
-    remember(snapshot);
-    resetWalk();
-    syncUI();
-    scheduleSave();
-    // A landing is drawn by the frame loop, which runs every frame while one
-    // plays, so the scene isn't drawn twice in the frame it lands.
-    if (!landed) render();
-  }
-
-  function beginContinuous(): void {
-    if (!continuousSnapshot) continuousSnapshot = cloneHike(state);
-  }
-
-  function finishContinuous(): void {
-    if (continuousSnapshot) remember(continuousSnapshot);
-    continuousSnapshot = null;
-    syncUI();
-  }
-
-  function fit(): void {
-    const width =
-      canvas.clientWidth || canvas.parentElement?.clientWidth || 720;
-    const height =
-      canvas.clientHeight ||
-      Math.max(288, Math.min(608, Math.round(width * 0.58)));
-    cssWidth = width;
-    cssHeight = height;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    render();
-  }
-
-  function nearestAnchor(x: number, y: number): number | null {
-    let nearest: number | null = null;
-    let distance = 30;
-    for (let index = 0; index < state.terrain.length; index += 1) {
-      const point = terrainAnchorPoint(state, index, cssWidth, cssHeight);
-      const candidate = Math.hypot(point.x - x, point.y - y);
-      if (candidate < distance) {
-        distance = candidate;
-        nearest = index;
-      }
-    }
-    return nearest;
-  }
-
-  function nearestPlacedFeature(x: number, y: number): string | null {
-    let nearest: string | null = null;
-    let distance = 34;
-    for (const feature of state.features) {
-      const point = pointOnTrail(state, feature.x, cssWidth, cssHeight);
-      const candidate = Math.hypot(point.x - x, point.y - y);
-      if (candidate < distance) {
-        distance = candidate;
-        nearest = feature.id;
-      }
-    }
-    return nearest;
-  }
-
-  function pointerPosition(event: PointerEvent): { x: number; y: number } {
-    const rect = canvas.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
-  }
-
-  function updateDraggedAnchor(y: number): void {
-    if (activeAnchor == null) return;
-    const elevation = terrainElevationFromCanvasY(state, y, cssHeight);
-    state.terrain[activeAnchor] = elevation;
-    state = normalizeHikeState(state);
-    resetWalk();
-    syncUI();
-    scheduleSave();
-    render();
-  }
-
-  function updateDraggedFeature(x: number): void {
-    if (!activePlacedFeatureId) return;
-    const feature = state.features.find(
-      (item) => item.id === activePlacedFeatureId,
-    );
-    if (!feature) return;
-    feature.x = Math.min(0.93, Math.max(0.07, x / cssWidth));
-    resetWalk();
-    syncComputed();
-    scheduleSave();
-    render();
-  }
-
-  /** The trail with the moments still in the air already on it, so each
-   *  new press picks its spot as it would once those have landed. */
-  function withInAir(): HikeState {
-    const inAir = drops.inAir;
-    if (!inAir.length) return state;
-    return { ...state, features: [...state.features, ...inAir] };
-  }
-
-  /** Press order of the moments sent out, so a short flight that lands
-   *  first still takes its place behind the ones pressed before it. */
-  const pressOrder = new Map<string, number>();
-  let presses = 0;
-
-  function inPressOrder(features: PlacedFeature[], feature: PlacedFeature) {
-    const order = pressOrder.get(feature.id);
-    const after =
-      order == null
-        ? -1
-        : features.findIndex((f) => (pressOrder.get(f.id) ?? -1) > order);
-    if (after < 0) features.push(feature);
-    else features.splice(after, 0, feature);
-  }
-
-  function commitFeature(
-    type: FeatureId,
-    x: number,
-    id: string,
-    landed = false,
-  ): void {
-    const next = cloneHike(state);
-    inPressOrder(next.features, { id, type, x });
-    // Landing mid-drag: the step undo takes back is the trail as it was
-    // before the drag, and undoing the drag keeps the moment.
-    const held = landed ? (dragSnapshot ?? continuousSnapshot) : null;
-    const before = cloneHike(held ?? state);
-    if (landed && dragSnapshot)
-      inPressOrder(dragSnapshot.features, { id, type, x });
-    if (landed && continuousSnapshot)
-      inPressOrder(continuousSnapshot.features, { id, type, x });
-    applyState(next, before, landed);
-    const label = trailFeatureById(type).label;
-    if (state.features.length >= MAX_MOMENTS) {
-      // The one that fills the trail says so, before anyone presses an
-      // eleventh.
-      heldNote = `${label} added. That fills the trail at ten moments.`;
-      saveState.textContent = heldNote;
-    } else {
-      saveState.textContent = `${label} added. Drag it in the scene to move it.`;
-    }
-  }
 
   /**
-   * Add a moment the way the visitor asked for it: thrown out of the button
-   * they pressed to land on its spot, or just there under reduced motion.
+   * Draw a hike's view and ground, and swap them in once the part on screen
+   * is ready. The rest of the ground follows in slices of about 8 ms, after
+   * any opening scene has finished with the screen.
    */
-  function addFeature(type: FeatureId, x?: number, button?: HTMLElement): void {
-    const animate =
-      !reduceMotion && !prefersReducedMotion() && button != null && x == null;
-    const planned = withInAir();
-    if (planned.features.length >= MAX_MOMENTS) {
-      // No room. It still goes over, then hops off and falls away, and the
-      // bounce says why (showFull).
-      if (animate) {
-        drops.launch({
-          type,
-          x: suggestFeaturePosition(planned, type),
-          id: "",
-          button,
-          overflow: true,
-        });
-        return;
+  async function draw(): Promise<void> {
+    const mine = ++scene;
+    const dark = isDark();
+    const w = walk;
+    const g = layGround(w);
+    const bytes = await viewBytes(w.view).catch(() => null);
+    // Each piece in its own turn, so a slow phone never waits on them all.
+    await idle();
+    if (mine !== scene) return;
+    const vf = buffer(data.width, data.height);
+    if (bytes) paintView(bytes, 4, vf, w, dark);
+    await idle();
+    if (mine !== scene) return;
+    paintBack();
+    drawPoses();
+    await idle();
+    if (mine !== scene) return;
+    const nextView = show(vf);
+    nextView.className = "walk-view";
+    const nextLand = document.createElement("div");
+    nextLand.className = "walk-ground";
+    const gf = buffer(g.W, g.H);
+    const from = EDGE + pos * CORE;
+    const seen = Math.min(g.W, from + W);
+    let done = 0;
+    let swapped = false;
+    const tiles = (to: number) => {
+      while (done < g.W && (to >= g.W || done + TILE <= to)) {
+        const wide = Math.min(TILE, g.W - done);
+        const c = document.createElement("canvas");
+        c.width = wide;
+        c.height = g.H;
+        c.getContext("2d")!.putImageData(
+          new ImageData(gf.d as ImageDataArray, g.W, g.H),
+          -done,
+          0,
+          done,
+          0,
+          wide,
+          g.H,
+        );
+        nextLand.append(c);
+        size(c, wide, g.H);
+        done += wide;
       }
-      showFull();
-      return;
-    }
-    const normalizedX =
-      x == null
-        ? suggestFeaturePosition(planned, type)
-        : Math.min(0.93, Math.max(0.07, x / cssWidth));
-    const id = `${type}-${state.seed.toString(36)}-${Date.now().toString(36)}`;
-    if (!animate) {
-      commitFeature(type, normalizedX, id);
-      return;
-    }
-    pressOrder.set(id, presses++);
-    drops.launch({ type, x: normalizedX, id, button });
-  }
-
-  biomeButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const id = button.dataset.hikeBiome as BiomeId;
-      const oldBiome =
-        BIOMES.find((item) => item.id === state.biome) ?? BIOMES[0];
-      const newBiome = BIOMES.find((item) => item.id === id) ?? BIOMES[0];
-      const next = cloneHike(state);
-      next.biome = id;
-      next.terrain = generateTerrainProfile(id, next.distance, next.seed);
-      // Saved trails may still hold the old Title Case default, so compare
-      // without case to keep renaming those along with the biome.
-      if (next.routeName.toLowerCase() === oldBiome.defaultTitle.toLowerCase())
-        next.routeName = newBiome.defaultTitle;
-      applyState(next);
-    });
-  });
-
-  featureButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const selected = button.dataset.hikeFeature as FeatureId;
-      addFeature(selected, undefined, button);
-    });
-  });
-
-  lightButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const next = cloneHike(state);
-      next.light = button.dataset.hikeLight as LightId;
-      applyState(next);
-    });
-  });
-
-  colorButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const next = cloneHike(state);
-      next.hikerColor = button.dataset.hikeColor ?? next.hikerColor;
-      applyState(next);
-    });
-  });
-
-  seasonSelect.addEventListener("change", () => {
-    const next = cloneHike(state);
-    next.season = seasonSelect.value as SeasonId;
-    applyState(next);
-  });
-
-  weatherSelect.addEventListener("change", () => {
-    const next = cloneHike(state);
-    next.weather = weatherSelect.value as WeatherId;
-    applyState(next);
-  });
-
-  distanceInput.addEventListener("pointerdown", beginContinuous);
-  distanceInput.addEventListener("focus", beginContinuous);
-  distanceInput.addEventListener("blur", () => {
-    if (continuousSnapshot) finishContinuous();
-  });
-
-  distanceInput.addEventListener("input", () => {
-    state = resizeTerrainForDistance(state, Number(distanceInput.value));
-    resetWalk();
-    syncUI();
-    scheduleSave();
-    render();
-  });
-  distanceInput.addEventListener("change", finishContinuous);
-
-  terrainControls.addEventListener("pointerdown", (event) => {
-    if (event.target instanceof HTMLInputElement) beginContinuous();
-  });
-  terrainControls.addEventListener("focusin", (event) => {
-    if (event.target instanceof HTMLInputElement) beginContinuous();
-  });
-  terrainControls.addEventListener("focusout", () => {
-    if (continuousSnapshot) finishContinuous();
-  });
-  terrainControls.addEventListener("input", (event) => {
-    if (!(event.target instanceof HTMLInputElement)) return;
-    const index = Number(event.target.dataset.hikeTerrain);
-    state.terrain[index] = Number(event.target.value) / 100;
-    resetWalk();
-    syncComputed();
-    scheduleSave();
-    render();
-  });
-  terrainControls.addEventListener("change", finishContinuous);
-
-  nameInput.addEventListener("focus", beginContinuous);
-  nameInput.addEventListener("input", () => {
-    state.routeName = nameInput.value.slice(0, 48) || "My imagined trail";
-    dialogTitle.textContent = state.routeName;
-    scheduleSave();
-  });
-  nameInput.addEventListener("change", () => {
-    state = normalizeHikeState(state);
-    finishContinuous();
-  });
-  nameInput.addEventListener("blur", () => {
-    if (continuousSnapshot) finishContinuous();
-  });
-
-  canvas.addEventListener("pointerdown", (event) => {
-    const point = pointerPosition(event);
-    const feature = nearestPlacedFeature(point.x, point.y);
-    if (feature) {
-      drops.settle();
-      activePlacedFeatureId = feature;
-      dragSnapshot = cloneHike(state);
-      canvas.dataset.dragging = "moment";
-      canvas.setPointerCapture(event.pointerId);
-      updateDraggedFeature(point.x);
-      return;
-    }
-    const anchor = nearestAnchor(point.x, point.y);
-    if (anchor != null) {
-      activeAnchor = anchor;
-      dragSnapshot = cloneHike(state);
-      canvas.dataset.dragging = "terrain";
-      canvas.setPointerCapture(event.pointerId);
-      updateDraggedAnchor(point.y);
-      return;
-    }
-  });
-
-  canvas.addEventListener("pointermove", (event) => {
-    const point = pointerPosition(event);
-    if (activePlacedFeatureId) {
-      updateDraggedFeature(point.x);
-      return;
-    }
-    if (activeAnchor != null) {
-      updateDraggedAnchor(point.y);
-      return;
-    }
-    const nextFeature = nearestPlacedFeature(point.x, point.y);
-    const nextAnchor = nextFeature ? null : nearestAnchor(point.x, point.y);
-    if (
-      nextAnchor !== hoveredAnchor ||
-      nextFeature !== hoveredPlacedFeatureId
-    ) {
-      hoveredAnchor = nextAnchor;
-      hoveredPlacedFeatureId = nextFeature;
-      canvas.dataset.moment = nextFeature ? "true" : "false";
-      render();
-    }
-  });
-
-  function finishDrag(event?: PointerEvent): void {
-    if (activeAnchor == null && !activePlacedFeatureId) return;
-    if (event && canvas.hasPointerCapture(event.pointerId))
-      canvas.releasePointerCapture(event.pointerId);
-    activeAnchor = null;
-    activePlacedFeatureId = null;
-    delete canvas.dataset.dragging;
-    if (dragSnapshot) remember(dragSnapshot);
-    dragSnapshot = null;
-    syncUI();
-    render();
-  }
-
-  canvas.addEventListener("pointerup", finishDrag);
-  canvas.addEventListener("pointercancel", finishDrag);
-  canvas.addEventListener("pointerleave", () => {
-    if (
-      activeAnchor == null &&
-      !activePlacedFeatureId &&
-      (hoveredAnchor != null || hoveredPlacedFeatureId)
-    ) {
-      hoveredAnchor = null;
-      hoveredPlacedFeatureId = null;
-      delete canvas.dataset.moment;
-      render();
-    }
-  });
-
-  canvas.addEventListener("focus", () => {
-    if (hoveredAnchor == null) hoveredAnchor = 2;
-    render();
-  });
-  canvas.addEventListener("blur", () => {
-    if (activeAnchor == null) hoveredAnchor = null;
-    render();
-  });
-  canvas.addEventListener("keydown", (event) => {
-    if (
-      !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)
-    )
-      return;
-    event.preventDefault();
-    const current = hoveredAnchor ?? 2;
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      hoveredAnchor = Math.min(
-        state.terrain.length - 1,
-        Math.max(0, current + (event.key === "ArrowLeft" ? -1 : 1)),
-      );
-      render();
-      return;
-    }
-    const next = cloneHike(state);
-    next.terrain[current] = Math.min(
-      0.96,
-      Math.max(
-        0.08,
-        next.terrain[current] + (event.key === "ArrowUp" ? 0.03 : -0.03),
-      ),
-    );
-    applyState(next);
-    hoveredAnchor = current;
-  });
-
-  undoButton.addEventListener("click", () => {
-    const previous = undoStack.pop();
-    if (!previous) return;
-    drops.settle();
-    state = normalizeHikeState(previous);
-    resetWalk();
-    syncUI();
-    scheduleSave();
-    render();
-  });
-
-  shuffleButton.addEventListener("click", () => {
-    drops.clear();
-    const nextSeed = (Math.imul(state.seed + 1, 1664525) + 1013904223) >>> 0;
-    applyState(randomizeHike(state, nextSeed));
-  });
-
-  resetButton.addEventListener("click", () => {
-    drops.clear();
-    activePlacedFeatureId = null;
-    hoveredPlacedFeatureId = null;
-    applyState(createDefaultHike());
-  });
-
-  walkButton.addEventListener("click", () => {
-    if (reduceMotion) {
-      hikerProgress = 1;
-      walkLabel.textContent = "At the finish";
-      render();
-      return;
-    }
-    walkingSince = performance.now();
-    hikerProgress = 0;
-    walkButton.disabled = true;
-    walkLabel.textContent = "Walking...";
-  });
-
-  // The print the postcard develops in (PixelHike.astro). Optional, so the
-  // builder still works without it.
-  const print = root.querySelector<HTMLElement>("[data-hike-print]");
-
-  /**
-   * Once the print is up, a postmark with the trail's name and today's date
-   * slams onto its top right corner. It's painted into the postcard canvas
-   * as it lands, so the PNG keeps it. A copy does the slam over the print.
-   */
-  let landing: HTMLCanvasElement | null = null;
-  function postmark(animate: boolean): void {
-    landing?.remove();
-    landing = null;
-    const mark = makePostmark(
-      state.routeName,
-      new Date(),
-      darkUnderPostmark(postcard),
-      state.seed,
-    );
-    if (!animate || !print || typeof mark.animate !== "function") {
-      stampPostcard(postcard, mark);
-      return;
-    }
-    // The copy, placed over the print exactly where the canvas will get it.
-    const centre = postmarkCentre(mark);
-    const tilt = (POSTMARK.tilt * 180) / Math.PI;
-    mark.className = "hike-postmark";
-    mark.setAttribute("aria-hidden", "true");
-    mark.style.left = `${((POSTMARK.x - centre.x) / postcard.width) * 100}%`;
-    mark.style.top = `${((POSTMARK.y - centre.y) / postcard.height) * 100}%`;
-    mark.style.width = `${(mark.width / postcard.width) * 100}%`;
-    mark.style.transformOrigin = `${(centre.x / mark.width) * 100}% 50%`;
-    mark.style.transform = `rotate(${tilt}deg)`;
-    print.append(mark);
-    landing = mark;
-    mark
-      .animate(stampLandFrames(tilt), { duration: 300, fill: "backwards" })
-      .finished.then(
-        () => {
-          if (landing !== mark) return;
-          stampPostcard(postcard, mark);
-          mark.remove();
-          landing = null;
-        },
-        () => mark.remove(),
-      );
-  }
-
-  const DEVELOPING = "Developing at 2,400 × 1,600...";
-  function createPostcard(): void {
-    exportStatus.textContent = DEVELOPING;
-    dialogTitle.textContent = state.routeName;
-    if (!dialog.open) dialog.showModal();
-    // The type is Libre Franklin, so the print waits for it: drawn sooner,
-    // the PNG would keep a fallback face.
-    void canvasFontReady().then(() => requestAnimationFrame(develop));
-  }
-
-  function develop(): void {
-    renderHikePostcard(postcard, state);
-    const done = () => {
-      // Download or Share may have updated the status mid-develop.
-      if (exportStatus.textContent !== DEVELOPING) return;
-      exportStatus.textContent = "Rendered on your device at 2,400 × 1,600.";
     };
-    if (!print || reduceMotion) {
-      postmark(false);
-      done();
-      return;
+    const swap = () => {
+      swapped = true;
+      view = nextView;
+      land = nextLand;
+      ground = g;
+      kept = { view: vf, ground: gf };
+      world.replaceChildren(sky, view, land);
+      resizeLayers();
+      place();
+      root.dataset.ready = "true";
+    };
+    let since = performance.now();
+    for (const [, x1] of paintGround(gf, g, w, dark)) {
+      tiles(x1 - 80);
+      if (!swapped && (done >= seen || done >= g.W)) swap();
+      if (performance.now() - since < 8) continue;
+      if (swapped && covered())
+        await new Promise<void>((r) => whenUncovered(r));
+      await idle();
+      if (mine !== scene) return;
+      since = performance.now();
     }
-    // Restart the develop even when the dialog is already open.
-    landing?.remove();
-    landing = null;
-    print.classList.remove("developing");
-    void print.offsetWidth;
-    print.classList.add("developing");
-    postcard.addEventListener(
-      "animationend",
-      () => {
-        postmark(true);
-        done();
-      },
-      { once: true },
-    );
+    tiles(g.W);
+    if (!swapped) swap();
   }
 
-  developButton.addEventListener("click", createPostcard);
-  closeButton.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  /* ------------------------------------------------------- where he is */
 
-  function postcardBlob(): Promise<Blob> {
-    return new Promise((resolve, reject) => {
-      postcard.toBlob((blob) => {
-        if (blob) resolve(blob);
-        else reject(new Error("The postcard could not be encoded."));
-      }, "image/png");
+  let pose = -1;
+  function setPose(p: Pose): void {
+    const i = POSES.indexOf(p);
+    if (i === pose) return;
+    pose = i;
+    slide(hikerStrip, -i * HIKER.W * unit, 0);
+  }
+
+  let text = "";
+  /** Slide everything to where he is now. */
+  function place(): void {
+    if (!ground || !view || !land) return;
+    const at = footing({ W, H });
+    const x = EDGE + pos * CORE;
+    const i = Math.min(ground.W - 1, Math.floor(x));
+    const foot = ground.y[i];
+    // The picture follows the lie of the land, and he bobs over the bumps.
+    let mean = 0;
+    for (let k = -4; k <= 4; k++)
+      mean += ground.y[Math.min(ground.W - 1, Math.max(0, i + k * 11))] / 9;
+    slide(land, (at.x - x) * unit, (at.y - mean) * unit);
+    const climb = (ground.y[EDGE] - mean) / 60;
+    slide(
+      view,
+      -viewShift(pos, data.width, W) * unit,
+      (at.sky - data.horizon + Math.max(-6, Math.min(6, climb))) * unit,
+    );
+    slide(
+      hikerEl,
+      (at.x - HIKER.W / 2) * unit,
+      (at.y + foot - mean - HIKER.foot + 1) * unit,
+    );
+    const next = feetText(ground.h[i]);
+    if (next !== text) height.textContent = text = next;
+    slider.value = String(Math.round(pos * 1000));
+    slider.setAttribute(
+      "aria-valuetext",
+      `${next}, ${Math.round(pos * 100)}% of the way`,
+    );
+    root.style.setProperty("--at", String(pos));
+  }
+
+  function label(): void {
+    go.textContent = walking
+      ? "Stop"
+      : pos >= 1
+        ? "Walk it again"
+        : pos > 0
+          ? "Keep walking"
+          : "Walk";
+    const n = reached(info.prints, Math.max(furthest, pos));
+    makeCard.hidden = !n;
+    makeCard.classList.toggle("btn-ink", pos >= 1 && !walking);
+    go.classList.toggle("btn-ink", !(pos >= 1 && !walking));
+  }
+
+  /* --------------------------------------------------------- the photos */
+
+  /** Each photo decoded before he gets to it. */
+  const ready = new Map<string, Promise<HTMLImageElement>>();
+  function prepare(i: number): Promise<HTMLImageElement> | null {
+    const p = info.prints[i];
+    if (!p) return null;
+    let got = ready.get(p.view);
+    if (!got) {
+      const img = new Image();
+      img.alt = p.alt;
+      img.sizes = "(min-width: 760px) 500px, 280px";
+      img.srcset = p.srcset;
+      img.src = p.thumb;
+      got = img.decode().then(
+        () => img,
+        () => img,
+      );
+      ready.set(p.view, got);
+    }
+    return got;
+  }
+
+  function buildTray(): void {
+    tray.replaceChildren(
+      ...info.prints.map((p, i) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = p.view;
+        a.className = "walk-thumb";
+        const d = a.dataset;
+        d.pswpFull = p.full;
+        d.pswpWidth = String(p.w);
+        d.pswpHeight = String(p.h);
+        d.pswpCaption = p.caption;
+        d.pswpExif = p.exif;
+        d.pswpFilename = p.file;
+        d.cropped = "true";
+        a.setAttribute("aria-label", p.alt || p.caption);
+        a.hidden = true;
+        a.addEventListener("click", stop);
+        const n = document.createElement("span");
+        n.className = "walk-slot";
+        n.textContent = String(i + 1);
+        n.setAttribute("aria-hidden", "true");
+        li.append(n, a);
+        return li;
+      }),
+    );
+  }
+  /** Fill the tray up to where he's been. */
+  function fillTray(except: number | null = null): void {
+    furthest = Math.max(furthest, pos);
+    const n = reached(info.prints, furthest);
+    tray.querySelectorAll<HTMLAnchorElement>("a").forEach((a, i) => {
+      const on = i < n && i !== except;
+      if (on && !a.firstChild) {
+        const img = document.createElement("img");
+        img.src = info.prints[i].thumb;
+        img.width = 480;
+        img.height = Math.round((480 * info.prints[i].h) / info.prints[i].w);
+        img.alt = info.prints[i].alt;
+        a.append(img);
+      }
+      if (on) a.hidden = false;
     });
   }
 
-  downloadButton.addEventListener("click", async () => {
-    try {
-      exportStatus.textContent = "Preparing download...";
-      const blob = await postcardBlob();
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${slugify(state.routeName)}-postcard.png`;
-      document.body.append(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-      exportStatus.textContent = "Postcard downloaded.";
-    } catch {
-      exportStatus.textContent = "The postcard could not be downloaded.";
-    }
-  });
-
-  let supportsFileShare = false;
-  try {
-    const testFile = new File(["trail"], "trail.txt", { type: "text/plain" });
-    supportsFileShare =
-      typeof navigator.share === "function" &&
-      typeof navigator.canShare === "function" &&
-      navigator.canShare({ files: [testFile] });
-  } catch {
-    supportsFileShare = false;
+  /** How big a photo can be beside him, and where. */
+  function layPrint(p: Print): void {
+    const box = stage.getBoundingClientRect();
+    const narrow = box.width < 700;
+    const at = footing({ W, H });
+    const head = (at.y - HIKER.H) * unit;
+    const edge = narrow ? 6 : 10;
+    // Two short lines for the caption where there isn't room for one.
+    const under = narrow || p.w < p.h ? 44 : 30;
+    printCaption.style.height = `${under}px`;
+    printCaption.classList.toggle("two", under > 30);
+    const maxW = (narrow ? box.width - 24 : box.width * 0.5) - edge * 2;
+    const maxH = (narrow ? head - 22 : box.height - 136) - edge - under;
+    const k = Math.min(maxW / p.w, maxH / p.h);
+    const w = Math.round(p.w * k);
+    const h = Math.round(p.h * k);
+    print.style.width = `${w + edge * 2}px`;
+    printButton.style.height = `${h}px`;
+    const left = narrow
+      ? (box.width - w - edge * 2) / 2
+      : at.x * unit + 60 + (box.width - at.x * unit - 60 - w - edge * 2) / 2;
+    print.style.left = `${Math.round(left)}px`;
+    print.style.top = `${narrow ? 12 : Math.round(Math.max(58, (box.height - h - edge - under - 60) / 2 + 20))}px`;
   }
-  shareButton.hidden = !supportsFileShare;
 
-  shareButton.addEventListener("click", async () => {
-    try {
-      exportStatus.textContent = "Preparing to share...";
-      const blob = await postcardBlob();
-      const file = new File(
-        [blob],
-        `${slugify(state.routeName)}-postcard.png`,
-        { type: "image/png" },
-      );
-      await navigator.share({
-        title: state.routeName,
-        text: "An imagined hike I built, as a postcard",
-        files: [file],
+  async function putUp(i: number, quick = false): Promise<void> {
+    const mine = ++job;
+    const p = info.prints[i];
+    const img = await prepare(i);
+    if (mine !== job || !img) return;
+    up = i;
+    printButton.replaceChildren(img);
+    printButton.setAttribute(
+      "aria-label",
+      `${p.alt || p.caption}. Open full size`,
+    );
+    printCaption.textContent = shortCaption(p.caption || p.alt);
+    layPrint(p);
+    print.hidden = false;
+    top.classList.add("showing");
+    fillTray(quick ? null : i);
+    if (quick || calm.matches) return;
+    // It comes out of his camera and up to its place.
+    const a = print.getBoundingClientRect();
+    const b = hikerEl.getBoundingClientRect();
+    const dx = b.left + b.width * 0.8 - (a.left + a.width / 2);
+    const dy = b.top + b.height * 0.25 - (a.top + a.height / 2);
+    print.animate(
+      [
+        { transform: `translate(${dx}px, ${dy}px) scale(0.04)`, opacity: 0 },
+        { opacity: 1, offset: 0.25 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 460, easing: EASE },
+    );
+  }
+
+  /** Down into its place in the tray. */
+  async function takeDown(quick = false): Promise<void> {
+    top.classList.remove("showing");
+    if (up === null) return;
+    const i = up;
+    up = null;
+    const mine = ++job;
+    fillTray();
+    const thumb = tray.querySelectorAll<HTMLAnchorElement>("a")[i];
+    if (quick || calm.matches || !thumb) {
+      print.hidden = true;
+      return;
+    }
+    const a = printButton.getBoundingClientRect();
+    const b = thumb.getBoundingClientRect();
+    const k = Math.max(b.width / a.width, 0.05);
+    thumb.style.opacity = "0";
+    const run = print.animate(
+      [
+        { transform: "none", opacity: 1 },
+        { opacity: 1, offset: 0.7 },
+        {
+          transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(${k})`,
+          opacity: 0.4,
+        },
+      ],
+      {
+        duration: 380,
+        easing: "cubic-bezier(0.5, 0, 0.7, 0.6)",
+        fill: "forwards",
+      },
+    );
+    await run.finished.catch(() => undefined);
+    thumb.style.opacity = "";
+    if (typeof thumb.animate === "function")
+      thumb.animate([{ transform: "scale(1.08)" }, { transform: "none" }], {
+        duration: 180,
+        easing: EASE,
       });
-      exportStatus.textContent = "Postcard shared.";
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") {
-        exportStatus.textContent = "Share canceled.";
-      } else {
-        exportStatus.textContent =
-          "Sharing is unavailable. Download the PNG instead.";
-      }
+    if (mine === job) print.hidden = true;
+    run.cancel();
+  }
+
+  /* ----------------------------------------------------------- walking */
+
+  let dist = 0;
+  function tick(now: number): void {
+    raf = 0;
+    if (!walking) return;
+    const ms = last ? now - last : 16;
+    last = now;
+    if (visible && !document.hidden && ground && !covered() && !holding) {
+      const from = pos;
+      const next = step(info.prints, pos, ms);
+      pos = next.pos;
+      dist += (pos - from) * CORE;
+      setPose((Math.floor(dist / STRIDE) % HIKER.frames) as Pose);
+      place();
+      if (next.stop !== null) void look(next.stop);
+      else if (pos >= 1) return finish();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  /** He's at a photo: stop, take it, look at it, walk on. */
+  async function look(i: number): Promise<void> {
+    const mine = ++holding;
+    setPose("camera");
+    label();
+    await putUp(i);
+    if (mine !== holding) return;
+    void prepare(i + 1);
+    live.textContent = `Photo ${i + 1} of ${info.prints.length}: ${shortCaption(info.prints[i].caption || info.prints[i].alt)}`;
+    await new Promise((r) => setTimeout(r, LOOK_MS));
+    if (mine !== holding || !walking) return;
+    if (pos >= 1) return finish();
+    void takeDown();
+    holding = 0;
+  }
+
+  function finish(): void {
+    walking = false;
+    holding = 0;
+    void takeDown();
+    setPose("cheer");
+    label();
+    live.textContent = `${walk.ends[1]}. You can make a postcard now.`;
+  }
+
+  function start(): void {
+    if (walking) return;
+    if (pos >= 1) {
+      pos = 0;
+      dist = 0;
+      place();
+    }
+    walking = true;
+    holding = 0;
+    last = 0;
+    label();
+    if (calm.matches) return jump();
+    void takeDown();
+    const next = info.prints.findIndex((p) => p.at > pos);
+    if (next >= 0) void prepare(next);
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  /** Without motion, each press goes straight to the next photo. */
+  function jump(): void {
+    walking = false;
+    const next = info.prints.findIndex((p) => p.at > pos + 1e-6);
+    pos = next < 0 ? 1 : info.prints[next].at;
+    place();
+    setPose(pos >= 1 ? "cheer" : "stand");
+    if (next >= 0) {
+      void putUp(next, true);
+      live.textContent = `Photo ${next + 1} of ${info.prints.length}: ${shortCaption(info.prints[next].caption || info.prints[next].alt)}`;
+    } else void takeDown(true);
+    label();
+  }
+
+  function stop(): void {
+    if (!walking) return;
+    walking = false;
+    holding = 0;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    setPose(pos >= 1 ? "cheer" : "stand");
+    label();
+  }
+
+  go.addEventListener("click", () => (walking ? stop() : start()));
+  printButton.addEventListener("click", () => {
+    if (up === null) return;
+    const thumb = tray.querySelectorAll<HTMLAnchorElement>("a")[up];
+    stop();
+    void takeDown(true);
+    thumb?.click();
+  });
+  slider.addEventListener("input", () => {
+    stop();
+    pos = Number(slider.value) / 1000;
+    const i = stopAt(info.prints, pos);
+    place();
+    fillTray();
+    setPose(pos >= 1 ? "cheer" : "stand");
+    if (i !== null && i !== up) void putUp(i, true);
+    else if (i === null) {
+      job++;
+      void takeDown(true);
+    }
+    label();
+  });
+
+  /* ----------------------------------------------------- picking a hike */
+
+  const picks = [
+    ...root.querySelectorAll<HTMLButtonElement>("[data-walk-pick]"),
+  ];
+  function pick(id: string, byHand: boolean): void {
+    walk = WALKS.find((w) => w.id === id) ?? WALKS[0];
+    info = infos[walk.id];
+    stop();
+    holding = 0;
+    job++;
+    up = null;
+    print.hidden = true;
+    top.classList.remove("showing");
+    pos = 0;
+    dist = 0;
+    furthest = 0;
+    text = "";
+    need(root, "name").textContent = walk.name;
+    need(root, "where").textContent = [walk.where, info.date]
+      .filter(Boolean)
+      .join(" · ");
+    root
+      .querySelector("[data-walk-line]")
+      ?.setAttribute("d", outline(walk.heights, 100, 100));
+    const ticks = need(root, "ticks");
+    ticks.replaceChildren(
+      ...info.prints.map((p) => {
+        const i = document.createElement("i");
+        i.style.left = `${p.at * 100}%`;
+        return i;
+      }),
+    );
+    need(root, "from").textContent = walk.ends[0];
+    need(root, "to").textContent = walk.ends[1];
+    session.hidden = !info.href;
+    if (info.href) {
+      session.href = info.href;
+      session.textContent = `All ${info.count} photographs →`;
+    }
+    for (const b of picks) {
+      const on = b.dataset.walkPick === walk.id;
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+    }
+    buildTray();
+    setPose("stand");
+    label();
+    void draw();
+    if (!byHand) return;
+    const url = new URL(location.href);
+    url.searchParams.set("hike", walk.id);
+    url.hash = "";
+    history.replaceState(history.state, "", url);
+    live.textContent = `${walk.name}, ${walk.where}`;
+    const box = top.getBoundingClientRect();
+    if (box.top < 0 || box.top > innerHeight * 0.4)
+      top.scrollIntoView({
+        behavior: calm.matches ? "auto" : "smooth",
+        block: "start",
+      });
+  }
+  picks.forEach((b, i) => {
+    b.addEventListener("click", () => pick(b.dataset.walkPick!, true));
+    b.addEventListener("keydown", (e) => {
+      const by =
+        e.key === "ArrowRight" || e.key === "ArrowDown"
+          ? 1
+          : e.key === "ArrowLeft" || e.key === "ArrowUp"
+            ? -1
+            : 0;
+      if (!by) return;
+      e.preventDefault();
+      const next = picks[(i + by + picks.length) % picks.length];
+      next.focus({ preventScroll: true });
+      pick(next.dataset.walkPick!, false);
+    });
+  });
+
+  /* --------------------------------------------------------- postcard */
+
+  const dialog = need<HTMLDialogElement>(root, "dialog");
+  const cardCanvas = need<HTMLCanvasElement>(root, "postcard");
+  const sheet = need(root, "sheet");
+  const fronts = need(root, "fronts");
+  const status = need(root, "status");
+  const share = need<HTMLButtonElement>(root, "share");
+  let front = 0;
+  let landing: HTMLCanvasElement | null = null;
+  let making = 0;
+
+  /** The scene at the end of the walk, on the postcard's small canvas. */
+  function cardScene(
+    ctx: CanvasRenderingContext2D,
+    w: number,
+    h: number,
+  ): void {
+    if (!kept || !ground) return;
+    const at = { x: 46, y: Math.round(h * 0.8), sky: Math.round(h * 0.52) };
+    const paste = (f: Pixels, x: number, y: number) =>
+      ctx.drawImage(show(f), Math.round(x), Math.round(y));
+    const s = buffer(w, h);
+    paintSky(s, skyOf(walk, isDark()), at.sky + 6, isDark());
+    paste(s, 0, 0);
+    const p = Math.max(pos, info.prints[front]?.at ?? 0);
+    paste(kept.view, -viewShift(p, data.width, w), at.sky - data.horizon);
+    const x = Math.round(EDGE + p * CORE);
+    paste(kept.ground, at.x - x, at.y - ground.y[x]);
+    const me = buffer(HIKER.W, HIKER.H);
+    drawHiker(me, "cheer", isDark());
+    paste(me, at.x - HIKER.W / 2, at.y - HIKER.foot + 1);
+  }
+
+  async function photoFor(i: number): Promise<HTMLImageElement | null> {
+    const p = info.prints[i];
+    if (!p) return null;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = plateUrl(new URL(p.view, location.href).href);
+    try {
+      await img.decode();
+      return img;
+    } catch {
+      return null;
+    }
+  }
+
+  async function develop(slow: boolean): Promise<void> {
+    const mine = ++making;
+    landing?.remove();
+    landing = null;
+    status.textContent = "Developing...";
+    const [photo] = await Promise.all([photoFor(front), canvasFontReady()]);
+    if (mine !== making) return;
+    const p = info.prints[front];
+    drawPostcard(cardCanvas, {
+      scene: cardScene,
+      photo,
+      size: p ? [p.w, p.h] : [3, 2],
+      name: walk.name,
+      line: [walk.where, info.date].filter(Boolean).join(" · "),
+    });
+    cardCanvas.setAttribute(
+      "aria-label",
+      `Postcard of ${walk.name}: ${p?.alt ?? "the view from the trail"}`,
+    );
+    const done = () => {
+      status.textContent = photo
+        ? "Made on your device, 2,400 × 1,600."
+        : "The photo didn't load, so this one is just the trail.";
+    };
+    const mark = makePostmark(walk.name, new Date(), false, walk.name.length);
+    if (calm.matches || typeof mark.animate !== "function") {
+      stampPostcard(cardCanvas, mark);
+      return done();
+    }
+    if (slow) {
+      sheet.classList.remove("developing");
+      void sheet.offsetWidth;
+      sheet.classList.add("developing");
+      await new Promise((r) => setTimeout(r, 1500));
+      if (mine !== making) return;
+    }
+    // A copy slams onto the print where the canvas is about to get it.
+    const c = postmarkCentre(mark);
+    const tilt = (POSTMARK.tilt * 180) / Math.PI;
+    mark.className = "walk-postmark";
+    mark.setAttribute("aria-hidden", "true");
+    mark.style.left = `${((POSTMARK.x - c.x) / CARD.width) * 100}%`;
+    mark.style.top = `${((POSTMARK.y - c.y) / CARD.height) * 100}%`;
+    mark.style.width = `${(mark.width / CARD.width) * 100}%`;
+    mark.style.transformOrigin = `${(c.x / mark.width) * 100}% 50%`;
+    mark.style.transform = `rotate(${tilt}deg)`;
+    sheet.append(mark);
+    landing = mark;
+    await mark
+      .animate(stampLandFrames(tilt), { duration: 300, fill: "backwards" })
+      .finished.catch(() => undefined);
+    if (landing !== mark) return;
+    stampPostcard(cardCanvas, mark);
+    mark.remove();
+    landing = null;
+    done();
+  }
+
+  function listFronts(): void {
+    const n = reached(info.prints, furthest);
+    fronts.replaceChildren(
+      ...info.prints.slice(0, n).map((p, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "walk-front";
+        b.setAttribute("aria-pressed", String(i === front));
+        b.setAttribute("aria-label", p.alt || p.caption);
+        const img = document.createElement("img");
+        img.src = p.thumb;
+        img.alt = "";
+        img.width = 96;
+        img.height = 64;
+        b.append(img);
+        b.addEventListener("click", () => {
+          front = i;
+          fronts
+            .querySelectorAll("button")
+            .forEach((x, k) => x.setAttribute("aria-pressed", String(k === i)));
+          void develop(false);
+        });
+        return b;
+      }),
+    );
+  }
+
+  makeCard.addEventListener("click", () => {
+    stop();
+    void takeDown(true);
+    const n = reached(info.prints, furthest);
+    const best = info.prints.findIndex((p) => p.file === walk.front);
+    front = best >= 0 && best < n ? best : Math.max(0, n - 1);
+    need(root, "dialog-title").textContent = walk.name;
+    listFronts();
+    dialog.showModal();
+    void develop(true);
+  });
+  need(root, "close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  const file = async (): Promise<File> => {
+    const blob = await new Promise<Blob | null>((r) =>
+      cardCanvas.toBlob(r, "image/jpeg", 0.94),
+    );
+    if (!blob) throw new Error("no card");
+    return new File([blob], `${walk.id}-postcard.jpg`, { type: "image/jpeg" });
+  };
+  need(root, "download").addEventListener("click", async () => {
+    try {
+      const f = await file();
+      const url = URL.createObjectURL(f);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = f.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = "Postcard downloaded.";
+    } catch {
+      status.textContent = "The postcard couldn't be downloaded.";
+    }
+  });
+  try {
+    share.hidden = !navigator.canShare?.({
+      files: [new File(["x"], "x.jpg", { type: "image/jpeg" })],
+    });
+  } catch {
+    share.hidden = true;
+  }
+  share.addEventListener("click", async () => {
+    try {
+      await navigator.share({ title: walk.name, files: [await file()] });
+      status.textContent = "Postcard shared.";
+    } catch (e) {
+      if (!(e instanceof DOMException && e.name === "AbortError"))
+        status.textContent = "Sharing didn't work. Download it instead.";
     }
   });
 
-  function frame(now: number): void {
-    // Not under a scene that's still playing (src/lib/covered.ts).
-    // 25 frames a second for the walk and the clouds, every frame while a
-    // moment is landing.
-    if (
-      onscreen &&
-      !document.hidden &&
-      !covered() &&
-      (now - lastFrame >= 40 || drops.busy(now))
-    ) {
-      if (walkingSince != null) {
-        const progress = Math.min(1, (now - walkingSince) / 6200);
-        hikerProgress = progress * progress * (3 - 2 * progress);
-        if (progress >= 1) {
-          walkingSince = null;
-          walkButton.disabled = false;
-          walkLabel.textContent = "Walk again";
-        }
-      }
-      render(now);
-      lastFrame = now;
-    }
-    raf = requestAnimationFrame(frame);
-  }
+  /* ------------------------------------------------------------- set up */
 
-  const resizeObserver = new ResizeObserver(fit);
-  resizeObserver.observe(canvas.parentElement ?? canvas);
-  const intersectionObserver = new IntersectionObserver(
-    (entries) => {
-      onscreen = entries.some((entry) => entry.isIntersecting);
-    },
-    { threshold: 0.03 },
+  measure();
+  const asked = new URLSearchParams(location.search).get("hike") ?? "";
+  pick(
+    WALKS.some((w) => w.id === asked) ? asked : (root.dataset.first ?? ""),
+    false,
   );
-  intersectionObserver.observe(canvas);
 
-  syncUI();
-  fit();
-  if (!reduceMotion) raf = requestAnimationFrame(frame);
-  else render(0);
-  // The trail's labels are Libre Franklin; once it's in, draw them again.
-  void canvasFontReady().then(() => render());
-
-  window.addEventListener(
-    "pagehide",
-    () => {
-      cancelAnimationFrame(raf);
-      resizeObserver.disconnect();
-      intersectionObserver.disconnect();
-    },
-    { once: true },
-  );
+  let theme = isDark();
+  new MutationObserver(() => {
+    if (isDark() === theme) return;
+    theme = isDark();
+    void draw();
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  let wide = stage.clientWidth;
+  let tall = stage.clientHeight;
+  new ResizeObserver(() => {
+    if (stage.clientWidth === wide && stage.clientHeight === tall) return;
+    wide = stage.clientWidth;
+    tall = stage.clientHeight;
+    measure();
+    if (!ground) return;
+    paintBack();
+    resizeLayers();
+    pose = -1;
+    setPose(pos >= 1 ? "cheer" : "stand");
+    place();
+    if (up !== null) layPrint(info.prints[up]);
+  }).observe(stage);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+  }).observe(stage);
 }

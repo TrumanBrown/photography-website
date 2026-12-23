@@ -2,7 +2,7 @@
  * How high's two drawings, in whole pixels on the daily puzzles' frame:
  *
  * - The guessing mountain (`paintMountain`): a made-up massif you plant the
- *   flag on, built after the hiking trail studio's postcard (hiking-renderer.ts,
+ *   flag on, built after the old hiking trail studio's postcard (gone since,
  *   which Truman approved after five rounds: "forest and alpine lake are MUCH
  *   better"). Two hazy ranges behind it for depth; a salt pan under sea level,
  *   an alluvial fan and dry foothills, a conifer forest up to the treeline, a

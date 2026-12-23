@@ -46,7 +46,7 @@ const VERBS: Record<string, string> = {
   fishing: 'Open the maps',
   birding: 'Make a bird',
   herping: 'Take the wheel',
-  hiking: 'Build a trail',
+  hiking: 'Walk a trail',
   'earth-day': 'Guess the date',
 };
 

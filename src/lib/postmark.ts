@@ -1,10 +1,10 @@
 /**
  * The round postmark: a name round the top, the day in the middle and wavy
  * cancellation bars off to the left, drawn on its own canvas. The hiking
- * postcard slams it onto its corner (hiking-renderer.ts places it there), and
+ * postcard slams it onto its corner (hiking-postcard.ts places it there), and
  * "Write to me" stamps it on the envelope a sent message folds into. It's
- * here rather than in the hiking renderer so the drawer, which is on every
- * page, doesn't load the renderer.
+ * here rather than with the hiking code so the drawer, which is on every
+ * page, doesn't load that too.
  */
 
 import { canvasFont } from "./canvas-font";

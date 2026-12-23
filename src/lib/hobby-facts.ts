@@ -5,6 +5,7 @@ import { SPECIES as TIDEPOOL_SPECIES } from "@/lib/hobbies/tidepool-species";
 import { BEACHES as TIDEPOOL_BEACHES } from "@/lib/hobbies/tidepool-beaches";
 import fishingWaters from "@/lib/hobbies/fishing-waters.json";
 import howHigh from "@/lib/hobbies/how-high.json";
+import hikes from "@/lib/hobbies/hiking-walks.json";
 
 type Hobby = CollectionEntry<"hobbies">;
 
@@ -29,7 +30,7 @@ export function hobbyFacts(entry: Hobby): string | undefined {
     case "roadcruise":
       return `${HERP_SPECIES.length} species to spot`;
     case "pixel-hike":
-      return "Ends in a postcard";
+      return `${hikes.walks.length} of my hikes to walk`;
     case "earth-day":
       return "New day every day · 10 more a day";
     case "out-of-place":

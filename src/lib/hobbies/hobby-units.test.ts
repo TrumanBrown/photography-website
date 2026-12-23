@@ -91,9 +91,8 @@ const HOBBIES: Record<string, string[]> = {
     "src/components/hobbies/PixelHike.astro",
     "src/components/hobbies/TrailsWalked.astro",
     "src/lib/hobbies/hiking.ts",
-    "src/lib/hobbies/hiking-model.ts",
-    "src/lib/hobbies/hiking-renderer.ts",
-    "src/lib/hobbies/hiking-drop.ts",
+    "src/lib/hobbies/hiking-walk.ts",
+    "src/lib/hobbies/hiking-postcard.ts",
     "src/lib/hobbies/hiking-trails.ts",
   ],
 };
