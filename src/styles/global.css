@@ -38,6 +38,13 @@
   display: none !important;
 }
 
+/* On a phone, the pictures under the first one wait for it (first-picture.ts). */
+@media (max-width: 639px) and (scripting: enabled) {
+  html:not([class*="landing"]) [data-after-first]:not(.go) img {
+    display: none;
+  }
+}
+
 @layer base {
   :root {
     /* Follows the site's own theme (html.dark), not the system's, so

@@ -73,6 +73,7 @@ import {
   pickMore,
   readMore,
   readStore,
+  rememberToday,
   sharesNatively,
   shareText,
   shortDate,
@@ -346,6 +347,15 @@ export function initOutOfPlace(root: HTMLElement): void {
   function persist(): void {
     if (mode === "daily") {
       writeStore(STORE_KEY, { day, at: shownHand, hands: logs });
+      const over = logs.filter((l) => l.done).length;
+      if (over)
+        rememberToday(
+          "out-of-place",
+          day,
+          over === logs.length
+            ? setTotal(logs)
+            : `${over} of ${logs.length} hands played`,
+        );
       return;
     }
     if (logs.every((l) => l.done)) {

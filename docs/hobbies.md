@@ -50,7 +50,7 @@ The `sections.hobbies` flag only controls the header nav link (discoverability).
    ```
 
    - `slug` comes from the filename (`hiking.json` → `/hobbies/hiking`).
-   - The card's picture is a stipple plate drawn from one of your photos: add a subject named after the slug to the [stipple-plates skill](../.github/skills/stipple-plates/SKILL.md) and render it into `src/assets/plates/`. `plateNote` is the caption under it. `npm test` fails while a hobby is missing any of its plates.
+   - The card's picture is a stipple plate drawn from one of your photos: add a subject named after the slug to the [stipple-plates skill](../.github/skills/stipple-plates/SKILL.md) and render it into `src/assets/plates/`. `plateNote` is the caption under it (a puzzle's card shows today's score there instead). `npm test` fails while a hobby is missing any of its plates.
    - `order` sorts the landing grid (ascending); entries without `order` fall to the end, alphabetical.
    - `interactive` is one of the enum values in the schema, or omit it for a static page.
 
@@ -483,6 +483,14 @@ The front door's Things to try row shows only Narrow nature and the hobbies (`fr
 since eleven plates in one row would each be about 60 px, too small to read. Each plate keeps the
 view transition name of its card on /hobbies/ (`plate-<n>`, by its place in `sortHobbies`), so
 it still lands on its own card.
+
+**The cards say how today went.** Under a puzzle's name, where a hobby's card names its drawing, the
+line reads "Not played yet", "Today: 3,300", or "2 of 5 hands played". Each puzzle notes its result
+as it ends (`rememberToday` in puzzle-daily.ts, one `puzzles-today-v1` key in localStorage), and the
+cards read that (`fillToday`), since turning a puzzle's own saved progress into points would take
+its rules and data. The four drawings after Narrow nature's globe each show what the game asks: a
+black swan in Shanghai (a real stowaway), Mount Rainier cut through at the summit with a line every
+3,000 ft, the Mississippi and every river in it, and one day's clouds over the Pacific.
 
 The puzzles after Narrow nature share three files, so they look and behave like its siblings:
 

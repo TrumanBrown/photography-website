@@ -91,7 +91,13 @@ import {
   type Tier,
 } from "./day-list-reveal";
 import { TIER_RGB, entryFraction } from "./pixel-game";
-import { MORE_PER_DAY, backKey, dailyRound, dayOf } from "./puzzle-daily";
+import {
+  MORE_PER_DAY,
+  backKey,
+  dailyRound,
+  dayOf,
+  rememberToday,
+} from "./puzzle-daily";
 import {
   buySound,
   doneSound,
@@ -3360,6 +3366,7 @@ export function initDayList(root: HTMLElement): void {
     const r = scoreGuess(round, { ...pin, month, lines });
     result = r;
     if (mode === "extra") extra.scores[String(round.placeId)] = r.score;
+    else rememberToday("narrow-nature", day, r.score);
     persist();
     // A round just played (not one restored) counts in /admin's Analytics tab.
     if (animate) {

@@ -123,7 +123,7 @@ On a phone, the result of a tap must land on screen. Tap the last item in every 
 - 2026-11-29, How high after its data audit: keep the names with "Pass" in them (Stelvio Pass, Monarch Pass, the Colorado passes): "a pass says mountain, not how high".
 - 2026-11-30, on a finished Narrow nature round: "user has no way to exit the puzzle games once completed without going back in browser. not good, fix it for all". Every daily puzzle's result now ends with "← Things to try" (lesson 42).
 - 2026-12-17, How high's gauge, where each card added a bar in its colour and a bracket marked where they overlapped: "don't shjwo these side bars for each animal during how high, it makes it too easy". Asked how far to take it, he kept the bars on the answer screen, where they grow in with the real land, and kept the two dotted lines a picked card draws across the mountain. While guessing, the cards' own "Half its sightings" ranges are the only clue.
-- 2026-12-22, from the December site review he picked the session filter, UX-1 to 8 and 10 to 17, and "all the speed ones, and we will do more later". Among them: the night drive is dark in both themes, How high's answer shows each animal's photo beside its whole name, and the map games frame an answer across the Pacific the short way.
+- 2026-12-22, from the December site review he picked the session filter, UX-1 to 8 and 10 to 17, and "all the speed ones, and we will do more later". Among them: the night drive is dark in both themes, How high's answer shows each animal's photo beside its whole name, and the map games frame an answer across the Pacific the short way. The puzzle cards show today's score where they used to name the drawing.
 
 ## Hard-won lessons
 

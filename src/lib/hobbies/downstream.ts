@@ -58,6 +58,7 @@ import {
   pickMore,
   readMore,
   readStore,
+  rememberToday,
   shareText,
   sharesNatively,
   shortDate,
@@ -1160,6 +1161,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     const res = result();
     if (mode === "more" && more.current)
       more.scores[String(more.current.i)] = res.score;
+    if (mode === "daily") rememberToday("downstream", day, res.score);
     save();
     root.classList.add("ds-done");
     setHow(false);

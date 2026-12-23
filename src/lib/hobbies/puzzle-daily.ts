@@ -75,6 +75,63 @@ export function readDay<T>(
   return check(s);
 }
 
+/** Today's result for each puzzle, for its card on /hobbies/. */
+const TODAY_KEY = "puzzles-today-v1";
+
+/**
+ * Note how today's round of a puzzle went: its points once it's over, or
+ * where it's got to ("2 of 5 hands played"). Kept apart from each puzzle's
+ * own progress, which would take its rules and data to turn into points.
+ */
+export function rememberToday(
+  slug: string,
+  day: number,
+  result: number | string,
+): void {
+  writeStore(TODAY_KEY, {
+    day,
+    results: { ...readToday(readStore(TODAY_KEY), day), [slug]: result },
+  });
+}
+
+/** Today's results by puzzle, empty once the day turns. */
+export function readToday(
+  raw: unknown,
+  day: number,
+): Record<string, number | string> {
+  const s = raw as { day?: unknown; results?: unknown } | null;
+  if (s?.day !== day || !s.results || typeof s.results !== "object") return {};
+  return Object.fromEntries(
+    Object.entries(s.results).filter(
+      ([, v]) => typeof v === "string" || Number.isFinite(v),
+    ),
+  );
+}
+
+/** The line on a puzzle's card, from today's results. */
+export function todayLine(result: number | string | undefined): string {
+  if (result === undefined) return "Not played yet";
+  return typeof result === "number"
+    ? `Today: ${result.toLocaleString("en-US")}`
+    : result;
+}
+
+/** Fill in the cards on this page, again if it's come back to. */
+export function fillToday(root: ParentNode = document): void {
+  const paint = () => {
+    const today = readToday(readStore(TODAY_KEY), dayNumber());
+    for (const el of root.querySelectorAll<HTMLElement>("[data-today]")) {
+      const result = today[el.dataset.today ?? ""];
+      el.textContent = todayLine(result);
+      el.classList.toggle("is-played", typeof result === "number");
+    }
+  };
+  paint();
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) paint();
+  });
+}
+
 /** The cap on More rounds a browser gets a day, the same on every puzzle. */
 export const MORE_PER_DAY = 10;
 

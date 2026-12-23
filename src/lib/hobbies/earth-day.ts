@@ -50,6 +50,7 @@ import {
   pickMore,
   readDay,
   readStore,
+  rememberToday,
   sharesNatively,
   startMore,
   writeStore,
@@ -305,6 +306,7 @@ export function initEarthDay(root: HTMLElement): void {
     const now = { used: S.used, guess: S.guess, done: S.done };
     if (play === "daily") {
       writeStore(STORE, { day: today, ...now });
+      if (S.done && S.result) rememberToday("earth-day", today, S.result.score);
       return;
     }
     more.current = { i: moreAt, ...now };

@@ -73,6 +73,7 @@ import {
   pickMore,
   readMore,
   readStore,
+  rememberToday,
   sharesNatively,
   startMore,
   writeStore,
@@ -1689,6 +1690,7 @@ export function initHowHigh(root: HTMLElement): void {
     const plan = planForTier(tier);
     const score = scoreFor(shown, off);
     if (mode === "more" && moreAt >= 0) more.scores[String(moreAt)] = score;
+    if (mode === "daily") rememberToday("how-high", day, score);
     const lastOfDay = mode === "more" && !canDeal();
     const a: Answer = {
       from: guessM(),

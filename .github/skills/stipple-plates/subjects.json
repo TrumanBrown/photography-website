@@ -369,41 +369,64 @@
     "lat0": 22.0
   },
   "earth-day": {
-    "note": "The globe · new day every day",
+    "note": "Typhoon Hagibis · the Pacific, October 9, 2019",
     "kind": "globe",
-    "lon0": 20.0,
-    "lat0": 12.0
+    "src": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=1280&HEIGHT=640&FORMAT=image/jpeg&TIME=2019-10-09",
+    "lon0": 138.0,
+    "lat0": 16.0,
+    "sun": [-6.05, -162.0],
+    "soften": 1.0,
+    "coast": 0.5,
+    "credit": "NASA EOSDIS GIBS / Worldview, VIIRS on NOAA-20, corrected reflectance in true colour, October 9, 2019, fetched the way scripts/build-earth-day.mjs fetches a round's whole Earth. NASA imagery has no copyright (public domain). Coastlines from src/lib/geo-land.json. The day isn't one of the rounds, so the card gives nothing away."
   },
   "out-of-place": {
-    "note": "Baird's tapir · Costa Rica, August 2026",
-    "src": "costa-rica-tapir-valley-august-2026/DSC06866.JPEG",
-    "crop": [0.18, 0.18, 0.92, 0.95],
-    "fill": [0.88, 0.62],
+    "note": "Black swan · Shanghai, May 2026",
+    "src": "shanghai-city-and-birds-spring-2026/DSC00714.JPEG",
+    "crop": [0.02, 0.35, 0.345, 0.88],
+    "flip": true,
+    "fill": [0.8, 0.66],
     "cy": 0.45,
-    "stones": true
+    "stones": true,
+    "clahe": 1.0,
+    "despecular": 75,
+    "features": 1.5,
+    "passes": 4,
+    "floor_light": 0.3,
+    "tone": [
+      [0, 12, 110, 90, 0.62],
+      [165, 179, 110, 90, 0.62]
+    ]
   },
   "how-high": {
-    "note": "American pika · Ball Mountain, May 2026",
-    "src": "may-ball-mountain-weekend/DSC01672.JPEG",
-    "crop": [0.24, 0.2, 0.8, 0.86],
-    "fill": [0.8, 0.62],
-    "cy": 0.45,
-    "stones": true
+    "note": "Mount Rainier · cut through the summit",
+    "kind": "section",
+    "lat": 46.8529,
+    "lon": -121.7604,
+    "half": 7,
+    "bearing": 0,
+    "vex": 1.9,
+    "tones": [0.22, 0.56],
+    "fill": [0.86, 0.8],
+    "data": "Heights from the AWS Terrain Tiles (terrarium, zoom 12), which here are USGS 3DEP and SRTM, both public domain (https://github.com/tilezen/joerd/blob/master/docs/attribution.md). A north to south line through the summit, 7 km either side, south on the left, in bands every 3,000 ft (914.4 m) from sea level, at 1.9 times vertical exaggeration.",
+    "bands": 914.4
   },
   "downstream": {
-    "note": "Wood duck · near Seattle, March 2026",
-    "src": "late-winter-washington-hikes-and-birds-2026/DSC05447.JPEG",
-    "crop": [0.33, 0.24, 0.92, 0.615],
-    "exclude": [
-      [
-        [0.55, 0.9],
-        [1.0, 0.9],
-        [1.0, 1.0],
-        [0.55, 1.0]
-      ]
-    ],
-    "fill": [0.84, 0.6],
-    "cy": 0.47
+    "note": "The Mississippi · every river in it",
+    "kind": "rivers",
+    "note_data": "Rivers: Natural Earth 1:10m rivers and lake centerlines with the North America supplement (public domain). Basin: USGS Watershed Boundary Dataset 2-digit regions 05, 06, 07, 08, 10 and 11 (public domain). Coast: Natural Earth 1:10m land. Albers equal-area conic, as USGS maps the lower 48.",
+    "huc2": ["05", "06", "07", "08", "10", "11"],
+    "mouth": [-89.42, 28.93],
+    "source": [-111.48, 44.55],
+    "sea_name": "Gulf of Mexico",
+    "rank": 9,
+    "lakes": true,
+    "fill": [0.92, 0.88],
+    "cy": 0.47,
+    "sea_reach": 0.03,
+    "width": [1.6, 15.0],
+    "width_pow": 0.6,
+    "line_tone": [0.62, 0.96],
+    "tribs": 12
   },
   "herping-drive": {
     "note": "Night drive roadside: sword fern, skunk cabbage, Douglas fir, western red cedar and moss-hung limbs · public-domain and CC0 photos from Wikimedia Commons",
@@ -427,14 +450,18 @@
         "keep": 0.05,
         "metres": 1.4,
         "detail": 0.3,
-        "light": { "weight": 0.3 },
+        "light": {
+          "weight": 0.3
+        },
         "credit": "Steve Redman, Mount Rainier National Park (NPS), public domain, https://commons.wikimedia.org/wiki/File:Sword_Fern_(127ccac0ccee4d66a513e34608fb61e3).JPG"
       },
       "cabbage": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/8/81/WesternSkunkCabbage.JPG",
         "crop": [0.12, 0.08, 0.95, 0.95],
         "metres": 0.7,
-        "light": { "weight": 0.32 },
+        "light": {
+          "weight": 0.32
+        },
         "credit": "Martin Bravenboer, public domain, https://commons.wikimedia.org/wiki/File:WesternSkunkCabbage.JPG"
       },
       "fir": {
@@ -485,7 +512,9 @@
         "metres": 8.5,
         "lods": [48, 96, 192, 384, 768],
         "fade_top": 0.2,
-        "light": { "weight": 0.34 },
+        "light": {
+          "weight": 0.34
+        },
         "credit": "Yog Sot, CC0, https://commons.wikimedia.org/wiki/File:MP_3_36515_05_Pseudotsuga_menziesii.jpg"
       },
       "cedar": {
@@ -513,7 +542,9 @@
         "metres": 7.5,
         "lods": [48, 96, 192, 384, 768],
         "fade_top": 0.22,
-        "light": { "weight": 0.34 },
+        "light": {
+          "weight": 0.34
+        },
         "credit": "North Cascades National Park Service Complex Museum Collection (NPS), public domain, https://commons.wikimedia.org/wiki/File:Western_red_cedar_tree_(16549eaf-7331-4e6d-a908-df02f7cc7611).tif"
       },
       "bough": {
@@ -521,9 +552,14 @@
         "crop": [0.0, 0.0, 0.42, 0.62],
         "mask": "darkest",
         "darkest": 42,
-        "ragged": { "bottom": 0.45, "right": 0.3 },
+        "ragged": {
+          "bottom": 0.45,
+          "right": 0.3
+        },
         "metres": 5.0,
-        "light": { "weight": 0.3 },
+        "light": {
+          "weight": 0.3
+        },
         "credit": "Entychologist, CC0, https://commons.wikimedia.org/wiki/File:Quinault_Rainforest.jpg"
       }
     }

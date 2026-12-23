@@ -85,12 +85,11 @@ const firstCover = first?.data.images.find(
         </div>
       ) : (
         <div class="grid" id="sessions">
-          <div class="cards">
+          <div class="cards" data-after-first={lead.length > 0 || undefined}>
             {sessions.map((entry, index) => (
               <SessionCard
                 entry={entry}
                 cover={resolveImage(sessionSlug(entry), coverFileOf(entry))}
-                priority={index < 3}
                 vt={index < 5 ? `print-${index + 1}` : undefined}
               />
             ))}
@@ -159,6 +158,10 @@ const firstCover = first?.data.images.find(
 </style>
 
 <script>
+  import { loadFirst } from "@/lib/first-picture";
+
+  loadFirst(document.querySelectorAll<HTMLImageElement>("#lead-a"));
+
   /* Pointing at a card moves the globe to where that session was shot. */
   const cards = document.querySelectorAll<HTMLElement>("[data-session-card]");
   function highlight(location: string | null, note?: string) {

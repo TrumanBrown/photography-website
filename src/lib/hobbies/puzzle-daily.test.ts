@@ -8,8 +8,10 @@ import {
   pickMore,
   readDay,
   readMore,
+  readToday,
   shareText,
   startMore,
+  todayLine,
 } from "./puzzle-daily";
 
 describe("dayNumber", () => {
@@ -110,5 +112,29 @@ describe("shareText", () => {
     ).toBe(
       "Out of place 3, November 30\n\u{1F7E9}\u{1F7E8}\n2,550\ntrumanbrown.com/hobbies/out-of-place",
     );
+  });
+});
+
+describe("the cards on Things to try", () => {
+  it("show today's score, and start over the next day", () => {
+    const raw = {
+      day: 100,
+      results: { "how-high": 3300, "out-of-place": "2 of 5 hands played" },
+    };
+    const today = readToday(raw, 100);
+    expect(todayLine(today["how-high"])).toBe("Today: 3,300");
+    expect(todayLine(today["out-of-place"])).toBe("2 of 5 hands played");
+    expect(todayLine(today.downstream)).toBe("Not played yet");
+    expect(readToday(raw, 101)).toEqual({});
+  });
+
+  it("count a round that scored nothing as played", () => {
+    const today = readToday({ day: 1, results: { "earth-day": 0 } }, 1);
+    expect(todayLine(today["earth-day"])).toBe("Today: 0");
+  });
+
+  it("read as unplayed when what's saved is broken", () => {
+    for (const raw of [null, "x", { day: 1 }, { day: 1, results: "x" }])
+      expect(readToday(raw, 1)).toEqual({});
   });
 });
