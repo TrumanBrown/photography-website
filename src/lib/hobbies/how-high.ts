@@ -17,12 +17,14 @@
  *    its tape crawling into the last feet; a close guess holds while the
  *    mountain darkens round both, then the hit flashes in the tier's colour
  *    and the verdict drops in (./day-list-reveal via planForTier).
- * 2. The made-up mountain goes away completely, the real land through the
- *    spot sweeps in on the same gauge, and the camera zooms to it: the
- *    gauge's ticks, the bars and the land scale together in one stepped ease,
- *    so the spot's height still reads off the gauge. Then the place's name,
- *    a caption saying what the drawing is, the named high point with its
- *    height, and your flag's height as a dotted line across.
+ * 2. The made-up mountain goes away completely, leaving the sky, and the
+ *    camera tilts down onto the real view from the spot: what you'd see
+ *    standing there, worked out from height and land-cover data
+ *    (scripts/build-how-high-views.mjs), with the summits in it named. The
+ *    gauge stays as it is beside it, since heights can't be read off a view.
+ *    A spot with nothing standing over it (a flat city) keeps the drawing
+ *    from before: a slice of the land sweeps in on the same gauge and the
+ *    camera zooms to it, gauge, bars and land together.
  *
  * Today's spot is the same for everyone (./how-high.json). More spots deals
  * up to ten more a day per browser from ./how-high-more.json, a pool the
@@ -65,6 +67,8 @@ import {
   type RGB,
 } from "./pixel-game";
 import { createPinMotion } from "./pin-drop";
+import { paintSky as paintViewSky, skyOf } from "./hiking-scene";
+import { paintKinds } from "./real-view";
 import {
   MORE_PER_DAY,
   backKey,
@@ -345,6 +349,62 @@ interface Answer {
   zoomT: number;
   pressUntil: number;
   labels: boolean;
+  /** The real view, when this spot has one and it's here in time. */
+  real: Scenery | null;
+}
+
+/** The real view from a spot, as build-how-high-views.mjs wrote it. */
+interface RealView {
+  id: string;
+  facing: string;
+  kinds: string[];
+  tall: number;
+  peaks: { name: string; ft: number; x: number; y: number; src: string }[];
+}
+interface ViewSet {
+  v: number;
+  width: number;
+  height: number;
+  horizon: number;
+  focus: number;
+  attribution: string[];
+  views: Record<string, RealView>;
+}
+interface Scenery {
+  set: ViewSet;
+  view: RealView;
+  /** Four bytes a pixel, the first of them the view's. */
+  bytes: Uint8ClampedArray;
+}
+
+const sceneries = new Map<string, Promise<Scenery | null>>();
+/** The view from a spot, read once. Null for a spot that has none. */
+function sceneryOf(id: string): Promise<Scenery | null> {
+  let got = sceneries.get(id);
+  if (!got) {
+    got = (async () => {
+      const set = (await import("./how-high-views.json"))
+        .default as unknown as ViewSet;
+      const view = set.views[id];
+      if (!view) return null;
+      const img = new Image();
+      img.src = `/how-high/v${set.v}/${view.id}.webp`;
+      await img.decode();
+      const c = document.createElement("canvas");
+      c.width = set.width;
+      c.height = set.height;
+      const cx = c.getContext("2d", { willReadFrequently: true })!;
+      cx.drawImage(img, 0, 0);
+      return {
+        set,
+        view,
+        bytes: cx.getImageData(0, 0, set.width, set.height).data,
+      };
+    })();
+    got.catch(() => sceneries.delete(id));
+    sceneries.set(id, got);
+  }
+  return got.catch(() => null);
 }
 
 export function initHowHigh(root: HTMLElement): void {
@@ -423,6 +483,8 @@ export function initHowHigh(root: HTMLElement): void {
   let plants: { t0: number; x: number; y: number; side: number }[] = [];
   let flutterAt = -1e9;
   let ans: Answer | null = null;
+  /** This round's real view, once it's loaded. */
+  let scenery: Scenery | null = null;
   let G: Geo | null = null;
   let raf = 0;
   let gen = 0;
@@ -525,6 +587,118 @@ export function initHowHigh(root: HTMLElement): void {
     const x = flankX(ridge, { a: G!.a, b: G!.b }, h);
     return { x, y: Math.round(gaugeY(baseGauge(), h)) };
   }
+  /* ------------------------------------------------- the real view */
+
+  /** The view as it sits on this screen, laid once per size and theme. */
+  interface ViewLayer {
+    key: string;
+    sky: Uint8ClampedArray;
+    land: Uint8ClampedArray;
+    /** The horizon's row, how much the view is shrunk to fit a short stage, and how far down the land starts from. */
+    y0: number;
+    z: number;
+    travel: number;
+  }
+  let viewLayer: ViewLayer | null = null;
+  /** The view coloured for a theme, whatever the screen's size. */
+  let viewArt: { key: string; d: Uint8ClampedArray } | null = null;
+  const viewCentre = () => Math.round((G!.a + G!.b) / 2);
+
+  /** Lays the view a slice at a time: each yield is a place to let a frame through. */
+  function* layView(real: Scenery): Generator<void, ViewLayer> {
+    const g = G!;
+    const dark = isDark();
+    const key = `${g.sceneKey}:${real.view.id}`;
+    if (viewLayer?.key === key) return viewLayer;
+    const { width: vw, height: vh, horizon, focus } = real.set;
+    const colours = skyOf({}, dark);
+    const artKey = `${real.view.id}:${dark}`;
+    if (viewArt?.key !== artKey) {
+      const d = new Uint8ClampedArray(vw * vh * 4);
+      const rows = 60;
+      for (let y = 0; y < vh; y += rows) {
+        const n = Math.min(rows, vh - y);
+        const from = y * vw * 4;
+        const to = from + n * vw * 4;
+        paintKinds(
+          real.bytes.subarray(from, to),
+          4,
+          { W: vw, H: n, d: d.subarray(from, to) },
+          real.view.kinds,
+          colours[colours.length - 1],
+          dark,
+        );
+        yield;
+      }
+      viewArt = { key: artKey, d };
+    }
+    const art = viewArt.d;
+    const cx = viewCentre();
+    // Room over the highest thing that shows for the place's name and the
+    // summit's: the horizon sits lower on a short stage.
+    let rise = 0;
+    const half = Math.round((g.b - g.a) / 2);
+    for (let x = focus - half; x <= focus + half; x += 3)
+      for (let y = 0; y < horizon - rise; y++)
+        if (real.bytes[(y * vw + clamp(x, 0, vw - 1)) * 4] >> 5) {
+          rise = horizon - y;
+          break;
+        }
+    const room = Math.round((phone ? 62 : 104) / g.u);
+    const z = clamp((g.bot - 16 - g.top - room) / Math.max(1, rise), 0.5, 1);
+    rise = Math.round(rise * z);
+    const y0 = Math.round(
+      clamp(
+        Math.max(g.top + (g.bot - g.top) * 0.56, g.top + room + rise),
+        g.top,
+        g.bot - 12,
+      ),
+    );
+    yield;
+    const sky = { W: g.W, H: g.H, d: new Uint8ClampedArray(g.W * g.H * 4) };
+    paintViewSky(sky, colours, y0 + 6, dark);
+    yield;
+    const land = new Uint8ClampedArray(g.W * g.H * 4);
+    // Past the picture's edges, which only the panels cover, it folds back.
+    const fold = (v: number, n: number) =>
+      v >= n ? 2 * n - 2 - v : Math.abs(v);
+    for (let y = 0; y < g.H; y++) {
+      if (y % 50 === 49) yield;
+      const sy = Math.round((y - y0) / z) + horizon;
+      if (sy < 0) continue;
+      const row = clamp(fold(sy, vh), 0, vh - 1) * vw;
+      for (let x = 0; x < g.W; x++) {
+        const at = fold(Math.round((x - cx) / z) + focus, vw);
+        const i = (row + clamp(at, 0, vw - 1)) * 4;
+        if (!art[i + 3]) continue;
+        const o = (y * g.W + x) * 4;
+        land[o] = art[i];
+        land[o + 1] = art[i + 1];
+        land[o + 2] = art[i + 2];
+        land[o + 3] = 255;
+      }
+    }
+    viewLayer = { key, sky: sky.d, land, y0, z, travel: g.H - (y0 - rise) + 2 };
+    return viewLayer;
+  }
+  function realLayer(real: Scenery): ViewLayer {
+    const work = layView(real);
+    for (;;) {
+      const step = work.next();
+      if (step.done) return step.value;
+    }
+  }
+  /** The same, a few milliseconds at a time, so nothing on screen waits for it. */
+  async function readyLayer(real: Scenery): Promise<void> {
+    const work = layView(real);
+    let since = performance.now();
+    while (!work.next().done) {
+      if (performance.now() - since < 5) continue;
+      await new Promise((r) => setTimeout(r));
+      since = performance.now();
+    }
+  }
+
   /** Where the spot stands on the real land: its middle column. */
   function spotX(): number {
     return Math.round((G!.a + G!.b) / 2);
@@ -747,7 +921,9 @@ export function initHowHigh(root: HTMLElement): void {
     if (!a || a.goneT <= 0) f.d.set(base);
     else {
       // The made-up mountain leaves in stepped dither, then only sky.
-      paintSky(f, gauge(), isDark());
+      const layer = a.real && realLayer(a.real);
+      if (layer) f.d.set(layer.sky);
+      else paintSky(f, gauge(), isDark());
       if (a.goneT < 1) {
         for (let y = 0; y < g.H; y++)
           for (let x = 0; x < g.W; x++) {
@@ -758,7 +934,15 @@ export function initHowHigh(root: HTMLElement): void {
             f.d[i + 2] = base[i + 2];
           }
       }
-      if (a.landT > 0) {
+      if (layer) {
+        // The camera tilts down: the land comes up from under the frame.
+        const down = Math.round((1 - a.landT) * layer.travel) * g.W * 4;
+        const src = new Uint32Array(layer.land.buffer);
+        const dst = new Uint32Array(f.d.buffer, f.d.byteOffset, g.W * g.H);
+        if (a.landT > 0)
+          for (let o = down / 4, i = 0; o < dst.length; o++, i++)
+            if (src[i]) dst[o] = src[i];
+      } else if (a.landT > 0) {
         const reach = g.a + Math.round((g.b - g.a) * a.landT);
         paintLand(f, gauge(), round.land.h, g.a, g.b, {
           sea: round.sea,
@@ -849,21 +1033,23 @@ export function initHowHigh(root: HTMLElement): void {
     }
     if (!standing && guess != null) {
       // Your flag's height, as a dotted line across the real land.
-      guide(f, guessM(), c.amber, g.b, 3);
+      guide(f, guessM(), c.amber, a.real ? g.sx1 + 11 : g.b, a.real ? 2 : 3);
     }
     if (a.lineT > 0) {
       // The true height, inked across from the gauge to the spot.
       const y = Math.round(yOf(a.to));
       const reach = standing
         ? g.sx1 + Math.round((tp.x - g.sx1) * a.lineT)
-        : spotX();
+        : a.real
+          ? g.sx1 + 9
+          : spotX();
       for (let x = g.x0 + 1; x <= reach; x++) {
         if (x > g.sx1 + 1 && x % 2) continue;
         px(f, x, y + 1, f.P.ink);
         px(f, x, y, tc);
       }
     }
-    if (!standing && a.landT >= 1 && round.peak) {
+    if (!standing && !a.real && a.landT >= 1 && round.peak) {
       // The high point: a small marker on its summit.
       const k = peakX();
       const hy = Math.round(yOf(peakHeightOnLand()));
@@ -1016,7 +1202,12 @@ export function initHowHigh(root: HTMLElement): void {
     const h = el.offsetHeight;
     let x: number;
     let y: number;
-    if (ans && ans.goneT > 0) {
+    if (ans && ans.goneT > 0 && ans.real) {
+      // Beside the gauge, where its line ends.
+      x = (g.sx1 + 12) * u;
+      y = Math.round(yOf(guessM())) * u - h / 2 + 1;
+      el.dataset.side = "line";
+    } else if (ans && ans.goneT > 0) {
       // The end of the dotted line, at the land's right edge.
       x = g.b * u - w - 4;
       y = Math.round(yOf(guessM())) * u - h - 4;
@@ -1073,11 +1264,104 @@ export function initHowHigh(root: HTMLElement): void {
     b.y0 < a.y1 + pad;
 
   /**
+   * Over the real view: the place and which way you're looking in the top
+   * corner, the true height and yours beside the gauge, and each summit's
+   * name over it with a line down to its top.
+   */
+  function placeViewLabels(real: Scenery): void {
+    const g = G!;
+    const u = g.u;
+    const layer = realLayer(real);
+    const left = (g.sx1 + 4) * u;
+    const right = g.b * u - 4;
+    const topY = (g.top - 2) * u;
+    const botY = g.bot * u;
+    const used: Box[] = [];
+    const set = (el: HTMLElement, x: number, y: number) => {
+      el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+      el.hidden = false;
+      used.push({
+        x0: x,
+        y0: y,
+        x1: x + el.offsetWidth,
+        y1: y + el.offsetHeight,
+      });
+    };
+    labels!.querySelectorAll(".hh-leader").forEach((n) => n.remove());
+    // On a phone the card right under it has the name already.
+    const place = phone
+      ? tag("caption", "hh-caption dl-px15")
+      : tag("place", "dl-place dl-px25 hh-placetag");
+    place.innerHTML = phone
+      ? `The real view, looking ${real.view.facing}`
+      : `${esc(round.name)}<small class="dl-px15">The real view, looking ${real.view.facing}</small>`;
+    place.style.maxWidth = `${Math.floor(right - left - 8)}px`;
+    set(place, left + 6, topY);
+    const truth = tag("truth", "hh-truetag dl-px15");
+    truth.textContent = feetText(round.ft);
+    const mine = tags.flag;
+    const th = truth.offsetHeight;
+    let ty = Math.round(yOf(trueM())) * u - th / 2 + 1;
+    if (mine && guess != null) {
+      // The two heights, each on its own line, moved apart if they'd touch.
+      const mh = mine.offsetHeight;
+      let my = Math.round(yOf(guessM())) * u - mh / 2 + 1;
+      const need = (th + mh) / 2 + 6;
+      const gap = my + mh / 2 - (ty + th / 2);
+      if (Math.abs(gap) < need) {
+        const push = (need - Math.abs(gap)) / 2;
+        const way = gap < 0 ? -1 : 1;
+        my += push * way;
+        ty -= push * way;
+      }
+      set(mine, (g.sx1 + 12) * u, clamp(my, 2, botY - mh));
+    }
+    set(truth, (g.sx1 + 12) * u, clamp(ty, 2, botY - th));
+    // The place's name gives way to a height that sits up in its corner.
+    const corner = used.slice(1).find((b) => hits(b, used[0], 4));
+    if (corner) {
+      const w = place.offsetWidth;
+      const x = Math.min(corner.x1 + 10, right - w);
+      used[0] = { x0: x, y0: topY, x1: x + w, y1: topY + place.offsetHeight };
+      place.style.transform = `translate(${Math.round(x)}px,${Math.round(topY)}px)`;
+    }
+    const cx = viewCentre();
+    [0, 1].forEach((i) => {
+      const p = real.view.peaks[i];
+      const el = tag(`peak${i}`, "hh-peaktag dl-px15");
+      el.hidden = true;
+      if (!p) return;
+      const x = (cx + (p.x - real.set.focus) * layer.z) * u;
+      const y = (layer.y0 + (p.y - real.set.horizon) * layer.z) * u;
+      if (x < left + 8 || x > right - 8) return;
+      el.innerHTML = `${esc(p.name)} <b>${feetText(p.ft)}</b>`;
+      el.hidden = false;
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      const lx = clamp(x - w / 2, left + 4, right - w);
+      for (const up of [8, 14, 22, 34, 46, 60]) {
+        const b = { x0: lx, y0: y - up - h, x1: lx + w, y1: y - up };
+        if (b.y0 < topY - 4 || used.some((o) => hits(o, b, 4))) continue;
+        set(el, b.x0, b.y0);
+        const line = document.createElement("span");
+        line.className = "hh-leader hh-leader-peak";
+        line.style.transform = `translate(${Math.round(x)}px,${Math.round(b.y1 + 2)}px)`;
+        line.style.width = "2px";
+        line.style.height = `${Math.max(2, Math.round(y - b.y1 - 4))}px`;
+        labels!.append(line);
+        return;
+      }
+      el.hidden = true;
+    });
+  }
+
+  /**
    * After the zoom: the caption over the land, the place and its height by
    * the spot, the high point and its height, each placed clear of the
    * others, the flag's tag and the land itself.
    */
   function placeAnswerLabels(): void {
+    if (ans?.real) return placeViewLabels(ans.real);
     const g = G!;
     const u = g.u;
     const cap = tag("caption", "hh-caption dl-px15");
@@ -1661,6 +1945,7 @@ export function initHowHigh(root: HTMLElement): void {
   }
 
   function zoomTo(): View {
+    if (ans?.real) return { lo: GAUGE_LOW, hi: GAUGE_HIGH };
     const keep = [trueM(), peakHeightOnLand()];
     if (guess != null) keep.push(guessM());
     return landView(round.land.h, keep);
@@ -1711,6 +1996,7 @@ export function initHowHigh(root: HTMLElement): void {
       zoomT: 0,
       pressUntil: 0,
       labels: false,
+      real: animate ? null : scenery,
     };
     ans = a;
     persist();
@@ -1718,11 +2004,13 @@ export function initHowHigh(root: HTMLElement): void {
     hover = null;
     renderHand();
     const say = () => {
-      announce!.textContent = `${VERDICTS[tier]}. ${round.name}, ${round.region}, ${feetText(round.ft)}. You were ${feetText(off)} off. ${count(score)} points.`;
+      const sight = scenery?.view.peaks[0];
+      announce!.textContent = `${VERDICTS[tier]}. ${round.name}, ${round.region}, ${feetText(round.ft)}. ${sight ? `${sight.name} is in the view from here. ` : ""}You were ${feetText(off)} off. ${count(score)} points.`;
     };
     if (!animate || prefersReducedMotion()) {
       // A round restored on load plays nothing; reduced motion only the hit.
       if (animate) hitSound(tier as SoundTier);
+      a.real = scenery;
       settle(a);
       showBanner(a, false);
       buildPost();
@@ -1826,6 +2114,13 @@ export function initHowHigh(root: HTMLElement): void {
         fill: "forwards",
       })
       .finished.then(() => tapeEl.remove());
+    // It's been loading since the round was dealt. A line too slow for that
+    // gets the slice of land instead.
+    if (!scenery) await Promise.race([sceneryOf(round.id), sleep(700)]);
+    if (gone()) return;
+    if (scenery) await readyLayer(scenery);
+    if (gone()) return;
+    a.real = scenery;
     await tween(
       320,
       (k) => {
@@ -1846,34 +2141,52 @@ export function initHowHigh(root: HTMLElement): void {
       layout();
     }
     syncTag();
-    // The real land sweeps in on the whole gauge, west to east, and the six
-    // bars grow on the gauge one after another...
+    // The six bars grow on the gauge one after another, and the real view
+    // comes up, or the real land sweeps in on the whole gauge...
     const t0 = performance.now();
     lanes = cards.map((_, i) => t0 + i * 70);
-    await tween(
-      560,
-      (k) => {
-        a.landT = k;
-        kick();
-      },
-      (k) => Math.round(k * 14) / 14,
-    );
-    if (gone()) return;
-    await sleep(260);
-    // ...then the camera zooms to it: land, ticks and bars together.
-    const from = { ...view };
     target = zoomTo();
-    await tween(
-      1100,
-      (k) => {
-        a.zoomT = k;
-        view = viewAt(from, target!, k);
-        placeTicks();
-        syncTag();
-        kick();
-      },
-      (k) => k,
-    );
+    if (a.real) {
+      // A phone's stage has just changed size: lay it again before it moves.
+      await Promise.all([readyLayer(a.real), sleep(160)]);
+      if (gone()) return;
+      // Down from the sky onto the view, slowing as it arrives.
+      await tween(
+        1000,
+        (k) => {
+          a.landT = k;
+          kick();
+        },
+        easeOut,
+      );
+      if (gone()) return;
+      a.landT = a.zoomT = 1;
+      await sleep(180);
+    } else {
+      await tween(
+        560,
+        (k) => {
+          a.landT = k;
+          kick();
+        },
+        (k) => Math.round(k * 14) / 14,
+      );
+      if (gone()) return;
+      await sleep(260);
+      // ...then the camera zooms to it: land, ticks and bars together.
+      const from = { ...view };
+      await tween(
+        1100,
+        (k) => {
+          a.zoomT = k;
+          view = viewAt(from, target!, k);
+          placeTicks();
+          syncTag();
+          kick();
+        },
+        (k) => k,
+      );
+    }
     if (gone()) return;
     view = target;
     placeTicks();
@@ -1900,9 +2213,9 @@ export function initHowHigh(root: HTMLElement): void {
         easing: "steps(2, end)",
         fill: "backwards",
       });
-    ["caption", "place", "peak"].forEach((k, i) => {
+    ["caption", "place", "peak", "truth", "peak0", "peak1"].forEach((k, i) => {
       const el = tags[k];
-      if (!el) return;
+      if (!el || el.hidden) return;
       el.animate(
         [
           { opacity: 0, transform: `${el.style.transform} translateY(6px)` },
@@ -2006,15 +2319,21 @@ export function initHowHigh(root: HTMLElement): void {
         : round.pub.unit === "ft"
           ? ` ${esc(round.pub.name)} is published at ${feetText(round.ft)} (${link(round.pub.src)}), and the tiles put the spot at ${tiles}.`
           : ` ${esc(round.pub.name)}'s height is published in metres (${link(round.pub.src)}), ${feetText(round.ft)} to the nearest 10 ft, and the tiles put the spot at ${tiles}.`;
-    const peak = !round.peak
-      ? ""
-      : round.peak.unit === "ft"
-        ? `The high point's height is from ${link(round.peak.src)}.`
-        : `The high point's height is from ${link(round.peak.src)}, converted from metres to the nearest 10 ft.`;
+    const real = ans?.real;
+    const seen = real
+      ? `<p>The view is worked out, not a photo: the land's shape from the same tiles${real.view.tall >= 1.15 ? `, drawn ${real.view.tall.toFixed(1)} times as tall as it is` : ""}, what covers it and its colors from satellite maps. Trees and buildings close by are drawn in.${real.view.peaks.length ? ` ${real.view.peaks.map((p) => `${esc(p.name)}'s height is from ${link(p.src)}`).join(". ")}.` : ""} ${real.set.attribution.map(esc).join(". ")}.</p>`
+      : "";
+    const peak =
+      !round.peak || real
+        ? ""
+        : round.peak.unit === "ft"
+          ? `The high point's height is from ${link(round.peak.src)}.`
+          : `The high point's height is from ${link(round.peak.src)}, converted from metres to the nearest 10 ft.`;
     return (
       `<details class="hh-credits"><summary class="dl-px15">Photos and data</summary><ol>${rows}</ol>` +
       `<p>Sightings: iNaturalist research-grade records with open coordinates accurate to within two thirds of a mile, thinned to one per 0.1 degree square so a busy spot counts once. Each card's band is the middle half of their heights. The six were all recorded within ${NEAR} of the spot in ${MONTHS[round.month - 1]}.${pub}</p>` +
       `<p>Heights from AWS Terrain Tiles (Mapzen's terrarium tiles). ${DATA.attribution.map(esc).join(". ")}.</p>` +
+      seen +
       `<p>${peak ? `${peak} ` : ""}The mountain you plant the flag on is made up, but its heights are true to the gauge. Map: Natural Earth.</p></details>`
     );
   }
@@ -2301,6 +2620,14 @@ export function initHowHigh(root: HTMLElement): void {
     worth!.textContent = count(capFor(shown));
     miniAt.lon = round.lon;
     miniAt.lat = round.lat;
+    scenery = null;
+    const mine = gen;
+    const coming = sceneryOf(round.id).then((got) => {
+      if (round.id !== next.id) return;
+      scenery = got;
+      // Laid while nothing moves, so the answer only has to show it.
+      if (got && !p?.done) void readyLayer(got);
+    });
     renderHand();
     syncMeta();
     layout();
@@ -2312,7 +2639,13 @@ export function initHowHigh(root: HTMLElement): void {
       gaugeEl!.setAttribute("aria-valuetext", "No flag yet");
     }
     syncTag();
-    if (p?.done) void lock(false);
+    if (p?.done) {
+      // Already answered: straight to the answer, once its view is here.
+      root.classList.add("hh-done");
+      void Promise.race([coming, sleep(1500)]).then(() => {
+        if (mine === gen && !done) void lock(false);
+      });
+    }
     kick();
   }
 

@@ -910,6 +910,26 @@ const { title = "How high" } = Astro.props;
   /* ---------- Phone (the script sets .hh-phone from the screen; .is-phone would
      pick up Narrow nature's phone rules, which every hobby page loads) ---------- */
 
+  /* On a short laptop screen the result card needs that room: the hand is
+     one row of photos in the space under the score. */
+  @media (max-height: 859px) {
+    .hh.hh-done:not(.hh-phone) .hh-tray {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: -72px;
+    }
+    .hh.hh-done:not(.hh-phone) .hh-pic {
+      flex: 1 1 100%;
+    }
+    .hh.hh-done:not(.hh-phone) .hh-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
   .hh.hh-phone {
     --edge: 8px;
     --gap: 8px;
@@ -1301,6 +1321,22 @@ const { title = "How high" } = Astro.props;
     background: var(--slate);
     box-shadow:
       0 0 0 2px var(--snow),
+      3px 3px 0 2px var(--drop);
+  }
+  /* The true height beside the gauge, over the real view. */
+  .hh-truetag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    padding: 1px 6px 3px;
+    font-size: 20px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--snow);
+    background: var(--slate);
+    box-shadow:
+      0 0 0 2px var(--red),
       3px 3px 0 2px var(--drop);
   }
   .hh-peaktag b {

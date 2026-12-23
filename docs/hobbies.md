@@ -1155,34 +1155,62 @@ drawn at another scale. Now:
    true height, the frame flashes in the tier's colour with ripples from the
    flag, and the verdict drops in (`planForTier`).
 2. The made-up mountain dissolves away completely in five dithered steps,
-   leaving the sky, the gauge, the true height's line and your flag's height
-   as a dotted amber line. The real land through the spot sweeps in west to
-   east on the whole gauge, then the camera zooms to it: the gauge's view goes
-   from -1,300 to 21,000 ft to the land's own range in one ease, the span changing
-   evenly in log space and the middle moving in step, in 24 whole steps
-   (`viewAt`). The land, the ticks (relabelled every 100, 200, 500, 1,000, 2,000 or
-   5,000 ft as there's room), the bars and both lines all read the same view, so the
-   spot's height still reads off the gauge. Then the labels: a caption saying
-   what the drawing is ("The land 6 miles either side, north to south"), the
-   place and its height by a stake at the spot, the named high point and its
-   published height on a marker at the top of the land drawn (none where no
-   named summit stands there), and your flag's height at the
-   end of its dotted line. The caption goes first, across the sky the zoom
-   left; each other label takes the nearest spot beside its marker that
-   covers no marker, label or tag, and one that had to move away is joined
-   to its marker by a 1px leader line in its own colour (red for the place,
-   white for the high point). Only then the result card, and the score
-   counting up.
+   leaving the sky and the gauge, and the camera tilts down onto the real
+   view: what you'd see standing at the spot. The gauge keeps its whole
+   range beside it, with the true height and your flag's height each on a tag
+   at its own line, because heights can't be read off a view. The place's name
+   and which way you're looking go in the top corner (on a phone only the
+   direction, since the card right under it has the name), and one or two
+   summits are named over their tops with their heights. Only then the result
+   card, and the score counting up.
 
-The real land is drawn as a section, not a picture: Narrow nature's relief
-colours by height (low green to white tops), lit from the west, the sea blue
-where the ground is under it, salt where a basin is below sea level. That way
-it doesn't claim forest or snow the place may not have.
+**The real view** replaced a slice through the land in December 2026. He'd
+called that reveal hard to read from the start, and the hiking page showed
+that a real view can be worked out from data. One builder makes all 120
+([build-how-high-views.mjs](../scripts/build-how-high-views.mjs), about four
+minutes once its downloads are cached), on a shared engine
+([real-view.mjs](../scripts/real-view.mjs)):
+
+- **The land's shape** comes from the same AWS Terrain Tiles as the answer: a
+  ray for every column of a 920 by 430 picture, out to 59 miles, with the
+  curve of the Earth. Low country is drawn up to 1.7 times as tall as it is,
+  and the credits say by how much.
+- **What's on it** comes from ESA WorldCover 2021, a 10 m map of forest,
+  scrub, grass, crops, buildings, bare ground, ice and water. Trees and
+  buildings within a few miles are drawn standing, at about their real size.
+  Which tree is a guess from how cold the place is (`TREES` overrides it).
+- **Its colors** (green or dry grass; gray, tan, red or dark rock) come from
+  EOX's cloudless Sentinel-2 picture of the ground round the spot.
+- **Which way it looks**: the builder works out the skyline all the way round,
+  finds the named summits in Wikidata that stand on it, and looks at the best
+  known one, away from any hillside right next to the spot. `LOOK` turns the
+  few it got wrong, like Grand Canyon Village, which it had facing away from
+  the canyon. A summit is only named where the picture draws its top.
+
+Each picture is one byte a pixel (what it is, how lit, how hazy), about 45 KB,
+under an address that doesn't say the place
+([how-high-views.json](../src/lib/hobbies/how-high-views.json) maps them). The
+page colors it for the light or dark theme ([real-view.ts](../src/lib/hobbies/real-view.ts))
+in slices of about 5 ms while nothing moves. Look at every picture after a
+rebuild: [how-high-views.test.ts](../src/lib/hobbies/how-high-views.test.ts)
+checks that each summit's label sits on the skyline and that one summit has
+one height, but not that a view is any good.
+
+**The slice is still there** for a view that hasn't loaded in time, and for
+More spots, which have no views yet: the land through the spot sweeps in on
+the whole gauge and the camera zooms to it, gauge, ticks and bars together in
+24 whole steps (`viewAt`), with a caption saying what it is, the place by a
+stake, the high point, and your flag as a dotted line. Its labels each take
+the nearest spot that covers no marker, label or tag. It's drawn in Narrow
+nature's relief colours by height, lit from the west, so it doesn't claim
+forest or snow the place may not have.
 
 On a phone the hand and the keys give way at the moment the made-up mountain
 leaves, and the result card takes its place unseen, so the land is framed in
 the room it leaves above the card. Under reduced motion, or for a round
-already locked in when the page loads, everything shows at once, zoomed.
+already locked in when the page loads, everything shows at once.
+On a laptop under 860 px tall the six animals become one row of photos under
+the score, because at 1280x720 the result card used to cover them.
 
 **Layouts.** A laptop has the stage on the left and the hand on the right
 (`--col`), everything sized for 1,440 x 900 and grown with `--hud-b` up to 1.6
