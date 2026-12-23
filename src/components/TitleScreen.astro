@@ -14,7 +14,6 @@ import tarn from "@/lib/title/tarn.json";
 
 interface Props {
   photos: number;
-  trips: number;
   places: number;
   thingsLine: string;
   aboutLine: string;
@@ -24,7 +23,7 @@ interface Props {
   info: { label: string; when: string; count: number; href: string } | null;
 }
 
-const { photos, trips, places, thingsLine, aboutLine, linkedin, github, info } =
+const { photos, places, thingsLine, aboutLine, linkedin, github, info } =
   Astro.props;
 const fmt = (n: number) => n.toLocaleString("en-US");
 const srcset = (layer: string, kind: "land" | "tall") =>
@@ -32,7 +31,7 @@ const srcset = (layer: string, kind: "land" | "tall") =>
     .map((w) => `${DIR}${layer}-${kind}-${w}.webp ${w}w`)
     .join(", ");
 const tallSizes = SIZES.tall["1080"];
-const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)} places`;
+const photoLine = `${fmt(photos)} photos from ${fmt(places)} places`;
 ---
 
 <section id="title-screen" class="title wait" aria-label="Truman Brown">
@@ -266,7 +265,8 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
 
 <noscript>
   <style>
-    /* Without script: the plain photo, the name over it and the keys as links. */
+    /* Without script: the plain photo, the name over it and the keys as
+       links, where the stylesheet puts them before the script does. */
     #title-screen.wait .t-plane,
     #title-screen.wait .t-ui {
       visibility: visible;
@@ -281,23 +281,11 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
       object-position: 44% 24%;
     }
     #title-screen .t-name {
-      left: 50%;
-      top: 7vh;
-      font-size: clamp(48px, 10vw, 160px);
       font-family: "Jersey 25", ui-sans-serif, sans-serif;
-      transform: translateX(-50%);
     }
     #title-screen .t-label,
     #title-screen .t-small {
       font-family: "Jersey 15", ui-sans-serif, sans-serif;
-    }
-    #title-screen .t-menu {
-      left: 24px;
-      right: 24px;
-      top: auto;
-      bottom: 24px;
-      width: auto;
-      max-width: 400px;
     }
     #title-screen .t-chips {
       display: none;
@@ -317,7 +305,7 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
   }
   @font-face {
     font-family: "Jersey 15";
-    src: url("/fonts/jersey-15.woff2") format("woff2");
+    src: url("/fonts/jersey-15-2.woff2") format("woff2");
     font-display: swap;
   }
   @font-face {
@@ -484,12 +472,35 @@ const photoLine = `${fmt(photos)} photos from ${fmt(trips)} trips, ${fmt(places)
   }
 
   /* The name and the controls wait until the summit is over the name, then
-     the entrance plays from its first frame. If the script never gets there,
-     they show anyway after a few seconds. */
+     the entrance plays from its first frame. On a slow line they go up
+     without the photo (early in title.ts). If the script never gets there,
+     they show anyway after a few seconds, near where it would put them. */
   #title-screen.wait .t-plane,
   #title-screen.wait .t-ui {
     visibility: hidden;
-    animation: t-failsafe 0s linear 4s forwards;
+    animation: t-failsafe 0s linear 3s forwards;
+  }
+  #title-screen:not(.placed) .t-name {
+    left: 50%;
+    top: 7vh;
+    font-size: clamp(48px, 10vw, 160px);
+    transform: translateX(-50%);
+  }
+  #title-screen:not(.placed) .t-menu {
+    inset: auto 16px 16px;
+    width: auto;
+    max-width: 400px;
+  }
+  @media (min-width: 700px) {
+    #title-screen:not(.placed) .t-menu {
+      inset: auto auto 6vh 9vw;
+      width: 400px;
+    }
+  }
+  /* Before the photo, the glass has only the sky behind it: dark enough there
+     for the keys' small white words. */
+  #title-screen.early .t-glass {
+    --g-a: 0.56;
   }
   @keyframes t-failsafe {
     to {

@@ -19,7 +19,8 @@ function linear(c: number): number {
 /** The photo's brightness in a 160 px copy, read once per frame kind. */
 function lumOf(photo: HTMLImageElement, g: Geo): typeof lumMap {
   if (lumMap && lumMap.kind === g.kind) return lumMap;
-  if (!photo.naturalWidth) return null;
+  // One still arriving knows its size but would read as black.
+  if (!photo.complete || !photo.naturalWidth) return null;
   return readLum(photo, g);
 }
 

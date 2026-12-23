@@ -35,6 +35,9 @@ import { createEagle } from "./eagle";
 import { createScene } from "./scene";
 
 const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
+/** How long the page may be blue before the name and keys stop waiting for
+    the photo, in ms from the start of the visit. */
+const PATIENCE = 1500;
 const ABOUT = "#about";
 /** The addresses that show About me instead of the title screen. */
 const under = (): boolean => /^#(about|projects|weekdays)$/.test(location.hash);
@@ -200,6 +203,8 @@ function boot(root: HTMLElement): void {
   let plan = { size: 164 };
   /** True while the first layout runs, just before the entrance. */
   let firstLayout = false;
+  /** The name and the keys are up already, before the photo (see early). */
+  let up = false;
   const dpr = () => window.devicePixelRatio || 1;
 
   function framePhoto(g: Geo, w0: number, h0: number): Want {
@@ -367,6 +372,7 @@ function boot(root: HTMLElement): void {
       for (const el of items) lens(el, reduced);
     };
     if (firstLayout) bend();
+    else if (!started) return;
     else if (typeof requestIdleCallback === "function")
       requestIdleCallback(bend, { timeout: 1500 });
     else setTimeout(bend, 600);
@@ -782,7 +788,7 @@ function boot(root: HTMLElement): void {
      and the name, it compiles shaders for them, which held the entrance's
      first frame for a quarter of a second in Brave on a 2026 laptop. */
   function warm(): Promise<void> {
-    if (reduced) return Promise.resolve();
+    if (reduced || up) return Promise.resolve();
     root.classList.add("warm");
     root.dataset.rehearsal = "";
     // The selection's frame and cursor too: a tap selects a key and opens its
@@ -795,12 +801,38 @@ function boot(root: HTMLElement): void {
     return settle();
   }
 
+  /**
+   * On a slow line the photo takes seconds, and nothing about the name or the
+   * keys needs it: the frame's shape is known. So once the fonts are in they
+   * go up where they belong, and the photo fills in behind them.
+   */
+  function early(): void {
+    if (started || up || !on) return;
+    const shown = getComputedStyle(ui).visibility === "visible";
+    up = true;
+    measure();
+    scene.layout();
+    root.classList.remove("wait");
+    root.classList.add("early");
+    if (reduced || shown) return;
+    for (const el of [
+      nameEl,
+      ...items,
+      ...chips.querySelectorAll<HTMLElement>(".t-chip"),
+    ])
+      el.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 220,
+        easing: "linear",
+        fill: "backwards",
+      });
+  }
+
   function enter(): Animation[] {
-    root.classList.remove("wait", "warm");
+    root.classList.remove("wait", "warm", "early");
     delete root.dataset.rehearsal;
     if (nav.sel < 0) menu.classList.remove("has-sel");
-    // A slow line: past the stylesheet's own fallback, just show it.
-    if (reduced || performance.now() > 3500) return [];
+    // A slow line: they're up already, or past the stylesheet's own fallback.
+    if (reduced || up || performance.now() > 3000) return [];
     const spring =
       getComputedStyle(root).getPropertyValue("--spring").trim() || "ease-out";
     const anims: Animation[] = [];
@@ -860,6 +892,13 @@ function boot(root: HTMLElement): void {
       document.fonts.load("100px 'Jersey 25'"),
       document.fonts.load("30px 'Jersey 15'"),
     ]).catch(() => undefined);
+    const waited = performance.now();
+    void fonts.then(() =>
+      window.setTimeout(
+        early,
+        Math.max(0, Math.max(PATIENCE, waited + 400) - performance.now()),
+      ),
+    );
     await Promise.all([scene.ready, fonts]);
     await Promise.all([scene.prepare(), prepareLum(scene.photo, scene.geo)]);
     if (started || !on) return;
@@ -892,5 +931,9 @@ function boot(root: HTMLElement): void {
         });
     });
   }
-  if (on) void start();
+  if (on) {
+    // Where everything goes doesn't wait for the photo.
+    scene.layout();
+    void start();
+  }
 }

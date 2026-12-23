@@ -538,7 +538,8 @@ export function createScene(
      tarn.json before then. */
   let sil: { W: number; H: number; a: Uint8Array; src: string } | null = null;
   function buildSil(from: CanvasImageSource = me): void {
-    if (!me.naturalWidth) return;
+    // An image still arriving knows its size but draws as nothing.
+    if (!me.complete || !me.naturalWidth) return;
     const W = 960;
     const H = Math.round((W * me.naturalHeight) / me.naturalWidth);
     try {
