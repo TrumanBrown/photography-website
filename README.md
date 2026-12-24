@@ -194,6 +194,7 @@ photography-website/
 │   ├── lib/                   # blob URLs, sessions, archive + globe, theme, admin, analytics
 │   │   ├── hobbies/           # canvas engines and their data (zero runtime dependencies)
 │   │   ├── scenes/            # the scene each hobby card plays when it's clicked
+│   │   ├── tide-coast/        # any point on Washington's coast: its tide, and what's been logged there
 │   │   └── title/             # the title screen at /: its photo's moving layers, the name, the glass keys, the eagle
 │   ├── pages/                 # one file or folder per route
 │   │   ├── .well-known/       # security.txt and tdmrep.json

@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import AquariumTank from "@/components/hobbies/AquariumTank.astro";
+import TideCoast from "@/components/hobbies/TideCoast.astro";
 import TidePool from "@/components/hobbies/TidePool.astro";
 import Fishing from "@/components/hobbies/Fishing.astro";
 import Birding from "@/components/hobbies/Birding.astro";
@@ -18,9 +19,8 @@ import EarthDay from "@/components/hobbies/EarthDay.astro";
 import OutOfPlace from "@/components/hobbies/OutOfPlace.astro";
 import HowHigh from "@/components/hobbies/HowHigh.astro";
 import Downstream from "@/components/hobbies/Downstream.astro";
-import WhatWasThat from "@/components/hobbies/WhatWasThat.astro";
 import Lightbox from "@/components/Lightbox.astro";
-import { hobbySlug, isPhotoGame } from "@/lib/hobbies";
+import { hobbySlug } from "@/lib/hobbies";
 import { hobbyFacts } from "@/lib/hobby-facts";
 
 export async function getStaticPaths() {
@@ -62,9 +62,6 @@ const slug = hobbySlug(entry);
 // The daily puzzles take the whole screen: no header, no footer, and each
 // one's own title panel holds the page's name (DayList.astro and the rest).
 const game = Boolean(dayList) || entry.data.kind === "puzzle";
-// A game made of my photos keeps the header and footer and has the rest of
-// the page to itself: its question is the heading (WhatWasThat.astro).
-const photoGame = isPhotoGame(entry);
 // The link preview is the hobby's own stipple drawing (src/pages/og/[slug].jpg.ts).
 const hasPlate = Object.keys(
   import.meta.glob("/src/assets/plates/*-card.webp"),
@@ -114,14 +111,7 @@ const hasPlate = Object.keys(
     )
   }
   {
-    interactive === "what-was-that" && (
-      <div class="toy" data-toy={slug}>
-        <WhatWasThat title={title} />
-      </div>
-    )
-  }
-  {
-    !game && !photoGame && (
+    !game && (
       <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <header class="hobby-head">
           <a href="/hobbies/" class="hobby-back">
@@ -138,6 +128,7 @@ const hasPlate = Object.keys(
             <AquariumTank moments={video?.moments} />
           )}
           {interactive === "tidepool" && <TidePool />}
+          {interactive === "tidepool" && <TideCoast />}
           {interactive === "fishing" && <Fishing />}
           {interactive === "birding" && <Birding />}
           {interactive === "roadcruise" && <HerpingNight />}

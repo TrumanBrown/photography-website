@@ -1,0 +1,350 @@
+---
+/**
+ * Any point on Washington's coast: its tide, the next good lows in daylight,
+ * and the animals people have logged there on iNaturalist for the months you
+ * pick. "Turn rocks here" deals the toy above from that spot's animals.
+ *
+ * Static markup only. @/lib/tide-coast/coast does the rest through
+ * [data-tc-*], once the section is near the screen.
+ */
+const MONTHS =
+  "January February March April May June July August September October November December".split(
+    " ",
+  );
+---
+
+<section class="tc not-prose" data-tide-coast aria-labelledby="tc-title">
+  <div class="shead">
+    <h2 id="tc-title">Pick a spot</h2>
+    <form class="tc-find" data-tc-find>
+      <label for="tc-place">Find a beach</label>
+      <input
+        id="tc-place"
+        list="tc-places"
+        autocomplete="off"
+        placeholder="Rialto Beach"
+      />
+      <datalist id="tc-places"></datalist>
+    </form>
+  </div>
+  <p class="tc-intro">
+    Tap anywhere on the Washington coast to see its tide and what's been found
+    there. The brighter the shore, the more kinds of animals people have logged.
+  </p>
+
+  <div class="tc-top">
+    <div class="tc-map" data-tc-map>
+      <canvas
+        data-tc-canvas
+        role="img"
+        aria-label="A pixel map of the Washington coast. Use Find a beach to pick a spot with the keyboard."
+      ></canvas>
+      <i class="tc-pin" data-tc-pin hidden aria-hidden="true"></i>
+      <div class="tc-zoom">
+        <button type="button" class="btn" data-tc-in aria-label="Zoom in"
+          >+</button
+        >
+        <button type="button" class="btn" data-tc-out aria-label="Zoom out"
+          >−</button
+        >
+      </div>
+    </div>
+
+    <div class="tc-side">
+      <h3 data-tc-name>&nbsp;</h3>
+      <p class="u-label" data-tc-from>&nbsp;</p>
+      <p class="tc-day"><span data-tc-day></span></p>
+      <div class="tc-chart" data-tc-chart></div>
+      <h4>Next good lows in daylight</h4>
+      <ul class="tc-lows" data-tc-lows></ul>
+      <p class="tc-note">
+        0 ft is the average of each day's lowest tide. The further under it, the
+        more rocks are out.
+      </p>
+    </div>
+  </div>
+
+  <div class="tc-seen">
+    <div class="tc-ask">
+      <h3>Seen here</h3>
+      <span>
+        from
+        <select data-tc-first aria-label="First month">
+          {MONTHS.map((m, i) => <option value={i + 1}>{m}</option>)}
+        </select>
+        to
+        <select data-tc-last aria-label="Last month">
+          {MONTHS.map((m, i) => <option value={i + 1}>{m}</option>)}
+        </select>
+      </span>
+      <button type="button" class="btn btn-ink" data-tc-rocks
+        >Turn rocks here</button
+      >
+    </div>
+    <p class="tc-count" data-tc-count aria-live="polite">&nbsp;</p>
+    <ul class="tc-animals" data-tc-animals></ul>
+    <button type="button" class="linkbtn draw" data-tc-more hidden></button>
+  </div>
+  <p class="tc-note tc-credits">
+    Check you're allowed on a beach before you go. A lot of this shore is
+    private or tribal land. Tides are worked out on your device from NOAA's
+    numbers, so check the official table before relying on one. Animals are
+    iNaturalist records from any year, a few of them from divers. Photos are
+    CC0, or CC BY by the people named on them. Shoreline: US Census. Names:
+    USGS.
+  </p>
+</section>
+
+<style>
+  .tc {
+    margin-top: 56px;
+  }
+  .tc-find {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .tc input,
+  .tc select {
+    padding: 5px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+  }
+  .tc-find input {
+    width: 190px;
+  }
+  .tc-intro {
+    max-width: 65ch;
+    margin: 10px 0 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .tc-top {
+    display: grid;
+    gap: 24px;
+  }
+  .tc-map {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: #4a8db8;
+  }
+  :global(html.dark) .tc-map {
+    background: #1d3c5c;
+  }
+  .tc-map canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .tc-map:global(.is-close) canvas {
+    touch-action: none;
+  }
+  .tc-pin {
+    position: absolute;
+    left: -9px;
+    top: -27px;
+    width: 18px;
+    height: 27px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 9' shape-rendering='crispEdges'%3E%3Cpath fill='%2316130f' d='M1 0h4v1h1v4H5v1H4v2H3v1H3V8H2V6H1V5H0V1h1z'/%3E%3Cpath fill='%23f0b429' d='M1 1h4v4H1z'/%3E%3Cpath fill='%23fff6dc' d='M2 2h1v1H2z'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+  }
+  .tc-pin[hidden] {
+    display: none;
+  }
+  .tc-zoom {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    gap: 6px;
+  }
+  .tc-zoom .btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: var(--paper);
+    font-size: 18px;
+    line-height: 1;
+  }
+  .tc-side {
+    min-width: 0;
+  }
+  .tc h3 {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .tc h4 {
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .tc-day {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+  .tc-chart {
+    height: 168px;
+    margin-top: 4px;
+  }
+  .tc-chart :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .tc-chart :global(text) {
+    font-size: 11px;
+    fill: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .tc-chart :global(.tc-pt) {
+    fill: var(--ink);
+    font-size: 12px;
+  }
+  .tc-lows {
+    min-height: 175px;
+    margin-top: 6px;
+    border-top: 1px solid var(--rule);
+  }
+  .tc-lows :global(button) {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1.3fr 1fr auto;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: 14px;
+    text-align: left;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .tc-lows :global(button:hover),
+  .tc-lows :global(button[aria-pressed="true"]) {
+    color: var(--ink);
+  }
+  .tc-lows :global(button[aria-pressed="true"]) {
+    border-bottom-color: var(--ink);
+  }
+  .tc-note {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .tc-credits {
+    max-width: 78ch;
+    margin-top: 18px;
+  }
+  .tc-seen {
+    margin-top: 28px;
+  }
+  .tc-ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+  .tc-ask .btn {
+    margin-left: auto;
+  }
+  .tc-count {
+    margin: 8px 0 14px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .tc-animals {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px 18px;
+    min-height: 216px;
+    align-content: start;
+  }
+  .tc-animals :global(a) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .tc-animals :global(img) {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    background: var(--band);
+  }
+  .tc-animals :global(b) {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .tc-animals :global(small) {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .tc [data-tc-more] {
+    margin-top: 16px;
+  }
+  @media (min-width: 860px) {
+    .tc-top {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 32px;
+    }
+    .tc-map {
+      height: 580px;
+    }
+  }
+  @media (max-width: 559px) {
+    .tc-find {
+      width: 100%;
+    }
+    .tc-find input {
+      flex: 1;
+      min-width: 0;
+      font-size: 16px;
+    }
+    .tc select {
+      font-size: 16px;
+    }
+    .tc-animals {
+      grid-template-columns: 1fr;
+    }
+    .tc-ask .btn {
+      margin-left: 0;
+      width: 100%;
+    }
+    .tc-zoom .btn {
+      width: 42px;
+      height: 42px;
+    }
+  }
+</style>
+
+<script>
+  import { initTideCoast } from "@/lib/tide-coast/coast";
+  document
+    .querySelectorAll<HTMLElement>("[data-tide-coast]")
+    .forEach(initTideCoast);
+</script>

@@ -621,8 +621,12 @@ export function initTidepool(root: HTMLElement): void {
   function say(m: string): void {
     if (sayEl) sayEl.textContent = m;
   }
+  /** Set when the coast below picks a real spot: only its animals turn up. */
+  let from: { name: string; here: Record<string, number> } | null = null;
   function beachLine(): string {
     const b = BEACHES.find((x) => x.id === beachId)!;
+    if (from)
+      return `${b.title}, with only the animals people have logged around ${from.name}.`;
     return `${b.title}. ${b.line}`;
   }
 
@@ -632,7 +636,7 @@ export function initTidepool(root: HTMLElement): void {
     const isToday = id === homeId && seed === day;
     const must = isToday ? three : [];
     const sizes = Object.fromEntries(SPECIES.map((s) => [s.id, cmFor(s)]));
-    const placed = deal(art.data, seed, sizes, must);
+    const placed = deal(art.data, seed, sizes, must, from?.here);
     const arts = await Promise.all(
       placed.map((p) => loadAnimal(p.id).catch(() => null)),
     );
@@ -2061,7 +2065,10 @@ export function initTidepool(root: HTMLElement): void {
       "</ol>";
     threeEl
       .querySelector("[data-tp-today]")
-      ?.addEventListener("click", () => newBeach(homeId, day));
+      ?.addEventListener("click", () => {
+        from = null;
+        newBeach(homeId, day);
+      });
     if (justFound && !reduced()) {
       const li = threeEl.querySelector<HTMLElement>(".is-new .tp-clue-name");
       li?.animate(
@@ -2283,6 +2290,10 @@ export function initTidepool(root: HTMLElement): void {
     if (e.key === "Escape") closeCard();
   });
   resetBtn?.addEventListener("click", () => newBeach());
+  document.addEventListener("tide-spot", (e) => {
+    from = (e as CustomEvent<NonNullable<typeof from>>).detail;
+    newBeach();
+  });
   mountRevealSwitch($<HTMLElement>("[data-tp-reveal-switch]"));
 
   new ResizeObserver(() => fit()).observe(frame);

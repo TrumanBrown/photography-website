@@ -1525,6 +1525,29 @@ under 150 KB gzipped and the pool under 1.5 MB, and that a browser meets every
 More spot once before any comes back. `how-high-game.test.ts` covers the feet
 rules: the tiers, the score, the 50 ft flag, bands in feet, the old saves'
 metres and the ticks.
+## Any point on the coast (tide pooling)
+
+Under the rock-turning toy there's a map of Washington's shore. Tap anywhere, or type a beach, and
+it shows that spot's tide, the next five lows under 0 ft in daylight, and the animals people have
+logged there for the months you choose. **Turn rocks here** deals the toy from that spot's animals
+only, the most logged most often. It's Truman's own idea from September 2026, and it isn't tied to
+a list of beaches, because he goes to new ones all the time.
+
+- **Data:** [`scripts/build-tide-coast.mjs`](../scripts/build-tide-coast.mjs) writes
+  `public/tide-coast/v1/`. The first run needs the local iNaturalist copy, and later ones use
+  `~/.cache/tide-coast`. Bump `VERSION` there and `BASE` in `coast.ts` when the data changes, since
+  the files are cached for a year.
+- **Tides** (`src/lib/tide-coast/tides.ts`) are worked out in the browser from NOAA's 37
+  constituents at 52 stations and NOAA's differences for 116 smaller places. No service is called.
+  Over a year at Seattle they stay within 0.05 ft of NOAA's own predictions, and
+  `tide-coast.test.ts` holds four stations to NOAA's published highs and lows, within 0.12 ft and
+  6 minutes. A spot uses the station it can reach mostly by water, not the nearest one over land.
+- **Animals:** 105,767 iNaturalist records of 196 species, from the groups the page's own grid uses,
+  placed to within 500 m and inside 600 m of the shore. They're kept as counts per square of about
+  0.7 miles, so no record's exact spot is in the file. It looks a mile out, then 3, then 6, until it
+  has ten kinds, and says which. iNaturalist hides where pinto abalone are, so they aren't here.
+- **Photos** are CC0 or CC BY with the name shown. `PICKS` holds the ones chosen by eye.
+
 ## Reference implementation: Narrow nature (daily puzzle)
 
 A daily puzzle that asks you to read a community rather than a single organism. Six species were

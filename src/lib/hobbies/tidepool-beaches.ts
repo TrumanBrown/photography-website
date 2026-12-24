@@ -382,13 +382,18 @@ export function hingeReach(rock: Rock): number {
  * boulder three to five). Animals keep clear of each other, of the rocks and
  * of where each rock lands when it's turned over. `must` are species that
  * have to be on this beach (today's three), placed first where they can live.
+ * `here` deals from one real spot instead: only the animals logged there, the
+ * most logged most often (the coast below the toy).
  */
 export function deal(
   beach: BeachData,
   seed: number,
   sizes: Record<string, number>,
   must: string[] = [],
+  here?: Record<string, number>,
 ): Placed[] {
+  const often = (s: TidepoolSpecies) =>
+    here ? Math.sqrt(here[s.id] ?? 0) : RARITY[s.rarity];
   const R = rng(seed);
   const px = beach.pxcm;
   const out: Placed[] = [];
@@ -505,7 +510,7 @@ export function deal(
               (s) => fits(s.id, rock) && !placedHere.some((p) => p.id === s.id),
             ),
             (s) =>
-              RARITY[s.rarity] *
+              often(s) *
               ((HABITAT[s.id]?.under ?? 0) +
                 (big ? (HABITAT[s.id]?.["under-big"] ?? 0) : 0)),
             R,
@@ -558,7 +563,7 @@ export function deal(
     while (got < want && tries++ < want * 6) {
       const sp = weighted(
         candidates(kind),
-        (s) => RARITY[s.rarity] * (HABITAT[s.id]![kind] ?? 0),
+        (s) => often(s) * (HABITAT[s.id]![kind] ?? 0),
         R,
       );
       if (!sp) break;
