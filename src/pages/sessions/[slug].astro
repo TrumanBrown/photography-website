@@ -292,6 +292,15 @@ const structuredData = {
     </header>
 
     {description && <p class="note">{description}</p>}
+    {
+      slug === "trollstigen-norway-aug-2025" && (
+        <p class="note">
+          <a href="/trollstigen/" class="keep-link">
+            Drive up it yourself →
+          </a>
+        </p>
+      )
+    }
 
     <ul id="gallery" class="photos">
       {

@@ -1,0 +1,562 @@
+---
+/**
+ * Driving up Trollstigen (/trollstigen/): full screen, on the real road, with
+ * nothing to stop you going over the edge. @/lib/trollstigen/trollstigen runs
+ * it, through [data-tr-*].
+ *
+ * The photos are the lightbox's gallery, in the order they come up: one for
+ * each truck you get past, and the view from the top last.
+ */
+import { getCollection } from "astro:content";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Lightbox from "@/components/Lightbox.astro";
+import { formatExif, sessionSlug } from "@/lib/sessions";
+
+const SESSION = "trollstigen-norway-aug-2025";
+const ORDER = [
+  "DSC05350.JPEG",
+  "DSC05362.JPEG",
+  "IMG_4897.jpg",
+  "DSC05398.JPEG",
+  "DSC05412.JPEG",
+  "DSC05379.JPEG",
+];
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/content/sessions/*/images/*.{jpg,jpeg,JPG,JPEG}",
+);
+const entry = (await getCollection("sessions")).find(
+  (s) => sessionSlug(s) === SESSION,
+);
+const photos = (
+  await Promise.all(
+    ORDER.map(async (file) => {
+      const img = entry?.data.images.find((i) => i.file === file);
+      const load = files[`/src/content/sessions/${SESSION}/images/${file}`];
+      if (!img || !load) return [];
+      const src = (await load()).default;
+      const [small, mid, view, wide] = await Promise.all(
+        [480, 800, 1600, 2400].map((width) =>
+          getImage({ src, width: Math.min(width, src.width), format: "webp" }),
+        ),
+      );
+      return [
+        {
+          view: view.src,
+          thumb: small.src,
+          srcset: `${small.src} 480w, ${mid.src} 800w`,
+          big: `${view.src} ${Math.min(1600, src.width)}w${src.width > 1600 ? `, ${wide.src} ${Math.min(2400, src.width)}w` : ""}`,
+          full: img.fullUrl ?? src.src,
+          w: img.width,
+          h: img.height,
+          caption: (img.caption ?? "").replace(/, Trollstigen$/, ""),
+          alt: img.alt || img.caption || "Trollstigen",
+          exif: formatExif(img.exif),
+          file,
+        },
+      ];
+    }),
+  )
+).flat();
+const last = photos[photos.length - 1];
+const total = entry?.data.images.length ?? 0;
+---
+
+<div class="tr" data-tr>
+  <canvas class="tr-canvas" data-tr-canvas aria-hidden="true"></canvas>
+  <button
+    type="button"
+    class="tr-last"
+    data-tr-last
+    hidden
+    aria-label={last ? `${last.alt}. Open full size` : "Open the photo"}
+    ><img
+      data-tr-last-img
+      data-src={last?.view}
+      data-srcset={last?.big}
+      sizes="100vw"
+      alt=""
+    /></button
+  >
+  <div
+    class="tr-pad"
+    data-tr-pad
+    tabindex="-1"
+    role="application"
+    aria-label="The road. Arrow keys or W A S D to drive, space for the handbrake, R to go back to the road."
+  >
+  </div>
+  <div class="tr-knob" data-tr-knob hidden aria-hidden="true"><i></i></div>
+
+  <div class="tr-hud" data-tr-hud hidden>
+    <p class="tr-tag">
+      <span data-tr-place></span><span class="tr-dim" data-tr-high></span>
+    </p>
+    <p class="tr-tag">
+      <span data-tr-time>0:00</span><span class="tr-mute" data-tr-sound></span>
+    </p>
+    <div class="tr-pedals">
+      <button type="button" data-tr-brake>Brake</button>
+      <button type="button" data-tr-gas>Gas</button>
+    </div>
+  </div>
+  <p class="tr-say" data-tr-say hidden aria-hidden="true"></p>
+  <p class="sr-only" aria-live="polite" data-tr-live></p>
+  <button type="button" class="btn btn-ink tr-back" data-tr-back hidden
+    >Back on the road<kbd>R</kbd></button
+  >
+
+  <figure class="tr-print" data-tr-print hidden>
+    <button type="button" data-tr-print-open></button>
+    <figcaption data-tr-print-caption></figcaption>
+  </figure>
+  <div hidden id="troll-photos" data-tr-photos>
+    {
+      photos.map((p) => (
+        <a
+          href={p.view}
+          data-thumb={p.thumb}
+          data-srcset={p.srcset}
+          data-pswp-full={p.full}
+          data-pswp-width={p.w}
+          data-pswp-height={p.h}
+          data-pswp-caption={p.caption}
+          data-pswp-exif={p.exif}
+          data-pswp-filename={p.file}
+          aria-label={p.alt}
+        />
+      ))
+    }
+  </div>
+
+  <section class="tr-card" data-tr-intro>
+    <p class="tr-top">
+      <a class="u-label" href={`/sessions/${SESSION}/`}>← The photos</a>
+      <span class="tr-mute" data-tr-sound></span>
+    </p>
+    <h1>Trollstigen</h1>
+    <p>
+      I drove up this road in a somewhat small car, mostly in fog. It was a bit
+      nerve-racking, and I had to stop for some trucks. Your turn.
+    </p>
+    <p class="tr-how">
+      <span class="tr-mouse"
+        >Arrow keys or WASD to drive, space for the handbrake. Drag to look
+        around.</span
+      >
+      <span class="tr-touch"
+        >Steer with your left thumb. Gas and brake are on the right.</span
+      >
+      Nothing stops you going over the edge.
+    </p>
+    <button type="button" class="btn btn-ink" data-tr-go disabled
+      >Loading the road...</button
+    >
+    <p data-tr-sorry hidden>
+      This one needs WebGL, and your browser has it switched off. The
+      <a href={`/sessions/${SESSION}/`}>photos from that day</a> are still there.
+    </p>
+  </section>
+
+  <section class="tr-card tr-end" data-tr-end hidden aria-labelledby="tr-made">
+    <h2 id="tr-made">You made it up</h2>
+    <p>
+      <span data-tr-taken>I took this photo from the lookout at the top.</span>
+      That's the road you just drove.
+    </p>
+    <dl>
+      <div><dt>Time</dt><dd data-tr-end-time></dd></div>
+      <div><dt>Trucks</dt><dd data-tr-end-trucks></dd></div>
+      <div><dt>Over the edge</dt><dd data-tr-end-falls></dd></div>
+      <div><dt>Biggest drop</dt><dd data-tr-end-drop></dd></div>
+    </dl>
+    <div class="tr-acts">
+      <button type="button" class="btn btn-ink" data-tr-again
+        >Drive it again</button
+      >
+      <button type="button" class="btn" data-tr-flip>Hide the photo</button>
+      <button type="button" class="btn" data-tr-share>Share</button>
+      <a class="btn" href={`/sessions/${SESSION}/`}
+        >{total ? `All ${total} photos` : "The photos"}</a
+      >
+    </div>
+    <details>
+      <summary>What's real</summary>
+      <p>
+        The road's bends, its height, its width and the walls round it are from
+        Norway's own survey. What grows where is from a satellite map. The
+        trucks are made up. Mine were real.
+      </p>
+      <p>
+        Heights: © Kartverket (CC BY 4.0) and AWS Terrain Tiles. Road, bends'
+        names and rivers: © OpenStreetMap contributors (ODbL). Land cover: © ESA
+        WorldCover project 2021, contains modified Copernicus Sentinel data (CC
+        BY 4.0). Rock, moss, gravel and asphalt: CC0 scans by Poly Haven.
+      </p>
+    </details>
+  </section>
+</div>
+<Lightbox gallerySelector="#troll-photos" />
+
+<style is:global>
+  html:has(.tr) {
+    background: #c4ced3;
+  }
+  html.dark:has(.tr) {
+    background: #121a28;
+  }
+  .tr {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: #cbd4d9;
+    font-size: 15px;
+    line-height: 1.5;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html.dark .tr {
+    background: #141d2c;
+  }
+  .tr [hidden] {
+    display: none !important;
+  }
+  .tr-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  .tr[data-ready="true"] .tr-canvas {
+    opacity: 1;
+    transition: opacity 320ms linear;
+  }
+  .tr-last {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1400ms linear;
+  }
+  .tr-last.is-in {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .tr[data-mode="top"] .tr-last {
+    transition-duration: 320ms;
+  }
+  .tr-last img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .tr-pad {
+    position: absolute;
+    inset: 0;
+    touch-action: none;
+  }
+  .tr .tr-pad:focus-visible {
+    outline: none;
+  }
+  .tr:not([data-mode="driving"], [data-mode="arriving"]) .tr-pad {
+    pointer-events: none;
+  }
+  .tr-knob {
+    position: absolute;
+    left: -46px;
+    top: -78px;
+    width: 92px;
+    height: 2px;
+    background: var(--ink);
+    pointer-events: none;
+  }
+  .tr-knob i {
+    position: absolute;
+    left: 50%;
+    top: -11px;
+    width: 14px;
+    height: 24px;
+    margin-left: -7px;
+    background: var(--ink);
+    transform: translateX(var(--x, 0));
+  }
+  .tr-hud {
+    position: absolute;
+    inset: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    pointer-events: none;
+  }
+  .tr-tag,
+  .tr-say {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 34px;
+    margin: 0;
+    padding: 5px 12px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .tr-dim {
+    color: var(--ink-2);
+  }
+  .tr-mute {
+    display: inline-flex;
+    pointer-events: auto;
+  }
+  .tr .tr-mute button {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--ink);
+    transform: none;
+  }
+  .tr-say {
+    position: absolute;
+    left: 50%;
+    top: 68px;
+    width: max-content;
+    max-width: min(440px, calc(100% - 32px));
+    text-align: center;
+    text-wrap: balance;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .tr-back {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+  }
+  .tr-back kbd {
+    margin-left: 10px;
+    padding: 0 5px;
+    border: 1px solid currentColor;
+    font: inherit;
+    font-size: 11px;
+    opacity: 0.75;
+  }
+  .tr-pedals {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: none;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: auto;
+  }
+  .tr-pedals button {
+    width: 78px;
+    height: 88px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    touch-action: none;
+  }
+  .tr-pedals [data-tr-gas] {
+    height: 116px;
+  }
+  .tr-pedals .is-down {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .tr-print {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    width: min(340px, 30vw);
+    margin: 0;
+    padding: 8px 8px 0;
+    background: #fbfaf6;
+    color: #1e1b18;
+    border: 1px solid var(--rule);
+  }
+  .tr-print.is-tall {
+    width: min(230px, 21vw);
+  }
+  .tr-print button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #e8e4da;
+    cursor: zoom-in;
+  }
+  .tr-print img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .tr-print figcaption {
+    padding: 6px 0 8px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .tr-card {
+    position: absolute;
+    left: clamp(16px, 5vw, 72px);
+    top: 50%;
+    width: min(400px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    padding: 20px 24px 24px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink-3);
+    transform: translateY(-50%);
+  }
+  .tr-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 24px;
+    margin: 0 0 12px;
+  }
+  .tr-card h1,
+  .tr-card h2 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .tr-card h2 {
+    font-size: 24px;
+  }
+  .tr-card p {
+    margin: 0 0 12px;
+  }
+  .tr-card .tr-how {
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .tr-mouse {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tr-mouse {
+      display: inline;
+    }
+    .tr-touch {
+      display: none;
+    }
+  }
+  @media (pointer: coarse) {
+    .tr-pedals {
+      display: flex;
+    }
+    .tr-back {
+      bottom: 150px;
+    }
+    .tr-back kbd {
+      display: none;
+    }
+    .tr-print,
+    .tr-print.is-tall {
+      top: 118px;
+      bottom: auto;
+      width: 44vw;
+      max-width: 260px;
+    }
+    .tr-print.is-tall {
+      width: 30vw;
+    }
+  }
+  .tr-card a:not(.btn, .u-label) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .tr-card.tr-end {
+    top: auto;
+    bottom: 24px;
+    transform: none;
+  }
+  .tr-end dl {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 10px 0;
+    border-block: 1px solid var(--rule);
+  }
+  .tr-end dt {
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .tr-end dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  .tr-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tr-end details {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .tr-end summary {
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .tr-end details p {
+    margin: 8px 0 0;
+  }
+  @media (max-width: 759px) {
+    .tr-hud {
+      inset: 10px;
+      gap: 8px;
+    }
+    .tr-tag {
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+    .tr-say {
+      top: 56px;
+      font-size: 13px;
+    }
+    .tr-card,
+    .tr-card.tr-end {
+      left: 16px;
+      top: auto;
+      bottom: 16px;
+      padding: 16px 18px 18px;
+      transform: none;
+    }
+    .tr-acts .btn {
+      flex: 1 1 42%;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+</style>
+
+<script>
+  import { initTrollstigen } from "@/lib/trollstigen/trollstigen";
+  const root = document.querySelector<HTMLElement>("[data-tr]");
+  if (root) initTrollstigen(root);
+</script>

@@ -1548,6 +1548,41 @@ a list of beaches, because he goes to new ones all the time.
   has ten kinds, and says which. iNaturalist hides where pinto abalone are, so they aren't here.
 - **Photos** are CC0 or CC BY with the name shown. `PICKS` holds the ones chosen by eye.
 
+## Driving up Trollstigen (`/trollstigen/`)
+
+A full-screen drive up the real road in a small red car, about five minutes if you're careful. It
+has its own page, linked from the Trollstigen session, and isn't on Things to try.
+
+- **Nothing keeps you on the road.** The car is a solid body on four springs
+  (`src/lib/trollstigen/car.ts`): it grips, slides, leaves the ground, rolls and falls, and the
+  ground under it is the survey, everywhere on the mountain. Birches slow it, boulders stop it, and
+  the guard stones along the edge get knocked off. **Back on the road** (or R) puts it back where it
+  left. Off a wheel onto its roof, it's put back by itself. The result counts falls and the biggest
+  drop.
+- **Controls:** arrows or WASD, space for the handbrake, drag to look round, or a gamepad. On a
+  phone the left thumb steers and the right has gas and brake.
+- **Trucks** keep to their own side and squeeze past if you keep right. Sit in the middle and they
+  stop, honk, edge over, and after 13 seconds back up, so nobody is ever stuck (`drive.ts`). After
+  each one a photo from that day comes up.
+- **What's real:** [`scripts/build-trollstigen.mjs`](../scripts/build-trollstigen.mjs) takes the
+  heights from Kartverket's 1 m survey (a 5 m grid for the walls, 1 m along the road, and which way
+  each 2 m of rock faces in `relief.webp`), the road, its bends' names and the streams from
+  OpenStreetMap, and what grows where from ESA WorldCover. Rock, moss, gravel and asphalt are CC0
+  scans from Poly Haven, pulled toward the colours in the photo from the top.
+- **The end:** the fog lifts and the camera goes to where the photo from the top was taken. That
+  spot was solved by laying the surveyed road over the photo: 25 points along the bends, 2.8 px off
+  at the median in 1,600 px and 17 at worst (`lookout` in the builder). The photo then fades in over
+  the same road.
+- **The drawing** (`scene.ts`, `models.ts`, `ground.glsl.ts`) is three.js, loaded only here. The car
+  and trucks are modelled in code and aren't a real make. A slow machine gets fewer pixels, never
+  fewer frames, and that stops by itself if fewer pixels don't help (a battery saver caps the frame
+  rate whatever you draw).
+- **Changing the data:** bump `VERSION` in the builder. The files are cached for a year at
+  `/trollstigen/v1/`, and the cache rule names that folder only, because `/trollstigen/*` would
+  catch the page.
+- **Checking it:** `?test` puts `window.__tr` on the page: `jump(metres)`, `pilot()` (a careful
+  driver), `hands({gas, brake, steer, hand})`, `look(yaw)`, and `without("plants")` for timing.
+
 ## Reference implementation: Narrow nature (daily puzzle)
 
 A daily puzzle that asks you to read a community rather than a single organism. Six species were

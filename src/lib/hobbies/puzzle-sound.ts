@@ -443,6 +443,80 @@ export function hitSound(tier: SoundTier): void {
   hiss(c, { at: end, d: 0.5, vol: 0.04, type: "highpass", f: 5000 });
 }
 
+/** A truck's horn, two notes at once: long when it can't get by, a short toot for thanks. */
+export function hornSound(thanks = false): void {
+  const c = audio();
+  if (!c) return;
+  for (const at of thanks ? [0, 0.17] : [0])
+    for (const f of [233, 294])
+      tone(c, { at, f, d: thanks ? 0.11 : 0.62, vol: thanks ? 0.07 : 0.11, wave: "sawtooth", cut: 900, attack: 0.02 });
+}
+
+/** The car hitting something: a thud, with tin in it when it's hard. `hard` is metres a second. */
+export function crashSound(hard: number): void {
+  const c = audio();
+  if (!c) return;
+  const k = Math.min(1, hard / 14);
+  hiss(c, { d: 0.12 + k * 0.3, vol: 0.12 + k * 0.4, f: 700 + k * 900, to: 160 });
+  tone(c, { f: 90, to: 38, d: 0.2 + k * 0.16, vol: 0.12 + k * 0.24, wave: "sine" });
+  if (k > 0.3) hiss(c, { at: 0.03, d: 0.22, vol: k * 0.16, type: "bandpass", f: 2600, q: 3 });
+}
+
+/** Through the leaves of a tree. */
+export const rustleSound = play((c) =>
+  hiss(c, { d: 0.35, vol: 0.2, type: "highpass", f: 2200, q: 0.5 }),
+);
+
+/** Rubbing the wall. */
+export const scrapeSound = play((c) =>
+  hiss(c, { d: 0.12, vol: 0.16, type: "bandpass", f: 700, q: 0.7 }),
+);
+
+/**
+ * A small engine that follows the car: call it with how fast it's going, 0
+ * to 1, every frame or so, and null to switch it off. Quiet on purpose.
+ */
+let engine: { o: OscillatorNode; p: OscillatorNode; g: GainNode; lp: BiquadFilterNode } | null = null;
+export function engineSound(speed: number | null): void {
+  if (speed === null || muted || !unlocked) {
+    if (engine && ctx) {
+      const { o, p, g } = engine;
+      g.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
+      o.stop(ctx.currentTime + 0.5);
+      p.stop(ctx.currentTime + 0.5);
+      engine = null;
+    }
+    return;
+  }
+  const c = audio();
+  if (!c || !out) return;
+  if (!engine) {
+    const o = c.createOscillator();
+    const p = c.createOscillator();
+    const g = c.createGain();
+    const lp = c.createBiquadFilter();
+    o.type = "sawtooth";
+    p.type = "square";
+    lp.type = "lowpass";
+    g.gain.value = 0;
+    o.connect(lp);
+    p.connect(lp);
+    lp.connect(g).connect(out);
+    o.start();
+    p.start();
+    engine = { o, p, g, lp };
+  }
+  // Up through four gears, so the note climbs and drops back.
+  const gear = Math.min(3.999, speed * 4);
+  const rev = 0.35 + 0.65 * (gear - Math.floor(gear)) + Math.floor(gear) * 0.06;
+  const f = 38 + rev * 42;
+  const t = c.currentTime;
+  engine.o.frequency.setTargetAtTime(f, t, 0.07);
+  engine.p.frequency.setTargetAtTime(f / 2, t, 0.07);
+  engine.lp.frequency.setTargetAtTime(190 + rev * 260, t, 0.08);
+  engine.g.gain.setTargetAtTime(0.045 + speed * 0.05, t, 0.1);
+}
+
 /** A banner or a stamp landing. */
 export const stampSound = play((c) => {
   hiss(c, { d: 0.08, vol: 0.55, f: 900 });
