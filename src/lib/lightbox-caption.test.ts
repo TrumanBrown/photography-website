@@ -118,6 +118,15 @@ describe("lightbox captions", () => {
     expect(readCaption(undefined)).toEqual({ caption: "", exif: "" });
   });
 
+  it("links to every photo of the animal when there's more than this one", () => {
+    const data = { pswpCaption: "A tapir", pswpAnimal: "Baird's tapir" };
+    expect(readCaption({ ...data, pswpMore: "See all 4" }).more).toEqual({
+      text: "See all 4",
+      href: "/photographs/?q=Baird%27s+tapir",
+    });
+    expect(readCaption(data).more).toBeUndefined();
+  });
+
   it("knows when a photograph is zoomed or dragged off its place", () => {
     const fitted = {
       currZoomLevel: 0.2,

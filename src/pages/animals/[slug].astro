@@ -19,6 +19,7 @@ import {
   sameFile,
   type AnimalGroup,
 } from "@/lib/animals";
+import { moreOfAnimal } from "@/lib/find-build";
 import {
   formatExif,
   sessionSlug,
@@ -41,6 +42,7 @@ interface Props {
 const { group } = Astro.props;
 const sessions = sortSessions(await getCollection("sessions"));
 const photos = photosOf(group, sessions);
+const moreOf = await moreOfAnimal(sessions);
 
 const allImages = import.meta.glob<{ default: ImageMetadata }>(
   "/src/content/sessions/**/images/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}",
@@ -69,6 +71,7 @@ const resolved = (
         caption: image.caption ?? "",
         alt: image.alt || image.caption || group.name,
         animal: captionAnimal(image.caption ?? ""),
+        more: moreOf(image.caption),
         exif: formatExif(image.exif),
         fullUrl: image.fullUrl ?? mod.default.src,
         fullWidth: image.width,
@@ -173,6 +176,8 @@ const others = ANIMALS.filter((g) => g.slug !== group.slug);
                         data-pswp-width={img.fullWidth}
                         data-pswp-height={img.fullHeight}
                         data-pswp-caption={img.caption}
+                        data-pswp-animal={img.more?.animal}
+                        data-pswp-more={img.more?.text}
                         data-pswp-exif={img.exif}
                         data-pswp-filename={img.file}
                         class="frame"

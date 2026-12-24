@@ -26,6 +26,8 @@ export const TOOLBAR = 60;
 export interface CaptionText {
   caption: string;
   exif: string;
+  /** The way to every photo of its animal, when there's more than this one. */
+  more?: { text: string; href: string };
 }
 
 interface Point {
@@ -33,11 +35,24 @@ interface Point {
   y: number;
 }
 
-/** A gallery link's caption and capture line (data-pswp-caption, data-pswp-exif). */
+/**
+ * What a gallery link says about its photo: data-pswp-caption, data-pswp-exif,
+ * and data-pswp-animal with data-pswp-more, the animal and the words of the
+ * link to every photo of it.
+ */
 export function readCaption(data: DOMStringMap | undefined): CaptionText {
+  const animal = data?.pswpAnimal?.trim();
+  const more = data?.pswpMore?.trim();
   return {
     caption: data?.pswpCaption?.trim() ?? "",
     exif: data?.pswpExif?.trim() ?? "",
+    ...(animal &&
+      more && {
+        more: {
+          text: more,
+          href: `/photographs/?${new URLSearchParams({ q: animal })}`,
+        },
+      }),
   };
 }
 
@@ -80,6 +95,7 @@ interface Slide {
   currZoomLevel: number;
   pan: Point;
   bounds: { center: Point };
+  isActive?: boolean;
 }
 
 /** Whether a photograph is where it was fitted: not zoomed in, not dragged. */
@@ -92,7 +108,7 @@ export function atRest(
   );
 }
 
-/** Fill a caption with text nodes only, so a caption can never inject markup. */
+/** Fill a caption with text, never markup, so a caption can't inject any. */
 function fillCaption(el: HTMLElement, text: CaptionText): void {
   el.replaceChildren();
   if (text.caption) {
@@ -100,6 +116,19 @@ function fillCaption(el: HTMLElement, text: CaptionText): void {
     line.className = "pswp__caption-text";
     line.textContent = text.caption;
     el.append(line);
+  }
+  if (text.more) {
+    const link = document.createElement("a");
+    link.className = "pswp__caption-more";
+    link.href = text.more.href;
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = " →";
+    link.append(text.more.text, arrow);
+    // PhotoSwipe takes any press on a slide as a tap or a drag of the photo.
+    for (const type of ["pointerdown", "pointerup", "click"])
+      link.addEventListener(type, (event) => event.stopPropagation());
+    el.append(link);
   }
   if (text.exif) {
     const line = document.createElement("span");
@@ -142,13 +171,19 @@ export function lightboxCaptions() {
     const text = readCaption(data.element?.dataset);
     const caption = measure(
       text,
-      `${viewport.x} ${text.caption}\n${text.exif}`,
+      `${viewport.x} ${text.caption}\n${text.exif}\n${text.more?.text}`,
     );
     return slidePadding(
       viewport,
       { x: Number(data.width) || 0, y: Number(data.height) || 0 },
       caption,
     );
+  }
+
+  /** Tab reaches the link of the photograph on screen, not its neighbours'. */
+  function reachable(el: HTMLElement | undefined, on: boolean): void {
+    const link = el?.querySelector("a");
+    if (link) link.tabIndex = on ? 0 : -1;
   }
 
   /** Put a slide's caption under its photograph as fitted. */
@@ -165,6 +200,7 @@ export function lightboxCaptions() {
     if (slide.holderElement && el.parentElement !== slide.holderElement) {
       slide.holderElement.prepend(el);
     }
+    reachable(el, Boolean(slide.isActive));
     const photoHeight = slide.height * slide.zoomLevels.initial;
     el.style.top = `${captionTop(slide.bounds.center.y, photoHeight)}px`;
     return el;
@@ -180,9 +216,14 @@ export function lightboxCaptions() {
       const el = rest ? place(slide) : placed.get(slide);
       el?.classList.toggle("pswp__caption--away", !rest);
     });
+    lightbox.on("slideActivate", ({ slide }) => {
+      reachable(placed.get(slide), true);
+    });
     // A slide swiped away is put back as it was fitted.
     lightbox.on("slideDeactivate", ({ slide }) => {
-      placed.get(slide)?.classList.remove("pswp__caption--away");
+      const el = placed.get(slide);
+      el?.classList.remove("pswp__caption--away");
+      reachable(el, false);
     });
     lightbox.on("slideDestroy", ({ slide }) => {
       placed.get(slide)?.remove();

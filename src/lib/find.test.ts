@@ -4,6 +4,7 @@ import {
   didYouMean,
   find,
   headingFor,
+  moreOf,
   rowsOf,
   singular,
   speciesOf,
@@ -65,6 +66,9 @@ const SESSIONS: [
       "Ground crab spider (Xysticus), Puget Sound",
       "Yellow inflatable duck floating beside a pier, Puget Sound",
       "Two geese, Puget Sound",
+      "Two Puget Sound garter snakes (Thamnophis sirtalis pickeringii), Puget Sound",
+      "Puget Sound garter snake (Thamnophis sirtalis pickeringii), Puget Sound",
+      "Common garter snake (Thamnophis sirtalis), Puget Sound",
       "Three black oystercatchers (Haematopus bachmani), Puget Sound",
     ],
   ],
@@ -156,6 +160,29 @@ describe("finding an animal", () => {
       name: "Keel-billed toucan",
       count: 1,
     });
+  });
+});
+
+describe("every photo of an animal", () => {
+  const more = (caption: string) => moreOf(finder, caption)?.text;
+
+  it("counts the species, not its neighbours from the same place", () => {
+    expect(captions("Puget Sound garter snake")).toEqual([
+      "Two Puget Sound garter snakes",
+      "Puget Sound garter snake",
+    ]);
+    expect(
+      more("Puget Sound garter snake (Thamnophis sirtalis pickeringii), X"),
+    ).toBe("See all 2 photographs of it");
+  });
+
+  it("says the kind when that's all the caption knows", () => {
+    expect(more("Crab (Armases americanum), X")).toBe("See all 2 crabs");
+  });
+
+  it("has nothing to offer for a single photo or a plain caption", () => {
+    expect(more("Snowcap (Microchera albocoronata), X")).toBeUndefined();
+    expect(more("A brown salamander, X")).toBeUndefined();
   });
 });
 

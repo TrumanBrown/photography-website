@@ -12,6 +12,8 @@ import {
   copyrightLine,
   splitSessionTitle,
 } from "@/lib/sessions";
+import type { More } from "@/lib/find";
+import { moreOfAnimal } from "@/lib/find-build";
 import { jsonForScript } from "@/lib/html";
 import { licenseFields } from "@/lib/prints";
 import { siteConfig } from "../../../site.config";
@@ -65,6 +67,8 @@ type Resolved = {
   caption?: string;
   /** Alt text, link names and search data: the fuller line when there is one. */
   alt?: string;
+  /** Its animal, and how many photos of it there are, when there's another. */
+  more?: More;
   exif: string;
   fullUrl: string;
   // The original's size. src is prebuild's 2400 px build copy, so the
@@ -79,6 +83,10 @@ type Resolved = {
 // to be on screen quickly, so it matches a width the grid already generates
 // rather than adding a bespoke, heavier variant.
 const VIEW_MAX_WIDTH = 1600;
+
+const moreOf = await moreOfAnimal(
+  sortSessions(await getCollection("sessions")),
+);
 
 const resolved: Resolved[] = await Promise.all(
   imageList.map(async (img) => {
@@ -111,6 +119,7 @@ const resolved: Resolved[] = await Promise.all(
       file: img.file,
       caption: img.caption,
       alt: img.alt || img.caption,
+      more: moreOf(img.caption),
       exif: formatExif(img.exif),
       fullUrl,
       fullWidth: img.width,
@@ -304,6 +313,8 @@ const structuredData = {
                         data-pswp-width={img.fullWidth}
                         data-pswp-height={img.fullHeight}
                         data-pswp-caption={img.caption ?? ""}
+                        data-pswp-animal={img.more?.animal}
+                        data-pswp-more={img.more?.text}
                         data-pswp-exif={img.exif}
                         data-pswp-filename={img.file}
                         class="frame"

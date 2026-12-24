@@ -266,11 +266,6 @@ export function find(finder: Finder, query: string): Found {
       continue;
     (about.some((i) => has(entry.name, i)) ? first : rest).push(entry);
   }
-  const matched = [...first, ...rest];
-  found.photos = matched.map((entry) => entry.photo);
-  for (const { s } of found.photos)
-    found.counts.set(s, (found.counts.get(s) ?? 0) + 1);
-
   found.kind =
     words.length === 1 && kindAt.length
       ? finder.index.kinds[finder.kindWords.get(words[0])!][0]
@@ -281,6 +276,18 @@ export function find(finder: Finder, query: string): Found {
             named.every((w) => words.includes(w))
           );
         })?.[0];
+
+  // A species by its whole name is that one, not others from the place it's
+  // named for: "Tapir Valley tree frog" isn't every tree frog in Tapir Valley.
+  const isNamed = (entry: Entry) => {
+    const own = new Set(searchWords(entry.species));
+    return own.size === words.length && words.every((word) => own.has(word));
+  };
+  const named = found.kind ? [] : [...first, ...rest].filter(isNamed);
+  const matched = named.length ? named : [...first, ...rest];
+  found.photos = matched.map((entry) => entry.photo);
+  for (const { s } of found.photos)
+    found.counts.set(s, (found.counts.get(s) ?? 0) + 1);
 
   const species = new Map<string, number>();
   for (const entry of matched)
@@ -296,6 +303,27 @@ export function find(finder: Finder, query: string): Found {
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   return found;
+}
+
+export interface More {
+  /** What to search for: "Red-eyed tree frog". */
+  animal: string;
+  text: string;
+  photos: FindPhoto[];
+}
+
+/**
+ * Every photo of the animal a caption names, and how to say so: "See all 8
+ * photographs of it", or "See all 12 katydids" where the caption goes no
+ * further than the kind. Nothing when this photo is the only one.
+ */
+export function moreOf(finder: Finder, caption: string): More | undefined {
+  const animal = speciesOf(caption);
+  if (!animal) return undefined;
+  const { photos, kind } = find(finder, animal);
+  if (photos.length < 2) return undefined;
+  const what = kind ? kind.toLowerCase() : "photographs of it";
+  return { animal, text: `See all ${photos.length} ${what}`, photos };
 }
 
 /** Letters to change, add, drop or swap to turn one word into the other. */

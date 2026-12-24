@@ -12,12 +12,15 @@ import {
   didYouMean,
   find,
   headingFor,
+  moreOf,
   rowsOf,
   shown,
+  speciesOf,
   type Finder,
   type FindIndex,
   type FindPhoto,
   type Found,
+  type More,
 } from "./find";
 
 const INDEX_URL = "/photographs/photos.json";
@@ -194,6 +197,14 @@ function pageView(search: (query: string) => void, wide: MediaQueryList) {
     cards.set(card.getAttribute("href") ?? "", card);
 
   let drawing = 0;
+  /** What the search on the page found. */
+  let showing = new Set<FindPhoto>();
+  const animals = new Map<string, More | undefined>();
+  const moreOfIt = (finder: Finder, caption: string): More | undefined => {
+    const animal = speciesOf(caption);
+    if (!animals.has(animal)) animals.set(animal, moreOf(finder, caption));
+    return animals.get(animal);
+  };
   let open = false;
 
   /** Swap the lead photo and the cards for the results, once per search. */
@@ -289,6 +300,18 @@ function pageView(search: (query: string) => void, wide: MediaQueryList) {
     frame.dataset.pswpCaption = photo.caption;
     if (photo.exif) frame.dataset.pswpExif = photo.exif;
     frame.dataset.pswpFilename = photo.file;
+    const more = moreOfIt(finder, photo.caption);
+    // No way on to what's already here.
+    if (
+      more &&
+      !(
+        more.photos.length === showing.size &&
+        more.photos.every((p) => showing.has(p))
+      )
+    ) {
+      frame.dataset.pswpAnimal = more.animal;
+      frame.dataset.pswpMore = more.text;
+    }
     // Its address on its session's page, which stays the same.
     frame.dataset.pswpLink = href;
     frame.dataset.pswpSession = session.slug;
@@ -332,6 +355,7 @@ function pageView(search: (query: string) => void, wide: MediaQueryList) {
 
   function draw(finder: Finder, photos: FindPhoto[]): void {
     const mine = ++drawing;
+    showing = new Set(photos);
     const { ratio, most } = wide.matches ? ROWS.wide : ROWS.narrow;
     const rows = rowsOf(photos, ratio, most);
     const rowNode = (row: (typeof rows)[number]) => {

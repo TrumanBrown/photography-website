@@ -9,6 +9,8 @@
  *   data-pswp-height={intrinsicHeight}
  *   data-pswp-caption={optional caption}
  *   data-pswp-exif={optional capture settings line}
+ *   data-pswp-animal={optional, the animal it names}
+ *   data-pswp-more={with it, the words of the link to every photo of it}
  *   data-pswp-link={optional address to share instead of this page's}
  *   data-pswp-session={optional session slug, when the page isn't the session's}
  * and contain a thumbnail <img> child. The caption and capture line sit under
@@ -500,6 +502,36 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  /* Every photograph of the animal: the only thing in a caption to press. */
+  .pswp__caption-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    white-space: pre;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.45);
+    text-underline-offset: 3px;
+  }
+  .pswp--ui-visible
+    .pswp__caption:not(.pswp__caption--away)
+    .pswp__caption-more {
+    pointer-events: auto;
+  }
+  .pswp__caption-more:hover {
+    text-decoration-color: currentColor;
+  }
+  .pswp__caption-more:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  @media (pointer: coarse) {
+    .pswp__caption-more {
+      min-height: 40px;
+    }
   }
 
   .pswp__caption-exif {
