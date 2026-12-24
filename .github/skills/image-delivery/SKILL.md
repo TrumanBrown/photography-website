@@ -72,6 +72,7 @@ Truman checks against the iCloud original, so check the same way.
 - 2026-10-15: build copies approved on "no visible difference to customers". The next day he asked for the change and the saving to be explained "very very simply" in the README.
 - 2026-10-16: "the wbesite (on the left) is not full res like the icloud original" after going back to a photo (`ee999ba`).
 - 2026-10-16: "on mobile the captions are going over the image, never allow that" (`2775351`).
+- 2026-12-24, on the mock of a link in the viewer from an animal to every photo of it (three versions, `mocks/december-ideas/more-of-it/`): "more of that animal is good as well... push that to live as well". Version B, the line under the caption, is the one that shipped.
 
 ## Hard-won lessons
 
@@ -91,6 +92,7 @@ Truman checks against the iCloud original, so check the same way.
 14. **Priority hints did nothing on the live site** (2026-12-22). Giving the archive's cards `fetchpriority="low"`, or the first plate `"high"`, changed nothing on a throttled phone: neither Static Web Apps nor Blob acts on the priority, so every picture on the page shares the line equally. What worked was not asking for the others yet. On a phone they're out of the layout (`[data-after-first]` in global.css, `first-picture.ts`) until the first picture is in, the first scroll or 2.5 s, which took the lead photo from 2.7 to 1.7 s. Test an idea like this on the live page by serving it edited HTML through Playwright's `route`, before building it. An `eager` image loads even with `display: none`, so the ones that wait must be lazy.
 15. **Every second photo on the animal pages said "The image cannot be loaded"** (2026-12-04 to 2026-12-24). The lightbox took every `a` in the gallery as a photo, and those pages have a session link under each one, so Salamanders counted 60 photos instead of 30 and every second one was blank. Nobody pressed the arrow past the first photo. It takes only `a[data-pswp-width]` now. A gallery with links in its captions is fine, but open one, step with the arrows and read the counter against the number of photos.
 16. **A file a script fetches can hold variant addresses, if it's JSON.** The archive's search index (`/photographs/photos.json`) lists every photo's copies as `/_astro/` paths, and `sync-variants.mjs` rewrote only HTML and CSS, so every result would have been a 404 on the live site and fine on the dev server. It rewrites `.json` too now, with a test. Scripts are still left alone (hobby-pages lesson 22).
+17. **PhotoSwipe takes every press on a slide.** The link in the caption opened nothing until its own `pointerdown`, `pointerup` and `click` stopped there. Captions of the slides either side exist too, so their links are out of the Tab order until their photo is on screen, and a caption's height is remembered by what it says, since the same photo has the link in one gallery and not in another (`lightbox-caption.ts`).
 
 ## Gotchas
 
