@@ -161,6 +161,15 @@ export function initWhatWasThat(root: HTMLElement): void {
     style.width = `${rect.w}px`;
     style.height = `${rect.h}px`;
   };
+  /** A place for a print of this shape, out of sight under another one. */
+  const under = (over: Rect, shape: Size): Rect => {
+    const size = fit(shape.w / shape.h, over.w * 0.9, over.h * 0.9);
+    return {
+      x: over.x + (over.w - size.w) / 2,
+      y: over.y + (over.h - size.h) / 2,
+      ...size,
+    };
+  };
   /** Where a print was, written as a transform of where it is now. */
   const from = (now: Rect, was: Rect) =>
     `translate(${was.x - now.x}px, ${was.y - now.y}px) scale(${was.w / now.w}, ${was.h / now.h})`;
@@ -177,6 +186,8 @@ export function initWhatWasThat(root: HTMLElement): void {
   let screen = 0;
   let bad: Print | null = null;
   let good: Print | null = null;
+  /** The good photo, already up behind the bad one while you decide. */
+  let behind: Print | null = null;
   let bigIsBad = false;
   let review = false;
 
@@ -322,7 +333,7 @@ export function initWhatWasThat(root: HTMLElement): void {
   function showQuestion(play: Play, first: boolean): void {
     set("ask");
     review = bigIsBad = false;
-    good = null;
+    good = behind = null;
     end.hidden = after.hidden = true;
     meter();
     say(title, "What was that?");
@@ -334,10 +345,41 @@ export function initWhatWasThat(root: HTMLElement): void {
   function hang(play: Play): HTMLElement {
     const rect = askRect(play.pics.bad, stageSize(), captionRoom());
     if (bad) put(bad, rect);
+    const mine = screen;
+    // Once the bad one has landed on the table, so it hides what's under it.
+    setTimeout(() => {
+      void load(play)?.then(([, came]) => {
+        if (came && mine === screen && state === "ask") tuck(play);
+      });
+    }, 460);
     load(play);
     load(deck[at + 1]);
     load(deck[at + 2]);
     return placeLine(rect, play);
+  }
+
+  /** Put the good photo up behind the bad one, where the turn starts from, so
+   *  the browser has drawn it before it has to move. */
+  function tuck(play: Play): void {
+    behind?.node.remove();
+    behind = null;
+    const { good: photo, bad: question } = play.pics;
+    if (!photo || !bad) return;
+    const { big } = pairRects(
+      question,
+      photo,
+      stageSize(),
+      captionRoom(),
+      phone(),
+    );
+    behind = print(photo, "");
+    const { node } = behind;
+    node.setAttribute("aria-hidden", "true");
+    node.dataset.rehearsal = "";
+    node.style.zIndex = "1";
+    put(behind, big);
+    node.style.transform = from(big, under(bad.rect, big));
+    stage.append(node);
   }
 
   /** The question's line: one line, even under a photo narrower than it. */
@@ -505,7 +547,13 @@ export function initWhatWasThat(root: HTMLElement): void {
     let goodWas = good?.rect;
     if (!good) {
       if (photo && came) {
-        good = print(photo, `The good photo of ${aName(play.name)}.`);
+        good = behind ?? print(photo, "");
+        const { node } = good;
+        node.removeAttribute("aria-hidden");
+        delete node.dataset.rehearsal;
+        node.style.transform = "";
+        const img = node.querySelector("img");
+        if (img) img.alt = `The good photo of ${aName(play.name)}.`;
       } else {
         const node = el("div", "print none");
         node.append(
@@ -517,19 +565,10 @@ export function initWhatWasThat(root: HTMLElement): void {
         );
         good = { node, rect: goodRect };
       }
+      behind = null;
       good.node.style.zIndex = "1";
-      stage.append(good.node);
-      // It starts out of sight under the bad one.
-      const under = fit(
-        goodRect.w / goodRect.h,
-        badWas.w * 0.9,
-        badWas.h * 0.9,
-      );
-      goodWas = {
-        x: badWas.x + (badWas.w - under.w) / 2,
-        y: badWas.y + (badWas.h - under.h) / 2,
-        ...under,
-      };
+      if (!good.node.isConnected) stage.append(good.node);
+      goodWas = under(badWas, goodRect);
     }
     put(bad, badRect);
     put(good, goodRect);
@@ -642,6 +681,11 @@ export function initWhatWasThat(root: HTMLElement): void {
 
   /* ---------- The wall ---------- */
 
+  const smallOf = ({ pics }: Play): Picture => ({
+    ...pics.bad,
+    src: pics.bad.small,
+  });
+
   function wall(first: boolean): void {
     const small = phone();
     const under = small ? 20 : 26;
@@ -668,10 +712,10 @@ export function initWhatWasThat(root: HTMLElement): void {
         );
         button.style.cssText = `left:${box.x}px;top:${box.y + top}px;width:${box.w}px`;
         const { bad: photo } = play.pics;
-        const img = new Image(photo.w, photo.h);
+        const { img } = picture(
+          box.w * devicePixelRatio > 520 ? photo : smallOf(play),
+        );
         img.alt = "";
-        img.src = box.w * devicePixelRatio > 520 ? photo.src : photo.small;
-        img.style.height = `${box.h}px`;
         const label = el("span", "under");
         label.append(el("span", `mark ${ok ? "yes" : "no"}`));
         if (!small)
@@ -724,11 +768,7 @@ export function initWhatWasThat(root: HTMLElement): void {
     );
     copyKey.textContent = "Copy that";
     upcoming = dealt(games);
-    const smalls = deck.map(({ pics }) => {
-      const img = new Image();
-      img.src = pics.bad.small;
-      return img.decode().catch(() => undefined);
-    });
+    const smalls = deck.map((play) => picture(smallOf(play)).ready);
     void Promise.all(smalls).then(() => {
       if (mine !== screen) return;
       wall(!back);
@@ -953,6 +993,7 @@ export function initWhatWasThat(root: HTMLElement): void {
       if (state === "ask") {
         const rect = askRect(deck[at].pics.bad, now, captionRoom());
         put(bad, rect);
+        if (behind) tuck(deck[at]);
         placeLine(rect, deck[at]);
       } else if (state === "told" && good) {
         reveal(deck[at], false);

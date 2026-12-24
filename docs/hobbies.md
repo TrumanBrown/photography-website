@@ -2605,7 +2605,7 @@ the final diversion).
 
 **The pictures.** The component runs each one through Astro's `getImage` (up to 1,500 px, plus a 480 px copy of the bad ones for the wall) and writes the addresses into the page's `data-pics`. The script can't import them: the deploy moves every built picture to Blob and rewrites addresses only in HTML, CSS and JSON. The next two rounds load while you look at one, and a picture is decoded before it shows. Saving the wall asks for the photos again with CORS (`loadPlate`), or the canvas couldn't be saved once they come from Blob.
 
-**The motion.** The bad photo slides off with a small tilt and the good one grows out from behind it. They're two prints on a table, never a morph from one photo into the other. Everything that moves is a transform or an opacity, any press settles what's still moving, and under reduced motion it all lands at once.
+**The motion.** The bad photo slides off with a small tilt and the good one grows out from behind it. They're two prints on a table, never a morph from one photo into the other. While you're still deciding, the good photo already sits behind the bad one, hidden by it and from screen readers, so the browser has drawn it before it moves. That took the turn's longest gap between frames from 35 ms to 13. Everything that moves is a transform or an opacity, any press settles what's still moving, and under reduced motion it all lands at once.
 
 ### How the rounds were picked
 
