@@ -25,7 +25,7 @@ export const siteConfig = {
    * the title, photo and domain.
    */
   siteDescription:
-    "Wildlife and landscape photos from Washington and beyond, six nature toys and five daily puzzles.",
+    "Wildlife and landscape photos from Washington and beyond, six nature toys, five daily puzzles and a photo game.",
 
   /** Apex domain (no scheme, no www). www is bound automatically by SWA. */
   domain: "trumanbrown.com",

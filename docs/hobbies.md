@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands and five daily puzzles are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream and One day on Earth are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)).
+> Status: the shell, six islands, five daily puzzles and a photo game are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream and One day on Earth are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos.
 
 ---
 
@@ -474,13 +474,14 @@ Like the other islands, the loop pauses offscreen and when the tab is hidden, an
 
 ## Daily puzzles
 
-Things to try has two groups: **Daily puzzles** on top and **Hobbies** under them, on /hobbies/
-and in the band at the foot of /photographs/. A hobby JSON with `"kind": "puzzle"` is a daily
+Things to try has three groups: **Daily puzzles** on top, **Hobbies** under them and **My photos**
+([What was that?](#what-was-that), since 2026-12-24) last, on /hobbies/ and in the band at the foot
+of /photographs/. A hobby JSON with `"kind": "puzzle"` is a daily
 puzzle: `sortHobbies` puts the puzzles first, the page shows them under their own heading, and
 their page takes the whole screen with no header or footer, as Narrow nature's does
 ([src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro)). Truman picked this
 over a separate top-level section on 2026-11-28: no URL moves, no new menu item, and the hobbies
-stay findable. Every count says the same thing, "6 hobbies and 5 daily puzzles"
+stay findable. Every count says the same thing, "6 hobbies, 5 daily puzzles and a photo game"
 (`thingsToTryLine` in [src/lib/hobbies.ts](../src/lib/hobbies.ts)).
 
 The front door's Things to try row shows only Narrow nature and the hobbies (`frontDoorPlates`),
@@ -2583,6 +2584,55 @@ Service's own line that only the Muddy Fork and the Ohanapecosh drain to the Col
 Peak's "about 140,000 years ago", which USGS dates differently (60,000 to 50,000 years ago for
 the final diversion).
 
+## What was that?
+
+`/hobbies/what-was-that/` is a game made of my worst animal photos. You see one bad photo and pick from four animals. Then the bad one moves aside and the good photo of the same animal comes up from under it, or an empty frame that says "I never got a better one." Ten photos is a game, and it ends on a wall of the ten with your marks, a line to copy and the wall as one picture to save.
+
+| Part                                    | Where                                                                                                                 |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Page entry                              | `src/content/hobbies/what-was-that.json`, with `"kind": "photos"`, which puts it under My photos                      |
+| Markup and styles                       | [src/components/hobbies/WhatWasThat.astro](../src/components/hobbies/WhatWasThat.astro)                               |
+| The page's behaviour                    | [src/lib/hobbies/what-was-that.ts](../src/lib/hobbies/what-was-that.ts)                                               |
+| The deal, the layout sums and the words | [src/lib/hobbies/what-was-that-game.ts](../src/lib/hobbies/what-was-that-game.ts), tested in `what-was-that.test.ts` |
+| The rounds                              | [src/lib/hobbies/what-was-that.json](../src/lib/hobbies/what-was-that.json)                                           |
+| The pictures                            | `src/assets/hobbies/what-was-that/`                                                                                   |
+
+**The page.** A `photos` game keeps the site's header and footer and has the rest of the page to itself, with no intro above it: the photo, the question and the four answers fit one screen, on a phone too (390 by 664, an iPhone with Safari's bars showing). It's wider than the other hobby pages because the bad photo being big is the joke, and the header lines up with it on this page only. The first question is in the HTML, so it shows before the script runs and nothing moves until a press.
+
+**A game.** Everyone's first game is the same ten in the same order, with the answers in the same places, so two people can compare. Go again deals the other ten, shuffled, and after that the two sets take turns. Nothing is saved between visits. Keys 1 to 4 answer, Enter or the right arrow goes on, and Escape closes a photo you opened from the wall. The small photo of a pair is a button that brings it up big.
+
+**Nothing gives the answer away.** The pictures have six-character names that mean nothing, the bad photo's alt text says only that it's a bad photo until you've picked, and the card's caption says "The back of something", because its drawing is the first question's photo.
+
+**The pictures.** The component runs each one through Astro's `getImage` (up to 1,500 px, plus a 480 px copy of the bad ones for the wall) and writes the addresses into the page's `data-pics`. The script can't import them: the deploy moves every built picture to Blob and rewrites addresses only in HTML, CSS and JSON. The next two rounds load while you look at one, and a picture is decoded before it shows. Saving the wall asks for the photos again with CORS (`loadPlate`), or the canvas couldn't be saved once they come from Blob.
+
+**The motion.** The bad photo slides off with a small tilt and the good one grows out from behind it. They're two prints on a table, never a morph from one photo into the other. Everything that moves is a transform or an opacity, any press settles what's still moving, and under reduced motion it all lands at once.
+
+### How the rounds were picked
+
+Every bad photo comes from my own iNaturalist, from a sighting that's research grade. In December 2026 all of my research-grade birds, mammals, reptiles, amphibians and fish, and the first photo of every other animal, went onto numbered contact sheets, and the ones that were bad, funny and still fair were looked at close up. Fair means the animal is there and someone paying attention has a chance. The three wrong answers are animals I've also seen in that area. The good photo is mine too, from a session on the site or another sighting of the same species.
+
+Left out on purpose:
+
+- Any photo with a person in it, a hand included, and anything with a house number or a view near home (the bird feeder camera, a cardinal on a driveway).
+- A place closer than the state or country when iNaturalist hides the exact spot.
+- Bad photos that weren't funny, mostly birds too far off to tell apart.
+- A two-toed sloth, two kiangs and a kangaroo rat, whose photos on the site are the same bad ones.
+- Good spares for a third game: a terciopelo coiled behind vines, a boat-billed heron behind leaves and a killdeer through a fence.
+
+### Adding a round
+
+1. Make the pictures: WebP, 1,500 px on the longest side at most, with no metadata, and a new random six-character name each, never the animal's:
+
+   ```bash
+   node -e 'require("sharp")(process.argv[1]).rotate().resize({ width: 1500, height: 1500, fit: "inside", withoutEnlargement: true }).webp({ quality: 88 }).toFile("src/assets/hobbies/what-was-that/" + process.argv[2] + ".webp")' photo.jpg t6xq9d
+   ```
+
+   `sharp` drops the location and everything else in the EXIF unless it's told to keep it.
+
+2. Add the round to `what-was-that.json`: `name`, the four `answers` in the order to show them, a `clue` of one short sentence that's true of the photo, `at` (where the animal is, from 0 to 1 across and down, for the two ticks in the margin), and `bad` and `good` with their `file` and `when` ("Tacoma, Washington, November 2025"). `good` is `null` when there isn't one, and `onSite` says the bad one is in the archive anyway.
+3. Rounds are dealt ten at a time, so new ones wait until there are thirty. The first ten stay as they are, since people compare them.
+4. `npx vitest run src/lib/hobbies/what-was-that.test.ts` checks the answers, the clue, the names, and that every picture is there and used once.
+
 ## Photo galleries (`hobby-media`)
 
 Any hobby can show a photo gallery, a hero image up top plus a thumbnail grid, each click opening the full-resolution original in the same PhotoSwipe lightbox the photography pages use. It's driven by the optional `media` field on the hobby (`hero` + `gallery`), with `mediaTitle` setting the heading (e.g. "My tank"). The render lives in [src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro) and only appears when `media` is present.
@@ -2637,6 +2687,7 @@ The section pairs each playful interactive with something real and personal, so 
 - **Birding**: my life list from iNaturalist, written into the page at build time with the rarest species as cards, plus a written "spark bird" story beside my own photo of that bird.
 - **Herping**: the game's reveal photos are real CC-licensed shots, and below the game a live world map heat-maps every reptile and amphibian I've logged on iNaturalist in tints of ink, on a coarse grid. Tap a country (or the US, then a state) to zoom in to each find and a details grid, with a Reptiles/Amphibians toggle.
 - **Hiking**: Trails I've walked, under the walk: the hikes in my photo archive, newest first, each a card that opens its session ([below](#trails-ive-walked-hiking)).
+- **What was that?**: the photos are the game, and they're all mine.
 
 New hobbies should follow the same pattern: build the game, then add a real personal artifact (photos, a map of real trips, real observations, and so on).
 

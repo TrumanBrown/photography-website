@@ -733,9 +733,8 @@ export function initWhatWasThat(root: HTMLElement): void {
       if (mine !== screen) return;
       wall(!back);
       if (back) {
-        stage
-          .querySelectorAll<HTMLElement>(".wall-item")
-          [seen]?.focus({ preventScroll: true });
+        const items = stage.querySelectorAll<HTMLElement>(".wall-item");
+        items[seen]?.focus({ preventScroll: true });
       } else {
         title.focus({ preventScroll: true });
         scrollTo(0, 0);
