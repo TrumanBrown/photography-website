@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { sortHobbies, thingsToTryLine } from "./hobbies";
 
@@ -41,5 +42,20 @@ describe("thingsToTryLine", () => {
     expect(line(6, 5, 0)).toBe("6 hobbies and 5 daily puzzles");
     expect(line(1, 1, 0)).toBe("1 hobby and a daily puzzle");
     expect(line(6, 0, 0)).toBe("6 hobbies");
+  });
+});
+
+// A merge once dropped a game from the page while its card stayed up, so the
+// page was live with nothing on it (2026-12-24).
+describe("the hobby page", () => {
+  const page = readFileSync("src/pages/hobbies/[slug].astro", "utf8");
+  const dir = "src/content/hobbies/";
+  const islands = readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(readFileSync(dir + f, "utf8")).interactive)
+    .filter(Boolean) as string[];
+
+  it.each(islands)("mounts %s", (name) => {
+    expect(page).toContain(`interactive === "${name}"`);
   });
 });
