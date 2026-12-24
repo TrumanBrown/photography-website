@@ -140,9 +140,11 @@ const hobbies = defineCollection({
     /**
      * Which group of Things to try it sits in: a "puzzle" is a daily game
      * that takes the whole screen (Narrow nature and the puzzles after it),
-     * listed under Daily puzzles above the hobbies. See sortHobbies.
+     * listed under Daily puzzles above the hobbies. A "photos" game is made
+     * of my own photos, listed under My photos below them, and has the page
+     * to itself under the site's header. See sortHobbies.
      */
-    kind: z.enum(["hobby", "puzzle"]).default("hobby"),
+    kind: z.enum(["hobby", "puzzle", "photos"]).default("hobby"),
     /**
      * Which interactive island to mount on the hobby page. One island per
      * hobby; null/omitted renders the page without an interactive.
@@ -161,6 +163,7 @@ const hobbies = defineCollection({
         "how-high",
         "downstream",
         "earth-day",
+        "what-was-that",
       ])
       .nullable()
       .optional(),

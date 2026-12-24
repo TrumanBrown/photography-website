@@ -43,7 +43,13 @@ import {
   fetchSpeciesTotal,
   loadOnce,
 } from "@/lib/hobbies/birding-inat";
-import { hobbySlug, isPuzzle, sortHobbies } from "@/lib/hobbies";
+import {
+  hobbySlug,
+  isHobby,
+  isPhotoGame,
+  isPuzzle,
+  sortHobbies,
+} from "@/lib/hobbies";
 import { instagramUrl } from "@/lib/instagram";
 import { countryOf } from "@/lib/places";
 import { sessionSlug, sortSessions, splitSessionTitle } from "@/lib/sessions";
@@ -90,8 +96,9 @@ const captionSpecies = new Set(
     return m ? [m[1]] : [];
   }),
 ).size;
-const hobbyList = hobbies.filter((h) => !isPuzzle(h));
+const hobbyList = hobbies.filter(isHobby);
 const puzzles = hobbies.filter(isPuzzle);
+const photoGames = hobbies.filter(isPhotoGame);
 const stats = [
   { n: fmt(all.length), label: "Photos", line: "on the site" },
   {
@@ -533,6 +540,18 @@ const srcset = (kind: "land" | "tall") =>
         }
       </span>
     </p>
+    {
+      photoGames.map((g) => (
+        <p class="daily">
+          And a photo game:
+          <span class="pz">
+            <span>
+              <a href={`/hobbies/${hobbySlug(g)}/`}>{g.data.title}</a>
+            </span>
+          </span>
+        </p>
+      ))
+    }
   </section>
 
   <section class="notes glass panel" aria-labelledby="no-h">

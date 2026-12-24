@@ -12,16 +12,29 @@ export function isPuzzle(entry: Hobby): boolean {
   return entry.data.kind === 'puzzle';
 }
 
+/** A game made of my own photos (What was that?) rather than a hobby. */
+export function isPhotoGame(entry: Hobby): boolean {
+  return entry.data.kind === 'photos';
+}
+
+/** Something I actually do: neither a puzzle nor a game of my photos. */
+export function isHobby(entry: Hobby): boolean {
+  return entry.data.kind === 'hobby';
+}
+
+const GROUPS: Hobby['data']['kind'][] = ['puzzle', 'hobby', 'photos'];
+
 /**
  * Sort policy for the hobbies landing page: the daily puzzles first, then
- * the hobbies. Within each, entries with an explicit `order` come first
- * (ascending), then the rest alphabetically by title.
+ * the hobbies, then the games made of my photos. Within each, entries with an
+ * explicit `order` come first (ascending), then the rest alphabetically by
+ * title.
  */
 export function sortHobbies(entries: Hobby[]): Hobby[] {
   const list = [...entries];
   list.sort((a, b) => {
-    const ap = isPuzzle(a);
-    if (ap !== isPuzzle(b)) return ap ? -1 : 1;
+    const group = GROUPS.indexOf(a.data.kind) - GROUPS.indexOf(b.data.kind);
+    if (group) return group;
     const ao = a.data.order;
     const bo = b.data.order;
     if (ao != null && bo != null) return ao - bo;
@@ -48,6 +61,7 @@ const VERBS: Record<string, string> = {
   herping: 'Take the wheel',
   hiking: 'Walk a trail',
   'earth-day': 'Guess the date',
+  'what-was-that': 'Take a guess',
 };
 
 export function hobbyVerb(slug: string): string {
@@ -56,14 +70,18 @@ export function hobbyVerb(slug: string): string {
 
 /**
  * What's in Things to try, said the same way everywhere it's counted: "6
- * hobbies and 5 daily puzzles", or "6 hobbies and a daily puzzle" while
- * there's only one.
+ * hobbies, 5 daily puzzles and a photo game". A group with nothing in it is
+ * left out, and one of something is "a daily puzzle", not "1 daily puzzles".
  */
 export function thingsToTryLine(entries: Hobby[]): string {
-  const puzzles = entries.filter(isPuzzle).length;
-  const hobbies = entries.length - puzzles;
-  const noun = hobbies === 1 ? 'hobby' : 'hobbies';
-  if (!puzzles) return `${hobbies} ${noun}`;
-  const daily = puzzles === 1 ? 'a daily puzzle' : `${puzzles} daily puzzles`;
-  return `${hobbies} ${noun} and ${daily}`;
+  const hobbies = entries.filter(isHobby).length;
+  const some = (n: number, one: string) =>
+    n ? [n === 1 ? `a ${one}` : `${n} ${one}s`] : [];
+  const parts = [
+    `${hobbies} ${hobbies === 1 ? 'hobby' : 'hobbies'}`,
+    ...some(entries.filter(isPuzzle).length, 'daily puzzle'),
+    ...some(entries.filter(isPhotoGame).length, 'photo game'),
+  ];
+  const last = parts.pop();
+  return parts.length ? `${parts.join(', ')} and ${last}` : `${last}`;
 }

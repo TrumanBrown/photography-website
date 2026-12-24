@@ -5,6 +5,7 @@ import { SPECIES as TIDEPOOL_SPECIES } from "@/lib/hobbies/tidepool-species";
 import { BEACHES as TIDEPOOL_BEACHES } from "@/lib/hobbies/tidepool-beaches";
 import fishingWaters from "@/lib/hobbies/fishing-waters.json";
 import howHigh from "@/lib/hobbies/how-high.json";
+import whatWasThat from "@/lib/hobbies/what-was-that.json";
 import hikes from "@/lib/hobbies/hiking-walks.json";
 
 type Hobby = CollectionEntry<"hobbies">;
@@ -41,6 +42,8 @@ export function hobbyFacts(entry: Hobby): string | undefined {
         : "New spot every day";
     case "downstream":
       return "New drop every day · 10 more a day";
+    case "what-was-that":
+      return `${whatWasThat.rounds.length} bad photos · 10 a game`;
   }
   if (dayList) return "New list every day · 10 more a day";
   return undefined;

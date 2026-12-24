@@ -2,6 +2,8 @@
 import { getCollection } from "astro:content";
 import PlateArt from "@/components/PlateArt.astro";
 import {
+  isHobby,
+  isPhotoGame,
   isPuzzle,
   sortHobbies,
   hobbySlug,
@@ -10,10 +12,12 @@ import {
 } from "@/lib/hobbies";
 
 const hobbies = sortHobbies(await getCollection("hobbies"));
-// The daily puzzles on one row, the hobbies on the next, as on /hobbies/.
+// The daily puzzles on one row, the hobbies on the next and the games made of
+// my photos under them, as on /hobbies/.
 const rows = [
   { label: "Daily puzzles", items: hobbies.filter(isPuzzle) },
-  { label: "Hobbies", items: hobbies.filter((h) => !isPuzzle(h)) },
+  { label: "Hobbies", items: hobbies.filter(isHobby) },
+  { label: "My photos", items: hobbies.filter(isPhotoGame) },
 ].filter((r) => r.items.length > 0);
 ---
 

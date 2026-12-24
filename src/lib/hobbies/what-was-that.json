@@ -1,0 +1,364 @@
+{
+  "rounds": [
+    {
+      "name": "Common merganser",
+      "answers": [
+        "Common merganser",
+        "Harbor seal",
+        "Common goldeneye",
+        "Wood duck"
+      ],
+      "clue": "That's the back of one.",
+      "at": [0.55, 0.56],
+      "bad": {
+        "file": "fr7v2w",
+        "when": "Washington, March 2026"
+      },
+      "good": {
+        "file": "mbp46w",
+        "when": "Washington, March 2026"
+      }
+    },
+    {
+      "name": "Eyelash viper",
+      "answers": [
+        "Eyelash viper",
+        "Keel-billed toucan",
+        "Yellow-throated euphonia",
+        "Yellow treefrog"
+      ],
+      "clue": "That's the middle of it.",
+      "at": [0.47, 0.54],
+      "bad": {
+        "file": "hbxbjd",
+        "when": "Bijagua, Costa Rica, August 2026"
+      },
+      "good": null,
+      "onSite": true
+    },
+    {
+      "name": "Douglas's squirrel",
+      "answers": [
+        "Northern flicker",
+        "Steller's jay",
+        "Douglas's squirrel",
+        "Rough-skinned newt"
+      ],
+      "clue": "It's the lump on the trunk.",
+      "at": [0.55, 0.48],
+      "bad": {
+        "file": "k65nnw",
+        "when": "Oregon coast, November 2025"
+      },
+      "good": {
+        "file": "j832xk",
+        "when": "Western Washington, March 2026"
+      }
+    },
+    {
+      "name": "Cinnamon hummingbird",
+      "answers": [
+        "Variegated squirrel",
+        "Cinnamon hummingbird",
+        "Turquoise-browed motmot",
+        "Rufous-backed wren"
+      ],
+      "clue": "The red blur is its tail.",
+      "at": [0.45, 0.64],
+      "bad": {
+        "file": "6gspg4",
+        "when": "Guanacaste, Costa Rica, August 2026"
+      },
+      "good": null
+    },
+    {
+      "name": "White-breasted nuthatch",
+      "answers": [
+        "Black-capped chickadee",
+        "Downy woodpecker",
+        "White-breasted nuthatch",
+        "American red squirrel"
+      ],
+      "clue": "It's upside down behind the bark.",
+      "at": [0.48, 0.66],
+      "bad": {
+        "file": "gt2w2c",
+        "when": "Minnesota, December 2025"
+      },
+      "good": {
+        "file": "gpxckh",
+        "when": "Minnesota, December 2025"
+      }
+    },
+    {
+      "name": "Long-nosed armadillo",
+      "answers": [
+        "Baird's tapir",
+        "Long-nosed armadillo",
+        "Forest flame snake",
+        "Three-toed sloth"
+      ],
+      "clue": "It was on its way out.",
+      "at": [0.55, 0.6],
+      "bad": {
+        "file": "42prdj",
+        "when": "Bijagua, Costa Rica, August 2026"
+      },
+      "good": null
+    },
+    {
+      "name": "Barred owl",
+      "answers": [
+        "Red-tailed hawk",
+        "Northern flicker",
+        "California scrub-jay",
+        "Barred owl"
+      ],
+      "clue": "It's up on the branch, looking right at me.",
+      "at": [0.5, 0.33],
+      "bad": {
+        "file": "f9jdsc",
+        "when": "Oregon coast, November 2025"
+      },
+      "good": {
+        "file": "5979hw",
+        "when": "Washington, August 2026"
+      }
+    },
+    {
+      "name": "Green sea turtle",
+      "answers": [
+        "Blue-spotted cornetfish",
+        "Magnificent frigatebird",
+        "Green sea turtle",
+        "Bumphead parrotfish"
+      ],
+      "clue": "It's down there somewhere.",
+      "at": [0.42, 0.45],
+      "bad": {
+        "file": "34z5pv",
+        "when": "Costa Rica, August 2026"
+      },
+      "good": {
+        "file": "zs3dh5",
+        "when": "Northern Kauai, October 2025"
+      }
+    },
+    {
+      "name": "California sea lion",
+      "answers": [
+        "Red-necked grebe",
+        "Harbor seal",
+        "River otter",
+        "California sea lion"
+      ],
+      "clue": "That's just the head.",
+      "at": [0.62, 0.49],
+      "bad": {
+        "file": "mkv6js",
+        "when": "Tacoma, Washington, November 2025"
+      },
+      "good": {
+        "file": "qgb8s2",
+        "when": "Westport, Washington, January 2026"
+      }
+    },
+    {
+      "name": "Northern harrier",
+      "answers": [
+        "Northern harrier",
+        "Western side-blotched lizard",
+        "Salt Creek pupfish",
+        "Common raven"
+      ],
+      "clue": "It's the speck over the bushes.",
+      "at": [0.48, 0.45],
+      "bad": {
+        "file": "wmdp99",
+        "when": "Death Valley, California, November 2026"
+      },
+      "good": {
+        "file": "vvppmm",
+        "when": "Nisqually, Washington, December 2025"
+      }
+    },
+    {
+      "name": "Green kingfisher",
+      "answers": [
+        "Boat-billed heron",
+        "Rufous motmot",
+        "Slaty-tailed trogon",
+        "Green kingfisher"
+      ],
+      "clue": "Its bill is behind the leaf.",
+      "at": [0.55, 0.52],
+      "bad": {
+        "file": "76pgb4",
+        "when": "Limón, Costa Rica, September 2026"
+      },
+      "good": null
+    },
+    {
+      "name": "Dark-eyed junco",
+      "answers": [
+        "Dark-eyed junco",
+        "Golden-crowned sparrow",
+        "Song sparrow",
+        "Spotted towhee"
+      ],
+      "clue": "It's the black head in the brambles.",
+      "at": [0.62, 0.32],
+      "bad": {
+        "file": "nw5d6x",
+        "when": "Tacoma, Washington, December 2025"
+      },
+      "good": {
+        "file": "49qjjn",
+        "when": "Darrington, Washington, July 2026"
+      }
+    },
+    {
+      "name": "Northern pocket gopher",
+      "answers": [
+        "River otter",
+        "American pika",
+        "Canada jay",
+        "Northern pocket gopher"
+      ],
+      "clue": "It was leaving.",
+      "at": [0.42, 0.56],
+      "bad": {
+        "file": "pfdh75",
+        "when": "Washington, July 2026"
+      },
+      "good": null
+    },
+    {
+      "name": "Brown jay",
+      "answers": [
+        "White-nosed coati",
+        "Great curassow",
+        "Crested guan",
+        "Brown jay"
+      ],
+      "clue": "Its head is tucked in.",
+      "at": [0.48, 0.54],
+      "bad": {
+        "file": "xvx797",
+        "when": "Monteverde, Costa Rica, September 2026"
+      },
+      "good": null
+    },
+    {
+      "name": "Red-eyed tree frog",
+      "answers": [
+        "Keel-billed motmot",
+        "Red-eyed tree frog",
+        "Eyelash viper",
+        "Rhinoceros katydid"
+      ],
+      "clue": "It's asleep with its legs tucked in.",
+      "at": [0.468, 0.4],
+      "bad": {
+        "file": "bj9d2z",
+        "when": "Bijagua, Costa Rica, August 2026"
+      },
+      "good": {
+        "file": "3z5c8k",
+        "when": "Bijagua, Costa Rica, August 2026"
+      }
+    },
+    {
+      "name": "Northern jacana",
+      "answers": [
+        "Purple gallinule",
+        "Scarlet macaw",
+        "Green ibis",
+        "Northern jacana"
+      ],
+      "clue": "The yellow part is its wings.",
+      "at": [0.44, 0.55],
+      "bad": {
+        "file": "d6r6gq",
+        "when": "Tortuguero, Costa Rica, September 2026"
+      },
+      "good": {
+        "file": "cmvq67",
+        "when": "Tortuguero, Costa Rica, September 2026"
+      }
+    },
+    {
+      "name": "Three-toed sloth",
+      "answers": [
+        "Montezuma oropendola",
+        "Three-toed sloth",
+        "Long-nosed armadillo",
+        "Keel-billed toucan"
+      ],
+      "clue": "It's the hairy part of the tree.",
+      "at": [0.52, 0.45],
+      "bad": {
+        "file": "h4wq7t",
+        "when": "Bijagua, Costa Rica, August 2026"
+      },
+      "good": {
+        "file": "5rp7zr",
+        "when": "Bijagua, Costa Rica, August 2026"
+      }
+    },
+    {
+      "name": "Great egret",
+      "answers": [
+        "Trumpeter swan",
+        "Hooded merganser",
+        "Great egret",
+        "Green heron"
+      ],
+      "clue": "Its head is in there somewhere.",
+      "at": [0.5, 0.57],
+      "bad": {
+        "file": "jf4tnv",
+        "when": "Prescott, Wisconsin, August 2026"
+      },
+      "good": {
+        "file": "3w3wwx",
+        "when": "Minnesota, August 2026"
+      }
+    },
+    {
+      "name": "Common garter snake",
+      "answers": [
+        "Penpoint gunnel",
+        "Western fence lizard",
+        "Common garter snake",
+        "Plainfin midshipman"
+      ],
+      "clue": "That's its face between the rocks.",
+      "at": [0.53, 0.56],
+      "bad": {
+        "file": "zstw59",
+        "when": "Deception Pass, Washington, June 2026"
+      },
+      "good": {
+        "file": "8vp5hg",
+        "when": "Western Washington, June 2026"
+      }
+    },
+    {
+      "name": "Northern anchovy",
+      "answers": [
+        "Pacific lion's mane jelly",
+        "Northern anchovy",
+        "Dungeness crab",
+        "Starry flounder"
+      ],
+      "clue": "The bright spots are their heads.",
+      "at": [0.47, 0.59],
+      "bad": {
+        "file": "drj34s",
+        "when": "Vancouver, Canada, August 2026"
+      },
+      "good": null
+    }
+  ]
+}
