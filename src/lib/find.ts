@@ -61,6 +61,7 @@ const IRREGULAR: Record<string, string> = {
   wolves: "wolf",
   leaves: "leaf",
   butterflys: "butterfly",
+  mt: "mount",
 };
 
 /** The same few hundred words come up in every caption, so each is worked out once. */
@@ -143,6 +144,8 @@ interface Entry {
   place: Set<string>;
   /** Words of its name and kinds, which outrank the rest of the caption. */
   name: Set<string>;
+  /** Words of its name alone. */
+  called: Set<string>;
   /** Words that mean its kinds. */
   kinds: Set<string>;
   species: string;
@@ -188,7 +191,8 @@ export function createFinder(index: FindIndex): Finder {
   const entries = index.photos.map((photo): Entry => {
     const { what, place } = splitCaption(photo.caption);
     const kinds = new Set<string>();
-    const name = new Set(wordsOf(shown(photo.caption)));
+    const called = new Set(wordsOf(shown(photo.caption)));
+    const name = new Set(called);
     for (const k of photo.k ?? []) {
       const [, words, also] = index.kinds[k];
       for (const word of words) kinds.add(word);
@@ -204,6 +208,7 @@ export function createFinder(index: FindIndex): Finder {
       own,
       place: where,
       name,
+      called,
       kinds,
       species: speciesOf(photo.caption),
     };
@@ -250,11 +255,13 @@ export function find(finder: Finder, query: string): Found {
     if (!about.length) continue;
     // "costa rica" is ten sessions, not the photos of a Costa Rican coralsnake.
     if (found.sessions.size && about.length < all.length) continue;
-    // A photo of some other animal that only mentions this one.
+    // A photo of some other animal that only mentions this one, unless it's
+    // been asked for by its whole name ("tarantula-hawk wasp").
     if (
       kindAt.length &&
       entry.kinds.size &&
-      !kindAt.some((i) => entry.kinds.has(words[i]))
+      !kindAt.some((i) => entry.kinds.has(words[i])) &&
+      !(all.length > 1 && all.every((i) => has(entry.called, i)))
     )
       continue;
     (about.some((i) => has(entry.name, i)) ? first : rest).push(entry);
@@ -362,20 +369,59 @@ export function rowsOf<T extends { w: number; h: number }>(
   return rows;
 }
 
+interface Capitals {
+  /** Words the captions write without a capital, so they're no place's alone. */
+  common: Set<string>;
+  /** Words written with one inside a caption: "Baker", "Napali". */
+  names: Map<string, string>;
+}
+const capitals = new WeakMap<Finder, Capitals>();
+function capitalsOf(finder: Finder): Capitals {
+  let found = capitals.get(finder);
+  if (!found) {
+    found = { common: new Set(), names: new Map() };
+    for (const { caption } of finder.index.photos)
+      caption
+        .replace(/\([^)]*\)/g, "")
+        .split(/[^\p{L}\u2019']+/u)
+        .forEach((word, i) => {
+          if (/^\p{Ll}/u.test(word)) found!.common.add(fold(word));
+          else if (i && word) found!.names.set(fold(word), word);
+        });
+    capitals.set(finder, found);
+  }
+  return found;
+}
+
 /**
  * A search as a heading: the places in it get their capitals and accents
- * ("crab costa rica" is "Crab Costa Rica", "andalsnes" is "Åndalsnes").
+ * ("crab costa rica" is "Crab Costa Rica", "andalsnes" is "Åndalsnes"). An
+ * ordinary word only counts beside the rest of the place's name, so Joshua
+ * Tree doesn't make it "Red-eyed Tree frog".
  */
 export function headingFor(finder: Finder, query: string): string {
-  const names = new Map<string, string>();
-  for (const { label, place } of finder.index.sessions)
-    for (const word of `${label} ${place}`.split(/[\s,]+/))
-      if (/^\p{Lu}/u.test(word)) names.set(fold(word), word);
-  const text = query
-    .trim()
-    .replace(/\s+/g, " ")
-    .split(" ")
-    .map((word) => names.get(fold(word)) ?? word)
+  const { common, names: said } = capitalsOf(finder);
+  const names = new Map(said);
+  const pairs = new Set<string>();
+  for (const { label, place } of finder.index.sessions) {
+    let before = "";
+    for (const word of `${label} ${place}`.split(/[\s,]+/)) {
+      const plain = fold(word);
+      if (/^\p{Lu}/u.test(word)) names.set(plain, word);
+      pairs.add(`${before} ${plain}`);
+      before = plain;
+    }
+  }
+  const words = query.trim().split(/\s+/);
+  const plain = words.map(fold);
+  const text = words
+    .map((word, i) =>
+      !common.has(plain[i]) ||
+      pairs.has(`${plain[i - 1]} ${plain[i]}`) ||
+      pairs.has(`${plain[i]} ${plain[i + 1]}`)
+        ? (names.get(plain[i]) ?? word)
+        : word,
+    )
     .join(" ");
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

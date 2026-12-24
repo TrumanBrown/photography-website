@@ -74,6 +74,16 @@ const SESSIONS: [
     "Romsdal, Norway",
     ["Seven goats, Åndalsnes"],
   ],
+  [
+    "joshua-tree",
+    "Joshua Tree, California",
+    "Joshua Tree, California",
+    [
+      "Boulders around a bare tree, Joshua Tree",
+      "Milde's tarantula-hawk wasp (Pepsis mildei), Joshua Tree",
+      "Snow on Mount Baker, Joshua Tree",
+    ],
+  ],
 ];
 
 const index: FindIndex = {
@@ -124,6 +134,10 @@ describe("finding an animal", () => {
   it("leaves out an animal that only mentions the one searched for", () => {
     expect(captions("crab")).toEqual(["Freshwater crab", "Red rock crab"]);
     expect(captions("crab spider")).toEqual(["Ground crab spider"]);
+    expect(captions("tarantula")).toEqual([]);
+    expect(captions("tarantula-hawk wasp")).toEqual([
+      "Milde's tarantula-hawk wasp",
+    ]);
   });
 
   it("takes plurals, half a word, other spellings and a scientific name", () => {
@@ -131,6 +145,7 @@ describe("finding an animal", () => {
       expect(captions(query), query).toEqual(["Two keel-billed toucans"]);
     expect(captions("tree frog")).toEqual(["Harlequin treefrog"]);
     expect(captions("treefrog")).toEqual(["Harlequin treefrog"]);
+    expect(captions("mt baker")).toEqual(["Snow on Mount Baker"]);
   });
 
   it("calls the page by the kind, and lists what's in it", () => {
@@ -219,7 +234,12 @@ describe("what's printed", () => {
   it("gives a place its capitals and accents", () => {
     expect(headingFor(finder, "crab  costa rica")).toBe("Crab Costa Rica");
     expect(headingFor(finder, "andalsnes")).toBe("Åndalsnes");
+  });
+
+  it("doesn't take an ordinary word for a place", () => {
     expect(headingFor(finder, "red-eyed tree frog")).toBe("Red-eyed tree frog");
+    expect(headingFor(finder, "joshua tree")).toBe("Joshua Tree");
+    expect(headingFor(finder, "mt baker")).toBe("Mt Baker");
   });
 
   it("names one of a species", () => {
