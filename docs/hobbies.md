@@ -496,6 +496,19 @@ its rules and data. The four drawings after Narrow nature's globe each show what
 black swan in Shanghai (a real stowaway), Mount Rainier cut through at the summit with a line every
 3,000 ft, the Mississippi and every river in it, and one day's clouds over the Pacific.
 
+**Today's five are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
+square before each card's line is empty until the puzzle's played, half full with a set left part way
+through, and full once there's a score. The section's heading counts them ("2 of 5 played today ·
+Next: How high", a link), and once all five are done it shows the five scores, the total out of 26,000
+and one result to copy (share, on a phone): a square each, the scores, the total and
+trumanbrown.com/hobbies. Each puzzle's own daily result ends with the same thing. Its main key is
+"Next: How high", the first puzzle after it that isn't finished, going round to the start, and after
+the last one it's "Copy all five". `setKey` makes that key, `setLine` the five small squares and "2 of
+today's five played" beside the keys, and `initSet` works the key and brings both up to date when the
+page comes back from the browser's memory. More rounds don't count. The next puzzle's page is fetched
+ahead while the result is read. A new daily puzzle goes in `SET` with the most it can score, and
+`puzzle-set.test.ts` checks that list against the hobby files and each game's own top score.
+
 The puzzles after Narrow nature share three files, so they look and behave like its siblings:
 
 - [src/styles/pixel-game.css](../src/styles/pixel-game.css): Narrow nature's look lifted out of
@@ -569,7 +582,7 @@ can't spoil a future daily round. The builder refuses to write if the two share 
 test checks it. `pickMore` and `startMore` (puzzle-daily.ts) deal a day this browser has never
 started before any repeat. The title panel has "Today's day" and "More days" keys in a radio group
 (`initUnderlineTabs`), with the date line beside them: "No. 3 · November 28" on Today's day, "Day
-3 of 10 today" on More days. The card offers "Play more days" and "Copy result" on the daily,
+3 of 10 today" on More days. The card offers the next of today's five, "More days" and "Copy result" on the daily,
 "Next day" and "Today's day" on an extra until the tenth, which shows the day's total ("That's all
 ten for today, 31,200 points. Ten more turn up tomorrow") and "Today's day". Extras have no share.
 Every card ends with "← Things to try". On a laptop the three keys stack in the card's right
@@ -848,7 +861,7 @@ it in accuses it, and Escape puts it back.
   animals), the five locals with a link to their records, which of them people brought there,
   and the photo credits.
 - **After five hands** the map joins each place to its stowaway's home in its tier's colour, and
-  a result card lists the five with their points and the total. Today's set offers Play more sets
+  a result card lists the five with their points and the total. Today's set offers the next of today's five, More sets
   and Copy result (Share result on a phone). The share text is "Out of place 1, November 28", a
   square per hand, the total and the clues, then trumanbrown.com/hobbies/out-of-place. A More
   set offers Next set and Today's set, and the tenth shows the day's total instead, with Today's
@@ -1738,7 +1751,7 @@ for the answer.
 - **The postcard is the result.** It has the six species (the ones you didn't use greyed), the
   place, its region and month, how many species you used, and where the points came from: the
   distance, the month ("You said March", or "November, spot on") and the total. Today's list offers
-  "Play more lists" and "Copy result", which copies "Narrow nature list 25, November 15", a square
+  the next of today's five, "More lists" and "Copy result", which copies "Narrow nature list 25, November 15", a square
   per species (a book for each one read), one for the distance and one for the month, the numbers,
   then `trumanbrown.com/hobbies/narrow-nature`. The list number counts the days since list 1
   (`EPOCH`, October 22, 2026, see "Today's list" under More lists), so two people a time zone

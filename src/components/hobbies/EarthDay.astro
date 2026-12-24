@@ -14,6 +14,7 @@
  * scripts/build-earth-day.mjs.
  */
 import "@/styles/pixel-game.css";
+import "@/styles/puzzle-set.css";
 
 interface Props {
   title?: string;
@@ -121,9 +122,7 @@ const { title = "One day on Earth" } = Astro.props;
     >
       <dl class="ed-parts" data-ed-parts></dl>
       <div class="ed-keys" data-ed-keys>
-        <button type="button" class="dl-key dl-key-amber" data-ed-to-more
-          >Play more days</button
-        >
+        <button type="button" class="dl-key" data-ed-to-more>More days</button>
         <button
           type="button"
           class="dl-key dl-key-amber"
@@ -657,7 +656,7 @@ const { title = "One day on Earth" } = Astro.props;
   /* Notes, the score's parts, then the keys, side by side: the card has
      only the close-ups' row to sit in on a short laptop screen. The note
      sits under the parts there (homeParts), since the keys' column holds
-     three keys and no more. */
+     three rows of keys and no more. */
   .ed-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(230px, 300px) auto;
@@ -753,6 +752,16 @@ const { title = "One day on Earth" } = Astro.props;
   }
   .ed-keys [hidden] {
     display: none !important;
+  }
+  /* Today's result has a fourth key, the next puzzle's, across the top of
+     the other two: the column still has three rows and no more. */
+  .dl:not(.ed-phone) .ed-keys:has([data-set]) {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+  }
+  .dl:not(.ed-phone) .ed-keys [data-set],
+  .dl:not(.ed-phone) .ed-keys [data-set] ~ .ed-exit {
+    grid-column: 1 / -1;
   }
   .ed-next {
     margin: 0 0 4px;

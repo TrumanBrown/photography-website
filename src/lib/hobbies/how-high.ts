@@ -83,6 +83,7 @@ import {
   writeStore,
   type MoreState,
 } from "./puzzle-daily";
+import { initSet, setKey, setLine } from "./puzzle-set";
 import {
   buySound,
   doneSound,
@@ -408,6 +409,7 @@ function sceneryOf(id: string): Promise<Scenery | null> {
 }
 
 export function initHowHigh(root: HTMLElement): void {
+  initSet(root);
   const q = <T extends Element>(s: string) => root.querySelector<T>(s);
   const canvas = q<HTMLCanvasElement>("[data-hh-canvas]");
   const labels = q<HTMLElement>("[data-hh-labels]");
@@ -2258,11 +2260,12 @@ export function initHowHigh(root: HTMLElement): void {
     const share = sharesNatively() ? "Share result" : "Copy result";
     const flag = guess ?? 0;
     // The title panel and its keys are away once the answer is up, so the
-    // card carries the way on to the other spots.
+    // card carries the way on: the next of today's five, or more spots.
     const acts =
       mode === "daily"
-        ? `${DATA.moreReady ? `<button type="button" class="dl-key dl-key-amber" data-hh-to-more>Play more spots</button>` : ""}` +
-          `<button type="button" class="dl-key${DATA.moreReady ? "" : " dl-key-amber"}" data-hh-copy>${share}</button>`
+        ? setKey("how-high") +
+          `${DATA.moreReady ? `<button type="button" class="dl-key" data-hh-to-more>More spots</button>` : ""}` +
+          `<button type="button" class="dl-key" data-hh-copy>${share}</button>`
         : `${canDeal() ? `<button type="button" class="dl-key dl-key-amber" data-hh-next>Next spot</button>` : ""}` +
           `<button type="button" class="dl-key" data-hh-to-daily>Today's spot</button>`;
     cardEl!.innerHTML =
@@ -2276,7 +2279,7 @@ export function initHowHigh(root: HTMLElement): void {
       `<dt>${feetText(a.off)} off</dt><dd class="hh-op">&times;</dd><dd>${acc}%</dd>` +
       `<dt class="hh-tot">Score</dt><dd class="hh-op"></dd><dd class="hh-tot">${count(a.score)}</dd></dl>` +
       `<div class="hh-acts">${acts}${backKey()}</div>` +
-      `<p class="hh-tomorrow dl-px15">${mode === "daily" ? "A new spot tomorrow." : moreRow()}</p>` +
+      `<p class="hh-tomorrow dl-px15">${mode === "daily" ? setLine() : moreRow()}</p>` +
       creditsHtml();
   }
 

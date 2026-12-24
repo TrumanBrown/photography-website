@@ -12,6 +12,7 @@
  * DayList.astro's global rules for those would reach this page.
  */
 import "@/styles/pixel-game.css";
+import "@/styles/puzzle-set.css";
 
 interface Props {
   title?: string;
@@ -933,6 +934,9 @@ const { title = "Downstream" } = Astro.props;
     line-height: 1.1;
     color: var(--amber);
   }
+  .ds-more-total .dl-set-line {
+    color: var(--dim);
+  }
   .ds-card-keys {
     display: flex;
     flex: none;
@@ -1289,6 +1293,11 @@ const { title = "Downstream" } = Astro.props;
       height: 38px;
       padding: 0 8px 2px;
       font-size: 20px;
+    }
+    /* "Next: One day on Earth" is the longest, in half a small phone. */
+    .ds-card-keys [data-set] {
+      padding-inline: 4px;
+      font-size: 17px;
     }
     .ds-card-keys [data-ds-route-key] {
       display: none;

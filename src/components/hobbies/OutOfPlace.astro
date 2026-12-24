@@ -18,6 +18,7 @@
  * allowed in the CSP.
  */
 import "@/styles/pixel-game.css";
+import "@/styles/puzzle-set.css";
 
 interface Props {
   title?: string;
@@ -1677,29 +1678,37 @@ const { title = "Out of place" } = Astro.props;
     margin-top: 0;
     font-size: 22px;
   }
+  /* The keys stay at the foot of the card while the five hands scroll over
+     them, so the way on is there from the start. The total is already top
+     right. */
   .op.op-phone .op-final-side {
-    grid-auto-flow: column;
-    align-items: center;
-    justify-content: space-between;
+    position: sticky;
+    z-index: 1;
+    bottom: -10px;
+    display: block;
+    margin: 0 -9px;
+    padding: 9px 9px 14px;
+    background: var(--slate);
+    border-top: 3px solid var(--rim);
   }
   .op.op-phone .op-total {
-    display: grid;
-    gap: 2px;
-  }
-  .op.op-phone .op-total b {
-    font-size: 34px;
-  }
-  .op.op-phone .op-total span {
-    font-size: 15px;
+    display: none;
   }
   .op.op-phone .op-final-keys {
     flex-direction: row;
-    gap: 10px;
+    justify-content: stretch;
+    gap: 8px;
   }
   .op.op-phone .op-final-keys .dl-key {
+    flex: 1 1 auto;
     height: 40px;
-    font-size: 21px;
-    padding: 0 11px 3px;
+    font-size: 18px;
+    padding: 0 4px 3px;
+    white-space: nowrap;
+  }
+  /* "Next: One day on Earth" is the longest. */
+  .op.op-phone .op-final-keys [data-set] {
+    font-size: 17px;
   }
   .op.op-phone .op-final-keys p {
     display: none;

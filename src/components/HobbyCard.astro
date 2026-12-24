@@ -64,8 +64,27 @@ const { title, summary, plateNote } = entry.data;
     text-transform: uppercase;
     color: var(--ink-2);
   }
+  /* A puzzle's square: empty until it's played, half full with a set left
+     part way through, and full once there's a score. */
+  .m[data-today]::before {
+    content: "";
+    display: inline-block;
+    box-sizing: border-box;
+    width: 8px;
+    height: 8px;
+    margin-right: 7px;
+    border: 1px solid var(--ink-2);
+  }
+  .m:global(.is-begun)::before {
+    border-color: var(--ink);
+    box-shadow: inset 3px 0 0 var(--ink);
+  }
   .m:global(.is-played) {
     color: var(--ink);
+  }
+  .m:global(.is-played)::before {
+    border-color: var(--ink);
+    background: var(--ink);
   }
   .d {
     margin: 6px 0 0;

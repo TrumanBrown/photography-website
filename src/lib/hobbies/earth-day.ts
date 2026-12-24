@@ -55,6 +55,7 @@ import {
   startMore,
   writeStore,
 } from "./puzzle-daily";
+import { initSet, setKey, setLine } from "./puzzle-set";
 import {
   buySound,
   doneSound,
@@ -178,6 +179,7 @@ const DIAL: Record<"day" | "night", Record<string, RGB>> = {
 };
 
 export function initEarthDay(root: HTMLElement): void {
+  initSet(root);
   const q = <T extends Element = HTMLElement>(s: string): T => {
     const n = root.querySelector<T>(s);
     if (!n) throw new Error(`earth-day: missing ${s}`);
@@ -1743,9 +1745,11 @@ export function initEarthDay(root: HTMLElement): void {
     el.toMore.hidden = !daily;
     el.nextDay.hidden = daily || !left;
     el.toDaily.hidden = daily;
-    el.note.textContent = daily
-      ? "A new day turns up tomorrow"
-      : moreLine(more);
+    el.keys.querySelector("[data-set]")?.remove();
+    if (daily) {
+      el.keys.insertAdjacentHTML("afterbegin", setKey("earth-day"));
+      el.note.innerHTML = setLine();
+    } else el.note.textContent = moreLine(more);
   }
 
   function openCard(animate: boolean): void {

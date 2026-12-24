@@ -98,6 +98,7 @@ import {
   dayOf,
   rememberToday,
 } from "./puzzle-daily";
+import { initSet, setKey, setLine } from "./puzzle-set";
 import {
   buySound,
   doneSound,
@@ -873,6 +874,7 @@ const meets = (a: Rect, b: Rect) =>
 const snapTo = (v: number, u: number) => Math.round(v / u) * u;
 
 export function initDayList(root: HTMLElement): void {
+  initSet(root);
   const q = <T extends Element>(selector: string) =>
     root.querySelector<T>(selector);
   const canvas = q<HTMLCanvasElement>("[data-daylist-map]");
@@ -3078,10 +3080,12 @@ export function initDayList(root: HTMLElement): void {
     const canNext = mode === "extra" && extra.played.length < EXTRA_PER_DAY;
     const shareLabel = sharesNatively() ? "Share result" : "Copy result";
     // The title panel and its tabs are away once the answer is up, so the
-    // postcard is the way on to the other list, and back to Things to try.
+    // postcard is the way on: to the next of today's five, the other list,
+    // and back to Things to try.
     const actions =
       mode === "daily"
-        ? `<button type="button" class="dl-key dl-key-amber" data-daylist-to-extra>Play more lists</button>
+        ? `${setKey("narrow-nature")}
+           <button type="button" class="dl-key" data-daylist-to-extra>More lists</button>
            <button type="button" class="dl-key" data-daylist-copy>${shareLabel}</button>`
         : `${
             canNext
@@ -3110,7 +3114,7 @@ export function initDayList(root: HTMLElement): void {
         <button type="button" class="dl-key" data-daylist-list aria-haspopup="dialog">The full list</button>
         ${backKey("dl-key dl-post-exit")}
         <p class="dl-post-note dl-px15">${
-          mode === "daily" ? "A new list turns up tomorrow" : extraRow()
+          mode === "daily" ? setLine() : extraRow()
         }</p>
       </div>`;
   }

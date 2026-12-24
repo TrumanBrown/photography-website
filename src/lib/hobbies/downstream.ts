@@ -66,6 +66,7 @@ import {
   writeStore,
   type MoreState,
 } from "./puzzle-daily";
+import { initSet, setKey, setLine } from "./puzzle-set";
 import {
   buySound,
   doneSound,
@@ -139,6 +140,7 @@ interface Answer {
 }
 
 export async function initDownstream(root: HTMLElement): Promise<void> {
+  initSet(root);
   const q = <T extends Element = HTMLElement>(sel: string) =>
     root.querySelector<T>(sel)!;
   const surface = q("[data-ds-map]");
@@ -1034,7 +1036,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
 
   /**
    * The way on from the answer, since the title and its keys have gone:
-   * today's drop offers More drops and its share; a More drop offers the next
+   * today's drop offers the next of today's five, More drops and its share; a More drop offers the next
    * one until the tenth, then the day's total and today's drop. Every one
    * ends with the way back to Things to try.
    */
@@ -1047,7 +1049,11 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     if (mode === "daily") {
       const share = sharesNatively() ? "Share result" : "Copy result";
       cardKeys.innerHTML =
-        key("to-more", "Play more drops", true) + key("copy", share) + tail;
+        setKey("downstream", "dl-key dl-key-small dl-key-amber") +
+        key("to-more", "More drops") +
+        key("copy", share) +
+        tail;
+      total = setLine();
     } else if (more.played.length < MORE_PER_DAY) {
       cardKeys.innerHTML =
         key("next", "Next drop", true) + key("to-daily", "Today's drop") + tail;
@@ -1055,7 +1061,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
       total = `That's all ten for today, ${count(morePoints())} points. Ten more turn up tomorrow`;
       cardKeys.innerHTML = key("to-daily", "Today's drop", true) + tail;
     }
-    moreTotal.textContent = total;
+    moreTotal.innerHTML = total;
     moreTotal.hidden = !total;
   }
 

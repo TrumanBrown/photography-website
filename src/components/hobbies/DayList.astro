@@ -18,6 +18,8 @@
  * pixel drawing in ./day-list-pixel and the ring colours in ./day-list-tints.
  * Photos load from the iNaturalist CDN already allow-listed in the CSP.
  */
+import "@/styles/puzzle-set.css";
+
 interface Props {
   /** The page's name, which the title panel carries as its h1. */
   title?: string;
@@ -2291,6 +2293,13 @@ const MONTHS = [
     margin: 0;
     text-align: left;
     font-size: 14px;
+  }
+  /* "Next: One day on Earth" is the longest, in half a small phone. */
+  .dl.is-phone .dl-post-acts [data-set] {
+    padding-inline: 2px;
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    font-size: 17px;
+    white-space: nowrap;
   }
   .dl.is-phone .dl-post-exit:nth-child(odd of .dl-key) + .dl-post-note {
     grid-column: auto;

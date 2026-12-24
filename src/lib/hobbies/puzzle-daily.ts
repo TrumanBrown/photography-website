@@ -76,7 +76,7 @@ export function readDay<T>(
 }
 
 /** Today's result for each puzzle, for its card on /hobbies/. */
-const TODAY_KEY = "puzzles-today-v1";
+export const TODAY_KEY = "puzzles-today-v1";
 
 /**
  * Note how today's round of a puzzle went: its points once it's over, or
@@ -124,6 +124,7 @@ export function fillToday(root: ParentNode = document): void {
       const result = today[el.dataset.today ?? ""];
       el.textContent = todayLine(result);
       el.classList.toggle("is-played", typeof result === "number");
+      el.classList.toggle("is-begun", typeof result === "string");
     }
   };
   paint();

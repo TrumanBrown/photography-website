@@ -1,0 +1,26 @@
+/* How far through today's five puzzles a visitor is, by the keys of each
+   puzzle's result (src/lib/hobbies/puzzle-set.ts): a square each, filled once
+   it's played. The words take the colour of the card they're on. */
+.dl-set-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.dl-set-pips {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+}
+.dl-set-pips i {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+}
+.dl-set-pips .is-on {
+  background: var(--amber);
+  border-color: var(--amber-lo);
+}
+a.dl-key[data-set] {
+  text-decoration: none;
+}

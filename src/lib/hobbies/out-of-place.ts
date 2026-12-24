@@ -81,6 +81,7 @@ import {
   writeStore,
   type MoreState,
 } from "./puzzle-daily";
+import { initSet, setKey, setLine } from "./puzzle-set";
 import {
   MAX,
   PER_DAY,
@@ -252,6 +253,7 @@ interface HandState {
 }
 
 export function initOutOfPlace(root: HTMLElement): void {
+  initSet(root);
   const q = <T extends Element = HTMLElement>(sel: string) =>
     root.querySelector<T & Element>(sel) as T | null;
   const surface = q("[data-op-map]");
@@ -1893,9 +1895,10 @@ export function initOutOfPlace(root: HTMLElement): void {
     let keys: string;
     if (mode === "daily") {
       keys =
-        `<button type="button" class="dl-key dl-key-amber" data-op-to="more">Play more sets</button>` +
+        setKey("out-of-place") +
+        `<button type="button" class="dl-key" data-op-to="more">More sets</button>` +
         `<button type="button" class="dl-key" data-op-copy>${native ? "Share result" : "Copy result"}</button>` +
-        `<p class="dl-px15">A new set tomorrow</p>`;
+        `<p class="dl-px15">${setLine()}</p>`;
     } else if (more.played.length < MORE_PER_DAY) {
       keys =
         `<button type="button" class="dl-key dl-key-amber" data-op-more-next>Next set</button>` +
