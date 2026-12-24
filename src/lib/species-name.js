@@ -79,6 +79,7 @@ const PROPER_PHRASE = Object.fromEntries(
     "Death Valley",
     "Salish Sea",
     "Banff Springs",
+    "Salt Creek",
   ].map((p) => [p.toLowerCase(), p]),
 );
 const PROPER_PHRASES = new RegExp(

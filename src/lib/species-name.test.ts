@@ -49,6 +49,7 @@ describe("speciesName", () => {
     expect(speciesName("Death Valley Pupfish")).toBe("Death Valley pupfish");
     expect(speciesName("Salish Sea Sandpirate")).toBe("Salish Sea sandpirate");
     expect(speciesName("Banff Springs Snail")).toBe("Banff Springs snail");
+    expect(speciesName("Salt Creek Pupfish")).toBe("Salt Creek pupfish");
     expect(speciesName("Cape Protea Chafer")).toBe("Cape protea chafer");
     expect(speciesName("Canary Islands Common Kestrel")).toBe(
       "Canary Islands common kestrel",
