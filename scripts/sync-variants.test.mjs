@@ -1,5 +1,8 @@
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { rewriteAstroRefs } from './sync-variants.mjs';
+import { rewriteAstroRefs, walkAndRewrite } from './sync-variants.mjs';
 
 const BLOB = 'https://example.blob.core.windows.net/variants/';
 const files = ['DSC00484.D0sZrV9Z_ZQkrNW.webp', 'kelp.CGbFu5hM_ZdO5pD.jpeg'];
@@ -43,5 +46,27 @@ describe('rewriteAstroRefs', () => {
   it('leaves non-image assets alone', () => {
     const html = '<script src="/_astro/client.DEf456.js"></script>';
     expect(rewriteAstroRefs(html, files, BLOB)).toBe(html);
+  });
+});
+
+describe('walkAndRewrite', () => {
+  // The search index lists every photo's copies, and they're deleted from the
+  // deploy once Blob has them: left alone, every result would be a 404.
+  it("rewrites the archive's search index as well as the pages", async () => {
+    const dist = await mkdtemp(join(tmpdir(), 'dist-'));
+    try {
+      await mkdir(join(dist, 'photographs'));
+      const index = join(dist, 'photographs', 'photos.json');
+      const script = join(dist, 'page.js');
+      await writeFile(index, JSON.stringify({ src: [`/_astro/${files[0]}`] }));
+      await writeFile(script, `"/_astro/${files[0]}"`);
+      await walkAndRewrite(dist, files, () => {}, BLOB);
+      expect(JSON.parse(await readFile(index, 'utf8'))).toEqual({
+        src: [`${BLOB}${files[0]}`],
+      });
+      expect(await readFile(script, 'utf8')).toBe(`"/_astro/${files[0]}"`);
+    } finally {
+      await rm(dist, { recursive: true, force: true });
+    }
   });
 });

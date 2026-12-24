@@ -119,7 +119,8 @@ const first = resolved[0];
   )
 }
 
-{/* Which photograph the page opens on is chosen here, while the parser is
+{
+  /* Which photograph the page opens on is chosen here, while the parser is
     still working, rather than in the module script below. Coming from the
     front door or the archive, it's the one that page was showing
     (src/lib/open.ts, LEAD_KEY), decoded before the first paint so the page
@@ -127,11 +128,18 @@ const first = resolved[0];
     runs after the document is parsed, by which point the browser would already
     have fetched whatever was in the markup, so picking there would cost a
     second download of a 150KB photograph and move the largest paint to it.
-    Leaving the src off until this runs means exactly one is ever fetched. */}
+    Leaving the src off until this runs means exactly one is ever fetched. */
+}
 <script is:inline>
   (function () {
     var root = document.querySelector(".lead");
     if (!root) return;
+    // Opened on a search: what it finds takes this photograph's place
+    // (src/lib/find-ui.ts), so it isn't fetched unless the search is cleared.
+    if (/[?&]q=[^&]/.test(location.search)) {
+      document.documentElement.classList.add("finding");
+      return;
+    }
     var frames = [];
     try {
       frames = JSON.parse(root.dataset.lead || "[]");
@@ -377,11 +385,15 @@ const first = resolved[0];
 
     /* If the inline chooser never ran, the plate is still empty. Paint the
        frame here rather than leaving a blank box until the first tick. */
-    if (!a.getAttribute("src") && frames[index]) {
+    const fill = () => {
+      if (a.getAttribute("src") || !frames[index]) return;
       a.srcset = frames[index].srcset;
       a.src = frames[index].src;
       a.alt = frames[index].alt;
-    }
+    };
+    if (document.documentElement.classList.contains("finding"))
+      document.addEventListener("find:clear", fill, { once: true });
+    else fill();
 
     let pending = 0;
     function show(next: number) {
@@ -570,7 +582,10 @@ const first = resolved[0];
     if (frames[index]) {
       document.dispatchEvent(
         new CustomEvent("archive:highlight", {
-          detail: { location: frames[index].location, note: frames[index].label },
+          detail: {
+            location: frames[index].location,
+            note: frames[index].label,
+          },
         }),
       );
     }

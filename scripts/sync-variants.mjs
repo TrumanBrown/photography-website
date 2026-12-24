@@ -4,7 +4,8 @@
  *
  * After `astro build`, this script:
  *   1. Finds responsive image variants in dist/_astro/ (*.avif/*.webp/*.jpeg/*.jpg)
- *   2. Rewrites every reference to them in dist HTML (and CSS) from
+ *   2. Rewrites every reference to them in dist HTML, CSS and JSON (the
+ *      archive's search index, photographs/photos.json) from
  *        /_astro/<file>.<ext>
  *      to
  *        https://<storage>.blob.core.windows.net/variants/<file>.<ext>
@@ -60,10 +61,10 @@ async function main() {
     return;
   }
 
-  // 2. Rewrite all HTML/CSS references in dist/ from /_astro/<image> to blob URL.
+  // 2. Rewrite all HTML/CSS/JSON references in dist/ from /_astro/<image> to blob URL.
   let rewrittenFiles = 0;
   await walkAndRewrite(DIST, imageFiles, () => rewrittenFiles++);
-  console.log(`Rewrote URLs in ${rewrittenFiles} HTML/CSS file(s)`);
+  console.log(`Rewrote URLs in ${rewrittenFiles} HTML/CSS/JSON file(s)`);
 
   // 3. Upload images to blob with year-long immutable cache headers.
   const { BlobServiceClient } = await import('@azure/storage-blob');
@@ -149,22 +150,27 @@ export function rewriteAstroRefs(text, imageFiles, blobPrefix = BLOB_PREFIX) {
   );
 }
 
-async function walkAndRewrite(dir, imageFiles, onRewrite) {
+export async function walkAndRewrite(
+  dir,
+  imageFiles,
+  onRewrite,
+  blobPrefix = BLOB_PREFIX,
+) {
   // Build a Set for fast membership test.
   const set = new Set(imageFiles);
   const entries = await readdir(dir, { withFileTypes: true });
   for (const e of entries) {
     const p = join(dir, e.name);
     if (e.isDirectory()) {
-      await walkAndRewrite(p, imageFiles, onRewrite);
+      await walkAndRewrite(p, imageFiles, onRewrite, blobPrefix);
       continue;
     }
-    if (!/\.(html|css)$/i.test(e.name)) continue;
+    if (!/\.(html|css|json)$/i.test(e.name)) continue;
 
     let text = await readFile(p, 'utf8');
     const original = text;
 
-    text = rewriteAstroRefs(text, set);
+    text = rewriteAstroRefs(text, set, blobPrefix);
 
     if (text !== original) {
       await writeFile(p, text);

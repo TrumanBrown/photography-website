@@ -117,6 +117,15 @@ Only the first visible homepage cover and first session-gallery photograph use e
 
 Session descriptions appear at the top of the session page. (They were briefly on the home-page cards too; that duplicated the same sentences across two URLs, so cards now show only title, date, location and photo count.) Session pages include previous/next links in the configured archive order after the gallery, giving mobile visitors a direct continuation path without reopening the session drawer.
 
+**Search by animal or place (December 2026).** The field in the session list used to match session names only. It searches every photo's caption now. On [/photographs/](https://trumanbrown.com/photographs/) what it finds takes the place of the lead photo and the cards as you type: "salamander" shows all 30, with the species in them listed on top so you can narrow it down, "costa rica" shows the ten sessions there, and "crab costa rica" the crabs in them. The address keeps the search (`/photographs/?q=salamander`), so it can be sent to someone and Back returns to it. On a session page the list narrows to the sessions with a match ("6 of 58 photographs") and a link opens the rest on the archive. A phone gets the field on the archive itself, since the list is in a drawer there.
+
+How it works:
+
+- The build writes one file, `/photographs/photos.json` ([photos.json.ts](../src/pages/photographs/photos.json.ts)), with each photo's caption, its picture addresses and the kinds of animal it belongs to. It's about 90 KB compressed, and it's only fetched when someone goes to type. The search runs in the visitor's browser ([find.ts](../src/lib/find.ts)), and nothing they type is sent anywhere.
+- Captions name the species and not always what it is: "Ensatina" never says salamander, and only 27 of 206 bird photos say bird. So each species is placed in everyday kinds ([kinds.ts](../src/lib/kinds.ts)) by its branch of iNaturalist's tree. [species-tree.json](../src/lib/species-tree.json) has the 362 species up to December 24, 2026. A species a newer session brings in is looked up while the site builds, up to 40 a build, and kept in the Astro cache folder ([species-tree.ts](../src/lib/species-tree.ts)). Nobody has to add it, and if iNaturalist is down the photo is still found by its caption. An animal with a plain caption ("Two geese") is placed by its noun.
+- A word that names a kind means that animal, so "crab" leaves out the crab spider and "spider" the spider monkey. A near miss ("salamandar") offers the word it was close to.
+- A photo opened from the results shares its address on its own session's page, which stays the same as photos are added.
+
 The homepage uses the first session cover for Open Graph and Twitter previews. Social image alternative text, site name, locale, and richer generated session descriptions are included. Admin is explicitly `noindex`.
 
 ### Photography-specific accessibility
@@ -194,7 +203,7 @@ A later review took five ideas from a reel about AI-built interfaces looking gen
 ## What remains intentionally unchanged
 
 - Static Astro rendering and Blob-hosted variants remain the right architecture.
-- The year-grouped archive and session filter remain simpler than tags or faceted search at the current scale.
+- The archive stays grouped by month, with one search field and no tags or filters to set.
 - The masonry-style CSS columns keep mixed photo orientations visually natural.
 - Hobbies remain route-local; their heavier code does not affect photography pages.
 - No design system, component library, map SDK, comments, accounts or favorites were added. The site's font, Libre Franklin, is self-hosted from `public/fonts/`, with Jersey 25 and 15 beside it for the title screen's pixel type only, and the cloud services added since July (the caption model, the contact email and the Logic App timers) are listed in [azure.md](azure.md).

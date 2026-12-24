@@ -85,7 +85,11 @@ await Promise.all(
         `/src/content/sessions/${slug}/images/${coverFileOf(entry)}`
       ];
     if (!mod) return;
-    const small = await getImage({ src: mod.default, width: 320, format: "webp" });
+    const small = await getImage({
+      src: mod.default,
+      width: 320,
+      format: "webp",
+    });
     peekCovers.set(slug, small.src);
   }),
 );
@@ -125,17 +129,30 @@ await Promise.all(
 
   {
     sessions.length > 0 && (
-      <div class="rail-filter">
+      <form
+        class="rail-filter"
+        role="search"
+        action="/photographs/"
+        data-find-form
+      >
         <label class="sr-only" for="rail-search">
-          Filter sessions
+          Find an animal or a place
         </label>
         <input
           id="rail-search"
           type="search"
-          placeholder="Filter sessions"
+          name="q"
+          placeholder="Find an animal or a place"
           autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          data-find
         />
-      </div>
+        <a class="rail-found draw" id="rail-found" href="/photographs/" hidden>
+          See all <span aria-hidden="true">→</span>
+        </a>
+      </form>
     )
   }
 
@@ -163,14 +180,19 @@ await Promise.all(
             >
               <span class="t">{railLabel(row.entry)}</span>
               <span class="m">
-                <span class="tabular-nums">{row.entry.data.images.length} photographs</span>
+                <span
+                  class="tabular-nums"
+                  data-rail-count={`${row.entry.data.images.length} photographs`}
+                >
+                  {row.entry.data.images.length} photographs
+                </span>
               </span>
             </a>
           ),
         )
       )
     }
-    <p class="rail-empty" id="rail-none" hidden>No sessions match.</p>
+    <p class="rail-empty" id="rail-none" hidden>Nothing found.</p>
   </div>
 
   <div class="peek" id="rail-peek" aria-hidden="true">
@@ -297,6 +319,28 @@ await Promise.all(
     outline: none;
     border-color: var(--ink);
     box-shadow: none;
+  }
+
+  /* A phone zooms the page into a field with smaller text than this. */
+  @media (max-width: 899px) {
+    .rail-filter input {
+      font-size: 16px;
+    }
+  }
+  .rail-found {
+    display: inline-block;
+    margin-top: 9px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .rail-found[hidden] {
+    display: none;
+  }
+  /* On the archive the photographs are already beside the rail. */
+  @media (min-width: 900px) {
+    :global(html.finding) .rail-found {
+      display: none;
+    }
   }
 
   .rail-list {
@@ -537,37 +581,95 @@ await Promise.all(
   import { fly, type Flight } from "@/lib/flight";
 
   const list = document.getElementById("rail-list");
-  const search = document.getElementById(
-    "rail-search",
-  ) as HTMLInputElement | null;
   const none = document.getElementById("rail-none");
 
-  /* Filtering hides empty month headings too, so the list never shows a month
-     with nothing under it. */
-  function applyFilter() {
-    if (!list || !search) return;
-    const query = search.value.trim().toLowerCase();
-    const items = [...list.querySelectorAll<HTMLElement>("[data-rail-item]")];
+  /* An empty month's heading goes with its sessions, so the list never shows
+     a month with nothing under it. */
+  function tidy() {
+    if (!list) return;
     let shown = 0;
-    for (const item of items) {
-      const match = !query || (item.dataset.search ?? "").includes(query);
-      item.hidden = !match;
-      if (match) shown++;
-    }
-    for (const heading of list.querySelectorAll<HTMLElement>(
-      "[data-rail-heading]",
+    let heading: HTMLElement | null = null;
+    for (const node of list.querySelectorAll<HTMLElement>(
+      "[data-rail-heading], [data-rail-item]",
     )) {
-      let visible = false;
-      let node = heading.nextElementSibling as HTMLElement | null;
-      while (node && !node.hasAttribute("data-rail-heading")) {
-        if (node.hasAttribute("data-rail-item") && !node.hidden) visible = true;
-        node = node.nextElementSibling as HTMLElement | null;
+      if (node.hasAttribute("data-rail-heading")) {
+        heading = node;
+        heading.hidden = true;
+      } else if (!node.hidden) {
+        shown++;
+        if (heading) heading.hidden = false;
       }
-      heading.hidden = !visible;
     }
     if (none) none.hidden = shown > 0;
   }
-  search?.addEventListener("input", applyFilter);
+  document.addEventListener("rail:filtered", tidy);
+
+  /* The search. A session's own name filters the list at once; the captions
+     (src/lib/find-ui.ts) come in with the first use and take it from there.
+     Every field on the page says the same thing: a phone's archive has one of
+     its own as well as the drawer's. */
+  const fields = [
+    ...document.querySelectorAll<HTMLInputElement>("[data-find]"),
+  ];
+  let ui: Promise<{ run: (query: string) => Promise<void> }> | null = null;
+  const ready = () =>
+    (ui ??= import("@/lib/find-ui").then((m) => m.initFind(search)));
+
+  function search(query: string) {
+    for (const field of fields) if (field.value !== query) field.value = query;
+    const text = query.trim().toLowerCase();
+    for (const item of list?.querySelectorAll<HTMLElement>(
+      "[data-rail-item]",
+    ) ?? [])
+      item.hidden = !!text && !(item.dataset.search ?? "").includes(text);
+    tidy();
+    void ready().then((it) => it.run(query));
+  }
+
+  let typing = 0;
+  for (const field of fields) {
+    field.addEventListener("focus", () => {
+      void import("@/lib/find-ui").then((m) => m.warm().catch(() => {}));
+    });
+    field.addEventListener("input", () => {
+      window.clearTimeout(typing);
+      typing = window.setTimeout(
+        () => search(field.value),
+        field.value ? 90 : 0,
+      );
+    });
+    field.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !field.value) return;
+      event.preventDefault();
+      event.stopPropagation();
+      search("");
+    });
+  }
+
+  /* The archive shows what it finds as you type, so Enter there only puts a
+     phone's keyboard away. Anywhere else it goes to the archive. */
+  const closeDrawer = () => document.getElementById("rail-close")?.click();
+  if (document.getElementById("found")) {
+    for (const form of document.querySelectorAll<HTMLFormElement>(
+      "[data-find-form]",
+    ))
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const field = form.querySelector<HTMLInputElement>("[data-find]");
+        window.clearTimeout(typing);
+        search(field?.value ?? "");
+        field?.blur();
+        if (document.body.classList.contains("rail-open")) closeDrawer();
+      });
+    document
+      .getElementById("rail-found")
+      ?.addEventListener("click", (event) => {
+        event.preventDefault();
+        closeDrawer();
+      });
+    const asked = new URLSearchParams(window.location.search).get("q") ?? "";
+    if (asked.trim()) search(asked);
+  }
 
   /* Point at a session (or tab to it) and its cover slides out beside the
      rail. Only where the rail is a column, not the phone drawer. */

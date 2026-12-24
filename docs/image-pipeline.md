@@ -223,7 +223,9 @@ Once `src/content/sessions/` is populated, Astro's `astro build` does the rest:
 
 The output starts as a `dist/` folder containing static files and generated
 variants. `scripts/sync-variants.mjs` then uploads photo variants to Blob,
-rewrites HTML references, and removes those images from `dist/`.
+rewrites the references to them in the HTML, CSS and JSON (the archive's search
+index lists every photo's copies), and removes those images from `dist/`. It
+doesn't touch scripts, so a script never imports an image.
 
 ---
 

@@ -9,6 +9,8 @@
  *   data-pswp-height={intrinsicHeight}
  *   data-pswp-caption={optional caption}
  *   data-pswp-exif={optional capture settings line}
+ *   data-pswp-link={optional address to share instead of this page's}
+ *   data-pswp-session={optional session slug, when the page isn't the session's}
  * and contain a thumbnail <img> child. The caption and capture line sit under
  * the photograph, never over it.
  *
@@ -42,6 +44,7 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
   // Read the per-page selector from the marker element below.
   const marker = document.querySelector<HTMLElement>("[data-lightbox-marker]");
   const selector = marker?.dataset.gallery ?? "#gallery";
+  const PHOTO = "a[data-pswp-width]";
   const showPrints = marker?.dataset.prints === "true";
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -52,7 +55,7 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
      object-fit (the fishing catches) are marked, so PhotoSwipe animates the
      crop instead of a squashed box. Reduced motion keeps an instant fade. */
   document
-    .querySelectorAll<HTMLAnchorElement>(`${selector} a`)
+    .querySelectorAll<HTMLAnchorElement>(`${selector} ${PHOTO}`)
     .forEach((anchor) => {
       const thumb = anchor.querySelector("img");
       if (thumb && getComputedStyle(thumb).objectFit === "cover") {
@@ -67,7 +70,8 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
 
   const lightbox = new PhotoSwipeLightbox({
     gallery: selector,
-    children: "a",
+    // Only the photographs: a caption under one can hold a link of its own.
+    children: PHOTO,
     pswpModule: () => import("photoswipe"),
     showHideAnimationType: reduceMotion ? "fade" : "zoom",
     showAnimationDuration: reduceMotion ? 0 : 300,
@@ -112,6 +116,16 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
       });
   });
 
+  /* The link to the photograph on screen: its place on its session's page when
+     it's shown somewhere that changes (the archive's search), and otherwise
+     this page's address, which follows it (#photo-12). */
+  const onScreen = () =>
+    lightbox.pswp?.currSlide?.data?.element as HTMLElement | undefined;
+  const photoLink = () => {
+    const own = onScreen()?.dataset.pswpLink;
+    return own ? new URL(own, window.location.href).href : window.location.href;
+  };
+
   lightbox.on("uiRegister", function () {
     /* Each photograph has its own address (#photo-12), so the link copied
        here opens straight onto it. On a phone with a share sheet this is
@@ -153,7 +167,7 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
           }, 1600);
         };
         el.addEventListener("click", async () => {
-          const url = window.location.href;
+          const url = photoLink();
           if (canShare) {
             try {
               await navigator.share({ url, title: document.title });
@@ -185,7 +199,7 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
           el.addEventListener("click", () => {
             // The address already names the photograph on screen (#photo-12);
             // closing the lightbox clears it, so read it first.
-            const message = printInquiry(window.location.href);
+            const message = printInquiry(photoLink());
             // PhotoSwipe hands focus back to the thumbnail on destroy, which
             // would pull it out of the form, so open the form after that.
             instance.on("destroy", () => {
@@ -211,8 +225,7 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
         el.setAttribute("aria-label", "Download full-resolution photo");
         el.addEventListener("click", async () => {
           const slideEl = instance.currSlide?.data?.element as
-            | HTMLElement
-            | undefined;
+            HTMLElement | undefined;
           // The anchor points at a size-capped view so the lightbox opens
           // quickly; the download button still hands over the original.
           const url =
@@ -311,7 +324,7 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
   const PHOTO_HASH = /^#photo-(\d+)$/;
   lightbox.on("change", () => {
     const index = lightbox.pswp?.currIndex;
-    if (typeof index !== "number") return;
+    if (typeof index !== "number" || onScreen()?.dataset.pswpLink) return;
     history.replaceState(history.state, "", `#photo-${index + 1}`);
   });
   lightbox.on("close", () => {
@@ -330,7 +343,12 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
   function photoKey(anchor?: HTMLElement): string {
     if (!anchor) return "";
     const page =
-      window.location.pathname.split("/").filter(Boolean).pop()?.toLowerCase() ??
+      anchor.dataset.pswpSession?.toLowerCase() ??
+      window.location.pathname
+        .split("/")
+        .filter(Boolean)
+        .pop()
+        ?.toLowerCase() ??
       "";
     const href = anchor.getAttribute("href") ?? "";
     let file = anchor.dataset.pswpFilename || href.split("/").pop() || "";
@@ -378,7 +396,7 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
   // A link to one photograph opens the page with it already up.
   const linked = PHOTO_HASH.exec(window.location.hash);
   if (linked) {
-    const count = document.querySelectorAll(`${selector} a`).length;
+    const count = document.querySelectorAll(`${selector} ${PHOTO}`).length;
     const index = Number(linked[1]) - 1;
     if (index >= 0 && index < count) lightbox.loadAndOpen(index);
   }

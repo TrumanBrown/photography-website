@@ -114,7 +114,7 @@ function fillCaption(el: HTMLElement, text: CaptionText): void {
  * `paddingFn` option, and call `attach(lightbox)` before `lightbox.init()`.
  */
 export function lightboxCaptions() {
-  /** Caption heights by slide and screen width. */
+  /** Caption heights by what they say and the screen's width. */
   const heights = new Map<string, number>();
   const placed = new WeakMap<Slide, HTMLElement>();
 
@@ -138,10 +138,12 @@ export function lightboxCaptions() {
   function padding(
     viewport: Point,
     data: { element?: HTMLElement; width?: number; height?: number },
-    index: number,
   ) {
     const text = readCaption(data.element?.dataset);
-    const caption = measure(text, `${index} ${viewport.x}`);
+    const caption = measure(
+      text,
+      `${viewport.x} ${text.caption}\n${text.exif}`,
+    );
     return slidePadding(
       viewport,
       { x: Number(data.width) || 0, y: Number(data.height) || 0 },
