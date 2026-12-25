@@ -29,6 +29,7 @@ import {
   sleep,
   sparql,
   tileXY,
+  inBasin,
 } from "./how-high-lib.mjs";
 
 const CACHE = join(homedir(), ".cache/puzzles/land-cover");
@@ -192,6 +193,10 @@ async function satellite(points, z) {
   }
   return out;
 }
+
+/** Square metres of wooded ground to a tree, and how tall they stand (m, and up to so much more). */
+const SPACING = { tree: 120, mesquite: 260 };
+const HEIGHTS = { tree: [14, 18], mesquite: [3.5, 4] };
 
 /** How warm a place is over a year, °C, near enough to pick a tree. */
 const warmth = (lat, m) =>
@@ -386,6 +391,28 @@ function stand(put, kind, x, y, tall, haze, seed) {
       }
     return;
   }
+  if (kind === "mesquite") {
+    // Low and wider than it's tall, with sky showing through the crown and a
+    // few stems under it.
+    const half = Math.max(2, Math.round(tall * 0.72));
+    const from = Math.max(1, Math.round(tall * 0.34));
+    for (let dy = 0; dy < from; dy++)
+      for (const side of [-0.3, 0.1])
+        put(x + Math.round(side * dy + side * 2), y - dy, kind, 0, haze);
+    for (let dy = from; dy <= tall; dy++) {
+      const k = (dy - from) / Math.max(1, tall - from);
+      const w = Math.round(half * Math.sqrt(Math.max(0.08, 1 - k ** 2)));
+      for (let dx = -w; dx <= w; dx++) {
+        const n = noise(x + dx * 3, y - dy * 5);
+        if (n < 0.16 && Math.abs(dx) > w * 0.35) continue;
+        const l = Math.round(
+          1.7 - (dx / (w + 0.5)) * 0.9 + (k - 0.5) * 1.5 + (n - 0.5) * 1.3,
+        );
+        put(x + dx, y - dy, kind, Math.max(0, Math.min(3, l)), haze);
+      }
+    }
+    return;
+  }
   const cone = kind === "tree";
   for (let dy = 0; dy <= tall; dy++) {
     const k = dy / tall;
@@ -451,6 +478,7 @@ export async function realView({
   relief = 1,
 }) {
   const eyeH = ground + lift;
+  const basin = inBasin(eye);
   const perDeg = W / span;
   const steps = [];
   for (let d = near; d < far; d *= 1.0105) steps.push(d);
@@ -530,8 +558,9 @@ export async function realView({
       const water =
         (cls === 80 && lean < 0.14) ||
         (cls === 0 && raw <= 1) ||
-        // Surf and cloud shadow the land cover takes for sand.
-        (cls === 60 && raw <= 0.5);
+        // Surf and cloud shadow the land cover takes for sand. Death Valley's
+        // floor is bare and below sea level, and dry.
+        (cls === 60 && raw <= 0.5 && !basin);
       const z = water && raw < 1 && cls !== 80 ? 0 : raw;
       const top = rowOf(z, d);
       const next = j ? rowOf(grid[j - 1][c], steps[j - 1]) : H;
@@ -643,12 +672,10 @@ export async function realView({
         kind === tone.tree &&
         d > 0.09 &&
         d < 6 &&
-        roll < (metre * deep) / (tone.tree === "tree" ? 120 : 170)
+        roll < (metre * deep) / (SPACING[tone.tree] ?? 170)
       ) {
-        const m =
-          tone.tree === "tree"
-            ? 14 + noise(x, j + 90) * 18
-            : 8 + noise(x, j + 90) * 10;
+        const [low, more] = HEIGHTS[tone.tree] ?? [8, 10];
+        const m = low + noise(x, j + 90) * more;
         const th = Math.round(Math.min(m * m2px, 34, room));
         if (th >= 3) stand(put, kind, x, y0 + 1, th, haze, x * 1000 + j);
       } else if (

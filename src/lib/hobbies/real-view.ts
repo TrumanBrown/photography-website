@@ -36,6 +36,8 @@ export const LAND: Record<string, string[]> = {
   sea: ["#2f68b5", "#3a74bf", "#3f7fcf", "#8fbbe9"],
   tree: ["#163a20", "#21502c", "#2e6438", "#3f8040"],
   broadleaf: ["#274a1f", "#38662a", "#4d8236", "#6fa04a"],
+  /** Desert trees: mesquite, palo verde, thorn. */
+  mesquite: ["#4a4f30", "#666c42", "#858a57", "#a8a974"],
   jungle: ["#12401f", "#1d5a2a", "#2d7836", "#53994a"],
   scrub: ["#454d2b", "#626b3a", "#7f884b", "#9da563"],
   sage: ["#5b5a40", "#7b7855", "#99946b", "#b7b184"],

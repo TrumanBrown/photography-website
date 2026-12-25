@@ -1210,7 +1210,10 @@ minutes once its downloads are cached), on a shared engine
 - **What's on it** comes from ESA WorldCover 2021, a 10 m map of forest,
   scrub, grass, crops, buildings, bare ground, ice and water. Trees and
   buildings within a few miles are drawn standing, at about their real size.
-  Which tree is a guess from how cold the place is (`TREES` overrides it).
+  Which tree is a guess from how cold the place is. The guess knows nothing of
+  rain, so `TREES` gives the 15 dry spots small, dusty mesquites instead of a
+  leafy wood. Bare ground at sea level is drawn as water, except in the basins
+  that lie below it (`BASINS`), like Death Valley.
 - **Its colors** (green or dry grass; gray, tan, red or dark rock) come from
   EOX's cloudless Sentinel-2 picture of the ground round the spot.
 - **Which way it looks**: the builder works out the skyline all the way round,

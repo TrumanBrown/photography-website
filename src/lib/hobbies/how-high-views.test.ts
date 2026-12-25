@@ -27,6 +27,14 @@ describe("How high's real views", () => {
     );
   });
 
+  it("draws ground below sea level as land", () => {
+    const low = data.rounds.filter((r) => r.ft < 0);
+    expect(low.length).toBeGreaterThan(0);
+    // The kinds run from most of the picture to least.
+    for (const r of low)
+      expect([r.id, all[r.id].kinds[0]]).not.toContain("sea");
+  });
+
   it("names each summit where the picture draws the skyline", async () => {
     for (const r of data.rounds) {
       const v = all[r.id];

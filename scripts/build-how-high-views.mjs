@@ -45,8 +45,35 @@ const LOOK = {
   "grand-canyon-village": 5,
   sitka: 60,
 };
-/** Which trees, where the climate's guess is wrong ("tree" is a conifer). */
-const TREES = { yosemite: "tree" };
+/**
+ * Which trees, where the climate's guess is wrong ("tree" is a conifer). The
+ * guess goes by warmth alone, so a desert town's street trees came out as a
+ * leafy wood: these get small, dusty ones instead. They're the warm spots
+ * with under 380 mm of rain a year (NASA POWER's climatology), and Windhoek,
+ * whose hills are thorn trees.
+ */
+const TREES = {
+  yosemite: "tree",
+  ...Object.fromEntries(
+    [
+      "furnace-creek",
+      "paradise-nevada",
+      "morongo-valley",
+      "arona",
+      "scottsdale",
+      "el-paso",
+      "tijuana",
+      "riverside",
+      "carlsbad",
+      "tucson",
+      "long-beach",
+      "alpine",
+      "ramat-gan",
+      "patagonia",
+      "windhoek",
+    ].map((id) => [id, "mesquite"]),
+  ),
+};
 /** What a summit is called here, or null for a thing that isn't one. */
 const NAMES = {
   "Temple Mount": null,
