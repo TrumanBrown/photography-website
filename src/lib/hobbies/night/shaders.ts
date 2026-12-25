@@ -36,7 +36,7 @@ float sm(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.0,1.0); return t*
 float lamps(vec3 p){ vec3 a=p-vec3(uView.z,0.72,-1.7); float ahead=max(-a.z,0.25); vec2 t=a.xy/ahead; float d2=dot(a,a);
   float low=sm(0.10+0.05*sm(-0.05,0.3,t.x),-0.015,t.y); float x2=t.x*t.x;
   float i=low*(exp(-x2/0.62)*1.0+exp(-x2/0.07)*exp(-pow((t.y+0.03)/0.07,2.0))*1.7)+0.30*exp(-max(t.y,0.0)*1.5)*exp(-x2/1.5);
-  return i*230.0/(d2+150.0)*sm(0.0,0.8,-a.z); }
+  return i*270.0/(d2+150.0)*sm(0.0,0.8,-a.z)*mix(0.22,1.0,sm(-0.34,-0.10,t.y)); }
 float beam(vec3 e){ float z=max(-e.z,0.2); vec2 t=(e.xy/z-uBeam.xy)/uBeam.zw; float d=length(t); return sm(1.15,0.45,d)*sm(94.0,44.0,z)*(0.55+0.45*sm(1.0,0.0,d))*1300.0/(z*z+1000.0); }
 const vec3 WARM=vec3(1.0,0.86,0.66); const vec3 COOL=vec3(0.95,0.98,1.0); const vec3 MOON=vec3(0.010,0.014,0.020);
 /** Light on a surface: \`soft\` lets it wrap round things that aren't a flat wall. */
@@ -46,7 +46,7 @@ vec3 lit(vec3 n,float soft){ vec3 l=normalize(vec3(uView.z,0.72,-1.2)-vP),b=norm
 vec3 glint(vec3 n,float tight){ vec3 v=normalize(vec3(uView.z,uView.w,0.0)-vP); vec3 l=normalize(vec3(uView.z,0.72,-1.2)-vP),b=normalize(vec3(uView.z+0.5,1.7,0.3)-vP);
   return WARM*lamps(vP)*pow(max(dot(n,normalize(l+v)),0.0),tight)+COOL*beam(vE)*pow(max(dot(n,normalize(b+v)),0.0),tight); }
 /** The night itself, thicker down the road. */
-vec3 night(vec2 t){ float up=sm(-0.02,0.42,t.y); vec3 far=mix(vec3(0.0085,0.0105,0.0130),vec3(0.0010,0.0015,0.0022),up); return far+vec3(0.013,0.0115,0.009)*exp(-t.x*t.x/0.16)*sm(0.24,0.0,t.y); }
+vec3 night(vec2 t){ float up=sm(-0.02,0.42,t.y); vec3 far=mix(vec3(0.0058,0.0073,0.0092),vec3(0.0007,0.0011,0.0016),up); return far+vec3(0.013,0.0115,0.009)*exp(-t.x*t.x/0.16)*sm(0.24,0.0,t.y); }
 vec3 air(vec3 c){ float d=length(vE); vec3 n=night(vE.xy/max(-vE.z,0.2)); c=mix(n,c,exp(-d*0.0095)); return mix(c,n,sm(78.0,101.0,d)); }
 vec3 film(vec3 c){ c*=1.9; c=c*(2.51*c+0.03)/(c*(2.43*c+0.59)+0.14); return pow(clamp(c,0.0,1.0),vec3(0.4545)); }
 /** The mirror picture keeps its light in square roots, so the dark parts survive 8 bits. */
@@ -109,7 +109,7 @@ void main(){
   if(road>0.0){
     // The wet road: what stands beyond it, upside down, smeared toward the car.
     float up=clamp(dot(normalize(-vE),flatN),0.0,1.0); float mirror=0.06+0.92*pow(1.0-up,4.0); float rough=(1.0-puddle)*(1.0-leaf);
-    vec2 at=gl_FragCoord.xy/uSize; vec2 shake=clamp(vec2(n.x-flatN.x,n.z-flatN.z)*vec2(0.05,0.14),-0.02,0.02); float spread=mix(0.004,0.055,rough)*uWet; vec3 r=vec3(0.0);
+    vec2 at=gl_FragCoord.xy/uSize; vec2 shake=(vec2(soft(vSD*vec2(9.0,13.0)),soft(vSD*vec2(12.0,17.0)+9.0))-0.5)*vec2(0.008,0.03)*(0.25+0.75*rough); float spread=mix(0.004,0.055,rough)*uWet; vec3 r=vec3(0.0);
     for(int i=0;i<5;i++){ float k=(float(i)-1.0)*spread; vec3 q=textureLod(uMirror,at+shake+vec2(0.0,k),0.6+rough*1.9).rgb; r+=q*q/0.7; }
     r/=5.0; col=mix(col,r*mix(1.15,1.5,puddle),mirror*mix(0.62,0.97,puddle)*road*(1.0-0.6*leaf));
     col+=glint(n,mix(90.0,500.0,puddle))*(0.10+0.55*puddle)*road+vec3(0.9,0.95,1.0)*drop*0.045*(lamps(vP)+beam(vE));
@@ -156,11 +156,11 @@ void main(){ vec3 n=normalize(vN); vec2 dx=dFdx(vUV),dy=dFdy(vUV); vec3 c; float
   if(vKind>8.5){ // The reflector throws the light straight back.
     float back=lamps(vP)+beam(vE); o=seen(vec3(1.0,0.62,0.16)*(0.05+back*2.6),1.0); return; }
   if(vKind>7.5){ c=vec3(0.26,0.26,0.245)*(0.55+0.45*soft(vUV*30.0+vSeed*50.0)); }
-  else { bool rail=vKind>6.5; c=textureGrad(uGround,vec3(rail?vUV*vec2(0.6,0.5):vUV,rail?3.0:vKind),dx,dy).rgb; if(rail) c=mix(vec3(0.13,0.12,0.105),c*0.8,0.35); float h=dot(c,vec3(0.45)); n=bump(n,h,0.09*sm(26.0,6.0,length(vE)));
+  else { bool rail=vKind>6.5; c=textureGrad(uGround,vec3(rail?vUV*vec2(0.6,0.5):vUV,rail?3.0:vKind),dx,dy).rgb; if(rail) c=mix(vec3(0.13,0.12,0.105),c*0.8,0.35); float h=dot(c,vec3(0.45)); float far=length(vE); n=bump(n,h,0.045*sm(20.0,6.0,far)*sm(0.05,0.4,dot(n,normalize(vec3(uView.z,uView.w,0.0)-vP))));
     c*=mix(0.72,1.05,vSeed); if(vKind>3.5&&vKind<6.0) c=mix(vec3(dot(c,vec3(0.4,0.4,0.2))),c,0.42)*vec3(1.05,0.98,0.9);
     // Moss: over the maples, up one side of the rest, thickest at the foot.
-    vec2 m=vP.xz*0.0+vec2(vUV.x*3.0,vUV.y*2.2)+vSeed*37.0; float patchy=soft(m)*0.55+soft(m*3.1)*0.45; float grown=sm(1.0-uMoss.x,1.12-uMoss.x,patchy+uMoss.y*(exp(-vUp/0.9)*0.45)+0.12*n.x);
-    if(grown>0.0){ vec3 g=textureGrad(uGround,vec3(vUV*1.7,5.0),dx*1.7,dy*1.7).rgb; float tuft=soft(vUV*vec2(26.0,30.0)+vSeed*9.0); vec3 moss=vec3(dot(g,vec3(0.3,0.5,0.2)))*mix(vec3(0.60,0.62,0.26),vec3(1.0,0.96,0.42),tuft); c=mix(c,moss*(0.45+0.8*tuft),grown); wet=0.02; n=bump(n,tuft*grown,0.02*sm(18.0,5.0,length(vE))); } }
+    vec2 m=vP.xz*0.0+vec2(vUV.x*3.0,vUV.y*2.2)+vSeed*37.0; float patchy=soft(m*vec2(1.0,0.55))*0.42+soft(m*vec2(3.7,2.6))*0.31+soft(m*vec2(13.0,9.0))*0.27; float grown=sm(0.97-uMoss.x,1.20-uMoss.x,patchy+uMoss.y*(exp(-vUp/0.9)*0.45)+0.12*n.x);
+    if(grown>0.0){ vec3 g=textureGrad(uGround,vec3(vUV*1.7,5.0),dx*1.7,dy*1.7).rgb; float tuft=soft(vUV*vec2(58.0,46.0)+vSeed*9.0)*0.6+soft(vUV*vec2(140.0,110.0))*0.4; tuft=mix(0.5,tuft,sm(24.0,7.0,far)); vec3 moss=vec3(dot(g,vec3(0.3,0.5,0.2)))*mix(vec3(0.44,0.48,0.19),vec3(0.98,0.96,0.42),tuft)*(0.7+0.6*soft(m*2.3+5.0)); c=mix(c,moss*(0.45+0.8*tuft),grown); wet=0.02; n=bump(n,tuft*grown,0.012*sm(14.0,5.0,far)); } }
   o=seen(c*lit(n,0.10)*1.15+glint(n,30.0)*wet,1.0); }`;
 
 /* ------------------------------------------------------------- animals */
@@ -176,7 +176,7 @@ void main(){ float u=aAt.x,v=aAt.y; vUV=uRect.xy+vec2(uBody.x>0.0?u:u,1.0-v)*uRe
   vec4 a=path(uOn.x); vec3 foot=vec3(a.x+cos(a.w)*uOn.y,a.y,a.z+sin(a.w)*uOn.y); vec3 right=vec3(uView.x,0.0,uView.y);
   if(uShade>0.5){ // Its shadow lies on the road behind it, longer the lower the lamps come in.
     vec3 lamp=vec3(uView.z,0.0,-1.7); vec3 way=foot-lamp; way.y=0.0; way=normalize(way); float reach=(v*uOn.w+uBody.y)*min(6.0,length(foot-lamp)/0.55); 
-    float side=(u-0.5)*uOn.z*uBody.z*1.06*uBody.x; vP=foot+right*side+way*(reach-0.03-uOn.w*0.10*(1.0-v)); vec4 b=a; vP.y=a.y+0.006; }
+    float side=(u-0.5)*uOn.z*uBody.z*1.06*uBody.x; vP=foot+right*side+way*(reach-0.012); vec4 b=a; vP.y=a.y+0.006; }
   else vP=foot+right*q.x+vec3(0.0,q.y+uBody.y-0.012,0.0);
   vE=eyed(vP); gl_Position=shown(uFlip<0.0?eyed(vec3(vP.x,2.0*a.y-vP.y,vP.z)):vE); }`;
 
@@ -189,7 +189,7 @@ void main(){
   vec2 e=vec2(uRect.z,0.0)*0.03,f=vec2(0.0,uRect.w)*0.07; vec2 g=vec2(textureLod(uSheet,vUV-e,3.2).a-textureLod(uSheet,vUV+e,3.2).a,textureLod(uSheet,vUV+f,3.2).a-textureLod(uSheet,vUV-f,3.2).a);
   float skin=dot(t.rgb,vec3(0.33)); vec3 face=normalize(vec3(uView.z,uView.w,0.0)-vP); vec3 n=normalize(face*1.1+vec3(uView.x,0.0,uView.y)*g.x*uBody.x*1.1+vec3(0.0,1.0,0.0)*(g.y*1.2+0.35)); n=bump(n,skin,0.004);
   vec3 c=t.rgb*(0.9+0.35*vAt.y)*sm(-0.12,0.22,vAt.y+0.06);
-  c=max(mix(vec3(dot(c,vec3(0.3,0.5,0.2))),c,1.12),0.0); vec3 light=lit(n,0.24)*uKeep; light/=1.0+0.5*max(light.r,max(light.g,light.b)); vec3 col=c*light+glint(normalize(n+vec3(0.0,0.7,0.0)),90.0)*0.022;
+  c=max(mix(vec3(dot(c,vec3(0.3,0.5,0.2))),c,1.12),0.0); vec3 light=lit(n,0.24)*uKeep; light/=1.0+1.15*max(light.r,max(light.g,light.b)); vec3 col=c*light+glint(normalize(n+vec3(0.0,0.7,0.0)),90.0)*0.022;
   o=seen(col,a*uShow); if(uFlip>0.0) o.rgb*=1.0; }`;
 
 /* ------------------------------------------------------- eyes and rain */
@@ -202,11 +202,11 @@ export const DOT_F = `${HEAD}
 in vec2 vAt; in vec4 vCol; out vec4 o; void main(){ float d=length(vAt); float a=1.0-smoothstep(0.72,1.12,d); o=vec4(vCol.rgb*(1.0+0.6*(1.0-d)),1.0)*a*vCol.a; }`;
 
 export const RAIN_V = `${HEAD}${PLACE}
-in vec2 aAt; in vec4 iAt; uniform float uTime; uniform float uPx; out float vA; out float vX;
+in vec2 aAt; in vec4 iAt; uniform float uTime; uniform float uPx; out float vA; out vec2 vX;
 void main(){ float z=1.6+pow(fract(iAt.z-uCar/24.0),1.4)*24.0; float fall=7.5+2.5*iAt.w; float y=mod(iAt.y*7.0-uTime*fall,7.0)-1.1; vec3 p=vec3(uView.z+(iAt.x*2.0-1.0)*(2.6+z*0.62),y,-z);
-  float len=0.13+0.16*iAt.w; vec3 q=p+vec3(0.018,1.0,-0.16)*len*aAt.y; vP=q; vE=eyed(q); vec4 c=shown(vE); float w=max(0.0022*uProj.x/c.w,uPx); c.x+=(aAt.x-0.5)*w*c.w; vX=aAt.x*2.0-1.0; vA=sin(aAt.y*3.14159)*(0.5+0.5*iAt.w)*smoothstep(1.6,3.4,z); gl_Position=c; }`;
+  float len=0.13+0.16*iAt.w; vec3 q=p+vec3(0.10,1.0,-0.16)*len*aAt.y; vP=q; vE=eyed(q); vec4 c=shown(vE); float w=max(0.0022*uProj.x/c.w,uPx); c.x+=(aAt.x-0.5)*w*c.w; vX=vec2(aAt.x*2.0-1.0,aAt.y); vA=(0.5+0.5*iAt.w)*smoothstep(1.6,3.4,z); gl_Position=c; }`;
 export const RAIN_F = `${HEAD}${LIGHT}
-in float vA; in float vX; out vec4 o; void main(){ float l=lamps(vP)*1.1+beam(vE)*0.8+0.004; o=vec4(vec3(0.80,0.86,0.92)*min(l,1.6)*vA*(1.0-vX*vX)*0.30,0.0); }`;
+in float vA; in vec2 vX; out vec4 o; void main(){ float l=lamps(vP)*1.1+beam(vE)*0.8+0.004; o=vec4(vec3(0.80,0.86,0.92)*min(l,1.6)*vA*(1.0-vX.x*vX.x)*sin(vX.y*3.14159)*0.42,0.0); }`;
 
 /** Behind everything: the dark, a little paler down the road. */
 export const SKY_V = `${HEAD}

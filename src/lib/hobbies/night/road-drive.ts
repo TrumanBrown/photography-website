@@ -129,7 +129,7 @@ export async function roadDrive(
     const w = seeing();
     const p = look(w, a.z, a.x);
     if (a.z - w.car < 1.2 || p.dz > 100) return 0;
-    a.len = shownLength(size(a), p.dz) * p.k;
+    a.len = shownLength(size(a), p.dz, world.W < 600) * p.k;
     a.sx = p.x;
     a.sy = p.y - (a.len * road.tall(a.sp.id)) / 2 - lift(a) * a.len;
     return overHill(w, a.z) ? 0 : p.dz;
@@ -139,7 +139,7 @@ export async function roadDrive(
 
   const pose = (a: Walker, dz: number): Beast => {
     const kind = a.sp.category;
-    const long = shownLength(size(a), dz);
+    const long = shownLength(size(a), dz, world.W < 600);
     const h = HOP[kind];
     const air = h && a.hop !== undefined && a.hop > 0 ? a.hop / h[2] : 0;
     const snake = kind === "snake";
@@ -200,6 +200,7 @@ export async function roadDrive(
   return {
     canvas,
     ready: true,
+    sharp: 300,
     fit,
     newRoad() {
       v = null;

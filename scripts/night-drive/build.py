@@ -59,7 +59,7 @@ ANIMALS = {
     "northern-red-legged-frog": dict(photo=444496062, by="Zack Abbey", lic="CC BY", rot=6, eye=(0.771, 0.51)),
     "western-toad": dict(photo=74913889, by="John A Haskins", lic="CC BY", flip=1, cut=[[(0, 0), (0.95, 0), (0.95, 0.42), (0.80, 0.33), (0.6, 0.27), (0.42, 0.265), (0.33, 0.24), (0.27, 0.19), (0.2, 0.25), (0.15, 0.35), (0, 0.5)]], eye=(0.865, 0.295)),
     "american-bullfrog": dict(photo=32120500, by="Clifton Ladd", lic="CC BY", flip=1, eye=(0.696, 0.19)),
-    "northwestern-garter-snake": dict(photo=38957882, by="66dodge", lic="CC BY", rot=32, squash=0.62, holes=0, open=0.004, eye=(0.975, 0.5)),
+    "northwestern-garter-snake": dict(photo=688253863, by=OWN, squash=0.72, holes=0, cut=[[(0.70, 0), (1, 0), (1, 1), (0.8, 1), (0.775, 0.70), (0.785, 0.62), (0.74, 0.36)]], post=[[(0.90, 0), (1, 0), (1, 1), (0.985, 0.93), (0.965, 0.80), (0.94, 0.66)]], eye=(0.935, 0.84)),
     "common-garter-snake": dict(photo=1520789, by="kclarksdnhmorg", lic="CC BY", rot=-24, squash=0.62, eye=(0.971, 0.06)),
     "northern-alligator-lizard": dict(photo=486822638, by="Bryn", lic="CC BY", flip=1, rot=-18, cut=[[(0, 0.18), (0.075, 0.36), (0.10, 0.44), (0.26, 0.60), (0.30, 0.86), (0.0, 0.9)]], eye=(0.93, 0.3)),
     "rubber-boa": dict(photo=219230599, by="evangrimes", lic="CC BY", squash=0.85, open=0.014, holes=0, eye=(0.908, 0.79)),

@@ -551,7 +551,8 @@ export function initHerping(root: HTMLElement): void {
     }
     // The photo comes out of the animal as it lay on the road (specimen-reveal.ts).
     const box = frame!.getBoundingClientRect();
-    const sprite = drive!.sprite(a, a.len);
+    const long = Math.max(a.len, drive!.sharp);
+    const sprite = drive!.sprite(a, long);
     const size = sprite.size;
     const pic = photoEl?.parentElement;
     nameEl!.textContent = sp.common;
@@ -581,7 +582,7 @@ export function initHerping(root: HTMLElement): void {
         // The drive draws in WebGL, which can't be copied outside a frame, so
         // the lens magnifies the animal itself.
         sprite: sprite.color,
-        fill: a.len / size,
+        fill: long / size,
       },
       style: revealStyle(),
       reduced: reduceMotion,

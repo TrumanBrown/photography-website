@@ -90,7 +90,7 @@ export function view(
   const p = pathFrom(car, salt, path);
   // Long enough on a phone's squarer frame that a salamander is still a
   // salamander, and never so wide on a big one that the road looks far off.
-  const f = Math.max(W * (W < 600 ? 1.2 : 0.8), H * 1.1);
+  const f = Math.max(W * (W < 600 ? 1.32 : 0.8), H * 1.1);
   const at = (BACK + 18) * 4;
   return {
     W,
@@ -269,11 +269,12 @@ export function giveWay(d: number, dir: number, ahead: number): number {
 }
 
 /**
- * How long an animal is drawn, metres, that far ahead. Near the car about twice
- * life, and more further off, so there's a salamander to see and not a speck.
+ * How long an animal is drawn, metres, that far ahead. Several times life, more
+ * further off and on a phone's small frame, so there's a salamander to see and
+ * not a speck.
  */
-export function shownLength(size: number, dz: number): number {
-  return 0.42 * size * (1 + 0.95 * smooth((dz - 5) / 24));
+export function shownLength(size: number, dz: number, small = false): number {
+  return (small ? 0.64 : 0.5) * size * (1 + smooth((dz - 5) / 24));
 }
 
 /* ----------------------------------------------------- what grows where */

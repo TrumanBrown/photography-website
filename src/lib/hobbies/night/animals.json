@@ -1,10 +1,10 @@
 {
  "w": 1024,
- "h": 748,
+ "h": 768,
  "at": {
   "ensatina": {
-   "x": 0,
-   "y": 548,
+   "x": 342,
+   "y": 552,
    "w": 330,
    "h": 72,
    "eye": [
@@ -30,7 +30,7 @@
   },
   "dunns-salamander": {
    "x": 342,
-   "y": 632,
+   "y": 652,
    "w": 330,
    "h": 55,
    "eye": [
@@ -42,7 +42,7 @@
    "photo": null
   },
   "northwestern-salamander": {
-   "x": 0,
+   "x": 342,
    "y": 318,
    "w": 330,
    "h": 107,
@@ -55,8 +55,8 @@
    "photo": null
   },
   "rough-skinned-newt": {
-   "x": 0,
-   "y": 437,
+   "x": 342,
+   "y": 438,
    "w": 330,
    "h": 99,
    "eye": [
@@ -68,8 +68,8 @@
    "photo": "https://www.inaturalist.org/photos/3855113"
   },
   "pacific-giant-salamander": {
-   "x": 684,
-   "y": 437,
+   "x": 0,
+   "y": 552,
    "w": 330,
    "h": 88,
    "eye": [
@@ -82,7 +82,7 @@
   },
   "long-toed-salamander": {
    "x": 0,
-   "y": 702,
+   "y": 722,
    "w": 330,
    "h": 43,
    "eye": [
@@ -94,8 +94,8 @@
    "photo": "https://www.inaturalist.org/photos/442781631"
   },
   "coastal-giant-salamander": {
-   "x": 684,
-   "y": 318,
+   "x": 0,
+   "y": 438,
    "w": 330,
    "h": 102,
    "eye": [
@@ -108,7 +108,7 @@
   },
   "cascade-torrent-salamander": {
    "x": 0,
-   "y": 632,
+   "y": 652,
    "w": 330,
    "h": 58,
    "eye": [
@@ -133,7 +133,7 @@
    "photo": "https://www.inaturalist.org/photos/52150993"
   },
   "clouded-salamander": {
-   "x": 342,
+   "x": 684,
    "y": 318,
    "w": 330,
    "h": 106,
@@ -146,8 +146,8 @@
    "photo": "https://www.inaturalist.org/photos/650047884"
   },
   "western-tiger-salamander": {
-   "x": 342,
-   "y": 437,
+   "x": 684,
+   "y": 438,
    "w": 330,
    "h": 91,
    "eye": [
@@ -211,21 +211,21 @@
    "photo": "https://www.inaturalist.org/photos/32120500"
   },
   "northwestern-garter-snake": {
-   "x": 684,
-   "y": 548,
+   "x": 0,
+   "y": 318,
    "w": 330,
-   "h": 59,
+   "h": 108,
    "eye": [
-    0.975,
-    0.5
+    0.935,
+    0.84
    ],
-   "by": "66dodge",
-   "license": "CC BY",
-   "photo": "https://www.inaturalist.org/photos/38957882"
+   "by": "Truman Brown",
+   "license": "his own",
+   "photo": null
   },
   "common-garter-snake": {
    "x": 684,
-   "y": 632,
+   "y": 652,
    "w": 330,
    "h": 51,
    "eye": [
@@ -237,8 +237,8 @@
    "photo": "https://www.inaturalist.org/photos/1520789"
   },
   "northern-alligator-lizard": {
-   "x": 342,
-   "y": 548,
+   "x": 684,
+   "y": 552,
    "w": 330,
    "h": 63,
    "eye": [

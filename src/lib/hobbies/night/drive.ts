@@ -66,6 +66,8 @@ export interface Drive {
   /** Anything nearer than this is out of sight, metres. */
   behind(): number;
   render(now: number, dt: number): void;
+  /** How long to draw the animal the reveal lifts, px, however small it is on the road. */
+  readonly sharp: number;
   /** The animal by itself, for the reveal and for the hop into the journal. */
   sprite(a: Animal, len: number): HopSprite;
 }

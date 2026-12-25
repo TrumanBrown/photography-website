@@ -438,7 +438,7 @@ export async function makeNightRoad(
     point("iDot", 4, 8, 0, 1);
     point("iCol", 4, 8, 4, 1);
   });
-  const DROPS = lite ? 420 : 900;
+  const DROPS = lite ? 900 : 1900;
   const rainVao = onSquare(() => {
     buffer(Float32Array.from({ length: DROPS * 4 }, (_, i) => threshold(i + 5)));
     point("iAt", 4, 4, 0, 1);
@@ -531,7 +531,7 @@ export async function makeNightRoad(
   /* ---------------------------------------------------------- a frame */
   const tall = (id: string) => {
     const c = cut(id);
-    return c ? (c.h / c.w) * (LOW.has(id) ? 0.6 : 1) : 0.3;
+    return c ? (c.h / c.w) * (LOW.has(id) ? 0.85 : 1) : 0.3;
   };
   const dotData = new Float32Array(MOST_DOTS * 8);
 
@@ -626,7 +626,7 @@ export async function makeNightRoad(
       const u = use(P.beast, flip);
       gl.uniform1i(u.uSheet, UNIT.beasts);
       gl.uniform1f(u.uShade, shade ? 1 : 0);
-      gl.uniform1f(u.uKeep, 0.5);
+      gl.uniform1f(u.uKeep, 0.55);
       gl.bindVertexArray(stripVao);
       for (const b of shot.beasts) {
         const c = cut(b.id);
