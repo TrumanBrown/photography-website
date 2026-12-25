@@ -190,19 +190,18 @@ export function initHerping(root: HTMLElement): void {
         }));
   road?.catch(() => {});
   let losses = 0;
+  let on = canvas;
 
   async function loadRoadside(): Promise<void> {
     const fresh = () => {
       // A canvas that has had a context can't be given another.
-      const old = drive?.canvas ?? canvas!;
-      const next = old.cloneNode(false) as HTMLCanvasElement;
-      old.replaceWith(next);
-      return next;
+      const next = on.cloneNode(false) as HTMLCanvasElement;
+      on.replaceWith(next);
+      return (on = next);
     };
-    let on = canvas!;
     let made: Drive | null = null;
     if (road && losses < 2) {
-      if (losses) on = fresh();
+      if (losses) fresh();
       made = await road
         .then(({ m, pictures }) =>
           m.roadDrive(
@@ -213,6 +212,7 @@ export function initHerping(root: HTMLElement): void {
             () => {
               // The browser took the graphics chip back. Start again, once.
               losses++;
+              drive = null;
               frame!.classList.remove("is-in");
               void loadRoadside();
             },
@@ -221,7 +221,7 @@ export function initHerping(root: HTMLElement): void {
         .catch(() => null);
     }
     if (!made) {
-      if (road) on = fresh();
+      if (road) fresh();
       const { dotDrive } = await import("./herping-dots");
       made = dotDrive(on, frame!, root, world, kick);
     }
@@ -794,4 +794,23 @@ export function initHerping(root: HTMLElement): void {
   if (lastSpecies) showLastFind(lastSpecies);
   start();
   afterToy(preloadPhotos);
+
+  // For the screenshot, tap and timing checks.
+  (window as unknown as { __hp?: unknown }).__hp = {
+    state: () => ({
+      ready: !!drive?.ready,
+      car: world.carZ,
+      speed: world.speed,
+      animals: world.animals.map((a) => ({
+        id: a.sp.id,
+        d: a.x,
+        ahead: a.z - world.carZ,
+        seen: !!drive?.place(a),
+        x: a.sx,
+        y: a.sy,
+        len: a.len,
+        found: a.found,
+      })),
+    }),
+  };
 }
