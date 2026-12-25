@@ -4,7 +4,11 @@ function hasStatus(error, statusCode) {
   );
 }
 
-async function consumeRateLimit(client, options) {
+/**
+ * Take one of `maxCount` turns under a row. Resolves to which turn it was,
+ * from 1, or null once they're gone.
+ */
+async function takeTurn(client, options) {
   const { partitionKey, rowKey, maxCount, updatedAt } = options;
   const maxAttempts = options.maxAttempts || 10;
 
@@ -22,7 +26,7 @@ async function consumeRateLimit(client, options) {
           count: 1,
           updatedAt,
         });
-        return false;
+        return 1;
       } catch (createError) {
         if (hasStatus(createError, 409)) continue;
         throw createError;
@@ -30,7 +34,7 @@ async function consumeRateLimit(client, options) {
     }
 
     const count = Number(entity.count) || 0;
-    if (count >= maxCount) return true;
+    if (count >= maxCount) return null;
     if (!entity.etag) throw new Error("Rate-limit entity is missing an ETag.");
 
     try {
@@ -39,7 +43,7 @@ async function consumeRateLimit(client, options) {
         "Replace",
         { etag: entity.etag },
       );
-      return false;
+      return count + 1;
     } catch (updateError) {
       if (hasStatus(updateError, 409) || hasStatus(updateError, 412)) continue;
       throw updateError;
@@ -48,7 +52,12 @@ async function consumeRateLimit(client, options) {
 
   // Heavy contention means this client is already issuing a burst. Do not
   // grant an unreserved slot merely because the optimistic retries ran out.
-  return true;
+  return null;
+}
+
+/** True once the turns are gone. */
+async function consumeRateLimit(client, options) {
+  return (await takeTurn(client, options)) === null;
 }
 
 // The address a visitor is limited by. An IPv6 home or phone connection gets
@@ -73,4 +82,4 @@ function rateLimitAddress(ip) {
   return `${prefix.join(":")}::/64`;
 }
 
-module.exports = { consumeRateLimit, hasStatus, rateLimitAddress };
+module.exports = { takeTurn, consumeRateLimit, hasStatus, rateLimitAddress };

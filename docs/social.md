@@ -355,6 +355,8 @@ Where a fact comes from, most specific first ([wiki.mjs](../scripts/photos/wiki.
 - no species the article doesn't mention, and none of the words the voice rules ban
 - for a genus or family: nothing only some of them do, nothing about their range
 
+The article is anyone's to edit, so a fact carrying a link, a handle or an order ("Visit ...", "Follow ...") is dropped too.
+
 A species posted more than once rotates through its facts, least used first. Species that share a genus or family article share its facts, so two katydids don't say the same thing in the same week. A lookup that finds nothing is tried again after 30 days; until then the post falls back to its place, and if that has nothing either, it goes out without a fact. To rewrite every stored fact (after changing the prompt, say), bump `FACTS_VERSION` in facts.mjs.
 
 Wikipedia is read through its public API, one request at a time, with a user agent naming the site, as Wikimedia's API etiquette asks.

@@ -14,6 +14,12 @@ const MAX_SUBJECT_NAME = 60;
 /** Emails a whole hour may send, across every visitor: a ceiling on the bill,
     and the most an Azure-managed sending domain allows anyway. */
 const MAX_PER_HOUR = 10;
+/** Emails an hour that a connection's second message and later may use. The
+    rest are kept for people who haven't written yet, so someone sending junk
+    can't use up everyone else's (two connections could, until 2026-12-25). */
+const MAX_REPEATS = 5;
+/** The last email of the hour says there are more, wherever they came from. */
+const LAST = MAX_PER_HOUR - 1;
 const SEND_TIMEOUT_MS = 8000;
 
 /** One line, no control characters, so a name can't break the subject. */
@@ -92,20 +98,41 @@ function getClient(connectionString) {
   return client;
 }
 
+/** The hour's last email: fixed words, since anyone could have caused it. */
+function buildOverflow({ from, to }) {
+  return {
+    senderAddress: from,
+    recipients: { to: [{ address: to }] },
+    content: {
+      subject: `More messages are waiting on ${SITE}`,
+      plainText: `More messages came in this hour than I send by email. They're all saved at https://${SITE}/admin/.`,
+    },
+  };
+}
+
 /**
  * Send the copy. Resolves to "sent", "skipped" (not configured or over the
  * hourly ceiling) or "failed"; never throws.
- * `limit` is an async function returning true when the ceiling is reached.
+ * `limit` is an async function returning true when that many emails have gone
+ * this hour. `first` is false when this connection has already written this
+ * hour. `overflow` is an async function returning true once the hour's last
+ * email has gone.
  */
-async function notify(entry, { env = process.env, limit, log, send } = {}) {
+async function notify(
+  entry,
+  { env = process.env, first = true, limit, overflow, log, send } = {},
+) {
   const settings = readSettings(env);
   if (!settings) return "skipped";
+  let email = buildNotification(entry, settings);
   try {
-    if (limit && (await limit(MAX_PER_HOUR))) return "skipped";
+    if (limit && (await limit(first ? LAST : MAX_REPEATS))) {
+      if (!overflow || (await overflow())) return "skipped";
+      email = buildOverflow(settings);
+    }
   } catch {
     // The ceiling is a guard on cost, not on the message: carry on.
   }
-  const email = buildNotification(entry, settings);
   const deliver =
     send ||
     ((message) => getClient(settings.connectionString).beginSend(message));
@@ -132,11 +159,13 @@ async function notify(entry, { env = process.env, limit, log, send } = {}) {
 module.exports = {
   notify,
   buildNotification,
+  buildOverflow,
   readSettings,
   getClient,
   cleanPage,
   isEmail,
   oneLine,
   MAX_PER_HOUR,
+  MAX_REPEATS,
   SEND_TIMEOUT_MS,
 };

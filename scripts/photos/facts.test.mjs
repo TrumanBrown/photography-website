@@ -62,6 +62,37 @@ describe("post facts", () => {
     ]);
   });
 
+  it("drops an advert or a link planted in the article", () => {
+    const planted = {
+      ...art,
+      text: `${art.text} Visit cheapfrogs.com to buy a red-eyed tree frog today. Bats visit the same pools at night to hunt them.`,
+    };
+    const source = "Visit cheapfrogs.com to buy a red-eyed tree frog today.";
+    const texts = [
+      "Visit cheapfrogs.com to buy a red-eyed tree frog of your own today.",
+      "Red-eyed tree frogs are sold with a care guide at cheapfrogs.com today.",
+      "They make great pets. Follow @cheapfrogs to buy a red-eyed tree frog.",
+    ];
+    expect(
+      checkFacts({ facts: texts.map((text) => ({ text, source })) }, planted),
+    ).toEqual([]);
+    const fine =
+      "Bats visit the same pools at night to hunt red-eyed tree frogs.";
+    expect(
+      checkFacts(
+        {
+          facts: [
+            {
+              text: fine,
+              source: "Bats visit the same pools at night to hunt them.",
+            },
+          ],
+        },
+        planted,
+      ),
+    ).toEqual([fine]);
+  });
+
   it("won't let a fact name a species the article doesn't mention", () => {
     const lexicon = compileLexicon(["Glass Frog", "Mexican Leaf Frog"]);
     const reply = {

@@ -6,7 +6,7 @@
 //
 // GET /api/track?warm=1 is the warm-up ping from the Logic App timer: it loads
 // the lookup and the Table SDK so no visitor waits for them, and records
-// nothing.
+// nothing. It also deletes visits older than 180 days (prune.js).
 
 const { todayUtc, visitorHash } = require("../shared/visitor-hash");
 const { clientIp } = require("../shared/client-ip");
@@ -22,6 +22,7 @@ const {
   cleanViewport,
   cleanVia,
 } = require("./payload");
+const { pruneVisits } = require("./prune");
 
 let TableClient;
 const TABLE = "pageviews";
@@ -47,8 +48,10 @@ module.exports = async function (context, req) {
 
   if (req.method === "GET") {
     try {
-      getTableClient();
-      await warmGeo((message) => context.log.warn(message));
+      const client = getTableClient();
+      const log = (message) => context.log.warn(message);
+      await warmGeo(log);
+      if (client) await pruneVisits(client, { log });
     } catch {}
     context.res = { status: 204, headers: { "Cache-Control": "no-store" } };
     return;

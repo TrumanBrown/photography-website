@@ -128,8 +128,46 @@ describe("notify", () => {
       },
     });
     expect(result).toBe("sent");
-    expect(asked).toBe(MAX_PER_HOUR);
+    expect(asked).toBe(MAX_PER_HOUR - 1);
     expect(sent).toHaveLength(1);
+  });
+
+  it("keeps room for someone new when others have sent a lot", async () => {
+    const sent = [];
+    let gone = 0;
+    let told = false;
+    const message = (first) =>
+      notify(ENTRY, {
+        env: ENV,
+        first,
+        limit: async (max) => gone >= max || ++gone > max,
+        overflow: async () => told || !(told = true),
+        send: async (email) => {
+          sent.push(email.content.subject);
+        },
+      });
+    // Two connections send five each, then a friend writes.
+    for (let i = 0; i < 10; i++) await message(i === 0 || i === 5);
+    expect(await message(true)).toBe("sent");
+    expect(sent.at(-1)).toContain("New message from");
+    expect(sent.length).toBeLessThanOrEqual(MAX_PER_HOUR);
+  });
+
+  it("says once an hour that more are waiting, in fixed words", async () => {
+    const sent = [];
+    let told = false;
+    for (let i = 0; i < 3; i++)
+      await notify(ENTRY, {
+        env: ENV,
+        limit: async () => true,
+        overflow: async () => told || !(told = true),
+        send: async (email) => {
+          sent.push(email);
+        },
+      });
+    expect(sent).toHaveLength(1);
+    expect(JSON.stringify(sent[0])).not.toContain(ENTRY.name);
+    expect(JSON.stringify(sent[0])).not.toContain(ENTRY.email);
   });
 
   it("stops at the ceiling", async () => {

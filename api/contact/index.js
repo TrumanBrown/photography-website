@@ -3,7 +3,7 @@ const { TableClient } = require('@azure/data-tables');
 const { visitorHash } = require('../shared/visitor-hash');
 const { clientIp } = require('../shared/client-ip');
 const { fromOtherSite } = require('../shared/cross-site');
-const { consumeRateLimit, rateLimitAddress } = require('./rate-limit');
+const { consumeRateLimit, rateLimitAddress, takeTurn } = require('./rate-limit');
 const { notify, cleanPage, isEmail } = require('./notify');
 
 const MAX_NAME = 200;
@@ -14,38 +14,40 @@ const RL_TABLE = 'contactratelimit';
 const MAX_PER_HOUR = 5;
 /** Row key in the rate-limit table that counts emails across all visitors. */
 const NOTIFY_ROW = 'notify-all';
+/** And the one that counts the hour's "more are waiting" email. */
+const OVERFLOW_ROW = 'notify-more';
 const RL_SALT = process.env.ANALYTICS_SALT || process.env.AZURE_STORAGE_CONNECTION_STRING || '';
 
-// Returns true if this client has exceeded the hourly cap. Fails OPEN: any
-// backend hiccup returns false, so a legitimate message is never blocked by the
+// Which message of this client's hour this is, from 1, or null once it's over
+// the hourly cap. Fails OPEN: any backend hiccup counts as a first message, so a legitimate message is never blocked by the
 // limiter. Stores only a salted hash of the IP, never the IP itself. Old rows
 // accumulate harmlessly; prune the table by hand if it ever grows.
-async function isRateLimited(connectionString, req) {
+async function takeMessageTurn(connectionString, req) {
   try {
     const hourBucket = new Date().toISOString().slice(0, 13); // YYYY-MM-DDTHH
     const ipHash = visitorHash(rateLimitAddress(clientIp(req)), '', 'contact', RL_SALT);
     const rl = TableClient.fromConnectionString(connectionString, RL_TABLE);
     await rl.createTable();
 
-    return await consumeRateLimit(rl, {
+    return await takeTurn(rl, {
       partitionKey: hourBucket,
       rowKey: ipHash,
       maxCount: MAX_PER_HOUR,
       updatedAt: new Date().toISOString(),
     });
   } catch {
-    return false; // fail open: never block a real message on a limiter error
+    return 1; // fail open: never block a real message on a limiter error
   }
 }
 
 // True once this hour's emails across every visitor reach `max` (notify.js).
-// Same table and hour buckets as the per-visitor limit, under one fixed row.
-function notifyLimit(connectionString) {
+// Same table and hour buckets as the per-visitor limit, under a fixed row.
+function notifyLimit(connectionString, rowKey = NOTIFY_ROW) {
   return async (max) => {
     const rl = TableClient.fromConnectionString(connectionString, RL_TABLE);
     return consumeRateLimit(rl, {
       partitionKey: new Date().toISOString().slice(0, 13),
-      rowKey: NOTIFY_ROW,
+      rowKey,
       maxCount: max,
       updatedAt: new Date().toISOString(),
     });
@@ -111,7 +113,8 @@ module.exports = async function (context, req) {
   }
 
   // --- Per-IP hourly rate limit (defense against inbox flooding) ---
-  if (await isRateLimited(connectionString, req)) {
+  const turn = await takeMessageTurn(connectionString, req);
+  if (turn === null) {
     context.res = {
       status: 429,
       headers: { 'Content-Type': 'application/json' },
@@ -143,7 +146,9 @@ module.exports = async function (context, req) {
 
     // A copy to my inbox. Best effort: the message is already saved.
     const sent = await notify(entry, {
+      first: turn === 1,
       limit: notifyLimit(connectionString),
+      overflow: () => notifyLimit(connectionString, OVERFLOW_ROW)(1),
       log: (line) => context.log.warn(line),
     });
     if (sent !== 'sent') context.log(`Contact email ${sent}.`);

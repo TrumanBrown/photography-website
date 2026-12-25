@@ -200,7 +200,8 @@ Visitors get the plain-language version of this on the site's privacy page ([src
 ## Storage
 
 - Table: `pageviews` (auto-created on first write).
-- Partition key: `pv-YYYY-MM-DD` (one partition per day → efficient range queries). Rows are kept with no expiry.
+- Kept for 180 days, which is as far back as the dashboard looks and what /privacy/ says. The warm-up ping deletes older rows, up to 500 a minute, and rests once a day has none left ([prune.js](../api/track/prune.js)).
+- Partition key: `pv-YYYY-MM-DD` (one partition per day → efficient range queries).
 - Row types: `pv` (pageview: path, ref, `via`, visitor hash, session id, `theme`, `themeFrom`, `vw`, and when the lookup worked `org`, `orgKind`, `city`, `region`, `country`, plus `device`, `os`, `browser`), `dur` (duration in ms), `ev` (a batch of up to 20 events as JSON in `evs`, each `{ k, t, v?, n?, s?, d?, l?, c?, z? }` with `t` in ms since the pageview started; the kinds and their checks are in [api/track/payload.js](../api/track/payload.js)), `share` (`app`, `page`, and `agent` for unnamed fetchers) and `pdf` (`via`, `ref`, `fromSite`, the network and place fields and the device). Rows from before November 9, 2026 have no network, device or `via` fields, and theme, speed, error, photo and hobby data starts later the same day.
 - The largest dashboard request is 90 days plus the preceding 90-day comparison period. Volume is currently small enough for one bounded in-memory aggregation; revisit daily rollups if traffic grows by orders of magnitude.
 

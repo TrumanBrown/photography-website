@@ -100,7 +100,8 @@ Secrets and settings are listed in the [secrets cheat sheet](../../../docs/cicd.
 - A new resource type needs its provider registered on the subscription first (`az provider register -n Microsoft.Communication` was needed on 2026-11-05). The bootstrap identity is Contributor, so Infra can't always do it itself.
 - The metric alert `new-contact-message` and action group `contact-notify` were made by hand before the email copy. They're redundant now; delete them once Truman confirms the copies arrive (ask first).
 - **Every function shares one process.** Module-level caches in `api/shared/` (the geo lookup in `geo-service.js`) are loaded once for `/api/track`, `/api/resume` and the warm-up ping alike.
-- **Resume alerts share the contact email's budget.** `api/shared/alert.js` counts against the same hourly `notify-all` row in `contactratelimit`, capped at six so the contact form always has room under the managed domain's ten an hour.
+- **The contact form's ten emails an hour are shared.** Rows in `contactratelimit`: one per connection, `notify-all` for the hour's emails and `notify-more` for the last one, which only says more are waiting. Repeat senders get five of the ten (`MAX_REPEATS` in notify.js, 2026-12-25).
+- **The warm-up ping also deletes visits older than 180 days** (`api/track/prune.js`, 2026-12-25). If the ping stops, so does that, and /privacy/ promises it.
 - **Big data files don't go in the API zip.** Managed Functions deploy as one zip capped at 100 MB, and `api/node_modules` is already about 60 MB. The analytics lookup's 137 MB of DB-IP data lives in `metadata/geo/` and `/api/track` loads it from Blob on first use (`api/shared/geo.js`), the same way any future large reference file should.
 
 Add new verdicts and lessons here, dated, in the commit that acts on them.
