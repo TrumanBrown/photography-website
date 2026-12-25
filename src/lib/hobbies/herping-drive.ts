@@ -118,7 +118,7 @@ const ROAD_M = road.step * road.bend.length;
 const START = 2005;
 const RAD = Math.PI / 180;
 /** The turn of the road at `z`, radians a metre, and its slope. */
-function shapeAt(z: number, salt: number): [number, number] {
+export function shapeAt(z: number, salt: number): [number, number] {
   const at = (((z + START + (salt - 1) * 1733) % ROAD_M) + ROAD_M) % ROAD_M;
   const p = at / road.step;
   const i = Math.floor(p) % road.bend.length;
