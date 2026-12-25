@@ -13,7 +13,6 @@ export interface Step {
 const PIXELS = [1, 0.86, 0.74, 0.64, 0.55];
 const FAST: Step[] = [
   { ratio: 1, every: 1 },
-  { ratio: 0.86, every: 1 },
   ...PIXELS.map((ratio) => ({ ratio, every: 2 as const })),
 ];
 const PLAIN: Step[] = PIXELS.map((ratio) => ({ ratio, every: 1 }));
@@ -28,14 +27,16 @@ export function makePace() {
   let at = 0;
   // A page that has just loaded always stumbles a little.
   let skip = 60;
-  let before = 0;
-  let worse = 0;
+  /** Where it stood before cutting pixels, to see whether that helped. */
+  let before: { at: number; mid: number; late: number } | null = null;
+  /** Seconds left of leaving it alone, and how long the next spell is. */
+  let hold = 0;
+  let spell = 30;
   let bad = 0;
   let good = 0;
   /** Seconds of ease before trying for more. Longer each time that fails. */
   let ease = 5;
   let trying = false;
-  let capped = false;
   const go = (n: number) => {
     at = Math.max(0, Math.min(steps.length - 1, n));
     // The first frames after a change are still settling.
@@ -55,7 +56,8 @@ export function makePace() {
     },
     /** Told each drawn frame's gap in ms. True when the step changed. */
     saw(gap: number): boolean {
-      if (capped || gap > 250 || skip-- > 0) return false;
+      if (gap > 250 || skip-- > 0) return false;
+      hold -= gap / 1000;
       gaps.push(gap);
       if (gaps.length < LOOK) return false;
       const sorted = gaps.sort((a, b) => a - b);
@@ -85,19 +87,27 @@ export function makePace() {
           go(at + 1);
           return true;
         }
-        // Fewer pixels don't help when a battery saver holds the screen back.
-        worse = before && mid > before * 0.9 && mid > 21 ? worse + 1 : 0;
-        before = mid;
-        if (worse >= 2) {
-          capped = true;
-          go(0);
-          return true;
+        if (hold > 0) return false;
+        // Fewer pixels don't always help: a battery saver may hold the screen
+        // back, or something else may be keeping the chip busy. Frames land on
+        // whole refreshes, so it takes two cuts to tell.
+        if (before && at - before.at >= 2) {
+          if (mid > before.mid * 0.92 && late > before.late * 0.75) {
+            hold = spell;
+            spell *= 3;
+            go(before.at);
+            before = null;
+            return true;
+          }
+          before = null;
         }
         if (at === steps.length - 1) return false;
-        go(at + (late > 0.6 && mid > 1.8 * goal ? 2 : 1));
+        if (steps[at + 1].ratio < steps[at].ratio) before ??= { at, mid, late };
+        go(at + 1);
         return true;
       }
-      before = worse = bad = 0;
+      before = null;
+      bad = 0;
       good = late < 0.05 ? good + (LOOK * mid) / 1000 : 0;
       if (good > 3) trying = false;
       if (at > 0 && good > ease) {

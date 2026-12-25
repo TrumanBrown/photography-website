@@ -344,7 +344,7 @@ export async function makeWorld(
   const landP = new BufferAttribute(pos, 3);
   const landN = new BufferAttribute(nrm, 3);
   const landMat = groundMat(false);
-  const SQ = 42;
+  const SQ = 63;
   for (let j = 0; j < rows - 1; j += SQ)
     for (let i = 0; i < cols - 1; i += SQ) {
       const idx: number[] = [];
@@ -478,9 +478,9 @@ export async function makeWorld(
     new BufferAttribute(sn, 3),
     new BufferAttribute(sr, 4),
   ];
-  for (let from = 0; from < N - 1; from += 60) {
+  for (let from = 0; from < N - 1; from += 120) {
     const idx: number[] = [];
-    const to = Math.min(N - 1, from + 60);
+    const to = Math.min(N - 1, from + 120);
     for (let i = from; i < to; i++)
       for (let c = 0; c < W - 1; c++) {
         const o = i * W + c;
@@ -492,7 +492,7 @@ export async function makeWorld(
     q.setAttribute("aRoad", sR);
     q.setIndex(idx);
     const mid = at((from + to) >> 1, 8);
-    q.boundingSphere = new Sphere(new Vector3(...mid), 95);
+    q.boundingSphere = new Sphere(new Vector3(...mid), 160);
     const m = new Mesh(q, stripMat);
     m.receiveShadow = true;
     m.renderOrder = -2;
@@ -824,6 +824,8 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
     r: number;
     from: number;
     to: number;
+    /** The block it's part of, drawn in its place once all of it is far enough. */
+    block?: InstancedMesh;
   }[] = [];
   const crowd = (
     geometry: BufferGeometry,
@@ -881,14 +883,8 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
       const [shape, ...where] = key.split(",");
       const n = Number(shape);
       const { geometry, material } = shapes[n];
-      if (n === 5) {
-        const near = crowd(geometry, material, -1e9, NEAR * 0.6, l, n);
-        // The light is grey and soft, so only what stands by the road needs a shadow.
-        near.castShadow = true;
-        crowd(far.stone, material, NEAR * 0.6, MID * 0.6, near, n);
-        crowd(far.pebble, material, MID * 0.6, 2600, near, n);
-        continue;
-      }
+      // The stones have their own way, below.
+      if (n === 5) continue;
       if (n === 4) {
         crowd(geometry, material, -1e9, 120, l, n);
         continue;
@@ -921,8 +917,43 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
     }
     for (const l of birches.values())
       crowd(far.birch, shapes[0].material, NEAR, MID, l);
-    for (const l of woods.values())
-      crowd(far.wood, shapes[0].material, MID, 2600, l);
+    const blocks = new Map<string, number[]>();
+    const block = (cell: string) =>
+      cell
+        .split(",")
+        .map((v) => Math.floor(Number(v) / 3))
+        .join(",");
+    for (const [cell, l] of woods) {
+      const key = block(cell);
+      const all = blocks.get(key);
+      if (all) all.push(...l);
+      else blocks.set(key, [...l]);
+    }
+    // Across the valley a few full trees look the same as many small ones.
+    const thinned = (l: number[], every: number, wide: number) => {
+      const some: number[] = [];
+      for (let i = 0; i < l.length; i += 7 * every)
+        some.push(
+          l[i],
+          l[i + 1],
+          l[i + 2],
+          l[i + 3] * wide,
+          l[i + 4],
+          (l[i + 5] * (1 + (wide - 1) * 0.35)) / wide,
+          l[i + 6],
+        );
+      return some;
+    };
+    const big = new Map<string, InstancedMesh>();
+    for (const [key, l] of blocks)
+      big.set(
+        key,
+        crowd(far.wood, shapes[0].material, MID, 2600, thinned(l, 4, 1.7)),
+      );
+    for (const [cell, l] of woods) {
+      crowd(far.wood, shapes[0].material, MID, 2600, thinned(l, 2, 1.3));
+      crowds[crowds.length - 1].block = big.get(block(cell));
+    }
   }
   await breathe();
 
@@ -962,51 +993,86 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
       });
     }
   const loose = new Set<number>();
-  const poses = new Float32Array(stones.length * 16);
-  stones.forEach((s, i) =>
+  /* Every stone on the mountain, guard stones first: how it stands, and its shade. */
+  const lying = [
+    ...stones.map((s) => [s.x, s.y, s.z, s.size, s.turn, 1.05, 0.95]),
+    ...[...lists]
+      .filter(([key]) => key.startsWith("5,"))
+      .flatMap(([, l]) =>
+        Array.from({ length: l.length / 7 }, (_, i) =>
+          l.slice(i * 7, i * 7 + 7),
+        ),
+      ),
+  ];
+  const poses = new Float32Array(lying.length * 16);
+  lying.forEach(([x, y, z, size, turn, tall], i) =>
     matrix
-      .makeScale(s.size, s.size, s.size * 1.05)
-      .premultiply(turnM.makeRotationZ(s.turn))
-      .setPosition(s.x, s.y, s.z)
+      .makeScale(size, size, size * tall)
+      .premultiply(turnM.makeRotationZ(turn))
+      .setPosition(x, y, z)
       .toArray(poses, i * 16),
   );
-  const lines = ([0, 1] as const).map((n) => {
-    const { geometry, material } = plants.shapes[5];
+  /** How far each shape of stone goes, metres. */
+  const REACH = lite ? [16, 60, 220, 1e9] : [34, 110, 420, 1e9];
+  const heaps = plants.far.stones.map((geometry, n) => {
     const m = new InstancedMesh(
-      n ? plants.far.pebble : geometry,
-      material,
-      stones.length,
+      geometry,
+      plants.shapes[5].material,
+      lying.length,
     );
-    for (let i = 0; i < stones.length; i++)
-      m.setColorAt(i, tint.setRGB(0.95, 0.95, 0.98));
+    for (let i = 0; i < lying.length; i++)
+      m.setColorAt(i, tint.setRGB(1, 1, 1));
     m.frustumCulled = false;
+    // The light is grey and soft, so only what stands by the road needs a shadow.
     m.castShadow = !n;
-    m.receiveShadow = true;
+    m.receiveShadow = n < 2;
     m.renderOrder = -3;
     still.add(m);
     return m;
   });
   const lined = new Vector3(1e9, 0, 0);
+  let linedTo = 0;
   /** Puts out the stones near enough to see, the nearest in full. */
-  const lineUp = (eye: Vector3, limit: number) => {
-    if (!loose.size && eye.distanceToSquared(lined) < 16) return;
+  const lineUp = (eye: Vector3, fog: number) => {
+    const limit = Math.min(2600, fog);
+    if (
+      !loose.size &&
+      eye.distanceToSquared(lined) < 16 &&
+      Math.abs(limit - linedTo) < 30
+    )
+      return;
     lined.copy(eye);
-    const n = [0, 0];
-    for (let i = 0; i < stones.length; i++) {
-      const s = stones[i];
-      const d = Math.hypot(s.x - eye.x, s.y - eye.y, s.z - eye.z);
-      if (d > Math.min(900, limit)) continue;
-      const k = d < 48 ? 0 : 1;
-      const to = lines[k].instanceMatrix.array as Float32Array;
-      const o = n[k]++ * 16;
-      for (let q = 0; q < 16; q++) to[o + q] = poses[i * 16 + q];
+    linedTo = limit;
+    const most = limit * limit;
+    const n = heaps.map(() => 0);
+    for (let i = 0; i < lying.length; i++) {
+      const o = i * 16;
+      const d =
+        (poses[o + 12] - eye.x) ** 2 +
+        (poses[o + 13] - eye.y) ** 2 +
+        (poses[o + 14] - eye.z) ** 2;
+      if (d > most) continue;
+      let k = 0;
+      while (d > REACH[k] ** 2) k++;
+      const at = n[k]++;
+      const to = heaps[k].instanceMatrix.array as Float32Array;
+      for (let q = 0; q < 16; q++) to[at * 16 + q] = poses[o + q];
+      const shade = heaps[k].instanceColor!.array as Float32Array;
+      const tone = lying[i][6];
+      shade[at * 3] = shade[at * 3 + 1] = tone;
+      shade[at * 3 + 2] = tone * 1.03;
     }
-    lines.forEach((m, k) => {
+    heaps.forEach((m, k) => {
       m.count = n[k];
       m.visible = n[k] > 0;
-      m.instanceMatrix.clearUpdateRanges();
-      m.instanceMatrix.addUpdateRange(0, n[k] * 16);
-      m.instanceMatrix.needsUpdate = true;
+      for (const [a, each] of [
+        [m.instanceMatrix, 16],
+        [m.instanceColor!, 3],
+      ] as const) {
+        a.clearUpdateRanges();
+        a.addUpdateRange(0, n[k] * each);
+        a.needsUpdate = true;
+      }
     });
   };
   // Norway's passing-place signs.
@@ -1675,10 +1741,11 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
         0,
       );
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-      const limit = l.clear > 0.02 ? Infinity : l.see * 2.9 + 40;
+      const limit = l.clear > 0.02 ? Infinity : l.see * 2.5 + 40;
       for (const q of crowds) {
         const d = q.at.distanceTo(camera.position) - q.r;
-        q.mesh.visible = d >= q.from && d < Math.min(q.to, limit);
+        q.mesh.visible =
+          d >= q.from && d < Math.min(q.to, limit) && !q.block?.visible;
       }
       lineUp(camera.position, limit);
       // The ground past here is all fog, and so is the sky.

@@ -391,8 +391,8 @@ export interface Plants {
     birch: BufferGeometry;
     /** Birches and bushes both, for the slopes across the valley. */
     wood: BufferGeometry;
-    stone: BufferGeometry;
-    pebble: BufferGeometry;
+    /** Stones, from the nearest to the furthest. */
+    stones: BufferGeometry[];
   };
 }
 export function makePlants(): Plants {
@@ -547,8 +547,7 @@ export function makePlants(): Plants {
     far: {
       birch: crown(9, 1.35, 1.5, 4.6, 2.7, 1),
       wood: crown(4, 1.0, 1.7, 4.3, 3.6, 0),
-      stone: stone(2),
-      pebble: stone(1),
+      stones: [stone(4), stone(2), stone(1), stone(0)],
     },
   };
 }

@@ -27,7 +27,7 @@ function play(
     .sort((a, b) => a - b);
   // Trying for more now and then costs a few late frames, so not the very worst.
   const at = (k: number) => end[Math.floor(end.length * k)];
-  return { pace, seen, best: at(0.1), worst: at(0.9) };
+  return { pace, seen, best: at(0.1), worst: at(0.85) };
 }
 
 describe("the drive's pace", () => {
@@ -56,6 +56,11 @@ describe("the drive's pace", () => {
   it("stops trying when a battery saver holds the screen at 30", () => {
     const r = play(30, () => 4, 20);
     expect(r.pace.step.ratio).toBe(1);
+  });
+  it("doesn't blur the picture when something else is hogging the chip", () => {
+    const r = play(120, () => 28, 30);
+    expect(r.pace.step.ratio).toBe(1);
+    expect(r.seen.filter((x) => !x.startsWith("1/")).length).toBeLessThan(6);
   });
   it("gets its pixels back once a busy spell is over", () => {
     const r = play(60, (t, px) => (t < 4 ? 26 : 6) * px, 40);

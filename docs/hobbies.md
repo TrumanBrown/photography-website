@@ -1582,14 +1582,14 @@ has its own page, linked from the Trollstigen session, and isn't on Things to tr
   the same road.
 - **The drawing** (`scene.ts`, `hatch.ts` for the car, `models.ts`, `ground.glsl.ts`) is three.js, loaded only here. The car
   and trucks are modelled in code and aren't a real make.
-- **Keeping it smooth:** trees and stones come at three levels of detail by distance, the guard
-  stones and the ground are left out once the fog hides them, and the sky and ground are drawn after
-  what stands in front of them, so nothing is painted twice. Everything is compiled and sent to the
-  graphics chip before the button works. `pace.ts` watches the gaps between frames. If the screen
-  refreshes faster than the machine can draw, it draws on every second refresh, because an even 60
-  looks smoother than 120 with some missing, and after that it draws fewer pixels. It goes back up
-  when there's room, and leaves things alone when fewer pixels don't help (a battery saver caps the
-  frame rate whatever you draw).
+- **Keeping it smooth:** trees and stones get simpler with distance, far woods are drawn as fewer,
+  fuller trees, whatever the fog hides is left out, and the sky and ground are drawn after what
+  stands in front of them, so nothing is painted twice. Everything is compiled and sent to the
+  graphics chip before the button works. `pace.ts` watches the gaps between frames. If the machine
+  can't keep up with a fast screen, it draws on every second refresh, because an even 60 looks
+  smoother than 120 with some missing. If that isn't enough it draws fewer pixels, and it undoes
+  that when it doesn't help (a battery saver, or another app keeping the chip busy). It goes back
+  up when there's room.
 - **Changing the data:** bump `VERSION` in the builder. The files are cached for a year at
   `/trollstigen/v1/`, and the cache rule names that folder only, because `/trollstigen/*` would
   catch the page.
