@@ -3,11 +3,12 @@
  * Fishing hobby island: two pixel maps (Minnesota + Washington) of where the
  * author fishes. Both maps render side-by-side on desktop; on mobile a segmented
  * toggle switches between them. Tap a fish (a named water), or pick one with the
- * arrow keys and press Enter, to open its species panel. The bottom "fish I've
+ * arrow keys and press Enter, and its bank takes the maps' place: cast there,
+ * with what lives in that water listed under it. The bottom "fish I've
  * caught" gallery pairs each fish's map sprite with
- * the real catch photo, which the lightbox shows at full size. All behaviour
- * lives in @/lib/hobbies/fishing, bound via [data-fish-*] hooks; the mounting
- * script is an Astro module so it satisfies the CSP.
+ * the real catch photo, which the lightbox shows at full size. The maps are in
+ * @/lib/hobbies/fishing, bound via [data-fish-*] hooks, and the bank is in
+ * fishing-cast, bound via [data-bank-*] and loaded once the maps are up.
  */
 import catchesJson from '@/lib/hobbies/fishing-catches.json';
 import { FISH_BY_ID } from '@/lib/hobbies/fishing-species';
@@ -20,6 +21,8 @@ interface Catch {
   fishId: string;
   state: string;
   where: string;
+  /** Month and year, from the photo. Left out where the file doesn't say. */
+  when?: string;
   photo: string;
   /** object-position for the card's 4:3 crop, e.g. "center 70%" when a tall photo's fish sits low. */
   focus?: string;
@@ -72,14 +75,30 @@ async function buildCard(c: Catch) {
   };
 }
 
+const cards = await Promise.all(
+  catches.map(async (c) => ({ c, card: await buildCard(c) })),
+);
+/** What the bank needs to show my photo of a fish that's been caught. */
+const mine = cards.map(({ c, card }) => ({
+  fish: c.fishId,
+  state: c.state,
+  where: c.where,
+  when: c.when ?? '',
+  src: card.thumb,
+  focus: c.focus ?? '',
+  alt: card.alt,
+  href: card.view,
+}));
 const groups = [
-  { label: 'Washington', cards: await Promise.all(catches.filter((c) => c.state === 'wa').map(buildCard)) },
-  { label: 'Minnesota', cards: await Promise.all(catches.filter((c) => c.state === 'mn').map(buildCard)) },
+  { label: 'Washington', cards: cards.filter(({ c }) => c.state === 'wa').map(({ card }) => card) },
+  { label: 'Minnesota', cards: cards.filter(({ c }) => c.state === 'mn').map(({ card }) => card) },
 ];
 ---
 
 <link rel="preload" as="image" href={sheet.src} />
 <section data-fishing aria-label="Fishing map" class="not-prose">
+  <div class="fish-place">
+  <div data-fish-maps>
   <div class="mb-4 md:hidden">
     <div class="utabs" role="radiogroup" aria-label="Choose a state" data-utabs>
       <button type="button" role="radio" aria-checked="true" data-fish-tab="mn" data-value="mn">Minnesota</button>
@@ -148,23 +167,53 @@ const groups = [
   </div>
   <p class="sr-only" aria-live="polite" data-fish-live></p>
   <p class="mt-2 max-w-[72ch] text-xs leading-relaxed text-ink-2">
-    Each fish marks a lake or river I've fished. Tap one, or pick it with the arrow keys and press Enter, to see what
-    swims there. The boxed Twin Cities and Seattle areas get their own zoomed maps, since my spots there sit so
+    Each fish marks a lake or river I've fished. Tap one, or pick it with the arrow keys and press Enter, to fish
+    there. The boxed Twin Cities and Seattle areas get their own zoomed maps, since my spots there sit so
     close together.
   </p>
+  <p class="fish-more">
+    <button type="button" class="linkbtn draw" data-fish-small><span>Fish a small river</span></button>
+    <span data-fish-count hidden></span>
+  </p>
+  </div>
 
-  <!-- species panel -->
-  <div data-fish-panel class="fish-panel fixed inset-0 z-50 items-center justify-center p-4">
-    <div class="fish-card w-full max-w-md p-5" role="dialog" aria-modal="true" aria-labelledby="fish-panel-title">
-      <div class="min-w-0">
-        <h3 id="fish-panel-title" data-fish-panel-title class="text-[17px] font-normal leading-tight"></h3>
-        <p data-fish-panel-kind class="u-label mt-1"></p>
+  <!-- one water's bank, in the maps' place -->
+  <div data-fish-bank data-catches={JSON.stringify(mine)} class="bank" hidden>
+    <div class="bank-frame" data-bank-frame>
+      <canvas data-bank-back aria-hidden="true"></canvas>
+      <div class="bank-card" data-bank-card hidden>
+        <div class="bank-slot" data-bank-slot></div>
+        <div class="bank-words">
+          <div class="bank-title">
+            <div>
+              <h3 data-bank-name></h3>
+              <p class="u-label" data-bank-tally></p>
+            </div>
+          </div>
+          <p class="bank-note" data-bank-note></p>
+          <span class="bank-mark" data-bank-mark></span>
+        </div>
+        <div class="bank-mine">
+          <button type="button" class="bank-photo" data-bank-photo hidden><img alt="" width="525" height="700" /></button>
+          <p class="bank-by" data-bank-photo-by></p>
+        </div>
       </div>
-      <div data-fish-panel-list class="mt-4 max-h-[60vh] space-y-3 overflow-y-auto"></div>
-      <div class="mt-4 flex justify-end border-t border-rule pt-3">
-        <button type="button" data-fish-panel-close class="btn">Back to the map</button>
+      <canvas class="bank-live" data-bank-live aria-hidden="true"></canvas>
+      <div class="bank-chip">
+        <h2 data-bank-water></h2>
+        <p class="u-label" data-bank-kind></p>
       </div>
+      <button type="button" class="btn bank-leave" data-bank-leave>Back to the map</button>
+      <p class="bank-say" data-bank-say aria-hidden="true" hidden></p>
+      <button type="button" class="btn btn-ink bank-key" data-bank-key>Cast</button>
     </div>
+    <div class="bank-under">
+      <p class="u-label">What lives here</p>
+      <p class="u-label" data-fish-count></p>
+    </div>
+    <ul class="bank-list" data-bank-list></ul>
+    <p class="sr-only" aria-live="assertive" data-bank-live-text></p>
+  </div>
   </div>
 
   <!-- personal catch gallery -->
@@ -227,20 +276,8 @@ const groups = [
 </section>
 
 <style>
-  .fish-panel {
-    display: none;
-    background: color-mix(in srgb, var(--paper) 72%, transparent);
-  }
-  .fish-card {
-    border: 1px solid var(--ink);
-    background: var(--paper);
-    color: var(--ink);
-  }
-  .fish-panel.is-open {
-    display: flex;
-  }
-  /* A fish leaping out of its water, over the page and under the species
-     panel (src/lib/hobbies/fishing-leap.ts). Made by script, so global. */
+  /* A fish leaping out of its water, over the page
+     (src/lib/hobbies/fishing-leap.ts). Made by script, so global. */
   :global(.fish-air) {
     position: fixed;
     inset: 0;
@@ -257,6 +294,289 @@ const groups = [
     [data-fish-map].is-active {
       display: block;
     }
+  }
+</style>
+
+<style is:global>
+  /* The bank is mostly filled in by script, so global, but only inside
+     [data-fish-bank]. */
+  .fish-place {
+    position: relative;
+  }
+  .fish-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 20px;
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .bank {
+    scroll-margin-top: 12px;
+  }
+  /* Being painted: measurable, but not on the page yet. */
+  .bank.is-setting {
+    position: absolute;
+    inset: 0 0 auto;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .bank-frame {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    /* All of it, with its key, fits a phone's first screen. */
+    height: clamp(400px, calc(100svh - 84px), 580px);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--band);
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  @media (min-width: 760px) {
+    .bank-frame {
+      height: clamp(460px, calc(100svh - 170px), 640px);
+    }
+  }
+  .bank-frame > canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  .bank-frame > .bank-live {
+    z-index: 2;
+  }
+  .bank-chip {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    max-width: calc(100% - 160px);
+    padding: 6px 10px 7px;
+    background: var(--paper);
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .bank-chip h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .bank-chip p {
+    margin: 2px 0 0;
+  }
+  .bank-leave,
+  .bank-leave:hover {
+    background: var(--paper);
+  }
+  .bank-leave {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    min-height: 36px;
+  }
+  .bank-key {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    z-index: 3;
+    min-height: 52px;
+    font-size: 15px;
+    /* "Now" has to be there the moment the rod dips. */
+    transition: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .bank-key:not(.btn-ink),
+  .bank-key:not(.btn-ink):hover {
+    background: var(--paper);
+    color: var(--ink-2);
+  }
+  .bank-say {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: max-content;
+    max-width: min(280px, calc(100% - 20px));
+    margin: 0;
+    padding: 5px 9px 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.35;
+    pointer-events: none;
+  }
+  .bank-card {
+    position: absolute;
+    right: 10px;
+    bottom: 72px;
+    left: 10px;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px 14px;
+    padding: 10px 12px 12px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: default;
+  }
+  .bank-card.has-photo {
+    grid-template-columns: minmax(0, 1fr) 118px;
+  }
+  .bank-slot {
+    grid-column: 1 / -1;
+    height: 116px;
+    background: var(--band);
+  }
+  .bank-words {
+    position: relative;
+  }
+  .bank-title h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .bank-title p {
+    margin: 4px 0 0;
+  }
+  /* Under the words beside a photo, or across from the name without one. */
+  .bank-mark {
+    position: relative;
+    display: block;
+    height: 34px;
+    margin-top: 8px;
+  }
+  .bank-mark .stamp {
+    top: 0;
+    right: auto;
+    left: 0;
+  }
+  .bank-card:not(.has-photo) .bank-mark {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 58px;
+    margin: 0;
+  }
+  .bank-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+  .bank-photo {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--band);
+    line-height: 0;
+    cursor: zoom-in;
+  }
+  .bank-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+  .bank-by {
+    margin: 5px 0 0;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+  .bank-card:not(.has-photo) .bank-mine {
+    display: none;
+  }
+  @media (min-width: 760px) {
+    .bank-card {
+      top: 62px;
+      right: 16px;
+      bottom: auto;
+      left: auto;
+      width: 400px;
+    }
+    .bank-card.has-photo {
+      grid-template-columns: minmax(0, 1fr) 168px;
+    }
+    .bank-slot {
+      height: 168px;
+    }
+    .bank-key {
+      right: auto;
+      bottom: 14px;
+      left: 14px;
+      min-width: 148px;
+    }
+  }
+  .bank-under {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .bank-under p {
+    margin: 0;
+  }
+  .bank-list {
+    display: grid;
+    gap: 16px 28px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 640px) {
+    .bank-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1000px) {
+    .bank-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .bank-list li {
+    display: flex;
+    gap: 12px;
+  }
+  .bank-list canvas {
+    flex: none;
+    width: 88px;
+    height: 44px;
+    background: var(--band);
+    image-rendering: pixelated;
+  }
+  .bank-list p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .bank-list .bank-fishname {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--ink);
   }
 </style>
 

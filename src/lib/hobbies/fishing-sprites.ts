@@ -73,6 +73,7 @@ export function shrink(
   src: { data: ArrayLike<number>; width: number },
   [bx, by, bw, bh]: Box,
   w: number,
+  levels = LEVELS,
 ): { data: Uint8ClampedArray; w: number; h: number } {
   const h = Math.max(3, Math.round((bh * w) / bw));
   const W = w + 2;
@@ -108,7 +109,7 @@ export function shrink(
       count++;
     }
   }
-  const step = 255 / LEVELS;
+  const step = 255 / levels;
   for (const [x, y, ...rgb] of sums) {
     const o = ((y + 1) * W + x + 1) * 4;
     rgb.forEach((v, i) => {
@@ -135,6 +136,31 @@ export function shrink(
   return { data: out, w: W, h: H };
 }
 
+/** One fish on its own canvas, `w` px long and facing left, or null until the sheet is in. */
+export function fishCanvas(
+  id: string,
+  w: number,
+  levels = LEVELS,
+): HTMLCanvasElement | null {
+  const box = FISH[id];
+  if (!pixels || !box) return null;
+  const key = `${id}|${w}|${levels}`;
+  let cv = cache.get(key);
+  if (!cv) {
+    const fish = shrink(pixels, box, w, levels);
+    cv = document.createElement("canvas");
+    cv.width = fish.w;
+    cv.height = fish.h;
+    const into = cv.getContext("2d");
+    if (!into) return null;
+    const img = into.createImageData(fish.w, fish.h);
+    img.data.set(fish.data);
+    into.putImageData(img, 0, 0);
+    cache.set(key, cv);
+  }
+  return cv;
+}
+
 /**
  * Draw a fish centred at (cx, cy), facing left, or right with `dir` 1. `u` is
  * the page's unit for a fish: an ordinary one is 15 of them long. Draws
@@ -148,23 +174,9 @@ export function drawFish(
   u: number,
   dir: -1 | 1 = -1,
 ): void {
-  const box = FISH[id];
-  if (!pixels || !box) return;
   const w = Math.max(10, Math.round(15 * u * (LENGTH[id] ?? 1)));
-  const key = `${id}|${w}`;
-  let cv = cache.get(key);
-  if (!cv) {
-    const fish = shrink(pixels, box, w);
-    cv = document.createElement("canvas");
-    cv.width = fish.w;
-    cv.height = fish.h;
-    const into = cv.getContext("2d");
-    if (!into) return;
-    const img = into.createImageData(fish.w, fish.h);
-    img.data.set(fish.data);
-    into.putImageData(img, 0, 0);
-    cache.set(key, cv);
-  }
+  const cv = fishCanvas(id, w);
+  if (!cv) return;
   c.save();
   c.imageSmoothingEnabled = false;
   c.translate(Math.round(cx), Math.round(cy));

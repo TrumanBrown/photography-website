@@ -3,10 +3,10 @@
  *
  * Renders pixel maps of Minnesota + Washington from the baked masks in
  * fishing-geo.json (land/lake/river/sound), draws each named water as a small
- * clickable fish sprite (its signature species), shimmers the water, and opens a
- * species panel when you tap a water. The same sprites (fishing-sprites.ts) are
- * drawn into the catch-gallery thumbnails. Self-contained: all geometry + data
- * are baked/committed, no runtime fetch. Pauses offscreen / honors reduced motion.
+ * clickable fish sprite (its signature species), shimmers the water, and opens
+ * that water's bank when you tap it (fishing-cast.ts, where you fish). The same
+ * sprites (fishing-sprites.ts) are drawn into the catch-gallery thumbnails. All
+ * geometry + data are baked/committed. Pauses offscreen / honors reduced motion.
  *
  * The pixel art keeps its own land and water colours, a step darker in dark
  * mode, and sits on the page's paper: the canvas leaves everything outside the
@@ -20,7 +20,8 @@ import { canvasFont, canvasFontIsReady, canvasFontReady } from '../canvas-font';
 import { covered, whenUncovered } from '../covered';
 import geo from './fishing-geo.json';
 import watersJson from './fishing-waters.json';
-import { FISH_BY_ID, type FishSpecies } from './fishing-species';
+import type { Toy } from './fishing-cast';
+import { FISH_BY_ID } from './fishing-species';
 import { drawFish, loadFish } from './fishing-sprites';
 import {
   aimLeap,
@@ -64,7 +65,6 @@ const DARK: Pal = {
   land: '#6b7b55', land2: '#73825d', edge: '#566644',
   lake: '#3f7f9d', lake2: '#689bae', river: '#4885a3', sound: '#326b8d',
 };
-const KIND_LABEL: Record<string, string> = { lake: 'Lake', river: 'River / stream', sound: 'Saltwater' };
 
 /** The page tokens for what's drawn on top of the art. */
 type Ink = { paper: string; ink: string; ink2: string };
@@ -81,85 +81,71 @@ type Ctx = CanvasRenderingContext2D;
 
 export function initFishing(root: HTMLElement): void {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const panel = root.querySelector<HTMLElement>('[data-fish-panel]');
-  const pTitle = root.querySelector<HTMLElement>('[data-fish-panel-title]');
-  const pKind = root.querySelector<HTMLElement>('[data-fish-panel-kind]');
-  const pList = root.querySelector<HTMLElement>('[data-fish-panel-list]');
-  const pClose = root.querySelector<HTMLButtonElement>('[data-fish-panel-close]');
+  const maps = root.querySelector<HTMLElement>('[data-fish-maps]');
+  const bank = root.querySelector<HTMLElement>('[data-fish-bank]');
+  const small = root.querySelector<HTMLButtonElement>('[data-fish-small]');
 
-  function speciesRow(f: FishSpecies): HTMLElement {
-    const row = document.createElement('div');
-    row.className = 'flex items-start gap-3';
-    const cv = document.createElement('canvas');
-    // Two screen pixels to each of the fish's.
-    cv.width = 44; cv.height = 22;
-    cv.className = 'shrink-0 bg-band';
-    cv.style.width = '88px'; cv.style.height = '44px'; cv.style.imageRendering = 'pixelated';
-    const c = cv.getContext('2d');
-    if (c) drawFish(c, f.id, 22, 11, 2.05);
-    const txt = document.createElement('div');
-    txt.className = 'min-w-0';
-    const nm = document.createElement('div');
-    nm.className = 'text-sm leading-tight text-ink';
-    nm.textContent = f.common;
-    const nt = document.createElement('div');
-    nt.className = 'mt-0.5 text-xs text-ink-3';
-    nt.textContent = f.note;
-    txt.append(nm, nt);
-    row.append(cv, txt);
-    return row;
-  }
+  // The bank has its own code, fetched once the maps are up, or at the first
+  // sign of a tap.
+  let toy: Promise<Toy> | null = null;
+  const getToy = () => (toy ??= import('./fishing-cast').then((m) => m.initCast(bank!, backToMap)));
+  const warm = (id: string) => void getToy().then((t) => t.warm(id));
 
-  // The panel is a modal: Escape or the scrim closes it and focus goes back.
+  // The bank takes the maps' place, and going back puts the page as it was.
   let returnFocus: HTMLElement | null = null;
-  function openPanel(waterId: string): void {
-    const w = WATERS[waterId];
-    if (!w || !panel || !pTitle || !pKind || !pList) return;
-    pTitle.textContent = w.name;
-    pKind.textContent = `${KIND_LABEL[w.kind] ?? ''} · ${w.species.length} species`;
-    pList.replaceChildren();
-    for (const id of w.species) {
-      const f = FISH_BY_ID[id];
-      if (f) pList.appendChild(speciesRow(f));
+  let returnTo = 0;
+  async function openBank(waterId: string): Promise<void> {
+    if (!maps || !bank) return;
+    const from = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (bank.hidden) {
+      bank.classList.add('is-setting');
+      bank.hidden = false;
     }
-    const opening = !panel.classList.contains('is-open');
-    if (opening) {
-      returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    }
-    panel.classList.add('is-open');
-    // A short fade, so the splash the fish just made shows through for a beat.
-    if (opening && !reduce) panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(.4, 0, .2, 1)' });
-    pClose?.focus({ preventScroll: true });
+    const t = await getToy();
+    await t.open(waterId, () => {
+      returnFocus = from;
+      returnTo = scrollY;
+      maps.hidden = true;
+      bank.classList.remove('is-setting');
+      // All of the picture on screen, with a phone's whole height for it.
+      const r = bank.getBoundingClientRect();
+      const frame = bank.querySelector<HTMLElement>('[data-bank-frame]')!;
+      if (r.top < 0 || r.top + frame.offsetHeight > innerHeight) bank.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (!reduce) frame.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+      bank.querySelector<HTMLElement>('[data-bank-key]')?.focus({ preventScroll: true });
+    });
+  }
+  function backToMap(): void {
+    if (!maps || !bank || !maps.hidden) return;
+    void getToy().then((t) => t.close());
+    bank.hidden = true;
+    maps.hidden = false;
+    scrollTo({ top: returnTo, behavior: 'instant' });
+    returnFocus?.focus({ preventScroll: true });
+    returnFocus = null;
   }
 
-  // A tap sends the fish up, and its panel opens as it goes back in. Taps
-  // before then each send their own fish, and the panel goes to the newest:
+  // A tap sends the fish up, and its bank opens as it goes back in. Taps
+  // before then each send their own fish, and the bank is the newest one's:
   // a second tap on a fish still in the air just keeps it as the one. The
-  // panel waits for whichever fish was tapped last, so a run of taps across
-  // the map is a run of leaps, then one panel.
+  // bank waits for whichever fish was tapped last, so a run of taps across
+  // the map is a run of leaps, then one bank.
   let pending = 0;
   function pick(waterId: string, waitMs: number, canvas: HTMLCanvasElement): void {
     clearTimeout(pending);
     pending = 0;
+    warm(waterId);
     if (waitMs <= 0) {
-      openPanel(waterId);
+      void openBank(waterId);
       return;
     }
     pending = window.setTimeout(() => {
       pending = 0;
       // The phone's tabs may have hidden that map in the meantime.
-      if (canvas.offsetParent !== null) openPanel(waterId);
+      if (canvas.offsetParent !== null) void openBank(waterId);
     }, waitMs);
   }
-  function closePanel(): void {
-    if (!panel?.classList.contains('is-open')) return;
-    panel.classList.remove('is-open');
-    returnFocus?.focus({ preventScroll: true });
-    returnFocus = null;
-  }
-  pClose?.addEventListener('click', closePanel);
-  panel?.addEventListener('click', (e) => { if (e.target === panel) closePanel(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
+  small?.addEventListener('click', () => void openBank('small-river'));
 
   // map views
   const live = root.querySelector<HTMLElement>('[data-fish-live]');
@@ -231,6 +217,10 @@ export function initFishing(root: HTMLElement): void {
     });
     paintAll();
   });
+  // The bank's code comes once the maps have had their turn.
+  const later = () => void getToy();
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(later, { timeout: 4000 });
+  else setTimeout(later, 1500);
 
   // animation loop (shared; pauses offscreen / hidden)
   let raf = 0, running = false, onscreen = true;
@@ -341,14 +331,14 @@ function makeView(
     const { pal } = theme();
     return [pal.lake2, pal.river, pal.lake2, pal.sound];
   };
-  /** When the panel for a leap opens: as it goes back in, and never after 550 ms. */
+  /** When the bank for a leap opens: as it goes back in, and never after 550 ms. */
   const openAt = (lp: Leap) => lp.born + Math.min(lp.plan.air + 0.05, 0.55) * 1000;
 
-  /** Send a fish up. Returns how long until its panel should open, ms. */
+  /** Send a fish up. Returns how long until its bank should open, ms. */
   function leap(m: Mark): number {
     const now = performance.now();
     const cur = leaps.get(m);
-    // Still in the air: let it finish, and its panel opens when it's in.
+    // Still in the air: let it finish, and its bank opens when it's in.
     if (cur && (now - cur.born) / 1000 < cur.plan.air) return openAt(cur) - now;
     if (cur) {
       // Back under or coming up from an earlier leap: drop what that one had
@@ -514,10 +504,10 @@ function makeView(
     hover = null;
     if (reduce) frame(performance.now());
   });
-  // Open on click, not pointerdown. The panel opens over the map, so a tap's
+  // Open on click, not pointerdown. The bank opens over the map, so a tap's
   // click would land on its scrim and close it again, and the mousedown that
-  // follows a pointerdown would pull focus off the panel's button.
-  // The fish answers first: it leaps, and the panel opens as it goes back in.
+  // follows a pointerdown would pull focus off the bank's button.
+  // The fish answers first: it leaps, and the bank opens as it goes back in.
   canvas.addEventListener('click', (e) => {
     const hit = pick(toArt(e));
     if (hit) onPick(hit.id, reduce ? 0 : leap(hit));
@@ -556,7 +546,7 @@ function makeView(
       else if (e.key === 'End') choose(order[order.length - 1]);
       else if (e.key === 'Enter' || e.key === ' ') {
         if (!chosen) choose(order[0]);
-        // Enter is a tap: the fish leaps and the panel opens as it lands.
+        // Enter is a tap: the fish leaps and the bank opens as it lands.
         if (chosen) onPick(chosen.id, reduce ? 0 : leap(chosen));
       } else return;
       e.preventDefault();

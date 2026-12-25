@@ -22,7 +22,7 @@
     { "id": "bde-maka-ska", "state": "mn", "name": "Bde Maka Ska", "kind": "lake", "lat": 44.945, "lon": -93.31, "r": 0.5, "metro": true, "paintKm": 1.8,
       "species": ["largemouth-bass", "bluegill", "black-crappie", "northern-pike", "walleye"] },
     { "id": "white-bear-lake", "state": "mn", "name": "White Bear Lake", "kind": "lake", "lat": 45.08, "lon": -92.97, "r": 0.5, "metro": true, "paintKm": 2.4,
-      "species": ["largemouth-bass", "bluegill", "black-crappie", "northern-pike"] },
+      "species": ["largemouth-bass", "bluegill", "black-crappie", "northern-pike", "rock-bass"] },
     { "id": "forest-lake", "state": "mn", "name": "Forest Lake", "kind": "lake", "lat": 45.27, "lon": -92.96, "r": 0.5, "metro": true, "paintKm": 2,
       "species": ["walleye", "largemouth-bass", "muskellunge", "black-crappie", "northern-pike"] },
     { "id": "lake-waconia", "state": "mn", "name": "Lake Waconia", "kind": "lake", "lat": 44.85, "lon": -93.79, "r": 0.5, "metro": true, "paintKm": 2.4,
