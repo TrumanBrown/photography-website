@@ -9,8 +9,9 @@
  * so a quick run of taps sends a run of fish in.
  *
  * The leap happens above the page, on one fixed canvas that only exists
- * while something's in the air. It snaps to the tank's pixel grid, so the
- * fish lands in the tank on the same pixels it was drawn on in the air.
+ * while something's in the air. One of its pixels is one block of the tank,
+ * lined up with the tank's own grid, so the fish lands in the tank on the
+ * same pixels it was drawn on in the air.
  */
 
 import type { Species } from "./aquarium-species";
@@ -103,8 +104,8 @@ export interface JumpsOptions {
   /** A box that moves with the tank and never turns. On a phone the tank is
    *  pinned to the top of the screen, so it moves on the page as it scrolls. */
   pin: HTMLElement;
-  /** Size of one drawn pixel, so the leap matches the tank's grid. */
-  pix: number;
+  /** Size of one drawn pixel now, so the leap matches the tank's grid. */
+  pix(): number;
   /** The fish facing +x on its own canvas, centred, with its size in CSS px. */
   sprite(species: Species, size: number): Sprite;
   /** The fish reaches the water; the tank carries on from here. */
@@ -169,7 +170,11 @@ export interface Jumps {
 }
 
 export function createJumps(options: JumpsOptions): Jumps {
-  const { tank, pin, pix, sprite, onSplash } = options;
+  const { tank, pin, sprite, onSplash } = options;
+  /** The tank's grid, and a drop of water on it: about 4 px, or half that. */
+  let pix = options.pix();
+  const drop = (big: boolean) =>
+    Math.max(1, Math.round((big ? 4 : 2) / pix)) * pix;
   const jumps: Jump[] = [];
   /** Fish poured out of a tipped tank, falling away. */
   const fallers: Array<{
@@ -232,7 +237,7 @@ export function createJumps(options: JumpsOptions): Jumps {
     layer.className = "aq-air";
     layer.setAttribute("aria-hidden", "true");
     document.body.append(layer);
-    ctx = layer.getContext("2d");
+    ctx = layer.getContext("2d", { willReadFrequently: true });
     return ctx;
   }
 
@@ -261,7 +266,7 @@ export function createJumps(options: JumpsOptions): Jumps {
         vy: -170 - Math.random() * 260,
         born: now,
         life: 1,
-        size: Math.random() < 0.75 ? pix : pix / 2,
+        size: drop(Math.random() < 0.75),
         color: colors[i % colors.length],
         surface,
         pin: pinThen,
@@ -348,15 +353,24 @@ export function createJumps(options: JumpsOptions): Jumps {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
 
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (layer.width !== Math.round(w * dpr)) layer.width = Math.round(w * dpr);
-    if (layer.height !== Math.round(h * dpr))
-      layer.height = Math.round(h * dpr);
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pix = options.pix();
+    const box = tank.getBoundingClientRect();
+    // Its grid carries on the tank's, so it starts up to a block off screen.
+    const left = (((box.left % pix) + pix) % pix) - pix;
+    const top = (((box.top % pix) + pix) % pix) - pix;
+    const w = Math.ceil(window.innerWidth / pix) + 1;
+    const h = Math.ceil(window.innerHeight / pix) + 1;
+    if (layer.width !== w || layer.height !== h) {
+      layer.width = w;
+      layer.height = h;
+      layer.style.width = `${w * pix}px`;
+      layer.style.height = `${h * pix}px`;
+    }
+    layer.style.left = `${left}px`;
+    layer.style.top = `${top}px`;
+    c.setTransform(1 / pix, 0, 0, 1 / pix, -left / pix, -top / pix);
     c.imageSmoothingEnabled = false;
-    c.clearRect(0, 0, w, h);
+    c.clearRect(left, top, w * pix, h * pix);
     const pinNow = pinAt();
 
     for (let i = jumps.length - 1; i >= 0; i--) {
@@ -391,7 +405,7 @@ export function createJumps(options: JumpsOptions): Jumps {
           vy: at.vy * 0.12 - Math.random() * 60,
           born: now,
           life: 0.45 + Math.random() * 0.25,
-          size: Math.random() < 0.5 ? pix : pix / 2,
+          size: drop(Math.random() < 0.5),
           color: colors[Math.floor(Math.random() * colors.length)],
           surface: null,
           pin: null,
@@ -400,7 +414,6 @@ export function createJumps(options: JumpsOptions): Jumps {
       draw(c, jump, t, pinNow);
     }
 
-    const box = tank.getBoundingClientRect();
     for (let i = fallers.length - 1; i >= 0; i--) {
       const f = fallers[i];
       f.vy += GRAVITY * dt;
@@ -482,12 +495,12 @@ export function createJumps(options: JumpsOptions): Jumps {
       for (let i = 0; i < count; i++) {
         drops.push({
           x: at.x,
-          y: at.y + Math.random() * pix * 2,
+          y: at.y + Math.random() * 8,
           vx: side * (60 + Math.random() * 160),
           vy: -60 + Math.random() * 90,
           born: now,
           life: 0.7 + Math.random() * 0.3,
-          size: Math.random() < 0.7 ? pix : pix / 2,
+          size: drop(Math.random() < 0.7),
           color: colors[Math.floor(Math.random() * colors.length)],
           surface: null,
           pin: null,

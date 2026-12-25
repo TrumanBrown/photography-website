@@ -1,62 +1,89 @@
 /**
- * Planted-aquarium stocking sandbox — the interactive for the
- * "Aquarium Keeping" hobby page.
+ * The aquarium: my own tank, drawn in pixels, for visitors to stock.
  *
- * Self-contained: no dependencies, no network, no image assets. The whole
- * scene is drawn as procedural **pixel art** on a <canvas> — everything snaps
- * to a fixed PIX grid and image smoothing is off, so it reads as chunky 8-bit.
+ * The rock, the plants and the gravel are cut from my photo of the tank and
+ * the fish are painted to each species' outline (scripts/aquarium/). They're
+ * brought down to the tank's pixel grid by ./aquarium-art, and ./aquarium-scape
+ * says what stands where for a tank of any size.
  *
- * Rendering layers (back to front):
- *   1. Baked background (offscreen canvas, redrawn only on resize): water
- *      gradient, silhouette plants, hardscape (rocks + driftwood), gravel
- *      substrate, carpet plants.
- *   2. Animated: caustic light, swaying foreground plants, fish (by depth
- *      zone), rising bubbles.
+ * The canvas is the grid: one of its pixels is one block on the page, and CSS
+ * scales it up. So a frame costs very little, and everything in the tank, a
+ * turning fish included, sits on the same grid. What never moves is painted
+ * once. Plants are painted once too, then slid a row at a time by whole
+ * pixels. From back to front:
  *
- * The bioload meter is a *playful approximation* of real stocking math (waste
- * scales with adult size; planted tanks buy a little headroom) — NOT advice.
+ *   water, filter, gravel (one picture)
+ *   long grass and stems at the back
+ *   fish behind the rock
+ *   the rocks (one picture), then stems and swords beside them
+ *   fish in the middle
+ *   clover, carpets and the big sword plant along the front
+ *   fish at the glass, floating plants, bubbles, the surface
+ *
+ * The bioload meter is a playful approximation of stocking math, NOT advice.
  *
  * Mounted by src/components/hobbies/AquariumTank.astro, which renders the
- * species picker from SPECIES at build time; this engine binds to its
- * [data-aquarium-add] buttons. The loop pauses when offscreen or the tab is
- * hidden, and honors prefers-reduced-motion.
- *
- * Tuning lives in three places: SPECIES in ./aquarium-species (roster +
- * balance), the constants below (PIX / capacity / starter), and the draw*
- * functions (look).
+ * species picker from SPECIES at build time; this binds to its
+ * [data-aquarium-add] buttons. The loop pauses when offscreen, in a hidden tab
+ * or under an opening scene, and honors prefers-reduced-motion.
  */
 
 import { covered, whenUncovered } from '../covered';
 import { rollTo, setHair } from '../motion';
-import { SPECIES, type Shape, type Species, type Zone } from './aquarium-species';
+import {
+  FISH,
+  PIECES,
+  TAIL,
+  WATER,
+  fishAt,
+  loadFish,
+  loadTank,
+  pieceAt,
+  toCanvas,
+  type Pixels,
+} from './aquarium-art';
 import { createJumps, type Sprite } from './aquarium-jump';
+import { scape, zoomFor, type Layer, type Placed, type Scape } from './aquarium-scape';
+import { SPECIES, type Shape, type Species, type Zone } from './aquarium-species';
 import { stockingStatus } from './stocking';
 
 export { SPECIES, type Shape, type Species, type Zone };
 
-/** CSS pixels per drawn "pixel" block — the chunkiness of the 8-bit look. */
-const PIX = 4;
 /** Hard cap so the loop stays smooth on phones. */
 const MAX_FISH = 55;
-/** A pleasant non-empty starting community. */
+/** What lives in my tank, as far as the picker goes. */
 const STARTER: ReadonlyArray<readonly [string, number]> = [
-  ['neon-tetra', 7],
-  ['harlequin-rasbora', 5],
-  ['pygmy-cory', 5],
-  ['cherry-shrimp', 5],
   ['honey-gourami', 1],
+  ['celestial-pearl-danio', 6],
+  ['pygmy-cory', 6],
+  ['amano-shrimp', 5],
 ];
 
+/** Behind the rock, in front of it, or up at the glass. */
+type Lane = 0 | 1 | 2;
+
+/** Positions and speeds are in grid pixels. */
 interface Fish {
   species: Species;
   x: number;
   y: number;
   baseY: number;
   dir: 1 | -1;
+  lane: Lane;
+  /** Nose to tail. */
+  long: number;
   speed: number;
-  size: number;
+  /** How fast it goes when it's going somewhere. */
+  cruise: number;
+  /** Where it's off to, and how long until it thinks again. */
+  toX: number;
+  toY: number;
+  think: number;
+  /** 0 to 1 through a turn, or null. It changes ends halfway. */
+  turn: number | null;
   phase: number;
-  wobble: number;
+  /** Counts tail beats. */
+  beat: number;
   /** Set while it's still sinking to its depth after jumping in. */
   dive?: Dive;
 }
@@ -159,13 +186,15 @@ interface Ripple {
   t: number;
 }
 
-interface Plant {
-  x: number;
-  height: number;
-  sway: number;
-  kind: 'vallis' | 'stem';
-  c1: string;
-  c2: string;
+/** A plant standing in the tank, painted once. */
+interface Grown extends Placed {
+  image: HTMLCanvasElement;
+  /** Top left. */
+  left: number;
+  top: number;
+  /** How far each row goes with the current, 0 to 1. */
+  reach: Float32Array;
+  phase: number;
 }
 
 interface Bubble {
@@ -176,305 +205,24 @@ interface Bubble {
   phase: number;
 }
 
-interface Floater {
+/** A shoal's shared idea of where to be. */
+interface Shoal {
   x: number;
-  /** Canopy half-width in pixel blocks. */
-  cells: number;
-  phase: number;
-  /** How far the roots dangle, in CSS px. */
-  rootLen: number;
+  y: number;
+  until: number;
 }
 
-// ----------------------------------------------------------- pixel helpers
-function snap(v: number): number {
-  return Math.round(v / PIX) * PIX;
-}
+/** Fish that keep together. */
+const SHOALS = new Set([
+  'pygmy-cory', 'bronze-cory', 'panda-cory', 'ember-tetra', 'neon-tetra', 'cardinal-tetra', 'rummynose-tetra',
+  'black-neon-tetra', 'harlequin-rasbora', 'chili-rasbora', 'celestial-pearl-danio', 'zebra-danio', 'guppy',
+  'endlers', 'cherry-barb', 'tiger-barb', 'hatchetfish',
+]);
 
-function hexToRgb(hex: string): [number, number, number] {
-  const h = hex.replace('#', '');
-  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-}
+/** 4 x 4 ordered dither, -0.5 to 0.5. */
+const DITHER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => v / 16 - 0.47);
 
-/** Mix a color toward white (amt > 0) or black (amt < 0); amt in -1..1. */
-function shade(hex: string, amt: number): string {
-  const [r, g, b] = hexToRgb(hex);
-  const target = amt < 0 ? 0 : 255;
-  const p = Math.abs(amt);
-  const mix = (c: number) => Math.round((target - c) * p + c);
-  return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
-}
-
-// ------------------------------------------------------------ fish sprites
-// All sprite drawers assume the context is already translated to the fish
-// center and scaled by its facing direction (so +x is "forward").
-
-function tailFan(c: CanvasRenderingContext2D, len: number, ht: number, color: string, round: boolean): void {
-  const rx = len / 2;
-  const tl = len * 0.42;
-  for (let xx = 0; xx <= tl; xx += PIX) {
-    const f = xx / tl;
-    const hh = round ? ht * 0.5 * (0.45 + 0.55 * f) : ht * 0.5 * f + PIX;
-    c.fillStyle = xx > tl * 0.6 ? shade(color, -0.15) : color;
-    c.fillRect(snap(-rx - xx), snap(-hh), PIX, Math.max(PIX, snap(2 * hh)));
-  }
-}
-
-function forkTail(c: CanvasRenderingContext2D, len: number, ht: number, color: string): void {
-  const rx = len / 2;
-  const tl = len * 0.42;
-  for (let xx = 0; xx <= tl; xx += PIX) {
-    const f = xx / tl;
-    const hh = ht * 0.5 * (0.2 + 0.8 * f);
-    c.fillStyle = xx > tl * 0.6 ? shade(color, -0.15) : color;
-    c.fillRect(snap(-rx - xx), snap(-hh), PIX, Math.max(PIX, snap(hh)));
-    c.fillRect(snap(-rx - xx), snap(hh * 0.1), PIX, Math.max(PIX, snap(hh)));
-  }
-}
-
-function fishMouth(c: CanvasRenderingContext2D, len: number, ht: number): void {
-  c.fillStyle = 'rgba(0,0,0,0.45)';
-  c.fillRect(snap(len * 0.46), snap(ht * 0.04), PIX, PIX);
-}
-
-function fishBody(c: CanvasRenderingContext2D, len: number, ht: number, color: string): void {
-  const rx = len / 2;
-  const ry = ht / 2;
-  const top = shade(color, 0.16);
-  const bottom = shade(color, -0.22);
-  for (let yy = -ry; yy <= ry; yy += PIX) {
-    const t = yy / ry;
-    const hw = rx * Math.sqrt(Math.max(0, 1 - t * t));
-    if (hw < PIX * 0.5) continue;
-    c.fillStyle = yy < -ry * 0.55 ? top : yy > ry * 0.6 ? bottom : color;
-    const x0 = snap(-hw);
-    c.fillRect(x0, snap(yy), Math.max(PIX, snap(hw) - x0), PIX);
-  }
-}
-
-function fishEye(c: CanvasRenderingContext2D, len: number, ht: number): void {
-  const ex = snap(len * 0.32);
-  const ey = snap(-ht * 0.14);
-  c.fillStyle = '#0d0d0d';
-  c.fillRect(ex, ey, PIX, PIX * 2);
-  c.fillStyle = 'rgba(240,240,240,0.55)';
-  c.fillRect(ex, ey, PIX, PIX);
-}
-
-const SHAPE_RATIO: Record<Shape, number> = {
-  fish: 0.46, long: 0.32, tall: 0.66, gourami: 0.6, betta: 0.58, angelfish: 1.15, shrimp: 1, snail: 1,
-};
-
-// generic schooling fish (tetras, barbs, danios, livebearers)
-function drawSwimmer(c: CanvasRenderingContext2D, len: number, ht: number, color: string, accent: string): void {
-  forkTail(c, len, ht, color);
-  fishBody(c, len, ht, color);
-  const rx = len / 2;
-  c.fillStyle = accent;
-  c.fillRect(snap(-rx * 0.7), snap(-PIX), Math.max(PIX, snap(rx * 1.4)), PIX * 2); // lateral stripe
-  c.fillStyle = shade(color, -0.12);
-  c.fillRect(snap(-len * 0.12), snap(-ht * 0.5) - PIX, Math.max(PIX, snap(len * 0.34)), PIX); // dorsal
-  c.fillStyle = shade(accent, -0.1);
-  c.fillRect(snap(-len * 0.1), snap(ht * 0.42), Math.max(PIX, snap(len * 0.2)), PIX); // anal fin
-  c.fillRect(snap(len * 0.04), snap(ht * 0.16), PIX * 2, PIX); // pectoral
-  fishEye(c, len, ht);
-  fishMouth(c, len, ht);
-}
-
-// elongated bottom-dwellers (cory, loach, oto, pleco): downturned snout + barbels
-function drawLongFish(c: CanvasRenderingContext2D, len: number, ht: number, color: string, accent: string): void {
-  fishBody(c, len, ht, color);
-  tailFan(c, len, ht, color, false);
-  c.fillStyle = shade(color, -0.15);
-  c.fillRect(snap(-len * 0.05), snap(-ht * 0.5 - PIX), Math.max(PIX, snap(len * 0.26)), PIX); // dorsal
-  c.fillStyle = shade(color, -0.1);
-  c.fillRect(snap(len * 0.4), snap(ht * 0.12), PIX * 2, PIX); // downturned snout
-  c.fillStyle = accent;
-  c.fillRect(snap(len * 0.44), snap(ht * 0.28), PIX, PIX);
-  c.fillRect(snap(len * 0.38), snap(ht * 0.32), PIX, PIX); // barbels
-  c.fillStyle = shade(color, -0.18);
-  c.fillRect(snap(len * 0.02), snap(ht * 0.42), PIX * 2, PIX); // low pectoral
-  fishEye(c, len, ht);
-}
-
-// gourami: oval compressed body + the signature trailing pelvic feelers
-function drawGourami(c: CanvasRenderingContext2D, len: number, ht: number, color: string, accent: string): void {
-  const rx = len / 2, ry = ht / 2;
-  c.fillStyle = shade(color, -0.18);
-  c.fillRect(snap(-rx * 0.85), snap(ry - PIX), Math.max(PIX, snap(rx * 1.45)), PIX * 2); // long anal fin
-  c.fillStyle = shade(color, -0.1);
-  c.fillRect(snap(-rx * 0.5), snap(-ry - PIX), Math.max(PIX, snap(rx)), PIX);
-  c.fillRect(snap(-rx * 0.95), snap(-ry - PIX * 2), PIX * 3, PIX * 2); // dorsal ridge + rear point
-  fishBody(c, len, ht, color);
-  tailFan(c, len, ht, color, true);
-  c.fillStyle = accent; // pelvic feelers
-  const fx = snap(rx * 0.18);
-  const segs = Math.round((ht * 1.15) / PIX);
-  for (let i = 0; i < segs; i++) {
-    const yy = ry * 0.45 + i * PIX;
-    const off = Math.round(Math.sin(i * 0.45) * PIX * 1.2);
-    c.fillRect(fx + off + PIX * 2, snap(yy), PIX, PIX);
-    c.fillRect(fx + off - PIX, snap(yy + PIX), PIX, PIX);
-  }
-  fishEye(c, len, ht);
-  fishMouth(c, len, ht);
-}
-
-// betta: small body with big flowing fins
-function drawBetta(c: CanvasRenderingContext2D, len: number, ht: number, color: string, accent: string): void {
-  const rx = len / 2;
-  for (let xx = 0; xx <= len * 0.55; xx += PIX) {
-    const f = xx / (len * 0.55);
-    const hh = ht * 0.85 * (0.3 + 0.7 * f);
-    c.fillStyle = xx > len * 0.28 ? shade(accent, -0.14) : accent;
-    c.fillRect(snap(-rx - xx), snap(-hh), PIX, Math.max(PIX, snap(2 * hh)));
-  } // big flowing caudal
-  c.fillStyle = accent;
-  c.fillRect(snap(-rx * 0.7), snap(-ht * 0.5 - PIX * 3), Math.max(PIX, snap(rx * 1.15)), PIX * 3); // dorsal flow
-  c.fillStyle = shade(accent, -0.08);
-  c.fillRect(snap(-rx * 0.7), snap(ht * 0.38), Math.max(PIX, snap(rx * 1.25)), PIX * 3); // anal flow
-  fishBody(c, len, ht * 0.82, color);
-  c.fillStyle = shade(color, 0.15);
-  c.fillRect(snap(-rx * 0.6), snap(-PIX), Math.max(PIX, snap(rx)), PIX); // sheen
-  fishEye(c, len, ht * 0.82);
-  fishMouth(c, len, ht * 0.82);
-}
-
-// angelfish: tall diamond body with long swept-back dorsal/anal fins + ventral filaments + bars
-function drawAngelfish(c: CanvasRenderingContext2D, len: number, ht: number, color: string, accent: string): void {
-  const rx = len / 2, ry = ht / 2;
-  c.fillStyle = shade(color, -0.08);
-  const dn = Math.round((ry * 1.4) / PIX);
-  for (let i = 0; i <= dn; i++) { const f = i / dn; const y = -ry * 0.35 - i * PIX; const x0 = -rx * 0.6 * f - rx * 0.12; const x1 = rx * 0.4 * (1 - f); if (x1 <= x0) continue; c.fillRect(snap(x0), snap(y), Math.max(PIX, snap(x1 - x0)), PIX); }
-  for (let i = 0; i <= dn; i++) { const f = i / dn; const y = ry * 0.35 + i * PIX; const x0 = -rx * 0.6 * f - rx * 0.12; const x1 = rx * 0.35 * (1 - f); if (x1 <= x0) continue; c.fillRect(snap(x0), snap(y), Math.max(PIX, snap(x1 - x0)), PIX); }
-  for (let yy = -ry; yy <= ry; yy += PIX) { const t = yy / ry; const hw = rx * Math.pow(Math.max(0, 1 - t * t), 0.62); if (hw < PIX * 0.5) continue; c.fillStyle = yy < -ry * 0.5 ? shade(color, 0.16) : yy > ry * 0.55 ? shade(color, -0.22) : color; c.fillRect(snap(-hw), snap(yy), Math.max(PIX, snap(2 * hw)), PIX); }
-  c.fillStyle = accent;
-  for (const bx of [rx * 0.34, -rx * 0.02, -rx * 0.42]) c.fillRect(snap(bx), snap(-ry * 0.8), PIX, Math.max(PIX, snap(ry * 1.6)));
-  c.fillStyle = shade(color, -0.1);
-  for (let i = 0; i < Math.round((ry * 1.3) / PIX); i++) { const yy = ry * 0.55 + i * PIX; const off = Math.round(Math.sin(i * 0.3) * PIX); c.fillRect(snap(rx * 0.16 + off), snap(yy), PIX, PIX); }
-  const tl = len * 0.28;
-  for (let xx = 0; xx <= tl; xx += PIX) { const f = xx / tl; const hh = ry * 0.45 * (0.2 + 0.8 * f); c.fillStyle = color; c.fillRect(snap(-rx - xx), snap(-hh), PIX, Math.max(PIX, snap(hh))); c.fillRect(snap(-rx - xx), snap(hh * 0.1), PIX, Math.max(PIX, snap(hh))); }
-  fishEye(c, len, ht * 0.62);
-}
-
-// oval cichlid (rams): continuous dorsal + vertical bar
-function drawCichlid(c: CanvasRenderingContext2D, len: number, ht: number, color: string, accent: string): void {
-  c.fillStyle = shade(color, -0.15);
-  c.fillRect(snap(-len * 0.34), snap(-ht * 0.5 - PIX), Math.max(PIX, snap(len * 0.7)), PIX * 2); // continuous dorsal
-  fishBody(c, len, ht, color);
-  tailFan(c, len, ht, color, true);
-  c.fillStyle = accent;
-  c.fillRect(snap(-len * 0.04), snap(-ht * 0.42), PIX, Math.max(PIX, snap(ht * 0.84))); // vertical bar
-  c.fillStyle = shade(accent, -0.1);
-  c.fillRect(snap(0), snap(ht * 0.42), PIX * 2, PIX);
-  fishEye(c, len, ht);
-  fishMouth(c, len, ht);
-}
-
-function drawShrimpSprite(c: CanvasRenderingContext2D, size: number, color: string, accent: string): void {
-  const r = size * 0.5;
-  const top = shade(color, 0.25);
-  const bottom = shade(color, -0.25);
-  for (let yy = -r * 0.5; yy <= r * 0.5; yy += PIX) {
-    const t = yy / (r * 0.5);
-    const hw = r * Math.sqrt(Math.max(0, 1 - t * t));
-    c.fillStyle = yy < 0 ? top : bottom;
-    c.fillRect(snap(-hw), snap(yy), Math.max(PIX, snap(2 * hw)), PIX);
-  }
-  c.fillStyle = accent;
-  c.fillRect(snap(-r), snap(-r * 0.6), PIX, PIX * 2);
-  c.fillRect(snap(-r - PIX), snap(-r * 0.3), PIX, PIX * 2);
-  c.fillStyle = shade(color, -0.2);
-  for (let lx = -r * 0.4; lx < r * 0.5; lx += PIX * 2) c.fillRect(snap(lx), snap(r * 0.3), PIX, PIX);
-  c.fillStyle = '#0b0b0b';
-  c.fillRect(snap(r * 0.5), snap(-r * 0.2), PIX, PIX);
-}
-
-function drawSnailSprite(c: CanvasRenderingContext2D, size: number, color: string, accent: string): void {
-  const r = size * 0.5;
-  c.fillStyle = accent;
-  c.fillRect(snap(-r * 1.1), snap(r * 0.2), Math.max(PIX, snap(r * 2.2)), PIX * 2);
-  for (let yy = -r; yy <= 0; yy += PIX) {
-    const t = yy / r;
-    const hw = r * Math.sqrt(Math.max(0, 1 - t * t));
-    c.fillStyle = yy < -r * 0.5 ? shade(color, 0.2) : color;
-    c.fillRect(snap(-hw), snap(yy), Math.max(PIX, snap(2 * hw)), PIX);
-  }
-  c.fillStyle = shade(color, -0.3);
-  c.fillRect(-PIX, snap(-r * 0.4), PIX * 2, PIX);
-  c.fillStyle = accent;
-  c.fillRect(snap(r * 0.6), snap(-r * 0.2), PIX, PIX * 2);
-}
-
-/** Draw a species `size` px long, centred on the origin and facing +x. */
-function drawSpecies(c: CanvasRenderingContext2D, species: Species, size: number): void {
-  const sh = species.shape;
-  const ht = size * SHAPE_RATIO[sh];
-  const col = species.color, acc = species.accent;
-  if (sh === 'shrimp') drawShrimpSprite(c, size, col, acc);
-  else if (sh === 'snail') drawSnailSprite(c, size, col, acc);
-  else if (sh === 'gourami') drawGourami(c, size, ht, col, acc);
-  else if (sh === 'betta') drawBetta(c, size, ht, col, acc);
-  else if (sh === 'angelfish') drawAngelfish(c, size, ht, col, acc);
-  else if (sh === 'tall') drawCichlid(c, size, ht, col, acc);
-  else if (sh === 'long') drawLongFish(c, size, ht, col, acc);
-  else drawSwimmer(c, size, ht, col, acc);
-}
-
-// --------------------------------------------------- baked hardscape/plants
-function bakeBlade(c: CanvasRenderingContext2D, x: number, baseY: number, height: number, color: string): void {
-  const segs = Math.floor(height / PIX);
-  c.fillStyle = color;
-  for (let i = 0; i < segs; i++) {
-    const y = baseY - i * PIX;
-    const off = Math.sin(i * 0.3 + x) * (i / segs) * 6;
-    c.fillRect(snap(x + off), snap(y), PIX, PIX);
-    c.fillRect(snap(x + off) + PIX, snap(y), PIX, PIX);
-  }
-}
-
-function bakeRock(c: CanvasRenderingContext2D, cx: number, baseY: number, w: number, h: number): void {
-  const rows = Math.floor(h / PIX);
-  for (let i = 0; i < rows; i++) {
-    const f = i / rows;
-    const hw = (w / 2) * (1 - f * 0.8);
-    const y = snap(baseY) - i * PIX - PIX;
-    c.fillStyle = f < 0.3 ? '#6b7178' : f > 0.7 ? '#3c4146' : '#51575d';
-    c.fillRect(snap(cx - hw), y, Math.max(PIX, snap(2 * hw)), PIX);
-  }
-}
-
-function bakeDriftwood(c: CanvasRenderingContext2D, cx: number, baseY: number, scale: number): void {
-  const u = PIX;
-  const trunkH = Math.round(18 * scale);
-  const y = snap(baseY) - u;
-  // thick diagonal trunk
-  c.fillStyle = '#3c2a18';
-  let x = cx;
-  for (let i = 0; i < trunkH; i++) {
-    c.fillRect(snap(x), y - i * u, u * 3, u * 2);
-    x += u * 0.5;
-  }
-  // upper branch reaching up and forward
-  const topX = x;
-  const topY = y - trunkH * u;
-  for (let i = 0; i < Math.round(12 * scale); i++) {
-    c.fillRect(snap(topX - i * u), snap(topY - i * u), u * 2, u);
-  }
-  // lower branch the other way
-  for (let i = 0; i < Math.round(10 * scale); i++) {
-    c.fillRect(snap(cx - i * u), y - Math.round(6 * scale) * u - i * u, u * 2, u);
-  }
-  // bark highlight
-  c.fillStyle = '#543c24';
-  for (let i = 0; i < trunkH; i++) c.fillRect(snap(cx + i * u * 0.5), y - i * u, u, u);
-}
-
-// simple deterministic PRNG so the scene is stable across rebakes
-function makeRng(seed: number): () => number {
-  let s = seed % 2147483647;
-  if (s <= 0) s += 2147483646;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
-}
+const TURN = 0.3;
 
 export function initAquarium(root: HTMLElement): void {
   const canvas = root.querySelector<HTMLCanvasElement>('[data-aquarium-canvas]');
@@ -495,65 +243,43 @@ export function initAquarium(root: HTMLElement): void {
   ) {
     return;
   }
-  const ctx = canvas.getContext('2d');
+  // Small and redrawn every frame, so it's drawn on the CPU: there's nothing
+  // for the GPU to compile the first time a fish turns or a net comes down.
+  const cpu: CanvasRenderingContext2DSettings = { willReadFrequently: true };
+  const ctx = canvas.getContext('2d', { ...cpu, alpha: false });
   if (!ctx) return;
-  const bgCanvas = document.createElement('canvas');
-  const bgCtx = bgCanvas.getContext('2d');
-  if (!bgCtx) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wrap: Element = canvas.parentElement ?? canvas;
+  /** The frame. Its size is the tank's, whatever CSS makes it. */
+  const tank: HTMLElement = canvas.parentElement ?? canvas;
 
+  /** The frame in CSS px, a block in CSS px, and the grid. */
   let W = 0;
   let H = 0;
-  let dpr = 1;
-  let gallons = Number(gallonsInput.value) || 20;
+  let pix = 2;
+  let G = 0;
+  let D = 0;
+  let gallons = Number(gallonsInput.value) || 10;
   let lastSpecies: Species | null = null;
   let onscreen = true;
   let running = false;
   let raf = 0;
   let last = 0;
   const fish: Fish[] = [];
-  let frontPlants: Plant[] = [];
+  const shoals = new Map<string, Shoal>();
   let bubbles: Bubble[] = [];
-  let floaters: Floater[] = [];
   const fizz: Fizz[] = [];
   const ripples: Ripple[] = [];
   const nets: Net[] = [];
-  /** Everything poured out when the tank was tipped, still falling. */
+  /** Everything poured out when the tank was tipped, still falling, CSS px. */
   const spilled: Array<{ fish: Fish; x: number; y: number; vx: number; vy: number; spin: number; turn: number }> = [];
   let tip: { start: number; side: 1 | -1; dx: number; dy: number } | null = null;
-  const tank: HTMLElement = canvas.parentElement ?? canvas;
   /** Moves with the tank but never turns (AquariumTank pins it on phones). */
   const pin: HTMLElement = root.querySelector<HTMLElement>('[data-aquarium-pin]') ?? root;
   /** Where the tank's top left is on the page now. */
   function tankAt(dx: number, dy: number): { left: number; top: number } {
     const box = pin.getBoundingClientRect();
     return { left: box.left + window.scrollX + dx, top: box.top + window.scrollY + dy };
-  }
-  const sprites = new Map<string, Sprite>();
-
-  /** A species drawn once on its own canvas, for drawing turned. */
-  function spriteFor(s: Species, size: number): Sprite {
-    const key = `${s.id}:${size.toFixed(1)}:${dpr}`;
-    const cached = sprites.get(key);
-    if (cached) return cached;
-    const ht = size * SHAPE_RATIO[s.shape];
-    // Even, and roomy enough for the longest tails and tallest fins.
-    const width = 2 * snap(size * 1.3) + PIX * 4;
-    const height = 2 * snap(Math.max(ht * 1.4, size * 0.65)) + PIX * 8;
-    const image = document.createElement('canvas');
-    image.width = Math.round(width * dpr);
-    image.height = Math.round(height * dpr);
-    const c = image.getContext('2d');
-    if (c) {
-      c.setTransform(dpr, 0, 0, dpr, (width / 2) * dpr, (height / 2) * dpr);
-      c.imageSmoothingEnabled = false;
-      drawSpecies(c, s, size);
-    }
-    const art = { image, width, height };
-    sprites.set(key, art);
-    return art;
   }
 
   function byId(id: string): Species {
@@ -562,183 +288,301 @@ export function initAquarium(root: HTMLElement): void {
     return s;
   }
 
-  function substrateY(): number {
-    return H * 0.86;
+  // ------------------------------------------------------------- the pictures
+  let tankSheet: Pixels | null = null;
+  let fishSheet: Pixels | null = null;
+  /** The scene on show. The old one stays up until the next is ready. */
+  let plan: Scape | null = null;
+  let back: HTMLCanvasElement | null = null;
+  let rocks: HTMLCanvasElement | null = null;
+  let grown: Record<Layer, Grown[]> = { far: [], rock: [], mid: [], front: [], top: [] };
+  const pieces = new Map<string, HTMLCanvasElement>();
+  const swimmers = new Map<string, HTMLCanvasElement>();
+
+  /** A fish at one beat of its tail, facing `dir`. */
+  function fishArt(s: Species, long: number, beat: number, dir: 1 | -1): HTMLCanvasElement {
+    const key = `${s.id}:${long}:${TAIL[beat]}:${dir}`;
+    let art = swimmers.get(key);
+    if (art) return art;
+    if (fishSheet && FISH[s.id]) {
+      art = toCanvas(fishAt(fishSheet, s.id, long, TAIL[beat]), dir < 0);
+      swimmers.set(key, art);
+      return art;
+    }
+    // The sheet isn't here, or never came: its two colours, like its swatch.
+    art = document.createElement('canvas');
+    art.width = long;
+    art.height = Math.max(4, Math.round(long * 0.42));
+    const c = art.getContext('2d', cpu);
+    if (c) {
+      c.fillStyle = s.color;
+      c.fillRect(0, 1, art.width, art.height - 2);
+      c.fillStyle = s.accent;
+      c.fillRect(dir > 0 ? 0 : Math.round(long * 0.6), 1, Math.round(long * 0.4), art.height - 2);
+    }
+    return art;
+  }
+
+  /** For the leap over the page: one still fish, with its size in CSS px. */
+  function spriteFor(s: Species, size: number): Sprite {
+    const image = fishArt(s, Math.max(6, Math.round(size / pix)), 0, 1);
+    return { image, width: image.width * pix, height: image.height * pix };
+  }
+
+  /** Work done a few milliseconds at a time, so nothing on the page waits. */
+  let jobs: Array<() => void> = [];
+  let pumping = false;
+  function pump(): void {
+    pumping = true;
+    const until = performance.now() + 5;
+    while (jobs.length && performance.now() < until) jobs.shift()?.();
+    if (jobs.length) setTimeout(pump, 0);
+    else pumping = false;
+  }
+
+  /** Paint the tank for its size now, then swap it in. */
+  function build(): void {
+    jobs = [];
+    const sheet = tankSheet;
+    if (!sheet || !G) return;
+    const next = scape(gallons, G, D);
+    if (pieces.size > 260) pieces.clear();
+    const paint = (p: { piece: string; k: number; flip: boolean; dim: number }): HTMLCanvasElement => {
+      const w = Math.max(1, Math.round(PIECES[p.piece][2] * p.k));
+      const key = `${p.piece}:${w}:${p.flip}:${p.dim}`;
+      let art = pieces.get(key);
+      if (!art) {
+        const stone = p.piece.startsWith('rock') || p.piece === 'gravel';
+        const wispy = /^(tuft|moss|grass|gravel|clover|filter|floaters)/.test(p.piece);
+        art = toCanvas(
+          pieceAt(sheet, p.piece, w / PIECES[p.piece][2], { crisp: stone ? 0.6 : 0.8, line: !wispy, dim: p.dim }),
+          p.flip,
+        );
+        pieces.set(key, art);
+      }
+      return art;
+    };
+    const made: Record<Layer, Grown[]> = { far: [], rock: [], mid: [], front: [], top: [] };
+    let gravel: HTMLCanvasElement | null = null;
+    let water: HTMLCanvasElement | null = null;
+    let stones: HTMLCanvasElement | null = null;
+    next.pieces.forEach((p, i) => {
+      jobs.push(() => {
+        const image = paint(p);
+        const h = image.height;
+        const hangs = p.layer === 'top';
+        const reach = new Float32Array(h);
+        for (let r = 0; r < h; r++) reach[r] = Math.pow(hangs ? r / h : 1 - r / h, 1.5);
+        made[p.layer].push({
+          ...p,
+          image,
+          left: Math.round(p.x - image.width / 2),
+          top: hangs ? 1 : p.y - h + 1,
+          reach,
+          phase: i * 1.7,
+        });
+      });
+    });
+    jobs.push(() => {
+      gravel = paint({ piece: 'gravel', k: next.gravel, flip: false, dim: 0 });
+    });
+    jobs.push(() => {
+      water = paintWater(next);
+    });
+    jobs.push(() => {
+      const c = water?.getContext('2d', cpu);
+      if (!c || !gravel) return;
+      for (const p of made.far) if (p.piece === 'filter') c.drawImage(p.image, p.left, p.top);
+      made.far = made.far.filter((p) => p.piece !== 'filter');
+      layGravel(c, gravel, next);
+    });
+    jobs.push(() => {
+      stones = document.createElement('canvas');
+      stones.width = G;
+      stones.height = D;
+      const c = stones.getContext('2d', cpu);
+      if (c) for (const p of made.rock) c.drawImage(p.image, p.left, p.top);
+    });
+    jobs.push(() => {
+      plan = next;
+      back = water;
+      rocks = stones;
+      grown = made;
+      stockBubbles();
+      for (const f of fish) settle(f);
+      if (!running) render(performance.now());
+    });
+    if (!pumping) pump();
+  }
+
+  /** Dark water, lighter up under the lamp, in dithered bands. */
+  function paintWater(next: Scape): HTMLCanvasElement {
+    const art = document.createElement('canvas');
+    art.width = G;
+    art.height = D;
+    const c = art.getContext('2d', cpu);
+    if (!c) return art;
+    const image = c.createImageData(G, D);
+    const out = new Uint32Array(image.data.buffer);
+    const tones = WATER.map((t) => {
+      const n = parseInt(t.slice(1), 16);
+      return (255 << 24) | ((n & 255) << 16) | (n & 0xff00) | (n >> 16);
+    });
+    const lamp = G * 0.5;
+    const wide = G * 0.34;
+    for (let y = 0; y < D; y++) {
+      const down = (y / next.ground) * 5.6 + 0.6;
+      const near = 2.1 * Math.exp(-y / (D * 0.42));
+      for (let x = 0; x < G; x++) {
+        const off = (x - lamp) / wide;
+        const tone = down - near * Math.exp(-off * off) + DITHER[(y & 3) * 4 + (x & 3)] * 0.9;
+        out[y * G + x] = tones[Math.max(0, Math.min(tones.length - 1, Math.round(tone)))];
+      }
+    }
+    c.putImageData(image, 0, 0);
+    return art;
+  }
+
+  function layGravel(c: CanvasRenderingContext2D, tile: HTMLCanvasElement, next: Scape): void {
+    const top = Math.round(next.ground - 15 * next.gravel);
+    c.fillStyle = '#0b090a';
+    c.fillRect(0, top + tile.height - 2, G, D);
+    for (let x = 0; x < G; x += tile.width - 2) c.drawImage(tile, x - 1, top);
   }
 
   // ---------------------------------------------------------------- sizing
   function fit(): void {
-    const cssW = canvas!.clientWidth || (wrap as HTMLElement).clientWidth || 640;
-    const cssH = Math.max(220, Math.min(460, Math.round(cssW * 0.52)));
-    canvas!.style.height = `${cssH}px`;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas!.width = Math.round(cssW * dpr);
-    canvas!.height = Math.round(cssH * dpr);
-    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    W = tank.clientWidth || 640;
+    H = tank.clientHeight || Math.max(220, Math.min(460, Math.round(W * 0.52)));
+    // A block is a whole number of screen pixels: about 2 CSS px on a desktop
+    // and 1.3 on a phone, and more in a frame big enough to need it.
+    const dpr = window.devicePixelRatio || 1;
+    let block = Math.max(1, W < 600 ? Math.ceil(1.2 * dpr) : Math.floor(2 * dpr + 0.01));
+    while ((W * dpr) / block > 800 || (H * dpr) / block > 330) block++;
+    pix = block / dpr;
+    const wide = Math.ceil(W / pix);
+    const deep = Math.ceil(H / pix);
+    const was = { G, D };
+    G = wide;
+    D = deep;
+    canvas!.width = G;
+    canvas!.height = D;
+    canvas!.style.width = `${G * pix}px`;
+    canvas!.style.height = `${D * pix}px`;
     ctx!.imageSmoothingEnabled = false;
-    W = cssW;
-    H = cssH;
-    sprites.clear();
-    buildScene();
-    bake();
-  }
-
-  function zoneBand(zone: Zone): [number, number] {
-    const sub = substrateY();
-    if (zone === 'top') return [H * 0.08, H * 0.32];
-    if (zone === 'bottom') return [sub - 18, sub - 4];
-    return [H * 0.3, H * 0.74];
-  }
-
-  // Tank-size feel: a fish looks smaller in a bigger tank (apparent size ~
-  // 1/cbrt(volume)); planting gets denser. Both clamped so it stays readable.
-  const REF_GALLONS = 20;
-  function fishScale(): number {
-    return Math.max(0.72, Math.min(1.3, Math.cbrt(REF_GALLONS / gallons)));
-  }
-  function plantFactor(): number {
-    return Math.max(0.65, Math.min(1.7, Math.pow(gallons / REF_GALLONS, 0.45)));
-  }
-
-  function pxSize(s: Species): number {
-    const base = 14 + s.adultInches * 6;
-    return base * Math.max(0.75, Math.min(1.3, W / 720)) * fishScale();
-  }
-
-  // ------------------------------------------------------------- scene gen
-  function buildScene(): void {
-    const r = makeRng(Math.round(W) * 7 + 13);
-    const sub = substrateY();
-    frontPlants = [];
-    const palettes: Array<[string, string]> = [
-      ['#3f9d4a', '#2f7d32'],
-      ['#359a3f', '#246b2b'],
-      ['#2fa35a', '#1f7a44'],
-      ['#7fae3a', '#5c8423'],
-      ['#b5532f', '#7e3a20'],
-    ];
-    const kinds: Array<Plant['kind']> = ['vallis', 'stem'];
-    const clumps = Math.max(3, Math.round((W / 110) * plantFactor()));
-    for (let i = 0; i < clumps; i++) {
-      const kind = kinds[Math.floor(r() * kinds.length)];
-      const x = ((i + 0.5) / clumps) * W + (r() - 0.5) * 28;
-      const height = kind === 'vallis' ? H * (0.28 + 0.28 * r()) : H * (0.16 + 0.16 * r());
-      const g = palettes[kind === 'vallis' ? i % 4 : Math.floor(r() * palettes.length)];
-      const sway = kind === 'vallis' ? 10 : 5;
-      frontPlants.push({ x, height, sway, kind, c1: g[0], c2: g[1] });
-    }
-    bubbles = [];
-    const count = Math.max(10, Math.round(W / 60));
-    const src = W * 0.16;
-    for (let i = 0; i < count; i++) {
-      bubbles.push({
-        x: src + (r() - 0.5) * 24,
-        y: sub - r() * H,
-        size: r() < 0.5 ? PIX : PIX * 2,
-        speed: 18 + r() * 34,
-        phase: r() * 6,
-      });
-    }
-
-    floaters = [];
-    const floatCount = Math.max(1, Math.round((W / 220) * plantFactor()));
-    for (let i = 0; i < floatCount; i++) {
-      floaters.push({
-        x: ((i + 0.5) / floatCount) * W + (r() - 0.5) * 40,
-        cells: 4 + Math.floor(r() * 4),
-        phase: r() * 6,
-        rootLen: H * (0.06 + r() * 0.06),
-      });
-    }
-  }
-
-  // --------------------------------------------------------- bake static bg
-  function bake(): void {
-    const c = bgCtx!;
-    bgCanvas.width = canvas!.width;
-    bgCanvas.height = canvas!.height;
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.imageSmoothingEnabled = false;
-    const sub = substrateY();
-
-    const g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#10465f');
-    g.addColorStop(0.55, '#0b3346');
-    g.addColorStop(1, '#072531');
-    c.fillStyle = g;
-    c.fillRect(0, 0, W, H);
-    c.fillStyle = 'rgba(120,200,220,0.08)';
-    c.fillRect(0, 0, W, snap(H * 0.12));
-
-    // background silhouette plants for depth
-    const r = makeRng(Math.round(W) * 3 + 5);
-    const back = Math.max(4, Math.round((W / 90) * plantFactor()));
-    for (let i = 0; i < back; i++) {
-      const x = ((i + 0.3) / back) * W + (r() - 0.5) * 20;
-      bakeBlade(c, x, sub, H * (0.22 + 0.3 * r()), '#0c3a2a');
-    }
-
-    // hardscape
-    bakeRock(c, W * 0.16, sub, snap(W * 0.13), snap(H * 0.13));
-    bakeRock(c, W * 0.82, sub, snap(W * 0.17), snap(H * 0.17));
-    bakeRock(c, W * 0.66, sub, snap(W * 0.1), snap(H * 0.1));
-    bakeRock(c, W * 0.06, sub, snap(W * 0.08), snap(H * 0.08));
-    bakeDriftwood(c, W * 0.52, sub, 1);
-    bakeDriftwood(c, W * 0.3, sub, 0.7);
-
-    // substrate + gravel
-    c.fillStyle = '#241a12';
-    c.fillRect(0, snap(sub), W, H - snap(sub));
-    const grav = ['#2e2117', '#3a2c1d', '#1d140d', '#43331f'];
-    for (let gy = snap(sub); gy < H; gy += PIX) {
-      for (let gx = 0; gx < W; gx += PIX) {
-        const k = (gx * 13 + gy * 7) % 11;
-        if (k < 4) {
-          c.fillStyle = grav[k % grav.length];
-          c.fillRect(gx, gy, PIX, PIX);
-        }
+    ctx!.fillStyle = WATER[4];
+    ctx!.fillRect(0, 0, G, D);
+    if (was.G) {
+      for (const f of fish) {
+        f.x *= G / was.G;
+        f.toX *= G / was.G;
       }
     }
+    // The old scene doesn't fit this grid.
+    plan = back = rocks = null;
+    grown = { far: [], rock: [], mid: [], front: [], top: [] };
+    rescaleFish();
+    build();
+  }
 
-    // carpet plants along the front edge
-    for (let cx = 0; cx < W; cx += PIX * 2) {
-      const hh = PIX * (2 + ((cx * 7) % 3));
-      c.fillStyle = (cx / PIX) % 2 ? '#2f7d32' : '#37913f';
-      c.fillRect(snap(cx), snap(sub) - hh + PIX, PIX, hh);
+  const ground = (): number => plan?.ground ?? Math.round(D * 0.88);
+
+  /** Where a species swims, top and bottom, for its middle. */
+  function zoneBand(s: Species, long: number): [number, number] {
+    const tall = tallOf(s, long) / 2;
+    const floor = ground();
+    if (s.zone === 'bottom') return [floor - tall + D * 0.008, floor - tall + (D - floor) * 0.42];
+    const [lo, hi] = s.zone === 'top' ? [D * 0.1, D * 0.28] : [D * 0.24, D * 0.76];
+    const top = Math.max(lo, tall + D * 0.05);
+    return [top, Math.max(top + 1, Math.min(hi, floor - tall - 2))];
+  }
+
+  function tallOf(s: Species, long: number): number {
+    const box = FISH[s.id];
+    return box ? (long * box[3]) / box[2] : long * 0.4;
+  }
+
+  /**
+   * How long a fish is drawn. True to its size beside the others, though the
+   * smallest get a little help, and smaller in a bigger tank.
+   */
+  function longOf(s: Species): number {
+    const inch = 0.034 * G + 5.3;
+    return Math.max(9, Math.round((0.6 + 0.62 * s.adultInches) * inch * zoomFor(gallons) * 0.93));
+  }
+
+  function rescaleFish(): void {
+    for (const f of fish) {
+      f.long = longOf(f.species);
+      settle(f);
     }
+  }
+
+  /** Keep a fish where its kind lives, now the tank or the fish has changed. */
+  function settle(f: Fish): void {
+    const [lo, hi] = zoneBand(f.species, f.long);
+    const y = Math.max(lo, Math.min(hi, f.baseY));
+    if (!f.dive) f.y += y - f.baseY;
+    f.baseY = y;
+    f.toY = Math.max(lo, Math.min(hi, f.toY));
+    const edge = Math.min(G / 2, f.long * 0.5);
+    f.x = Math.max(edge, Math.min(G - edge, f.x));
+  }
+
+  function stockBubbles(): void {
+    if (!plan) return;
+    const count = 13;
+    bubbles = Array.from({ length: count }, (_, i) => ({
+      x: plan!.filter.x + ((i * 7) % 9) - 4,
+      y: plan!.filter.y * (1 - i / count),
+      size: i % 4 === 0 ? 3 : i % 2 ? 1 : 2,
+      speed: (20 + ((i * 11) % 26)) / pix,
+      phase: i * 1.3,
+    }));
   }
 
   // ----------------------------------------------------------- stock model
   function addFish(species: Species, atX?: number, atY?: number, entry?: Entry): void {
     if (fish.length >= MAX_FISH) return;
-    const [yLo, yHi] = zoneBand(species.zone);
-    const size = pxSize(species);
-    const swim = species.shape !== 'shrimp' && species.shape !== 'snail';
+    const long = longOf(species);
+    const [yLo, yHi] = zoneBand(species, long);
     const baseY = atY != null ? Math.max(yLo, Math.min(yHi, atY)) : yLo + Math.random() * (yHi - yLo);
+    const edge = Math.min(G / 2, long * 0.6);
+    const slow = species.shape === 'snail' ? 1.2 : species.shape === 'shrimp' ? 7 : 12 + Math.random() * 7;
     const f: Fish = {
       species,
-      x: atX != null ? Math.max(size, Math.min(W - size, atX)) : Math.random() * W,
+      x: atX != null ? Math.max(edge, Math.min(G - edge, atX)) : edge + Math.random() * (G - 2 * edge),
       y: baseY,
       baseY,
       dir: Math.random() < 0.5 ? -1 : 1,
-      speed:
-        (species.shape === 'snail' ? 4 : species.shape === 'shrimp' ? 14 : 22 + Math.random() * 16) *
-        (reduceMotion ? 0.18 : 1),
-      size,
+      lane: 2,
+      long,
+      speed: 0,
+      cruise: slow * (0.45 + G / 1000) * (reduceMotion ? 0.18 : 1),
+      toX: 0,
+      toY: baseY,
+      think: 0,
+      turn: null,
       phase: Math.random() * Math.PI * 2,
-      wobble: swim ? 4 + Math.random() * 4 : 1.5,
+      beat: Math.random() * 4,
     };
+    f.toX = f.x + f.dir * long;
     if (entry) {
       // In through the surface: it sinks to its depth, as fast as it hit the
       // water at first and slowing, nose levelling out as it goes.
       f.dir = entry.dir;
       f.y = 0;
+      f.speed = f.cruise;
+      f.toX = f.x + f.dir * long * 2;
+      f.think = 1.6 + Math.random() * 2;
       f.dive = {
         t: 0,
-        dur: Math.max(0.35, Math.min(1.2, (3 * baseY) / Math.max(60, entry.speed))),
+        dur: Math.max(0.35, Math.min(1.2, (3 * baseY * pix) / Math.max(60, entry.speed))),
         tilt: entry.angle,
       };
       ripples.push({ x: f.x, t: 0 });
+    } else {
+      f.lane = species.zone === 'bottom' ? (Math.random() < 0.5 ? 1 : 2) : ((Math.floor(Math.random() * 2) + 1) as Lane);
     }
     fish.push(f);
     lastSpecies = species;
@@ -751,7 +595,7 @@ export function initAquarium(root: HTMLElement): void {
         const [caught] = fish.splice(i, 1);
         // The net comes for the one it took off the list.
         if (!reduceMotion && running) {
-          nets.push({ fish: caught, t: 0, x: caught.x, y: caught.y, side: caught.x < W / 2 ? 1 : -1 });
+          nets.push({ fish: caught, t: 0, x: caught.x * pix, y: caught.y * pix, side: caught.x < G / 2 ? 1 : -1 });
         }
         break;
       }
@@ -765,14 +609,14 @@ export function initAquarium(root: HTMLElement): void {
     if (!reduceMotion && running && fish.length) {
       // Tip the tank out: everything in it pours over the low side.
       const side: 1 | -1 = Math.random() < 0.5 ? -1 : 1;
-      const box = canvas!.getBoundingClientRect();
+      const box = tank.getBoundingClientRect();
       const at = pin.getBoundingClientRect();
       tip = { start: performance.now(), side, dx: box.left - at.left, dy: box.top - at.top };
       for (const f of fish) {
         spilled.push({
           fish: f,
-          x: f.x,
-          y: f.y,
+          x: f.x * pix,
+          y: f.y * pix,
           vx: side * (40 + Math.random() * 80),
           vy: -20 - Math.random() * 40,
           spin: (Math.random() - 0.5) * 6,
@@ -852,150 +696,250 @@ export function initAquarium(root: HTMLElement): void {
     }
   }
 
-  // -------------------------------------------------------------- drawing
-  function drawCaustics(now: number): void {
-    if (reduceMotion) return;
-    ctx!.save();
-    ctx!.fillStyle = 'rgba(150,210,230,0.05)';
-    ctx!.transform(1, 0, -0.4, 1, 0, 0);
-    const bands = 4;
-    for (let i = 0; i < bands; i++) {
-      const x = ((now / 30 + (i * W) / bands) % (W + 160)) - 80;
-      ctx!.fillRect(snap(x), 0, PIX * 3, H * 0.7);
+  // --------------------------------------------------------------- the fish
+  /** What a fish would be drawn over: its middle layers can only change where nothing hides it. */
+  function clear(f: Fish): boolean {
+    const w = f.long * 0.6;
+    const h = tallOf(f.species, f.long) * 0.6;
+    for (const layer of ['rock', 'mid', 'front'] as const) {
+      for (const p of grown[layer]) {
+        if (
+          f.x + w > p.left && f.x - w < p.left + p.image.width &&
+          f.y + h > p.top && f.y - h < p.top + p.image.height
+        )
+          return false;
+      }
     }
-    ctx!.restore();
+    return true;
   }
 
-  function drawPlant(p: Plant, now: number): void {
-    const sub = substrateY();
-    const sway = reduceMotion ? 0 : p.sway;
-    if (p.kind === 'vallis') {
-      const blades = 5;
-      for (let b = 0; b < blades; b++) {
-        const bx = p.x + (b - blades / 2) * PIX * 1.6;
-        const segs = Math.floor(p.height / PIX);
-        for (let i = 0; i < segs; i++) {
-          const f = i / segs;
-          const y = sub - i * PIX;
-          const x = bx + Math.sin(now / 700 + p.x * 0.03 + b + f * 2) * sway * f;
-          ctx!.fillStyle = (i + b) % 2 ? p.c1 : p.c2;
-          ctx!.fillRect(snap(x), snap(y), PIX, PIX);
-          ctx!.fillRect(snap(x) + PIX, snap(y), PIX, PIX);
-        }
-      }
+  function shoalOf(f: Fish, now: number): Shoal {
+    let s = shoals.get(f.species.id);
+    if (!s || s.until < now) {
+      const [lo, hi] = zoneBand(f.species, f.long);
+      s = { x: G * (0.08 + Math.random() * 0.84), y: lo + Math.random() * (hi - lo), until: now + 5000 + Math.random() * 5000 };
+      shoals.set(f.species.id, s);
+    }
+    return s;
+  }
+
+  /** Pick somewhere to go. */
+  function ponder(f: Fish, now: number): void {
+    const s = f.species;
+    const [lo, hi] = zoneBand(s, f.long);
+    const edge = f.long * 0.55;
+    const within = (x: number) => Math.max(edge, Math.min(G - edge, x));
+    if (s.shape === 'snail') {
+      f.toX = within(f.x + (Math.random() - 0.5) * G * 0.5);
+      f.think = 12 + Math.random() * 14;
+      return;
+    }
+    const loose = SHOALS.has(s.id) ? 0.17 : 0;
+    const shoal = loose ? shoalOf(f, now) : null;
+    if (shoal) {
+      f.toX = within(shoal.x + (Math.random() - 0.5) * 2 * loose * G);
+      f.toY = Math.max(lo, Math.min(hi, shoal.y + (Math.random() - 0.5) * D * 0.26));
     } else {
-      const segs = Math.floor(p.height / PIX);
-      for (let i = 0; i < segs; i++) {
-        const f = i / segs;
-        const y = sub - i * PIX;
-        const x = p.x + Math.sin(now / 800 + p.x * 0.02 + f * 2) * sway * f;
-        ctx!.fillStyle = p.c2;
-        ctx!.fillRect(snap(x), snap(y), PIX, PIX);
-        if (i % 3 === 0) {
-          ctx!.fillStyle = p.c1;
-          ctx!.fillRect(snap(x) - PIX * 2, snap(y), PIX * 2, PIX);
-          ctx!.fillRect(snap(x) + PIX, snap(y), PIX * 2, PIX);
-        }
-      }
+      f.toX = within(edge + Math.random() * (G - 2 * edge));
+      f.toY = lo + Math.random() * (hi - lo);
+    }
+    f.think = 2.4 + Math.random() * 4;
+    if (s.zone === 'bottom') {
+      // They stop to graze, then move on a little way.
+      const rest = Math.random() < 0.55;
+      if (rest) f.toX = f.x;
+      else f.toX = within(f.x + Math.max(-G * 0.3, Math.min(G * 0.3, f.toX - f.x)));
+      f.think = rest ? 1.6 + Math.random() * 4.5 : 1.4 + Math.random() * 2.6;
+    }
+    if (clear(f)) {
+      const n = Math.random();
+      f.lane = s.zone === 'bottom' ? (n < 0.4 ? 1 : 2) : n < 0.34 ? 0 : n < 0.72 ? 1 : 2;
     }
   }
 
-  function drawBubbles(): void {
-    ctx!.fillStyle = 'rgba(220,240,255,0.6)';
-    for (const b of bubbles) {
-      const x = b.x + Math.sin(b.y * 0.05 + b.phase) * PIX;
-      ctx!.fillRect(snap(x), snap(b.y), b.size, b.size);
+  function swim(f: Fish, dt: number, now: number): void {
+    f.think -= dt;
+    if (f.think <= 0) ponder(f, now);
+    const away = f.toX - f.x;
+    const crawls = f.species.shape === 'snail';
+    const near = f.long * (f.species.zone === 'bottom' ? 0.12 : 0.5);
+    if (f.turn === null && away * f.dir < -near) f.turn = 0;
+    if (f.turn !== null) {
+      const before = f.turn;
+      f.turn += dt / (crawls ? 1.2 : TURN);
+      if (before < 0.5 && f.turn >= 0.5) f.dir = f.dir === 1 ? -1 : 1;
+      if (f.turn >= 1) f.turn = null;
     }
-  }
-
-  function drawFloater(f: Floater, now: number): void {
-    const drift = reduceMotion ? 0 : Math.sin(now / 1600 + f.phase) * 8;
-    const cx = f.x + drift;
-    const topY = PIX;
-    const w = f.cells;
-    // canopy: a rounded leaf clump, taller in the middle
-    for (let gx = -w; gx <= w; gx++) {
-      const colH = Math.max(1, Math.round((1 - Math.abs(gx) / (w + 1)) * 3));
-      for (let gy = 0; gy < colH; gy++) {
-        ctx!.fillStyle = (gx + gy) % 2 ? '#3f9d4a' : '#2f7d32';
-        ctx!.fillRect(snap(cx + gx * PIX), snap(topY + gy * PIX), PIX, PIX);
+    const idle = f.species.zone === 'bottom' || crawls ? 0 : 0.28;
+    const push = Math.abs(away) < near ? idle : Math.min(1.35, 0.5 + Math.abs(away) / (G * 0.35));
+    const want = f.cruise * push * (f.turn === null ? 1 : 0.35);
+    f.speed += (want - f.speed) * Math.min(1, dt * (f.species.zone === 'bottom' ? 6 : 2.4));
+    f.x += f.dir * f.speed * dt;
+    const edge = Math.min(G / 2, f.long * 0.5);
+    if (f.x < edge || f.x > G - edge) {
+      f.x = Math.max(edge, Math.min(G - edge, f.x));
+      f.think = Math.min(f.think, 0.2);
+      if (f.turn === null && (f.x <= edge ? f.dir < 0 : f.dir > 0)) {
+        f.toX = G / 2;
+        f.turn = 0;
       }
     }
-    // top highlight
-    ctx!.fillStyle = '#57b85e';
-    for (let gx = -w; gx <= w; gx += 2) ctx!.fillRect(snap(cx + gx * PIX), snap(topY), PIX, PIX);
-    // dangling roots
-    ctx!.fillStyle = 'rgba(186,204,176,0.5)';
-    const segs = Math.floor(f.rootLen / PIX);
-    for (let rt = -1; rt <= 1; rt++) {
-      const rx0 = cx + rt * PIX * 2;
-      for (let i = 0; i < segs; i++) {
-        const sway = reduceMotion ? 0 : Math.sin(now / 600 + rt + i * 0.4) * (i / segs) * 4;
-        ctx!.fillRect(snap(rx0 + sway), snap(topY + 3 * PIX + i * PIX), PIX, PIX);
-      }
-    }
+    if (!reduceMotion) f.beat += dt * (f.species.zone === 'bottom' ? f.speed * 0.6 : 3.4 + f.speed * 0.26);
+    const rise = f.toY - f.baseY;
+    f.baseY += Math.sign(rise) * Math.min(Math.abs(rise), (f.species.zone === 'bottom' ? 3 : 7) * dt * (reduceMotion ? 0.3 : 1));
+    if (f.species.zone === 'bottom') f.y = f.baseY + (f.species.shape === 'shrimp' && f.speed > 1 ? Math.sin(now / 130 + f.phase) * 0.6 : 0);
+    else f.y = f.baseY + Math.sin(now / 760 + f.phase) * (reduceMotion ? 0.4 : 1.7);
   }
 
-  function drawFish(f: Fish): void {
+  function drawFish(c: CanvasRenderingContext2D, f: Fish): void {
+    const beat = f.species.zone === 'bottom' && f.speed < 1.5 ? 0 : Math.floor(f.beat) & 3;
     // Still coming in nose-first: the same pixels, turned.
     if (f.dive) {
       const k = Math.min(1, f.dive.t / f.dive.dur);
       const turn = f.dive.tilt * Math.pow(1 - k, 2);
-      if (Math.abs(turn) > 0.02) {
-        const art = spriteFor(f.species, f.size);
-        ctx!.save();
-        ctx!.translate(snap(f.x), snap(f.y));
-        ctx!.rotate(turn);
-        ctx!.scale(f.dir, 1);
-        ctx!.drawImage(art.image, -art.width / 2, -art.height / 2, art.width, art.height);
-        ctx!.restore();
+      if (Math.abs(turn) > 0.03) {
+        drawTurned(c, fishArt(f.species, f.long, beat, f.dir), f.x, f.y, turn);
         return;
       }
     }
-    ctx!.save();
-    ctx!.translate(snap(f.x), snap(f.y));
-    ctx!.scale(f.dir, 1);
-    drawSpecies(ctx!, f.species, f.size);
-    ctx!.restore();
+    const art = fishArt(f.species, f.long, beat, f.dir);
+    const y = Math.round(f.y - art.height / 2);
+    if (f.turn === null) {
+      c.drawImage(art, Math.round(f.x - art.width / 2), y);
+      return;
+    }
+    // Coming about: it narrows until it's nose on, then opens the other way.
+    const w = Math.max(3, Math.round(art.width * Math.max(0.2, Math.abs(Math.cos(Math.PI * f.turn)))));
+    c.drawImage(art, Math.round(f.x - w / 2), y, w, art.height);
+  }
+
+  function drawTurned(c: CanvasRenderingContext2D, art: HTMLCanvasElement, x: number, y: number, turn: number): void {
+    c.save();
+    c.translate(Math.round(x), Math.round(y));
+    c.rotate(turn);
+    c.drawImage(art, -Math.round(art.width / 2), -Math.round(art.height / 2));
+    c.restore();
+  }
+
+  // -------------------------------------------------------------- drawing
+  /** A plant in the current: rows that move alike are drawn together. */
+  function drawPlant(c: CanvasRenderingContext2D, p: Grown, t: number): void {
+    const w = p.image.width;
+    const h = p.image.height;
+    if (reduceMotion || p.sway < 0.4) {
+      c.drawImage(p.image, p.left, p.top);
+      return;
+    }
+    const lean = 0.62 * Math.sin(t * 0.85 + p.phase) + 0.38 * Math.sin(t * 0.37 + p.phase * 2.3);
+    let from = 0;
+    let was = NaN;
+    for (let r = 0; r <= h; r++) {
+      const f = r < h ? p.reach[r] : 0;
+      const off = r < h ? Math.round(p.sway * f * (lean + 0.45 * Math.sin(t * 1.5 + p.phase - f * 2.6))) : NaN;
+      if (off === was) continue;
+      if (r > from) c.drawImage(p.image, 0, from, w, r - from, p.left + was, p.top + from, w, r - from);
+      from = r;
+      was = off;
+    }
+  }
+
+  /** Light through the surface, moving over the gravel. */
+  const net = document.createElement('canvas');
+  const netCtx = net.getContext('2d', cpu);
+  let netAt = -1;
+  function drawLight(c: CanvasRenderingContext2D, now: number): void {
+    if (!plan || !netCtx) return;
+    const top = Math.round(plan.ground - 14 * plan.gravel);
+    const deep = Math.round(33 * plan.gravel);
+    const beat = reduceMotion ? 0 : Math.floor(now / 70);
+    if (beat !== netAt || net.width !== G || net.height !== deep) {
+      netAt = beat;
+      if (net.width !== G || net.height !== deep) {
+        net.width = G;
+        net.height = deep;
+      }
+      const image = netCtx.createImageData(G, deep);
+      const out = new Uint32Array(image.data.buffer);
+      const t = beat * 0.07;
+      for (let y = 0; y < deep; y++) {
+        const v = y * 0.27 + 40 / (y + 14);
+        const sway = 1.25 * Math.sin(v * 0.9 + t * 0.8);
+        const fade = Math.min(1, (y + 3) / 9);
+        for (let x = 0; x < G; x++) {
+          const u = x * 0.085;
+          const n = Math.sin(u + sway + t * 0.45) + Math.sin(u * 0.62 - v * 1.15 + 1.2 * Math.sin(u * 0.33 - t * 0.6));
+          const d = Math.abs(n);
+          if (d > 0.42) continue;
+          const lit = (d < 0.2 ? 34 : 14) * fade;
+          out[y * G + x] = (Math.round(lit) << 24) | 0xc4f2e6;
+        }
+      }
+      netCtx.putImageData(image, 0, 0);
+    }
+    c.globalCompositeOperation = 'lighter';
+    c.drawImage(net, 0, top);
+    c.globalCompositeOperation = 'source-over';
+  }
+
+  /** The surface from below: a bright line with glints running along it. */
+  function drawSurface(c: CanvasRenderingContext2D, now: number): void {
+    c.fillStyle = '#6fa9b4';
+    c.fillRect(0, 0, G, 1);
+    const t = reduceMotion ? 0 : now / 900;
+    c.fillStyle = '#d3eeee';
+    for (let x = 0; x < G; x += 3) {
+      const n = Math.sin(x * 0.11 + t) + Math.sin(x * 0.047 - t * 1.6);
+      if (n > 0.95) c.fillRect(x, 0, 3, 1);
+      else if (n < -1.25) c.fillRect(x, 1, 3, 1);
+    }
+  }
+
+  function drawBubbles(c: CanvasRenderingContext2D): void {
+    for (const b of bubbles) {
+      const x = Math.round(b.x + Math.sin(b.y * 0.09 + b.phase) * 2);
+      const y = Math.round(b.y);
+      c.fillStyle = b.size === 3 ? 'rgba(150,200,210,0.55)' : 'rgba(190,224,230,0.75)';
+      c.fillRect(x, y, b.size, b.size);
+      if (b.size > 1) {
+        c.fillStyle = '#eefafa';
+        c.fillRect(x, y, 1, 1);
+      }
+    }
+    c.fillStyle = 'rgba(214,238,242,0.75)';
+    const s = Math.max(1, Math.round(3 / pix));
+    for (const b of fizz) c.fillRect(Math.round(b.x), Math.round(b.y), s, s);
   }
 
   // ---------------------------------------------------------------- loop
   function update(dt: number, now: number): void {
     for (const f of fish) {
-      f.x += f.dir * f.speed * dt;
-      const margin = f.size * 0.6;
-      if (f.x < margin) {
-        f.x = margin;
-        f.dir = 1;
-      } else if (f.x > W - margin) {
-        f.x = W - margin;
-        f.dir = -1;
-      }
       if (f.dive) {
         const d = f.dive;
         d.t += dt;
         const k = Math.min(1, d.t / d.dur);
+        f.x += f.dir * f.speed * dt;
         f.y = f.baseY * (1 - Math.pow(1 - k, 3));
+        f.beat += dt * 14;
         // Bubbles knocked off it on the way down.
         if (Math.random() < dt * 16) {
-          fizz.push({ x: f.x - f.dir * f.size * 0.3, y: f.y, vy: -(40 + Math.random() * 40), life: 1.2 });
+          fizz.push({ x: f.x - f.dir * f.long * 0.3, y: f.y, vy: -(40 + Math.random() * 40) / pix, life: 1.2 });
         }
         if (k >= 1) {
           f.dive = undefined;
           // Start the bob from the middle of its swing, so it doesn't jump.
-          f.phase = -now / (f.species.shape === 'shrimp' ? 300 : 700);
+          f.phase = -now / 760;
         }
+        const edge = f.long * 0.5;
+        f.x = Math.max(edge, Math.min(G - edge, f.x));
         continue;
       }
-      const swim = f.species.shape !== 'shrimp' && f.species.shape !== 'snail';
-      if (swim) f.y = f.baseY + Math.sin(now / 700 + f.phase) * f.wobble;
-      else if (f.species.shape === 'shrimp') f.y = f.baseY + Math.sin(now / 300 + f.phase) * 1.5;
+      swim(f, dt, now);
     }
     for (let i = fizz.length - 1; i >= 0; i--) {
       const b = fizz[i];
       b.y += b.vy * dt;
       b.life -= dt;
-      if (b.life <= 0 || b.y < PIX) fizz.splice(i, 1);
+      if (b.life <= 0 || b.y < 2) fizz.splice(i, 1);
     }
     for (let i = ripples.length - 1; i >= 0; i--) {
       ripples[i].t += dt;
@@ -1021,9 +965,10 @@ export function initAquarium(root: HTMLElement): void {
       });
       // Everything rushes for the low corner of the rim and pours out.
       const rimX = tip.side < 0 ? 0 : W;
-      const rimY = PIX * 2;
+      const rimY = 8;
       for (let i = spilled.length - 1; i >= 0; i--) {
         const s = spilled[i];
+        const size = s.fish.long * pix;
         const dx = rimX - s.x;
         const dy = rimY - s.y;
         const d = Math.hypot(dx, dy) || 1;
@@ -1035,10 +980,10 @@ export function initAquarium(root: HTMLElement): void {
         s.x += s.vx * dt;
         s.y += s.vy * dt;
         s.turn += s.spin * dt;
-        const over = tip.side < 0 ? s.x <= s.fish.size * 0.2 : s.x >= W - s.fish.size * 0.2;
-        if (d < s.fish.size * 0.6 || (over && s.y < H * 0.3)) {
+        const over = tip.side < 0 ? s.x <= size * 0.2 : s.x >= W - size * 0.2;
+        if (d < Math.min(48, size * 0.6) || (over && s.y < H * 0.3)) {
           jumps.fall(
-            { species: s.fish.species, size: s.fish.size, dir: s.fish.dir },
+            { species: s.fish.species, size, dir: s.fish.dir },
             toPage(s.x, s.y),
             { x: s.vx * cos - s.vy * sin, y: s.vx * sin + s.vy * cos },
             s.turn + lean,
@@ -1054,82 +999,90 @@ export function initAquarium(root: HTMLElement): void {
         tank.classList.remove('is-tipping');
       }
     }
-    if (!reduceMotion) {
-      const sub = substrateY();
+    if (!reduceMotion && plan) {
       for (const b of bubbles) {
         b.y -= b.speed * dt;
-        if (b.y < -8) b.y = sub - 4;
+        if (b.y < 1) b.y = plan.filter.y;
       }
     }
   }
 
   /** Two dashes running out along the surface from where a fish went in. */
-  function drawRipples(): void {
+  function drawRipples(c: CanvasRenderingContext2D): void {
+    const tall = Math.max(1, Math.round(3 / pix));
+    const long = Math.round(9 / pix);
     for (const r of ripples) {
       const k = r.t / 0.6;
-      const spread = 6 + 70 * (1 - Math.pow(1 - k, 3));
-      ctx!.fillStyle = `rgba(210,240,250,${0.6 * (1 - k)})`;
-      ctx!.fillRect(snap(r.x - spread) - PIX * 2, 0, PIX * 2, PIX);
-      ctx!.fillRect(snap(r.x + spread), 0, PIX * 2, PIX);
+      const spread = (6 + 70 * (1 - Math.pow(1 - k, 3))) / pix;
+      c.fillStyle = `rgba(222,246,250,${0.8 * (1 - k)})`;
+      c.fillRect(Math.round(r.x - spread) - long, 0, long, tall);
+      c.fillRect(Math.round(r.x + spread), 0, long, tall);
     }
   }
 
   /** A pixel net: a hoop of mesh on a handle, carrying its fish once caught. */
-  function drawNet(n: Net): void {
-    const top = -PIX * 6;
-    const at = netPath(n.t, n.x, n.y, top, n.side);
-    const reach = Math.max(PIX * 5, n.fish.size * 0.75);
-    const rimY = snap(at.y - reach * 0.55);
-    if (at.holding) {
-      const art = spriteFor(n.fish.species, n.fish.size);
-      ctx!.save();
-      ctx!.translate(snap(at.x), snap(at.y));
-      ctx!.rotate(0.35 * n.side);
-      ctx!.scale(n.fish.dir, 1);
-      ctx!.drawImage(art.image, -art.width / 2, -art.height / 2, art.width, art.height);
-      ctx!.restore();
+  function drawNet(c: CanvasRenderingContext2D, n: Net): void {
+    const at = netPath(n.t, n.x, n.y, -24 - n.fish.long * pix * 0.5, n.side);
+    const x0 = at.x / pix;
+    const y0 = at.y / pix;
+    const reach = Math.max(Math.round(20 / pix), Math.round(n.fish.long * 0.62));
+    const rimY = Math.round(y0 - Math.max(reach * 0.5, tallOf(n.fish.species, n.fish.long) * 0.55));
+    if (at.holding || n.t < NET_IN + NET_SCOOP) {
+      const art = fishArt(n.fish.species, n.fish.long, Math.floor(n.t * 18) & 3, n.fish.dir);
+      if (at.holding) drawTurned(c, art, x0, y0, 0.35 * n.side);
+      else c.drawImage(art, Math.round(n.x / pix - art.width / 2), Math.round(n.y / pix - art.height / 2));
     }
     // Handle, from the rim's far edge up out of the tank, leaning away.
-    ctx!.fillStyle = '#8a6a43';
-    for (let y = rimY; y > -PIX; y -= PIX) {
-      const x = at.x + n.side * reach + n.side * (rimY - y) * 0.45;
-      ctx!.fillRect(snap(x), snap(y), PIX, PIX);
+    for (let y = rimY; y > -2; y--) {
+      const x = Math.round(x0 + n.side * reach + n.side * (rimY - y) * 0.45);
+      c.fillStyle = '#5f4526';
+      c.fillRect(x, y, 3, 1);
+      c.fillStyle = '#a5814f';
+      c.fillRect(x, y, 1, 1);
     }
     // Rim and mesh bag.
-    ctx!.fillStyle = 'rgba(232,238,232,0.9)';
-    for (let x = -reach; x <= reach; x += PIX) ctx!.fillRect(snap(at.x + x), rimY, PIX, PIX);
-    ctx!.fillStyle = 'rgba(232,238,232,0.42)';
+    c.fillStyle = 'rgba(236,243,238,0.95)';
+    c.fillRect(Math.round(x0 - reach), rimY, reach * 2, 2);
+    c.fillStyle = 'rgba(226,238,232,0.5)';
     const depth = reach * 1.15;
-    for (let y = PIX; y <= depth; y += PIX) {
+    for (let y = 2; y <= depth; y++) {
       const half = reach * Math.sqrt(Math.max(0, 1 - (y / depth) * (y / depth)));
-      for (let x = -half; x <= half; x += PIX * 2) {
-        ctx!.fillRect(snap(at.x + x + ((y / PIX) % 2) * PIX), rimY + snap(y), PIX, PIX);
-      }
+      const row = rimY + y;
+      if (y % 4 === 0) c.fillRect(Math.round(x0 - half), row, Math.round(half * 2), 1);
+      else for (let x = Math.ceil(-half / 4) * 4; x <= half; x += 4) c.fillRect(Math.round(x0 + x), row, 1, 1);
+      c.fillRect(Math.round(x0 - half), row, 1, 1);
+      c.fillRect(Math.round(x0 + half), row, 1, 1);
     }
   }
 
   function render(now: number): void {
-    ctx!.drawImage(bgCanvas, 0, 0, W, H);
-    drawCaustics(now);
-    for (const p of frontPlants) drawPlant(p, now);
-    for (const z of ['bottom', 'mid', 'top'] as Zone[]) {
-      for (const f of fish) if (f.species.zone === z) drawFish(f);
+    const c = ctx!;
+    const t = now / 1000;
+    const lane = (n: Lane) => {
+      for (const f of fish) if (f.lane === n) drawFish(c, f);
+    };
+    if (!back || !rocks) {
+      c.fillStyle = WATER[4];
+      c.fillRect(0, 0, G, D);
+    } else {
+      c.drawImage(back, 0, 0);
+      drawLight(c, now);
+      for (const p of grown.far) drawPlant(c, p, t);
+      lane(0);
+      c.drawImage(rocks, 0, 0);
+      for (const p of grown.mid) drawPlant(c, p, t);
+      lane(1);
+      for (const p of grown.front) drawPlant(c, p, t);
     }
-    for (const s of spilled) {
-      const art = spriteFor(s.fish.species, s.fish.size);
-      ctx!.save();
-      ctx!.translate(snap(s.x), snap(s.y));
-      ctx!.rotate(s.turn);
-      ctx!.scale(s.fish.dir, 1);
-      ctx!.drawImage(art.image, -art.width / 2, -art.height / 2, art.width, art.height);
-      ctx!.restore();
-    }
-    for (const n of nets) drawNet(n);
-    for (const f of floaters) drawFloater(f, now);
-    drawBubbles();
-    ctx!.fillStyle = 'rgba(220,240,255,0.6)';
-    for (const b of fizz) ctx!.fillRect(snap(b.x), snap(b.y), PIX, PIX);
-    drawRipples();
+    lane(2);
+    if (!back) lane(1);
+    for (const s of spilled)
+      drawTurned(c, fishArt(s.fish.species, s.fish.long, 0, s.fish.dir), s.x / pix, s.y / pix, s.turn);
+    for (const n of nets) drawNet(c, n);
+    drawBubbles(c);
+    for (const p of grown.top) drawPlant(c, p, t);
+    drawSurface(c, now);
+    drawRipples(c);
   }
 
   function step(now: number): void {
@@ -1157,10 +1110,10 @@ export function initAquarium(root: HTMLElement): void {
   const jumps = createJumps({
     tank: canvas,
     pin,
-    pix: PIX,
+    pix: () => pix,
     sprite: spriteFor,
     onSplash(splash) {
-      addFish(splash.species, splash.x, splash.y, splash);
+      addFish(splash.species, splash.x / pix, splash.y / pix, splash);
     },
   });
 
@@ -1172,17 +1125,29 @@ export function initAquarium(root: HTMLElement): void {
   function sendIn(species: Species, swatch?: Element | null, atX?: number, atY?: number): void {
     if (fish.length + jumps.pending >= MAX_FISH) return;
     lastSpecies = species;
+    const long = longOf(species);
+    const x = atX != null ? atX / pix : undefined;
+    const y = atY != null ? atY / pix : undefined;
     if (reduceMotion) {
-      addFish(species, atX, atY);
+      addFish(species, x, y);
       return;
     }
-    const size = pxSize(species);
-    const [yLo, yHi] = zoneBand(species.zone);
-    const x = atX != null ? Math.max(size, Math.min(W - size, atX)) : size + Math.random() * Math.max(0, W - 2 * size);
-    const depth = atY != null ? Math.max(yLo, Math.min(yHi, atY)) : yLo + Math.random() * (yHi - yLo);
+    const [yLo, yHi] = zoneBand(species, long);
+    const edge = Math.min(G / 2, long * 0.6);
+    const into = x != null ? Math.max(edge, Math.min(G - edge, x)) : edge + Math.random() * Math.max(0, G - 2 * edge);
+    const depth = y != null ? Math.max(yLo, Math.min(yHi, y)) : yLo + Math.random() * (yHi - yLo);
     const from = swatch?.getBoundingClientRect();
-    const across = from ? canvas!.getBoundingClientRect().left + x - (from.left + from.width / 2) : Math.random() - 0.5;
-    jumps.launch({ species, size, dir: across < 0 ? -1 : 1, swatch: from, entryX: x, depth });
+    const across = from
+      ? canvas!.getBoundingClientRect().left + into * pix - (from.left + from.width / 2)
+      : Math.random() - 0.5;
+    jumps.launch({
+      species,
+      size: long * pix,
+      dir: across < 0 ? -1 : 1,
+      swatch: from,
+      entryX: into * pix,
+      depth: depth * pix,
+    });
   }
 
   for (const btn of addButtons) {
@@ -1190,23 +1155,11 @@ export function initAquarium(root: HTMLElement): void {
     if (s) btn.addEventListener('click', () => sendIn(s, btn.querySelector('.aq-sw')));
   }
 
-  let rebuildT = 0;
-  function rescaleFish(): void {
-    for (const f of fish) f.size = pxSize(f.species);
-  }
-  function scheduleRebuild(): void {
-    clearTimeout(rebuildT);
-    rebuildT = window.setTimeout(() => {
-      buildScene();
-      bake();
-      if (!running && onscreen && !document.hidden) render(performance.now());
-    }, 70);
-  }
   gallonsInput.addEventListener('input', () => {
-    gallons = Number(gallonsInput.value) || 20;
+    gallons = Number(gallonsInput.value) || 10;
     gallonsLabel.textContent = `${gallons} gal`;
     rescaleFish();
-    scheduleRebuild();
+    build();
     syncUI();
   });
   resetBtn.addEventListener('click', reset);
@@ -1217,15 +1170,11 @@ export function initAquarium(root: HTMLElement): void {
   });
 
   const ro = new ResizeObserver(() => {
+    if (tank.clientWidth === W && tank.clientHeight === H) return;
     fit();
-    for (const f of fish) {
-      const [lo, hi] = zoneBand(f.species.zone);
-      f.baseY = Math.max(lo, Math.min(hi, f.baseY));
-      f.x = Math.min(f.x, W);
-    }
     if (!running && onscreen && !document.hidden) render(performance.now());
   });
-  ro.observe(wrap);
+  ro.observe(tank);
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -1250,6 +1199,14 @@ export function initAquarium(root: HTMLElement): void {
   gallonsLabel.textContent = `${gallons} gal`;
   for (const [id, n] of STARTER) for (let i = 0; i < n; i++) addFish(byId(id));
   syncUI();
-  render(performance.now());
+  void loadTank().then((sheet) => {
+    tankSheet = sheet;
+    build();
+  });
+  void loadFish().then((sheet) => {
+    fishSheet = sheet;
+    swimmers.clear();
+    if (!running) render(performance.now());
+  });
   start();
 }
