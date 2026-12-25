@@ -568,6 +568,7 @@ export function initHowHigh(root: HTMLElement): void {
     placeTicks();
     syncTag();
     if (ans?.labels) placeAnswerLabels();
+    root.classList.add("is-set");
     kick();
   }
 

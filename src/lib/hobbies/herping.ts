@@ -23,6 +23,7 @@
  * Mounted by src/components/hobbies/HerpingNight.astro via [data-hp-*] hooks.
  */
 import { covered, whenUncovered } from "../covered";
+import { afterToy, toyIsIn } from "./after-toy";
 import { makeRenderer } from "../scenes/gl";
 import type { Sink } from "../scenes/pen";
 import driveUrl from "@/assets/hobbies/herping/herping-drive-dark.bin?url";
@@ -450,6 +451,7 @@ export function initHerping(root: HTMLElement): void {
 
   function loadRoadside(): void {
     void loadProps(driveUrl).then((p) => {
+      toyIsIn();
       if (!p) return;
       props = p;
       tiles.clear();
@@ -1478,5 +1480,5 @@ export function initHerping(root: HTMLElement): void {
   const lastSpecies = SPECIES.find((s) => s.id === lastId);
   if (lastSpecies) showLastFind(lastSpecies);
   start();
-  preloadPhotos();
+  afterToy(preloadPhotos);
 }

@@ -137,9 +137,14 @@ const skim = (
     transform: translate(5.5px, 5.5px);
   }
 
+  /* The box has the cover's shape itself: on a phone the picture is held back
+     until the lead photo is in (first-picture.ts), and without this every
+     card under it dropped by a picture's height when it arrived. */
   .shot {
     position: relative;
     display: block;
+    aspect-ratio: 4 / 3;
+    background: var(--band);
   }
   .shot :global(.shot-img) {
     width: 100%;

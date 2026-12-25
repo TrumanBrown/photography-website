@@ -149,6 +149,6 @@ When he sends a reel or a video, get the video itself, transcribe the audio, sam
 - Reduced motion is read once at load in LeadPhoto, Lightbox and the aquarium, but live in PlateArt and `prefersReducedMotion()`.
 - `[hidden]` loses to a `display` rule; use `:not([hidden])` or a scoped `[hidden] { display: none !important }`.
 - The contact drawer and its round mail button predate the design rules. Don't copy them.
-- The lightbox background is 95% opaque, so the page shows faintly behind captions. Making it solid was offered on 2026-10-16 with no answer yet.
+- The lightbox background is solid since 2026-12-25. At 95% a phone showed the page's own words behind the counter and the caption.
 
 Add new verdicts and lessons here, dated, in the commit that acts on them.

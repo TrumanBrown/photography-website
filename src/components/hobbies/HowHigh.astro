@@ -194,6 +194,11 @@ const { title = "How high" } = Astro.props;
     --gap: calc(14 * var(--hud-b));
     --b: var(--hud-b);
   }
+  /* A phone's panels get their places from the script. Until it has run they
+     stand where a desktop has them, and on a slow line they dropped 440 px. */
+  .hh:not(.is-set) .dl-ui {
+    visibility: hidden;
+  }
   .hh-scene {
     position: absolute;
     inset: 0;

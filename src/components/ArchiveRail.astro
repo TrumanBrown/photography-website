@@ -623,6 +623,9 @@ await Promise.all(
     ) ?? [])
       item.hidden = !!text && !(item.dataset.search ?? "").includes(text);
     tidy();
+    // The names alone can't say there's nothing: most animals are only in the
+    // captions, which arrive after this (find-ui.ts).
+    if (none && text) none.hidden = true;
     void ready().then((it) => it.run(query));
   }
 

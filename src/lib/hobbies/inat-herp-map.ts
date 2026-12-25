@@ -35,6 +35,7 @@ import { canvasFont, canvasFontIsReady, canvasFontReady } from "../canvas-font";
 import { covered, whenUncovered } from "../covered";
 import { prefersReducedMotion } from "../motion";
 import geoData from "./herp-geo.json";
+import { afterToy } from "./after-toy";
 import { coarseCoord, coarsePlace } from "./inat-place";
 import { speciesName } from "../species-name";
 
@@ -1785,7 +1786,7 @@ export function initHerpMap(root: HTMLElement): void {
       for (const e of entries) {
         if (e.isIntersecting) {
           obs.disconnect();
-          void load();
+          afterToy(() => void load());
         }
       }
     },

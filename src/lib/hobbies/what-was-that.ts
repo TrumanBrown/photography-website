@@ -346,15 +346,21 @@ export function initWhatWasThat(root: HTMLElement): void {
     const rect = askRect(play.pics.bad, stageSize(), captionRoom());
     if (bad) put(bad, rect);
     const mine = screen;
+    // Nothing else loads until the photo in front of you is in. The next four
+    // used to share its line, and on a slow phone it took 5.5 s, not 2.8
+    // (2026-12-25).
+    const upFirst = picture(play.pics.bad).ready.then(() => load(play));
     // Once the bad one has landed on the table, so it hides what's under it.
     setTimeout(() => {
-      void load(play)?.then(([, came]) => {
-        if (came && mine === screen && state === "ask") tuck(play);
+      void upFirst.then((pair) => {
+        if (pair?.[1] && mine === screen && state === "ask") tuck(play);
       });
     }, 460);
-    load(play);
-    load(deck[at + 1]);
-    load(deck[at + 2]);
+    const from = at;
+    void upFirst.then(() => {
+      load(deck[from + 1]);
+      load(deck[from + 2]);
+    });
     return placeLine(rect, play);
   }
 

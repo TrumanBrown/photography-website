@@ -78,7 +78,7 @@ const { gallerySelector = "#gallery", prints = false } = Astro.props;
     showHideAnimationType: reduceMotion ? "fade" : "zoom",
     showAnimationDuration: reduceMotion ? 0 : 300,
     hideAnimationDuration: reduceMotion ? 0 : 250,
-    bgOpacity: 0.95,
+    bgOpacity: 1,
     // Fetch a couple of neighbours ahead so moving through a session doesn't
     // wait on the network at every step. These are the size-capped copies, not
     // the originals, so looking past a photograph stays cheap.
