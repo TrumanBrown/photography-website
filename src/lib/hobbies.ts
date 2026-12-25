@@ -1,28 +1,33 @@
-import type { CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from "astro:content";
 
-type Hobby = CollectionEntry<'hobbies'>;
+type Hobby = CollectionEntry<"hobbies">;
 
 /** Slug derived from the JSON filename (mirrors sessionSlug). */
 export function hobbySlug(entry: Hobby): string {
-  return entry.id.replace(/\.(json|ya?ml)$/i, '');
+  return entry.id.replace(/\.(json|ya?ml)$/i, "");
+}
+
+/** Where its card goes: its page under /hobbies/, or one of its own. */
+export function hobbyHref(entry: Hobby): string {
+  return entry.data.page ?? `/hobbies/${hobbySlug(entry)}/`;
 }
 
 /** A daily puzzle (Narrow nature and the ones after it) rather than a hobby. */
 export function isPuzzle(entry: Hobby): boolean {
-  return entry.data.kind === 'puzzle';
+  return entry.data.kind === "puzzle";
 }
 
 /** A game made of my own photos (What was that?) rather than a hobby. */
 export function isPhotoGame(entry: Hobby): boolean {
-  return entry.data.kind === 'photos';
+  return entry.data.kind === "photos";
 }
 
 /** Something I actually do: neither a puzzle nor a game of my photos. */
 export function isHobby(entry: Hobby): boolean {
-  return entry.data.kind === 'hobby';
+  return entry.data.kind === "hobby";
 }
 
-const GROUPS: Hobby['data']['kind'][] = ['puzzle', 'hobby', 'photos'];
+const GROUPS: Hobby["data"]["kind"][] = ["puzzle", "hobby", "photos"];
 
 /**
  * Sort policy for the hobbies landing page: the daily puzzles first, then
@@ -50,23 +55,24 @@ export function sortHobbies(entries: Hobby[]): Hobby[] {
  * so a card says it can be played and names the world rather than the widget.
  */
 const VERBS: Record<string, string> = {
-  'narrow-nature': 'Guess where',
-  'out-of-place': 'Find the stowaway',
-  'how-high': 'Guess the height',
-  downstream: 'Follow the drop',
-  'aquarium-keeping': 'Plan a tank',
-  'tide-pooling': 'Walk the beach',
-  fishing: 'Open the maps',
-  birding: 'Make a bird',
-  herping: 'Take the wheel',
-  hiking: 'Walk a trail',
-  'earth-day': 'Guess the date',
-  'what-was-that': 'Take a guess',
-  'sea-to-everest': 'Start climbing',
+  "narrow-nature": "Guess where",
+  "out-of-place": "Find the stowaway",
+  "how-high": "Guess the height",
+  downstream: "Follow the drop",
+  "aquarium-keeping": "Plan a tank",
+  "tide-pooling": "Walk the beach",
+  fishing: "Open the maps",
+  birding: "Make a bird",
+  herping: "Take the wheel",
+  hiking: "Walk a trail",
+  "earth-day": "Guess the date",
+  "what-was-that": "Take a guess",
+  "sea-to-everest": "Start climbing",
+  trollstigen: "Drive up",
 };
 
 export function hobbyVerb(slug: string): string {
-  return VERBS[slug] ?? 'Try it';
+  return VERBS[slug] ?? "Try it";
 }
 
 /**
@@ -79,10 +85,10 @@ export function thingsToTryLine(entries: Hobby[]): string {
   const some = (n: number, one: string) =>
     n ? [n === 1 ? `a ${one}` : `${n} ${one}s`] : [];
   const parts = [
-    `${hobbies} ${hobbies === 1 ? 'hobby' : 'hobbies'}`,
-    ...some(entries.filter(isPuzzle).length, 'daily puzzle'),
-    ...some(entries.filter(isPhotoGame).length, 'photo game'),
+    `${hobbies} ${hobbies === 1 ? "hobby" : "hobbies"}`,
+    ...some(entries.filter(isPuzzle).length, "daily puzzle"),
+    ...some(entries.filter(isPhotoGame).length, "photo game"),
   ];
   const last = parts.pop();
-  return parts.length ? `${parts.join(', ')} and ${last}` : `${last}`;
+  return parts.length ? `${parts.join(", ")} and ${last}` : `${last}`;
 }

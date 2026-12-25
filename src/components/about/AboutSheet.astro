@@ -44,6 +44,7 @@ import {
   loadOnce,
 } from "@/lib/hobbies/birding-inat";
 import {
+  hobbyHref,
   hobbySlug,
   isHobby,
   isPhotoGame,
@@ -517,10 +518,7 @@ const srcset = (kind: "land" | "tall") =>
       {
         hobbyList.map((h) => (
           <li class="skill">
-            <a
-              href={`/hobbies/${hobbySlug(h)}/`}
-              data-track={`about:hobby:${hobbySlug(h)}`}
-            >
+            <a href={hobbyHref(h)} data-track={`about:hobby:${hobbySlug(h)}`}>
               <b class="px">{h.data.title}</b>
               <span class="sk-s">{h.data.summary}</span>
             </a>
@@ -534,7 +532,7 @@ const srcset = (kind: "land" | "tall") =>
         {
           puzzles.map((p) => (
             <span>
-              <a href={`/hobbies/${hobbySlug(p)}/`}>{p.data.title}</a>
+              <a href={hobbyHref(p)}>{p.data.title}</a>
             </span>
           ))
         }
@@ -549,7 +547,7 @@ const srcset = (kind: "land" | "tall") =>
           <span class="pz">
             {photoGames.map((g) => (
               <span>
-                <a href={`/hobbies/${hobbySlug(g)}/`}>{g.data.title}</a>
+                <a href={hobbyHref(g)}>{g.data.title}</a>
               </span>
             ))}
           </span>

@@ -27,10 +27,12 @@ import { hobbyFacts } from "@/lib/hobby-facts";
 
 export async function getStaticPaths() {
   const hobbies = await getCollection("hobbies");
-  return hobbies.map((entry) => ({
-    params: { slug: hobbySlug(entry) },
-    props: { entry },
-  }));
+  return hobbies
+    .filter((entry) => !entry.data.page)
+    .map((entry) => ({
+      params: { slug: hobbySlug(entry) },
+      props: { entry },
+    }));
 }
 
 interface Props {
@@ -134,7 +136,13 @@ const hasPlate = Object.keys(
   }
   {
     !game && !photoGame && (
-      <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <article
+        class:list={[
+          "mx-auto max-w-6xl px-4 py-10 sm:px-6",
+          /* Birding's toy is a request for a photo, so what it's for comes first. */
+          interactive && interactive !== "birding" && "toy-first",
+        ]}
+      >
         <header class="hobby-head">
           <a href="/hobbies/" class="hobby-back">
             ← <span class="draw">Things to try</span>
@@ -283,6 +291,39 @@ const hasPlate = Object.keys(
   /* Only a marker for analytics: it mustn't change the layout. */
   .toy {
     display: contents;
+  }
+  /* On a phone the toy comes straight after its title, and the intro under it.
+     Above it, the intro pushed tide pooling's beach off the first screen and
+     left the night drive 146 px of it (2026-12-25). */
+  @media (max-width: 639px) {
+    .toy-first {
+      display: flex;
+      flex-direction: column;
+      padding-top: 18px;
+    }
+    .toy-first > :global(*),
+    .toy-first > .toy > :global(*) {
+      min-width: 0;
+      width: 100%;
+    }
+    .toy-first > .hobby-head {
+      display: contents;
+    }
+    .toy-first .hobby-back {
+      width: auto;
+      align-self: flex-start;
+    }
+    .toy-first .hobby-facts {
+      margin-bottom: 16px;
+    }
+    .toy-first .hobby-intro {
+      order: 1;
+      margin-top: 24px;
+    }
+    .toy-first > .toy > :global(section ~ section),
+    .toy-first > .toy ~ :global(*) {
+      order: 2;
+    }
   }
   /* The archive's heading voice: light weight, sentence case, one tracked
      line of facts. */

@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import PlateArt from "@/components/PlateArt.astro";
-import { hobbySlug, hobbyVerb, isPuzzle } from "@/lib/hobbies";
+import { hobbyHref, hobbySlug, hobbyVerb, isPuzzle } from "@/lib/hobbies";
 
 interface Props {
   entry: CollectionEntry<"hobbies">;
@@ -15,7 +15,7 @@ const slug = hobbySlug(entry);
 const { title, summary, plateNote } = entry.data;
 ---
 
-<a href={`/hobbies/${slug}/`} class="hcard" data-open="hobby">
+<a href={hobbyHref(entry)} class="hcard" data-open="hobby">
   <PlateArt slug={slug} size="card" vt={vt} first={first} />
   <h2 class="t"><span class="draw">{title}</span></h2>
   {
@@ -25,7 +25,7 @@ const { title, summary, plateNote } = entry.data;
         Not played yet
       </span>
     ) : (
-      plateNote && <span class="m">{plateNote}</span>
+      plateNote && <span class="m note">{plateNote}</span>
     )
   }
   <p class="d">{summary}</p>
@@ -100,5 +100,19 @@ const { title, summary, plateNote } = entry.data;
     font-size: 13px;
     line-height: 1.3;
     color: var(--ink);
+  }
+  /* Two across on a phone, so the page is four screens instead of nine: the
+     drawing, the name, today's score and the verb say enough there. */
+  @media (max-width: 639px) {
+    .d,
+    .note {
+      display: none;
+    }
+    .m {
+      letter-spacing: 0.08em;
+    }
+    .v {
+      padding-top: 6px;
+    }
   }
 </style>

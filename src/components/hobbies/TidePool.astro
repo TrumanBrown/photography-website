@@ -161,8 +161,19 @@ import { SPECIES } from "@/lib/hobbies/tidepool-species";
     color: var(--ink);
   }
   @media (max-width: 639px) {
+    /* The beach first, then what to look for on it. */
+    [data-tidepool] {
+      display: flex;
+      flex-direction: column;
+    }
     .tp-three {
+      order: 1;
+      margin: 14px 0 0;
       min-height: 186px;
+    }
+    .tp-switch,
+    .tp-note {
+      order: 2;
     }
     .tp-three :global(.tp-three-list) {
       grid-template-columns: 1fr;

@@ -173,6 +173,7 @@ polygon around any debris as well.
 | `ground_out`                    | `{below, hue, s_min, v_min}` drop a meadow in front of a mountain; `teeth` (0.02) stops a lone tree hanging below      |
 | `trees`                         | Light theme: `{below, gap}` open gaps between spruce crowns below `below` (0-1 of the plate); `fade` thins the forest  |
 | `light`, `dark`                 | Keys that apply to one theme only, e.g. `"light": {"cap": 0.7}` for a dark forest on paper                             |
+| `keep_tone`                     | Dark theme: keep the paper drawing's tones, so a pale road stays a gap in the dots instead of filling with them         |
 | `lum: "value"`                  | Tone from the brightest channel, so blue-shadowed snow stays snow instead of printing like rock                        |
 | `clahe`, `edge`, `cap`          | Local contrast (default 2.0; 0 for broad planes), contour emphasis (0.4) and density ceiling (0.8)                     |
 | `stretch`, `simplify`, `levels` | Vertical exaggeration; median filter that merges specks; flatten tone into a few bands                                 |

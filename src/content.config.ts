@@ -146,6 +146,14 @@ const hobbies = defineCollection({
      */
     kind: z.enum(["hobby", "puzzle", "photos"]).default("hobby"),
     /**
+     * For something with a page of its own outside /hobbies/ (Trollstigen):
+     * where its card goes. It gets no page under /hobbies/.
+     */
+    page: z
+      .string()
+      .regex(/^\/.+\/$/)
+      .optional(),
+    /**
      * Which interactive island to mount on the hobby page. One island per
      * hobby; null/omitted renders the page without an interactive.
      */

@@ -51,6 +51,11 @@
       "statusCode": 302
     },
     {
+      "route": "/hobbies/trollstigen/*",
+      "redirect": "/trollstigen/",
+      "statusCode": 301
+    },
+    {
       "route": "/hobbies/day-list",
       "redirect": "/hobbies/narrow-nature/",
       "statusCode": 301

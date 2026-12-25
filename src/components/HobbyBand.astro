@@ -6,6 +6,7 @@ import {
   isPhotoGame,
   isPuzzle,
   sortHobbies,
+  hobbyHref,
   hobbySlug,
   hobbyVerb,
   thingsToTryLine,
@@ -36,7 +37,7 @@ const rows = [
               {row.items.map((entry) => {
                 const slug = hobbySlug(entry);
                 return (
-                  <a class="tcard" href={`/hobbies/${slug}/`} data-open="hobby">
+                  <a class="tcard" href={hobbyHref(entry)} data-open="hobby">
                     <PlateArt slug={slug} size="mini" />
                     <span class="tn">{entry.data.title}</span>
                     <span class="tv">{hobbyVerb(slug)} →</span>

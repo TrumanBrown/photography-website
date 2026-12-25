@@ -819,7 +819,9 @@ def subject_field(cfg, W, H, dark):
         glare = cv2.dilate(glare.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)
         hot = cv2.GaussianBlur(glare, (0, 0), 2.0)
         L = L * (1 - hot) + (med + 0.35 * (np.minimum(L, cap_v) - med)) * hot
-    rho = darkness(L, inside, dark, lohi=lohi, passes=cfg.get("passes", 3), detail=cfg.get("detail", 0.18),
+    # A pale line on dark ground (a road up a hillside) is what the drawing
+    # is about, and scratchboard would bury it in dots of its own.
+    rho = darkness(L, inside, dark and not cfg.get("keep_tone"), lohi=lohi, passes=cfg.get("passes", 3), detail=cfg.get("detail", 0.18),
                    clahe=cfg.get("clahe", 2.0), cap=cfg.get("cap", 0.8), edge=cfg.get("edge", 0.4))
     thin = None
     if cfg.get("trees") and not dark:

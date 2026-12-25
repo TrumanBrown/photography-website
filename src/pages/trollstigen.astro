@@ -7,8 +7,16 @@ import Trollstigen from "@/components/Trollstigen.astro";
   title="Trollstigen"
   description="Drive a somewhat small car up Trollstigen in the fog, on the real road. Nothing stops you going over the edge."
   section="game"
+  ogImage="/og/trollstigen.jpg"
+  ogImageAlt="Trollstigen, drawn in ink dots"
 >
   <div class="toy" data-toy="trollstigen" style="display: contents">
     <Trollstigen />
   </div>
 </BaseLayout>
+
+<script>
+  import { settleDots } from "@/lib/landing";
+
+  settleDots();
+</script>
