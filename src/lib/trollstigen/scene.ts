@@ -54,13 +54,8 @@ import {
 } from "three";
 import type { Car } from "./car";
 import { FOG, FOG_END, GROUND, WORLD } from "./ground.glsl";
-import {
-  makeCar,
-  makePlants,
-  makeTruck,
-  type CarModel,
-  type TruckModel,
-} from "./models";
+import { makeCar, type CarModel, type Loose } from "./hatch";
+import { makePlants, makeTruck, type TruckModel } from "./models";
 import { N, SPOTS, STEP, headingAt, roadPoint } from "./road";
 import road from "./road.json";
 import type { Thing } from "./drive";
@@ -97,6 +92,10 @@ export interface World {
   puff(at: V3, size: number, colour: "dust" | "smoke"): void;
   /** Sends a guard stone flying if there's one within reach. */
   strike(at: V3, v: V3): boolean;
+  /** A new car. */
+  mend(): void;
+  /** Told how much glass broke (0 to 1) and how many pieces came off. */
+  broke?: (glass: number, pieces: number) => void;
   /** For timing: hides one kind of thing. */
   without?: (what: string) => void;
 }
@@ -1071,6 +1070,73 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
     return m;
   });
 
+  /* What a crash leaves about: whole parts, and chips of glass, paint and plastic. */
+  const fallen: { part: Loose; v: V3; w: V3; still: boolean }[] = [];
+  const CHIPS = lite ? 70 : 150;
+  const chipGeo = new BufferGeometry();
+  chipGeo.setAttribute(
+    "position",
+    new BufferAttribute(
+      new Float32Array([-0.5, -0.35, 0, 0.5, -0.2, 0.08, 0.05, 0.5, -0.05]),
+      3,
+    ),
+  );
+  chipGeo.computeVertexNormals();
+  const chips = new InstancedMesh(
+    chipGeo,
+    inFog(new MeshLambertMaterial({ side: DoubleSide })),
+    CHIPS,
+  );
+  chips.frustumCulled = false;
+  const chip = Array.from({ length: CHIPS }, (_, i) => {
+    chips.setMatrixAt(i, new Matrix4().makeScale(0, 0, 0));
+    chips.setColorAt(i, new Color("#888"));
+    return {
+      p: [0, 0, 0] as V3,
+      v: [0, 0, 0] as V3,
+      size: 0,
+      turn: 0,
+      life: 0,
+    };
+  });
+  scene.add(chips);
+  let nextChip = 0;
+  const INKS = ["#a9b6b8", "#a9b6b8", "#8e1216", "#17191b"].map(
+    (h) => new Color(h),
+  );
+  const scatter = (at: V3, v: V3, n: number, glassy: boolean) => {
+    for (let i = 0; i < n; i++) {
+      const c = chip[nextChip];
+      c.p = [0, 1, 2].map((q) => at[q] + (Math.random() - 0.5) * 0.9) as V3;
+      c.v = [0, 1, 2].map(
+        (q) =>
+          v[q] * (0.3 + Math.random() * 0.5) +
+          (Math.random() - 0.5) * 6 +
+          (q === 2 ? 2 : 0),
+      ) as V3;
+      c.size = 0.03 + Math.random() ** 2 * (glassy ? 0.05 : 0.13);
+      c.life = 5 + Math.random() * 3;
+      chips.setColorAt(
+        nextChip,
+        INKS[glassy ? 0 : Math.floor(Math.random() * 4)],
+      );
+      nextChip = (nextChip + 1) % CHIPS;
+    }
+    if (chips.instanceColor) chips.instanceColor.needsUpdate = true;
+  };
+  /** Flies, bounces and settles. */
+  const tumble = (p: V3, v: V3, dt: number, foot: number): boolean => {
+    v[2] -= 9.81 * dt;
+    for (let q = 0; q < 3; q++) p[q] += v[q] * dt;
+    const floor = ground.height(p[0], p[1]) + foot;
+    if (p[2] > floor) return true;
+    p[2] = floor;
+    const n = ground.normal(p[0], p[1]);
+    const vn = v[0] * n[0] + v[1] * n[1] + v[2] * n[2];
+    for (let q = 0; q < 3; q++) v[q] = (v[q] - 1.3 * vn * n[q]) * 0.8;
+    return Math.hypot(...v) > 0.5;
+  };
+
   /* Dust and smoke. */
   const PUFFS = 90;
   const puffs = {
@@ -1226,6 +1292,11 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
       puffs.a.set([size, 0.5, colour === "smoke" ? 1 : 0, 0], i * 4);
       puffs.life[i] = 1;
     },
+    mend() {
+      for (const f of fallen) scene.remove(f.part.mesh);
+      fallen.length = 0;
+      car.mend();
+    },
     strike(p, v) {
       let any = false;
       for (let i = 0; i < stones.length; i++) {
@@ -1255,13 +1326,48 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
       /* the car */
       const c = l.car;
       stand(car.group, c.p, c.r, c.f, c.u);
+      if (c.dents.length) {
+        const hits = c.dents.splice(0);
+        const { off, glass } = car.dent(hits);
+        const at = hits[hits.length - 1].at;
+        const where = c.p.map(
+          (v, q) => v + c.r[q] * at[0] + c.f[q] * at[1] + c.u[q] * at[2],
+        ) as V3;
+        const hard = Math.hypot(...hits[hits.length - 1].by);
+        scatter(where, c.v, Math.round(hard * 60), false);
+        if (glass > 0.35) scatter(where, c.v, 14, true);
+        for (const part of off) {
+          car.group.updateMatrixWorld();
+          scene.attach(part.mesh);
+          const out = part.at.map((v) => v * 1.6);
+          fallen.push({
+            part,
+            still: false,
+            v: c.v.map(
+              (v, q) =>
+                v * 0.7 +
+                c.r[q] * out[0] +
+                c.f[q] * out[1] +
+                (q === 2 ? 2.5 : 0),
+            ) as V3,
+            w: [
+              Math.random() * 9 - 4,
+              Math.random() * 9 - 4,
+              Math.random() * 9 - 4,
+            ],
+          });
+        }
+        world.broke?.(glass, off.length);
+      }
       c.wheels.forEach((w, i) => {
         const m = car.wheels[i];
         m.pivot.position.z = 0.12 - w.out;
-        m.pivot.rotation.z = i < 2 ? -c.steer : 0;
+        m.pivot.rotation.z = (i < 2 ? -c.steer : 0) - c.bent[i] * 0.6;
+        m.pivot.rotation.y = c.bent[i] * 1.3;
         m.turning.rotation.x = -w.turned % (Math.PI * 2);
       });
-      car.tail.emissiveIntensity = l.braking ? 1.5 : night ? 0.6 : 0.12;
+      for (const t of car.tails)
+        t.emissiveIntensity = l.braking ? 1.9 : night ? 0.75 : 0.16;
       U.uCar.value.set(...c.p);
       const high = Math.max(0, c.p[2] - 0.5 - ground.height(c.p[0], c.p[1]));
       lay(shade, c.p[0], c.p[1], c.f, 0.66 * Math.max(0, c.u[2]), high);
@@ -1324,6 +1430,33 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
             Math.exp(-Math.pow(d / (l.see * 1.9), 2));
         }
       }
+      /* bits of the car */
+      for (const f of fallen) {
+        if (f.still) continue;
+        const m = f.part.mesh;
+        const p: V3 = [m.position.x, m.position.y, m.position.z];
+        f.still = !tumble(p, f.v, l.dt, 0.04);
+        m.position.set(...p);
+        m.rotateX(f.w[0] * l.dt);
+        m.rotateY(f.w[1] * l.dt);
+        m.rotateZ(f.w[2] * l.dt);
+      }
+      let flying = false;
+      chip.forEach((k, i) => {
+        if (k.life <= 0) return;
+        flying = true;
+        k.life -= l.dt;
+        if (tumble(k.p, k.v, l.dt, 0.015)) k.turn += l.dt * 11;
+        const size = k.size * Math.max(0, Math.min(1, k.life));
+        matrix
+          .makeScale(size, size, size)
+          .premultiply(
+            turnM.makeRotationFromEuler(new Euler(k.turn, k.turn * 0.7, i)),
+          )
+          .setPosition(...k.p);
+        chips.setMatrixAt(i, matrix);
+      });
+      if (flying) chips.instanceMatrix.needsUpdate = true;
       /* loose stones */
       for (const i of loose) {
         const s = stones[i];

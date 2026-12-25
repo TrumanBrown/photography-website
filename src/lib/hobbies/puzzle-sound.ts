@@ -449,7 +449,15 @@ export function hornSound(thanks = false): void {
   if (!c) return;
   for (const at of thanks ? [0, 0.17] : [0])
     for (const f of [233, 294])
-      tone(c, { at, f, d: thanks ? 0.11 : 0.62, vol: thanks ? 0.07 : 0.11, wave: "sawtooth", cut: 900, attack: 0.02 });
+      tone(c, {
+        at,
+        f,
+        d: thanks ? 0.11 : 0.62,
+        vol: thanks ? 0.07 : 0.11,
+        wave: "sawtooth",
+        cut: 900,
+        attack: 0.02,
+      });
 }
 
 /** The car hitting something: a thud, with tin in it when it's hard. `hard` is metres a second. */
@@ -457,9 +465,43 @@ export function crashSound(hard: number): void {
   const c = audio();
   if (!c) return;
   const k = Math.min(1, hard / 14);
-  hiss(c, { d: 0.12 + k * 0.3, vol: 0.12 + k * 0.4, f: 700 + k * 900, to: 160 });
-  tone(c, { f: 90, to: 38, d: 0.2 + k * 0.16, vol: 0.12 + k * 0.24, wave: "sine" });
-  if (k > 0.3) hiss(c, { at: 0.03, d: 0.22, vol: k * 0.16, type: "bandpass", f: 2600, q: 3 });
+  hiss(c, {
+    d: 0.12 + k * 0.3,
+    vol: 0.12 + k * 0.4,
+    f: 700 + k * 900,
+    to: 160,
+  });
+  tone(c, {
+    f: 90,
+    to: 38,
+    d: 0.2 + k * 0.16,
+    vol: 0.12 + k * 0.24,
+    wave: "sine",
+  });
+  if (k > 0.3)
+    hiss(c, {
+      at: 0.03,
+      d: 0.22,
+      vol: k * 0.16,
+      type: "bandpass",
+      f: 2600,
+      q: 3,
+    });
+}
+
+/** A window going: a crack, then the pieces landing. */
+export function glassSound(much: number): void {
+  const c = audio();
+  if (!c) return;
+  hiss(c, { d: 0.09, vol: 0.12 + much * 0.12, type: "highpass", f: 3800 });
+  for (let i = 0; i < 4 + much * 7; i++)
+    tone(c, {
+      at: 0.03 + Math.random() * 0.4,
+      f: 2300 + Math.random() * 3600,
+      d: 0.05 + Math.random() * 0.09,
+      vol: 0.012 + Math.random() * 0.03,
+      wave: "triangle",
+    });
 }
 
 /** Through the leaves of a tree. */
@@ -476,7 +518,12 @@ export const scrapeSound = play((c) =>
  * A small engine that follows the car: call it with how fast it's going, 0
  * to 1, every frame or so, and null to switch it off. Quiet on purpose.
  */
-let engine: { o: OscillatorNode; p: OscillatorNode; g: GainNode; lp: BiquadFilterNode } | null = null;
+let engine: {
+  o: OscillatorNode;
+  p: OscillatorNode;
+  g: GainNode;
+  lp: BiquadFilterNode;
+} | null = null;
 export function engineSound(speed: number | null): void {
   if (speed === null || muted || !unlocked) {
     if (engine && ctx) {

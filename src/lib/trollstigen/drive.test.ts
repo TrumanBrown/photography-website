@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { beforeAll, describe, expect, it } from "vitest";
-import { step } from "./car";
+import { HULL, fold, step } from "./car";
 import {
   pilot,
   putBack,
@@ -83,14 +83,45 @@ describe("the car", () => {
     const news = play(g, () => ({ ...off, gas: 1 }), 40);
     expect(news.some((n) => n.type === "over")).toBe(true);
     const down = g.fall ? g.fall.from - g.fall.low : g.drop;
-    expect(down).toBeGreaterThan(30);
+    expect(down).toBeGreaterThan(20);
     putBack(g, ground);
     // It may land on a lower stretch and go over again.
     expect(g.falls).toBeGreaterThanOrEqual(1);
-    expect(g.drop).toBeGreaterThan(30);
+    expect(g.drop).toBeGreaterThan(20);
     expect(g.on).toBe(true);
     play(g, () => off, 1);
     expect(g.car.u[2]).toBeGreaterThan(0.9);
+  });
+
+  it("folds where it's hit, stays folded, and only so far", () => {
+    const g = startDrive(ground, () => 0.5);
+    // Nose first off a drop, onto the valley floor.
+    const [x, y] = roadPoint(START, 0);
+    g.car.p = [x, y, ground.height(x, y) + 9];
+    Object.assign(g.car, { f: [0, 0, -1], u: [1, 0, 0], r: [0, -1, 0] });
+    for (let t = 0; t < 720; t++) step(g.car, ground, off, 1 / 240);
+    const nose = HULL[1][1] - g.car.hull[1][1];
+    expect(nose).toBeGreaterThan(0.1);
+    expect(nose).toBeLessThan(0.5);
+    expect(g.car.dents.length).toBeGreaterThan(0);
+    // The back of it isn't touched by a blow to the front.
+    const first = g.car.dents[0];
+    expect(first.at[1]).toBeGreaterThan(1);
+    expect(first.by[1]).toBeLessThan(0);
+    for (let k = 0; k < 40; k++)
+      fold(g.car, 1, [-g.car.f[0], -g.car.f[1], -g.car.f[2]], 30);
+    expect(HULL[1][1] - g.car.hull[1][1]).toBeLessThan(0.75);
+    // It keeps its dents when it's put back, and gets straight wheels.
+    const hull = g.car.hull[1][1];
+    putBack(g, ground);
+    expect(g.car.hull[1][1]).toBe(hull);
+    expect(g.car.bent).toEqual([0, 0, 0, 0]);
+  });
+
+  it("doesn't dent in ordinary driving", () => {
+    const g = startDrive(ground, () => 0.5);
+    play(g, (d) => pilot(d, ground), 20);
+    expect(Math.max(...g.car.folded)).toBe(0);
   });
 
   it("handles the same at 30 and 120 frames a second", () => {

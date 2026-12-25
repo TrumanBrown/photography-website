@@ -9,6 +9,7 @@
  */
 import {
   crashSound,
+  glassSound,
   doneSound,
   engineSound,
   hornSound,
@@ -674,6 +675,17 @@ export function initTrollstigen(root: HTMLElement): void {
         );
       }
     }
+    // Steam from under a badly folded hood.
+    const nose = g.car.folded.slice(0, 6).reduce((a, b) => a + b, 0) / 6;
+    if (nose > 0.13 && clockT > steam) {
+      steam = clockT + 0.16 - Math.min(0.09, nose * 0.2);
+      const c = g.car;
+      w.puff(
+        [0, 1, 2].map((q) => c.p[q] + c.f[q] * 1.35 + c.u[q] * 0.4) as V3,
+        0.35 + nose,
+        "smoke",
+      );
+    }
     if (shown >= 0 && clockT > shownUntil) takeDown();
     back.hidden = !(
       g.fall &&
@@ -694,6 +706,7 @@ export function initTrollstigen(root: HTMLElement): void {
     );
   }
   let flipped = 0;
+  let steam = 0;
   function returnCar(): void {
     if (mode !== "driving" || !world) return;
     flipped = 0;
@@ -722,6 +735,7 @@ export function initTrollstigen(root: HTMLElement): void {
   function begin(): void {
     if (!world) return;
     g = startDrive(world.ground, Math.random);
+    world.mend();
     mode = "driving";
     leaving = null;
     hurry = 1;
@@ -849,6 +863,7 @@ export function initTrollstigen(root: HTMLElement): void {
     .then((m) => m.makeWorld(canvas, lite))
     .then((w) => {
       world = w;
+      w.broke = (glass) => glass > 0.35 && glassSound(glass);
       g = startDrive(w.ground, Math.random);
       camYaw = headingAt(START) + 0.5;
       w.theme(isDark());
@@ -874,6 +889,7 @@ export function initTrollstigen(root: HTMLElement): void {
           pilot: (line?: number, top?: number) =>
             (driver = (d) => pilot(d, w.ground, line, top)),
           hands: (i: Input | null) => (driver = i ? () => i : null),
+          new: begin,
           jump: (s: number, d = 1) => {
             g.last = { s: s + 5, d };
             g.fall = null;

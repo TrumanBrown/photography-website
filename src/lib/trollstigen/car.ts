@@ -17,25 +17,54 @@ export const HUBS: V3[] = [
   [-0.73, -1.27, 0.12],
   [0.73, -1.27, 0.12],
 ];
-/** The points that can hit something: bumpers, sills, roof, hood, tail. */
-const BODY: V3[] = [
-  [-0.74, 1.88, -0.2],
-  [0.74, 1.88, -0.2],
-  [-0.78, -1.9, -0.18],
-  [0.78, -1.9, -0.18],
+/** The points that can hit something: bumpers, corners, doors, sills, roof and hood. */
+export const HULL: V3[] = [
+  [-0.72, 1.84, -0.18],
+  [0, 1.96, -0.16],
+  [0.72, 1.84, -0.18],
+  [-0.66, 1.72, 0.3],
+  [0, 1.86, 0.28],
+  [0.66, 1.72, 0.3],
+  [-0.76, -1.84, -0.14],
+  [0, -1.96, -0.12],
+  [0.76, -1.84, -0.14],
+  [-0.68, -1.84, 0.42],
+  [0, -1.92, 0.42],
+  [0.68, -1.84, 0.42],
+  [-0.86, 0.62, 0.02],
+  [-0.86, -0.62, 0.02],
+  [0.86, 0.62, 0.02],
+  [0.86, -0.62, 0.02],
   [-0.84, 0, -0.24],
   [0.84, 0, -0.24],
   [0, 0.7, -0.27],
   [0, -0.7, -0.27],
-  [-0.56, 0.2, 0.9],
-  [0.56, 0.2, 0.9],
-  [-0.56, -1.2, 0.88],
-  [0.56, -1.2, 0.88],
-  [-0.68, 1.75, 0.3],
-  [0.68, 1.75, 0.3],
-  [-0.7, -1.85, 0.42],
-  [0.7, -1.85, 0.42],
+  [-0.58, 0.2, 0.88],
+  [0, 0.05, 0.95],
+  [0.58, 0.2, 0.88],
+  [-0.58, -1.3, 0.86],
+  [0, -1.35, 0.93],
+  [0.58, -1.3, 0.86],
+  [0, 1.15, 0.44],
 ];
+/** How hard it is to fold it, metres a second squared: about what a small car's nose gives at. */
+const YIELD = 105;
+/** Slower than this it only scuffs. */
+const DENTS_AT = 2.5;
+/** The most each point can fold: a lot at the ends, little at the sills and underneath. */
+const GIVE = HULL.map(([, y, z]) =>
+  z < -0.2
+    ? 0.05
+    : Math.abs(y) > 1.6
+      ? y > 0
+        ? 0.56
+        : 0.4
+      : z > 0.7
+        ? 0.3
+        : z > 0.4
+          ? 0.26
+          : 0.2,
+);
 const INERTIA: V3 = [1.3, 0.45, 1.5];
 const SPRING = 24;
 const DAMP = 2.6;
@@ -79,7 +108,18 @@ export interface Wheel {
   turned: number;
   surface: Surface;
 }
+/** One blow: where on the car (its own axes, before anything bent), and which way it went in. */
+export interface Dent {
+  at: V3;
+  by: V3;
+}
 export interface Car {
+  /** Where the points of its body are now, how far each has folded, and blows the drawing hasn't seen yet. */
+  hull: V3[];
+  folded: number[];
+  dents: Dent[];
+  /** How far each wheel is knocked out of line, radians. */
+  bent: number[];
   p: V3;
   v: V3;
   /** Turning, radians a second, in the world's axes. */
@@ -124,8 +164,14 @@ function spin(c: Car, t: V3): V3 {
   ];
 }
 
-/** A car standing on the ground, pointing `h` radians left of east. */
-export function setCar(ground: Terrain, x: number, y: number, h: number): Car {
+/** A car standing on the ground, pointing `h` radians left of east: a new one, or `was` with its dents. */
+export function setCar(
+  ground: Terrain,
+  x: number,
+  y: number,
+  h: number,
+  was?: Car,
+): Car {
   const n = ground.normal(x, y);
   const f = unit([
     Math.cos(h) * n[2],
@@ -136,6 +182,11 @@ export function setCar(ground: Terrain, x: number, y: number, h: number): Car {
   const u = cross(r, f);
   const z = ground.height(x, y);
   return {
+    hull: was ? was.hull : HULL.map((v) => [...v]),
+    folded: was ? was.folded : HULL.map(() => 0),
+    dents: was ? was.dents : [],
+    // Straightened out, so it drives.
+    bent: [0, 0, 0, 0],
     p: [x + u[0] * 0.5, y + u[1] * 0.5, z + 0.52],
     v: [0, 0, 0],
     w: [0, 0, 0],
@@ -172,6 +223,8 @@ export function knock(
   ];
   const vn = dot(v, n);
   if (vn >= 0) return 0;
+  // The harder it hits, the more goes into folding it and the less into bouncing.
+  bounce *= Math.max(0.12, 1 + vn / 8);
   const arm = cross(at, n);
   const j = (-(1 + bounce) * vn) / (1 + dot(n, cross(spin(c, arm), at)));
   const t: V3 = [v[0] - n[0] * vn, v[1] - n[1] * vn, v[2] - n[2] * vn];
@@ -189,6 +242,56 @@ export function knock(
     c.w[i] += turn[i];
   }
   return -vn;
+}
+
+/**
+ * Folds the car where it was hit. The energy of the blow goes into the metal:
+ * stopping from `speed` at YIELD takes this many metres, less the more it has
+ * already folded there. What's next to it goes too, by how near it is.
+ * `n` points into the car, in the world's axes.
+ */
+export function fold(c: Car, i: number, n: V3, speed: number): void {
+  if (speed < DENTS_AT) return;
+  const by: V3 = [dot(n, c.r), dot(n, c.f), dot(n, c.u)];
+  const left = Math.max(0, 1 - c.folded[i] / GIVE[i]);
+  const deep =
+    Math.min(0.44, (speed * speed - DENTS_AT ** 2) / (2 * YIELD)) * left;
+  if (deep < 0.004) return;
+  const at = HULL[i];
+  c.dents.push({ at: [...at], by: [by[0] * deep, by[1] * deep, by[2] * deep] });
+  HULL.forEach((q, k) => {
+    const d = Math.hypot(q[0] - at[0], q[1] - at[1], q[2] - at[2]);
+    // A harder blow takes more of the car with it.
+    const wide = 0.9 + deep;
+    if (d > wide) return;
+    const w = (1 - (d / wide) ** 2) ** 2;
+    const by1 = Math.min(deep * w, GIVE[k] - c.folded[k]);
+    if (by1 <= 0) return;
+    c.folded[k] += by1;
+    for (let q1 = 0; q1 < 3; q1++) c.hull[k][q1] += by[q1] * by1;
+  });
+  HUBS.forEach((h, k) => {
+    const d = Math.hypot(h[0] - at[0], h[1] - at[1], h[2] - 0.3 - at[2]);
+    if (d < 0.9 && deep > 0.05)
+      c.bent[k] = Math.max(
+        -0.12,
+        Math.min(
+          0.12,
+          c.bent[k] + (by[0] || h[0]) * deep * (1 - d / 0.9) * 0.9,
+        ),
+      );
+  });
+}
+/** Which point of the body is nearest a place on it, from its centre in the world's axes. */
+export function nearest(c: Car, at: V3): number {
+  const l: V3 = [dot(at, c.r), dot(at, c.f), dot(at, c.u)];
+  let best = 0;
+  let least = Infinity;
+  c.hull.forEach((h, i) => {
+    const d = Math.hypot(h[0] - l[0], h[1] - l[1], h[2] - l[2]);
+    if (d < least) [best, least] = [i, d];
+  });
+  return best;
 }
 
 const n0: V3 = [0, 0, 1];
@@ -268,7 +371,8 @@ export function step(c: Car, ground: Terrain, input: Input, dt: number): void {
     ];
     const tv = cross(c.w, touch);
     const v: V3 = [c.v[0] + tv[0], c.v[1] + tv[1], c.v[2] + tv[2]];
-    const a = front ? c.steer : 0;
+    // A bent wheel pulls to one side.
+    const a = (front ? c.steer : 0) + c.bent[k] * 0.35;
     const way: V3 = [0, 1, 2].map(
       (i) => c.f[i] * Math.cos(a) + c.r[i] * Math.sin(a),
     ) as V3;
@@ -314,13 +418,14 @@ export function step(c: Car, ground: Terrain, input: Input, dt: number): void {
   let deepest = 0;
   const n: V3 = [0, 0, 1];
   let lift: V3 = [0, 0, 0];
-  for (const b of BODY) {
-    const at = out(c, b);
+  for (let b = 0; b < HULL.length; b++) {
+    const at = out(c, c.hull[b]);
     const [x, y] = [c.p[0] + at[0], c.p[1] + at[1]];
     const under = ground.height(x, y) - (c.p[2] + at[2]);
     if (under <= 0) continue;
     ground.normal(x, y, n);
     const hit = knock(c, at, n, [0, 0, 0], 0.22, 0.55);
+    fold(c, b, n, hit);
     c.hit = Math.max(c.hit, hit);
     const deep = under * n[2];
     if (deep > deepest) {

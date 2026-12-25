@@ -3,7 +3,16 @@
  * down the road, going over the edge, and getting to the top. No DOM and no
  * drawing, so it's tested on its own (drive.test.ts).
  */
-import { knock, out, setCar, step, type Car, type Input } from "./car";
+import {
+  fold,
+  knock,
+  nearest,
+  out,
+  setCar,
+  step,
+  type Car,
+  type Input,
+} from "./car";
 import {
   FINISH,
   N,
@@ -154,7 +163,7 @@ export function putBack(g: Drive, ground: Terrain): void {
     )
       s = Math.max(START, t.s - 18);
   const [x, y] = roadPoint(s, 1);
-  g.car = setCar(ground, x, y, headingAt(s));
+  g.car = setCar(ground, x, y, headingAt(s), g.car);
   g.s = s;
   g.d = 1;
   g.on = true;
@@ -217,17 +226,10 @@ export function tick(
         if (d < 1e-3) [na, nb, d] = [0, Math.sign(b) || 1, 1];
         const n: V3 = [(na * fx + nb * fy) / d, (na * fy - nb * fx) / d, 0];
         const speed = t.state === "backing" ? -t.v : t.v;
-        hard = Math.max(
-          hard,
-          knock(
-            c,
-            [at[0] - n[0] * 0.84, at[1] - n[1] * 0.84, 0],
-            n,
-            [fx * speed, fy * speed, 0],
-            0.15,
-            0.3,
-          ),
-        );
+        const spot: V3 = [at[0] - n[0] * 0.84, at[1] - n[1] * 0.84, 0];
+        const hit = knock(c, spot, n, [fx * speed, fy * speed, 0], 0.15, 0.3);
+        fold(c, nearest(c, spot), n, hit);
+        hard = Math.max(hard, hit);
         const push = (0.84 - Math.hypot(a - ca, b - cb)) * 0.3;
         c.p[0] += n[0] * push;
         c.p[1] += n[1] * push;
@@ -252,17 +254,10 @@ export function tick(
           if (into > 6 && !g.brushed) news.push({ type: "tree" });
           g.brushed = 0.5;
         } else {
-          hard = Math.max(
-            hard,
-            knock(
-              c,
-              [at[0] - n[0] * 0.8, at[1] - n[1] * 0.8, -0.1],
-              n,
-              [0, 0, 0],
-              0.25,
-              0.5,
-            ),
-          );
+          const spot: V3 = [at[0] - n[0] * 0.8, at[1] - n[1] * 0.8, -0.1];
+          const hit = knock(c, spot, n, [0, 0, 0], 0.25, 0.5);
+          fold(c, nearest(c, spot), n, hit);
+          hard = Math.max(hard, hit);
           const push = (t.r + 0.8 - d) * 0.5;
           c.p[0] += n[0] * push;
           c.p[1] += n[1] * push;

@@ -1559,6 +1559,13 @@ has its own page, linked from the Trollstigen session, and isn't on Things to tr
   the guard stones along the edge get knocked off. **Back on the road** (or R) puts it back where it
   left. Off a wheel onto its roof, it's put back by itself. The result counts falls and the biggest
   drop.
+- **It crumples.** A blow's energy goes into folding the car where it was hit (`fold` in `car.ts`):
+  how deep comes from the speed, the ends give more than the sills, and what has folded already
+  gives less. The points the physics collides with move in too, so a crushed car lands and rolls
+  differently, and a knocked wheel pulls to one side. `hatch.ts` draws the same blows: it pushes the
+  panels in with sharp creases, scuffs the paint, crazes the glass until it falls out, and drops the
+  mirrors and plates. Dents stay for the whole drive. **Back on the road** straightens the wheels
+  only, and **Drive it again** brings a new car.
 - **Controls:** arrows or WASD, space for the handbrake, drag to look round, or a gamepad. On a
   phone the left thumb steers and the right has gas and brake.
 - **Trucks** keep to their own side and squeeze past if you keep right. Sit in the middle and they
@@ -1573,7 +1580,7 @@ has its own page, linked from the Trollstigen session, and isn't on Things to tr
   spot was solved by laying the surveyed road over the photo: 25 points along the bends, 2.8 px off
   at the median in 1,600 px and 17 at worst (`lookout` in the builder). The photo then fades in over
   the same road.
-- **The drawing** (`scene.ts`, `models.ts`, `ground.glsl.ts`) is three.js, loaded only here. The car
+- **The drawing** (`scene.ts`, `hatch.ts` for the car, `models.ts`, `ground.glsl.ts`) is three.js, loaded only here. The car
   and trucks are modelled in code and aren't a real make. A slow machine gets fewer pixels, never
   fewer frames, and that stops by itself if fewer pixels don't help (a battery saver caps the frame
   rate whatever you draw).
@@ -1581,7 +1588,8 @@ has its own page, linked from the Trollstigen session, and isn't on Things to tr
   `/trollstigen/v1/`, and the cache rule names that folder only, because `/trollstigen/*` would
   catch the page.
 - **Checking it:** `?test` puts `window.__tr` on the page: `jump(metres)`, `pilot()` (a careful
-  driver), `hands({gas, brake, steer, hand})`, `look(yaw)`, and `without("plants")` for timing.
+  driver), `hands({gas, brake, steer, hand})`, `look(yaw)`, `new()` for a new car,
+  and `without("plants")` for timing.
 
 ## Reference implementation: Narrow nature (daily puzzle)
 
