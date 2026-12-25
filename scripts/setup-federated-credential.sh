@@ -71,6 +71,10 @@ echo "MI principal id: $MI_PRINCIPAL_ID"
 create_fed() {
   local NAME="$1"
   local SUBJECT="$2"
+  # Azure refuses a second credential with the same subject, whatever its name.
+  local EXISTING
+  EXISTING=$(az identity federated-credential list --identity-name "$MI_NAME" --resource-group "$MI_RG" --query "[?subject=='$SUBJECT'].name | [0]" -o tsv | tr -d '\r')
+  NAME="${EXISTING:-$NAME}"
   echo "Federated credential: $NAME ($SUBJECT)"
   if az identity federated-credential show --identity-name "$MI_NAME" --resource-group "$MI_RG" --name "$NAME" >/dev/null 2>&1; then
     az identity federated-credential update \
