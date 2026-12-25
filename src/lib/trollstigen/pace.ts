@@ -19,11 +19,34 @@ const PLAIN: Step[] = PIXELS.map((ratio) => ({ ratio, every: 1 }));
 /** Frames looked at before deciding. */
 const LOOK = 48;
 
-export function makePace() {
+/**
+ * Milliseconds between refreshes with nothing being drawn, so a screen held at
+ * 30 by a battery saver isn't taken for a slow machine.
+ */
+export function restingRefresh(): Promise<number> {
+  return new Promise((done) => {
+    // A hidden page gets no frames at all.
+    const late = setTimeout(() => done(1000 / 60), 400);
+    const gaps: number[] = [];
+    let last = 0;
+    const look = (now: number) => {
+      if (last) gaps.push(now - last);
+      last = now;
+      if (gaps.length < 6) requestAnimationFrame(look);
+      else {
+        clearTimeout(late);
+        done(gaps.sort((a, b) => a - b)[2]);
+      }
+    };
+    requestAnimationFrame(look);
+  });
+}
+
+/** Starts from the screen's resting refresh, in milliseconds. */
+export function makePace(resting = 1000 / 60) {
   let gaps: number[] = [];
-  /** Milliseconds between refreshes. */
-  let refresh = 1000 / 60;
-  let steps = PLAIN;
+  let refresh = Math.max(4, Math.min(34, resting));
+  let steps = refresh < 12 ? FAST : PLAIN;
   let at = 0;
   // A page that has just loaded always stumbles a little.
   let skip = 60;
@@ -76,7 +99,7 @@ export function makePace() {
       }
       const goal = refresh * steps[at].every;
       const late = sorted.filter((g) => g > goal * 1.4).length / LOOK;
-      if (late > 0.15 || mid > 21) {
+      if (late > 0.15 || mid > Math.max(21, refresh * 1.25)) {
         good = 0;
         // One hiccup is the machine's own business. Two in a row is a pattern.
         if (++bad < 2 && late < 0.6) return false;

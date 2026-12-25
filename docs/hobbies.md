@@ -1585,7 +1585,8 @@ has its own page, linked from the Trollstigen session, and isn't on Things to tr
 - **Keeping it smooth:** trees and stones get simpler with distance, far woods are drawn as fewer,
   fuller trees, whatever the fog hides is left out, and the sky and ground are drawn after what
   stands in front of them, so nothing is painted twice. Everything is compiled and sent to the
-  graphics chip before the button works. `pace.ts` watches the gaps between frames. If the machine
+  graphics chip before the button works. `pace.ts` times the screen before anything is drawn, then
+  watches the gaps between frames. If the machine
   can't keep up with a fast screen, it draws on every second refresh, because an even 60 looks
   smoother than 120 with some missing. If that isn't enough it draws fewer pixels, and it undoes
   that when it doesn't help (a battery saver, or another app keeping the chip busy). It goes back

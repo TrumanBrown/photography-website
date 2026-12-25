@@ -6,8 +6,9 @@ function play(
   hz: number,
   cost: (seconds: number, pixels: number) => number,
   seconds: number,
+  resting?: number,
 ) {
-  const pace = makePace();
+  const pace = makePace(resting);
   const refresh = 1000 / hz;
   const seen: string[] = [];
   let [now, last, free] = [0, 0, 0];
@@ -52,6 +53,9 @@ describe("the drive's pace", () => {
   it("shrugs off one hiccup", () => {
     const r = play(120, (t) => (t > 5 && t < 5.2 ? 30 : 4), 12);
     expect(r.seen).toEqual([]);
+  });
+  it("knows a battery saver from a slow machine", () => {
+    expect(play(30, () => 4, 20, 1000 / 30).seen).toEqual([]);
   });
   it("stops trying when a battery saver holds the screen at 30", () => {
     const r = play(30, () => 4, 20);

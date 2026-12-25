@@ -30,7 +30,7 @@ import {
   truckPose,
   type Drive,
 } from "./drive";
-import { makePace } from "./pace";
+import { makePace, restingRefresh } from "./pace";
 import { FINISH, START, clock, headingAt, heightAt } from "./road";
 import road from "./road.json";
 import type { Look, World } from "./scene";
@@ -523,7 +523,7 @@ export function initTrollstigen(root: HTMLElement): void {
 
   /* ----------------------------------------------------------- the loop */
 
-  const pace = makePace();
+  let pace = makePace();
   let refit = false;
   let ruts = 0;
   let scraped = 0;
@@ -858,7 +858,8 @@ export function initTrollstigen(root: HTMLElement): void {
     (navigator.hardwareConcurrency ?? 8) < 5;
   void import("./scene")
     .then((m) => m.makeWorld(canvas, lite, isDark()))
-    .then((w) => {
+    .then(async (w) => {
+      pace = makePace(await restingRefresh());
       world = w;
       w.broke = (glass) => glass > 0.35 && glassSound(glass);
       g = startDrive(w.ground, Math.random);
