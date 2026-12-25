@@ -8,6 +8,8 @@ export interface Pixels {
   W: number;
   H: number;
   d: Uint8ClampedArray;
+  /** The row the first one stands for, when these are a slice of something taller. */
+  y0?: number;
 }
 
 export const hex = (h: string): RGB => [

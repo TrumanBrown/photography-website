@@ -1,0 +1,664 @@
+{
+ "W": 820,
+ "H": 640,
+ "horizon": 300,
+ "span": 64,
+ "views": {
+  "shore": {
+   "up": 260,
+   "span": 64,
+   "layers": [
+    {
+     "near": 34,
+     "far": 120,
+     "kinds": [
+      "tree",
+      "meadow",
+      "rock",
+      "sea",
+      "built",
+      "snow"
+     ]
+    },
+    {
+     "near": 4,
+     "far": 34,
+     "kinds": [
+      "sea",
+      "tree",
+      "meadow",
+      "rock",
+      "built"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "The Brothers",
+     "ft": 6842,
+     "x": 381,
+     "y": 276,
+     "layer": 0
+    },
+    {
+     "name": "Mount Constance",
+     "ft": 7756,
+     "x": 559,
+     "y": 272,
+     "layer": 0
+    }
+   ]
+  },
+  "volcano": {
+   "up": 420,
+   "span": 64,
+   "layers": [
+    {
+     "near": 5,
+     "far": 110,
+     "kinds": [
+      "jungle",
+      "meadow",
+      "rock",
+      "built"
+     ]
+    },
+    {
+     "near": 2.4,
+     "far": 5,
+     "kinds": [
+      "meadow",
+      "jungle",
+      "built",
+      "rock"
+     ]
+    },
+    {
+     "near": 0.6,
+     "far": 2.4,
+     "kinds": [
+      "meadow",
+      "jungle",
+      "built",
+      "rock"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "Arenal Volcano",
+     "ft": 5479,
+     "x": 398,
+     "y": 167,
+     "layer": 0
+    }
+   ]
+  },
+  "fjord": {
+   "up": 420,
+   "span": 64,
+   "layers": [
+    {
+     "near": 6,
+     "far": 110,
+     "kinds": [
+      "rock",
+      "tree",
+      "meadow",
+      "sea",
+      "snow",
+      "built",
+      "scrub"
+     ]
+    },
+    {
+     "near": 2,
+     "far": 6,
+     "kinds": [
+      "tree",
+      "rock",
+      "sea",
+      "meadow",
+      "snow",
+      "built",
+      "scrub"
+     ]
+    },
+    {
+     "near": 0.6,
+     "far": 2,
+     "kinds": [
+      "tree",
+      "rock",
+      "sea",
+      "meadow"
+     ]
+    }
+   ],
+   "marks": []
+  },
+  "kalalau": {
+   "up": 450,
+   "span": 64,
+   "layers": [
+    {
+     "near": 4,
+     "far": 110,
+     "kinds": [
+      "tan",
+      "jungle",
+      "sea",
+      "pasture",
+      "scrub"
+     ]
+    },
+    {
+     "near": 1.9,
+     "far": 4,
+     "kinds": [
+      "tan",
+      "jungle",
+      "pasture",
+      "scrub",
+      "sea"
+     ]
+    },
+    {
+     "near": 0.9,
+     "far": 1.9,
+     "kinds": [
+      "jungle",
+      "pasture",
+      "tan",
+      "scrub"
+     ]
+    }
+   ],
+   "marks": []
+  },
+  "baker": {
+   "up": 500,
+   "span": 64,
+   "layers": [
+    {
+     "near": 9,
+     "far": 110,
+     "kinds": [
+      "snow",
+      "rock",
+      "tree",
+      "meadow",
+      "sea"
+     ]
+    },
+    {
+     "near": 4,
+     "far": 9,
+     "kinds": [
+      "tree",
+      "meadow",
+      "rock",
+      "snow",
+      "built",
+      "sea"
+     ]
+    },
+    {
+     "near": 1.2,
+     "far": 4,
+     "kinds": [
+      "meadow",
+      "tree",
+      "rock",
+      "snow",
+      "built"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "Mount Baker",
+     "ft": 10781,
+     "x": 501,
+     "y": 210,
+     "layer": 0
+    }
+   ]
+  },
+  "rainier": {
+   "up": 500,
+   "span": 64,
+   "layers": [
+    {
+     "near": 8,
+     "far": 110,
+     "kinds": [
+      "rock",
+      "snow",
+      "tree",
+      "pasture",
+      "sea"
+     ]
+    },
+    {
+     "near": 3,
+     "far": 8,
+     "kinds": [
+      "tree",
+      "rock",
+      "pasture",
+      "snow",
+      "sea"
+     ]
+    },
+    {
+     "near": 1,
+     "far": 3,
+     "kinds": [
+      "tree",
+      "rock",
+      "pasture",
+      "sea",
+      "snow"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "Mount Rainier",
+     "ft": 14410,
+     "x": 414,
+     "y": 155,
+     "layer": 0
+    }
+   ]
+  },
+  "gorge": {
+   "up": 450,
+   "span": 64,
+   "layers": [
+    {
+     "near": 6,
+     "far": 110,
+     "kinds": [
+      "rock",
+      "pasture",
+      "jungle",
+      "sea",
+      "snow",
+      "built"
+     ]
+    },
+    {
+     "near": 3,
+     "far": 6,
+     "kinds": [
+      "rock",
+      "pasture",
+      "jungle",
+      "sea",
+      "built",
+      "snow"
+     ]
+    },
+    {
+     "near": 1,
+     "far": 3,
+     "kinds": [
+      "rock",
+      "pasture",
+      "jungle",
+      "sea",
+      "built",
+      "snow"
+     ]
+    }
+   ],
+   "marks": []
+  },
+  "teide": {
+   "up": 450,
+   "span": 64,
+   "layers": [
+    {
+     "near": 5.5,
+     "far": 110,
+     "kinds": [
+      "tan",
+      "dry",
+      "sea",
+      "sage",
+      "built"
+     ]
+    },
+    {
+     "near": 3,
+     "far": 5.5,
+     "kinds": [
+      "tan",
+      "dry",
+      "sage",
+      "built"
+     ]
+    },
+    {
+     "near": 1.3,
+     "far": 3,
+     "kinds": [
+      "tan",
+      "dry",
+      "sage",
+      "built",
+      "jungle"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "Teide",
+     "ft": 12188,
+     "x": 349,
+     "y": 211,
+     "layer": 0
+    }
+   ]
+  },
+  "lhasa": {
+   "up": 450,
+   "span": 64,
+   "layers": [
+    {
+     "near": 8,
+     "far": 110,
+     "kinds": [
+      "dry",
+      "tan",
+      "broadleaf",
+      "built",
+      "pasture",
+      "sea",
+      "snow"
+     ]
+    },
+    {
+     "near": 2.4,
+     "far": 8,
+     "kinds": [
+      "dry",
+      "broadleaf",
+      "built",
+      "tan",
+      "pasture",
+      "sea",
+      "snow"
+     ]
+    },
+    {
+     "near": 0.6,
+     "far": 2.4,
+     "kinds": [
+      "dry",
+      "built",
+      "broadleaf",
+      "tan",
+      "sea",
+      "pasture",
+      "snow"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "Potala Palace",
+     "ft": 12000,
+     "x": 498,
+     "y": 362,
+     "layer": 2
+    }
+   ]
+  },
+  "yamdrok": {
+   "up": 600,
+   "span": 64,
+   "layers": [
+    {
+     "near": 14,
+     "far": 120,
+     "kinds": [
+      "dry",
+      "sea",
+      "tan",
+      "snow",
+      "built"
+     ]
+    },
+    {
+     "near": 4,
+     "far": 14,
+     "kinds": [
+      "sea",
+      "dry",
+      "tan",
+      "snow",
+      "built"
+     ]
+    },
+    {
+     "near": 1,
+     "far": 4,
+     "kinds": [
+      "dry",
+      "sea",
+      "tan",
+      "snow",
+      "pasture",
+      "built"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "Nojin Kangsang",
+     "ft": 23641,
+     "x": 540,
+     "y": 266,
+     "layer": 0
+    }
+   ]
+  },
+  "rongbuk": {
+   "up": 600,
+   "span": 46,
+   "layers": [
+    {
+     "near": 11,
+     "far": 110,
+     "kinds": [
+      "rock",
+      "snow",
+      "pasture",
+      "tan",
+      "sea"
+     ]
+    },
+    {
+     "near": 4,
+     "far": 11,
+     "kinds": [
+      "rock",
+      "snow",
+      "sea",
+      "pasture"
+     ]
+    },
+    {
+     "near": 1.2,
+     "far": 4,
+     "kinds": [
+      "rock",
+      "snow",
+      "sea",
+      "pasture"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "Everest",
+     "ft": 29032,
+     "x": 389,
+     "y": 111,
+     "layer": 0
+    }
+   ]
+  },
+  "northcol": {
+   "up": 450,
+   "span": 64,
+   "layers": [
+    {
+     "near": 4.6,
+     "far": 110,
+     "kinds": [
+      "snow",
+      "rock",
+      "tan",
+      "sea"
+     ]
+    },
+    {
+     "near": 2.4,
+     "far": 4.6,
+     "kinds": [
+      "snow",
+      "rock"
+     ]
+    },
+    {
+     "near": 0.8,
+     "far": 2.4,
+     "kinds": [
+      "snow",
+      "rock"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "Everest",
+     "ft": 29032,
+     "x": 421,
+     "y": 127,
+     "layer": 0
+    }
+   ]
+  },
+  "ridge": {
+   "up": 900,
+   "span": 64,
+   "layers": [
+    {
+     "near": 16,
+     "far": 120,
+     "kinds": [
+      "snow",
+      "rock",
+      "dry",
+      "sea",
+      "jungle"
+     ]
+    },
+    {
+     "near": 5,
+     "far": 16,
+     "kinds": [
+      "snow",
+      "rock",
+      "dry"
+     ]
+    },
+    {
+     "near": 1.4,
+     "far": 5,
+     "kinds": [
+      "rock",
+      "snow"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "Cho Oyu",
+     "ft": 26864,
+     "x": 331,
+     "y": 288,
+     "layer": 0
+    },
+    {
+     "name": "Gyachung Kang",
+     "ft": 26089,
+     "x": 443,
+     "y": 291,
+     "layer": 0
+    }
+   ]
+  },
+  "summit": {
+   "up": 700,
+   "span": 64,
+   "layers": [
+    {
+     "near": 30,
+     "far": 140,
+     "kinds": [
+      "rock",
+      "snow",
+      "dry",
+      "jungle",
+      "pasture",
+      "tan",
+      "sea"
+     ]
+    },
+    {
+     "near": 8,
+     "far": 30,
+     "kinds": [
+      "rock",
+      "snow",
+      "dry",
+      "jungle",
+      "sea",
+      "tan"
+     ]
+    },
+    {
+     "near": 1.6,
+     "far": 8,
+     "kinds": [
+      "rock",
+      "snow",
+      "dry",
+      "sea"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "name": "Makalu",
+     "ft": 27838,
+     "x": 489,
+     "y": 312,
+     "layer": 1
+    },
+    {
+     "name": "Kangchenjunga",
+     "ft": 28169,
+     "x": 240,
+     "y": 307,
+     "layer": 0
+    }
+   ]
+  }
+ }
+}

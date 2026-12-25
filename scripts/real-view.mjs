@@ -421,7 +421,11 @@ function stand(put, kind, x, y, tall, haze, seed) {
 
 /**
  * Draw what's seen from `eye` looking along `bearing`. `span` degrees across
- * `W` pixels, the horizon on row `horizon`, `tall` stretches heights.
+ * `W` pixels, the horizon on row `horizon`, `tall` stretches heights. `near`
+ * and `far` (km) draw only the land between them, for a scene in layers.
+ * Snow steeper than `crag` is bare rock, and `band` ([metres, metres, kind])
+ * is a belt of other rock across it, like Everest's Yellow Band. `relief`
+ * above 1 shades gentle ground as if it were steeper.
  * Returns the picture (a byte a pixel: kind * 32 + light * 8 + haze, kind 0
  * is sky) and `kinds`, the palettes kinds 1 to 7 stand for.
  */
@@ -440,12 +444,16 @@ export async function realView({
   grass,
   snowline = Infinity,
   near = 0.035,
+  far = 120,
   stands = true,
+  crag = Infinity,
+  band,
+  relief = 1,
 }) {
   const eyeH = ground + lift;
   const perDeg = W / span;
   const steps = [];
-  for (let d = near; d < 120; d *= 1.0105) steps.push(d);
+  for (let d = near; d < far; d *= 1.0105) steps.push(d);
   const tone = await tones(eye, ground, 14);
   if (trees) tone.tree = trees;
   if (bare) tone.bare = bare;
@@ -519,16 +527,21 @@ export async function realView({
         (grid[j][c + reach] - grid[j][c - reach]) / across,
         (grid[j3][c] - raw) / ((steps[j3] - d) * 1000 || 1),
       );
-      const water = (cls === 80 && lean < 0.14) || (cls === 0 && raw <= 1);
-      const z = water && raw < 0 && cls === 0 ? 0 : raw;
+      const water =
+        (cls === 80 && lean < 0.14) ||
+        (cls === 0 && raw <= 1) ||
+        // Surf and cloud shadow the land cover takes for sand.
+        (cls === 60 && raw <= 0.5);
+      const z = water && raw < 1 && cls !== 80 ? 0 : raw;
       const top = rowOf(z, d);
       const next = j ? rowOf(grid[j - 1][c], steps[j - 1]) : H;
       if (top >= H || top >= next + 1) continue;
       const dx = (grid[j][c + reach] - grid[j][c - reach]) / across;
       const dz = (grid[j3][c] - raw) / ((steps[j3] - d) * 1000 || 1);
       const steep = Math.hypot(dx, dz);
-      const lit = (dx * 0.62 + dz * 0.35 + 0.7) / Math.hypot(dx, dz, 1);
-      const light = lit > 0.92 ? 3 : lit > 0.64 ? 2 : lit > 0.34 ? 1 : 0;
+      const [rx, rz] = [dx * relief, dz * relief];
+      const lit = (rx * 0.62 + rz * 0.35 + 0.7) / Math.hypot(rx, rz, 1);
+      const lightHere = lit > 0.92 ? 3 : lit > 0.64 ? 2 : lit > 0.34 ? 1 : 0;
       const kind = water
         ? "sea"
         : cls === 10 || cls === 95
@@ -557,6 +570,26 @@ export async function realView({
       for (let y = y0; y < y1; y++) {
         const n = noise(x, y);
         let k = kind;
+        let light = lightHere;
+        // Under a layer's nearest ground there's nothing to draw, so it
+        // carries on as what's beside it, never as a smear down the picture.
+        if (!j && near > 0.3 && y > y0 + 3) {
+          const from =
+            c +
+            (patch(x / 26, y / 15) + patch(x / 8, y / 6 + 40) * 0.5) *
+              (y - y0) *
+              1.6;
+          const at = Math.max(0, Math.min(W - 1, Math.round(from) - M));
+          const side =
+            kindBuf[Math.max(0, y0 - 1 - Math.floor(n * 3)) * W + at];
+          if (side >= 0 && names[side] !== "sea" && names[side] !== "built") {
+            k = names[side];
+            light = Math.max(
+              0,
+              Math.min(3, Math.round(1.6 + patch(x / 17, y / 12) * 3.4)),
+            );
+          }
+        }
         // A winter view: snow over everything but water and most of the trees.
         if (z > snowline + patch(x / 9, y / 4) * 260 && k !== "sea")
           if (k !== tone.tree || patch(x / 4 + 9, y / 2.4) + n * 0.2 > 0.14)
@@ -568,6 +601,14 @@ export async function realView({
           k !== "sea"
         )
           k = tone.bare === "salt" ? "rock" : tone.bare;
+        if (
+          k === "snow" &&
+          steep + (light < 2 ? 0.12 : 0) >
+            crag + patch(x / 3.2, y / 6) * 0.5 + patch(x / 11, y / 5) * 0.35
+        ) {
+          const at = z + patch(x / 30, 5) * 130;
+          k = band && at > band[0] && at < band[1] ? band[2] : tone.bare;
+        }
         let l = light;
         if (k === "sea") l = n > 0.88 ? 3 : n < 0.1 ? 1 : 2;
         else if (k === "built")

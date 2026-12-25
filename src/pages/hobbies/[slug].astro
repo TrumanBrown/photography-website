@@ -20,6 +20,7 @@ import OutOfPlace from "@/components/hobbies/OutOfPlace.astro";
 import HowHigh from "@/components/hobbies/HowHigh.astro";
 import Downstream from "@/components/hobbies/Downstream.astro";
 import WhatWasThat from "@/components/hobbies/WhatWasThat.astro";
+import SeaToEverest from "@/components/hobbies/SeaToEverest.astro";
 import Lightbox from "@/components/Lightbox.astro";
 import { hobbySlug, isPhotoGame } from "@/lib/hobbies";
 import { hobbyFacts } from "@/lib/hobby-facts";
@@ -62,7 +63,10 @@ const facts = hobbyFacts(entry);
 const slug = hobbySlug(entry);
 // The daily puzzles take the whole screen: no header, no footer, and each
 // one's own title panel holds the page's name (DayList.astro and the rest).
-const game = Boolean(dayList) || entry.data.kind === "puzzle";
+const game =
+  Boolean(dayList) ||
+  entry.data.kind === "puzzle" ||
+  interactive === "sea-to-everest";
 // A game made of my photos keeps the header and footer and has the rest of
 // the page to itself: its question is the heading (WhatWasThat.astro).
 const photoGame = isPhotoGame(entry);
@@ -118,6 +122,13 @@ const hasPlate = Object.keys(
     interactive === "what-was-that" && (
       <div class="toy" data-toy={slug}>
         <WhatWasThat title={title} />
+      </div>
+    )
+  }
+  {
+    interactive === "sea-to-everest" && (
+      <div class="toy" data-toy={slug}>
+        <SeaToEverest title={title} />
       </div>
     )
   }

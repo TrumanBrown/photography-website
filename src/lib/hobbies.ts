@@ -62,6 +62,7 @@ const VERBS: Record<string, string> = {
   hiking: 'Walk a trail',
   'earth-day': 'Guess the date',
   'what-was-that': 'Take a guess',
+  'sea-to-everest': 'Start climbing',
 };
 
 export function hobbyVerb(slug: string): string {

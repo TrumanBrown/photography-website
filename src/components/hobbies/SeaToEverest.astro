@@ -1,0 +1,206 @@
+---
+/**
+ * Sea to Everest: scroll up from the sea floor off Seattle to the top of
+ * Everest, one CSS pixel to the foot, past my photos hung at the heights I
+ * took them. A pixel cliff with the real views behind it; the page's own
+ * scroll is the climb.
+ *
+ * The daily puzzles' look (src/styles/pixel-game.css, under .dl); this file's
+ * own styles are under .ev. @/lib/everest/climb runs it, bound by
+ * [data-ev-*]. The photos are here as plain figures, lowest first, and the
+ * script hangs them. A photo whose session isn't in this build is left out.
+ */
+import { getCollection } from "astro:content";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Lightbox from "@/components/Lightbox.astro";
+import data from "@/lib/everest/photos.json";
+import { moreOfAnimal } from "@/lib/find-build";
+import { formatExif, sessionSlug } from "@/lib/sessions";
+import "@/styles/pixel-game.css";
+import "@/styles/everest.css";
+
+interface Props {
+  title?: string;
+}
+const { title = "Sea to Everest" } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/content/sessions/*/images/*.{jpg,jpeg,JPG,JPEG}",
+);
+const sessions = await getCollection("sessions");
+const more = await moreOfAnimal(sessions);
+const feet = (n: number) =>
+  `${n < 0 ? "−" : ""}${Math.abs(n).toLocaleString("en-US")} ft`;
+
+const photos = (
+  await Promise.all(
+    data.photos.map(async (p) => {
+      const entry = sessions.find((s) => sessionSlug(s) === p.slug);
+      const img = entry?.data.images.find((i) => i.file === p.file);
+      const load = images[`/src/content/sessions/${p.slug}/images/${p.file}`];
+      if (!img || !load) {
+        if (entry)
+          console.warn(
+            `Sea to Everest: ${p.slug} has no ${p.file}, so it's left out.`,
+          );
+        return null;
+      }
+      const src = (await load()).default;
+      const [small, mid, large, view] = await Promise.all(
+        [480, 800, 1200, 1600].map((width) =>
+          getImage({ src, width: Math.min(width, src.width), format: "webp" }),
+        ),
+      );
+      return {
+        ...p,
+        top: p.strip === "top",
+        label: `${p.about ? "About " : ""}${feet(p.ft)}`,
+        src: small.src,
+        srcset: `${small.src} 480w, ${mid.src} 800w, ${large.src} 1200w`,
+        view: view.src,
+        full: img.fullUrl ?? src.src,
+        w: img.width,
+        h: img.height,
+        caption: img.caption ?? p.name,
+        alt: img.alt || img.caption || p.name,
+        exif: formatExif(img.exif),
+        more: more(img.caption),
+      };
+    }),
+  )
+).filter((p) => p !== null);
+---
+
+<div class="ev-tall" data-ev-tall></div>
+<div class="dl ev" data-everest>
+  <canvas class="ev-canvas" data-ev-canvas aria-hidden="true"></canvas>
+  <div class="ev-marks" data-ev-marks aria-hidden="true"></div>
+  <div id="ev-photos" class="ev-prints" data-ev-prints>
+    {
+      photos.map((p) => (
+        <figure
+          class="ev-photo"
+          data-ev-photo={p.id}
+          data-ft={p.ft}
+          data-ratio={(p.w / p.h).toFixed(4)}
+          data-top={p.top ? "true" : undefined}
+          data-place={p.place}
+        >
+          <a
+            href={p.view}
+            data-pswp-full={p.full}
+            data-pswp-width={p.w}
+            data-pswp-height={p.h}
+            data-pswp-caption={p.caption}
+            data-pswp-animal={p.more?.animal}
+            data-pswp-more={p.more?.text}
+            data-pswp-exif={p.exif}
+            data-pswp-session={p.slug}
+            data-pswp-filename={p.file}
+            draggable="false"
+            aria-label={`${p.name}, ${p.top ? "" : `${p.label}, `}${p.place}`}
+          >
+            <img
+              data-src={p.src}
+              data-srcset={p.srcset}
+              alt={p.alt}
+              width={p.w}
+              height={p.h}
+              decoding="async"
+              draggable="false"
+            />
+            <span class="ev-count dl-px15" data-ev-count hidden />
+          </a>
+          <figcaption>
+            <span class="ev-name">{p.name}</span>
+            <span class="ev-at dl-px15">
+              {p.top ? p.place : `${p.label} · ${p.place}`}
+            </span>
+          </figcaption>
+        </figure>
+      ))
+    }
+    {
+      data.facts.map(([ft, text]) => (
+        <p class="ev-note" data-ev-note data-ft={ft}>
+          <b class="dl-px25">{feet(Number(ft))}</b>
+          <span>{text}</span>
+        </p>
+      ))
+    }
+  </div>
+  <i class="ev-flash" data-ev-flash aria-hidden="true"></i>
+
+  <div class="dl-ui ev-ui">
+    <header class="dl-panel ev-title">
+      <a class="dl-key dl-key-small dl-back" href="/hobbies/"
+        ><span aria-hidden="true">←</span>
+        <span class="ev-back-word">Things to try</span></a
+      >
+      <h1 class="dl-px25">{title}</h1>
+      <p class="ev-ft dl-px25"><span data-ev-ft>0</span> <i>ft</i></p>
+      <p class="ev-where dl-px15" data-ev-where>Sea level</p>
+      <p class="ev-air dl-px15" data-ev-air></p>
+      <div class="ev-rules">
+        <p>
+          My photos hang at the heights I took them. One pixel is one foot, all
+          the way up.
+        </p>
+      </div>
+    </header>
+
+    <p class="ev-view dl-px15">
+      <span data-ev-view></span><i data-ev-seen></i>
+    </p>
+
+    <div
+      class="ev-rail"
+      data-ev-rail
+      role="slider"
+      tabindex="0"
+      aria-label="Height"
+      aria-orientation="vertical"
+      aria-valuemin="-282"
+      aria-valuemax="29032"
+      aria-valuenow="0"
+    >
+      <div class="ev-ticks" data-ev-ticks aria-hidden="true"></div>
+      <u class="ev-knob" data-ev-knob aria-hidden="true"></u>
+    </div>
+
+    <div class="ev-foot">
+      <p class="ev-hint dl-px15">
+        <span class="ev-hint-up" aria-hidden="true">▲</span> Scroll up, or hold Climb
+      </p>
+      <button type="button" class="dl-key dl-key-amber ev-go" data-ev-go
+        ><span data-ev-go-word>Climb</span></button
+      >
+      <span data-ev-sound></span>
+    </div>
+
+    <section class="dl-panel ev-end" data-ev-end hidden aria-label="At the top">
+      <h2 class="dl-px25">You're on top of Everest</h2>
+      <p class="ev-took dl-px15" data-ev-took></p>
+      <p>
+        The highest photo here is from a pass on the way into the Everest
+        reserve, about 17,200 ft. I took this one of the north face from about
+        16,400 ft.
+      </p>
+      <p class="ev-end-keys">
+        <button type="button" class="dl-key dl-key-small" data-ev-copy
+          >Copy a line to share</button
+        >
+        <span class="dl-px15" data-ev-said aria-live="polite"></span>
+      </p>
+    </section>
+  </div>
+</div>
+<Lightbox gallerySelector="#ev-photos" />
+
+<script>
+  import { initClimb } from "@/lib/everest/climb";
+
+  const root = document.querySelector<HTMLElement>("[data-everest]");
+  if (root) initClimb(root);
+</script>

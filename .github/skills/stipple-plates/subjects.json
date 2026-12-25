@@ -439,6 +439,21 @@
     "rim": 0.8,
     "floor": 0.05
   },
+  "sea-to-everest": {
+    "note": "Yak · Namtso, Tibet",
+    "src": "nagqu-may-2026/DSC00077.JPEG",
+    "flip": true,
+    "fill": [0.82, 0.8],
+    "cy": 0.5,
+    "weight": 0.42,
+    "exclude": [
+      [
+        [0.568, 0.608], [0.53, 0.622], [0.495, 0.618], [0.455, 0.617],
+        [0.42, 0.648], [0.405, 0.685], [0.401, 0.745], [0.38, 0.772],
+        [0.383, 0.815], [0.6, 0.72]
+      ]
+    ]
+  },
   "herping-drive": {
     "note": "Night drive roadside: sword fern, skunk cabbage, Douglas fir, western red cedar and moss-hung limbs · public-domain and CC0 photos from Wikimedia Commons",
     "kind": "drive",

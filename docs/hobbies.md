@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands, five daily puzzles and a photo game are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream and One day on Earth are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos.
+> Status: the shell, six islands, five daily puzzles and two photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream and One day on Earth are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
 
 ---
 
@@ -475,13 +475,13 @@ Like the other islands, the loop pauses offscreen and when the tab is hidden, an
 ## Daily puzzles
 
 Things to try has three groups: **Daily puzzles** on top, **Hobbies** under them and **My photos**
-([What was that?](#what-was-that), since 2026-12-24) last, on /hobbies/ and in the band at the foot
+([What was that?](#what-was-that) and [Sea to Everest](#sea-to-everest)) last, on /hobbies/ and in the band at the foot
 of /photographs/. A hobby JSON with `"kind": "puzzle"` is a daily
 puzzle: `sortHobbies` puts the puzzles first, the page shows them under their own heading, and
 their page takes the whole screen with no header or footer, as Narrow nature's does
 ([src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro)). Truman picked this
 over a separate top-level section on 2026-11-28: no URL moves, no new menu item, and the hobbies
-stay findable. Every count says the same thing, "6 hobbies, 5 daily puzzles and a photo game"
+stay findable. Every count says the same thing, "6 hobbies, 5 daily puzzles and 2 photo games"
 (`thingsToTryLine` in [src/lib/hobbies.ts](../src/lib/hobbies.ts)).
 
 The front door's Things to try row shows only Narrow nature and the hobbies (`frontDoorPlates`),
@@ -2699,6 +2699,38 @@ Left out on purpose:
 3. Rounds are dealt ten at a time, so new ones wait until there are thirty. The first ten stay as they are, since people compare them.
 4. `npx vitest run src/lib/hobbies/what-was-that.test.ts` checks the answers, the clue, the names, and that every picture is there and used once.
 
+## Sea to Everest
+
+`/hobbies/sea-to-everest/` is one page you climb. It starts on the shore of Puget Sound and ends on top of Everest, and one CSS pixel is one foot the whole way up. 98 of my photos hang beside a pixel cliff at the heights I took them, and behind the cliff is the real view from a real place at about that height.
+
+| Part                    | Where                                                                                                                                   |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Page entry              | `src/content/hobbies/sea-to-everest.json`, `"kind": "photos"`. `[slug].astro` gives it the whole screen, like the puzzles               |
+| Markup and styles       | [SeaToEverest.astro](../src/components/hobbies/SeaToEverest.astro), [everest.css](../src/styles/everest.css) over `pixel-game.css`      |
+| The page's behaviour    | [climb.ts](../src/lib/everest/climb.ts): scrolling, the Climb key, the ruler, the panels, the animals and the weather                   |
+| What stands at a height | [world.ts](../src/lib/everest/world.ts): the views, the light, what the cliff is made of, the way up, the camps, the animals            |
+| Painting the cliff      | [cliff.ts](../src/lib/everest/cliff.ts) and [hiker.ts](../src/lib/everest/hiker.ts), in [worker.ts](../src/lib/everest/worker.ts)       |
+| Drawing it              | [gl.ts](../src/lib/everest/gl.ts), WebGL2                                                                                               |
+| Where each photo hangs  | [hang.ts](../src/lib/everest/hang.ts), tested on five screen shapes in `hang.test.ts`                                                   |
+| Photos, facts, summits  | `src/lib/everest/photos.json`                                                                                                           |
+| The views and sprites   | `public/sea-to-everest/v1/`, made by [build-sea-to-everest.mjs](../scripts/build-sea-to-everest.mjs), with `views.json`; `animals.json` |
+
+**The scroll is the climb.** A tall empty element gives the page its 29,314 px, and everything you see is in one fixed layer. Each frame takes a smoothed height and moves the picture and the photos from it together, so they can't slip against each other. The hiker stays at one spot on the screen, on the line of the horizon, and the cliff goes past him.
+
+**The views are real.** Each of the 14 is drawn by `scripts/real-view.mjs` (the hiking page's engine) from a real spot, in three layers by distance: about the last mile or two, the middle, and everything past that. Each layer slides at the speed that distance would really move as you climb, so near ridges drop away and show what's behind them. A layer is one byte a pixel (what the ground is, how lit, how far), and the page colours it for the hour, so the same picture does noon and night. The views change over behind something that crosses the screen: the roof of the forest, a bank of cloud, blowing snow.
+
+**The day.** The climb takes a day: dawn at low tide, noon in the Cascades, sunset under Everest, the last camps by headlamp and sunrise at the top. `DAY` in world.ts holds the sky and light at each height. The site's own dark mode doesn't change it.
+
+**The cliff** is painted 128 rows at a time in the worker, from `COVERS` in world.ts: broken blocks, strata, basalt columns or ice, with turf, trees, ledges and icicles. Each slice is painted once, sent to the GPU, and dropped when it's far off the screen.
+
+**The photos** are cut into rows of up to three (one on a phone) by `hang()`. Every print covers the height it was taken at. Where too many were taken at the same height, they share a peg as a stack and take turns, so none is left out. Heights that say "about" come from the terrain at a public place, the others from my own iNaturalist records or a published height, and no exact spot is given for an animal.
+
+**The animals** are cut out of my own photos and shrunk to pixels.
+
+To add a photo, put its session, file, height, name and place in `photos.json` and run `npx vitest run src/lib/everest`. To change a view, edit `VIEWS` in the build script and run it with `--sheet` for a contact sheet of each view at the bottom, middle and top of its stretch. `--try '[{...}]'` draws candidates side by side without saving them.
+
+`?climb` on the address adds `__climb.to(feet)` to the console, and `#12000` opens the page at that height.
+
 ## Photo galleries (`hobby-media`)
 
 Any hobby can show a photo gallery, a hero image up top plus a thumbnail grid, each click opening the full-resolution original in the same PhotoSwipe lightbox the photography pages use. It's driven by the optional `media` field on the hobby (`hero` + `gallery`), with `mediaTitle` setting the heading (e.g. "My tank"). The render lives in [src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro) and only appears when `media` is present.
@@ -2753,7 +2785,7 @@ The section pairs each playful interactive with something real and personal, so 
 - **Birding**: my life list from iNaturalist, written into the page at build time with the rarest species as cards, plus a written "spark bird" story beside my own photo of that bird.
 - **Herping**: the game's reveal photos are real CC-licensed shots, and below the game a live world map heat-maps every reptile and amphibian I've logged on iNaturalist in tints of ink, on a coarse grid. Tap a country (or the US, then a state) to zoom in to each find and a details grid, with a Reptiles/Amphibians toggle.
 - **Hiking**: Trails I've walked, under the walk: the hikes in my photo archive, newest first, each a card that opens its session ([below](#trails-ive-walked-hiking)).
-- **What was that?**: the photos are the game, and they're all mine.
+- **What was that?** and **Sea to Everest**: the photos are the game, and they're all mine.
 
 New hobbies should follow the same pattern: build the game, then add a real personal artifact (photos, a map of real trips, real observations, and so on).
 

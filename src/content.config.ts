@@ -164,6 +164,7 @@ const hobbies = defineCollection({
         "downstream",
         "earth-day",
         "what-was-that",
+        "sea-to-everest",
       ])
       .nullable()
       .optional(),

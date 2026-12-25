@@ -52,7 +52,8 @@ const SKIES: Record<string, string[]> = {
 export const skyOf = (w: Pick<Walk, "sky">, dark: boolean): RGB[] =>
   SKIES[dark ? "night" : (w.sky ?? "blue")].map(hex);
 
-function put(f: Pixels, x: number, y: number, c: RGB): void {
+export function put(f: Pixels, x: number, y: number, c: RGB): void {
+  if (f.y0) y -= f.y0;
   if (x < 0 || y < 0 || x >= f.W || y >= f.H) return;
   const i = (y * f.W + x) * 4;
   f.d[i] = c[0];
@@ -372,7 +373,7 @@ const COVER: Record<string, Cover> = {
     ],
   },
 };
-const PLANT = {
+export const PLANT = {
   /** A fir with snow on the side the wind comes from. */
   snowfir: ["#14301f", "#27503a", "#b9cbe4", "#f3f7fd"],
   fir: ["#12301c", "#1f4a29", "#2f6635", "#4a8344"],
@@ -389,10 +390,10 @@ const PLANT = {
   trail: ["#6e5638", "#a58658", "#c9a975", "#dcc291"],
   petal: ["#ffffff", "#e6c84f", "#b77fc9", "#e2744e"],
 };
-type Shades = Record<keyof typeof PLANT, RGB[]>;
+export type Shades = Record<keyof typeof PLANT, RGB[]>;
 
 /** Smooth noise, -0.5 to 0.5. */
-function patch(x: number, y: number): number {
+export function patch(x: number, y: number): number {
   const i = Math.floor(x);
   const j = Math.floor(y);
   const u = x - i;
@@ -453,7 +454,7 @@ function pine(f: Pixels, C: Shades, x: number, y: number, tall: number): void {
 }
 
 /** A rounded clump, lit from the upper left. */
-function blob(
+export function blob(
   f: Pixels,
   s: RGB[],
   cx: number,
@@ -473,7 +474,7 @@ function blob(
     }
 }
 
-function stem(
+export function stem(
   f: Pixels,
   from: [number, number],
   turn: number,
@@ -492,7 +493,7 @@ function stem(
   }
 }
 
-function plant(
+export function plant(
   f: Pixels,
   C: Shades,
   kind: string,

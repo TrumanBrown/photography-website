@@ -113,6 +113,12 @@
       }
     },
     {
+      "route": "/sea-to-everest/*",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
       "route": "/tide-coast/*",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"

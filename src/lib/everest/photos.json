@@ -1,0 +1,1035 @@
+{
+ "photos": [
+  {
+   "id": "dv7",
+   "slug": "death-valley-nov-2026",
+   "file": "DSC01356.JPG",
+   "ft": -282,
+   "pr": 2,
+   "name": "Salt crust at Badwater Basin",
+   "place": "Death Valley, California"
+  },
+  {
+   "id": "dv4",
+   "slug": "death-valley-nov-2026",
+   "file": "DSC01337.JPG",
+   "ft": -282,
+   "pr": 1,
+   "name": "Badwater Basin",
+   "place": "Death Valley, California"
+  },
+  {
+   "id": "dv41",
+   "slug": "death-valley-nov-2026",
+   "file": "DSC01779.JPG",
+   "ft": -190,
+   "pr": 1,
+   "name": "Common raven",
+   "place": "Death Valley, California",
+   "about": true
+  },
+  {
+   "id": "na11",
+   "slug": "napali-coast-hi-oct-2025",
+   "file": "IMG_7470.jpg",
+   "ft": 0,
+   "pr": 1,
+   "name": "Spinner dolphins",
+   "place": "Napali Coast, Hawaii",
+   "strip": "sea"
+  },
+  {
+   "id": "ps4",
+   "slug": "may-tidepooling-and-animals",
+   "file": "DSC00845.JPEG",
+   "ft": 5,
+   "pr": 1,
+   "name": "Armed hermit crab",
+   "place": "Puget Sound, Washington",
+   "strip": "sea"
+  },
+  {
+   "id": "ww3",
+   "slug": "western-washington-tidepooling-jan-2026",
+   "file": "DSC02149.JPG",
+   "ft": 16,
+   "pr": 1,
+   "name": "Ochre sea star",
+   "place": "Puget Sound, Washington",
+   "strip": "sea"
+  },
+  {
+   "id": "ww8",
+   "slug": "western-washington-tidepooling-jan-2026",
+   "file": "DSC02313.JPG",
+   "ft": 16,
+   "pr": 1,
+   "name": "Helmet crab",
+   "place": "Puget Sound, Washington",
+   "strip": "sea"
+  },
+  {
+   "id": "ww1",
+   "slug": "western-washington-tidepooling-jan-2026",
+   "file": "DSC02114.JPG",
+   "ft": 16,
+   "pr": 1,
+   "name": "Painted anemone",
+   "place": "Puget Sound, Washington",
+   "strip": "sea"
+  },
+  {
+   "id": "ww10",
+   "slug": "western-washington-tidepooling-jan-2026",
+   "file": "DSC02436.JPG",
+   "ft": 16,
+   "pr": 1,
+   "name": "Opalescent inshore squid",
+   "place": "Puget Sound, Washington",
+   "strip": "sea"
+  },
+  {
+   "id": "ww7",
+   "slug": "western-washington-tidepooling-jan-2026",
+   "file": "DSC02291.JPEG",
+   "ft": 16,
+   "pr": 1,
+   "name": "Red rock crab",
+   "place": "Puget Sound, Washington",
+   "strip": "sea"
+  },
+  {
+   "id": "fl6",
+   "slug": "costa-rica-playa-flamingo-august-2026",
+   "file": "DSC05646-1.JPEG",
+   "ft": 16,
+   "pr": 1,
+   "name": "Ecuadorian hermit crab",
+   "place": "Playa Flamingo, Costa Rica",
+   "strip": "sea"
+  },
+  {
+   "id": "ez11",
+   "slug": "costa-rica-el-zota-biological-station-sept-2026",
+   "file": "DSC00140-1.JPEG",
+   "ft": 107,
+   "pr": 1,
+   "name": "Green basilisk",
+   "place": "El Zota, Costa Rica"
+  },
+  {
+   "id": "ez29",
+   "slug": "costa-rica-el-zota-biological-station-sept-2026",
+   "file": "DSC00271.JPEG",
+   "ft": 107,
+   "pr": 2,
+   "name": "Tarantula",
+   "place": "El Zota, Costa Rica"
+  },
+  {
+   "id": "ez22",
+   "slug": "costa-rica-el-zota-biological-station-sept-2026",
+   "file": "DSC00242.JPEG",
+   "ft": 107,
+   "pr": 2,
+   "name": "Strawberry poison dart frogs",
+   "place": "El Zota, Costa Rica"
+  },
+  {
+   "id": "gt10",
+   "slug": "oregon-coast-gods-thumb-oct-2025",
+   "file": "DSC09359.JPEG",
+   "ft": 161,
+   "pr": 3,
+   "name": "Barred owl",
+   "place": "Oregon coast"
+  },
+  {
+   "id": "pt11",
+   "slug": "portugal-cabo-da-roca-and-lisbon-december-2026",
+   "file": "DSC03427.JPG",
+   "ft": 402,
+   "pr": 2,
+   "name": "Below Cabo da Roca",
+   "place": "Portugal",
+   "about": true
+  },
+  {
+   "id": "pt5",
+   "slug": "portugal-cabo-da-roca-and-lisbon-december-2026",
+   "file": "DSC03385.JPG",
+   "ft": 459,
+   "pr": 1,
+   "name": "Cabo da Roca",
+   "place": "Portugal",
+   "about": true
+  },
+  {
+   "id": "ol13",
+   "slug": "olympic-winter-2026",
+   "file": "DSC03833.JPEG",
+   "ft": 581,
+   "pr": 1,
+   "name": "Hanging moss in the rainforest",
+   "place": "Olympic National Park, Washington",
+   "about": true
+  },
+  {
+   "id": "ol7",
+   "slug": "olympic-winter-2026",
+   "file": "DSC03736.JPEG",
+   "ft": 584,
+   "pr": 2,
+   "name": "Footbridge on Lake Crescent",
+   "place": "Olympic National Park, Washington",
+   "about": true
+  },
+  {
+   "id": "dv20",
+   "slug": "death-valley-nov-2026",
+   "file": "DSC01550.JPEG",
+   "ft": 700,
+   "pr": 1,
+   "name": "Zabriskie Point at sunset",
+   "place": "Death Valley, California",
+   "about": true
+  },
+  {
+   "id": "ge9",
+   "slug": "geiranger-norway-aug-2025",
+   "file": "DSC05547.JPEG",
+   "ft": 745,
+   "pr": 1,
+   "name": "Domestic goat",
+   "place": "Geiranger, Norway"
+  },
+  {
+   "id": "dv12",
+   "slug": "death-valley-nov-2026",
+   "file": "DSC01458.JPEG",
+   "ft": 886,
+   "pr": 1,
+   "name": "Western side-blotched lizard",
+   "place": "Death Valley, California"
+  },
+  {
+   "id": "dv13",
+   "slug": "death-valley-nov-2026",
+   "file": "DSC01464.JPEG",
+   "ft": 890,
+   "pr": 3,
+   "name": "Natural Bridge",
+   "place": "Death Valley, California",
+   "about": true
+  },
+  {
+   "id": "mg7",
+   "slug": "tenerife-masca-gorge-december-2026",
+   "file": "DSC03045.JPG",
+   "ft": 906,
+   "pr": 1,
+   "name": "Barbary partridge",
+   "place": "Masca, Tenerife"
+  },
+  {
+   "id": "n58",
+   "slug": "north-cascades-july-2025",
+   "file": "DSC04487.JPEG",
+   "ft": 1205,
+   "pr": 1,
+   "name": "Diablo Lake",
+   "place": "North Cascades, Washington"
+  },
+  {
+   "id": "jt3",
+   "slug": "joshua-tree-and-arizona-oct-2026",
+   "file": "DSC00904.JPEG",
+   "ft": 1245,
+   "pr": 2,
+   "name": "Rock squirrel",
+   "place": "Phoenix, Arizona"
+  },
+  {
+   "id": "mn5",
+   "slug": "minnesota-wildlife-dec-2025",
+   "file": "DSC00127.JPG",
+   "ft": 1290,
+   "pr": 1,
+   "name": "Pine grosbeaks",
+   "place": "Northern Minnesota"
+  },
+  {
+   "id": "bj22",
+   "slug": "costa-rica-bijagua-august-2026",
+   "file": "DSC06764.JPEG",
+   "ft": 1420,
+   "pr": 1,
+   "name": "Keel-billed toucan",
+   "place": "Bijagua, Costa Rica",
+   "about": true
+  },
+  {
+   "id": "bj11",
+   "slug": "costa-rica-bijagua-august-2026",
+   "file": "DSC06478.JPEG",
+   "ft": 1420,
+   "pr": 2,
+   "name": "Snowcap",
+   "place": "Near Bijagua, Costa Rica",
+   "about": true
+  },
+  {
+   "id": "te26",
+   "slug": "costa-rica-tenorio-national-park-august-2026",
+   "file": "DSC06159.JPG",
+   "ft": 1666,
+   "pr": 1,
+   "name": "Central American eyelash-viper",
+   "place": "Tenorio Volcano, Costa Rica"
+  },
+  {
+   "id": "te17",
+   "slug": "costa-rica-tenorio-national-park-august-2026",
+   "file": "DSC06001.JPEG",
+   "ft": 1666,
+   "pr": 2,
+   "name": "Strawberry poison dart frog",
+   "place": "Tenorio Volcano, Costa Rica"
+  },
+  {
+   "id": "cr15",
+   "slug": "costa-rica-amphibian-research-center-crarc-august-2026",
+   "file": "DSC08832.JPEG",
+   "ft": 1934,
+   "pr": 1,
+   "name": "Sylvia's tree frog",
+   "place": "Guayacán, Costa Rica"
+  },
+  {
+   "id": "cr33",
+   "slug": "costa-rica-amphibian-research-center-crarc-august-2026",
+   "file": "DSC09055-1.JPEG",
+   "ft": 1934,
+   "pr": 2,
+   "name": "Yellow-flecked glassfrog",
+   "place": "Guayacán, Costa Rica"
+  },
+  {
+   "id": "ar24",
+   "slug": "costa-rica-la-fortuna-arenal-august-2026",
+   "file": "DSC08434.JPEG",
+   "ft": 1995,
+   "pr": 1,
+   "name": "Costa Rican coralsnake",
+   "place": "Arenal, Costa Rica"
+  },
+  {
+   "id": "an19",
+   "slug": "tenerife-anaga-rural-park-december-2026",
+   "file": "DSC02525.JPG",
+   "ft": 2023,
+   "pr": 2,
+   "name": "Tenerife lizard",
+   "place": "Anaga, Tenerife"
+  },
+  {
+   "id": "an2",
+   "slug": "tenerife-anaga-rural-park-december-2026",
+   "file": "DSC02319.JPEG",
+   "ft": 2023,
+   "pr": 1,
+   "name": "Common kestrel over the sea",
+   "place": "Anaga, Tenerife"
+  },
+  {
+   "id": "jt17",
+   "slug": "joshua-tree-and-arizona-oct-2026",
+   "file": "DSC01088.JPEG",
+   "ft": 2183,
+   "pr": 3,
+   "name": "Cholla cactus garden",
+   "place": "Joshua Tree, California",
+   "about": true
+  },
+  {
+   "id": "tv12",
+   "slug": "costa-rica-tapir-valley-august-2026",
+   "file": "DSC07106.JPG",
+   "ft": 2230,
+   "pr": 1,
+   "name": "Red-eyed tree frog",
+   "place": "Tapir Valley, Costa Rica",
+   "about": true
+  },
+  {
+   "id": "tv2",
+   "slug": "costa-rica-tapir-valley-august-2026",
+   "file": "DSC06866.JPEG",
+   "ft": 2230,
+   "pr": 2,
+   "name": "Baird's tapir",
+   "place": "Near Bijagua, Costa Rica",
+   "about": true
+  },
+  {
+   "id": "zh46",
+   "slug": "zhangjiajie-april-2026",
+   "file": "DSC07507.JPEG",
+   "ft": 2306,
+   "pr": 1,
+   "name": "Cicada",
+   "place": "Zhangjiajie, China"
+  },
+  {
+   "id": "zh50",
+   "slug": "zhangjiajie-april-2026",
+   "file": "DSC07523.JPEG",
+   "ft": 2306,
+   "pr": 2,
+   "name": "Black-striped orchard spider",
+   "place": "Zhangjiajie, China"
+  },
+  {
+   "id": "sr2",
+   "slug": "smith-rock-oregon-sep-2026",
+   "file": "DSC06629.JPEG",
+   "ft": 2640,
+   "pr": 1,
+   "name": "Smith Rock",
+   "place": "Oregon"
+  },
+  {
+   "id": "tr4",
+   "slug": "trollstigen-norway-aug-2025",
+   "file": "DSC05379.JPEG",
+   "ft": 2690,
+   "pr": 1,
+   "name": "Trollstigen",
+   "place": "Norway",
+   "about": true
+  },
+  {
+   "id": "zh42",
+   "slug": "zhangjiajie-april-2026",
+   "file": "DSC07480.JPEG",
+   "ft": 3280,
+   "pr": 1,
+   "name": "A monkey",
+   "place": "Zhangjiajie, China",
+   "about": true
+  },
+  {
+   "id": "zh33",
+   "slug": "zhangjiajie-april-2026",
+   "file": "DSC07387.JPEG",
+   "ft": 3280,
+   "pr": 2,
+   "name": "Rock pillars",
+   "place": "Zhangjiajie, China",
+   "about": true
+  },
+  {
+   "id": "na9",
+   "slug": "napali-coast-hi-oct-2025",
+   "file": "IMG_7401.jpg",
+   "ft": 3330,
+   "pr": 2,
+   "name": "Waimea Canyon",
+   "place": "Kauai, Hawaii",
+   "about": true
+  },
+  {
+   "id": "lv2",
+   "slug": "lake-valhalla-wa-nov-2025",
+   "file": "DSC07258.JPEG",
+   "ft": 3886,
+   "pr": 1,
+   "name": "Ice crawler, out on the snow",
+   "place": "Lake Valhalla, Washington"
+  },
+  {
+   "id": "na7",
+   "slug": "napali-coast-hi-oct-2025",
+   "file": "IMG_7379.jpg",
+   "ft": 4084,
+   "pr": 1,
+   "name": "Napali Coast from the ridge",
+   "place": "Kauai, Hawaii",
+   "about": true
+  },
+  {
+   "id": "jt18",
+   "slug": "joshua-tree-and-arizona-oct-2026",
+   "file": "DSC01096.JPEG",
+   "ft": 4338,
+   "pr": 1,
+   "name": "Skull Rock",
+   "place": "Joshua Tree, California",
+   "about": true
+  },
+  {
+   "id": "gp16",
+   "slug": "gunn-peak-june-2026",
+   "file": "DSC02013.JPEG",
+   "ft": 4587,
+   "pr": 1,
+   "name": "Gray-crowned rosy-finch",
+   "place": "Gunn Peak, Washington"
+  },
+  {
+   "id": "zh14",
+   "slug": "zhangjiajie-april-2026",
+   "file": "DSC07124.JPEG",
+   "ft": 4690,
+   "pr": 1,
+   "name": "Tianmen Mountain",
+   "place": "Zhangjiajie, China",
+   "about": true
+  },
+  {
+   "id": "lv4",
+   "slug": "lake-valhalla-wa-nov-2025",
+   "file": "DSC07311.JPEG",
+   "ft": 4830,
+   "pr": 2,
+   "name": "Lake Valhalla",
+   "place": "Washington",
+   "about": true
+  },
+  {
+   "id": "ge15",
+   "slug": "geiranger-norway-aug-2025",
+   "file": "DSC05649.JPEG",
+   "ft": 4843,
+   "pr": 2,
+   "name": "The view from Dalsnibba",
+   "place": "Geiranger, Norway",
+   "about": true
+  },
+  {
+   "id": "lb2",
+   "slug": "lava-butte-oregon-sep-2025",
+   "file": "DSC06600.JPEG",
+   "ft": 5010,
+   "pr": 3,
+   "name": "Lava Butte",
+   "place": "Oregon",
+   "about": true
+  },
+  {
+   "id": "mv4",
+   "slug": "costa-rica-monteverde-natural-reserve-august-2026",
+   "file": "DSC07778.JPEG",
+   "ft": 5036,
+   "pr": 1,
+   "name": "Bridge in the cloud forest",
+   "place": "Monteverde, Costa Rica",
+   "about": true
+  },
+  {
+   "id": "mv21",
+   "slug": "costa-rica-monteverde-natural-reserve-august-2026",
+   "file": "DSC08068.JPEG",
+   "ft": 5167,
+   "pr": 2,
+   "name": "Pale-billed woodpecker",
+   "place": "Monteverde, Costa Rica"
+  },
+  {
+   "id": "n68",
+   "slug": "north-cascades-july-2026",
+   "file": "DSC03973.JPEG",
+   "ft": 5470,
+   "pr": 1,
+   "name": "Washington Pass",
+   "place": "North Cascades, Washington",
+   "about": true
+  },
+  {
+   "id": "mb13",
+   "slug": "mt-baker-fall-2026",
+   "file": "DSC00514.JPEG",
+   "ft": 5500,
+   "pr": 1,
+   "name": "Mount Baker from Yellow Aster Butte",
+   "place": "Washington",
+   "about": true
+  },
+  {
+   "id": "sm11",
+   "slug": "june-sauk-mtn-and-nearby",
+   "file": "DSC02306.JPG",
+   "ft": 5541,
+   "pr": 1,
+   "name": "Hoary marmot at the top of Sauk Mountain",
+   "place": "Washington",
+   "about": true
+  },
+  {
+   "id": "mh2",
+   "slug": "mt-hood-sep-2025",
+   "file": "DSC06654.JPEG",
+   "ft": 5960,
+   "pr": 1,
+   "name": "Mount Hood at the tree line",
+   "place": "Oregon",
+   "about": true
+  },
+  {
+   "id": "mb31",
+   "slug": "mt-baker-fall-2026",
+   "file": "DSC00600.JPEG",
+   "ft": 6100,
+   "pr": 1,
+   "name": "American goshawk",
+   "place": "North Cascades, Washington",
+   "about": true
+  },
+  {
+   "id": "mb19",
+   "slug": "mt-baker-fall-2026",
+   "file": "DSC00558.JPEG",
+   "ft": 6200,
+   "pr": 2,
+   "name": "Mount Baker from the ridge",
+   "place": "Yellow Aster Butte, Washington",
+   "about": true
+  },
+  {
+   "id": "su22",
+   "slug": "sunrise-rainier-july-2026",
+   "file": "DSC03388.JPEG",
+   "ft": 6410,
+   "pr": 1,
+   "name": "Dispirited tiger beetle",
+   "place": "Mount Rainier, Washington"
+  },
+  {
+   "id": "su3",
+   "slug": "sunrise-rainier-july-2026",
+   "file": "DSC03138.JPEG",
+   "ft": 6410,
+   "pr": 3,
+   "name": "Shaggy manes",
+   "place": "Mount Rainier, Washington"
+  },
+  {
+   "id": "tn14",
+   "slug": "tenerife-teide-national-park-december-2026",
+   "file": "DSC02838.JPG",
+   "ft": 7000,
+   "pr": 1,
+   "name": "Teide behind Roque Cinchado",
+   "place": "Tenerife",
+   "about": true
+  },
+  {
+   "id": "cl5",
+   "slug": "crater-lake-oregon-sep-2025",
+   "file": "DSC06567.JPEG",
+   "ft": 7108,
+   "pr": 1,
+   "name": "Crater Lake from the rim",
+   "place": "Oregon",
+   "about": true
+  },
+  {
+   "id": "su13",
+   "slug": "sunrise-rainier-july-2026",
+   "file": "DSC03303.JPEG",
+   "ft": 7170,
+   "pr": 1,
+   "name": "Mount Rainier from Burroughs Mountain",
+   "place": "Washington",
+   "about": true
+  },
+  {
+   "id": "tl14",
+   "slug": "lijiang-may-2026",
+   "file": "DSC07733-1.JPEG",
+   "ft": 7446,
+   "pr": 1,
+   "name": "Giant centipede",
+   "place": "Tiger Leaping Gorge, China"
+  },
+  {
+   "id": "tl37",
+   "slug": "lijiang-may-2026",
+   "file": "DSC07926.JPEG",
+   "ft": 7446,
+   "pr": 1,
+   "name": "A goat on the trail",
+   "place": "Tiger Leaping Gorge, China",
+   "about": true
+  },
+  {
+   "id": "tl12",
+   "slug": "lijiang-may-2026",
+   "file": "DSC07723.JPEG",
+   "ft": 7446,
+   "pr": 2,
+   "name": "Common sailer",
+   "place": "Tiger Leaping Gorge, China"
+  },
+  {
+   "id": "tl43",
+   "slug": "lijiang-may-2026",
+   "file": "DSC08013-1.JPEG",
+   "ft": 7894,
+   "pr": 1,
+   "name": "Black-crowned night heron",
+   "place": "Lijiang, China"
+  },
+  {
+   "id": "tl42",
+   "slug": "lijiang-may-2026",
+   "file": "DSC08007.JPEG",
+   "ft": 7894,
+   "pr": 2,
+   "name": "Little grebe",
+   "place": "Lijiang, China"
+  },
+  {
+   "id": "tl54",
+   "slug": "lijiang-may-2026",
+   "file": "DSC08170.JPEG",
+   "ft": 8390,
+   "pr": 1,
+   "name": "Gray-crowned warbler",
+   "place": "Lijiang, China",
+   "about": true
+  },
+  {
+   "id": "tn3",
+   "slug": "tenerife-teide-national-park-december-2026",
+   "file": "DSC02739.JPG",
+   "ft": 8860,
+   "pr": 1,
+   "name": "Teide through a stone wall",
+   "place": "Tenerife",
+   "about": true
+  },
+  {
+   "id": "tl46",
+   "slug": "lijiang-may-2026",
+   "file": "DSC08063.JPG",
+   "ft": 9470,
+   "pr": 1,
+   "name": "Terraced falls below Jade Dragon Snow Mountain",
+   "place": "Near Lijiang, China",
+   "about": true
+  },
+  {
+   "id": "lh1",
+   "slug": "tibet-spring-2026",
+   "file": "DSC08312.JPEG",
+   "ft": 11972,
+   "pr": 1,
+   "name": "Great crested grebe",
+   "place": "Lhasa, Tibet"
+  },
+  {
+   "id": "lh3",
+   "slug": "tibet-spring-2026",
+   "file": "DSC08377.JPEG",
+   "ft": 11972,
+   "pr": 1,
+   "name": "Grey-backed shrike",
+   "place": "Lhasa, Tibet"
+  },
+  {
+   "id": "lh7",
+   "slug": "tibet-spring-2026",
+   "file": "DSC08647.JPEG",
+   "ft": 12000,
+   "pr": 1,
+   "name": "Potala Palace",
+   "place": "Lhasa, Tibet",
+   "about": true
+  },
+  {
+   "id": "sh6",
+   "slug": "shannan-and-shigatse-may-2026",
+   "file": "DSC08885.JPEG",
+   "ft": 14567,
+   "pr": 1,
+   "name": "Gulls at Yamdrok Lake",
+   "place": "Tibet"
+  },
+  {
+   "id": "sh8",
+   "slug": "shannan-and-shigatse-may-2026",
+   "file": "DSC08918.JPG",
+   "ft": 14567,
+   "pr": 1,
+   "name": "Gull at Yamdrok Lake",
+   "place": "Tibet"
+  },
+  {
+   "id": "sh10",
+   "slug": "shannan-and-shigatse-may-2026",
+   "file": "DSC08974.JPG",
+   "ft": 14567,
+   "pr": 2,
+   "name": "Yamdrok Lake",
+   "place": "Tibet"
+  },
+  {
+   "id": "tl45",
+   "slug": "lijiang-may-2026",
+   "file": "DSC08024.JPEG",
+   "ft": 14783,
+   "pr": 1,
+   "name": "The sign says 4,506 meters",
+   "place": "Jade Dragon Snow Mountain, China"
+  },
+  {
+   "id": "nq4",
+   "slug": "nagqu-may-2026",
+   "file": "DSC00077.JPEG",
+   "ft": 15479,
+   "pr": 1,
+   "name": "Yak on the shore of Namtso",
+   "place": "Tibet"
+  },
+  {
+   "id": "nq10",
+   "slug": "nagqu-may-2026",
+   "file": "DSC00267.JPEG",
+   "ft": 15479,
+   "pr": 1,
+   "name": "Gull at Namtso",
+   "place": "Tibet"
+  },
+  {
+   "id": "sh15",
+   "slug": "shannan-and-shigatse-may-2026",
+   "file": "DSC09008.JPEG",
+   "ft": 15550,
+   "pr": 1,
+   "name": "Bharals",
+   "place": "Shannan, Tibet"
+  },
+  {
+   "id": "nq37",
+   "slug": "nagqu-may-2026",
+   "file": "DSC09998.JPG",
+   "ft": 15600,
+   "pr": 2,
+   "name": "Namtso",
+   "place": "Tibet",
+   "about": true
+  },
+  {
+   "id": "nq11",
+   "slug": "nagqu-may-2026",
+   "file": "DSC00277.JPG",
+   "ft": 15612,
+   "pr": 1,
+   "name": "Blanford's snowfinch",
+   "place": "Namtso, Tibet"
+  },
+  {
+   "id": "ev9",
+   "slug": "mt-everest-may-2026",
+   "file": "DSC09335.JPEG",
+   "ft": 16400,
+   "pr": 1,
+   "name": "First light on the north face",
+   "place": "Rongbuk, Tibet",
+   "about": true,
+   "strip": "camp"
+  },
+  {
+   "id": "ev5",
+   "slug": "mt-everest-may-2026",
+   "file": "DSC09296.JPEG",
+   "ft": 16400,
+   "pr": 1,
+   "name": "The stone with the height on it",
+   "place": "Rongbuk, Tibet",
+   "about": true,
+   "strip": "camp"
+  },
+  {
+   "id": "ev11",
+   "slug": "mt-everest-may-2026",
+   "file": "DSC09351.JPEG",
+   "ft": 16400,
+   "pr": 1,
+   "name": "The north face, clouds clearing",
+   "place": "Rongbuk, Tibet",
+   "about": true,
+   "strip": "camp"
+  },
+  {
+   "id": "ev4",
+   "slug": "mt-everest-may-2026",
+   "file": "DSC09282.JPEG",
+   "ft": 16400,
+   "pr": 1,
+   "name": "Sunset, summit in the cloud",
+   "place": "Rongbuk, Tibet",
+   "about": true,
+   "strip": "camp"
+  },
+  {
+   "id": "ev15",
+   "slug": "mt-everest-may-2026",
+   "file": "DSC09395.JPEG",
+   "ft": 16400,
+   "pr": 1,
+   "name": "The north face in black and white",
+   "place": "Rongbuk, Tibet",
+   "about": true,
+   "strip": "camp"
+  },
+  {
+   "id": "ev16",
+   "slug": "mt-everest-may-2026",
+   "file": "IMG_2533.jpg",
+   "ft": 16400,
+   "pr": 1,
+   "name": "Me and the north face",
+   "place": "Rongbuk, Tibet",
+   "about": true,
+   "strip": "camp"
+  },
+  {
+   "id": "ev1",
+   "slug": "mt-everest-may-2026",
+   "file": "DSC09167.JPEG",
+   "ft": 16438,
+   "pr": 1,
+   "name": "Yak below Everest",
+   "place": "Tibet"
+  },
+  {
+   "id": "sh19",
+   "slug": "shannan-and-shigatse-may-2026",
+   "file": "DSC09054.JPEG",
+   "ft": 16470,
+   "pr": 1,
+   "name": "Karola Glacier",
+   "place": "Tibet"
+  },
+  {
+   "id": "sh18",
+   "slug": "shannan-and-shigatse-may-2026",
+   "file": "DSC09046.JPG",
+   "ft": 16470,
+   "pr": 2,
+   "name": "Karola Glacier, closer",
+   "place": "Tibet",
+   "about": true
+  },
+  {
+   "id": "sh20",
+   "slug": "shannan-and-shigatse-may-2026",
+   "file": "DSC09095.JPEG",
+   "ft": 17194,
+   "pr": 1,
+   "name": "The pass into the Everest reserve",
+   "place": "Tibet",
+   "about": true
+  },
+  {
+   "id": "ev12",
+   "slug": "mt-everest-may-2026",
+   "file": "DSC09380.JPEG",
+   "ft": 29032,
+   "pr": 0,
+   "name": "The north face of Everest",
+   "place": "Taken from Rongbuk, Tibet",
+   "strip": "top"
+  }
+ ],
+ "facts": [
+  [
+   18000,
+   "There's about half the air here that there is at sea level."
+  ],
+  [
+   19100,
+   "Everything above here is Everest."
+  ],
+  [
+   20308,
+   "Denali, the highest mountain in North America, stops here."
+  ],
+  [
+   21300,
+   "An alpine chough has nested this high. No other bird has."
+  ],
+  [
+   22000,
+   "Himalayan jumping spiders live up to about here."
+  ],
+  [
+   23031,
+   "The North Col. Climbers on this side follow the ridge from here."
+  ],
+  [
+   24600,
+   "It's hard to sleep above here, and nearly impossible to digest food."
+  ],
+  [
+   26247,
+   "Climbers call everything above here the death zone."
+  ],
+  [
+   26900,
+   "Choughs have followed climbers up to here."
+  ],
+  [
+   28250,
+   "The Second Step: 130 ft of steep rock, nearly vertical at the top."
+  ]
+ ],
+ "summits": [
+  [
+   "Tianmen Mountain",
+   4984
+  ],
+  [
+   "Arenal Volcano",
+   5479
+  ],
+  [
+   "Baring Mountain",
+   6127
+  ],
+  [
+   "American Border Peak",
+   7998
+  ],
+  [
+   "Mount Shuksan",
+   9131
+  ],
+  [
+   "Mount Baker",
+   10781
+  ],
+  [
+   "Mount Hood",
+   11249
+  ],
+  [
+   "Teide",
+   12188
+  ],
+  [
+   "Mount Rainier",
+   14410
+  ],
+  [
+   "Jade Dragon Snow Mountain",
+   18360
+  ],
+  [
+   "Nyenchen Tanglha",
+   23497
+  ]
+ ]
+}

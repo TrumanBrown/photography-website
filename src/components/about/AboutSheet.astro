@@ -541,16 +541,20 @@ const srcset = (kind: "land" | "tall") =>
       </span>
     </p>
     {
-      photoGames.map((g) => (
+      photoGames.length > 0 && (
         <p class="daily">
-          And a photo game:
+          {photoGames.length === 1
+            ? "And a photo game:"
+            : `And ${photoGames.length} photo games:`}
           <span class="pz">
-            <span>
-              <a href={`/hobbies/${hobbySlug(g)}/`}>{g.data.title}</a>
-            </span>
+            {photoGames.map((g) => (
+              <span>
+                <a href={`/hobbies/${hobbySlug(g)}/`}>{g.data.title}</a>
+              </span>
+            ))}
           </span>
         </p>
-      ))
+      )
     }
   </section>
 
