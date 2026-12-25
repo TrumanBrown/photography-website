@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands, five daily puzzles and two photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream and One day on Earth are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
+> Status: the shell, six islands, five daily puzzles and three photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream and One day on Earth are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
 
 ---
 
@@ -67,6 +67,18 @@ The `sections.hobbies` flag only controls the header nav link (discoverability).
 That's all a dependency-free hobby without a photo gallery needs. Optional media, third-party data, or a new package may also need the documented Blob, CSP, dependency, or CI updates.
 
 ---
+
+### A card for a page outside /hobbies/
+
+Trollstigen lives at `/trollstigen/`, because it began as a link from its photos. Its entry has `"page": "/trollstigen/"`, which is where its card goes everywhere hobbies are listed (`hobbyHref` in [src/lib/hobbies.ts](../src/lib/hobbies.ts)), and `[slug].astro` builds no page for it. `/hobbies/trollstigen/` redirects there. Such a page calls `settleDots()` itself, or it stays covered after a card's plate opens it.
+
+### Phones: the toy first
+
+Below 640 px the toy comes straight after its title and the intro goes under it (`.toy-first` in `[slug].astro`). Safari leaves about 664 px of page on an iPhone, and with the intro on top the tide pool's beach started at 666. Birding keeps its intro first, since its toy opens by asking for a photo. Tide pooling's clues for today's three sit under the beach there too. The cards on /hobbies/ go two across with the description left off, so the page is four screens long instead of nine.
+
+### What downloads after the toy
+
+A toy calls `toyIsIn()` once it has what it needs to draw, and anything else on its page that downloads goes through `afterToy()` ([after-toy.ts](../src/lib/hobbies/after-toy.ts)). The night drive's road shared a slow phone's line with twenty reveal photos and the herp map's two lists and came in after 12 seconds. With those waiting it takes under 4 (1.6 Mbps, 150 ms, CPU slowed four times, 2026-12-25).
 
 ## Interactive island conventions
 
@@ -481,7 +493,7 @@ puzzle: `sortHobbies` puts the puzzles first, the page shows them under their ow
 their page takes the whole screen with no header or footer, as Narrow nature's does
 ([src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro)). Truman picked this
 over a separate top-level section on 2026-11-28: no URL moves, no new menu item, and the hobbies
-stay findable. Every count says the same thing, "6 hobbies, 5 daily puzzles and 2 photo games"
+stay findable. Every count says the same thing, "6 hobbies, 5 daily puzzles and 3 photo games"
 (`thingsToTryLine` in [src/lib/hobbies.ts](../src/lib/hobbies.ts)).
 
 The front door's Things to try row shows only Narrow nature and the hobbies (`frontDoorPlates`),
@@ -509,6 +521,8 @@ today's five played" beside the keys, and `initSet` works the key and brings bot
 page comes back from the browser's memory. More rounds don't count. The next puzzle's page is fetched
 ahead while the result is read. A new daily puzzle goes in `SET` with the most it can score, and
 `puzzle-set.test.ts` checks that list against the hobby files and each game's own top score.
+
+**Days in a row.** Finishing any one of the five counts the day (`runAfter` in puzzle-daily.ts). From the second day, Things to try and each result say "4 days in a row". A missed day starts it over. It's kept in the browser as `puzzles-run-v1` and goes nowhere. A phone's result cards have no line to spare, so there only Things to try says it.
 
 The puzzles after Narrow nature share three files, so they look and behave like its siblings:
 

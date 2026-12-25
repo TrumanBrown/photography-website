@@ -122,6 +122,17 @@ const sessionCount = new Set(photos.map(({ session }) => session.id)).size;
 const noun = resolved.length === 1 ? "photograph" : "photographs";
 const description = `${resolved.length} ${noun} of ${group.name.toLowerCase()} from ${sessionCount} photo sessions, by ${siteConfig.ownerName}.`;
 const others = ANIMALS.filter((g) => g.slug !== group.slug);
+
+// Crabs walk sideways, so their page does too (src/lib/sideways.ts): two
+// photos to a column, each column as wide as the pair needs to stay uncropped.
+const sideways = group.slug === "crabs";
+const stacks: { items: Item[]; fit: number }[] = [];
+if (sideways)
+  for (let i = 0; i < resolved.length; i += 2) {
+    const items = resolved.slice(i, i + 2);
+    const tall = items.reduce((sum, img) => sum + 1 / img.ratio, 0);
+    stacks.push({ items, fit: 1 / (items.length > 1 ? tall : tall * 2) });
+  }
 ---
 
 <BaseLayout
@@ -160,8 +171,67 @@ const others = ANIMALS.filter((g) => g.slug !== group.slug);
     </header>
 
     {
+      sideways && (
+        <p class="aside">Crabs walk sideways, so this page does too.</p>
+      )
+    }
+
+    {
       resolved.length === 0 ? (
         <p class="note">Nothing here yet.</p>
+      ) : sideways ? (
+        <div class="track" data-sideways>
+          <div class="view" data-side-view>
+            <ul id="gallery" class="photos strip" data-side-strip>
+              {stacks.map((stack, stackIndex) => (
+                <li class="stack" style={`--fit:${stack.fit.toFixed(4)}`}>
+                  <ul>
+                    {stack.items.map((img) => (
+                      <li style={`--ar:${img.ratio.toFixed(4)}`}>
+                        <figure>
+                          <a
+                            href={img.viewUrl}
+                            data-pswp-full={img.fullUrl}
+                            data-pswp-width={img.fullWidth}
+                            data-pswp-height={img.fullHeight}
+                            data-pswp-caption={img.caption}
+                            data-pswp-animal={img.more?.animal}
+                            data-pswp-more={img.more?.text}
+                            data-pswp-exif={img.exif}
+                            data-pswp-filename={img.file}
+                            class="frame"
+                            aria-label={img.alt}
+                          >
+                            <Picture
+                              src={img.src}
+                              alt={img.alt}
+                              widths={[480, 800, 1200, 1600]}
+                              width={Math.min(1600, img.src.width)}
+                              sizes="(min-width: 900px) 34vw, 80vw"
+                              formats={["webp"]}
+                              fallbackFormat="jpeg"
+                              loading={stackIndex < 3 ? "eager" : "lazy"}
+                              class="photo"
+                            />
+                          </a>
+                          <figcaption>
+                            <span class="who">{img.animal}</span>
+                            <a class="from" href={img.href}>
+                              {img.session}
+                            </a>
+                          </figcaption>
+                        </figure>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+            <div class="hair side-hair" aria-hidden="true">
+              <i data-side-bar />
+            </div>
+          </div>
+        </div>
       ) : (
         <ul id="gallery" class="photos">
           {rows.map((row, rowIndex) => (
@@ -358,6 +428,63 @@ const others = ANIMALS.filter((g) => g.slug !== group.slug);
     text-underline-offset: 3px;
   }
 
+  .aside {
+    margin: 20px var(--gutter) 0;
+    font-size: 15px;
+    color: var(--ink-3);
+  }
+  .stack > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .strip {
+    flex-flow: row wrap;
+    gap: 14px 5px;
+  }
+  .strip .stack {
+    flex: var(--fit) 1 calc(var(--fit) * 520px);
+  }
+  .is-sideways {
+    /* What two photos share: the screen less their two captions and the room
+       round them. */
+    --room: calc(100svh - 150px);
+  }
+  .is-sideways .view {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .is-sideways .strip {
+    flex-wrap: nowrap;
+    width: max-content;
+    padding-block: 22px 0;
+    will-change: transform;
+  }
+  .is-sideways .stack {
+    flex: none;
+    width: calc(var(--fit) * var(--room));
+  }
+  .is-sideways .stack li + li {
+    margin-top: 10px;
+  }
+  .is-sideways .photos figcaption {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    height: 34px;
+    overflow: hidden;
+  }
+  .side-hair {
+    display: none;
+  }
+  .is-sideways .side-hair {
+    display: block;
+    position: absolute;
+    inset: auto var(--gutter) 10px;
+  }
+
   .keep {
     border-top: 1px solid var(--rule);
     margin: 0 var(--gutter);
@@ -386,8 +513,15 @@ const others = ANIMALS.filter((g) => g.slug !== group.slug);
       margin-inline: 0;
       height: clamp(210px, 38vh, 320px);
     }
-    .photos {
+    .photos:not(.strip) {
       gap: 4vh;
+    }
+    /* The Sessions row stays at the top of a phone's screen. */
+    .is-sideways {
+      --room: calc(100svh - 188px);
+    }
+    .is-sideways .strip {
+      padding-top: 58px;
     }
     .band-inner {
       flex-direction: column;
@@ -401,3 +535,10 @@ const others = ANIMALS.filter((g) => g.slug !== group.slug);
     }
   }
 </style>
+
+<script>
+  import { initSideways } from "@/lib/sideways";
+
+  const track = document.querySelector<HTMLElement>("[data-sideways]");
+  if (track) initSideways(track);
+</script>

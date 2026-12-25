@@ -10,8 +10,11 @@
 import { siteConfig } from "../../../site.config";
 import {
   dayNumber,
+  daysInARow,
   readStore,
   readToday,
+  RUN_KEY,
+  runLine,
   sharesNatively,
   shortDate,
   TODAY_KEY,
@@ -90,6 +93,9 @@ export function setText(results: Results, date: Date): string {
 export const todaysResults = (): Results =>
   readToday(readStore(TODAY_KEY), dayNumber());
 
+/** How long this browser has kept it up, "" for a day on its own. */
+const run = (): string => runLine(daysInARow(readStore(RUN_KEY), dayNumber()));
+
 const shareLabel = () =>
   sharesNatively() ? "Share all five" : "Copy all five";
 
@@ -134,9 +140,12 @@ export function fillSet(root: HTMLElement): void {
     const results = todaysResults();
     const played = playedOf(results);
     const next = SET.find(({ slug }) => scoreOf(results, slug) === null);
-    line.textContent = played
-      ? `${played} of ${SET.length} played today`
-      : fresh;
+    line.textContent = [
+      played ? `${played} of ${SET.length} played today` : fresh,
+      run(),
+    ]
+      .filter(Boolean)
+      .join(" · ");
     if (played && next) {
       const link = document.createElement("a");
       link.href = `/hobbies/${next.slug}/`;
@@ -198,7 +207,8 @@ const lineOf = (): string => {
     played === SET.length
       ? `All five played, ${count(totalOf(results))} of ${count(BEST)}`
       : `${played} of today's five played`;
-  return `<span class="dl-set-pips" aria-hidden="true">${pips}</span>${words}`;
+  const days = run();
+  return `<span class="dl-set-pips" aria-hidden="true">${pips}</span>${words}${days ? `<span class="dl-set-run"> · ${days}</span>` : ""}`;
 };
 
 /** How far through today's five this browser is, for the line by the keys. */

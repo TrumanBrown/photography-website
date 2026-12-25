@@ -92,7 +92,39 @@ export function rememberToday(
     day,
     results: { ...readToday(readStore(TODAY_KEY), day), [slug]: result },
   });
+  if (typeof result === "number")
+    writeStore(RUN_KEY, runAfter(readStore(RUN_KEY), day));
 }
+
+/** How many days in a row this browser has finished at least one puzzle. */
+export const RUN_KEY = "puzzles-run-v1";
+
+const runOf = (raw: unknown): { last: number; days: number } | null => {
+  const s = raw as { last?: unknown; days?: unknown } | null;
+  return Number.isInteger(s?.last) && Number.isInteger(s?.days)
+    ? (s as { last: number; days: number })
+    : null;
+};
+
+/** The run once a puzzle is finished on `day`. */
+export function runAfter(
+  raw: unknown,
+  day: number,
+): { last: number; days: number } {
+  const run = runOf(raw);
+  if (run?.last === day) return run;
+  return { last: day, days: run?.last === day - 1 ? run.days + 1 : 1 };
+}
+
+/** Days in a row up to `day`, or up to yesterday if today's still to come. */
+export function daysInARow(raw: unknown, day: number): number {
+  const run = runOf(raw);
+  return run && (run.last === day || run.last === day - 1) ? run.days : 0;
+}
+
+/** "4 days in a row", and nothing until there's a second one. */
+export const runLine = (days: number): string =>
+  days > 1 ? `${days.toLocaleString("en-US")} days in a row` : "";
 
 /** Today's results by puzzle, empty once the day turns. */
 export function readToday(

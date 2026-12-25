@@ -1923,7 +1923,7 @@ export function initOutOfPlace(root: HTMLElement): void {
         .map((hand, i) => {
           const stow = hand.cards.find((c) => c.stow)!;
           const tier = tierOf(logs[i]);
-          return `<li data-tier="${tier}"><i class="op-sq" role="img" aria-label="${VERDICT[tier]}"></i><div><b>${esc(speciesName(stow.name))}</b><small>${esc(hand.place.name)}, ${MONTHS[hand.place.month - 1]}</small><small>Home: ${esc(hand.home.name)}, ${milesText(hand.home.km)}</small></div><em>${count(pointsOf(logs[i]))}</em></li>`;
+          return `<li data-tier="${tier}"><i class="op-sq" role="img" aria-label="${VERDICT[tier]}"></i><div><b>${esc(speciesName(stow.name))}</b><small>${esc(hand.place.name)}, ${MONTHS[hand.place.month - 1]}</small><small>Home: ${esc(hand.home.name)}, ${milesText(hand.home.km)}</small></div><em>${count(pointsOf(logs[i]))}</em><img class="op-row-pic" src="${esc(stow.photo)}" alt="" crossorigin="anonymous"></li>`;
         })
         .join("")}</ol>` +
       `<div class="op-final-side"><div class="op-total"><span class="dl-px15">Total of ${count(PER_DAY * MAX)}</span><b>${count(total)}</b></div>` +

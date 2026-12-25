@@ -24,3 +24,10 @@
 a.dl-key[data-set] {
   text-decoration: none;
 }
+/* "4 days in a row". A phone's result card has no line to spare for it, so
+   there it's only on Things to try. */
+@media (max-width: 767px) {
+  .dl-set-run {
+    display: none;
+  }
+}

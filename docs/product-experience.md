@@ -129,6 +129,10 @@ How it works:
 
 The homepage uses the first session cover for Open Graph and Twitter previews. Social image alternative text, site name, locale, and richer generated session descriptions are included. Admin is explicitly `noindex`.
 
+### The Crabs page goes sideways (December 2026)
+
+Crabs walk sideways, so `/animals/crabs/` does too. Scrolling down it carries the photos past from right to left, two to a column and uncropped, and at the last one the page goes on down. The page's own scroll moves them ([src/lib/sideways.ts](../src/lib/sideways.ts)), so a wheel, a thumb, the keys and the scrollbar all work as usual, Tab brings a photo that's off to the side into view, and the viewer opens from any of them. With reduced motion it's a plain grid like the other animals'.
+
 ### Photography-specific accessibility
 
 Uncaptioned gallery links are announced as contextual positions such as “Tibet Spring 2026, photo 4 of 71” rather than camera filenames. A real caption replaces that fallback everywhere once supplied.

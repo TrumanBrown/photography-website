@@ -4,11 +4,14 @@ import {
   dayNumber,
   dayOf,
   dayOrder,
+  daysInARow,
   nextMore,
   pickMore,
   readDay,
   readMore,
   readToday,
+  runAfter,
+  runLine,
   shareText,
   startMore,
   todayLine,
@@ -136,5 +139,29 @@ describe("the cards on Things to try", () => {
   it("read as unplayed when what's saved is broken", () => {
     for (const raw of [null, "x", { day: 1 }, { day: 1, results: "x" }])
       expect(readToday(raw, 1)).toEqual({});
+  });
+});
+
+describe("days in a row", () => {
+  it("goes up once a day, and starts over after a missed one", () => {
+    let run = runAfter(null, 100);
+    run = runAfter(run, 100);
+    expect(daysInARow(run, 100)).toBe(1);
+    run = runAfter(run, 101);
+    run = runAfter(run, 102);
+    expect(daysInARow(run, 102)).toBe(3);
+    expect(daysInARow(runAfter(run, 104), 104)).toBe(1);
+  });
+
+  it("still stands the morning after, and is gone the day after that", () => {
+    const run = { last: 100, days: 4 };
+    expect(runLine(daysInARow(run, 101))).toBe("4 days in a row");
+    expect(runLine(daysInARow(run, 102))).toBe("");
+  });
+
+  it("says nothing about a first day or a broken note", () => {
+    expect(runLine(1)).toBe("");
+    for (const raw of [null, "x", {}, { last: "a", days: 2 }])
+      expect(daysInARow(raw, 1)).toBe(0);
   });
 });
