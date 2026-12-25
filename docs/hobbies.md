@@ -1581,9 +1581,15 @@ has its own page, linked from the Trollstigen session, and isn't on Things to tr
   at the median in 1,600 px and 17 at worst (`lookout` in the builder). The photo then fades in over
   the same road.
 - **The drawing** (`scene.ts`, `hatch.ts` for the car, `models.ts`, `ground.glsl.ts`) is three.js, loaded only here. The car
-  and trucks are modelled in code and aren't a real make. A slow machine gets fewer pixels, never
-  fewer frames, and that stops by itself if fewer pixels don't help (a battery saver caps the frame
-  rate whatever you draw).
+  and trucks are modelled in code and aren't a real make.
+- **Keeping it smooth:** trees and stones come at three levels of detail by distance, the guard
+  stones and the ground are left out once the fog hides them, and the sky and ground are drawn after
+  what stands in front of them, so nothing is painted twice. Everything is compiled and sent to the
+  graphics chip before the button works. `pace.ts` watches the gaps between frames. If the screen
+  refreshes faster than the machine can draw, it draws on every second refresh, because an even 60
+  looks smoother than 120 with some missing, and after that it draws fewer pixels. It goes back up
+  when there's room, and leaves things alone when fewer pixels don't help (a battery saver caps the
+  frame rate whatever you draw).
 - **Changing the data:** bump `VERSION` in the builder. The files are cached for a year at
   `/trollstigen/v1/`, and the cache rule names that folder only, because `/trollstigen/*` would
   catch the page.

@@ -30,6 +30,7 @@ import {
   truckPose,
   type Drive,
 } from "./drive";
+import { makePace } from "./pace";
 import { FINISH, START, clock, headingAt, heightAt } from "./road";
 import road from "./road.json";
 import type { Look, World } from "./scene";
@@ -522,15 +523,23 @@ export function initTrollstigen(root: HTMLElement): void {
 
   /* ----------------------------------------------------------- the loop */
 
-  const times: number[] = [];
-  let before = 0;
-  let settled = false;
-  let ratio = 1;
+  const pace = makePace();
+  let refit = false;
   let ruts = 0;
   let scraped = 0;
   function frame(now: number): void {
     raf = 0;
     if (!world || document.hidden) return;
+    if (last && !pace.due(now - last)) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    // Before drawing, because a new size clears the picture.
+    if (refit) {
+      refit = false;
+      size();
+    }
+    const gap = last ? now - last : 0;
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
     last = now;
     const paused = Boolean(document.querySelector(".pswp--open"));
@@ -555,24 +564,9 @@ export function initTrollstigen(root: HTMLElement): void {
       arrived > FLY + HOLD + TURN + 1
     )
       return;
-    // A slow machine gets fewer pixels, not fewer frames.
-    if (mode === "driving" && !settled) {
-      times.push(dt);
-      if (times.length >= 100) {
-        const mid = times.sort((a, b) => a - b)[50];
-        times.length = 0;
-        // Fewer pixels didn't help: something else holds it back, like a battery saver.
-        if (before && mid > before * 0.88) {
-          settled = true;
-          ratio = Math.min(1, ratio / 0.82);
-          fit();
-        } else if (mid > 0.0195 && ratio > 0.6) {
-          before = mid;
-          ratio *= 0.82;
-          fit();
-        } else before = 0;
-      }
-    }
+    // A slow machine gets fewer pixels, and an even beat.
+    if (gap && !paused && (mode === "driving" || mode === "ready"))
+      refit = pace.saw(gap) || refit;
     if (calm.matches && mode === "ready") return;
     raf = requestAnimationFrame(frame);
   }
@@ -744,7 +738,6 @@ export function initTrollstigen(root: HTMLElement): void {
     camYaw = headingAt(g.s);
     nextPhoto = 0;
     flipped = 0;
-    times.length = 0;
     texts.clear();
     put(place, "Isterdalen");
     put(timer, "0:00");
@@ -842,25 +835,29 @@ export function initTrollstigen(root: HTMLElement): void {
 
   /* ------------------------------------------------------------- set up */
 
-  const fit = () => {
+  /** Never starts the loop: called from inside it, that would start a second. */
+  function size(): void {
     if (!world) return;
     const most = lite ? 1.5 : 1.75;
     world.resize(
       root.clientWidth,
       root.clientHeight,
-      Math.min(most, devicePixelRatio || 1) * ratio,
+      Math.min(most, devicePixelRatio || 1) * pace.step.ratio,
     );
     if (mode === "top") {
       panel = end.offsetHeight;
       placeLast();
     }
+  }
+  const fit = () => {
+    size();
     if (!raf) run();
   };
   const lite =
     matchMedia("(pointer: coarse)").matches ||
     (navigator.hardwareConcurrency ?? 8) < 5;
   void import("./scene")
-    .then((m) => m.makeWorld(canvas, lite))
+    .then((m) => m.makeWorld(canvas, lite, isDark()))
     .then((w) => {
       world = w;
       w.broke = (glass) => glass > 0.35 && glassSound(glass);
@@ -884,7 +881,13 @@ export function initTrollstigen(root: HTMLElement): void {
         new URLSearchParams(location.search).has("test")
       )
         (window as unknown as { __tr: unknown }).__tr = {
-          state: () => ({ mode, ...g, shown, ratio }),
+          state: () => ({
+            mode,
+            ...g,
+            shown,
+            ratio: pace.step.ratio,
+            every: pace.step.every,
+          }),
           /** Someone else at the wheel, for screenshots and timing. */
           pilot: (line?: number, top?: number) =>
             (driver = (d) => pilot(d, w.ground, line, top)),

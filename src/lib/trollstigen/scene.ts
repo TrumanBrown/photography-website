@@ -53,7 +53,7 @@ import {
   type Material,
 } from "three";
 import type { Car } from "./car";
-import { FOG, FOG_END, GROUND, WORLD } from "./ground.glsl";
+import { FOG, FOG_END, FOG_GROUND, GROUND, WORLD } from "./ground.glsl";
 import { makeCar, type CarModel, type Loose } from "./hatch";
 import { makePlants, makeTruck, type TruckModel } from "./models";
 import { N, SPOTS, STEP, headingAt, roadPoint } from "./road";
@@ -129,6 +129,7 @@ const noise = (x: number, y: number): number => {
 export async function makeWorld(
   canvas: HTMLCanvasElement,
   lite: boolean,
+  dark = false,
 ): Promise<World> {
   const gl = new WebGLRenderer({
     canvas,
@@ -156,6 +157,11 @@ export async function makeWorld(
   /** Things lit by hand, told when it gets dark. */
   const lightsOf: ((v: number) => void)[] = [];
   const scene = new Scene();
+  /** Everything that never moves, so nobody works out where it is again. */
+  const still = new Group();
+  scene.add(still);
+  /** Pieces of ground, left out once the fog has them. */
+  const pieces: Mesh[] = [];
   const camera = new PerspectiveCamera(55, 1, 0.3, 14000);
   camera.up.set(0, 0, 1);
   const { cols, rows, step: GS, w: BW, h: BH } = road.box;
@@ -176,7 +182,7 @@ export async function makeWorld(
     t.minFilter = LinearMipmapLinearFilter;
     t.magFilter = LinearFilter;
     t.generateMipmaps = true;
-    t.anisotropy = lite ? 2 : 8;
+    t.anisotropy = lite ? 2 : 4;
     if (srgb) t.colorSpace = SRGBColorSpace;
     t.needsUpdate = true;
     return t;
@@ -305,7 +311,7 @@ export async function makeWorld(
           "#include <opaque_fragment>",
           `{ vec3 way=normalize(vWP-cameraPosition); float fr=pow(1.0-clamp(dot(-way,vec3(gN.xy*0.3,1.0)),0.0,1.0),3.0); outgoingLight=mix(outgoingLight,uSky,gGloss*(0.03+0.34*fr)); }\n#include <opaque_fragment>`,
         )
-        .replace("#include <fog_fragment>", FOG_END);
+        .replace("#include <fog_fragment>", FOG_GROUND);
     };
     m.customProgramCacheKey = () => `ground${isStrip}${lite}`;
     return m;
@@ -365,7 +371,9 @@ export async function makeWorld(
       );
       const m = new Mesh(q, landMat);
       m.receiveShadow = true;
-      scene.add(m);
+      m.renderOrder = -1;
+      pieces.push(m);
+      still.add(m);
     }
   await breathe();
 
@@ -487,7 +495,9 @@ export async function makeWorld(
     q.boundingSphere = new Sphere(new Vector3(...mid), 95);
     const m = new Mesh(q, stripMat);
     m.receiveShadow = true;
-    scene.add(m);
+    m.renderOrder = -2;
+    pieces.push(m);
+    still.add(m);
   }
   await breathe();
 
@@ -552,7 +562,8 @@ export async function makeWorld(
   hills.setAttribute("position", new BufferAttribute(hp, 3));
   hills.setAttribute("normal", new BufferAttribute(hn, 3));
   hills.setIndex(hi);
-  scene.add(new Mesh(hills, landMat));
+  const range = new Mesh(hills, landMat);
+  still.add(range);
 
   /* Rivers and falls: ribbons down their real courses. */
   {
@@ -629,7 +640,7 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
     });
-    scene.add(new Mesh(w, water));
+    still.add(new Mesh(w, water));
     lightsOf.push((v) => (water.uniforms.uLight.value = v));
   }
   await breathe();
@@ -805,42 +816,113 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
   }
   const matrix = new Matrix4();
   const [turnM, tint] = [new Matrix4(), new Color()];
-  const crowds: { mesh: InstancedMesh; at: Vector3; far: number }[] = [];
-  const crowd = (shape: number, l: number[]): InstancedMesh => {
-    const { geometry, material } = plants.shapes[shape];
-    const n = l.length / 7;
-    const m = new InstancedMesh(geometry, material, n);
-    for (let i = 0; i < n; i++) {
-      const [x, y, z, size, turn, tall, tone] = l.slice(i * 7, i * 7 + 7);
-      matrix
-        .makeScale(size, size, size * tall)
-        .premultiply(turnM.makeRotationZ(turn))
-        .setPosition(x, y, z);
-      m.setMatrixAt(i, matrix);
-      m.setColorAt(
-        i,
-        tint.setRGB(
-          tone,
-          tone * (shape < 4 ? 1.02 : 1),
-          tone * (shape < 5 ? 0.92 : 1.03),
-        ),
-      );
+  /* One square's worth of one thing, at the size it's drawn from here. Things
+     nearest the camera get every triangle, and those across the valley a few. */
+  const crowds: {
+    mesh: InstancedMesh;
+    at: Vector3;
+    r: number;
+    from: number;
+    to: number;
+  }[] = [];
+  const crowd = (
+    geometry: BufferGeometry,
+    material: Material,
+    from: number,
+    to: number,
+    fill: number[] | InstancedMesh,
+    shape = 0,
+  ): InstancedMesh => {
+    const n = Array.isArray(fill) ? fill.length / 7 : fill.count;
+    const m = new InstancedMesh(
+      geometry,
+      material,
+      Array.isArray(fill) ? n : 0,
+    );
+    if (Array.isArray(fill)) {
+      for (let i = 0; i < n; i++) {
+        const [x, y, z, size, turn, tall, tone] = fill.slice(i * 7, i * 7 + 7);
+        matrix
+          .makeScale(size, size, size * tall)
+          .premultiply(turnM.makeRotationZ(turn))
+          .setPosition(x, y, z);
+        m.setMatrixAt(i, matrix);
+        m.setColorAt(
+          i,
+          tint.setRGB(
+            tone,
+            tone * (shape < 4 ? 1.02 : 1),
+            tone * (shape < 5 ? 0.92 : 1.03),
+          ),
+        );
+      }
+      m.computeBoundingSphere();
+    } else {
+      m.instanceMatrix = fill.instanceMatrix;
+      m.instanceColor = fill.instanceColor;
+      m.count = n;
+      m.boundingSphere = fill.boundingSphere;
     }
-    // The light is grey and soft, so only what stands by the road needs a shadow.
-    m.castShadow = shape === 5;
     m.receiveShadow = shape >= 4;
-    m.computeBoundingSphere();
-    scene.add(m);
+    m.renderOrder = -3;
+    still.add(m);
+    const { center, radius } = m.boundingSphere!;
+    crowds.push({ mesh: m, at: center, r: radius, from, to });
     return m;
   };
-  for (const [key, l] of lists) {
-    const shape = Number(key.split(",")[0]);
-    const mesh = crowd(shape, l);
-    crowds.push({
-      mesh,
-      at: mesh.boundingSphere!.center.clone(),
-      far: shape === 4 ? 150 : shape === 3 ? 700 : 2600,
-    });
+  /** Where trees and stones give way to simpler ones, metres. */
+  const NEAR = lite ? 12 : 30;
+  const MID = lite ? 110 : 170;
+  {
+    const { shapes, far } = plants;
+    const woods = new Map<string, number[]>();
+    const birches = new Map<string, number[]>();
+    for (const [key, l] of lists) {
+      const [shape, ...where] = key.split(",");
+      const n = Number(shape);
+      const { geometry, material } = shapes[n];
+      if (n === 5) {
+        const near = crowd(geometry, material, -1e9, NEAR * 0.6, l, n);
+        // The light is grey and soft, so only what stands by the road needs a shadow.
+        near.castShadow = true;
+        crowd(far.stone, material, NEAR * 0.6, MID * 0.6, near, n);
+        crowd(far.pebble, material, MID * 0.6, 2600, near, n);
+        continue;
+      }
+      if (n === 4) {
+        crowd(geometry, material, -1e9, 120, l, n);
+        continue;
+      }
+      crowd(geometry, material, -1e9, n === 3 ? MID : NEAR, l, n);
+      const cell = where.join(",");
+      // One crown stands in for all three birches, pulled to each one's shape.
+      const [wide, tall] = [
+        [1, 1],
+        [0.8, 1.16],
+        [1.2, 0.76],
+        [0.55, 0.26],
+      ][n];
+      const same: number[] = [];
+      for (let i = 0; i < l.length; i += 7)
+        same.push(
+          l[i],
+          l[i + 1],
+          l[i + 2],
+          l[i + 3] * wide,
+          l[i + 4],
+          (l[i + 5] * tall) / wide,
+          l[i + 6],
+        );
+      for (const map of n === 3 ? [woods] : [woods, birches]) {
+        const all = map.get(cell);
+        if (all) all.push(...same);
+        else map.set(cell, [...same]);
+      }
+    }
+    for (const l of birches.values())
+      crowd(far.birch, shapes[0].material, NEAR, MID, l);
+    for (const l of woods.values())
+      crowd(far.wood, shapes[0].material, MID, 2600, l);
   }
   await breathe();
 
@@ -879,12 +961,54 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
         size: 0.62 + noise(i, q + 9) * 0.3,
       });
     }
-  const row = crowd(
-    5,
-    stones.flatMap((s) => [s.x, s.y, s.z, s.size, s.turn, 1.05, 0.95]),
-  );
-  row.frustumCulled = false;
   const loose = new Set<number>();
+  const poses = new Float32Array(stones.length * 16);
+  stones.forEach((s, i) =>
+    matrix
+      .makeScale(s.size, s.size, s.size * 1.05)
+      .premultiply(turnM.makeRotationZ(s.turn))
+      .setPosition(s.x, s.y, s.z)
+      .toArray(poses, i * 16),
+  );
+  const lines = ([0, 1] as const).map((n) => {
+    const { geometry, material } = plants.shapes[5];
+    const m = new InstancedMesh(
+      n ? plants.far.pebble : geometry,
+      material,
+      stones.length,
+    );
+    for (let i = 0; i < stones.length; i++)
+      m.setColorAt(i, tint.setRGB(0.95, 0.95, 0.98));
+    m.frustumCulled = false;
+    m.castShadow = !n;
+    m.receiveShadow = true;
+    m.renderOrder = -3;
+    still.add(m);
+    return m;
+  });
+  const lined = new Vector3(1e9, 0, 0);
+  /** Puts out the stones near enough to see, the nearest in full. */
+  const lineUp = (eye: Vector3, limit: number) => {
+    if (!loose.size && eye.distanceToSquared(lined) < 16) return;
+    lined.copy(eye);
+    const n = [0, 0];
+    for (let i = 0; i < stones.length; i++) {
+      const s = stones[i];
+      const d = Math.hypot(s.x - eye.x, s.y - eye.y, s.z - eye.z);
+      if (d > Math.min(900, limit)) continue;
+      const k = d < 48 ? 0 : 1;
+      const to = lines[k].instanceMatrix.array as Float32Array;
+      const o = n[k]++ * 16;
+      for (let q = 0; q < 16; q++) to[o + q] = poses[i * 16 + q];
+    }
+    lines.forEach((m, k) => {
+      m.count = n[k];
+      m.visible = n[k] > 0;
+      m.instanceMatrix.clearUpdateRanges();
+      m.instanceMatrix.addUpdateRange(0, n[k] * 16);
+      m.instanceMatrix.needsUpdate = true;
+    });
+  };
   // Norway's passing-place signs.
   {
     const c = document.createElement("canvas");
@@ -921,7 +1045,7 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
       s.add(front, rear, post);
       s.position.set(px, py, ground.height(px, py));
       s.rotation.z = h - Math.PI / 2;
-      scene.add(s);
+      still.add(s);
     }
   }
 
@@ -955,12 +1079,13 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
     vertexShader:
       "varying vec3 vWay; varying vec3 vWP; void main(){ vWay=position; vWP=cameraPosition+position; vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.0); gl_Position=p.xyww; }",
     fragmentShader: `${FOG} varying vec3 vWay; uniform float uNight;
-void main(){ vec3 d=normalize(vWay); vec3 fog=fogColour(d); vec2 q=d.xy/(0.22+max(0.0,d.z)); float n=soft(q*0.8+uTime*0.01)*0.5+soft(q*1.9-uTime*0.015)*0.28+soft(q*4.3)*0.14+soft(q*9.0)*0.08; n=mix(0.56,n,smoothstep(0.0,0.16,d.z));
+void main(){ vec3 d=normalize(vWay); vec3 fog=fogColour(d); if(uClear<=0.0){ gl_FragColor=vec4(fog,1.0); return; } vec2 q=d.xy/(0.22+max(0.0,d.z)); float n=soft(q*0.8+uTime*0.01)*0.5+soft(q*1.9-uTime*0.015)*0.28+soft(q*4.3)*0.14+soft(q*9.0)*0.08; n=mix(0.56,n,smoothstep(0.0,0.16,d.z));
  vec3 c=mix(uFogLo*0.96,mix(vec3(1.0),uFogHi,uNight*0.8+0.12),smoothstep(0.28,0.74,n)); gl_FragColor=vec4(mix(fog,c,uClear),1.0); }`,
   });
   const sky = new Mesh(new SphereGeometry(10, 32, 20), skyMat);
   sky.frustumCulled = false;
-  sky.renderOrder = -1;
+  // Last of all, so it's only worked out where nothing stands in front of it.
+  sky.renderOrder = 5;
   scene.add(sky);
   const pmrem = new PMREMGenerator(gl);
   const reflect = (dark: boolean) => {
@@ -990,6 +1115,7 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
   const dress = (o: Group) =>
     o.traverse((m) => {
       const mat = (m as Mesh).material;
+      if (mat && !Array.isArray(mat) && !mat.transparent) m.renderOrder = -4;
       for (const one of Array.isArray(mat) ? mat : mat ? [mat] : []) {
         if (one.userData.dressed) continue;
         one.userData.dressed = true;
@@ -1187,6 +1313,8 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
     sun.intensity = dark ? 0.12 : 1.5;
     sun.color.set(dark ? "#9db4e6" : "#fff4e2");
     beam.intensity = dark ? 36 : 0;
+    // By day nothing should pay for lamps that are off.
+    beam.visible = theirs.visible = dark;
     skyMat.uniforms.uNight.value = night;
     for (const m of shinies) m.envMap = skies[night];
     for (const f of lightsOf) f(dark ? 0.1 : 1);
@@ -1194,7 +1322,7 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
     car.lamp.emissiveIntensity = dark ? 5 : 0.35;
     for (const t of fleet) t.lamps.emissiveIntensity = dark ? 9 : 3;
   };
-  theme(false);
+  theme(dark);
 
   /* ------------------------------------------------------------- drawing */
 
@@ -1249,7 +1377,8 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
     },
     without(what) {
       if (what === "shadow") sun.castShadow = false;
-      if (what === "plants") for (const q of crowds) scene.remove(q.mesh);
+      if (what === "plants")
+        for (const q of crowds.splice(0)) still.remove(q.mesh);
       if (what === "land")
         scene.traverse(
           (o) => (o as Mesh).material === landMat && (o.visible = false),
@@ -1481,8 +1610,8 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
             turnM.makeRotationFromEuler(new Euler(s.turn, s.turn * 0.7, 0)),
           )
           .setPosition(s.x, s.y, s.z);
-        row.setMatrixAt(i, matrix);
-        row.instanceMatrix.needsUpdate = true;
+        matrix.toArray(poses, i * 16);
+        lined.x = 1e9;
       }
       /* dust */
       let any = false;
@@ -1547,15 +1676,57 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
       );
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       const limit = l.clear > 0.02 ? Infinity : l.see * 2.9 + 40;
-      for (const q of crowds)
-        q.mesh.visible =
-          q.at.distanceTo(camera.position) - 80 < Math.min(q.far, limit);
+      for (const q of crowds) {
+        const d = q.at.distanceTo(camera.position) - q.r;
+        q.mesh.visible = d >= q.from && d < Math.min(q.to, limit);
+      }
+      lineUp(camera.position, limit);
+      // The ground past here is all fog, and so is the sky.
+      const lost = l.clear > 0.02 ? Infinity : l.see * 4.3;
+      for (const m of pieces) {
+        const { center, radius } = m.geometry.boundingSphere!;
+        m.visible = center.distanceTo(camera.position) - radius < lost;
+      }
+      const [ex, ey] = [camera.position.x, camera.position.y];
+      range.visible = Math.min(ex, ey, BW - ex, BH - ey) < lost;
       gl.render(scene, camera);
     },
   };
-  // Everything is compiled and drawn once before anyone sees it.
+  // Everything is compiled and sent to the graphics chip before anyone sees it,
+  // so nothing is met for the first time on the way up.
   camera.position.set(...ground_at(road.x[440], road.y[440]));
-  await gl.compileAsync(scene, camera);
+  lineUp(camera.position, Infinity);
+  still.updateMatrixWorld(true);
+  still.updateMatrixWorld = () => {};
+  await Promise.race([
+    gl.compileAsync(scene, camera),
+    new Promise((r) => setTimeout(r, 6000)),
+  ]);
+  gl.setSize(4, 4, false);
+  const all = still.children.filter((m) => (m as Mesh).isMesh);
+  for (const m of all) m.visible = false;
+  for (let i = 0; i < all.length; i += 80) {
+    const some = all.slice(i, i + 80).map((m) => ({ m, was: m.frustumCulled }));
+    for (const { m } of some) [m.visible, m.frustumCulled] = [true, false];
+    gl.render(scene, camera);
+    for (const { m, was } of some) [m.visible, m.frustumCulled] = [false, was];
+    await breathe();
+  }
+  for (const m of all) m.visible = true;
+  // The trucks and their lamps too, or the first one to come down would hitch.
+  const later = [...fleet.map((t) => t.group), ...fleetShade, ...halo];
+  for (const o of later) o.visible = true;
+  camera.position.set(...ground_at(road.x[440] + 14, road.y[440]));
+  camera.lookAt(road.x[440], road.y[440], road.z[440]);
+  for (const o of later)
+    o.traverse((q) => {
+      q.userData.culled = q.frustumCulled;
+      q.frustumCulled = false;
+    });
+  gl.render(scene, camera);
+  for (const o of later)
+    o.traverse((q) => (q.frustumCulled = Boolean(q.userData.culled)));
+  for (const o of later) o.visible = false;
   return world;
   function ground_at(x: number, y: number): V3 {
     return [x, y, ground.height(x, y) + 3];

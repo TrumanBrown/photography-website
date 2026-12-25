@@ -386,6 +386,14 @@ function leaves(kind: "birch" | "grass"): Texture {
 export interface Plants {
   /** Three birches, a bush, a tuft of grass, a stone. */
   shapes: { geometry: BufferGeometry; material: MeshLambertMaterial }[];
+  /** The same things from further off, in far fewer triangles. */
+  far: {
+    birch: BufferGeometry;
+    /** Birches and bushes both, for the slopes across the valley. */
+    wood: BufferGeometry;
+    stone: BufferGeometry;
+    pebble: BufferGeometry;
+  };
 }
 export function makePlants(): Plants {
   const leaf = new MeshLambertMaterial({
@@ -442,6 +450,7 @@ export function makePlants(): Plants {
     low: number,
     high: number,
     size: number,
+    trunks = high > 3 ? 2 : 0,
   ) => {
     const list: BufferGeometry[] = [];
     const mid = new Vector3(0, 0, (low + high) / 2 - 0.1);
@@ -466,12 +475,12 @@ export function makePlants(): Plants {
       list.push(g);
     }
     // One or two pale trunks, their bark from the strip.
-    for (let k = 0; k < (high > 3 ? 2 : 0); k++) {
+    for (let k = 0; k < trunks; k++) {
       const t = new CylinderGeometry(
         0.035,
         0.075,
         high * 0.8,
-        6,
+        n > 12 ? 6 : 3,
         1,
         true,
       ).toNonIndexed();
@@ -496,31 +505,34 @@ export function makePlants(): Plants {
       return g;
     }),
   )!;
-  const stone = mergeVertices(
-    new IcosahedronGeometry(0.5, 5)
-      .deleteAttribute("uv")
-      .deleteAttribute("normal"),
-  );
-  const p = stone.getAttribute("position");
-  for (let i = 0; i < p.count; i++) {
-    const v = new Vector3(p.getX(i), p.getY(i), p.getZ(i));
-    const lump =
-      0.9 +
-      0.09 * Math.sin(v.x * 5 + 1) * Math.cos(v.y * 4.3) +
-      0.045 * Math.sin(v.z * 8 + v.x * 4);
-    // A few flat faces, as broken rock has.
-    for (const f of [
-      [0.7, 0.2, 0.68],
-      [-0.8, 0.5, 0.3],
-      [0.1, -0.9, 0.4],
-      [-0.3, -0.4, -0.86],
-    ]) {
-      const d = v.x * f[0] + v.y * f[1] + v.z * f[2];
-      if (d > 0.36) v.addScaledVector(new Vector3(...f), 0.36 - d);
+  const stone = (detail: number) => {
+    const g = mergeVertices(
+      new IcosahedronGeometry(0.5, detail)
+        .deleteAttribute("uv")
+        .deleteAttribute("normal"),
+    );
+    const p = g.getAttribute("position");
+    for (let i = 0; i < p.count; i++) {
+      const v = new Vector3(p.getX(i), p.getY(i), p.getZ(i));
+      const lump =
+        0.9 +
+        0.09 * Math.sin(v.x * 5 + 1) * Math.cos(v.y * 4.3) +
+        0.045 * Math.sin(v.z * 8 + v.x * 4);
+      // A few flat faces, as broken rock has.
+      for (const f of [
+        [0.7, 0.2, 0.68],
+        [-0.8, 0.5, 0.3],
+        [0.1, -0.9, 0.4],
+        [-0.3, -0.4, -0.86],
+      ]) {
+        const d = v.x * f[0] + v.y * f[1] + v.z * f[2];
+        if (d > 0.36) v.addScaledVector(new Vector3(...f), 0.36 - d);
+      }
+      p.setXYZ(i, v.x * lump, v.y * lump, v.z * lump * 0.82);
     }
-    p.setXYZ(i, v.x * lump, v.y * lump, v.z * lump * 0.82);
-  }
-  stone.computeVertexNormals();
+    g.computeVertexNormals();
+    return g;
+  };
   const rock = new MeshLambertMaterial({ color: "#fff" });
   rock.userData.rock = true;
   return {
@@ -530,7 +542,13 @@ export function makePlants(): Plants {
       { geometry: crown(24, 1.8, 0.9, 3.5, 1.75), material: leaf },
       { geometry: crown(10, 0.75, 0.3, 1.1, 1.15), material: leaf },
       { geometry: tuft, material: blade },
-      { geometry: stone, material: rock },
+      { geometry: stone(5), material: rock },
     ],
+    far: {
+      birch: crown(9, 1.35, 1.5, 4.6, 2.7, 1),
+      wood: crown(4, 1.0, 1.7, 4.3, 3.6, 0),
+      stone: stone(2),
+      pebble: stone(1),
+    },
   };
 }

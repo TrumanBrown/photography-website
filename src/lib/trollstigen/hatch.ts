@@ -1228,7 +1228,9 @@ export function makeCar(env: Texture): CarModel {
   /** Up and down in straight lines, so it folds sharply instead of rippling. */
   const crease = (v: number) => (Math.asin(Math.sin(v)) * 2) / Math.PI;
   const MOST = 0.62;
+  let whole = true;
   function dent(list: Dent[]) {
+    whole = false;
     const off: Loose[] = [];
     let broke = 0;
     for (const { at, by } of list) {
@@ -1299,6 +1301,9 @@ export function makeCar(env: Texture): CarModel {
     }
   }
   function mend() {
+    // Its whole body is worked out again, which a first drive shouldn't wait for.
+    if (whole) return;
+    whole = true;
     for (const m of metalwork) {
       (m.now.array as Float32Array).set(m.was);
       (m.hurt.array as Float32Array).fill(0);

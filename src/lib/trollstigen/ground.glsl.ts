@@ -6,12 +6,15 @@ uniform sampler2D uNoise;
 float soft(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return textureLod(uNoise,(i+f+0.5)/256.0,0.0).r; }
 float fogAt(vec3 p,float d){ float bank=soft(p.xy*0.012+vec2(uTime*0.04,-uTime*0.025))*0.6+soft(p.yx*0.04-vec2(uTime*0.07,p.z*0.05))*0.4;
   float f=1.0-exp(-pow(d/uSee,1.5)*(0.5+1.0*bank));
+  if(uClear<=0.0) return f;
   // Once it lifts, the cloud still sits on the tops, as it did that day.
   float lid=smoothstep(735.0,960.0,p.z+(soft(p.xy*0.0045+uTime*0.012)-0.5)*190.0+(soft(p.xy*0.016-uTime*0.02)-0.5)*70.0);
   return f*(1.0-uClear)+uClear*max(1.0-exp(-d/4600.0),lid); }
 vec3 fogColour(vec3 way){ return mix(uFogLo,uFogHi,clamp(way.z*1.5+0.4,0.0,1.0)); }
 `;
 export const FOG_END = `{ float fd=length(vWP-cameraPosition); gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColour((vWP-cameraPosition)/max(fd,0.001)),clamp(fogAt(vWP,fd),0.0,1.0)); }`;
+/** The ground knows its fog already. */
+export const FOG_GROUND = `{ vec3 way=vWP-cameraPosition; gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColour(way/max(length(way),0.001)),clamp(gFog,0.0,1.0)); }`;
 export const WORLD = `{ vec4 wq=vec4(transformed,1.0);
 #ifdef USE_INSTANCING
   wq=instanceMatrix*wq;
@@ -25,7 +28,7 @@ varying vec3 vWN;
 #ifdef STRIP
 varying vec4 vRoad;
 #endif
-vec3 gN; vec3 gCol; float gGloss;
+vec3 gN; vec3 gCol; float gGloss; float gFog;
 /** Metres each scan covers. */
 float sizeOf(int l){ return l<4?(l<2?(l==0?4.2:3.2):(l==2?5.5:8.0)):(l<6?(l==4?15.0:8.0):(l==6?10.0:2.9)); }
 vec3 gP; vec3 gDx; vec3 gDy;
@@ -43,7 +46,7 @@ void lay(int l,float big,bool bumps,out vec3 c,out vec3 b){
 void ground(){
   vec3 n=normalize(vWN); float d=length(vWP-cameraPosition); gGloss=0.0; gDx=dFdx(vWP); gDy=dFdy(vWP);
   // Lost in the fog: nothing to work out.
-  if(fogAt(vWP,d)>0.985){ gN=n; gCol=vec3(0.3); return; }
+  gFog=fogAt(vWP,d); if(gFog>0.985){ gN=n; gCol=vec3(0.3); return; }
   // Its edges between top and sides are ragged, so they never show as a line.
   gP=normalize(n+(soft(vWP.xy*0.9+vWP.z*0.7)-0.5)*0.35);
 #ifdef LITE
