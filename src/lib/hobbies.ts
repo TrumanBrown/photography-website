@@ -61,7 +61,7 @@ const VERBS: Record<string, string> = {
   downstream: "Follow the drop",
   "aquarium-keeping": "Plan a tank",
   "tide-pooling": "Walk the beach",
-  fishing: "Open the maps",
+  fishing: "Cast a line",
   birding: "Make a bird",
   herping: "Take the wheel",
   hiking: "Walk a trail",

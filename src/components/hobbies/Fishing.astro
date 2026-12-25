@@ -86,6 +86,7 @@ const mine = cards.map(({ c, card }) => ({
   when: c.when ?? '',
   src: card.thumb,
   focus: c.focus ?? '',
+  wide: card.w > card.h,
   alt: card.alt,
   href: card.view,
 }));
@@ -208,8 +209,9 @@ const groups = [
       <button type="button" class="btn btn-ink bank-key" data-bank-key>Cast</button>
     </div>
     <div class="bank-under">
-      <p class="u-label">What lives here</p>
+      <h3 class="u-label">What lives here</h3>
       <p class="u-label" data-fish-count></p>
+      <button type="button" class="linkbtn draw" data-bank-sound><span>Turn sound on</span></button>
     </div>
     <ul class="bank-list" data-bank-list></ul>
     <p class="sr-only" aria-live="assertive" data-bank-live-text></p>
@@ -438,6 +440,19 @@ const groups = [
   .bank-card.has-photo {
     grid-template-columns: minmax(0, 1fr) 118px;
   }
+  .bank-card.is-wide {
+    grid-template-columns: minmax(0, 1fr) 156px;
+  }
+  /* The fish lands first, then what it is and my own. */
+  .bank-words,
+  .bank-mine {
+    opacity: 0;
+  }
+  .bank-card.is-in .bank-words,
+  .bank-card.is-in .bank-mine {
+    opacity: 1;
+    transition: opacity 200ms var(--ease);
+  }
   .bank-slot {
     grid-column: 1 / -1;
     height: 116px;
@@ -496,6 +511,9 @@ const groups = [
     aspect-ratio: 3 / 4;
     object-fit: cover;
   }
+  .is-wide .bank-photo img {
+    aspect-ratio: 3 / 2;
+  }
   .bank-by {
     margin: 5px 0 0;
     font-size: 11px;
@@ -516,6 +534,9 @@ const groups = [
     .bank-card.has-photo {
       grid-template-columns: minmax(0, 1fr) 168px;
     }
+    .bank-card.is-wide {
+      grid-template-columns: minmax(0, 1fr) 216px;
+    }
     .bank-slot {
       height: 168px;
     }
@@ -528,12 +549,18 @@ const groups = [
   }
   .bank-under {
     display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 18px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 20px;
+    margin-top: 14px;
+    font-size: 13px;
   }
-  .bank-under p {
+  .bank-under p,
+  .bank-under h3 {
     margin: 0;
+  }
+  .bank-under h3 {
+    margin-right: auto;
   }
   .bank-list {
     display: grid;
@@ -568,6 +595,12 @@ const groups = [
     font-size: 12px;
     line-height: 1.5;
     color: var(--ink-3);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bank-card.is-in .bank-words,
+    .bank-card.is-in .bank-mine {
+      transition: none;
+    }
   }
   .bank-list .bank-fishname {
     display: flex;

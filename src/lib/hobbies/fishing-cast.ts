@@ -55,7 +55,13 @@ import {
   splashDrops,
   type Drop,
 } from "./fishing-leap";
-import { playCue, stopReel } from "./fishing-sound";
+import {
+  playCue,
+  setSound,
+  soundOn,
+  stopReel,
+  wakeSound,
+} from "./fishing-sound";
 import { FISH, FISH_BY_ID } from "./fishing-species";
 import { drawFish, fishCanvas, loadFish } from "./fishing-sprites";
 import { mix } from "./real-view";
@@ -68,6 +74,8 @@ export interface Catch {
   when: string;
   src: string;
   focus: string;
+  /** Wider than it's tall, so it gets a wider place on the card. */
+  wide: boolean;
   alt: string;
   /** The gallery's link to it, which the lightbox opens. */
   href: string;
@@ -270,6 +278,11 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
     live.style.height = `${H * unit}px`;
     poses.clear();
     frames.clear();
+    chores.length = 0;
+    const was = card.hidden;
+    card.hidden = false;
+    place = slotAt();
+    card.hidden = was;
     // His poses, so the first cast has nothing to draw for the first time.
     for (const p of POSES) angler(p);
     setGlints();
@@ -535,7 +548,7 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
       const dir = Math.random() < 0.5 ? -1 : 1;
       const s = swimmer(
         pool[i % pool.length],
-        shore + 60 + Math.random() * (W - shore - 80),
+        shore + 60 + ((i + 0.15 + Math.random() * 0.7) / n) * (W - shore - 80),
         line + (bed - line) * (0.52 + 0.14 * i),
         dir,
         0.8,
@@ -631,6 +644,7 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
   function press(): void {
     if (!open || held) return;
     held = true;
+    wakeSound();
     if (mode === "ready" || mode === "miss") {
       hush();
       power = 0;
@@ -707,10 +721,13 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
       Math.min(bed - 8, lure.y + (bed - lure.y) * 0.6),
       -1,
     );
-    // Its photo, if I've had one, so it's in by the time the fish is.
+    for (let i = 0; i < BEATS; i++)
+      for (const look of ["shape", "lit"] as const)
+        chores.push(() => swim(id, len, i, look));
+    // Its photo, if I've had one, is in by the time the fish is.
     const mine = mineOf(id);
     if (mine) {
-      const img = new Image();
+      const img = photo.querySelector("img")!;
       img.src = mine.src;
       void img.decode().catch(() => {});
     }
@@ -756,6 +773,10 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
     splash(lineAt().x, 5, 0.5);
     ring(lineAt().x, 10);
     tell("It's on.");
+    // It's about to be shown big: have that ready before it's out.
+    chores.push(() => shownAt(s.id, s.len, place));
+    for (let i = 0; i < BEATS; i++)
+      chores.push(() => swim(s.id, shownAt(s.id, s.len, place), i, "air"));
   }
 
   /** The card's empty place for the fish, in scene px. */
@@ -770,6 +791,21 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
     };
   }
 
+  /** As big as its place on the card, or as its picture: 112 px. */
+  function shownAt(
+    id: string,
+    len: number,
+    to: { w: number; h: number },
+  ): number {
+    const shape = fishCanvas(id, 112, 9);
+    const tall = shape ? shape.height / shape.width : 0.4;
+    return Math.round(
+      Math.min(clamp(len * 2.4, 84, 112), to.w - 6, (to.h - 5) / tall),
+    );
+  }
+  /** The size of the card's place for the fish, from its own rules, while it's hidden. */
+  let place = { w: 120, h: 50 };
+
   function land(): void {
     const s = fish!;
     const f = FISH_BY_ID[s.id];
@@ -781,12 +817,7 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
     fillCard(s.id, isNew);
     go("land");
     const to = slotAt();
-    // As big as its place on the card, or as its picture: 112 px.
-    const shape = fishCanvas(s.id, 112, 9);
-    const tall = shape ? shape.height / shape.width : 0.4;
-    const big = Math.round(
-      Math.min(clamp(s.len * 2.4, 84, 112), to.w - 6, (to.h - 5) / tall),
-    );
+    const big = shownAt(s.id, s.len, to);
     air = {
       id: s.id,
       len: s.len,
@@ -840,8 +871,12 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
         };
   }
 
+  let fresh = false;
   function fillCard(id: string, isNew: boolean): void {
     const f = FISH_BY_ID[id];
+    fresh = isNew;
+    card.dataset.fish = id;
+    card.classList.remove("is-in");
     write(need(root, "name"), f.common);
     write(need(root, "note"), f.note);
     write(need(root, "tally"), `${caught.size} of ${FISH.length} caught`);
@@ -849,6 +884,7 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
     const mine = mineOf(id);
     photo.hidden = !mine;
     card.classList.toggle("has-photo", Boolean(mine));
+    card.classList.toggle("is-wide", Boolean(mine?.wide));
     if (mine) {
       const img = photo.querySelector("img")!;
       img.src = mine.src;
@@ -871,14 +907,19 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
         ],
         { duration: 240, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
       );
-    if (isNew)
-      window.setTimeout(
-        () => {
-          if (!card.hidden)
-            stamp(mark, "New", { stay: true, className: "stamp-ink" });
-        },
-        calm ? 0 : 720,
-      );
+  }
+  /** The fish is on it: the words and my photo come up, then the stamp. */
+  function finishCard(): void {
+    card.classList.add("is-in");
+    if (!fresh) return;
+    const mine = card.dataset.fish;
+    window.setTimeout(
+      () => {
+        if (!card.hidden && card.dataset.fish === mine)
+          stamp(mark, "New", { stay: true, className: "stamp-ink" });
+      },
+      calm ? 0 : 260,
+    );
   }
   function closeCard(): void {
     card.hidden = true;
@@ -903,35 +944,37 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
         row.dataset.species!,
       );
   }
-  function fillList(): void {
-    list.replaceChildren(
-      ...water.species.map((id) => {
-        const f = FISH_BY_ID[id];
-        const row = document.createElement("li");
-        row.dataset.species = id;
-        const cv = document.createElement("canvas");
-        cv.width = 44;
-        cv.height = 22;
-        cv.setAttribute("aria-hidden", "true");
-        const c = cv.getContext("2d");
-        if (c) drawFish(c, id, 22, 11, 2.05);
-        const words = document.createElement("div");
-        const name = document.createElement("p");
-        name.className = "bank-fishname";
-        name.textContent = f.common;
-        const had = document.createElement("span");
-        had.className = "u-label";
-        had.dataset.had = "";
-        had.textContent = "Caught";
-        had.hidden = !caught.has(id);
-        name.append(had);
-        const fact = document.createElement("p");
-        fact.textContent = f.note;
-        words.append(name, fact);
-        row.append(cv, words);
-        return row;
-      }),
-    );
+  async function fillList(mine: number): Promise<void> {
+    const rows: HTMLElement[] = [];
+    for (const id of water.species) {
+      const f = FISH_BY_ID[id];
+      const row = document.createElement("li");
+      row.dataset.species = id;
+      const cv = document.createElement("canvas");
+      cv.width = 44;
+      cv.height = 22;
+      cv.setAttribute("aria-hidden", "true");
+      const c = cv.getContext("2d");
+      if (c) drawFish(c, id, 22, 11, 2.05);
+      const words = document.createElement("div");
+      const name = document.createElement("p");
+      name.className = "bank-fishname";
+      name.textContent = f.common;
+      const had = document.createElement("span");
+      had.className = "u-label";
+      had.dataset.had = "";
+      had.textContent = "Caught";
+      had.hidden = !caught.has(id);
+      name.append(had);
+      const fact = document.createElement("p");
+      fact.textContent = f.note;
+      words.append(name, fact);
+      row.append(cv, words);
+      rows.push(row);
+      if (rows.length % 2 === 0) await breathe();
+      if (mine !== job) return;
+    }
+    list.replaceChildren(...rows);
   }
 
   /* ---------------------------------------------------------- the loop */
@@ -1050,7 +1093,7 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
       }
       if (k >= 1) {
         lure.y = line;
-        splash(lure.x, 12, 0.72);
+        splash(lure.x, 18, 0.95);
         ring(lure.x, 17, 0.95);
         ring(lure.x, 9, 0.7, 0.16);
         playCue("plop");
@@ -1156,7 +1199,10 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
       const tip = tipOf(rod());
       lure.x = toward(lure.x, tip.x, 8, dt);
       lure.y = toward(lure.y, tip.y + 10, 8, dt);
-      if (mode === "land" && air && clock - air.born >= air.time) go("caught");
+      if (mode === "land" && air && clock - air.born >= air.time) {
+        go("caught");
+        finishCard();
+      }
     } else if (mode === "miss") {
       pose = "rest";
       const k = reelT < 0 ? 1 : clamp((clock - reelT) / 0.7, 0, 1);
@@ -1237,7 +1283,6 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
       hookAt = { x: s.x, y: s.y };
       bitAt = clock;
       go("bite");
-      playCue("bite");
       hush();
       ring(lineAt().x, 12, 0.6);
       tell("Bite. Press now.");
@@ -1505,6 +1550,8 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
     drawSprite(img, x, y, angle, 1, 1, scale);
   }
 
+  /** Sprites the next moment needs, one made a frame while nothing's waiting on them. */
+  const chores: (() => void)[] = [];
   let raf = 0;
   let before = 0;
   let onscreen = true;
@@ -1514,6 +1561,7 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
     before = now;
     step(dt);
     draw();
+    chores.shift()?.();
   };
   function run(): void {
     const on = open && onscreen && !document.hidden && !covered();
@@ -1574,6 +1622,9 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
     if (e.pointerId !== touch) return;
     touch = -1;
     lift();
+    // A press on the picture leaves the key ready for Space.
+    if (open && document.activeElement === document.body)
+      key.focus({ preventScroll: true });
   };
   key.addEventListener("pointerdown", (e) => {
     e.stopPropagation();
@@ -1612,9 +1663,21 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
       lift();
     }
   });
-  root.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !document.querySelector(".pswp")) onClose();
+  document.addEventListener("keydown", (e) => {
+    if (open && e.key === "Escape" && !document.querySelector(".pswp"))
+      onClose();
   });
+  const speaker = need<HTMLButtonElement>(root, "sound");
+  const showSound = () =>
+    write(
+      speaker.firstElementChild as HTMLElement,
+      soundOn() ? "Turn sound off" : "Turn sound on",
+    );
+  speaker.addEventListener("click", () => {
+    setSound(!soundOn());
+    showSound();
+  });
+  showSound();
   need(root, "leave").addEventListener("click", onClose);
 
   /* ------------------------------------------------- size and theme */
@@ -1662,15 +1725,19 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
         `${KIND[water.kind] ?? ""} · ${water.species.length} species`,
       );
       if (!(await paint(mine))) return false;
-      fillList();
+      // Everything's in place before it shows, a piece at a time.
+      await fillList(mine);
+      if (mine !== job) return false;
       paintCount();
-      show();
-      open = true;
       clock = 0;
       casts = 0;
       early = 0;
       reset();
       draw();
+      await breathe();
+      if (mine !== job) return false;
+      show();
+      open = true;
       run();
       if (caught.size === 0)
         note(

@@ -476,6 +476,7 @@ function makeView(
   }
 
   let hover: (typeof marks)[number] | null = null;
+  let chosen: (typeof marks)[number] | null = null;
   const toArt = (e: MouseEvent) => {
     const r = canvas.getBoundingClientRect();
     return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (Hpx / r.height) };
@@ -504,13 +505,16 @@ function makeView(
     hover = null;
     if (reduce) frame(performance.now());
   });
-  // Open on click, not pointerdown. The bank opens over the map, so a tap's
-  // click would land on its scrim and close it again, and the mousedown that
-  // follows a pointerdown would pull focus off the bank's button.
+  // Open on click, not pointerdown. The bank takes the map's place, so a tap's
+  // click would land on it, and the mousedown that follows a pointerdown would
+  // pull focus off its key.
   // The fish answers first: it leaps, and the bank opens as it goes back in.
   canvas.addEventListener('click', (e) => {
     const hit = pick(toArt(e));
-    if (hit) onPick(hit.id, reduce ? 0 : leap(hit));
+    if (!hit) return;
+    // Coming back from its bank, the keyboard is on this one.
+    chosen = hit;
+    onPick(hit.id, reduce ? 0 : leap(hit));
   });
 
   // Keyboard: the map's frame takes focus, the arrow keys walk its waters from
@@ -518,7 +522,6 @@ function makeView(
   // has no animation loop, so each change repaints.
   const box = canvas.parentElement;
   const order = [...marks].sort((a, b) => a.px - b.px);
-  let chosen: (typeof marks)[number] | null = null;
   const keyboardFocused = () => !!box && box.matches(':focus-visible');
   const choose = (m: (typeof marks)[number]) => {
     chosen = m;

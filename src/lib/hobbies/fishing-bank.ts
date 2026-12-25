@@ -757,15 +757,27 @@ function* bottom(
       }
       const s = ramp(C.pine, y1 + 4, 0);
       blob(f, s, px, y1 + 1, 2.4, 2.6, 2);
-      for (let j = 0; j < 7; j++)
-        stem(
-          f,
-          [px + 1, y1],
-          -0.1 - j * 0.12,
-          15 + ((j * 5) % 9),
-          0.012 * ((j % 3) - 1),
-          s,
-        );
+      for (let j = 0; j < 9; j++) {
+        // Each blade runs off down the current with a bend of its own.
+        const long = 20 + ((j * 7) % 15);
+        for (let i = 0; i < long; i++) {
+          const bx = px + 1 + i;
+          const by =
+            y1 +
+            (j - 2) * 0.35 +
+            i * (0.05 + j * 0.055) +
+            Math.sin(i / 5 + j * 1.9 + k) * 1.5;
+          const wide = i > 4 && i < long - 5 ? 2 : 1;
+          for (let r = 0; r < wide; r++)
+            if (by + r > line + 1)
+              put(
+                f,
+                Math.round(bx),
+                Math.round(by) + r,
+                s[r ? 1 : j % 3 === 0 ? 3 : 2],
+              );
+        }
+      }
     }
   }
   yield;
