@@ -160,16 +160,15 @@ describe("the 3D road", () => {
   it("shines eyes brightest in the middle of the beam", () => {
     const v = night.view(1104, 562, 0, 1);
     const at = { x: 400, y: 300 };
-    const shine = (dx: number) =>
-      night.shineAt(v, at, 40, 30, at.x + dx, at.y);
+    const shine = (dx: number) => night.shineAt(v, at, 40, 30, at.x + dx, at.y);
     expect(shine(0)).toBe(1);
     for (let dx = 0; dx < 500; dx += 40)
       expect(shine(dx + 40)).toBeLessThanOrEqual(shine(dx) + 1e-9);
     // In the low beams, a glint far past where they light the road.
     expect(night.lampsAt(0, 62)).toBe(0);
-    expect(
-      night.shineAt(v, { x: 0, y: 560 }, 0, 62, 600, 250),
-    ).toBeGreaterThan(0.3);
+    expect(night.shineAt(v, { x: 0, y: 560 }, 0, 62, 600, 250)).toBeGreaterThan(
+      0.3,
+    );
   });
 
   it("follows the real road without a jump", () => {

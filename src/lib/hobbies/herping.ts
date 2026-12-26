@@ -354,8 +354,7 @@ export function initHerping(root: HTMLElement): void {
     }
     const before = world.animals.length;
     world.animals = world.animals.filter(
-      (a) =>
-        Math.abs(a.x) < ROAD.half + 1.5 && a.z - world.carZ > behind,
+      (a) => Math.abs(a.x) < ROAD.half + 1.5 && a.z - world.carZ > behind,
     );
     if (world.animals.length !== before) dirty = true;
 
@@ -367,7 +366,6 @@ export function initHerping(root: HTMLElement): void {
         dirty = true;
       }
     }
-
   }
 
   function step(now: number): void {

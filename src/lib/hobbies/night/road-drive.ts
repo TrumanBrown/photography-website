@@ -106,8 +106,7 @@ export async function roadDrive(
     return v;
   };
   // Smaller ones are drawn a little nearer to the rest, or they'd be specks.
-  const size = (a: Animal) =>
-    a.sp.size ** 0.7 * (LONG[a.sp.category] ?? 1);
+  const size = (a: Animal) => a.sp.size ** 0.7 * (LONG[a.sp.category] ?? 1);
   const fit = () => {
     const full = Math.min(window.devicePixelRatio || 1, 2);
     // About a 1080p screen and a half at the most.
@@ -198,6 +197,34 @@ export async function roadDrive(
     if (apart > 0.2) out.push({ ...one, x: head + apart });
   };
 
+  // The chip's first look at all of it, an animal and a pair of eyes too. Met
+  // for the first time while the drive fades in, it held a frame for 200 ms.
+  fit();
+  await road.warm({
+    view: seeing(),
+    aim: world.beam,
+    time: 0,
+    salt: world.salt,
+    beasts: [
+      {
+        id: "ensatina",
+        s: world.carZ + 8,
+        d: 0,
+        long: 0.5,
+        dir: 1,
+        up: 0,
+        stretch: 1,
+        tilt: 0,
+        phase: 0,
+        sway: 0,
+        step: 0,
+        waves: 1,
+        show: 0,
+      },
+    ],
+    dots: [{ x: 0, y: 0, dz: 8, r: 1, color: [0, 0, 0], a: 0 }],
+  });
+
   return {
     canvas,
     ready: true,
@@ -221,7 +248,9 @@ export async function roadDrive(
         return {
           dir,
           z,
-          x: (Math.random() < 0.4 ? -1 : 1) * (HALF - 0.42 + Math.random() * 0.4),
+          x:
+            (Math.random() < 0.4 ? -1 : 1) *
+            (HALF - 0.42 + Math.random() * 0.4),
         };
       // Somewhere it'll be out on the road by the time the car gets there.
       const there = -2.3 + Math.random() * 4.9;

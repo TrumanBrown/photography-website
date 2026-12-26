@@ -46,11 +46,7 @@ export function pathFrom(
     let y = 0;
     let z = 0;
     let turn = 0;
-    for (
-      let i = BACK + way;
-      way > 0 ? i < POINTS : i >= 0;
-      i += way
-    ) {
+    for (let i = BACK + way; way > 0 ? i < POINTS : i >= 0; i += way) {
       const [bend, grade] = shapeAt(car + i - BACK - way / 2, salt);
       // Half the turn before the step and half after, so arcs stay arcs.
       turn += (bend / 2) * way;
@@ -201,12 +197,16 @@ export function beamDistance(v: View, at: Aim, x: number, y: number): number {
 }
 /** The steered beam's light on something that far ahead, 0 to 1. It carries about 90 m. */
 export function beamAt(v: View, at: Aim, x: number, y: number, dz: number) {
-  return smooth((1.15 - beamDistance(v, at, x, y)) / 0.7) * smooth((94 - dz) / 50);
+  return (
+    smooth((1.15 - beamDistance(v, at, x, y)) / 0.7) * smooth((94 - dz) / 50)
+  );
 }
 /** The low beams on the road that far ahead and across from the car, 0 to 1. */
 export function lampsAt(across: number, dz: number): number {
   const cone = 2.4 + 0.5 * dz;
-  return smooth((60 - dz) / 36) * smooth((cone - Math.abs(across)) / (0.45 * cone));
+  return (
+    smooth((60 - dz) / 36) * smooth((cone - Math.abs(across)) / (0.45 * cone))
+  );
 }
 /**
  * How strongly eyes catch the light: brightest in the beam, a glint in the low
@@ -429,7 +429,9 @@ export function plant(index: number, salt: number): Planting {
       for (let z = R() * gap; z < TILE; z += gap * (0.6 + R() * 0.8)) {
         const d = side * (HALF + near + R() * wide);
         if (fenced && side > 0 && Math.abs(d - HALF - 1.05) < 0.45) continue;
-        const kind = (["fernA", "fernB", "fernC"] as const)[Math.floor(R() * 3)];
+        const kind = (["fernA", "fernB", "fernC"] as const)[
+          Math.floor(R() * 3)
+        ];
         put(kind, from + z, d, (near < 1 ? 0.72 : 0.95) + R() * 0.5);
       }
     for (let z = R() * 3; z < TILE; z += 2.2 + R() * 4)
@@ -448,8 +450,7 @@ export function plant(index: number, salt: number): Planting {
         const t = R();
         const kind: Kind =
           near < 6 && t < 0.34 ? "maple" : t < 0.72 ? "fir" : "cedar";
-        const r =
-          kind === "maple" ? 0.2 + R() * 0.16 : 0.24 + R() * R() * 0.5;
+        const r = kind === "maple" ? 0.2 + R() * 0.16 : 0.24 + R() * R() * 0.5;
         const tree = put(kind, s, d, r, -0.05);
         if (kind === "maple") {
           // Its limbs reach over the road, hung with moss.

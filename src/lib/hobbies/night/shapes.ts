@@ -80,7 +80,15 @@ function blade(b: ReturnType<typeof builder>, f: Blade): void {
         up[1] - side[1] * k * f.fold,
         up[2] - side[2] * k * f.fold,
       ]);
-    return { along, l: edge(-1), m: at, r: edge(1), nl: lean(-1), nr: lean(1), t };
+    return {
+      along,
+      l: edge(-1),
+      m: at,
+      r: edge(1),
+      nl: lean(-1),
+      nr: lean(1),
+      t,
+    };
   };
   let was = row(0, p);
   for (let i = 1; i <= f.steps; i++) {
@@ -96,14 +104,39 @@ function blade(b: ReturnType<typeof builder>, f: Blade): void {
     const vb = (v0 + vh * (1 - now.t)) / SHEET;
     const [ul, um, ur] = [u0 / SHEET, (u0 + uw / 2) / SHEET, (u0 + uw) / SHEET];
     const w = [was.t, was.t, now.t, now.t];
-    b.quad([was.l, was.m, now.m, now.l], [was.nl, was.nl, now.nl, now.nl], [[ul, va], [um, va], [um, vb], [ul, vb]], w);
-    b.quad([was.m, was.r, now.r, now.m], [was.nr, was.nr, now.nr, now.nr], [[um, va], [ur, va], [ur, vb], [um, vb]], w);
+    b.quad(
+      [was.l, was.m, now.m, now.l],
+      [was.nl, was.nl, now.nl, now.nl],
+      [
+        [ul, va],
+        [um, va],
+        [um, vb],
+        [ul, vb],
+      ],
+      w,
+    );
+    b.quad(
+      [was.m, was.r, now.r, now.m],
+      [was.nr, was.nr, now.nr, now.nr],
+      [
+        [um, va],
+        [ur, va],
+        [ur, vb],
+        [um, vb],
+      ],
+      w,
+    );
     p = q;
     was = now;
   }
 }
 
-const frond = (i: number): [number, number, number, number] => [i * 128 + 5, 2, 118, 508];
+const frond = (i: number): [number, number, number, number] => [
+  i * 128 + 5,
+  2,
+  118,
+  508,
+];
 
 /** A sword fern: a crown of fronds that rise and arch over. */
 export function fern(seed: number): Shape {
@@ -165,14 +198,27 @@ export function salal(seed: number): Shape {
     const long = 0.15 + R() * 0.1;
     const face = round + (R() - 0.5) * 1.6;
     const e = 0.35 - R() * 0.9;
-    const along: V3 = [Math.cos(face) * Math.cos(e), Math.sin(e), Math.sin(face) * Math.cos(e)];
+    const along: V3 = [
+      Math.cos(face) * Math.cos(e),
+      Math.sin(e),
+      Math.sin(face) * Math.cos(e),
+    ];
     const side: V3 = [-Math.sin(face), 0, Math.cos(face)];
     const up = unit(cross(side, along));
     const w = long * 0.24;
     const p = (a: number, s: number): V3 => [
-      from[0] + along[0] * long * a + side[0] * w * s + up[0] * w * 0.25 * Math.abs(s),
-      from[1] + along[1] * long * a + side[1] * w * s + up[1] * w * 0.25 * Math.abs(s),
-      from[2] + along[2] * long * a + side[2] * w * s + up[2] * w * 0.25 * Math.abs(s),
+      from[0] +
+        along[0] * long * a +
+        side[0] * w * s +
+        up[0] * w * 0.25 * Math.abs(s),
+      from[1] +
+        along[1] * long * a +
+        side[1] * w * s +
+        up[1] * w * 0.25 * Math.abs(s),
+      from[2] +
+        along[2] * long * a +
+        side[2] * w * s +
+        up[2] * w * 0.25 * Math.abs(s),
     ];
     const k = i % 11 === 0 ? 3 : Math.floor(R() * 3);
     const u0 = (512 + (k % 2) * 256 + 2) / SHEET;
@@ -180,10 +226,24 @@ export function salal(seed: number): Shape {
     const uw = 252 / SHEET;
     const vh = 124 / SHEET;
     for (const s of [-1, 1]) {
-      const n = unit([up[0] - side[0] * s * 0.3, up[1] - side[1] * s * 0.3, up[2] - side[2] * s * 0.3]);
+      const n = unit([
+        up[0] - side[0] * s * 0.3,
+        up[1] - side[1] * s * 0.3,
+        up[2] - side[2] * s * 0.3,
+      ]);
       const mid = v0 + vh / 2;
       const rim = v0 + (vh / 2) * (1 + s);
-      b.quad([p(0, 0), p(1, 0), p(1, s), p(0, s)], [n], [[u0 + uw, mid], [u0, mid], [u0, rim], [u0 + uw, rim]], [0.3]);
+      b.quad(
+        [p(0, 0), p(1, 0), p(1, s), p(0, s)],
+        [n],
+        [
+          [u0 + uw, mid],
+          [u0, mid],
+          [u0, rim],
+          [u0 + uw, rim],
+        ],
+        [0.3],
+      );
     }
   }
   return b.done();
@@ -201,12 +261,25 @@ export function sorrel(seed: number): Shape {
     const t = R() * 6.28;
     const tilt = (R() - 0.5) * 0.7;
     const c = [0, 1, 2, 3].map((q): V3 => {
-      const [x, z] = [Math.cos(t + (q * Math.PI) / 2) * r, Math.sin(t + (q * Math.PI) / 2) * r];
+      const [x, z] = [
+        Math.cos(t + (q * Math.PI) / 2) * r,
+        Math.sin(t + (q * Math.PI) / 2) * r,
+      ];
       return [cx + x, y + x * tilt, cz + z];
     }) as [V3, V3, V3, V3];
     const u0 = (514 + (i % 2) * 256) / SHEET;
     const [v0, s] = [258 / SHEET, 252 / SHEET];
-    b.quad(c, [unit([-tilt, 1, 0])], [[u0, v0], [u0 + s, v0], [u0 + s, v0 + s], [u0, v0 + s]], [0.2]);
+    b.quad(
+      c,
+      [unit([-tilt, 1, 0])],
+      [
+        [u0, v0],
+        [u0 + s, v0],
+        [u0 + s, v0 + s],
+        [u0, v0 + s],
+      ],
+      [0.2],
+    );
   }
   return b.done();
 }
@@ -239,23 +312,47 @@ export function limb(seed: number, layer: number): Shape {
       const r = r0 + (r1 - r0) * t;
       return Array.from({ length: S + 1 }, (_, i) => {
         const a = (i / S) * Math.PI * 2;
-        const m: V3 = [0, 1, 2].map((k) => side[k] * Math.cos(a) + up[k] * Math.sin(a)) as V3;
-        return { p: [p[0] + m[0] * r, p[1] + m[1] * r, p[2] + m[2] * r] as V3, n: m };
+        const m: V3 = [0, 1, 2].map(
+          (k) => side[k] * Math.cos(a) + up[k] * Math.sin(a),
+        ) as V3;
+        return {
+          p: [p[0] + m[0] * r, p[1] + m[1] * r, p[2] + m[2] * r] as V3,
+          n: m,
+        };
       });
     };
     let was = ring(0);
     for (let i = 1; i <= n; i++) {
       const now = ring(i / n);
       for (let k = 0; k < S; k++)
-        b.quad([was[k].p, was[k + 1].p, now[k + 1].p, now[k].p], [was[k].n, was[k + 1].n, now[k + 1].n, now[k].n], [[k / S, (i - 1) * 0.6], [(k + 1) / S, (i - 1) * 0.6], [(k + 1) / S, i * 0.6], [k / S, i * 0.6]], [layer]);
+        b.quad(
+          [was[k].p, was[k + 1].p, now[k + 1].p, now[k].p],
+          [was[k].n, was[k + 1].n, now[k + 1].n, now[k].n],
+          [
+            [k / S, (i - 1) * 0.6],
+            [(k + 1) / S, (i - 1) * 0.6],
+            [(k + 1) / S, i * 0.6],
+            [k / S, i * 0.6],
+          ],
+          [layer],
+        );
       was = now;
     }
   };
   tube(main, 0.13, 0.03, 8);
   for (const at of [0.35, 0.55, 0.75]) {
     const p = main(at);
-    const [dx, dy, dz] = [0.9 + R() * 0.7, 0.25 - R() * 0.7, (R() < 0.5 ? -1 : 1) * (0.7 + R() * 0.7)];
-    tube((t) => [p[0] + dx * t, p[1] + dy * t - 0.35 * t * t, p[2] + dz * t], 0.05, 0.012, 3);
+    const [dx, dy, dz] = [
+      0.9 + R() * 0.7,
+      0.25 - R() * 0.7,
+      (R() < 0.5 ? -1 : 1) * (0.7 + R() * 0.7),
+    ];
+    tube(
+      (t) => [p[0] + dx * t, p[1] + dy * t - 0.35 * t * t, p[2] + dz * t],
+      0.05,
+      0.012,
+      3,
+    );
   }
   return b.done();
 }
@@ -280,7 +377,8 @@ export function limbMoss(seed: number): Shape {
     const [ul, ur] = flip ? [u0 + uw, u0] : [u0, u0 + uw];
     const n = unit([-Math.sin(a), 0.35, Math.cos(a)]);
     // The limb slopes, so each end hangs from its own height.
-    const slope = (main(Math.min(1, t + 0.05))[1] - main(Math.max(0, t - 0.05))[1]) / 0.56;
+    const slope =
+      (main(Math.min(1, t + 0.05))[1] - main(Math.max(0, t - 0.05))[1]) / 0.56;
     b.quad(
       [
         [p[0] - cx, p[1] + lift - cx * slope, p[2] - cz],
@@ -289,7 +387,12 @@ export function limbMoss(seed: number): Shape {
         [p[0] - cx * 0.9, p[1] + lift - h, p[2] - cz * 0.9],
       ],
       [n],
-      [[ul, v0], [ur, v0], [ur, v0 + vh], [ul, v0 + vh]],
+      [
+        [ul, v0],
+        [ur, v0],
+        [ur, v0 + vh],
+        [ul, v0 + vh],
+      ],
       [0, 0, 1, 1],
     );
   }
@@ -308,25 +411,95 @@ export function trunk(layer: number): Shape {
     for (let k = 0; k < S; k++) {
       const [a, c] = [k / S, (k + 1) / S];
       const [y, t] = [rows[i], rows[i + 1]];
-      b.quad([[a, y, 0], [c, y, 0], [c, t, 0], [a, t, 0]], [[0, 0, 1]], [[a, y], [c, y], [c, t], [a, t]], [layer]);
+      b.quad(
+        [
+          [a, y, 0],
+          [c, y, 0],
+          [c, t, 0],
+          [a, t, 0],
+        ],
+        [[0, 0, 1]],
+        [
+          [a, y],
+          [c, y],
+          [c, t],
+          [a, t],
+        ],
+        [layer],
+      );
     }
   return b.done();
 }
 
-function slab(b: ReturnType<typeof builder>, a: V3, c: V3, layer: number): void {
+function slab(
+  b: ReturnType<typeof builder>,
+  a: V3,
+  c: V3,
+  layer: number,
+): void {
   const [x0, y0, z0] = a;
   const [x1, y1, z1] = c;
   const faces: [[V3, V3, V3, V3], V3][] = [
-    [[[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [0, 0, -1]],
-    [[[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [0, 0, 1]],
-    [[[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], [-1, 0, 0]],
-    [[[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], [1, 0, 0]],
-    [[[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], [0, 1, 0]],
+    [
+      [
+        [x0, y0, z0],
+        [x1, y0, z0],
+        [x1, y1, z0],
+        [x0, y1, z0],
+      ],
+      [0, 0, -1],
+    ],
+    [
+      [
+        [x0, y0, z1],
+        [x1, y0, z1],
+        [x1, y1, z1],
+        [x0, y1, z1],
+      ],
+      [0, 0, 1],
+    ],
+    [
+      [
+        [x0, y0, z0],
+        [x0, y0, z1],
+        [x0, y1, z1],
+        [x0, y1, z0],
+      ],
+      [-1, 0, 0],
+    ],
+    [
+      [
+        [x1, y0, z0],
+        [x1, y0, z1],
+        [x1, y1, z1],
+        [x1, y1, z0],
+      ],
+      [1, 0, 0],
+    ],
+    [
+      [
+        [x0, y1, z0],
+        [x1, y1, z0],
+        [x1, y1, z1],
+        [x0, y1, z1],
+      ],
+      [0, 1, 0],
+    ],
   ];
   for (const [q, n] of faces) {
     const along = Math.abs(n[0]) > 0.5 ? z1 - z0 : x1 - x0;
     const up = Math.abs(n[1]) > 0.5 ? z1 - z0 : y1 - y0;
-    b.quad(q, [n], [[0, 0], [along, 0], [along, up], [0, up]], [layer]);
+    b.quad(
+      q,
+      [n],
+      [
+        [0, 0],
+        [along, 0],
+        [along, up],
+        [0, up],
+      ],
+      [layer],
+    );
   }
 }
 
@@ -335,7 +508,8 @@ export function fence(layer: number): Shape {
   const b = builder();
   slab(b, [-0.065, -0.2, -0.065], [0.065, 1.05, 0.065], layer);
   for (const y of [0.42, 0.82])
-    for (const z of [0, 1]) slab(b, [-0.1, y, z], [-0.055, y + 0.11, z + 1], layer);
+    for (const z of [0, 1])
+      slab(b, [-0.1, y, z], [-0.055, y + 0.11, z + 1], layer);
   return b.done();
 }
 

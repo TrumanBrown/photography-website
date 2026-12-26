@@ -55,7 +55,11 @@ export interface Drive {
   fit(): void;
   newRoad(): void;
   /** Where a new animal goes. `near` fills the road at the start. */
-  spawn(near: boolean, index: number, shoulder: boolean): { x: number; z: number; dir: number };
+  spawn(
+    near: boolean,
+    index: number,
+    shoulder: boolean,
+  ): { x: number; z: number; dir: number };
   /** Move one along, and the car. */
   walk(a: Animal, dt: number): void;
   drive(dt: number): void;

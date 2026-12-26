@@ -81,6 +81,8 @@ export interface Shot {
 export interface NightRoad {
   resize(W: number, H: number, ratio: number): void;
   draw(shot: Shot): void;
+  /** Draw once, out of sight, and wait until the graphics chip is through with it. */
+  warm(shot: Shot): Promise<void>;
   /** The animals' pictures, once they're in. */
   readonly beasts: ImageBitmap | null;
   /** Its shape: height over length, as drawn. */
@@ -119,6 +121,8 @@ export function loadPictures(): Pictures {
   const animals = world.then(() => picture("animals.webp")).catch(() => null);
   return { world, animals };
 }
+
+const breathe = () => new Promise<void>((r) => setTimeout(r, 0));
 
 interface Program {
   p: WebGLProgram;
@@ -300,12 +304,7 @@ export async function makeNightRoad(
       im,
     );
     gl.generateMipmap(gl.TEXTURE_2D);
-    how(
-      gl.TEXTURE_2D,
-      gl.LINEAR_MIPMAP_LINEAR,
-      gl.LINEAR,
-      gl.CLAMP_TO_EDGE,
-    );
+    how(gl.TEXTURE_2D, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR, gl.CLAMP_TO_EDGE);
     sharpen(gl.TEXTURE_2D, 2);
   };
   image(UNIT.sheet, plants);
@@ -362,22 +361,28 @@ export async function makeNightRoad(
     });
     return { vao, count: shape.count, each: each!, n: 0 };
   };
-  const crowds: Record<Kind, Crowd> = {
-    fernA: crowd(fern(11)),
-    fernB: crowd(fern(23)),
-    fernC: crowd(fern(37)),
-    salal: crowd(salal(5)),
-    sorrel: crowd(sorrel(7)),
-    fir: crowd(trunk(BARK)),
-    cedar: crowd(trunk(CEDAR)),
-    maple: crowd(trunk(BARK)),
-    limbA: crowd(limb(1, BARK)),
-    limbB: crowd(limb(2, BARK)),
-    limbC: crowd(limb(3, BARK)),
-    bough: crowd(bough(13)),
-    post: crowd(fence(7)),
-    marker: crowd(marker()),
+  const shapes: Record<Kind, () => Shape> = {
+    fernA: () => fern(11),
+    fernB: () => fern(23),
+    fernC: () => fern(37),
+    salal: () => salal(5),
+    sorrel: () => sorrel(7),
+    fir: () => trunk(BARK),
+    cedar: () => trunk(CEDAR),
+    maple: () => trunk(BARK),
+    limbA: () => limb(1, BARK),
+    limbB: () => limb(2, BARK),
+    limbC: () => limb(3, BARK),
+    bough: () => bough(13),
+    post: () => fence(7),
+    marker,
   };
+  const crowds = {} as Record<Kind, Crowd>;
+  for (const kind of KINDS) {
+    crowds[kind] = crowd(shapes[kind]());
+    // One at a time, or a slow phone stops answering while they're all made.
+    await breathe();
+  }
   // The moss hangs wherever its limb is.
   const moss = ([crowds.limbA, crowds.limbB, crowds.limbC] as const).map(
     (limbs, i) => ({ limbs, of: crowd(limbMoss(i + 1), limbs.each) }),
@@ -441,7 +446,9 @@ export async function makeNightRoad(
   });
   const DROPS = lite ? 900 : 1900;
   const rainVao = onSquare(() => {
-    buffer(Float32Array.from({ length: DROPS * 4 }, (_, i) => threshold(i + 5)));
+    buffer(
+      Float32Array.from({ length: DROPS * 4 }, (_, i) => threshold(i + 5)),
+    );
     point("iAt", 4, 4, 0, 1);
   });
 
@@ -503,8 +510,11 @@ export async function makeNightRoad(
   const deep = gl.createRenderbuffer();
   const mirror = gl.createTexture();
   const resize = (cssW: number, cssH: number, ratio: number) => {
-    W = Math.max(8, Math.round(cssW * ratio));
-    H = Math.max(8, Math.round(cssH * ratio));
+    const w = Math.max(8, Math.round(cssW * ratio));
+    const h = Math.max(8, Math.round(cssH * ratio));
+    if (w === W && h === H) return;
+    W = w;
+    H = h;
     canvas.width = W;
     canvas.height = H;
     const k = Math.min(0.5, 620 / W);
@@ -522,12 +532,7 @@ export async function makeNightRoad(
       gl.UNSIGNED_BYTE,
       null,
     );
-    how(
-      gl.TEXTURE_2D,
-      gl.LINEAR_MIPMAP_LINEAR,
-      gl.LINEAR,
-      gl.CLAMP_TO_EDGE,
-    );
+    how(gl.TEXTURE_2D, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR, gl.CLAMP_TO_EDGE);
     gl.bindRenderbuffer(gl.RENDERBUFFER, deep);
     gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, mw, mh);
     gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
@@ -554,6 +559,7 @@ export async function makeNightRoad(
   };
   const dotData = new Float32Array(MOST_DOTS * 8);
 
+  let warming = false;
   const draw = (shot: Shot): void => {
     if (gl.isContextLost() || !W) return;
     const { view: v, aim, time } = shot;
@@ -641,7 +647,7 @@ export async function makeNightRoad(
       gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
     };
     const animals = (flip: number, shade: boolean) => {
-      if (!beasts || !shot.beasts.length) return;
+      if ((!beasts && !warming) || !shot.beasts.length) return;
       const u = use(P.beast, flip);
       gl.uniform1i(u.uSheet, UNIT.beasts);
       gl.uniform1f(u.uShade, shade ? 1 : 0);
@@ -746,9 +752,25 @@ export async function makeNightRoad(
     gl.bindVertexArray(null);
   };
 
+  const warm = async (shot: Shot) => {
+    warming = true;
+    draw(shot);
+    warming = false;
+    const done = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    const until = performance.now() + 2000;
+    while (done && !gl.isContextLost() && performance.now() < until) {
+      const at = gl.clientWaitSync(done, 0, 0);
+      if (at !== gl.TIMEOUT_EXPIRED) break;
+      await new Promise((r) => setTimeout(r, 8));
+    }
+    gl.deleteSync(done);
+  };
+
   return {
     resize,
     draw,
+    warm,
     tall,
     get beasts() {
       return beasts;

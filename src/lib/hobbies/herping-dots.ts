@@ -501,13 +501,7 @@ export function dotDrive(
   }
 
   /** An animal's local point on screen: turned to its heading, laid on the road. */
-  function toScreen(
-    a: Inked,
-    lx: number,
-    ly: number,
-    turn: number,
-    k: number,
-  ) {
+  function toScreen(a: Inked, lx: number, ly: number, turn: number, k: number) {
     const cs = Math.cos(a.ang + turn);
     const sn = Math.sin(a.ang + turn);
     return [

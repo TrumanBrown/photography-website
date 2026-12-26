@@ -10,20 +10,20 @@ This doc covers how the section is wired, how to add a hobby, the conventions ev
 
 ## At a glance
 
-| Thing                   | Where                                                                                                                                        |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| On/off toggle           | [site.config.ts](../site.config.ts) → `sections.hobbies` (boolean)                                                                           |
-| Content (one per hobby) | `src/content/hobbies/<slug>.json`, a committed content collection                                                                            |
-| Schema                  | [src/content.config.ts](../src/content.config.ts) → `hobbies` collection                                                                     |
-| Landing grid            | [src/pages/hobbies/index.astro](../src/pages/hobbies/index.astro)                                                                            |
-| Per-hobby page          | [src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro)                                                                      |
-| Card                    | [src/components/HobbyCard.astro](../src/components/HobbyCard.astro)                                                                          |
-| Card opening scenes     | [src/lib/scenes/](../src/lib/scenes/), see [Opening scenes](#opening-scenes)                                                                 |
-| Slug, sort, card verbs  | [src/lib/hobbies.ts](../src/lib/hobbies.ts)                                                                                                  |
+| Thing                       | Where                                                                                                                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| On/off toggle               | [site.config.ts](../site.config.ts) → `sections.hobbies` (boolean)                                                                                                                                                       |
+| Content (one per hobby)     | `src/content/hobbies/<slug>.json`, a committed content collection                                                                                                                                                        |
+| Schema                      | [src/content.config.ts](../src/content.config.ts) → `hobbies` collection                                                                                                                                                 |
+| Landing grid                | [src/pages/hobbies/index.astro](../src/pages/hobbies/index.astro)                                                                                                                                                        |
+| Per-hobby page              | [src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro)                                                                                                                                                  |
+| Card                        | [src/components/HobbyCard.astro](../src/components/HobbyCard.astro)                                                                                                                                                      |
+| Card opening scenes         | [src/lib/scenes/](../src/lib/scenes/), see [Opening scenes](#opening-scenes)                                                                                                                                             |
+| Slug, sort, card verbs      | [src/lib/hobbies.ts](../src/lib/hobbies.ts)                                                                                                                                                                              |
 | Daily puzzles' shared parts | [src/lib/hobbies/pixel-game.ts](../src/lib/hobbies/pixel-game.ts), [puzzle-daily.ts](../src/lib/hobbies/puzzle-daily.ts), [src/styles/pixel-game.css](../src/styles/pixel-game.css), see [Daily puzzles](#daily-puzzles) |
-| Facts line under titles | [src/lib/hobby-facts.ts](../src/lib/hobby-facts.ts)                                                                                          |
-| Shared UI parts         | [src/styles/global.css](../src/styles/global.css), [src/lib/motion.ts](../src/lib/motion.ts), see [Shared parts](#shared-parts-and-the-look) |
-| Nav + sidebar behavior  | [src/components/Header.astro](../src/components/Header.astro), [src/layouts/BaseLayout.astro](../src/layouts/BaseLayout.astro)               |
+| Facts line under titles     | [src/lib/hobby-facts.ts](../src/lib/hobby-facts.ts)                                                                                                                                                                      |
+| Shared UI parts             | [src/styles/global.css](../src/styles/global.css), [src/lib/motion.ts](../src/lib/motion.ts), see [Shared parts](#shared-parts-and-the-look)                                                                             |
+| Nav + sidebar behavior      | [src/components/Header.astro](../src/components/Header.astro), [src/layouts/BaseLayout.astro](../src/layouts/BaseLayout.astro)                                                                                           |
 
 How it differs from the Photography (`sessions`) collection:
 
@@ -108,19 +108,19 @@ The hobby UI leaves out things that read as generated: Tailwind's default hues (
 
 A few interaction details come from React component libraries (Cult UI, Watermelon UI, Skiper UI). The site is Astro with no React, so each one is rewritten in plain CSS or TypeScript, keeping the mechanic and dropping the library's look:
 
-| Part                                                                                                                       | Where                                                        | From                                                          | Used for                                                                                              |
-| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `.draw` drawn underline: a 1px rule draws in from the left on hover or focus                                               | `global.css`                                                 | Skiper UI `skiper40` (CssLink)                                | Back links, "View all on iNaturalist", card titles, every `.linkbtn`                                  |
-| `rollTo(node, value)`: a count eases to its new value; a single step rolls the digit                                       | `motion.ts`                                                  | Cult UI `rolling-number`                                      | Field journal counts, aquarium bioload %                                                              |
-| `.hair` + `setHair()`: progress as a 1px ink rule moved with `transform`, beside a label that changes with it              | `global.css`, `motion.ts`                                    | Watermelon UI `labeled-progress-indicator`                    | Field journal, aquarium bioload                                                                       |
-| `.utabs` + `initUnderlineTabs()`: one bar slides to the chosen option; arrow, Home and End keys move between options       | `global.css`, `motion.ts`                                    | Cult UI `direction-aware-tabs`, Watermelon UI `discrete-tabs` | Herp map filter, fishing's mobile map switch                                                          |
-| Hover frames on a still                                                                                                    | [PlateArt.astro](../src/components/PlateArt.astro)           | Cult UI `hover-video-player`                                  | The stipple plates' hover "boil"                                                                      |
+| Part                                                                                                                    | Where                                                        | From                                                          | Used for                                                                                                        |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `.draw` drawn underline: a 1px rule draws in from the left on hover or focus                                            | `global.css`                                                 | Skiper UI `skiper40` (CssLink)                                | Back links, "View all on iNaturalist", card titles, every `.linkbtn`                                            |
+| `rollTo(node, value)`: a count eases to its new value; a single step rolls the digit                                    | `motion.ts`                                                  | Cult UI `rolling-number`                                      | Field journal counts, aquarium bioload %                                                                        |
+| `.hair` + `setHair()`: progress as a 1px ink rule moved with `transform`, beside a label that changes with it           | `global.css`, `motion.ts`                                    | Watermelon UI `labeled-progress-indicator`                    | Field journal, aquarium bioload                                                                                 |
+| `.utabs` + `initUnderlineTabs()`: one bar slides to the chosen option; arrow, Home and End keys move between options    | `global.css`, `motion.ts`                                    | Cult UI `direction-aware-tabs`, Watermelon UI `discrete-tabs` | Herp map filter, fishing's mobile map switch                                                                    |
+| Hover frames on a still                                                                                                 | [PlateArt.astro](../src/components/PlateArt.astro)           | Cult UI `hover-video-player`                                  | The stipple plates' hover "boil"                                                                                |
 | `playReveal()`: a find's photo arrives in the card, by lifting off the scene, under a hand lens or dropped like a print | [specimen-reveal.ts](../src/lib/hobbies/specimen-reveal.ts)  | The aquarium's fish jump, and a hand lens                     | The tide pooling and herping reveal cards, replacing the pixel reveal (Magic UI `pixel-image`) in November 2026 |
-| `.walk-sheet.developing`: the finished card comes up out of blank paper in 1.5s                                            | [PixelHike.astro](../src/components/hobbies/PixelHike.astro) | A print in a tray                                             | The hiking postcard                                                                                   |
-| `makePostmark()`: a round postmark, a name round the top and the day in the middle, worn in places like a real one         | [postmark.ts](../src/lib/postmark.ts)                        | A post office's round date stamp                              | The hiking postcard's corner, and the envelope a message folds into once "Write to me" sends it       |
-| `stamp(host, text)`: a cost stamped in red ink on the thing it bought; it slams down, sits, then drifts down and fades     | `motion.ts`, `global.css`                                    | Games' floating score text (Krillion's point pops)            | The "New" stamp on a first find, in ink (`specimen.ts`)                                                |
-| `stamp(host, text, { stay: true })`: the same slam in ink, staying put as the record of a result                           | `motion.ts`, `global.css`                                    | A rubber stamp                                                | First finds in tide pooling and herping                                                               |
-| `journalHop()`: a first find's copy arcs into the journal's count and goes to ink, and the count rolls as it lands         | [journal-hop.ts](../src/lib/hobbies/journal-hop.ts)          | The aquarium's fish jump (`jumpArc`)                          | Tide pooling and herping, as the card closes on a first find                                          |
+| `.walk-sheet.developing`: the finished card comes up out of blank paper in 1.5s                                         | [PixelHike.astro](../src/components/hobbies/PixelHike.astro) | A print in a tray                                             | The hiking postcard                                                                                             |
+| `makePostmark()`: a round postmark, a name round the top and the day in the middle, worn in places like a real one      | [postmark.ts](../src/lib/postmark.ts)                        | A post office's round date stamp                              | The hiking postcard's corner, and the envelope a message folds into once "Write to me" sends it                 |
+| `stamp(host, text)`: a cost stamped in red ink on the thing it bought; it slams down, sits, then drifts down and fades  | `motion.ts`, `global.css`                                    | Games' floating score text (Krillion's point pops)            | The "New" stamp on a first find, in ink (`specimen.ts`)                                                         |
+| `stamp(host, text, { stay: true })`: the same slam in ink, staying put as the record of a result                        | `motion.ts`, `global.css`                                    | A rubber stamp                                                | First finds in tide pooling and herping                                                                         |
+| `journalHop()`: a first find's copy arcs into the journal's count and goes to ink, and the count rolls as it lands      | [journal-hop.ts](../src/lib/hobbies/journal-hop.ts)          | The aquarium's fish jump (`jumpArc`)                          | Tide pooling and herping, as the card closes on a first find                                                    |
 
 `.utabs` groups pick one value, so they're `role="radiogroup"` with `<button role="radio" aria-checked>` options. The bar follows `aria-checked` however it changes, so an engine that restores state (undo, start over) only has to set the attribute. Everything above settles instantly under `prefers-reduced-motion`.
 
@@ -1586,6 +1586,7 @@ under 150 KB gzipped and the pool under 1.5 MB, and that a browser meets every
 More spot once before any comes back. `how-high-game.test.ts` covers the feet
 rules: the tiers, the score, the 50 ft flag, bands in feet, the old saves'
 metres and the ticks.
+
 ## Any point on the coast (tide pooling)
 
 Under the rock-turning toy there's a map of Washington's shore. Tap anywhere, or type a beach, and
@@ -2730,14 +2731,14 @@ the final diversion).
 
 `/hobbies/what-was-that/` is a game made of my worst animal photos. You see one bad photo and pick from four animals. Then the bad one moves aside and the good photo of the same animal comes up from under it, or an empty frame that says "I never got a better one." Ten photos is a game, and it ends on a wall of the ten with your marks, a line to copy and the wall as one picture to save.
 
-| Part                                    | Where                                                                                                                 |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Page entry                              | `src/content/hobbies/what-was-that.json`, with `"kind": "photos"`, which puts it under My photos                      |
-| Markup and styles                       | [src/components/hobbies/WhatWasThat.astro](../src/components/hobbies/WhatWasThat.astro)                               |
-| The page's behaviour                    | [src/lib/hobbies/what-was-that.ts](../src/lib/hobbies/what-was-that.ts)                                               |
+| Part                                    | Where                                                                                                                |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Page entry                              | `src/content/hobbies/what-was-that.json`, with `"kind": "photos"`, which puts it under My photos                     |
+| Markup and styles                       | [src/components/hobbies/WhatWasThat.astro](../src/components/hobbies/WhatWasThat.astro)                              |
+| The page's behaviour                    | [src/lib/hobbies/what-was-that.ts](../src/lib/hobbies/what-was-that.ts)                                              |
 | The deal, the layout sums and the words | [src/lib/hobbies/what-was-that-game.ts](../src/lib/hobbies/what-was-that-game.ts), tested in `what-was-that.test.ts` |
-| The rounds                              | [src/lib/hobbies/what-was-that.json](../src/lib/hobbies/what-was-that.json)                                           |
-| The pictures                            | `src/assets/hobbies/what-was-that/`                                                                                   |
+| The rounds                              | [src/lib/hobbies/what-was-that.json](../src/lib/hobbies/what-was-that.json)                                          |
+| The pictures                            | `src/assets/hobbies/what-was-that/`                                                                                  |
 
 **The page.** A `photos` game keeps the site's header and footer and has the rest of the page to itself, with no intro above it: the photo, the question and the four answers fit one screen, on a phone too (390 by 664, an iPhone with Safari's bars showing). It's wider than the other hobby pages because the bad photo being big is the joke, and the header lines up with it on this page only. The first question is in the HTML, so it shows before the script runs and nothing moves until a press.
 
@@ -2850,14 +2851,14 @@ Web-friendly originals (JPG/PNG/WebP) are published byte for byte as uploaded, w
 
 A hobby can show one of my YouTube uploads at the top of its media section, in place of the hero photo. The aquarium page plays the 10-hour video of my tank this way. It's driven by the optional `video` block in the hobby JSON:
 
-| Field | What it does |
-|---|---|
-| `youtubeId` | The 11-character id from the watch URL. |
-| `title` | The player's accessible name. |
-| `lengthSeconds` | The upload's length, so the start point stays inside it. |
-| `linkText` | The link out to YouTube beside the section heading. |
-| `caption` | An optional line under the heading (the aquarium lists who lives in the tank, from the video's description). |
-| `moments` | `{ species, label, at }`: a species id from the toy, how its name reads in a sentence, and a second in the video where it's easy to see. |
+| Field           | What it does                                                                                                                             |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `youtubeId`     | The 11-character id from the watch URL.                                                                                                  |
+| `title`         | The player's accessible name.                                                                                                            |
+| `lengthSeconds` | The upload's length, so the start point stays inside it.                                                                                 |
+| `linkText`      | The link out to YouTube beside the section heading.                                                                                      |
+| `caption`       | An optional line under the heading (the aquarium lists who lives in the tank, from the video's description).                             |
+| `moments`       | `{ species, label, at }`: a species id from the toy, how its name reads in a sentence, and a second in the video where it's easy to see. |
 
 How it behaves ([HobbyVideo.astro](../src/components/hobbies/HobbyVideo.astro), [hobby-video.ts](../src/lib/hobbies/hobby-video.ts)):
 
