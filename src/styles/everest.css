@@ -680,3 +680,24 @@ html:has(.ev) body {
     animation: none;
   }
 }
+
+/* Under the yak: the scenery, then the keys, the ruler and each photo on its
+   own (under-scene in pixel-game.css). */
+.landing-scene .ev-ui {
+  animation: under-scene 450ms;
+}
+.landing-scene .ev-marks {
+  animation: under-scene 550ms;
+}
+.landing-scene .ev-prints > * {
+  animation: under-scene 650ms;
+}
+.landing-scene .ev-prints > :nth-child(4n + 1) {
+  animation-duration: 720ms;
+}
+.landing-scene .ev-prints > :nth-child(4n + 2) {
+  animation-duration: 790ms;
+}
+.landing-scene .ev-prints > :nth-child(4n + 3) {
+  animation-duration: 860ms;
+}

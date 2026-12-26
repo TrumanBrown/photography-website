@@ -513,3 +513,16 @@ html.dark .dl-key[aria-expanded="true"] {
     transition: none !important;
   }
 }
+
+/* Under a card's opening scene (landing-scene, src/lib/landing.ts) the panels
+   paint a moment after the map. In one go the two hold the graphics chip for
+   40 ms, and the scene it's drawing with them. */
+@keyframes under-scene {
+  0%,
+  99% {
+    visibility: hidden;
+  }
+}
+.landing-scene .dl-panel {
+  animation: under-scene 350ms;
+}

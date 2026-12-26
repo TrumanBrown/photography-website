@@ -7,6 +7,7 @@
  * worker, the real views from public/sea-to-everest/, and each frame only
  * places them and lights them for the height.
  */
+import { covered } from "../covered";
 import { prefersReducedMotion } from "../motion";
 import { mix, type RGB } from "../hobbies/real-view";
 import {
@@ -233,6 +234,8 @@ export function initClimb(root: HTMLElement): void {
   }
 
   const layers = new Map<string, Tex | null>();
+  /** Pictures for the graphics chip, one a frame: a view is up to five big ones. */
+  const coming: (() => void)[] = [];
   async function loadBytes(url: string): Promise<ImageBitmap> {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${res.status} ${url}`);
@@ -250,8 +253,10 @@ export function initClimb(root: HTMLElement): void {
       layers.set(key, null);
       loadBytes(`${ART}${key}.png`)
         .then((b) => {
-          layers.set(key, picture.bitmap(b, true));
-          b.close();
+          coming.push(() => {
+            layers.set(key, picture.bitmap(b, true));
+            b.close();
+          });
           wake();
         })
         .catch(() => layers.delete(key));
@@ -260,8 +265,10 @@ export function initClimb(root: HTMLElement): void {
   if (picture)
     loadBytes(`${ART}animals.png`)
       .then((b) => {
-        sheet = picture.bitmap(b, false);
-        b.close();
+        coming.push(() => {
+          sheet = picture.bitmap(b, false);
+          b.close();
+        });
         wake();
       })
       .catch(() => {});
@@ -779,7 +786,8 @@ export function initClimb(root: HTMLElement): void {
   let coloured = 1e9;
   let light = lightAt(0);
   function draw(dt: number): void {
-    if (!picture) return;
+    if (!picture?.ready) return;
+    fresh = false;
     const p = picture;
     const H = canvas.height;
     const base = Math.round((EYE + eye - TOP) * d);
@@ -1614,8 +1622,11 @@ export function initClimb(root: HTMLElement): void {
   let raf = 0;
   let last = 0;
   let idle = 0;
+  /** Something new to show since the last time it was drawn. */
+  let fresh = true;
   function wake(): void {
     idle = 0;
+    fresh = true;
     if (!raf && ready) raf = requestAnimationFrame(tick);
   }
   window.addEventListener("scroll", wake, { passive: true });
@@ -1660,8 +1671,13 @@ export function initClimb(root: HTMLElement): void {
       !moving &&
       !bits.length;
     // Standing still, the picture only needs to breathe.
-    if (still && !arrived.length && !waiting) {
-      idle += dt;
+    if (still && !arrived.length && !coming.length && !waiting) {
+      // Under the card's opening scene it holds still, once it's drawn.
+      if (covered() && !fresh) {
+        last = now;
+        return;
+      }
+      if (!fresh) idle += dt;
       if (calm && idle > 0.4 && !viewing()) {
         cancelAnimationFrame(raf);
         raf = 0;
@@ -1689,20 +1705,22 @@ export function initClimb(root: HTMLElement): void {
     const v = dt > 0 ? (eye - was) / dt : 0;
     vel += (v - vel) * (1 - Math.exp(-dt * 18));
     takeIn(Math.abs(vel) > 200 ? 3 : 6);
+    coming.shift()?.();
     pose(dt);
     want();
     draw(step_);
     placeCards(dt);
     label();
     panels();
-    if (now > viewsAt) {
+    if (now > viewsAt && !covered()) {
       viewsAt = now + 300;
       const i = stretchAt(eye);
       loadView(i + 1);
       if (i > 0) loadView(i - 1);
     }
   }
-  let viewsAt = 0;
+  /** When to fetch the views either side: once this one has been up a moment. */
+  let viewsAt = performance.now() + 1200;
   let ready = false;
 
   function setUp(): void {

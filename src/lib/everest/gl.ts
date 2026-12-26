@@ -224,6 +224,9 @@ export class Picture {
   private readonly lut: WebGLTexture;
   private readonly lutBytes = new Uint8Array(256 * 4);
   private now: Program | null = null;
+  private readonly parallel: { COMPLETION_STATUS_KHR: number } | null;
+  /** The programs that haven't drawn yet. */
+  private readonly cold: Program[];
   W = 1;
   H = 1;
   /** Device px to an art px. */
@@ -243,11 +246,13 @@ export class Picture {
     });
     if (!gl) throw new Error("sea to everest: no WebGL2");
     this.gl = gl;
+    this.parallel = gl.getExtension("KHR_parallel_shader_compile");
     this.sky = this.link(VERT, SKY);
     this.view = this.link(VERT, VIEW);
     this.paint = this.link(VERT, PAINT);
     this.sea = this.link(VERT, SEA);
     this.dots = this.link(DOTS_V, DOTS_F);
+    this.cold = [this.dots, this.sea, this.paint, this.view, this.sky];
     this.quad = gl.createVertexArray()!;
     gl.bindVertexArray(this.quad);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -301,6 +306,29 @@ export class Picture {
     gl.linkProgram(p);
     // Asked for at the first draw, so the shaders compile side by side.
     return { p, u: {} };
+  }
+
+  /**
+   * Whether it can draw without holding up the graphics chip, which the
+   * card's opening scene is drawing with. Asking moves it along: the shaders
+   * compile in the background, and once they're in, each draws a dot out of
+   * sight, one a call, because its first use takes the chip a while too. A
+   * browser that can't say when they're in is taken as ready.
+   */
+  get ready(): boolean {
+    const { gl, parallel } = this;
+    if (!this.cold.length) return true;
+    if (
+      parallel &&
+      this.cold.some(
+        (k) => !gl.getProgramParameter(k.p, parallel.COMPLETION_STATUS_KHR),
+      )
+    )
+      return false;
+    const next = this.cold.pop()!;
+    if (next === this.dots) this.drawDots(new Float32Array(8), 1);
+    else this.box(this.use(next), -2, -2, 1, 1);
+    return false;
   }
 
   private use(k: Program): Uniforms {
