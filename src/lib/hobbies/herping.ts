@@ -799,6 +799,12 @@ export function initHerping(root: HTMLElement): void {
 
   // For the screenshot, tap and timing checks.
   (window as unknown as { __hp?: unknown }).__hp = {
+    // The empty road, for the still under the canvas (scripts/night-drive/still.mjs).
+    still: () => {
+      world.animals = [];
+      drive?.render(performance.now(), 0);
+      return drive?.canvas.toDataURL("image/png") ?? "";
+    },
     state: () => ({
       ready: !!drive?.ready,
       car: world.carZ,

@@ -220,6 +220,8 @@ drive's sword fern, skunk cabbage, fir and cedar trunks and moss-hung limbs.
 The toy places them along a road it
 builds in code and draws only the dots its headlights reach
 ([docs/hobbies.md](../../../docs/hobbies.md#reference-implementation-the-herping-island-night-drive)).
+Since 2026-12-25 it's the night drive's fallback, for browsers that can't run
+the 3D road, whose pictures come from `scripts/night-drive/build.py`.
 
 - **One file per theme, one of them used.** The night drive is dark in both themes
   since 2026-12-22, so only the `-dark.bin` is kept in the repo; delete the other

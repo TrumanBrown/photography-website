@@ -19,7 +19,6 @@ import {
   type Kind,
   KINDS,
   plant,
-  type Planting,
   POINTS,
   TILE,
   type View,
@@ -144,6 +143,8 @@ const ATTR = [
   "iCol",
 ];
 const MOST_DOTS = 32;
+/** How much of the frame's height the hood takes. */
+const HOOD = 0.13;
 const UNIT = { path: 0, noise: 1, ground: 2, sheet: 3, beasts: 4, mirror: 5 };
 /** Which layer of ground.webp each bark is. */
 const BARK = 3;
@@ -188,6 +189,7 @@ export async function makeNightRoad(
     dot: begin(S.DOT_V, S.DOT_F),
     rain: begin(S.RAIN_V, S.RAIN_F),
     sky: begin(S.SKY_V, S.SKY_F),
+    hood: begin(S.HOOD_V, S.HOOD_F),
   };
   const until = performance.now() + 12000;
   for (const p of Object.values(raw)) {
@@ -445,33 +447,50 @@ export async function makeNightRoad(
   });
 
   /* ------------------------------------------------------ what's where */
-  const tiles = new Map<number, Planting>();
+  /** Each stretch's places by kind, as the shaders want them. */
+  const tiles = new Map<number, Record<Kind, Float32Array>>();
+  const places = (index: number, salt: number) => {
+    const all = plant(index, salt);
+    const out = {} as Record<Kind, Float32Array>;
+    for (const kind of KINDS)
+      out[kind] = Float32Array.from(
+        all[kind].flatMap((p) => [p.s, p.d, p.h, p.yaw, p.size, p.seed, 0, 0]),
+      );
+    return out;
+  };
   let planted = "";
+  /** Kinds whose copies still have to be sent to the graphics chip. */
+  let waiting: Kind[] = [];
   const layOut = (v: View, salt: number) => {
     const from = Math.floor((v.car - 6) / TILE);
     const to = Math.floor((v.car + FAR) / TILE);
     const key = `${salt}:${from}:${to}`;
-    if (key === planted) return;
-    if (!planted.startsWith(`${salt}:`)) tiles.clear();
-    planted = key;
-    for (const k of tiles.keys()) if (k < from || k > to) tiles.delete(k);
-    for (let t = from; t <= to; t++)
-      if (!tiles.has(t)) tiles.set(t, plant(t, salt));
+    const fresh = !planted.startsWith(`${salt}:`);
+    if (key !== planted) {
+      if (fresh) tiles.clear();
+      planted = key;
+      for (const k of tiles.keys()) if (k < from || k > to) tiles.delete(k);
+      for (let t = from; t <= to; t++)
+        if (!tiles.has(t)) tiles.set(t, places(t, salt));
+      waiting = [...KINDS];
+      // A new stretch comes in where it's too dark to see, so the rest of it
+      // can wait a few frames. All at once made that frame late.
+      if (!fresh) return;
+    }
     // Nearest first, so what's behind something is mostly never painted.
     const near = [...tiles.keys()].sort((a, b) => a - b);
-    for (const kind of KINDS) {
+    for (const kind of waiting.splice(0, fresh ? KINDS.length : 2)) {
+      const parts = near.map((t) => tiles.get(t)![kind]);
+      const data = new Float32Array(parts.reduce((n, q) => n + q.length, 0));
+      let at = 0;
+      for (const q of parts) {
+        data.set(q, at);
+        at += q.length;
+      }
       const c = crowds[kind];
-      const data: number[] = [];
-      for (const t of near)
-        for (const p of tiles.get(t)![kind])
-          data.push(p.s, p.d, p.h, p.yaw, p.size, p.seed, 0, 0);
       c.n = data.length / 8;
       gl.bindBuffer(gl.ARRAY_BUFFER, c.each);
-      gl.bufferData(
-        gl.ARRAY_BUFFER,
-        Float32Array.from(data),
-        gl.DYNAMIC_DRAW,
-      );
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
     }
   };
 
@@ -715,6 +734,13 @@ export async function makeNightRoad(
       gl.blendFunc(gl.ONE, gl.ONE);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, DROPS);
     }
+    const h = use(P.hood, 1);
+    gl.uniform3f(h.uHood, HOOD, v.W / v.H, 1);
+    gl.uniform2f(h.uSize, W, H);
+    gl.bindVertexArray(squareVao);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.DEPTH_TEST);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
     gl.depthMask(true);
     gl.disable(gl.BLEND);
     gl.bindVertexArray(null);
