@@ -83,7 +83,7 @@ export interface NightRoad {
   draw(shot: Shot): void;
   /** Draw once, out of sight, and wait until the graphics chip is through with it. */
   warm(shot: Shot): Promise<void>;
-  /** The animals' pictures, once they're in. */
+  /** The animals' pictures for a 2D canvas, once they're in. */
   readonly beasts: ImageBitmap | null;
   /** Its shape: height over length, as drawn. */
   tall(id: string): number;
@@ -100,10 +100,14 @@ const LOW: Record<string, number> = {
   "rubber-boa": 0.42,
 };
 
-async function picture(name: string): Promise<ImageBitmap> {
+async function fetched(name: string): Promise<Blob> {
   const r = await fetch(ROOT + name);
   if (!r.ok) throw new Error(`${name}: ${r.status}`);
-  return createImageBitmap(await r.blob(), {
+  return r.blob();
+}
+async function picture(from: string | Blob): Promise<ImageBitmap> {
+  const blob = typeof from === "string" ? await fetched(from) : from;
+  return createImageBitmap(blob, {
     premultiplyAlpha: "none",
     colorSpaceConversion: "none",
   });
@@ -112,13 +116,21 @@ async function picture(name: string): Promise<ImageBitmap> {
 /** The road's two pictures, and the animals' own, which can come after. */
 export interface Pictures {
   world: Promise<[ImageBitmap, ImageBitmap]>;
-  animals: Promise<ImageBitmap | null>;
+  /** One copy for WebGL and one for 2D canvases. Turning the first into the
+   * second at the press of an animal held that frame for 25 ms. */
+  animals: Promise<{ gl: ImageBitmap; flat: ImageBitmap } | null>;
 }
 /** Start fetching, before anything is drawn: the road first, then its animals. */
 export function loadPictures(): Pictures {
   const world = Promise.all([picture("ground.webp"), picture("plants.webp")]);
   world.catch(() => {});
-  const animals = world.then(() => picture("animals.webp")).catch(() => null);
+  const animals = world
+    .then(() => fetched("animals.webp"))
+    .then(async (blob) => ({
+      gl: await picture(blob),
+      flat: await createImageBitmap(blob),
+    }))
+    .catch(() => null);
   return { world, animals };
 }
 
@@ -314,8 +326,9 @@ export async function makeNightRoad(
   let beasts: ImageBitmap | null = null;
   void pictures.animals.then((im) => {
     if (!im || gl.isContextLost()) return;
-    image(UNIT.beasts, im);
-    beasts = im;
+    image(UNIT.beasts, im.gl);
+    im.gl.close();
+    beasts = im.flat;
     changed();
   });
 

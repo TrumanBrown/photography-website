@@ -229,6 +229,7 @@ On a phone, the result of a tap must land on screen. Tap the last item in every 
 71. **A full build takes 6 GB here** (2026-12-25). Two at once on the 15 GB laptop is most of the memory. For a change that touches one page, copy the repo without `src/content/sessions`, put two sessions back, and build that: 21 seconds instead of minutes, and the page's own scripts and styles come out the same.
 72. **Compiled isn't drawn** (2026-12-25). The night drive's shaders were all linked before it faded in over its still, and one cold load in six still held a frame for 204 ms, inside the graphics driver, because the chip met the pictures and shapes for the first time in that fade. Draw one frame out of sight, wait on a `fenceSync`, then show it (`warm` in night/scene.ts). Eight cold loads after that had a longest gap of 16 ms.
 73. **One long run on a busy laptop proves nothing either way** (2026-12-25). A minute's drive showed gaps of 199 and 264 ms with another Edge on the graphics chip, and two later runs of 40 seconds had 28 and 23. Time your own code inside each frame as well as the gaps between them (it was 0.3 ms, 3.6 at most), so a late frame can be told from a slow page.
+74. **Block one thing at a time** (2026-12-25). Late frames as the night drive started looked like the reveal photos' doing, because blocking `*inaturalist*` cured them. That also blocks the herp map's own call, and blocking each alone showed it was the map, drawing its finds just under the drive. It waits now until it has come a quarter of the way up the window.
 
 ## Gotchas
 

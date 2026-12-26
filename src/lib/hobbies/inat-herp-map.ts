@@ -1790,7 +1790,9 @@ export function initHerpMap(root: HTMLElement): void {
         }
       }
     },
-    { rootMargin: "200px" },
+    // Once it's been scrolled to, a quarter of the way up the window: drawing
+    // the finds takes long enough to hold up the night drive above it.
+    { rootMargin: "0px 0px -25% 0px" },
   );
   io.observe(root);
 

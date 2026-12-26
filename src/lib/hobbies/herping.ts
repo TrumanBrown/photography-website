@@ -485,42 +485,29 @@ export function initHerping(root: HTMLElement): void {
     return sp.photo ?? PHOTOS[sp.id]?.photo;
   }
 
-  // Warm every species' reveal photo in the background once the island is idle,
-  // so the first time you find each animal the image is already cached and the
-  // card shows it instantly (no per-reveal network round-trip). The browser caps
-  // concurrent requests per host, so firing them together self-throttles; kept
-  // refs are decoded early and prevent premature GC.
+  // Warm every species' reveal photo in the background, so the first time you
+  // find an animal its card has the photo at once. One at a time, the animals
+  // on the road first: all twenty arriving together and decoding held the drive
+  // up for a tenth of a second. The card decodes the one it shows. Kept refs
+  // hold them in memory.
   const warmed: HTMLImageElement[] = [];
   let preloaded = false;
-  function preloadPhotos(): void {
+  async function preloadPhotos(): Promise<void> {
     if (preloaded) return;
     preloaded = true;
-    const urls = Array.from(
-      new Set(
-        SPECIES.map(photoUrlFor).filter(
-          (u): u is string => typeof u === "string",
-        ),
-      ),
+    const out = world.animals.map((a) => a.sp);
+    const urls = new Set(
+      [...out, ...SPECIES].map(photoUrlFor).filter((u) => u !== undefined),
     );
-    const run = () => {
-      for (const url of urls) {
-        const img = new Image();
-        img.decoding = "async";
+    for (const url of urls) {
+      const img = new Image();
+      await new Promise<void>((done) => {
+        img.onload = img.onerror = () => done();
         img.src = url;
-        if (img.decode) img.decode().catch(() => {});
-        warmed.push(img);
-      }
-    };
-    const ric = (
-      window as unknown as {
-        requestIdleCallback?: (
-          cb: () => void,
-          opts?: { timeout: number },
-        ) => void;
-      }
-    ).requestIdleCallback;
-    if (ric) ric(run, { timeout: 2000 });
-    else setTimeout(run, 400);
+      });
+      warmed.push(img);
+      await new Promise((done) => setTimeout(done, 60));
+    }
   }
 
   function showCard(sp: HerpSpecies, isNew: boolean, a: Animal): void {
@@ -794,7 +781,7 @@ export function initHerping(root: HTMLElement): void {
   const lastSpecies = SPECIES.find((s) => s.id === lastId);
   if (lastSpecies) showLastFind(lastSpecies);
   start();
-  afterToy(preloadPhotos);
+  afterToy(() => void preloadPhotos());
 
   // For the screenshot, tap and timing checks.
   (window as unknown as { __hp?: unknown }).__hp = {

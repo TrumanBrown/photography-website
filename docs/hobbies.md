@@ -502,7 +502,7 @@ A road-cruising game: you creep down a wet forest road at night, about 11 mph, w
 
 **When it can't run.** Without WebGL2, on software rendering, or if a shader won't compile, the game runs on the stippled drive. If the browser takes the graphics chip back, the 3D road starts once more and then gives up to the dots. `?dots` on the address shows the stippled one.
 
-**What loads when.** The still (28 KB, 18 KB on a phone) comes with the page. Then the road (466 KB), then the animals (194 KB), and only then the reveal photos and the map's lists (`toyIsIn` in [after-toy.ts](../src/lib/hobbies/after-toy.ts)). The still is the drive's own first frame, so it fades into the drive without a jump. Remake both after changing the look, with [scripts/night-drive/still.mjs](../scripts/night-drive/still.mjs).
+**What loads when.** The still (28 KB, 18 KB on a phone) comes with the page. Then the road (466 KB), then the animals (194 KB), and only then the reveal photos, one at a time with the animals on the road first. The map below gets its finds once it's a quarter of the way up the window (`toyIsIn` in [after-toy.ts](../src/lib/hobbies/after-toy.ts)). The still is the drive's own first frame, so it fades into the drive without a jump. Remake both after changing the look, with [scripts/night-drive/still.mjs](../scripts/night-drive/still.mjs).
 
 **Keeping it smooth.** Shaders compile side by side where the browser can, and nothing is drawn while a card's opening scene covers the page. `pace.ts`, shared with Trollstigen, watches the gaps between frames and draws fewer pixels, or every second refresh, on a machine that can't keep up.
 
