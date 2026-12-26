@@ -4,7 +4,8 @@
  * past, one of my photos from that day comes up. At the top the fog lifts, and
  * the road you drove is below you in the photo I took there.
  *
- * The driving is in ./drive and ./car, the drawing in ./scene. Mounted by
+ * The driving is in ./drive and ./car, the drawing in ./scene, and racing a
+ * drive somebody already did in ./race. Mounted by
  * src/components/Trollstigen.astro through [data-tr-*].
  */
 import {
@@ -18,7 +19,7 @@ import {
   soundKey,
   unlockSound,
 } from "../hobbies/puzzle-sound";
-import { sharesNatively } from "../hobbies/puzzle-daily";
+import { readStore, sharesNatively, writeStore } from "../hobbies/puzzle-daily";
 import { metresToFeet } from "../units";
 import type { Input } from "./car";
 import {
@@ -31,6 +32,19 @@ import {
   type Drive,
 } from "./drive";
 import { makePace, restingRefresh } from "./pace";
+import {
+  MINE,
+  apart,
+  carAt,
+  codeIn,
+  linkFor,
+  newRun,
+  pack,
+  record,
+  unpack,
+  whenAt,
+  type Run,
+} from "./race";
 import { FINISH, START, clock, headingAt, heightAt } from "./road";
 import road from "./road.json";
 import type { Look, World } from "./scene";
@@ -65,6 +79,45 @@ function seeAt(s: number, t: number): number {
   );
 }
 
+/** This browser's best drive, as a link's code. */
+const BEST = "trollstigen-best-v1";
+interface Rival {
+  run: Run;
+  who: "friend" | "me" | "you";
+}
+/** Who you're up against: whoever sent the link, then me until you've beaten me, then your own best. */
+function rivalFor(hash: string): Rival | null {
+  const from = (code: unknown, who: Rival["who"]): Rival | null => {
+    const run = typeof code === "string" ? unpack(code) : null;
+    return run && { run, who };
+  };
+  const best = from(
+    (readStore(BEST) as { code?: unknown } | null)?.code,
+    "you",
+  );
+  const mine = from(MINE, "me");
+  return (
+    from(codeIn(hash), "friend") ??
+    (mine && !(best && best.run.time < mine.run.time) ? mine : best)
+  );
+}
+const DARE = {
+  friend: (t: string) =>
+    `Someone got up here in ${t} and sent you their drive. They're the blue car you can see through.`,
+  me: (t: string) => `I got up in ${t}. I'm the blue car you can see through.`,
+  you: (t: string) =>
+    `Your best is ${t}. It's the blue car you can see through.`,
+};
+/** How it went, `by` seconds quicker than them or slower. */
+function verdict(who: Rival["who"], by: number): string {
+  if (!by) return "Dead even.";
+  const gap = apart(by);
+  if (who === "you")
+    return by > 0 ? `Your best yet, by ${gap}.` : `${gap} off your best.`;
+  const [them, they] = who === "me" ? ["me", "I was"] : ["them", "They were"];
+  return by > 0 ? `You beat ${them} by ${gap}.` : `${they} ${gap} quicker.`;
+}
+
 export function initTrollstigen(root: HTMLElement): void {
   const need = <T extends HTMLElement>(n: string): T => {
     const el = root.querySelector<T>(`[data-tr-${n}]`);
@@ -79,6 +132,7 @@ export function initTrollstigen(root: HTMLElement): void {
   const place = need("place");
   const high = need("high");
   const timer = need("time");
+  const gap = need("gap");
   const say = need("say");
   const live = need("live");
   const back = need<HTMLButtonElement>("back");
@@ -104,6 +158,42 @@ export function initTrollstigen(root: HTMLElement): void {
   let last = 0;
   let clockT = 0;
   let sayUntil = 0;
+
+  /* ----------------------------------------------------- the other car */
+
+  let rival: Rival | null = null;
+  let drove: Run = newRun();
+  let ahead: { p: V3; f: V3 } | null = null;
+  let seen = 0;
+  let gapAt = 0;
+  function meet(): void {
+    rival = rivalFor(location.hash);
+    const dare = need("dare");
+    dare.hidden = !rival;
+    if (rival) dare.textContent = DARE[rival.who](clock(rival.run.time));
+  }
+  function other(dt: number): Look["rival"] {
+    if (!rival || mode !== "driving") return null;
+    const at = carAt(rival.run, g.time);
+    // It thins out as you drive through it, and goes when it's over the edge.
+    const far = at ? Math.hypot(at.p[0] - g.car.p[0], at.p[1] - g.car.p[1]) : 0;
+    const show = Math.max(0, Math.min(1, (far - 2.4) / 4));
+    seen += (show - seen) * Math.min(1, dt * 5);
+    ahead = at ?? ahead;
+    return ahead && { ...ahead, seen };
+  }
+  function sayGap(): void {
+    if (!rival || clockT < gapAt || g.s < START + 40) return;
+    gapAt = clockT + 0.5;
+    const s = Math.round(g.time - whenAt(rival.run, g.s));
+    put(
+      gap,
+      s
+        ? `${Math.abs(s) < 60 ? `${Math.abs(s)} s` : apart(s)} ${s > 0 ? "behind" : "ahead"}`
+        : "Level",
+    );
+    gap.hidden = false;
+  }
 
   /* ------------------------------------------------------- the controls */
 
@@ -418,6 +508,7 @@ export function initTrollstigen(root: HTMLElement): void {
           id: t.spot.at,
           rolled: -t.s / 0.5,
         })),
+      rival: other(dt),
       time: clockT,
       dt,
     };
@@ -548,7 +639,7 @@ export function initTrollstigen(root: HTMLElement): void {
     if (!say.hidden && now > sayUntil) say.hidden = true;
     let l: Look;
     if (mode === "arriving" || mode === "top") {
-      leaving ??= chase(dt);
+      leaving ??= { ...chase(dt), rival: null };
       if (!paused) arrived += dt * (calm.matches ? 600 : hurry);
       l = overlook(calm.matches ? 1 : Math.min(1, arrived / FLY), leaving, dt);
       if (mode === "arriving" && arrived > FLY + HOLD) {
@@ -626,6 +717,7 @@ export function initTrollstigen(root: HTMLElement): void {
       } else if (h.type === "tree") rustleSound();
       else if (h.type === "done") arrive();
     }
+    record(drove, g);
     if (flipped && clockT > flipped) returnCar();
     if (
       Math.hypot(...g.car.v) > 3 &&
@@ -692,6 +784,7 @@ export function initTrollstigen(root: HTMLElement): void {
         Math.min(1, Math.abs(g.car.speed) / 26 + (want.gas ? 0.08 : 0)),
       );
     put(timer, clock(g.time));
+    sayGap();
     put(
       high,
       feet(
@@ -730,6 +823,11 @@ export function initTrollstigen(root: HTMLElement): void {
     if (!world) return;
     g = startDrive(world.ground, Math.random);
     world.mend();
+    meet();
+    drove = newRun();
+    ahead = null;
+    seen = gapAt = 0;
+    gap.hidden = true;
     mode = "driving";
     leaving = null;
     hurry = 1;
@@ -771,6 +869,7 @@ export function initTrollstigen(root: HTMLElement): void {
     hud.hidden = back.hidden = true;
     takeDown();
     void fetchLast();
+    settle();
     // The result's height decides where the photo goes on a phone.
     fill();
     end.hidden = false;
@@ -778,6 +877,18 @@ export function initTrollstigen(root: HTMLElement): void {
     panel = end.offsetHeight;
     end.hidden = true;
     end.style.visibility = "";
+  }
+  /** Who was quicker, going by the clock as it's shown, and your best if it is one. */
+  function settle(): void {
+    const by = rival ? Math.floor(rival.run.time) - Math.floor(g.time) : 0;
+    const line = need("verdict");
+    line.hidden = !rival;
+    line.textContent = rival ? verdict(rival.who, by) : "";
+    const code = pack(drove);
+    const best = unpack(
+      String((readStore(BEST) as { code?: unknown } | null)?.code),
+    );
+    if (code && !(best && best.time <= g.time)) writeStore(BEST, { code });
   }
   function fill(): void {
     need("end-time").textContent = clock(g.time);
@@ -791,7 +902,7 @@ export function initTrollstigen(root: HTMLElement): void {
     fill();
     end.hidden = false;
     showPhoto(gotPhoto);
-    live.textContent = `You're at the top. ${clock(g.time)}, ${g.passed} trucks.`;
+    live.textContent = `You're at the top. ${clock(g.time)}, ${g.passed} trucks. ${need("verdict").textContent}`;
     if (!calm.matches)
       end.animate(
         [
@@ -809,12 +920,13 @@ export function initTrollstigen(root: HTMLElement): void {
   lastPhoto.addEventListener("click", () => photos[photos.length - 1]?.click());
   need("again").addEventListener("click", begin);
   const share = need<HTMLButtonElement>("share");
-  share.textContent = sharesNatively() ? "Share" : "Copy result";
   share.addEventListener("click", async () => {
+    const page = `${location.origin}${location.pathname}`;
+    const code = pack(drove);
     const text = shareText(
       g,
       clock(g.time),
-      `${location.origin}${location.pathname}`,
+      code ? `Race me: ${linkFor(page, code)}` : page,
     );
     if (sharesNatively())
       try {
@@ -826,7 +938,7 @@ export function initTrollstigen(root: HTMLElement): void {
     const was = share.textContent;
     try {
       await navigator.clipboard.writeText(text);
-      share.textContent = "Copied";
+      share.textContent = "Link copied";
     } catch {
       share.textContent = "Couldn't copy";
     }
@@ -856,6 +968,7 @@ export function initTrollstigen(root: HTMLElement): void {
   const lite =
     matchMedia("(pointer: coarse)").matches ||
     (navigator.hardwareConcurrency ?? 8) < 5;
+  meet();
   void import("./scene")
     .then((m) => m.makeWorld(canvas, lite, isDark()))
     .then(async (w) => {
@@ -876,7 +989,7 @@ export function initTrollstigen(root: HTMLElement): void {
       });
       root.dataset.ready = "true";
       go.disabled = false;
-      go.textContent = "Drive up";
+      go.textContent = rival && rival.who !== "you" ? "Race" : "Drive up";
       if (
         import.meta.env.DEV ||
         new URLSearchParams(location.search).has("test")

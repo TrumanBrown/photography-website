@@ -93,6 +93,7 @@ const total = entry?.data.images.length ?? 0;
       <span data-tr-place></span><span class="tr-dim" data-tr-high></span>
     </p>
     <p class="tr-tag">
+      <span class="tr-dim" data-tr-gap hidden></span>
       <span data-tr-time>0:00</span><span class="tr-mute" data-tr-sound></span>
     </p>
     <div class="tr-pedals">
@@ -149,6 +150,7 @@ const total = entry?.data.images.length ?? 0;
       >
       Nothing stops you going over the edge.
     </p>
+    <p class="tr-dare" data-tr-dare hidden></p>
     <button type="button" class="btn btn-ink" data-tr-go disabled
       >Loading the road...</button
     >
@@ -164,6 +166,7 @@ const total = entry?.data.images.length ?? 0;
       <span data-tr-taken>I took this photo from the lookout at the top.</span>
       That's the road you just drove.
     </p>
+    <p class="tr-dare" data-tr-verdict hidden></p>
     <dl>
       <div><dt>Time</dt><dd data-tr-end-time></dd></div>
       <div><dt>Trucks</dt><dd data-tr-end-trucks></dd></div>
@@ -175,7 +178,7 @@ const total = entry?.data.images.length ?? 0;
         >Drive it again</button
       >
       <button type="button" class="btn" data-tr-flip>Hide the photo</button>
-      <button type="button" class="btn" data-tr-share>Share</button>
+      <button type="button" class="btn" data-tr-share>Race a friend</button>
       <a class="btn" href={`/sessions/${SESSION}/`}
         >{total ? `All ${total} photos` : "The photos"}</a
       >
@@ -447,6 +450,9 @@ const total = entry?.data.images.length ?? 0;
     margin-bottom: 18px;
     font-size: 13px;
     color: var(--ink-2);
+  }
+  .tr-card .tr-dare {
+    color: var(--ink);
   }
   .tr-mouse {
     display: none;

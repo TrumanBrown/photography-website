@@ -16,6 +16,7 @@ import {
   DirectionalLight,
   DoubleSide,
   Euler,
+  Float32BufferAttribute,
   FrontSide,
   Group,
   HemisphereLight,
@@ -76,10 +77,41 @@ export interface Look {
   car: Car;
   braking: boolean;
   trucks: { p: V3; f: V3; kind: number; id: number; rolled: number }[];
+  /** The car you're racing, and how much of it shows (0 to 1). */
+  rival?: { p: V3; f: V3; seen: number } | null;
   time: number;
   dt: number;
   lens?: Lens;
 }
+/** Everything in a model as one shape, standing where the model does. */
+function outline(model: Group): BufferGeometry {
+  const at: number[] = [];
+  const up: number[] = [];
+  const order: number[] = [];
+  const v = new Vector3();
+  model.updateMatrixWorld(true);
+  const home = model.matrixWorld.clone().invert();
+  model.traverse((o) => {
+    const m = o as Mesh;
+    if (!m.isMesh) return;
+    const place = home.clone().multiply(m.matrixWorld);
+    const { position, normal } = m.geometry.attributes;
+    const first = at.length / 3;
+    for (let i = 0; i < position.count; i++) {
+      at.push(...v.fromBufferAttribute(position, i).applyMatrix4(place));
+      up.push(...v.fromBufferAttribute(normal, i).transformDirection(place));
+    }
+    const ix = m.geometry.index;
+    for (let i = 0; i < (ix?.count ?? position.count); i++)
+      order.push(first + (ix ? ix.getX(i) : i));
+  });
+  const all = new BufferGeometry();
+  all.setAttribute("position", new Float32BufferAttribute(at, 3));
+  all.setAttribute("normal", new Float32BufferAttribute(up, 3));
+  all.setIndex(order);
+  return all;
+}
+
 export interface World {
   ground: Terrain;
   /** Trees and boulders within a few metres. */
@@ -1228,6 +1260,35 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
     return m;
   };
   const shade = under(2.5, 4.9);
+  /* The car you race: this car's whole body as one shape, so it's see-through
+     to the road and never to its own insides. First only its depth, then its
+     color where it's the nearest thing. */
+  const ghost = new Group();
+  const ghostMat = new ShaderMaterial({
+    uniforms: { uSee: U.uSee, uClear: U.uClear, uSeen: { value: 0 } },
+    vertexShader:
+      "varying vec3 vN, vW; void main(){ vN=mat3(modelMatrix)*normal; vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }",
+    // Its rim is brighter, and it thins in the fog without quite going.
+    fragmentShader:
+      "varying vec3 vN, vW; uniform float uSeen,uSee,uClear; void main(){ vec3 way=cameraPosition-vW; float d=length(way); float rim=pow(1.0-abs(dot(normalize(vN),way/d)),2.0); float fog=mix(0.3+0.7*exp(-pow(d/(uSee*1.1),2.0)),1.0,uClear); float lit=0.5+0.5*normalize(vN).z; gl_FragColor=vec4(mix(vec3(0.05,0.22,0.62),vec3(0.35,0.62,1.0),0.35*lit+0.65*rim),uSeen*fog*(0.42+0.5*rim)); \n#include <colorspace_fragment>\n }",
+    transparent: true,
+    depthWrite: false,
+  });
+  {
+    const body = outline(car.group);
+    // The same shader for both, or their depths differ by a hair and it speckles.
+    const depth = ghostMat.clone();
+    Object.assign(depth, { colorWrite: false, depthWrite: true });
+    const first = new Mesh(body, depth);
+    first.renderOrder = 1;
+    const then = new Mesh(body, ghostMat);
+    then.renderOrder = 2;
+    ghost.add(first, then);
+    ghost.visible = false;
+    scene.add(ghost);
+  }
+  const ghostShade = under(2.5, 4.9);
+  ghostShade.visible = false;
   const fleetShade = fleet.map(() => under(3.5, 9.6));
 
   /* Lamps showing through the fog. */
@@ -1625,6 +1686,17 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
             Math.exp(-Math.pow(d / (l.see * 1.9), 2));
         }
       }
+      /* the car you're racing */
+      const r = l.rival;
+      ghost.visible = ghostShade.visible = Boolean(r && r.seen > 0.02);
+      if (r && ghost.visible) {
+        const [fx, fy, fz] = r.f;
+        const flat = Math.hypot(fx, fy);
+        const side: V3 = [fy / flat, -fx / flat, 0];
+        stand(ghost, r.p, side, r.f, [side[1] * fz, -side[0] * fz, flat]);
+        ghostMat.uniforms.uSeen.value = r.seen;
+        lay(ghostShade, r.p[0], r.p[1], r.f, 0.3 * r.seen, 0);
+      }
       /* bits of the car */
       for (const f of fallen) {
         if (f.still) continue;
@@ -1781,7 +1853,13 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
   }
   for (const m of all) m.visible = true;
   // The trucks and their lamps too, or the first one to come down would hitch.
-  const later = [...fleet.map((t) => t.group), ...fleetShade, ...halo];
+  const later = [
+    ...fleet.map((t) => t.group),
+    ...fleetShade,
+    ...halo,
+    ghost,
+    ghostShade,
+  ];
   for (const o of later) o.visible = true;
   camera.position.set(...ground_at(road.x[440] + 14, road.y[440]));
   camera.lookAt(road.x[440], road.y[440], road.z[440]);

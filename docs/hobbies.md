@@ -1574,7 +1574,7 @@ a list of beaches, because he goes to new ones all the time.
 ## Driving up Trollstigen (`/trollstigen/`)
 
 A full-screen drive up the real road in a small red car, about five minutes if you're careful. It
-has its own page, linked from the Trollstigen session, and isn't on Things to try.
+has its own page, linked from the Trollstigen session and from its card on Things to try.
 
 - **Nothing keeps you on the road.** The car is a solid body on four springs
   (`src/lib/trollstigen/car.ts`): it grips, slides, leaves the ground, rolls and falls, and the
@@ -1594,6 +1594,14 @@ has its own page, linked from the Trollstigen session, and isn't on Things to tr
 - **Trucks** keep to their own side and squeeze past if you keep right. Sit in the middle and they
   stop, honk, edge over, and after 13 seconds back up, so nobody is ever stuck (`drive.ts`). After
   each one a photo from that day comes up.
+- **You can race a drive somebody already did** ([`race.ts`](../src/lib/trollstigen/race.ts)). **Race
+  a friend** at the top shares a link with your whole drive in it: how far up the road you were every
+  two seconds and how far across, packed into about a letter a second. It sits after the `#`, which
+  browsers never send, so no server sees or stores it. Whoever opens it drives against your car, blue
+  and see-through (`ghost` in `scene.ts`), with how far behind they are beside the clock. It thins out
+  as you drive through it, and it's gone while that car was over the edge. With no link you race your
+  own best, which stays in the browser (`trollstigen-best-v1`). For everyone to race me, put the code
+  from one of my links in `MINE`.
 - **What's real:** [`scripts/build-trollstigen.mjs`](../scripts/build-trollstigen.mjs) takes the
   heights from Kartverket's 1 m survey (a 5 m grid for the walls, 1 m along the road, and which way
   each 2 m of rock faces in `relief.webp`), the road, its bends' names and the streams from
