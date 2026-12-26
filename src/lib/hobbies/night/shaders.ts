@@ -156,7 +156,7 @@ void main(){ vec3 n=normalize(vN); vec2 dx=dFdx(vUV),dy=dFdy(vUV); vec3 c; float
   if(vKind>8.5){ // The reflector throws the light straight back.
     float back=lamps(vP)+beam(vE); o=seen(vec3(1.0,0.62,0.16)*(0.05+back*2.6),1.0); return; }
   if(vKind>7.5){ c=vec3(0.26,0.26,0.245)*(0.55+0.45*soft(vUV*30.0+vSeed*50.0)); }
-  else { bool rail=vKind>6.5; c=textureGrad(uGround,vec3(rail?vUV*vec2(0.6,0.5):vUV,rail?3.0:vKind),dx,dy).rgb; if(rail) c=mix(vec3(0.13,0.12,0.105),c*0.8,0.35); float h=dot(c,vec3(0.45)); float far=length(vE); n=bump(n,h,0.045*sm(20.0,6.0,far)*sm(0.05,0.4,dot(n,normalize(vec3(uView.z,uView.w,0.0)-vP))));
+  else { bool rail=vKind>6.5; c=textureGrad(uGround,vec3(rail?vUV*vec2(0.6,0.5):vUV,rail?3.0:vKind),dx,dy).rgb; if(rail) c=mix(vec3(0.075,0.070,0.062),c*0.8,0.35); float h=dot(c,vec3(0.45)); float far=length(vE); n=bump(n,h,0.045*sm(20.0,6.0,far)*sm(0.05,0.4,dot(n,normalize(vec3(uView.z,uView.w,0.0)-vP))));
     c*=mix(0.72,1.05,vSeed); if(vKind>3.5&&vKind<6.0) c=mix(vec3(dot(c,vec3(0.4,0.4,0.2))),c,0.42)*vec3(1.05,0.98,0.9);
     // Moss: over the maples, up one side of the rest, thickest at the foot.
     vec2 m=vP.xz*0.0+vec2(vUV.x*3.0,vUV.y*2.2)+vSeed*37.0; float patchy=soft(m*vec2(1.0,0.55))*0.42+soft(m*vec2(3.7,2.6))*0.31+soft(m*vec2(13.0,9.0))*0.27; float grown=sm(0.97-uMoss.x,1.20-uMoss.x,patchy+uMoss.y*(exp(-vUp/0.9)*0.45)+0.12*n.x);

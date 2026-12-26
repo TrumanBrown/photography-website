@@ -48,7 +48,7 @@ ANIMALS = {
     "dunns-salamander": dict(photo=636375484, by=OWN, rot=33, flip=1, cut=[[(0, 0.86), (0.05, 0.90), (0.13, 0.93), (0.15, 0.88), (0.2, 1), (0, 1)]], eye=(0.921, 0.45)),
     "northwestern-salamander": dict(photo=595444982, by=OWN, rot=2, eye=(0.912, 0.22)),
     "rough-skinned-newt": dict(photo=3855113, by="Iris Sutcliffe", lic="CC BY", cut=[[(0, 0.5), (0.2, 0.62), (0.325, 0.44), (0.35, 0.50), (0.31, 0.75), (0.28, 1), (0, 1)]], post=[[(0.13, 0.78), (0.34, 0.44), (0.352, 0.54), (0.36, 0.64), (0.2, 0.97), (0.08, 0.95)]], eye=(0.874, 0.38)),
-    "pacific-giant-salamander": dict(photo=39843918, by="Tuoichen", lic="CC BY", rot=12, eye=(0.945, 0.45)),
+    "pacific-giant-salamander": dict(photo=39843918, by="Tuoichen", lic="CC BY", rot=12, glare=(0.30, 0.22), eye=(0.945, 0.45)),
     "long-toed-salamander": dict(photo=442781631, lic="CC0", flip=1, rot=-5, eye=(0.967, 0.22)),
     "coastal-giant-salamander": dict(photo=436961241, by="Tom Field", lic="CC BY", rot=24, eye=(0.924, 0.58)),
     "cascade-torrent-salamander": dict(photo=774413300, by="Brodie Cass Talbott", lic="CC BY", rot=14, eye=(0.90, 0.43)),
@@ -170,7 +170,12 @@ def cutout(aid: str, c: dict, net) -> np.ndarray:
     lum = rgb @ np.array([0.299, 0.587, 0.114], np.float32)
     g = float(np.clip((0.40 / max(float(np.median(lum[a > 0.6])), 0.05)) ** 0.55, 0.8, 1.9))
     rgb = 1 - (1 - np.clip(rgb * g, 0, 1.6) / 1.6) ** 1.6 if g > 1.05 else rgb * g
-    return np.dstack([np.clip(rgb, 0, 1), a])
+    rgb = np.clip(rgb, 0, 1)
+    # The photographer's flash comes down, or it shines whichever way ours points.
+    lum = rgb @ np.array([0.299, 0.587, 0.114], np.float32)
+    knee, keep = c.get("glare", (0.66, 0.4))
+    down = np.where(lum > knee, (knee + (lum - knee) * keep) / np.maximum(lum, 1e-3), 1)
+    return np.dstack([rgb * down[..., None], a])
 
 
 def pack(sizes: dict, W: int, gap: int):

@@ -57,6 +57,11 @@ const hex = (c: string): [number, number, number] =>
     number,
     number,
   ];
+/** An animal's height over its length in its photo. */
+const shape = (id: string) => {
+  const c = cut(id);
+  return c ? c.h / c.w : 0.3;
+};
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 export async function roadDrive(
@@ -195,7 +200,7 @@ export async function roadDrive(
     canvas,
     ready: true,
     sharp: 300,
-    tall: (a) => road.tall(a.sp.id),
+    tall: (a) => shape(a.sp.id),
     fit,
     newRoad() {
       v = null;
@@ -292,7 +297,7 @@ export async function roadDrive(
         const mid = color.width / 2;
         c.setTransform(ratio * a.dir, 0, 0, ratio, mid, mid);
         c.imageSmoothingQuality = "high";
-        const h = len * road.tall(a.sp.id);
+        const h = len * shape(a.sp.id);
         c.drawImage(road.beasts, p.x, p.y, p.w, p.h, -len / 2, -h / 2, len, h);
       }
       const ink = make();

@@ -91,12 +91,12 @@ export interface NightRoad {
 const ROOT = "/herping/v1/";
 type At = keyof typeof sheet.at;
 export const cut = (id: string) => sheet.at[id as At];
-/** Snakes were photographed from above: on the road they lie lower. */
-const LOW = new Set([
-  "common-garter-snake",
-  "northwestern-garter-snake",
-  "rubber-boa",
-]);
+/** Snakes were photographed from above: on the road they lie this much flatter. */
+const LOW: Record<string, number> = {
+  "common-garter-snake": 0.8,
+  "northwestern-garter-snake": 0.6,
+  "rubber-boa": 0.42,
+};
 
 async function picture(name: string): Promise<ImageBitmap> {
   const r = await fetch(ROOT + name);
@@ -531,7 +531,7 @@ export async function makeNightRoad(
   /* ---------------------------------------------------------- a frame */
   const tall = (id: string) => {
     const c = cut(id);
-    return c ? (c.h / c.w) * (LOW.has(id) ? 0.85 : 1) : 0.3;
+    return c ? (c.h / c.w) * (LOW[id] ?? 1) : 0.3;
   };
   const dotData = new Float32Array(MOST_DOTS * 8);
 
