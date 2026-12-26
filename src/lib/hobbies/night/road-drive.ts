@@ -13,6 +13,7 @@ import {
   easeTo,
   type Gait,
   HALF,
+  HOOD,
   HOP,
   lampsAt,
   look,
@@ -128,7 +129,8 @@ export async function roadDrive(
     a.len = shownLength(size(a), p.dz, world.W < 600) * p.k;
     a.sx = p.x;
     a.sy = p.y - (a.len * road.tall(a.sp.id)) / 2 - lift(a) * a.len;
-    return overHill(w, a.z) ? 0 : p.dz;
+    // Over a crest, or down behind the hood.
+    return a.sy > w.H * (1 - HOOD) || overHill(w, a.z) ? 0 : p.dz;
   };
   const acrossOf = (a: Animal, dz: number) =>
     ((a.sx - world.W / 2) * dz) / seeing().f;
@@ -199,6 +201,7 @@ export async function roadDrive(
   return {
     canvas,
     ready: true,
+    whole: pictures.animals,
     sharp: 300,
     tall: (a) => shape(a.sp.id),
     fit,

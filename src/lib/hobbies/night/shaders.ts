@@ -230,9 +230,9 @@ void main(){ float x=vAt.x,top=edge(x),y=vAt.y; float px=1.0/uSize.y; float a=sm
   // The bonnet's crease on each side, and the seam at its lip.
   float crease=0.0; for(int i=0;i<2;i++){ float c=i==0?0.25:0.93; float at=x-(c+(k-1.0)*(i==0?-0.05:0.05)); crease+=exp(-pow(at/0.004,2.0))*0.5-exp(-pow((at-0.010)/0.007,2.0))*0.5; }
   // Beads of water, each with the light behind it.
-  vec2 g=p*62.0; vec2 cell=floor(g); float r=fract(sin(dot(cell,vec2(127.1,311.7)))*43758.5453),q=fract(r*57.31); vec2 at=fract(g)-0.5-0.5*(vec2(q,fract(q*31.7))-0.5); float size=0.10+0.26*r*r; float d=length(at*vec2(1.0,1.35))/size; float drop=step(0.42,q)*smoothstep(1.0,0.8,d);
+  vec2 g=p*vec2(74.0,96.0); vec2 cell=floor(g); float r=fract(sin(dot(cell,vec2(127.1,311.7)))*43758.5453),q=fract(r*57.31); vec2 at=fract(g)-0.5-0.5*(vec2(q,fract(q*31.7))-0.5); float size=0.07+0.30*r*r*r; float d=length(at*vec2(1.0,1.35))/size; float drop=step(0.42,q)*smoothstep(1.0,0.8,d);
   vec2 lens=drop*at*vec2(0.10,-0.35);
   // Trees overhead, from the road's own mirror picture, stretched over the curve.
   vec2 up=vec2(0.5+(x-0.5)*0.9,0.10+0.42*pow(1.0-k,0.8))+lens+(vec2(soft(p*7.0),soft(p*6.0+4.0))-0.5)*0.012; vec3 m=textureLod(uMirror,up,1.6).rgb; m=m*m/0.7;
-  float graze=pow(k,2.2); vec3 c=vec3(0.0035,0.0045,0.0048)+m*(0.16+0.55*graze); c+=vec3(0.055,0.050,0.040)*uHood.z*pow(k,14.0); c+=vec3(0.02)*crease*graze; c+=vec3(0.10,0.095,0.085)*uHood.z*drop*smoothstep(0.9,0.2,length(at/size-vec2(-0.25,0.45)))*(0.35+0.65*k);
+  float graze=pow(k,2.2); vec3 c=vec3(0.0035,0.0045,0.0048)+m*(0.30+0.75*graze); c+=vec3(0.055,0.050,0.040)*uHood.z*pow(k,14.0); c+=vec3(0.02)*crease*graze; c+=vec3(0.034,0.033,0.030)*uHood.z*drop*smoothstep(0.9,0.1,length(at/size-vec2(-0.2,0.4)))*(0.15+0.85*k);
   c*=1.9; c=c*(2.51*c+0.03)/(c*(2.43*c+0.59)+0.14); o=vec4(pow(clamp(c,0.0,1.0),vec3(0.4545)),a); }`;

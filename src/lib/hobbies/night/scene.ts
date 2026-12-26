@@ -15,6 +15,7 @@ import {
   EYE_D,
   EYE_H,
   FAR,
+  HOOD,
   type Aim,
   type Kind,
   KINDS,
@@ -143,8 +144,6 @@ const ATTR = [
   "iCol",
 ];
 const MOST_DOTS = 32;
-/** How much of the frame's height the hood takes. */
-const HOOD = 0.13;
 const UNIT = { path: 0, noise: 1, ground: 2, sheet: 3, beasts: 4, mirror: 5 };
 /** Which layer of ground.webp each bark is. */
 const BARK = 3;
@@ -465,7 +464,8 @@ export async function makeNightRoad(
     const from = Math.floor((v.car - 6) / TILE);
     const to = Math.floor((v.car + FAR) / TILE);
     const key = `${salt}:${from}:${to}`;
-    const fresh = !planted.startsWith(`${salt}:`);
+    // Another road, or somewhere else on this one.
+    const fresh = !planted.startsWith(`${salt}:`) || !tiles.has(from);
     if (key !== planted) {
       if (fresh) tiles.clear();
       planted = key;

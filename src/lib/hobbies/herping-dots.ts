@@ -296,7 +296,7 @@ export function dotDrive(
     });
   } else out = makeOut();
 
-  void loadProps(driveUrl).then((p) => {
+  const whole = loadProps(driveUrl).then((p) => {
     if (!p) return;
     props = p;
     tiles.clear();
@@ -745,6 +745,7 @@ export function dotDrive(
     get ready() {
       return !!(out && props);
     },
+    whole,
     // Its dots are the pen's size, so it's lifted as it lies.
     sharp: 0,
     tall: () => 1,

@@ -49,6 +49,8 @@ export interface Drive {
   readonly canvas: HTMLCanvasElement;
   /** Whether there's a road to look at yet. */
   readonly ready: boolean;
+  /** Resolves once everything it draws has come in. */
+  readonly whole: Promise<unknown>;
   /** The frame changed size. */
   fit(): void;
   newRoad(): void;

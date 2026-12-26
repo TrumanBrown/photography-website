@@ -231,8 +231,13 @@ export function shineAt(
 
 /** The strip of road the car covers, with room to spare, metres across. */
 export const TRACK: [number, number] = [0.25, 2.65];
-/** The front of the car, metres ahead of the driver, and a little more. */
-export const NOSE = 3.2;
+/**
+ * Where the hood hides the road, metres ahead of the driver. An animal is out of
+ * the car's way by then, so none ever goes under it.
+ */
+export const NOSE = 4.4;
+/** How much of the frame's height the hood takes. */
+export const HOOD = 0.13;
 
 /**
  * How fast an animal walks now, so it's never under the car: at its own pace if

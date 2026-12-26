@@ -229,8 +229,9 @@ export function initHerping(root: HTMLElement): void {
     measure();
     drive.fit();
     if (!world.animals.length) populate();
-    toyIsIn();
     kick();
+    // The animals too, before anything else on the page starts downloading.
+    void drive.whole.then(toyIsIn, toyIsIn);
   }
 
   /* --------------------------------------------------------- the animals */
