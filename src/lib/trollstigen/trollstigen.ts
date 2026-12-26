@@ -19,6 +19,7 @@ import {
   soundKey,
   unlockSound,
 } from "../hobbies/puzzle-sound";
+import { covered, whenUncovered } from "../covered";
 import { readStore, sharesNatively, writeStore } from "../hobbies/puzzle-daily";
 import { metresToFeet } from "../units";
 import type { Input } from "./car";
@@ -969,8 +970,11 @@ export function initTrollstigen(root: HTMLElement): void {
     matchMedia("(pointer: coarse)").matches ||
     (navigator.hardwareConcurrency ?? 8) < 5;
   meet();
-  void import("./scene")
-    .then((m) => m.makeWorld(canvas, lite, isDark()))
+  // Under the card's opening scene the mountain waits its turn: building it
+  // takes the graphics chip the scene is drawing with.
+  const clear = new Promise<void>((r) => (covered() ? whenUncovered(r) : r()));
+  void Promise.all([import("./scene"), clear])
+    .then(([m]) => m.makeWorld(canvas, lite, isDark()))
     .then(async (w) => {
       pace = makePace(await restingRefresh());
       world = w;
