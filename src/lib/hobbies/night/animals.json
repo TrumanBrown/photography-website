@@ -1,206 +1,206 @@
 {
   "w": 1024,
-  "h": 768,
+  "h": 792,
   "at": {
     "ensatina": {
-      "x": 342,
-      "y": 552,
+      "x": 0,
+      "y": 650,
       "w": 330,
       "h": 72,
       "eye": [0.938, 0.38],
-      "by": "Truman Brown",
+      "lies": false,
       "license": "his own",
-      "photo": null
+      "source": "https://www.inaturalist.org/photos/595710937"
     },
     "western-red-backed-salamander": {
-      "x": 456,
-      "y": 0,
+      "x": 0,
+      "y": 200,
       "w": 330,
-      "h": 152,
-      "eye": [0.902, 0.254],
-      "by": "andrewnydam",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/245987753"
+      "h": 127,
+      "eye": [0.94, 0.33],
+      "lies": false,
+      "license": "his own",
+      "source": "https://www.inaturalist.org/photos/591987953"
     },
     "dunns-salamander": {
-      "x": 342,
-      "y": 652,
+      "x": 0,
+      "y": 734,
       "w": 330,
       "h": 55,
       "eye": [0.921, 0.45],
-      "by": "Truman Brown",
+      "lies": false,
       "license": "his own",
-      "photo": null
+      "source": "https://www.inaturalist.org/photos/636375484"
     },
     "northwestern-salamander": {
-      "x": 342,
-      "y": 318,
+      "x": 0,
+      "y": 339,
       "w": 330,
       "h": 107,
       "eye": [0.912, 0.22],
-      "by": "Truman Brown",
+      "lies": false,
       "license": "his own",
-      "photo": null
+      "source": "https://www.inaturalist.org/photos/595444982"
     },
     "rough-skinned-newt": {
       "x": 342,
-      "y": 438,
+      "y": 339,
       "w": 330,
-      "h": 99,
-      "eye": [0.874, 0.38],
-      "by": "Iris Sutcliffe",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/3855113"
+      "h": 98,
+      "eye": [0.94, 0.25],
+      "lies": false,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/350777248"
     },
     "pacific-giant-salamander": {
-      "x": 0,
-      "y": 552,
+      "x": 684,
+      "y": 339,
       "w": 330,
-      "h": 88,
-      "eye": [0.945, 0.45],
-      "by": "Tuoichen",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/39843918"
+      "h": 97,
+      "eye": [0.96, 0.47],
+      "lies": false,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/39210848"
     },
     "long-toed-salamander": {
-      "x": 0,
-      "y": 722,
+      "x": 342,
+      "y": 734,
       "w": 330,
       "h": 43,
-      "eye": [0.967, 0.22],
-      "by": "",
+      "eye": [0.966, 0.66],
+      "lies": false,
       "license": "CC0",
-      "photo": "https://www.inaturalist.org/photos/442781631"
+      "source": "https://www.inaturalist.org/photos/442781631"
     },
     "coastal-giant-salamander": {
-      "x": 0,
-      "y": 438,
+      "x": 684,
+      "y": 458,
       "w": 330,
-      "h": 102,
-      "eye": [0.924, 0.58],
-      "by": "Tom Field",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/436961241"
+      "h": 83,
+      "eye": [0.955, 0.55],
+      "lies": true,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/511060132"
     },
     "cascade-torrent-salamander": {
-      "x": 0,
-      "y": 652,
+      "x": 684,
+      "y": 650,
       "w": 330,
-      "h": 58,
-      "eye": [0.9, 0.43],
-      "by": "Brodie Cass Talbott",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/774413300"
+      "h": 56,
+      "eye": [0.967, 0.57],
+      "lies": false,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/261494927"
     },
     "van-dykes-salamander": {
-      "x": 456,
-      "y": 178,
+      "x": 342,
+      "y": 458,
       "w": 330,
-      "h": 112,
-      "eye": [0.955, 0.2],
-      "by": "John G. Phillips",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/52150993"
+      "h": 84,
+      "eye": [0.94, 0.4],
+      "lies": false,
+      "license": "public domain",
+      "source": "https://www.nps.gov/npgallery/api/album?albumId=ED1006DC-155D-4519-3EA967B2C3CDB2D6"
     },
     "clouded-salamander": {
-      "x": 684,
-      "y": 318,
+      "x": 0,
+      "y": 561,
       "w": 330,
-      "h": 106,
-      "eye": [0.952, 0.19],
-      "by": "Matt D'Agrosa",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/650047884"
+      "h": 77,
+      "eye": [0.93, 0.13],
+      "lies": false,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/165010582"
     },
     "western-tiger-salamander": {
-      "x": 684,
-      "y": 438,
+      "x": 0,
+      "y": 458,
       "w": 330,
       "h": 91,
       "eye": [0.955, 0.25],
-      "by": "",
+      "lies": false,
       "license": "CC0",
-      "photo": "https://www.inaturalist.org/photos/730045969"
+      "source": "https://www.inaturalist.org/photos/730045969"
     },
     "pacific-chorus-frog": {
-      "x": 228,
-      "y": 178,
+      "x": 342,
+      "y": 200,
       "w": 216,
       "h": 115,
       "eye": [0.885, 0.33],
-      "by": "Truman Brown",
+      "lies": false,
       "license": "his own",
-      "photo": null
+      "source": "https://www.inaturalist.org/photos/636375833"
     },
     "northern-red-legged-frog": {
       "x": 0,
       "y": 0,
       "w": 216,
-      "h": 166,
-      "eye": [0.771, 0.51],
-      "by": "Zack Abbey",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/444496062"
+      "h": 188,
+      "eye": [0.87, 0.14],
+      "lies": false,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/108313968"
     },
     "western-toad": {
-      "x": 798,
+      "x": 456,
       "y": 0,
-      "w": 216,
-      "h": 139,
-      "eye": [0.865, 0.295],
-      "by": "John A Haskins",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/74913889"
+      "w": 330,
+      "h": 130,
+      "eye": [0.79, 0.2],
+      "lies": false,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/685131453"
     },
     "american-bullfrog": {
       "x": 228,
       "y": 0,
       "w": 216,
-      "h": 156,
-      "eye": [0.696, 0.19],
-      "by": "Clifton Ladd",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/32120500"
+      "h": 167,
+      "eye": [0.825, 0.24],
+      "lies": false,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/44688187"
     },
     "northwestern-garter-snake": {
-      "x": 0,
-      "y": 318,
+      "x": 570,
+      "y": 200,
       "w": 330,
       "h": 108,
       "eye": [0.935, 0.84],
-      "by": "Truman Brown",
+      "lies": true,
       "license": "his own",
-      "photo": null
+      "source": "https://www.inaturalist.org/photos/688253863"
     },
     "common-garter-snake": {
-      "x": 684,
-      "y": 652,
+      "x": 342,
+      "y": 561,
       "w": 330,
-      "h": 51,
-      "eye": [0.971, 0.06],
-      "by": "kclarksdnhmorg",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/1520789"
+      "h": 76,
+      "eye": [0.968, 0.13],
+      "lies": true,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/32499288"
     },
     "northern-alligator-lizard": {
-      "x": 684,
-      "y": 552,
+      "x": 342,
+      "y": 650,
       "w": 330,
-      "h": 63,
-      "eye": [0.93, 0.3],
-      "by": "Bryn",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/486822638"
+      "h": 68,
+      "eye": [0.94, 0.5],
+      "lies": false,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/499474509"
     },
     "rubber-boa": {
-      "x": 0,
-      "y": 178,
-      "w": 216,
-      "h": 128,
-      "eye": [0.908, 0.79],
-      "by": "evangrimes",
-      "license": "CC BY",
-      "photo": "https://www.inaturalist.org/photos/219230599"
+      "x": 684,
+      "y": 561,
+      "w": 330,
+      "h": 74,
+      "eye": [0.98, 0.1],
+      "lies": true,
+      "license": "CC0",
+      "source": "https://www.inaturalist.org/photos/328112970"
     }
   }
 }

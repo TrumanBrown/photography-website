@@ -11,12 +11,6 @@
 import FieldJournal from "@/components/hobbies/FieldJournal.astro";
 import SpecimenCard from "@/components/hobbies/SpecimenCard.astro";
 import { SPECIES } from "@/lib/hobbies/herping-species";
-import { at as cutouts } from "@/lib/hobbies/night/animals.json";
-
-const credits = SPECIES.flatMap(({ id, common }) => {
-  const c = cutouts[id as keyof typeof cutouts];
-  return c?.photo && c.by ? [{ common, ...c }] : [];
-});
 ---
 
 <section data-herping aria-label="Herping night drive game" class="not-prose">
@@ -54,23 +48,6 @@ const credits = SPECIES.flatMap(({ id, common }) => {
     real salamanders with bug-sprayed or lotioned hands, and put any cover you
     flip back the way you found it.
   </p>
-
-  <details class="hp-credits">
-    <summary>Photo credits</summary>
-    <p>
-      The animals on the road are cut out of photos. {
-        credits.map((c, i) => (
-          <>
-            {c.common} by{" "}
-            <a href={c.photo} rel="noopener">
-              {c.by}
-            </a>{" "}
-            ({c.license}){i < credits.length - 1 ? ", " : "."}
-          </>
-        ))
-      } The rest are my own or public domain.
-    </p>
-  </details>
 
   <SpecimenCard prefix="hp" closeLabel="Keep driving" />
 </section>

@@ -222,14 +222,14 @@ describe("the 3D road", () => {
     },
   );
 
-  it("has a cutout of every species, with its eye and whose photo it is", () => {
+  it("has a cutout of every species, from a photo that needs no credit", () => {
     for (const { id } of SPECIES) {
       const c = cutouts[id as keyof typeof cutouts];
       expect(c, id).toBeTruthy();
       for (const k of c.eye) expect(k > 0 && k < 1, id).toBe(true);
-      if (c.license !== "CC BY") continue;
-      expect(c.by, id).not.toBe("");
-      expect(c.photo, id).toMatch(/^https:/);
+      // His standing rule for a toy's artwork (stipple-plates, Rules).
+      expect(["his own", "CC0", "public domain"], id).toContain(c.license);
+      expect(c.source, id).toMatch(/^https:/);
     }
   });
 });

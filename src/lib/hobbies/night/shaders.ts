@@ -174,7 +174,9 @@ void main(){ float u=aAt.x,v=aAt.y; vUV=uRect.xy+vec2(uBody.x>0.0?u:u,1.0-v)*uRe
   float low=1.0-smoothstep(0.0,0.55,v); float fore=exp(-pow((u-0.80)/0.09,2.0)),hind=exp(-pow((u-0.42)/0.10,2.0)); float swing=(fore*sin(uGait.x)-hind*sin(uGait.x))*uGait.z*low;
   vec2 q=vec2((u-0.5+swing)*uOn.z*uBody.z,v*uOn.w/uBody.z+wave*uOn.z*(0.35+0.65*v)); float t=uBody.w; q=vec2(q.x*cos(t)-q.y*sin(t),q.x*sin(t)+q.y*cos(t)); q.x*=uBody.x;
   vec4 a=path(uOn.x); vec3 foot=vec3(a.x+cos(a.w)*uOn.y,a.y,a.z+sin(a.w)*uOn.y); vec3 right=vec3(uView.x,0.0,uView.y);
-  if(uShade>0.5){ // Its shadow lies on the road behind it, longer the lower the lamps come in.
+  if(uShade>1.5){ // One lying down: a shadow in its own shape, close round it.
+    vP=foot+right*q.x+vec3(0.0,q.y+uBody.y-0.012-0.022*uOn.z,0.0); }
+  else if(uShade>0.5){ // Its shadow lies on the road behind it, longer the lower the lamps come in.
     vec3 lamp=vec3(uView.z,0.0,-1.7); vec3 way=foot-lamp; way.y=0.0; way=normalize(way); float reach=(v*uOn.w+uBody.y)*min(6.0,length(foot-lamp)/0.55); 
     float side=(u-0.5)*uOn.z*uBody.z*1.06*uBody.x; vP=foot+right*side+way*(reach-0.045); vec4 b=a; vP.y=a.y+0.006; }
   else vP=foot+right*q.x+vec3(0.0,q.y+uBody.y-0.012,0.0);
@@ -183,6 +185,7 @@ void main(){ float u=aAt.x,v=aAt.y; vUV=uRect.xy+vec2(uBody.x>0.0?u:u,1.0-v)*uRe
 export const BEAST_F = `${HEAD}${LIGHT}
 in vec2 vUV; in vec2 vAt; out vec4 o; uniform sampler2D uSheet; uniform vec4 uBody; uniform float uShade; uniform vec4 uRect; uniform float uShow; uniform float uKeep;
 void main(){
+  if(uShade>1.5){ o=vec4(0.0,0.0,0.0,textureLod(uSheet,vUV,2.6).a*0.62*uShow); return; }
   if(uShade>0.5){ float a=textureLod(uSheet,vUV,3.0).a; float foot=exp(-pow(vAt.y/0.26,2.0))*sm(0.0,0.2,vAt.x)*sm(1.0,0.84,vAt.x)*0.72; o=vec4(0.0,0.0,0.0,max(a*0.72*(1.0-0.55*vAt.y),foot)*sm(0.0,0.16,vAt.y)*uShow); return; }
   vec4 t=texture(uSheet,vUV); float a=t.a; a=uFlip<0.0?step(0.5,a):clamp((a-0.45)/max(fwidth(a),0.02)+0.5,0.0,1.0); if(a<0.04) discard;
   // Its roundness, read from its own outline a few sizes down, then its skin.

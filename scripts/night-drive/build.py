@@ -5,9 +5,9 @@
     U2NET_HOME=~/.cache/stipple-plates/u2net $PY scripts/night-drive/build.py [animals|plants|ground]
 
 - animals.webp: the 20 species, cut out of photos (his own first, then CC0 and
-  CC BY from iNaturalist), levelled so each faces right, evened out and packed.
-  src/lib/hobbies/night/animals.json says where each one sits, where its eye is
-  and whose photo it is.
+  public domain, nothing that needs a credit), levelled so each faces right,
+  evened out and packed. src/lib/hobbies/night/animals.json says where each one
+  sits, where its eye is, and its photo's licence and page.
 - plants.webp: fern fronds, salal-like leaves and wood sorrel from Poly Haven
   scans (CC0), and hanging moss drawn here strand by strand.
 - ground.webp: asphalt, leaf litter, forest floor, two barks and moss, one
@@ -38,31 +38,36 @@ CACHE = Path.home() / ".cache" / "night-drive" / "build"
 UA = {"User-Agent": "trumanbrown.com asset builder"}
 OWN = "Truman Brown"
 
-# photo: iNaturalist photo id. rot: degrees counter-clockwise, after the flip
-# that turns its head to the right. squash: a photo from above, laid lower.
-# cut and post: shapes left out, before and after it's turned, as shares of its
-# box. eye: where its eye is, as shares of the finished cutout.
+# Only my own photos, CC0 and public domain: nothing here may need a credit
+# (stipple-plates, Rules). herping-drive.test.ts checks what comes out.
+# photo: iNaturalist photo id. url and page: a photo from anywhere else, and
+# where its licence is written down. rot: degrees counter-clockwise, after the
+# flip that turns its head to the right. squash: a photo from above, laid lower.
+# lies: seen from above, so its shadow is its own shape and not a strip under its
+# feet. cut and post: shapes left out, before and after it's turned, as shares of
+# its box. tint: takes out the colour of a flash, or of the hand it sat on.
+# eye: where its eye is, as shares of the finished cutout.
 ANIMALS = {
     "ensatina": dict(photo=595710937, ext="jpg", by=OWN, rot=6, eye=(0.938, 0.38)),
-    "western-red-backed-salamander": dict(photo=245987753, by="andrewnydam", lic="CC BY", flip=1, post=[[(0.695, 0.42), (0.79, 0.39), (0.80, 0.47), (0.735, 0.585), (0.70, 0.56)]], eye=(0.902, 0.254)),
+    "western-red-backed-salamander": dict(photo=591987953, by=OWN, rot=33, tint=(1, 1, 0.8), open=0.007, post=[[(0.88, 0.52), (0.94, 0.46), (0.97, 0.36), (1, 0.28), (1, 0.62), (0.88, 0.62)], [(0.55, 0.37), (0.55, 0.32), (0.64, 0.32), (0.63, 0.365), (0.58, 0.385)], [(0.40, 0.735), (0.44, 0.73), (0.44, 0.9), (0.40, 0.9)], [(0.49, 0.755), (0.53, 0.755), (0.53, 0.82), (0.49, 0.82)]], eye=(0.94, 0.33)),
     "dunns-salamander": dict(photo=636375484, by=OWN, rot=33, flip=1, cut=[[(0, 0.86), (0.05, 0.90), (0.13, 0.93), (0.15, 0.88), (0.2, 1), (0, 1)]], eye=(0.921, 0.45)),
     "northwestern-salamander": dict(photo=595444982, by=OWN, rot=2, eye=(0.912, 0.22)),
-    "rough-skinned-newt": dict(photo=3855113, by="Iris Sutcliffe", lic="CC BY", cut=[[(0, 0.5), (0.2, 0.62), (0.325, 0.44), (0.35, 0.50), (0.31, 0.75), (0.28, 1), (0, 1)]], post=[[(0.13, 0.78), (0.34, 0.44), (0.352, 0.54), (0.36, 0.64), (0.2, 0.97), (0.08, 0.95)]], eye=(0.874, 0.38)),
-    "pacific-giant-salamander": dict(photo=39843918, by="Tuoichen", lic="CC BY", rot=12, glare=(0.30, 0.22), eye=(0.945, 0.45)),
-    "long-toed-salamander": dict(photo=442781631, lic="CC0", flip=1, rot=-5, eye=(0.967, 0.22)),
-    "coastal-giant-salamander": dict(photo=436961241, by="Tom Field", lic="CC BY", rot=24, eye=(0.924, 0.58)),
-    "cascade-torrent-salamander": dict(photo=774413300, by="Brodie Cass Talbott", lic="CC BY", rot=14, eye=(0.90, 0.43)),
-    "van-dykes-salamander": dict(photo=52150993, by="John G. Phillips", lic="CC BY", flip=1, rot=24, eye=(0.955, 0.2)),
-    "clouded-salamander": dict(photo=650047884, by="Matt D'Agrosa", lic="CC BY", rot=-10, post=[[(0.44, 0.58), (0.53, 0.58), (0.53, 1), (0.44, 1)]], eye=(0.952, 0.19)),
+    "rough-skinned-newt": dict(photo=350777248, lic="CC0", flip=1, rot=-5, eye=(0.94, 0.25)),
+    "pacific-giant-salamander": dict(photo=39210848, lic="CC0", flip=1, squash=0.8, eye=(0.96, 0.47)),
+    "long-toed-salamander": dict(photo=442781631, lic="CC0", flip=1, rot=-5, eye=(0.966, 0.66)),
+    "coastal-giant-salamander": dict(photo=511060132, lic="CC0", flip=1, tint=(0.8, 1.22, 1.05), squash=0.6, lies=1, eye=(0.955, 0.55)),
+    "cascade-torrent-salamander": dict(photo=261494927, lic="CC0", flip=1, rot=-5, post=[[(0, 0), (0.125, 0), (0.105, 0.5), (0.095, 0.8), (0.09, 1), (0, 1)]], eye=(0.967, 0.57)),
+    "van-dykes-salamander": dict(url="https://www.nps.gov/npgallery/GetAsset/ed1926b5-155d-4519-3e64-66679434d52e/original", page="https://www.nps.gov/npgallery/api/album?albumId=ED1006DC-155D-4519-3EA967B2C3CDB2D6", lic="public domain", rot=12, eye=(0.94, 0.4)),
+    "clouded-salamander": dict(photo=165010582, lic="CC0", flip=1, rot=-28, eye=(0.93, 0.13)),
     "western-tiger-salamander": dict(photo=730045969, lic="CC0", rot=-5, eye=(0.955, 0.25)),
     "pacific-chorus-frog": dict(photo=636375833, by=OWN, eye=(0.885, 0.33)),
-    "northern-red-legged-frog": dict(photo=444496062, by="Zack Abbey", lic="CC BY", rot=6, eye=(0.771, 0.51)),
-    "western-toad": dict(photo=74913889, by="John A Haskins", lic="CC BY", flip=1, cut=[[(0, 0), (0.95, 0), (0.95, 0.42), (0.80, 0.33), (0.6, 0.27), (0.42, 0.265), (0.33, 0.24), (0.27, 0.19), (0.2, 0.25), (0.15, 0.35), (0, 0.5)]], eye=(0.865, 0.295)),
-    "american-bullfrog": dict(photo=32120500, by="Clifton Ladd", lic="CC BY", flip=1, eye=(0.696, 0.19)),
-    "northwestern-garter-snake": dict(photo=688253863, by=OWN, squash=0.72, holes=0, cut=[[(0.70, 0), (1, 0), (1, 1), (0.8, 1), (0.775, 0.70), (0.785, 0.62), (0.74, 0.36)]], post=[[(0.90, 0), (1, 0), (1, 1), (0.985, 0.93), (0.965, 0.80), (0.94, 0.66)]], eye=(0.935, 0.84)),
-    "common-garter-snake": dict(photo=1520789, by="kclarksdnhmorg", lic="CC BY", rot=-24, squash=0.62, eye=(0.971, 0.06)),
-    "northern-alligator-lizard": dict(photo=486822638, by="Bryn", lic="CC BY", flip=1, rot=-18, cut=[[(0, 0.18), (0.075, 0.36), (0.10, 0.44), (0.26, 0.60), (0.30, 0.86), (0.0, 0.9)]], eye=(0.93, 0.3)),
-    "rubber-boa": dict(photo=219230599, by="evangrimes", lic="CC BY", squash=0.85, open=0.014, holes=0, eye=(0.908, 0.79)),
+    "northern-red-legged-frog": dict(photo=108313968, lic="CC0", glare=(0.5, 0.5), post=[[(0.765, 0.67), (0.79, 0.62), (0.90, 0.90), (0.90, 1), (0.81, 0.93)]], eye=(0.87, 0.14)),
+    "western-toad": dict(photo=685131453, lic="CC0", eye=(0.79, 0.2)),
+    "american-bullfrog": dict(photo=44688187, lic="CC0", flip=1, tint=(0.56, 0.66, 1.5), post=[[(0.22, 0), (0.44, 0), (0.37, 0.14), (0.30, 0.13)]], eye=(0.825, 0.24)),
+    "northwestern-garter-snake": dict(photo=688253863, by=OWN, squash=0.72, holes=0, cut=[[(0.70, 0), (1, 0), (1, 1), (0.8, 1), (0.775, 0.70), (0.785, 0.62), (0.74, 0.36)]], post=[[(0.90, 0), (1, 0), (1, 1), (0.985, 0.93), (0.965, 0.80), (0.94, 0.66)]], lies=1, eye=(0.935, 0.84)),
+    "common-garter-snake": dict(photo=32499288, lic="CC0", squash=0.6, holes=0, lies=1, eye=(0.968, 0.13)),
+    "northern-alligator-lizard": dict(photo=499474509, lic="CC0", flip=1, rot=5, post=[[(0, 0.24), (0.025, 0.24), (0.07, 0.36), (0.13, 0.62), (0.12, 1), (0, 1)], [(0.14, 0.55), (0.26, 0.55), (0.42, 0.62), (0.475, 0.525), (0.56, 0.495), (0.54, 0.56), (0.46, 0.76), (0.14, 0.68)]], eye=(0.94, 0.5)),
+    "rubber-boa": dict(photo=328112970, lic="CC0", rot=-14, squash=0.5, holes=0, lies=1, eye=(0.98, 0.1)),
 }
 
 
@@ -71,6 +76,18 @@ def get(url: str, path: Path) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read())
     return path
+
+
+def source(aid: str, c: dict) -> Path:
+    """Its photo: from iNaturalist, or a public-domain archive."""
+    if "photo" in c:
+        return inat(c["photo"])
+    return get(c["url"], CACHE / f"{aid}.img")
+
+
+def page(c: dict) -> str:
+    """Where to see the photo and its licence."""
+    return c.get("page") or f"https://www.inaturalist.org/photos/{c['photo']}"
 
 
 def inat(photo: int) -> Path:
@@ -113,7 +130,7 @@ def biggest(on):
 
 
 def cutout(aid: str, c: dict, net) -> np.ndarray:
-    im = ImageOps.exif_transpose(Image.open(inat(c["photo"]))).convert("RGB")
+    im = ImageOps.exif_transpose(Image.open(source(aid, c))).convert("RGB")
     im.thumbnail((2048, 2048))
     kept = CACHE / f"{aid}-mask.png"
     if not kept.exists():
@@ -170,6 +187,10 @@ def cutout(aid: str, c: dict, net) -> np.ndarray:
     lum = rgb @ np.array([0.299, 0.587, 0.114], np.float32)
     g = float(np.clip((0.40 / max(float(np.median(lum[a > 0.6])), 0.05)) ** 0.55, 0.8, 1.9))
     rgb = 1 - (1 - np.clip(rgb * g, 0, 1.6) / 1.6) ** 1.6 if g > 1.05 else rgb * g
+    if "tint" in c:
+        # White glints stay white.
+        white = smooth(0.22, 0.5, rgb.min(axis=2))[..., None]
+        rgb = rgb * (white + (1 - white) * np.array(c["tint"], np.float32))
     rgb = np.clip(rgb, 0, 1)
     # The photographer's flash comes down, or it shines whichever way ours points.
     lum = rgb @ np.array([0.299, 0.587, 0.114], np.float32)
@@ -215,7 +236,7 @@ def animals():
         (x, y), (h, w) = at[aid], im.shape[:2]
         sheet[y : y + h, x : x + w] = im
         c = ANIMALS[aid]
-        meta[aid] = dict(x=x, y=y, w=w, h=h, eye=list(c["eye"]), by=c.get("by", ""), license=c.get("lic", "his own"), photo=None if c.get("by") == OWN else f"https://www.inaturalist.org/photos/{c['photo']}")
+        meta[aid] = dict(x=x, y=y, w=w, h=h, eye=list(c["eye"]), lies=bool(c.get("lies")), license=c.get("lic", "his own"), source=page(c))
     # Colour under the clear parts too, or edges go dark in the smaller copies.
     idx = ndi.distance_transform_edt(sheet[..., 3] < 0.5, return_distances=False, return_indices=True)
     sheet[..., :3] = sheet[idx[0], idx[1], :3]

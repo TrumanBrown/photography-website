@@ -97,7 +97,7 @@ export const cut = (id: string) => sheet.at[id as At];
 const LOW: Record<string, number> = {
   "common-garter-snake": 0.8,
   "northwestern-garter-snake": 0.6,
-  "rubber-boa": 0.42,
+  "rubber-boa": 0.7,
 };
 
 async function fetched(name: string): Promise<Blob> {
@@ -663,14 +663,16 @@ export async function makeNightRoad(
       if ((!beasts && !warming) || !shot.beasts.length) return;
       const u = use(P.beast, flip);
       gl.uniform1i(u.uSheet, UNIT.beasts);
-      gl.uniform1f(u.uShade, shade ? 1 : 0);
       gl.uniform1f(u.uKeep, 0.55);
       gl.bindVertexArray(stripVao);
       for (const b of shot.beasts) {
         const c = cut(b.id);
         if (!c) continue;
+        gl.uniform1f(u.uShade, shade ? (c.lies ? 2 : 1) : 0);
         gl.uniform4f(u.uOn, b.s, b.d, b.long, b.long * tall(b.id));
-        gl.uniform4f(u.uBody, b.dir, b.up, b.stretch, b.tilt);
+        // One lying down is raised enough that the road never cuts into it.
+        const up = b.up + (c.lies ? 0.036 * b.long : 0);
+        gl.uniform4f(u.uBody, b.dir, up, b.stretch, b.tilt);
         gl.uniform4f(u.uGait, b.phase, b.sway, b.step, b.waves);
         gl.uniform4f(
           u.uRect,
