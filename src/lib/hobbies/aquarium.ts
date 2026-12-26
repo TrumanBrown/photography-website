@@ -300,6 +300,10 @@ export function initAquarium(root: HTMLElement): void {
   let grown: Record<Layer, Grown[]> = { far: [], rock: [], mid: [], front: [], top: [] };
   const pieces = new Map<string, HTMLCanvasElement>();
   const swimmers = new Map<string, HTMLCanvasElement>();
+  /** The last picture of each species each way, to stand in for a moment. */
+  const lately = new Map<string, HTMLCanvasElement>();
+  /** Time spent painting fish in this frame, ms. */
+  let painting = 0;
 
   /** A fish at one beat of its tail, facing `dir`. */
   function fishArt(s: Species, long: number, beat: number, dir: 1 | -1): HTMLCanvasElement {
@@ -307,8 +311,17 @@ export function initAquarium(root: HTMLElement): void {
     let art = swimmers.get(key);
     if (art) return art;
     if (fishSheet && FISH[s.id]) {
+      // A new tank size wants every fish painted again. A few a frame is
+      // plenty: the rest keep the picture they had until their turn.
+      const same = `${s.id}:${dir}`;
+      const stand = lately.get(same);
+      if (stand && painting > 3) return stand;
+      const from = performance.now();
+      if (swimmers.size > 900) swimmers.clear();
       art = toCanvas(fishAt(fishSheet, s.id, long, TAIL[beat]), dir < 0);
       swimmers.set(key, art);
+      lately.set(same, art);
+      painting += performance.now() - from;
       return art;
     }
     // The sheet isn't here, or never came: its two colours, like its swatch.
@@ -631,7 +644,9 @@ export function initAquarium(root: HTMLElement): void {
     fish.length = 0;
     fizz.length = 0;
     ripples.length = 0;
-    syncUI();
+    // The tank moves first: emptying the list in the same frame held it up.
+    if (tip) setTimeout(syncUI, 60);
+    else syncUI();
   }
 
   function counts(): Map<string, number> {
@@ -1091,6 +1106,7 @@ export function initAquarium(root: HTMLElement): void {
   function step(now: number): void {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    painting = 0;
     update(dt, now);
     render(now);
     raf = requestAnimationFrame(step);

@@ -20,7 +20,14 @@ export interface Pixels {
   height: number;
 }
 
-type Piece = [x: number, y: number, w: number, h: number, dx: number, dy: number];
+type Piece = [
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  dx: number,
+  dy: number,
+];
 type FishBox = [x: number, y: number, w: number, h: number, root: number];
 
 export const PIECES = tankSheet.pieces as unknown as Record<string, Piece>;
@@ -163,7 +170,11 @@ export function shrink(
     const span = rows[y];
     if (!span) continue;
     const long = span[1] - span[0];
-    for (let sy = Math.max(y0, Math.floor(span[0])); sy < Math.min(y1, Math.ceil(span[1])); sy++) {
+    for (
+      let sy = Math.max(y0, Math.floor(span[0]));
+      sy < Math.min(y1, Math.ceil(span[1]));
+      sy++
+    ) {
       const part = (Math.min(sy + 1, span[1]) - Math.max(sy, span[0])) / long;
       if (part <= 0) continue;
       const from = (sy - y0) * w * 4;
@@ -195,7 +206,9 @@ export function shrink(
         c[n] = Math.max(0, Math.min(255, v + (DEEP[n] - v) * dim));
       }
       const o = ((y + 1) * W + x + 1) * 4;
-      if (own) for (let n = 0; n < 3; n++) out[o + n] = Math.round(c[n] / FISH_STEP) * FISH_STEP;
+      if (own)
+        for (let n = 0; n < 3; n++)
+          out[o + n] = Math.round(c[n] / FISH_STEP) * FISH_STEP;
       else {
         const snapped = snapColour(c[0], c[1], c[2]);
         out[o] = snapped[0];
@@ -228,7 +241,12 @@ function blur(
       const d = i < n - 1 ? at + step : at;
       const e = i < n - 2 ? at + 2 * step : d;
       for (let c = 0; c < 4; c++)
-        out[at + c] = (src[a + c] + src[e + c] + 4 * (src[b + c] + src[d + c]) + 6 * src[at + c]) / 16;
+        out[at + c] =
+          (src[a + c] +
+            src[e + c] +
+            4 * (src[b + c] + src[d + c]) +
+            6 * src[at + c]) /
+          16;
     }
   }
   return out;
@@ -294,7 +312,12 @@ export const TAIL = [1, 0.84, 0.66, 0.84] as const;
  * A fish `long` pixels from nose to tail, facing right, with its tail folded
  * to `fold` of its length. The nose stays put, so beats line up.
  */
-export function fishAt(src: Pixels, id: string, long: number, fold = 1): Pixels {
+export function fishAt(
+  src: Pixels,
+  id: string,
+  long: number,
+  fold = 1,
+): Pixels {
   const [x, y, w, h, root] = FISH[id];
   const cols: Spans = [];
   for (let i = 0; i < long; i++) {
@@ -306,15 +329,26 @@ export function fishAt(src: Pixels, id: string, long: number, fold = 1): Pixels 
     const b = at(i + 1);
     cols.push(b <= 0.002 ? null : [x + a * w, x + b * w]);
   }
-  return shrink(src, cols, even(y, h, Math.max(3, Math.round((h * long) / w))), {
-    crisp: 0.55,
-    line: true,
-    own: true,
-  });
+  return shrink(
+    src,
+    cols,
+    even(y, h, Math.max(3, Math.round((h * long) / w))),
+    {
+      crisp: 0.55,
+      line: true,
+      own: true,
+    },
+  );
 }
 
 // ------------------------------------------------------------------ loading
-async function pixels(url: string): Promise<Pixels | null> {
+/**
+ * A sheet's pixels, or null if it can't be had. Tries twice, for a line that
+ * drops out. Don't preload these with as="fetch": on a slow line Chromium
+ * hands the unfinished preload to fetch() and then fails its body, and the
+ * tank never appears (2026-12-25).
+ */
+async function pixels(url: string, tries = 2): Promise<Pixels | null> {
   try {
     const answer = await fetch(url);
     if (!answer.ok) return null;
@@ -330,7 +364,9 @@ async function pixels(url: string): Promise<Pixels | null> {
     bitmap.close();
     return c.getImageData(0, 0, canvas.width, canvas.height);
   } catch {
-    return null;
+    if (tries < 2) return null;
+    await new Promise((done) => setTimeout(done, 1200));
+    return pixels(url, tries - 1);
   }
 }
 

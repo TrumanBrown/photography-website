@@ -9,9 +9,7 @@
  * module (served from /_astro/), so it satisfies the strict
  * `script-src 'self'` CSP without any inline-hash bookkeeping.
  */
-import fish from "@/lib/hobbies/aquarium-fish.json";
 import { SPECIES, type Zone } from "@/lib/hobbies/aquarium-species";
-import tank from "@/lib/hobbies/aquarium-tank.json";
 
 interface Props {
   /** Fish from the picker that show up in the video of my tank (HobbyVideo). */
@@ -37,10 +35,6 @@ const groups = ZONES.map(({ zone, label }) => ({
   species: SPECIES.filter((s) => s.zone === zone),
 }));
 ---
-
-{/* The tank first, then the fish: the script fetches both the moment it runs. */}
-<link rel="preload" as="fetch" crossorigin="anonymous" href={tank.src} />
-<link rel="preload" as="fetch" crossorigin="anonymous" href={fish.src} />
 
 <section data-aquarium aria-label="Interactive planted aquarium" class="not-prose">
   <div class="aq-pin" data-aquarium-pin>
@@ -164,6 +158,9 @@ const groups = ZONES.map(({ zone, label }) => ({
     max-height: 462px;
     border: 1px solid var(--rule);
     background: #132b39;
+    /* Its own layer from the start, or it's painted all over again as it
+       starts to tip and once more as it settles. */
+    will-change: transform;
   }
   .aq-frame canvas {
     position: absolute;

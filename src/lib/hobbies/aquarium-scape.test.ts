@@ -37,7 +37,9 @@ describe("scape", () => {
 
   it("makes the rock smaller in a bigger tank and keeps it in the frame", () => {
     for (const [w, h] of FRAMES) {
-      const rocks = SIZES.map((g) => scape(g, w, h).pieces.find((p) => p.piece === "rock")!);
+      const rocks = SIZES.map((g) =>
+        scape(g, w, h).pieces.find((p) => p.piece === "rock")!,
+      );
       rocks.forEach((rock, i) => {
         if (i) expect(rock.k).toBeLessThanOrEqual(rocks[i - 1].k);
         const wide = PIECES.rock[2] * rock.k;
@@ -52,22 +54,39 @@ describe("scape", () => {
       for (const gallons of SIZES)
         for (const p of scape(gallons, w, h).pieces)
           if (p.layer !== "top")
-            expect(p.y - PIECES[p.piece][3] * p.k, `${name(p)} at ${gallons}`).toBeGreaterThan(-4);
+            expect(
+              p.y - PIECES[p.piece][3] * p.k,
+              `${name(p)} at ${gallons}`,
+            ).toBeGreaterThan(-4);
   });
 });
 
 describe("the pictures", () => {
   /** A 40 x 20 orange block in the middle of a 60 x 30 sheet. */
-  const sheet: Pixels = { data: new Uint8ClampedArray(60 * 30 * 4), width: 60, height: 30 };
+  const sheet: Pixels = {
+    data: new Uint8ClampedArray(60 * 30 * 4),
+    width: 60,
+    height: 30,
+  };
   for (let y = 5; y < 25; y++)
-    for (let x = 10; x < 50; x++) sheet.data.set([230, 120, 40, 255], (y * 60 + x) * 4);
+    for (let x = 10; x < 50; x++)
+      sheet.data.set([230, 120, 40, 255], (y * 60 + x) * 4);
   const spans = (from: number, long: number, n: number) =>
-    Array.from({ length: n }, (_, i) => [from + (i * long) / n, from + ((i + 1) * long) / n] as const);
+    Array.from(
+      { length: n },
+      (_, i) => [from + (i * long) / n, from + ((i + 1) * long) / n] as const,
+    );
 
   it("shrinks without losing or growing the shape, and lines it outside", () => {
-    const bare = shrink(sheet, spans(0, 60, 24), spans(0, 30, 12), { own: true });
-    const lined = shrink(sheet, spans(0, 60, 24), spans(0, 30, 12), { own: true, line: true });
-    const solid = (a: Pixels) => a.data.filter((v, i) => i % 4 === 3 && v === 255).length;
+    const bare = shrink(sheet, spans(0, 60, 24), spans(0, 30, 12), {
+      own: true,
+    });
+    const lined = shrink(sheet, spans(0, 60, 24), spans(0, 30, 12), {
+      own: true,
+      line: true,
+    });
+    const solid = (a: Pixels) =>
+      a.data.filter((v, i) => i % 4 === 3 && v === 255).length;
     expect([bare.width, bare.height]).toEqual([26, 14]);
     expect(solid(bare)).toBe(16 * 8);
     // One pixel more all round, corners left off.
@@ -81,13 +100,20 @@ describe("the pictures", () => {
 
   it("folds a tail without moving the nose", () => {
     const [x, y, w, h] = FISH["neon-tetra"];
-    const wide: Pixels = { data: new Uint8ClampedArray((x + w) * (y + h) * 4).fill(255), width: x + w, height: y + h };
+    const wide: Pixels = {
+      data: new Uint8ClampedArray((x + w) * (y + h) * 4).fill(255),
+      width: x + w,
+      height: y + h,
+    };
     const still = fishAt(wide, "neon-tetra", 40);
     const beat = fishAt(wide, "neon-tetra", 40, 0.66);
     expect(beat.width).toBe(still.width);
     const row = (a: Pixels) => {
       const at = Math.floor(a.height / 2) * a.width * 4;
-      return Array.from({ length: a.width }, (_, i) => a.data[at + i * 4 + 3] > 0);
+      return Array.from(
+        { length: a.width },
+        (_, i) => a.data[at + i * 4 + 3] > 0,
+      );
     };
     expect(row(beat).lastIndexOf(true)).toBe(row(still).lastIndexOf(true));
     expect(row(beat).indexOf(true)).toBeGreaterThan(row(still).indexOf(true));
