@@ -10,6 +10,7 @@
  * @/lib/hobbies/fishing, bound via [data-fish-*] hooks, and the bank is in
  * fishing-cast, bound via [data-bank-*] and loaded once the maps are up.
  */
+import "@/styles/big.css";
 import catchesJson from '@/lib/hobbies/fishing-catches.json';
 import { FISH_BY_ID } from '@/lib/hobbies/fishing-species';
 import sheet from '@/lib/hobbies/fishing-sheet.json';
@@ -181,6 +182,7 @@ const groups = [
 
   <!-- one water's bank, in the maps' place -->
   <div data-fish-bank data-catches={JSON.stringify(mine)} class="bank" hidden>
+    <div class="big" style="--shape:1.8">
     <div class="bank-frame" data-bank-frame>
       <canvas data-bank-back aria-hidden="true"></canvas>
       <div class="bank-card" data-bank-card hidden>
@@ -208,6 +210,7 @@ const groups = [
       <button type="button" class="btn bank-leave" data-bank-leave>Back to the map</button>
       <p class="bank-say" data-bank-say aria-hidden="true" hidden></p>
       <button type="button" class="btn btn-ink bank-key" data-bank-key>Cast</button>
+    </div>
     </div>
     <div class="bank-under">
       <h3 class="u-label">What lives here</h3>
@@ -343,8 +346,22 @@ const groups = [
   }
   @media (min-width: 760px) {
     .bank-frame {
-      height: clamp(460px, calc(100svh - 170px), 640px);
+      height: var(--tall, clamp(460px, calc(100svh - 170px), 640px));
     }
+  }
+  /* On a phone the Cast key runs the whole width, so the other sits over it,
+     and out of the way of a catch. */
+  @media (max-width: 759px) {
+    .big > :global(.big-key) {
+      bottom: 74px;
+    }
+    .big:has([data-bank-card]:not([hidden])) > :global(.big-key) {
+      visibility: hidden;
+    }
+  }
+  .is-big > .bank-frame {
+    height: 100%;
+    border: 0;
   }
   .bank-frame > canvas {
     position: absolute;

@@ -6,6 +6,7 @@
  * bound through the [data-tp-*] hooks. The mounting script is processed by
  * Astro (served from /_astro/), so it meets the strict script-src CSP.
  */
+import "@/styles/big.css";
 import FieldJournal from "@/components/hobbies/FieldJournal.astro";
 import SpecimenCard from "@/components/hobbies/SpecimenCard.astro";
 import { SPECIES } from "@/lib/hobbies/tidepool-species";
@@ -16,15 +17,18 @@ import { SPECIES } from "@/lib/hobbies/tidepool-species";
 
   <div class="tp-three" data-tp-three aria-live="polite"></div>
 
-  <div
-    class="tp-frame"
-    data-tp-frame
-    tabindex="0"
-    role="application"
-    aria-label="Looking down at a patch of shore at low tide. Tap a loose rock to turn it over and again to put it back, brush seaweed aside, and tap an animal to meet it. Arrow keys step through rocks and animals, Enter picks."
-  >
-    <canvas data-tp-water class="tp-layer" aria-hidden="true"></canvas>
-    <canvas data-tp-canvas class="tp-layer tp-top" aria-hidden="true"></canvas>
+  <div class="big tp-big" style="--shape:1.6">
+    <div
+      class="tp-frame"
+      data-tp-frame
+      tabindex="0"
+      role="application"
+      aria-label="Looking down at a patch of shore at low tide. Tap a loose rock to turn it over and again to put it back, brush seaweed aside, and tap an animal to meet it. Arrow keys step through rocks and animals, Enter picks."
+    >
+      <canvas data-tp-water class="tp-layer" aria-hidden="true"></canvas>
+      <canvas data-tp-canvas class="tp-layer tp-top" aria-hidden="true"
+      ></canvas>
+    </div>
   </div>
   <div class="tp-pan" aria-hidden="true"><i data-tp-pan></i></div>
   <p class="tp-say" data-tp-say></p>
@@ -52,6 +56,10 @@ import { SPECIES } from "@/lib/hobbies/tidepool-species";
        height set, the ratio would work it out from that instead. */
     width: 100%;
     aspect-ratio: 2400 / 1500;
+  }
+  .is-big > .tp-frame {
+    width: min(100vw, 160dvh);
+    border: 0;
   }
   .tp-layer {
     position: absolute;

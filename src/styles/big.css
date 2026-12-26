@@ -1,0 +1,68 @@
+/* A hobby's picture at the size of the window (src/lib/hobbies/big.ts).
+   --shape is the picture's width over its height. */
+.big {
+  position: relative;
+}
+/* On a wide screen the picture outgrows the column its text keeps, as big as
+   the window's height allows. A laptop stays as it was. */
+@media (min-width: 1500px) and (min-height: 700px) {
+  .big {
+    --w: max(100%, min(100vw - 96px, (100svh - 120px) * var(--shape)));
+    width: var(--w);
+    margin-inline: calc((100% - var(--w)) / 2);
+  }
+  .big > * {
+    --tall: calc(
+      min(100vw - 96px, (100svh - 120px) * var(--shape)) / var(--shape)
+    );
+  }
+}
+.big-key {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.big-key:hover {
+  border-color: var(--ink);
+}
+@media (pointer: coarse) {
+  .big-key {
+    width: 44px;
+    height: 44px;
+  }
+}
+.big[data-key="left"] > .big-key {
+  right: auto;
+  left: 12px;
+}
+
+/* Under a specimen card (50) and the lightbox. */
+.big.is-big {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  background: #0b0b0a;
+}
+.big.is-big > * {
+  --tall: 100%;
+}
+html.has-big {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}

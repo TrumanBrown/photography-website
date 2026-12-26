@@ -9,6 +9,7 @@
  * module (served from /_astro/), so it satisfies the strict
  * `script-src 'self'` CSP without any inline-hash bookkeeping.
  */
+import "@/styles/big.css";
 import { SPECIES, type Zone } from "@/lib/hobbies/aquarium-species";
 
 interface Props {
@@ -38,6 +39,7 @@ const groups = ZONES.map(({ zone, label }) => ({
 
 <section data-aquarium aria-label="Interactive planted aquarium" class="not-prose">
   <div class="aq-pin" data-aquarium-pin>
+    <div class="big" style="--shape:1.92">
     <div class="aq-frame">
       <canvas
         data-aquarium-canvas
@@ -45,6 +47,7 @@ const groups = ZONES.map(({ zone, label }) => ({
         role="img"
         aria-label="A planted freshwater tank. Add fish using the controls below."
       ></canvas>
+    </div>
     </div>
   </div>
 
@@ -161,6 +164,21 @@ const groups = ZONES.map(({ zone, label }) => ({
     /* Its own layer from the start, or it's painted all over again as it
        starts to tip and once more as it settles. */
     will-change: transform;
+  }
+  @media (min-width: 1500px) and (min-height: 700px) {
+    .aq-frame {
+      max-height: none;
+    }
+  }
+  .is-big > .aq-frame {
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    border: 0;
+  }
+  /* The key would stay hanging in the air. */
+  .big:has(.is-tipping) :global(.big-key) {
+    visibility: hidden;
   }
   .aq-frame canvas {
     position: absolute;

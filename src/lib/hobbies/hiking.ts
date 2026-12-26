@@ -201,7 +201,15 @@ export function initHikes(root: HTMLElement): void {
   function measure(): void {
     const box = stage.getBoundingClientRect();
     const d = window.devicePixelRatio || 1;
-    unit = Math.max(1, Math.round((box.width < 700 ? 2 : 3) * d)) / d;
+    // The view is 760 pixels across, so a bigger picture has bigger ones.
+    const near = Math.max(3, box.width / 640, box.height / 230);
+    unit =
+      Math.max(
+        1,
+        Math.round(
+          (box.width < 700 ? Math.max(2, box.height / 230) : near) * d,
+        ),
+      ) / d;
     W = Math.ceil(box.width / unit);
     H = Math.ceil(box.height / unit);
   }
