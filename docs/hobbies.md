@@ -2795,7 +2795,7 @@ Left out on purpose:
 
 **Fair rounds.** The leaves are cut from the same photos as the bugs, so the light and the focus don't give it away. A piece can't have a leg, an eye or an antenna in it, and that goes for the leaves too, where a stray antenna would make it a trick.
 
-**To add a round:** add an entry to `leaf-or-bug.json` with the `answer`, a short plain sentence for `says`, the photo in `from` as `<session>/<file>`, and `cut`: the middle of the piece across and down, 0 to 1, and its width as a share of the photo. Give `piece` and `whole` new six-letter names that mean nothing. Then run `node scripts/build-leaf-or-bug.mjs`, which cuts both pictures and fills in `rect`. Rounds come ten at a time, four to six of them bugs, with no photo twice in one game (the test checks all of it).
+**To add a round:** add an entry to `leaf-or-bug.json` with the `answer`, a short plain sentence for `says`, the photo in `from` as `<session>/<file>`, and `cut`: the middle of the piece across and down, 0 to 1, and its width as a share of the photo. Give `piece` and `whole` new six-letter names that mean nothing. Then run `node scripts/build-leaf-or-bug.mjs`, which cuts both pictures and fills in `rect`. It also says how much detail each piece has and marks a blurry one SOFT: find another spot in the photo, or another photo. Look at the piece at 900 px either way, which is about how big it's played on a monitor. Rounds come ten at a time, four to six of them bugs, with no photo twice in one game (the test checks all of it).
 
 ## Sea to Everest
 

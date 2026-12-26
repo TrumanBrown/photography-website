@@ -42,6 +42,25 @@ async function original(from) {
   photos.set(from, photo);
   return photo;
 }
+/**
+ * How much detail a piece has once the grain is averaged out of it, going by
+ * the middle one of its 81 tiles. Under SOFT it looks out of focus at the size
+ * it's played: the first one sent back as blurry was 3.9.
+ */
+const SOFT = 6.5;
+async function detail(piece) {
+  const N = 270;
+  const px = await sharp(piece).resize(N, N).greyscale().raw().toBuffer();
+  const tiles = new Float64Array(81);
+  for (let y = 1; y < N - 1; y++)
+    for (let x = 1; x < N - 1; x++) {
+      const i = y * N + x;
+      tiles[Math.floor(y / 30) * 9 + Math.floor(x / 30)] +=
+        Math.abs(px[i - 1] + px[i + 1] + px[i - N] + px[i + N] - 4 * px[i]) /
+        900;
+    }
+  return tiles.sort()[40];
+}
 for (const r of data.rounds.slice(Number(process.argv[2] ?? 1) - 1)) {
   const { data: buf, info } = await original(r.from);
   const [cx, cy, share] = r.cut;
@@ -69,6 +88,16 @@ for (const r of data.rounds.slice(Number(process.argv[2] ?? 1) - 1)) {
     side / info.width,
     side / info.height,
   ].map((v) => Number(v.toFixed(5)));
-  console.log(r.answer.padEnd(5), r.name, `${side} px`);
+  const sharpness = await detail(
+    await sharp(buf)
+      .extract({ left, top, width: side, height: side })
+      .toBuffer(),
+  );
+  console.log(
+    r.answer.padEnd(5),
+    r.name,
+    `${side} px, detail ${sharpness.toFixed(1)}`,
+    sharpness < SOFT ? "SOFT: look at it full size" : "",
+  );
 }
 writeFileSync(FILE, await format(JSON.stringify(data), { parser: "json" }));
