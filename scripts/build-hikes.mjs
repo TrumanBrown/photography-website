@@ -10,7 +10,7 @@
  *   2. reads the land's height along it from the AWS Terrain Tiles,
  *   3. looks out from `eye` toward `look` and draws what the land shows:
  *      a ray for every pixel of a panorama, against the same height tiles,
- *      saved as public/hiking/<v>/<id>.png with one byte a pixel (what it is,
+ *      saved as public/hiking/<v>/<id>.webp with one byte a pixel (what it is,
  *      how lit, how hazy). The page colours it for the light or dark theme.
  *
  * It writes src/lib/hobbies/hiking-walks.json. Only hikes whose photos show
@@ -862,9 +862,9 @@ for (const h of HIKES) {
     px = await view(h, points[i], hs[i] + 25);
   }
   const png = await sharp(px, { raw: { width: PW, height: PH, channels: 1 } })
-    .png({ compressionLevel: 9, palette: false })
+    .webp({ lossless: true, quality: 100, effort: 6 })
     .toBuffer();
-  writeFileSync(join(OUT, `${h.id}.png`), png);
+  writeFileSync(join(OUT, `${h.id}.webp`), png);
   const top = Math.max(...hs);
   console.log(
     `${h.id}: ${km.toFixed(1)} km, ${Math.round(hs[0])} to ${Math.round(hs[N - 1])} m, top ${Math.round(top)}, ends ${off.join(", ")} m off, view ${(png.length / 1024).toFixed(0)} KB`,
@@ -875,7 +875,7 @@ for (const h of HIKES) {
     name: h.name,
     where: h.where,
     ends: h.ends,
-    view: `/${OUT.replace("public/", "")}/${h.id}.png`,
+    view: `/${OUT.replace("public/", "")}/${h.id}.webp`,
     ...(kinds ? { kinds } : { scrub: h.far.scrub }),
     ...(h.sea ? { sea: true } : {}),
     // Only for the shape of the drawing: how steep the trail looks.

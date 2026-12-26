@@ -30,6 +30,7 @@
  *
  * Mounted by src/components/hobbies/DayList.astro via [data-daylist] hooks.
  */
+import { commas, monthDay, weekdayDate } from "../plain-format";
 import { covered, whenUncovered } from "../covered";
 import { initUnderlineTabs, prefersReducedMotion } from "../motion";
 import { PRESS_DOWN_MS, createPinMotion } from "./pin-drop";
@@ -231,18 +232,7 @@ export const EPOCH = dayOf("2026-10-22");
 const MAP_LABEL =
   "World map. Each species draws a ring round your pin, as far as half its sightings are from the spot. Tap where you think the six were seen. Arrow keys move the pin, plus and minus zoom.";
 
-// The page is in English, so dates and numbers are too.
-const DATE_LONG = new Intl.DateTimeFormat("en-US", {
-  weekday: "long",
-  month: "long",
-  day: "numeric",
-});
-const DATE_SHORT = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  day: "numeric",
-});
-const count = (value: number): string =>
-  Math.round(value).toLocaleString("en-US");
+const count = (value: number): string => commas(Math.round(value));
 const clamp = (v: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, v));
 
@@ -466,7 +456,7 @@ export function shareText(result: {
           : "\u2B1C";
   const where = km === 0 ? "inside the boundary" : `${miles(km)} off`;
   return [
-    `Narrow nature list ${result.list}, ${DATE_SHORT.format(result.date)}`,
+    `Narrow nature list ${result.list}, ${monthDay(result.date)}`,
     read,
     `${distance}${season}`,
     `${where} \u00b7 ${used}/${total} species \u00b7 ${count(score)}`,
@@ -2049,12 +2039,23 @@ export function initDayList(root: HTMLElement): void {
 
   /* ------------------------------------------------------------ layout */
 
-  function layout(): void {
+  /** The screen's size, and whether it's a phone's. */
+  function sizeUp(): { vw: number; vh: number } {
     const vw = document.documentElement.clientWidth || innerWidth;
     const vh = root.clientHeight || innerHeight;
-    const wasPhone = phone;
     phone = vw < PHONE_BELOW || (vw < NARROW_BELOW && vh < PHONE_SHORT);
     root.classList.toggle("is-phone", phone);
+    return { vw, vh };
+  }
+
+  /**
+   * Everything is read in one go, between the writes that set it up and the
+   * writes that place it, so the browser lays the page out once. Reading
+   * after each write took half a second on a slow phone (2026-12-26).
+   */
+  function layout(): void {
+    const wasPhone = phone;
+    const { vw, vh } = sizeUp();
     for (const el of [canvas!, labels!]) {
       el.style.left = "";
       el.style.width = "";
@@ -2070,6 +2071,8 @@ export function initDayList(root: HTMLElement): void {
     }
     let w: number;
     let h: number;
+    let top = 0;
+    let stakesW: number;
     if (phone) {
       // As wide as the phone, with everything on one screen: the map shows
       // the whole world at 1.6:1 if there's room (2:1 at the least), and the
@@ -2083,9 +2086,11 @@ export function initDayList(root: HTMLElement): void {
       // margin is left out: it takes whatever room is over.
       const px = (el: Element, prop: "marginTop" | "paddingBottom") =>
         parseFloat(getComputedStyle(el)[prop]) || 0;
+      const under = titlePanel!.offsetTop + titlePanel!.offsetHeight;
+      top = surface!.offsetTop;
+      stakesW = stakes!.offsetWidth;
       const rest =
-        titlePanel!.offsetTop +
-        titlePanel!.offsetHeight +
+        under +
         px(surface!, "marginTop") +
         hand!.offsetHeight +
         px(guessPanel!, "marginTop") +
@@ -2097,10 +2102,7 @@ export function initDayList(root: HTMLElement): void {
       const cardH =
         CARD_MIN + clamp(Math.floor(free / 2), 0, CARD_MAX - CARD_MIN);
       root.style.setProperty("--card-h", `${cardH}px`);
-      root.style.setProperty(
-        "--how-top",
-        `${titlePanel!.offsetTop + titlePanel!.offsetHeight + 6}px`,
-      );
+      root.style.setProperty("--how-top", `${under + 6}px`);
       surface!.style.left = "";
       surface!.style.top = "";
       surface!.style.marginLeft = `${Math.floor((vw - w) / 2)}px`;
@@ -2111,6 +2113,7 @@ export function initDayList(root: HTMLElement): void {
       h = vw / vh < 1.6 ? vw / 1.6 : vh;
       w = Math.ceil(w / 4) * 4;
       h = Math.ceil(h / 4) * 4;
+      stakesW = stakes!.offsetWidth;
       root.style.removeProperty("--card-h");
       surface!.style.left = `${Math.floor((vw - w) / 2)}px`;
       surface!.style.top = "0px";
@@ -2118,12 +2121,10 @@ export function initDayList(root: HTMLElement): void {
     }
     surface!.style.width = `${w}px`;
     surface!.style.height = `${h}px`;
-    root.style.setProperty("--stakes-w", `${stakes!.offsetWidth}px`);
-    if (phone) {
-      // The zoom keys sit in the map's bottom right corner.
-      const top = surface!.offsetTop;
+    root.style.setProperty("--stakes-w", `${stakesW}px`);
+    // The zoom keys sit in the map's bottom right corner.
+    if (phone)
       root.style.setProperty("--map-top", `${top + h - 34 - 4 - 10}px`);
-    }
     blockVersion++;
     if (wasPhone !== phone && !done) void m.reset(false);
     m.redraw();
@@ -3761,7 +3762,7 @@ export function initDayList(root: HTMLElement): void {
   function syncMeta(): void {
     if (!metaEl) return;
     if (mode === "daily") {
-      metaEl.textContent = DATE_LONG.format(playDate());
+      metaEl.textContent = weekdayDate(playDate());
       return;
     }
     const n = Math.max(1, extra.played.indexOf(round.placeId) + 1);
@@ -4039,10 +4040,14 @@ export function initDayList(root: HTMLElement): void {
         free: true,
       });
   });
-  layout();
-  void setMode(location.hash === "#more-lists" ? "extra" : "daily", false);
-  document.fonts?.ready.then(() => {
-    widths.clear();
-    layout();
-  });
+  const first: Mode = location.hash === "#more-lists" ? "extra" : "daily";
+  // On a phone the day's round lays the page out itself once it's in.
+  sizeUp();
+  if (!phone || first === "extra") layout();
+  void setMode(first, false);
+  if (document.fonts?.status === "loading")
+    void document.fonts.ready.then(() => {
+      widths.clear();
+      layout();
+    });
 }

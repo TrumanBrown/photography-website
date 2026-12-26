@@ -7,6 +7,7 @@
  * worker, the real views from public/sea-to-everest/, and each frame only
  * places them and lights them for the height.
  */
+import { commas } from "../plain-format";
 import { covered } from "../covered";
 import { prefersReducedMotion } from "../motion";
 import { mix, type RGB } from "../hobbies/real-view";
@@ -20,7 +21,7 @@ import {
 } from "../hobbies/puzzle-sound";
 import animals from "./animals.json";
 import { BACK_PACE, SLICE, type Line } from "./cliff";
-import { Picture, type Tex } from "./gl";
+import { MOST_DOTS, Picture, type Tex } from "./gl";
 import {
   CAPTION,
   dip,
@@ -111,6 +112,8 @@ interface CardEl {
   way: number;
   on: boolean;
   near: boolean;
+  /** Not laid out yet. */
+  bare: boolean;
 }
 
 const need = <T extends HTMLElement>(root: HTMLElement, name: string): T => {
@@ -120,7 +123,7 @@ const need = <T extends HTMLElement>(root: HTMLElement, name: string): T => {
 };
 
 const number = (n: number) =>
-  (n < 0 ? "−" : "") + Math.abs(Math.round(n)).toLocaleString("en-US");
+  (n < 0 ? "−" : "") + commas(Math.abs(Math.round(n)));
 
 /**
  * Changes an element's words in the same text node every time. A new node, as
@@ -251,7 +254,7 @@ export function initClimb(root: HTMLElement): void {
       const key = `${s.id}-${j}`;
       if (layers.has(key)) return;
       layers.set(key, null);
-      loadBytes(`${ART}${key}.png`)
+      loadBytes(`${ART}${key}.webp`)
         .then((b) => {
           coming.push(() => {
             layers.set(key, picture.bitmap(b, true));
@@ -263,7 +266,7 @@ export function initClimb(root: HTMLElement): void {
     });
   }
   if (picture)
-    loadBytes(`${ART}animals.png`)
+    loadBytes(`${ART}animals.webp`)
       .then((b) => {
         coming.push(() => {
           sheet = picture.bitmap(b, false);
@@ -476,8 +479,9 @@ export function initClimb(root: HTMLElement): void {
       r.cards.map((c, j) => {
         const el = document.createElement("div");
         const isNote = c.note !== undefined;
-        el.className = "ev-card";
-        el.classList.add("is-out");
+        // Bare: not laid out until its turn, so the first frame only lays out
+        // what's on the screen (placeCards).
+        el.className = "ev-card is-out is-bare";
         // The card only moves. What hangs in it is a child with its own
         // styles, or every move would restyle the whole print.
         const print = document.createElement("div");
@@ -535,23 +539,30 @@ export function initClimb(root: HTMLElement): void {
           way: (i + j) % 2 ? 1 : -1,
           on: false,
           near: false,
+          bare: true,
         };
       }),
     );
   }
   const rowUp = (ft: number) => (TOP - ft) / shape.U;
 
-  function load(f: HTMLElement, wide: number): boolean {
-    const img = f.querySelector<HTMLImageElement>("img[data-src]");
-    if (!img) return false;
+  /** Photos on their way from the network. */
+  let loading = 0;
+  function load(f: HTMLElement, wide: number, first: boolean): void {
+    const img = f.querySelector<HTMLImageElement>("img[data-src]")!;
+    img.fetchPriority = first ? "high" : "low";
     img.sizes = `${wide}px`;
     if (img.dataset.srcset) img.srcset = img.dataset.srcset;
     img.src = img.dataset.src!;
     delete img.dataset.src;
-    const on = () => img.classList.add("is-in");
+    loading++;
+    const on = () => {
+      loading--;
+      img.classList.add("is-in");
+    };
     img.decode().then(on, on);
-    return true;
   }
+  const unasked = (f: HTMLElement) => f.querySelector("img[data-src]") !== null;
 
   function face(c: CardEl, n: number): void {
     c.shown = n;
@@ -563,15 +574,23 @@ export function initClimb(root: HTMLElement): void {
   }
 
   let moving = false;
-  /** Photos on the screen still to be asked for. */
+  /** Photos still to be asked for, or cards still to be laid out. */
   let waiting = false;
+  /** Everything on the screen has its photo, so what's off it can be fetched. */
+  let settled = false;
   function placeCards(dt: number): void {
     waiting = false;
     const base = Math.round((EYE + eye - TOP) * d) / d;
     const ahead = VH * 1.3 + Math.abs(vel) * 0.5;
     moving = false;
-    let asks = 0;
     let hung = 0;
+    let bare: CardEl | null = null;
+    let bareAt = Infinity;
+    // The next photo to ask for: the ones you're looking at, then the rest of
+    // their stacks, then the nearest off the screen.
+    let next: { f: HTMLElement; w: number; first: boolean } | null = null;
+    let nextAt = Infinity;
+    settled = true;
     const flying = Math.abs(vel) > 3900;
     for (const c of cards) {
       const r = rows[c.row];
@@ -579,18 +598,24 @@ export function initClimb(root: HTMLElement): void {
       const near = y < VH + 40 && y + c.h + CAPTION + 40 > -40;
       // Flying past, a photo would only be asked for and thrown away, so they
       // wait until he slows down, and then come a few at a time.
-      if (Math.abs(vel) < 3000 && y < VH + ahead && y + c.h > -ahead)
-        for (const f of c.photos.slice(0, near ? 9 : 1)) {
-          if (asks > 0) {
-            waiting = true;
-            break;
+      const off = Math.max(0, y - VH, -(y + c.h));
+      if (Math.abs(vel) < 3000 && off < ahead)
+        for (const [n, f] of c.photos.slice(0, near ? 9 : 1).entries()) {
+          const shows = near && n === c.shown;
+          if (!unasked(f)) {
+            if (shows && !f.querySelector("img.is-in")) settled = false;
+            continue;
           }
-          if (load(f, c.w)) asks++;
+          if (shows) settled = false;
+          const at = shows ? 0 : near ? 1 + n : 20 + off;
+          if (at < nextAt) [next, nextAt] = [{ f, w: c.w, first: shows }, at];
         }
+      if (c.bare && off < bareAt) [bare, bareAt] = [c, off];
       // Its neighbours stay in the page so Tab can reach them.
       // Sliding back to the sea, nothing new is hung: it's a blur anyway.
       const keep = flying ? c.on && near : near || Math.abs(y - EYE) < VH * 1.6;
       const fresh = keep && !c.on;
+      if (c.bare && near) lay(c);
       if (c.on !== keep) {
         // One a frame, so nothing ever lays out a screenful at once.
         if (keep && ++hung > 1) {
@@ -619,14 +644,27 @@ export function initClimb(root: HTMLElement): void {
       } else c.a = c.v = 0;
       c.el.style.transform = `translate3d(${c.x}px,${y.toFixed(3)}px,0) rotate(${(c.a * 57.3).toFixed(2)}deg)`;
     }
+    // One of each a frame, and never enough at once to hold up what's in view.
+    if (next && (next.first || loading < 3)) {
+      load(next.f, next.w, next.first);
+      waiting = true;
+    }
+    if (bare?.bare && settled) {
+      lay(bare);
+      waiting = true;
+    }
+  }
+  function lay(c: CardEl): void {
+    c.bare = false;
+    c.el.classList.remove("is-bare");
   }
 
   /* ---------------------------------------------------- the picture */
 
-  const dots = new Float32Array(420 * 8);
+  const dots = new Float32Array(MOST_DOTS * 8);
   let dotN = 0;
   const dot = (x: number, y: number, size: number, c: RGB, a: number) => {
-    if (dotN >= 420 || y < -20 || y > VH + 20) return;
+    if (dotN >= MOST_DOTS || y < -20 || y > VH + 20) return;
     // Snapped to the picture's own pixels.
     const s = Math.max(1, Math.round(size)) * unit;
     dots.set(
@@ -1353,7 +1391,6 @@ export function initClimb(root: HTMLElement): void {
 
   let railH = 1;
   function buildRail(): void {
-    railH = rail.clientHeight;
     const y = (ft: number) => ((TOP - ft) / (TOP - LOW)) * 100;
     let html = "";
     for (const r of rows)
@@ -1712,7 +1749,7 @@ export function initClimb(root: HTMLElement): void {
     placeCards(dt);
     label();
     panels();
-    if (now > viewsAt && !covered()) {
+    if (now > viewsAt && !covered() && (settled || Math.abs(vel) > 40)) {
       viewsAt = now + 300;
       const i = stretchAt(eye);
       loadView(i + 1);
@@ -1727,6 +1764,9 @@ export function initClimb(root: HTMLElement): void {
     d = window.devicePixelRatio || 1;
     VW = root.clientWidth;
     VH = root.clientHeight;
+    // Read before anything below changes the page, so it's laid out once.
+    railH = rail.clientHeight;
+    const inner = window.innerHeight;
     const phone = VW < 760;
     let css = 2;
     if (!phone) while (VW / css > 820 || VH / css > 500) css++;
@@ -1739,7 +1779,7 @@ export function initClimb(root: HTMLElement): void {
     frame = { VW, VH, shape };
     EYE = Math.round(VH * (phone ? 0.57 : 0.55));
     root.style.setProperty("--eye", `${EYE}px`);
-    tall.style.height = `${TOP - LOW + window.innerHeight}px`;
+    tall.style.height = `${TOP - LOW + inner}px`;
     picture?.resize(Math.round(VW * d), Math.round(VH * d));
     hangAll();
     perches = ANIMALS.map((a) => {

@@ -47,15 +47,37 @@ describe("thingsToTryLine", () => {
 
 // A merge once dropped a game from the page while its card stayed up, so the
 // page was live with nothing on it (2026-12-24).
-describe("the hobby page", () => {
-  const page = readFileSync("src/pages/hobbies/[slug].astro", "utf8");
+describe("the hobby pages", () => {
   const dir = "src/content/hobbies/";
-  const islands = readdirSync(dir)
+  const hobbies = readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
-    .map((f) => JSON.parse(readFileSync(dir + f, "utf8")).interactive)
-    .filter(Boolean) as string[];
+    .map((f) => ({
+      slug: f.replace(".json", ""),
+      ...JSON.parse(readFileSync(dir + f, "utf8")),
+    }))
+    .filter((hobby) => !hobby.page);
+  const page = (slug: string) =>
+    readFileSync(`src/pages/hobbies/${slug}.astro`, "utf8");
 
-  it.each(islands)("mounts %s", (name) => {
-    expect(page).toContain(`interactive === "${name}"`);
+  it.each(hobbies)("$slug mounts its toy", ({ slug }) => {
+    const [, toy] =
+      page(slug).match(/import (\w+) from "@\/components\/hobbies/) ?? [];
+    expect(toy).toBeTruthy();
+    expect(page(slug)).toContain(`slug="${slug}"`);
+    expect(page(slug)).toContain(`<${toy}`);
+  });
+
+  // What a hobby's file gives it (a life list, a map) is only on the page
+  // when its own page puts it there.
+  it.each(hobbies)("$slug shows everything its file gives it", (hobby) => {
+    const parts = {
+      trails: "TrailsWalked",
+      spark: "BirdingSpark",
+      lifeList: "BirdingLifeList",
+      inaturalist: "INatObservations",
+      herpMap: "INatHerpMap",
+    };
+    for (const [key, part] of Object.entries(parts))
+      expect(page(hobby.slug).includes(`<${part}`), part).toBe(key in hobby);
   });
 });

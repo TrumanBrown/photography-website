@@ -5,17 +5,18 @@
  * the moment a number is shown.
  */
 
+import { commas } from "./plain-format";
+
 export const FT_PER_M = 3.28084;
 export const MI_PER_KM = 0.621371;
 export const SQMI_PER_KM2 = 0.386102;
 
 /** A typographic minus, as the puzzles print below-sea-level heights. */
 const MINUS = "\u2212";
-const num = new Intl.NumberFormat("en-US");
 
 /** `n` with thousands commas and a real minus sign. */
 export function count(n: number): string {
-  return n < 0 ? MINUS + num.format(-n) : num.format(n);
+  return n < 0 ? MINUS + commas(-n) : commas(n);
 }
 
 export const metresToFeet = (m: number): number => m * FT_PER_M;

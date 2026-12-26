@@ -1073,8 +1073,7 @@ export function mountCamera(el: HTMLElement, opts: CameraOptions): Camera {
       "requestIdleCallback" in window
         ? requestIdleCallback(fn, { timeout: 1500 })
         : setTimeout(fn, 200);
-    // The click's audio device opens ahead too (`new AudioContext()` holds
-    // the main thread for about 80 ms), silent until the first press.
+    // The click's audio device opens ahead too, silent until the first press.
     idle(() => void prepareShutter());
     // The flash's first draw compiled shaders on the press (27 ms, a late
     // frame), so it's drawn once at 1% while the page is idle.

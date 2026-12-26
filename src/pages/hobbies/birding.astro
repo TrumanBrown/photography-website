@@ -1,0 +1,15 @@
+---
+import HobbyLayout from "@/layouts/HobbyLayout.astro";
+import Birding from "@/components/hobbies/Birding.astro";
+import BirdingSpark from "@/components/hobbies/BirdingSpark.astro";
+import BirdingLifeList from "@/components/hobbies/BirdingLifeList.astro";
+import { hobbyEntry } from "@/lib/hobby-entry";
+
+const { spark, lifeList } = (await hobbyEntry("birding")).data;
+---
+
+<HobbyLayout slug="birding">
+  <Birding />
+  <BirdingSpark slot="before-photos" {...spark!} />
+  <BirdingLifeList slot="before-photos" {...lifeList!} />
+</HobbyLayout>

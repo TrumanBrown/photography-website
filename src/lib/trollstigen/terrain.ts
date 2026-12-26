@@ -39,17 +39,50 @@ export interface Terrain {
   surface(x: number, y: number): Surface;
 }
 
-export function makeTerrain(
-  near: Pixels,
-  farPx: Pixels,
-  strip: Pixels,
-): Terrain {
+/* The road's points, by 12 m squares: POINTS holds them square by square, and
+   FIRST where each square's begin. NEARBY marks every square with a point in it
+   or within two squares of it. */
+const C = 12;
+const PAST = 3;
+const squareOf = (v: number) => Math.floor(v / C);
+const A0 = squareOf(Math.min(...road.x)) - PAST;
+const B0 = squareOf(Math.min(...road.y)) - PAST;
+const AW = squareOf(Math.max(...road.x)) + PAST - A0 + 1;
+const DOWN = squareOf(Math.max(...road.y)) + PAST - B0 + 1;
+const FIRST = new Int32Array(AW * DOWN + 1);
+const POINTS = new Int32Array(N);
+const NEARBY = new Uint8Array(AW * DOWN);
+{
+  const at = Array.from(
+    { length: N },
+    (_, i) => (squareOf(road.x[i]) - A0) * DOWN + squareOf(road.y[i]) - B0,
+  );
+  for (const o of at) FIRST[o + 1]++;
+  for (let o = 0; o < AW * DOWN; o++) FIRST[o + 1] += FIRST[o];
+  const next = FIRST.slice();
+  at.forEach((o, i) => (POINTS[next[o]++] = i));
+  for (const o of at)
+    for (let p = -2; p <= 2; p++)
+      for (let q = -2; q <= 2; q++) NEARBY[o + p * DOWN + q] = 1;
+}
+
+function read(near: Pixels): Pick<Terrain, "raw" | "cover"> {
   const raw = new Float32Array(cols * rows);
   const cover = new Uint8Array(cols * rows);
   for (let i = 0; i < raw.length; i++) {
     raw[i] = (near.d[i * 4] * 256 + near.d[i * 4 + 1]) / 20;
     cover[i] = near.d[i * 4 + 2];
   }
+  return { raw, cover };
+}
+
+/** `near` is the survey's own picture, or what was read from it before. */
+export function makeTerrain(
+  near: Pixels | Pick<Terrain, "raw" | "cover">,
+  farPx: Pixels,
+  strip: Pixels,
+): Terrain {
+  const { raw, cover } = "raw" in near ? near : read(near);
   const side = (i: number, c: number) => {
     const o = (Math.max(0, Math.min(N - 1, i)) * 16 + c) * 4;
     return (strip.d[o] * 256 + strip.d[o + 1]) / 20;
@@ -88,25 +121,19 @@ export function makeTerrain(
     );
   };
 
-  /* The road's points, by 12 m squares. */
-  const C = 12;
-  const squares = new Map<number, number[]>();
-  const key = (a: number, b: number) => (a + 500) * 4096 + b + 500;
-  for (let i = 0; i < N; i++) {
-    const k = key(Math.floor(road.x[i] / C), Math.floor(road.y[i] / C));
-    const l = squares.get(k);
-    if (l) l.push(i);
-    else squares.set(k, [i]);
-  }
   const onRoad = (x: number, y: number): OnRoad | null => {
+    const a = Math.floor(x / C) - A0;
+    const b = Math.floor(y / C) - B0;
+    // Most of the mountain is nowhere near the road, and says so at once.
+    if (a < 0 || b < 0 || a >= AW || b >= DOWN || !NEARBY[a * DOWN + b])
+      return null;
     let best = 26 * 26;
     let at = -1;
-    const [a, b] = [Math.floor(x / C), Math.floor(y / C)];
-    for (let p = a - 2; p <= a + 2; p++)
-      for (let q = b - 2; q <= b + 2; q++) {
-        const l = squares.get(key(p, q));
-        if (!l) continue;
-        for (const i of l) {
+    for (let p = Math.max(0, a - 2); p <= Math.min(AW - 1, a + 2); p++)
+      for (let q = Math.max(0, b - 2); q <= Math.min(DOWN - 1, b + 2); q++) {
+        const o = p * DOWN + q;
+        for (let e = FIRST[o]; e < FIRST[o + 1]; e++) {
+          const i = POINTS[e];
           const m = (road.x[i] - x) ** 2 + (road.y[i] - y) ** 2;
           if (m < best) {
             best = m;

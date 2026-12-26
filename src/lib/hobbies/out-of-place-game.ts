@@ -8,6 +8,7 @@
  * find the stowaway, worth 1,000, then 500, then 250, and two clues, the
  * region and the month, each priced on its key.
  */
+import { commas } from "../plain-format";
 import { destination } from "./day-list-pixel";
 import type { Box, LonLat } from "./day-list-map";
 import { milesToKm } from "../units";
@@ -351,6 +352,6 @@ export function shareLines(
   const clues = logs.reduce((s, l) => s + l.clues.length, 0);
   return [
     logs.map((l) => squares[tierOf(l)]).join(""),
-    `${total.toLocaleString("en-US")} / ${(logs.length * MAX).toLocaleString("en-US")} \u00b7 ${clues} ${clues === 1 ? "clue" : "clues"}`,
+    `${commas(total)} / ${commas(logs.length * MAX)} \u00b7 ${clues} ${clues === 1 ? "clue" : "clues"}`,
   ];
 }

@@ -1,0 +1,13 @@
+---
+import HobbyLayout from "@/layouts/HobbyLayout.astro";
+import HerpingNight from "@/components/hobbies/HerpingNight.astro";
+import INatHerpMap from "@/components/hobbies/INatHerpMap.astro";
+import { hobbyEntry } from "@/lib/hobby-entry";
+
+const { herpMap } = (await hobbyEntry("herping")).data;
+---
+
+<HobbyLayout slug="herping">
+  <HerpingNight />
+  <INatHerpMap slot="after" {...herpMap!} />
+</HobbyLayout>

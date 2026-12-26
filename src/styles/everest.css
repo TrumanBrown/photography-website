@@ -87,6 +87,10 @@ html:has(.ev) body {
 .ev-card.is-out {
   visibility: hidden;
 }
+/* Not laid out yet: they are one a frame, once what's in view is up. */
+.ev-card.is-bare .ev-hung {
+  display: none;
+}
 .ev-hung {
   position: relative;
 }

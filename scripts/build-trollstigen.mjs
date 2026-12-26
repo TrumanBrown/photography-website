@@ -12,7 +12,7 @@
  *     the survey too: that's where a car can pull over.
  *   - What grows where: ESA WorldCover 2021, 10 m a pixel.
  *
- * Writes public/trollstigen/v<n>/ (near.png and far.png: heights and ground)
+ * Writes public/trollstigen/v<n>/ (near.webp and far.webp: heights and ground)
  * and src/lib/trollstigen/road.json. Downloads cache in ~/.cache/trollstigen.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -444,12 +444,12 @@ for (let j = 0; j < GH; j++)
   }
 const save = async (buf, w, h, name) => {
   const b = await sharp(buf, { raw: { width: w, height: h, channels: 3 } })
-    .png({ compressionLevel: 9, adaptiveFiltering: true })
+    .webp({ lossless: true, quality: 100, effort: 6 })
     .toBuffer();
   writeFileSync(join(OUT, name), b);
   console.log(name, w, h, (b.length / 1024).toFixed(0), "KB");
 };
-await save(near16, GW, GH, "near.png");
+await save(near16, GW, GH, "near.webp");
 
 // The rock's own relief at 2 m, finer than the mesh: which way each patch
 // faces, and how sunk it is against what's round it.
@@ -557,7 +557,7 @@ fh.forEach((h, i) => {
   far[i * 3 + 1] = v & 255;
   far[i * 3 + 2] = fc[i];
 });
-await save(far, FN, FN, "far.png");
+await save(far, FN, FN, "far.webp");
 
 // The roadside: heights across the road at each step, straight from the
 // survey, so walls and banks keep their shape. It stops where another leg of
@@ -624,7 +624,7 @@ line.forEach(([x, y], i) => {
     }),
   );
 });
-await save(strip, 16, N, "roadside.png");
+await save(strip, 16, N, "roadside.webp");
 
 const falls = osm
   .filter((e) => e.tags?.waterway === "waterfall")

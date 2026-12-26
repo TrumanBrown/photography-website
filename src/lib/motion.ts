@@ -18,6 +18,8 @@
  * Everything settles instantly under prefers-reduced-motion.
  */
 
+import { commas } from "./plain-format";
+
 const reduceQuery =
   typeof window !== "undefined" && typeof window.matchMedia === "function"
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -46,8 +48,7 @@ export function rollTo(
   to: number,
   options: RollOptions = {},
 ): void {
-  const format =
-    options.format ?? ((value: number) => value.toLocaleString("en-US"));
+  const format = options.format ?? commas;
   const previous = node.dataset.value;
   node.dataset.value = String(to);
 

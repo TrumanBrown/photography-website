@@ -16,10 +16,10 @@ import {
   DirectionalLight,
   DoubleSide,
   Euler,
-  Float32BufferAttribute,
   FrontSide,
   Group,
   HemisphereLight,
+  InstancedBufferAttribute,
   InstancedMesh,
   LinearFilter,
   LinearMipmapLinearFilter,
@@ -27,7 +27,6 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
-  NearestFilter,
   NormalBlending,
   PCFShadowMap,
   PMREMGenerator,
@@ -57,10 +56,12 @@ import type { Car } from "./car";
 import { FOG, FOG_END, FOG_GROUND, GROUND, WORLD } from "./ground.glsl";
 import { makeCar, type CarModel, type Loose } from "./hatch";
 import { makePlants, makeTruck, type TruckModel } from "./models";
-import { N, SPOTS, STEP, headingAt, roadPoint } from "./road";
+import { SPOTS, STEP, headingAt, roadPoint } from "./road";
 import road from "./road.json";
 import type { Thing } from "./drive";
 import { makeTerrain, type Pixels, type Terrain, type V3 } from "./terrain";
+import type { Dug } from "./dig";
+import { NOISE, type Patch } from "./groundwork";
 
 export interface Lens {
   tan: number;
@@ -85,30 +86,50 @@ export interface Look {
 }
 /** Everything in a model as one shape, standing where the model does. */
 function outline(model: Group): BufferGeometry {
-  const at: number[] = [];
-  const up: number[] = [];
-  const order: number[] = [];
-  const v = new Vector3();
   model.updateMatrixWorld(true);
   const home = model.matrixWorld.clone().invert();
+  const parts: Mesh[] = [];
+  let [points, corners] = [0, 0];
   model.traverse((o) => {
     const m = o as Mesh;
     if (!m.isMesh) return;
-    const place = home.clone().multiply(m.matrixWorld);
-    const { position, normal } = m.geometry.attributes;
-    const first = at.length / 3;
-    for (let i = 0; i < position.count; i++) {
-      at.push(...v.fromBufferAttribute(position, i).applyMatrix4(place));
-      up.push(...v.fromBufferAttribute(normal, i).transformDirection(place));
-    }
-    const ix = m.geometry.index;
-    for (let i = 0; i < (ix?.count ?? position.count); i++)
-      order.push(first + (ix ? ix.getX(i) : i));
+    parts.push(m);
+    const { position } = m.geometry.attributes;
+    points += position.count;
+    corners += m.geometry.index?.count ?? position.count;
   });
+  const at = new Float32Array(points * 3);
+  const up = new Float32Array(points * 3);
+  const order = new Uint32Array(corners);
+  let [first, next] = [0, 0];
+  for (const m of parts) {
+    const e = home.clone().multiply(m.matrixWorld).elements;
+    const { position, normal } = m.geometry.attributes;
+    const [p, n] = [position.array, normal.array];
+    for (let i = 0; i < position.count * 3; i += 3) {
+      const o = first * 3 + i;
+      const [px, py, pz] = [p[i], p[i + 1], p[i + 2]];
+      at[o] = e[0] * px + e[4] * py + e[8] * pz + e[12];
+      at[o + 1] = e[1] * px + e[5] * py + e[9] * pz + e[13];
+      at[o + 2] = e[2] * px + e[6] * py + e[10] * pz + e[14];
+      const [nx, ny, nz] = [n[i], n[i + 1], n[i + 2]];
+      const x = e[0] * nx + e[4] * ny + e[8] * nz;
+      const y = e[1] * nx + e[5] * ny + e[9] * nz;
+      const z = e[2] * nx + e[6] * ny + e[10] * nz;
+      const l = Math.sqrt(x * x + y * y + z * z) || 1;
+      up[o] = x / l;
+      up[o + 1] = y / l;
+      up[o + 2] = z / l;
+    }
+    const ix = m.geometry.index?.array;
+    const count = m.geometry.index?.count ?? position.count;
+    for (let i = 0; i < count; i++) order[next++] = first + (ix ? ix[i] : i);
+    first += position.count;
+  }
   const all = new BufferGeometry();
-  all.setAttribute("position", new Float32BufferAttribute(at, 3));
-  all.setAttribute("normal", new Float32BufferAttribute(up, 3));
-  all.setIndex(order);
+  all.setAttribute("position", new BufferAttribute(at, 3));
+  all.setAttribute("normal", new BufferAttribute(up, 3));
+  all.setIndex(new BufferAttribute(order, 1));
   return all;
 }
 
@@ -132,36 +153,70 @@ export interface World {
   without?: (what: string) => void;
 }
 
-const BASE = `/trollstigen/v${road.v}/`;
 const breathe = () => new Promise<void>((r) => setTimeout(r));
-async function picture(name: string): Promise<HTMLImageElement> {
-  const img = new Image();
-  img.src = BASE + name;
-  await img.decode();
-  return img;
-}
-function pixels(img: HTMLImageElement): Pixels {
-  const c = document.createElement("canvas");
-  c.width = img.naturalWidth;
-  c.height = img.naturalHeight;
-  const x = c.getContext("2d", { willReadFrequently: true })!;
-  x.drawImage(img, 0, 0);
-  return {
-    w: c.width,
-    h: c.height,
-    d: x.getImageData(0, 0, c.width, c.height).data,
-  };
-}
-const noise = (x: number, y: number): number => {
-  let n = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) | 0;
-  n = Math.imul(n ^ (n >>> 13), 1274126177);
-  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+const patch = (
+  { index, ball: [x, y, z, r] }: Patch,
+  parts: Record<string, BufferAttribute>,
+): BufferGeometry => {
+  const q = new BufferGeometry();
+  for (const [name, a] of Object.entries(parts)) q.setAttribute(name, a);
+  q.setIndex(new BufferAttribute(index, 1));
+  q.boundingSphere = new Sphere(new Vector3(x, y, z), r);
+  return q;
 };
+/**
+ * The ball round every copy of a shape, grown one copy at a time as three's
+ * InstancedMesh does it, in plain numbers: 20,000 things took it 90 ms on a
+ * slow phone.
+ */
+function ballOf(shape: Sphere, poses: Float32Array): Sphere {
+  const { x: cx, y: cy, z: cz } = shape.center;
+  let [x, y, z, r] = [0, 0, 0, -1];
+  for (let o = 0; o < poses.length; o += 16) {
+    const wide = Math.sqrt(poses[o] ** 2 + poses[o + 1] ** 2);
+    const px = poses[o] * cx + poses[o + 4] * cy + poses[o + 12];
+    const py = poses[o + 1] * cx + poses[o + 5] * cy + poses[o + 13];
+    const pz = poses[o + 10] * cz + poses[o + 14];
+    const pr = shape.radius * Math.max(wide, poses[o + 10]);
+    if (r < 0) {
+      [x, y, z, r] = [px, py, pz, pr];
+      continue;
+    }
+    // Its far side and its near side, each taken in if it's outside.
+    const [dx, dy, dz] = [px - x, py - y, pz - z];
+    const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (!d) {
+      r = Math.max(r, pr);
+      continue;
+    }
+    const k = pr / d;
+    for (const way of [k, -k]) {
+      const [ex, ey, ez] = [
+        px + dx * way - x,
+        py + dy * way - y,
+        pz + dz * way - z,
+      ];
+      const l = Math.sqrt(ex * ex + ey * ey + ez * ez);
+      if (l <= r) continue;
+      const by = (l - r) / 2;
+      x += (ex * by) / l;
+      y += (ey * by) / l;
+      z += (ez * by) / l;
+      r += by;
+    }
+  }
+  return new Sphere(new Vector3(x, y, z), r);
+}
 
+/**
+ * The world, from what the worker is digging (dig.ts). Whatever doesn't stand
+ * on the ground is built while that comes: the sky, the car and the trucks.
+ */
 export async function makeWorld(
   canvas: HTMLCanvasElement,
   lite: boolean,
-  dark = false,
+  dark: boolean,
+  digging: Promise<Dug>,
 ): Promise<World> {
   const gl = new WebGLRenderer({
     canvas,
@@ -173,18 +228,6 @@ export async function makeWorld(
   gl.shadowMap.enabled = true;
   gl.shadowMap.type = PCFShadowMap;
   gl.toneMappingExposure = 1.42;
-  const names = [
-    "near.png",
-    "far.png",
-    "roadside.png",
-    "relief.webp",
-    "ground.webp",
-    "bumps.webp",
-  ];
-  const [near, far, strip, relief, scans, bumps] = await Promise.all(
-    names.map(picture),
-  );
-  const ground = makeTerrain(pixels(near), pixels(far), pixels(strip));
   await breathe();
   /** Things lit by hand, told when it gets dark. */
   const lightsOf: ((v: number) => void)[] = [];
@@ -198,89 +241,21 @@ export async function makeWorld(
   camera.up.set(0, 0, 1);
   const { cols, rows, step: GS, w: BW, h: BH } = road.box;
 
-  /* ----------------------------------------------------------- textures */
-
-  const layers = (img: HTMLImageElement, srgb: boolean) => {
-    const p = pixels(img);
-    const t = new DataArrayTexture(
-      new Uint8Array((p.d as Uint8ClampedArray).buffer),
-      p.w,
-      p.w,
-      p.h / p.w,
-    );
-    t.format = RGBAFormat;
-    t.type = UnsignedByteType;
-    t.wrapS = t.wrapT = RepeatWrapping;
-    t.minFilter = LinearMipmapLinearFilter;
-    t.magFilter = LinearFilter;
-    t.generateMipmaps = true;
-    t.anisotropy = lite ? 2 : 4;
-    if (srgb) t.colorSpace = SRGBColorSpace;
-    t.needsUpdate = true;
-    return t;
-  };
-  const tex = layers(scans, true);
-  await breathe();
-  const nor = layers(bumps, false);
-  await breathe();
-  const rel = new Texture(relief);
-  rel.flipY = false;
-  rel.minFilter = LinearMipmapLinearFilter;
-  rel.anisotropy = 4;
-  rel.needsUpdate = true;
-  const single = (d: Uint8Array, w: number, h: number, smooth: boolean) => {
-    const t = new DataTexture(d, w, h, RedFormat, UnsignedByteType);
-    t.unpackAlignment = 1;
-    t.minFilter = t.magFilter = smooth ? LinearFilter : NearestFilter;
-    t.needsUpdate = true;
-    return t;
-  };
-  /* Smooth noise, tiling, for everything that shouldn't look even. */
-  const NS = 256;
-  const spots = new Uint8Array(NS * NS);
-  for (let i = 0; i < spots.length; i++)
-    spots[i] = noise(i % NS, Math.floor(i / NS)) * 255;
-  const cloudy = single(spots, NS, NS, true);
-  cloudy.wrapS = cloudy.wrapT = RepeatWrapping;
-  // What the map says grows here, as four weights, so it blends from square to square.
-  const land = new Uint8Array(cols * rows * 4);
-  ground.cover.forEach(
-    (c, i) =>
-      (land[
-        i * 4 +
-          (c === 10 || c === 95
-            ? 3
-            : c === 20 || c === 90 || c === 100
-              ? 1
-              : c === 30 || c === 40
-                ? 0
-                : 2)
-      ] = 255),
-  );
-  const landTex = new DataTexture(
-    land,
-    cols,
-    rows,
-    RGBAFormat,
-    UnsignedByteType,
-  );
-  landTex.minFilter = landTex.magFilter = LinearFilter;
-  landTex.needsUpdate = true;
-
   /* --------------------------------------------------------------- fog */
 
+  // Its pictures come with the ground, below.
   const U: Record<string, IUniform> = {
     uSee: { value: 200 },
     uClear: { value: 0 },
     uTime: { value: 0 },
     uCar: { value: new Vector3() },
-    uNoise: { value: cloudy },
+    uNoise: { value: null },
     uFogHi: { value: new Vector3() },
     uFogLo: { value: new Vector3() },
-    uTex: { value: tex },
-    uNor: { value: nor },
-    uLand: { value: landTex },
-    uRelief: { value: rel },
+    uTex: { value: null },
+    uNor: { value: null },
+    uLand: { value: null },
+    uRelief: { value: null },
     uCover: { value: null },
     uBox: { value: new Vector4((cols - 1) * GS, (rows - 1) * GS, 0, 0) },
     uSky: { value: new Vector3() },
@@ -349,334 +324,6 @@ export async function makeWorld(
     return m;
   };
 
-  /* ------------------------------------------------------------ the land */
-
-  const raw = ground.raw;
-  const pos = new Float32Array(cols * rows * 3);
-  const nrm = new Float32Array(cols * rows * 3);
-  const g = (a: number, b: number) =>
-    raw[
-      Math.max(0, Math.min(rows - 1, b)) * cols +
-        Math.max(0, Math.min(cols - 1, a))
-    ];
-  for (let j = 0; j < rows; j++)
-    for (let i = 0; i < cols; i++) {
-      const o = (j * cols + i) * 3;
-      pos[o] = i * GS;
-      pos[o + 1] = BH - j * GS;
-      pos[o + 2] = raw[j * cols + i];
-      const [nx, ny, nz] = [
-        g(i - 1, j) - g(i + 1, j),
-        g(i, j + 1) - g(i, j - 1),
-        2 * GS,
-      ];
-      const l = Math.hypot(nx, ny, nz);
-      nrm.set([nx / l, ny / l, nz / l], o);
-    }
-  const landP = new BufferAttribute(pos, 3);
-  const landN = new BufferAttribute(nrm, 3);
-  const landMat = groundMat(false);
-  const SQ = 63;
-  for (let j = 0; j < rows - 1; j += SQ)
-    for (let i = 0; i < cols - 1; i += SQ) {
-      const idx: number[] = [];
-      let [lo, hi] = [Infinity, -Infinity];
-      for (let b = j; b < Math.min(rows - 1, j + SQ); b++)
-        for (let a = i; a < Math.min(cols - 1, i + SQ); a++) {
-          const o = b * cols + a;
-          if (
-            Math.abs(raw[o] - raw[o + cols + 1]) <
-            Math.abs(raw[o + 1] - raw[o + cols])
-          )
-            idx.push(o, o + cols, o + cols + 1, o, o + cols + 1, o + 1);
-          else idx.push(o, o + cols, o + 1, o + 1, o + cols, o + cols + 1);
-          lo = Math.min(lo, raw[o]);
-          hi = Math.max(hi, raw[o]);
-        }
-      const q = new BufferGeometry();
-      q.setAttribute("position", landP);
-      q.setAttribute("normal", landN);
-      q.setIndex(idx);
-      q.boundingSphere = new Sphere(
-        new Vector3((i + SQ / 2) * GS, BH - (j + SQ / 2) * GS, (lo + hi) / 2),
-        Math.hypot((SQ * GS) / 1.41, (hi - lo) / 2) + 5,
-      );
-      const m = new Mesh(q, landMat);
-      m.receiveShadow = true;
-      m.renderOrder = -1;
-      pieces.push(m);
-      still.add(m);
-    }
-  await breathe();
-
-  /* The road and its sides: 17 points across every 2 m. */
-  const W = 17;
-  const reach = [road.reach.left, road.reach.right];
-  const sp = new Float32Array(N * W * 3);
-  const sn = new Float32Array(N * W * 3);
-  const sr = new Float32Array(N * W * 4);
-  const shelf = [road.left, road.right].map((w) => {
-    const top = w.map((_, i) =>
-      Math.max(...w.slice(Math.max(0, i - 2), i + 3)),
-    );
-    return top.map((_, i) => {
-      const n = top.slice(Math.max(0, i - 4), i + 5);
-      return n.reduce((t, v) => t + v, 0) / n.length;
-    });
-  });
-  for (let i = 0; i < N; i++)
-    for (let c = 0; c < W; c++) {
-      const left = c < 8;
-      const q = left ? 7 - c : c - 9;
-      const off =
-        c === 8
-          ? 0
-          : Math.min(road.across[q], reach[left ? 0 : 1][i]) * (left ? -1 : 1);
-      const [x, y, zr] = roadPoint(i * STEP, off);
-      const o = i * W + c;
-      const edge = c === 0 || c === W - 1;
-      sp.set(
-        [
-          x,
-          y,
-          c === 8
-            ? zr
-            : edge
-              ? wideAt(x, y) - 0.25
-              : ground.side(i, left ? c : c - 1),
-        ],
-        o * 3,
-      );
-      sr.set(
-        [off, i * STEP, Math.min(12, shelf[left ? 0 : 1][i] - 0.1), 0],
-        o * 4,
-      );
-    }
-  function wideAt(x: number, y: number): number {
-    const fx = Math.max(0, Math.min(cols - 1.001, x / GS));
-    const fy = Math.max(0, Math.min(rows - 1.001, (BH - y) / GS));
-    const [i, j] = [Math.floor(fx), Math.floor(fy)];
-    const [u, v] = [fx - i, fy - j];
-    return (
-      (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) +
-      (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v
-    );
-  }
-  const at = (i: number, c: number): V3 => {
-    const o = (Math.max(0, Math.min(N - 1, i)) * W + c) * 3;
-    return [sp[o], sp[o + 1], sp[o + 2]];
-  };
-  const bridge = (i: number) =>
-    road.bridges.some((b) => i >= b.from && i < b.to);
-  for (let i = 0; i < N; i++)
-    for (let c = 0; c < W; c++) {
-      const past = (dir: number, end: number): V3 => {
-        let q = c;
-        while (
-          q !== end &&
-          Math.hypot(at(i, q)[0] - at(i, c)[0], at(i, q)[1] - at(i, c)[1]) < 0.4
-        )
-          q += dir;
-        return at(i, q);
-      };
-      // The asphalt is flat to its own edge, and past it the ground leans its own way.
-      const inner = c >= 7 && c <= 9;
-      const a = inner ? at(i, 7) : past(-1, c < 8 ? 1 : 9);
-      const b = inner ? at(i, 9) : past(1, c < 8 ? 7 : W - 2);
-      const [u, d] = [at(i + 2, c), at(i - 2, c)];
-      const [ax, ay, az] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
-      const [bx, by, bz] = [u[0] - d[0], u[1] - d[1], u[2] - d[2]];
-      const m = [ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx];
-      const l = Math.hypot(...m) || 1;
-      sn.set(
-        m[2] / l > 0.02 ? [m[0] / l, m[1] / l, m[2] / l] : [0, 0, 1],
-        (i * W + c) * 3,
-      );
-      const away = c < 8 ? -1 : 1;
-      const k = Math.abs(c - 8);
-      if (k > 0 && k < 6 && c + away >= 0 && c + away < W) {
-        const [p, q] = [at(i, c), at(i, c + away)];
-        const fall =
-          (p[2] - q[2]) / Math.max(0.2, Math.hypot(p[0] - q[0], p[1] - q[1]));
-        if (fall > 0.9 || (bridge(i) && k === 1)) {
-          sr[(i * W + c) * 4 + 3] = 1;
-          sr[(i * W + c + away) * 4 + 3] = 1;
-        }
-      }
-    }
-  const stripMat = groundMat(true);
-  const [sP, sN, sR] = [
-    new BufferAttribute(sp, 3),
-    new BufferAttribute(sn, 3),
-    new BufferAttribute(sr, 4),
-  ];
-  for (let from = 0; from < N - 1; from += 120) {
-    const idx: number[] = [];
-    const to = Math.min(N - 1, from + 120);
-    for (let i = from; i < to; i++)
-      for (let c = 0; c < W - 1; c++) {
-        const o = i * W + c;
-        idx.push(o, o + 1, o + W + 1, o, o + W + 1, o + W);
-      }
-    const q = new BufferGeometry();
-    q.setAttribute("position", sP);
-    q.setAttribute("normal", sN);
-    q.setAttribute("aRoad", sR);
-    q.setIndex(idx);
-    const mid = at((from + to) >> 1, 8);
-    q.boundingSphere = new Sphere(new Vector3(...mid), 160);
-    const m = new Mesh(q, stripMat);
-    m.receiveShadow = true;
-    m.renderOrder = -2;
-    pieces.push(m);
-    still.add(m);
-  }
-  await breathe();
-
-  /* Where the strip is, seen from above, for the walls to leave out. */
-  const CM = 4;
-  const plan = document.createElement("canvas");
-  plan.width = (cols - 1) * CM;
-  plan.height = (rows - 1) * CM;
-  const pen = plan.getContext("2d", { willReadFrequently: true })!;
-  pen.fillStyle = "#fff";
-  const k = CM / GS;
-  for (let i = 0; i < N - 1; i++)
-    for (const q of [0, 1]) {
-      const inset = (n: number) => {
-        const w = Math.min(16, reach[q][n]);
-        return (w - Math.min(1.6, 0.45 + (w - 2.8) * 0.6)) * (q ? 1 : -1);
-      };
-      pen.beginPath();
-      for (const [n, o] of [
-        [i, inset(i)],
-        [i, 0],
-        [i + 1, 0],
-        [i + 1, inset(i + 1)],
-      ]) {
-        const [x, y] = roadPoint(n * STEP, o);
-        pen.lineTo(x * k, (BH - y) * k);
-      }
-      pen.fill();
-      const [x, y] = roadPoint(i * STEP);
-      pen.fillRect(x * k - 1, (BH - y) * k - 1, 2, 2);
-    }
-  const planPx = pen.getImageData(0, 0, plan.width, plan.height).data;
-  const cover = new Uint8Array(plan.width * plan.height);
-  for (let i = 0; i < cover.length; i++) cover[i] = planPx[i * 4 + 3];
-  U.uCover.value = single(cover, plan.width, plan.height, true);
-  await breathe();
-
-  /* The mountains further off. */
-  const FN = road.far.n;
-  const hp = new Float32Array(FN * FN * 3);
-  const hn = new Float32Array(FN * FN * 3);
-  const hi: number[] = [];
-  for (let j = 0; j < FN; j++)
-    for (let i = 0; i < FN; i++) {
-      const [x, y] = [
-        road.far.x + i * road.far.step,
-        road.far.y - j * road.far.step,
-      ];
-      const o = j * FN + i;
-      const inside = x > 0 && x < BW && y > 0 && y < BH;
-      hp.set([x, y, ground.far(i, j) - (inside ? 90 : 0)], o * 3);
-      const [a, b, c] = [
-        ground.far(i - 1, j) - ground.far(i + 1, j),
-        ground.far(i, j + 1) - ground.far(i, j - 1),
-        2 * road.far.step,
-      ];
-      const l = Math.hypot(a, b, c);
-      hn.set([a / l, b / l, c / l], o * 3);
-      if (i && j) hi.push(o - FN - 1, o - 1, o, o - FN - 1, o, o - FN);
-    }
-  const hills = new BufferGeometry();
-  hills.setAttribute("position", new BufferAttribute(hp, 3));
-  hills.setAttribute("normal", new BufferAttribute(hn, 3));
-  hills.setIndex(hi);
-  const range = new Mesh(hills, landMat);
-  still.add(range);
-
-  /* Rivers and falls: ribbons down their real courses. */
-  {
-    const p: number[] = [];
-    const uv: number[] = [];
-    const idx: number[] = [];
-    for (const r of road.rivers as number[][][]) {
-      const wide = r.length > 60 ? 6 : 2.8;
-      let run = 0;
-      for (let i = 0; i < r.length; i++) {
-        const [a, b] = [
-          r[Math.max(0, i - 1)],
-          r[Math.min(r.length - 1, i + 1)],
-        ];
-        const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-        const [nx, ny] = [(b[1] - a[1]) / l, -(b[0] - a[0]) / l];
-        let z =
-          Math.min(
-            ...[-1, 1].map((q) =>
-              wideAt(
-                r[i][0] + nx * wide * 0.5 * q,
-                r[i][1] + ny * wide * 0.5 * q,
-              ),
-            ),
-          ) + 0.7;
-        const on = ground.onRoad(r[i][0], r[i][1]);
-        if (on && Math.abs(on.d) < 5.5)
-          z = Math.min(
-            z,
-            road.z[Math.max(0, Math.min(N - 1, Math.round(on.s / STEP)))] - 1.6,
-          );
-        const steep = Math.min(
-          1,
-          Math.abs(wideAt(a[0], a[1]) - wideAt(b[0], b[1])) / l,
-        );
-        if (i) run += Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]);
-        for (const q of [-1, 0, 1]) {
-          p.push(
-            r[i][0] + nx * wide * 0.5 * q,
-            r[i][1] + ny * wide * 0.5 * q,
-            z + (q ? 0 : 0.18),
-          );
-          uv.push(q, run, steep);
-        }
-        if (i) {
-          const o = p.length / 3 - 6;
-          for (const s of [0, 1])
-            idx.push(
-              o + s,
-              o + s + 1,
-              o + s + 3,
-              o + s + 3,
-              o + s + 1,
-              o + s + 4,
-            );
-        }
-      }
-    }
-    const w = new BufferGeometry();
-    w.setAttribute("position", new BufferAttribute(new Float32Array(p), 3));
-    w.setAttribute("aRun", new BufferAttribute(new Float32Array(uv), 3));
-    w.setIndex(idx);
-    const water = new ShaderMaterial({
-      uniforms: { ...U, uLight: { value: 1 } },
-      vertexShader:
-        "attribute vec3 aRun; varying vec3 vRun; varying vec3 vWP; void main(){ vRun=aRun; vWP=position; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.0); }",
-      fragmentShader: `${FOG} varying vec3 vRun; uniform float uLight;
-void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x*2.6,(vRun.y-v)*0.55)); float b=soft(vec2(vRun.x*6.0+3.0,(vRun.y-v*1.25)*1.5)); float c=soft(vec2(vRun.x*14.0,(vRun.y-v*1.5)*3.2));
- float foam=smoothstep(0.62-0.55*s,0.86-0.4*s,a*0.5+b*0.3+c*0.2+0.18*s); vec3 col=mix(vec3(0.16,0.29,0.31),vec3(0.30,0.46,0.47),a); col=mix(col,vec3(0.90,0.94,0.96)*(0.82+0.18*c),foam)*uLight;
- float edge=1.0-smoothstep(0.62,1.0,abs(vRun.x)+(b-0.5)*0.5); if(edge<0.04) discard; gl_FragColor=vec4(col,edge); ${FOG_END} }`,
-      transparent: true,
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -2,
-      polygonOffsetUnits: -2,
-    });
-    still.add(new Mesh(w, water));
-    lightsOf.push((v) => (water.uniforms.uLight.value = v));
-  }
-  await breathe();
-
   /* ----------------------------------------------------- what stands about */
 
   const plants = makePlants();
@@ -718,434 +365,7 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
     };
     inFog(material);
   }
-  const BIG = 105;
-  const lists = new Map<string, number[]>();
-  /** Shape, place, size, turn, how it's stretched up, and its shade. */
-  const put = (
-    shape: number,
-    x: number,
-    y: number,
-    z: number,
-    size: number,
-    turn: number,
-    tall: number,
-    tone: number,
-  ) => {
-    const key = `${shape},${Math.floor(x / BIG)},${Math.floor(y / BIG)}`;
-    let l = lists.get(key);
-    if (!l) lists.set(key, (l = []));
-    l.push(x, y, z, size, turn, tall, tone);
-  };
-  const clear = (x: number, y: number) => {
-    const p = ground.onRoad(x, y);
-    return p ? Math.abs(p.d) : 99;
-  };
-  const thin = lite ? 0.55 : 1;
-  for (let j = 1; j < rows - 1; j++)
-    for (let i = 1; i < cols - 1; i++) {
-      const o = j * cols + i;
-      const c = ground.cover[o];
-      const lean =
-        Math.hypot(raw[o + 1] - raw[o - 1], raw[o + cols] - raw[o - cols]) /
-        (2 * GS);
-      for (let n = 0; n < 3; n++) {
-        const r = noise(i * 7 + n * 131, j * 13 + 5);
-        const [x, y] = [
-          (i + noise(i + n * 57, j) - 0.5) * GS,
-          BH - (j + noise(j, i + n * 91) - 0.5) * GS,
-        ];
-        const s = noise(j + n * 31, i + 3);
-        const wood = c === 10 || c === 95;
-        if (wood && lean < 1.5 && r < 0.62 * thin) {
-          if (clear(x, y) < 4.6) continue;
-          put(
-            Math.floor(noise(i, j + 9 + n) * 3),
-            x,
-            y,
-            ground.height(x, y) - 0.5,
-            0.75 + s * 0.55,
-            s * 40,
-            0.85 + r * 0.4,
-            0.75 + s * 0.45,
-          );
-        } else if (
-          (c === 20 || c === 30 || wood) &&
-          lean < 1.3 &&
-          r > 1 - 0.32 * thin
-        ) {
-          if (clear(x, y) < 4.2) continue;
-          put(
-            3,
-            x,
-            y,
-            ground.height(x, y) - 0.15,
-            0.6 + s * 0.9,
-            s * 40,
-            0.7 + s * 0.5,
-            0.7 + s * 0.5,
-          );
-        } else if (!wood && lean < 1.2 && r < 0.075 && n === 0) {
-          if (clear(x, y) < 7) continue;
-          put(
-            5,
-            x,
-            y,
-            ground.height(x, y) + 0.05,
-            0.6 + s ** 3 * 4.6,
-            s * 40,
-            0.7 + r * 5,
-            0.75 + s * 0.4,
-          );
-        }
-      }
-    }
-  // Grass along the verges, thick near the road where you see it.
-  for (let i = 4; i < N - 4; i++)
-    for (const q of [-1, 1]) {
-      const w = q < 0 ? road.left[i] : road.right[i];
-      for (let n = 0; n < (lite ? 1 : 3); n++) {
-        const o =
-          Math.max(2.95, Math.min(w, 9)) +
-          noise(i * 3 + n, q * 17 + 40) ** 1.6 * 6 -
-          0.2;
-        if (o > reach[q < 0 ? 0 : 1][i] + 3) continue;
-        const [x, y] = roadPoint((i + noise(i, n + 60 * q)) * STEP, o * q);
-        const m = ground.normal(x, y);
-        if (m[2] < 0.72) continue;
-        put(
-          4,
-          x,
-          y,
-          ground.height(x, y) - 0.03,
-          0.34 + noise(n, i) * 0.4,
-          noise(i, n) * 9,
-          0.9,
-          0.5 + noise(i + 5, n) * 0.4,
-        );
-      }
-    }
-  /* What the car can hit: birches, which give, and stones, which don't. */
-  const solid = new Map<string, Thing[]>();
-  for (const [key, l] of lists) {
-    const shape = Number(key.split(",")[0]);
-    if (shape === 3 || shape === 4) continue;
-    for (let i = 0; i < l.length; i += 7) {
-      const rock = shape === 5;
-      if (rock && l[i + 3] < 0.9) continue;
-      const k = `${Math.floor(l[i] / 6)},${Math.floor(l[i + 1] / 6)}`;
-      const t: Thing = {
-        x: l[i],
-        y: l[i + 1],
-        z: l[i + 2],
-        r: rock ? l[i + 3] * 0.42 : 0.1,
-        tall: rock ? l[i + 3] * 0.4 : 3,
-        gives: !rock,
-      };
-      const at = solid.get(k);
-      if (at) at.push(t);
-      else solid.set(k, [t]);
-    }
-  }
-  const matrix = new Matrix4();
-  const [turnM, tint] = [new Matrix4(), new Color()];
-  /* One square's worth of one thing, at the size it's drawn from here. Things
-     nearest the camera get every triangle, and those across the valley a few. */
-  const crowds: {
-    mesh: InstancedMesh;
-    at: Vector3;
-    r: number;
-    from: number;
-    to: number;
-    /** The block it's part of, drawn in its place once all of it is far enough. */
-    block?: InstancedMesh;
-  }[] = [];
-  const crowd = (
-    geometry: BufferGeometry,
-    material: Material,
-    from: number,
-    to: number,
-    fill: number[] | InstancedMesh,
-    shape = 0,
-  ): InstancedMesh => {
-    const n = Array.isArray(fill) ? fill.length / 7 : fill.count;
-    const m = new InstancedMesh(
-      geometry,
-      material,
-      Array.isArray(fill) ? n : 0,
-    );
-    if (Array.isArray(fill)) {
-      for (let i = 0; i < n; i++) {
-        const [x, y, z, size, turn, tall, tone] = fill.slice(i * 7, i * 7 + 7);
-        matrix
-          .makeScale(size, size, size * tall)
-          .premultiply(turnM.makeRotationZ(turn))
-          .setPosition(x, y, z);
-        m.setMatrixAt(i, matrix);
-        m.setColorAt(
-          i,
-          tint.setRGB(
-            tone,
-            tone * (shape < 4 ? 1.02 : 1),
-            tone * (shape < 5 ? 0.92 : 1.03),
-          ),
-        );
-      }
-      m.computeBoundingSphere();
-    } else {
-      m.instanceMatrix = fill.instanceMatrix;
-      m.instanceColor = fill.instanceColor;
-      m.count = n;
-      m.boundingSphere = fill.boundingSphere;
-    }
-    m.receiveShadow = shape >= 4;
-    m.renderOrder = -3;
-    still.add(m);
-    const { center, radius } = m.boundingSphere!;
-    crowds.push({ mesh: m, at: center, r: radius, from, to });
-    return m;
-  };
-  /** Where trees and stones give way to simpler ones, metres. */
-  const NEAR = lite ? 12 : 30;
-  const MID = lite ? 110 : 170;
-  {
-    const { shapes, far } = plants;
-    const woods = new Map<string, number[]>();
-    const birches = new Map<string, number[]>();
-    for (const [key, l] of lists) {
-      const [shape, ...where] = key.split(",");
-      const n = Number(shape);
-      const { geometry, material } = shapes[n];
-      // The stones have their own way, below.
-      if (n === 5) continue;
-      if (n === 4) {
-        crowd(geometry, material, -1e9, 120, l, n);
-        continue;
-      }
-      crowd(geometry, material, -1e9, n === 3 ? MID : NEAR, l, n);
-      const cell = where.join(",");
-      // One crown stands in for all three birches, pulled to each one's shape.
-      const [wide, tall] = [
-        [1, 1],
-        [0.8, 1.16],
-        [1.2, 0.76],
-        [0.55, 0.26],
-      ][n];
-      const same: number[] = [];
-      for (let i = 0; i < l.length; i += 7)
-        same.push(
-          l[i],
-          l[i + 1],
-          l[i + 2],
-          l[i + 3] * wide,
-          l[i + 4],
-          (l[i + 5] * tall) / wide,
-          l[i + 6],
-        );
-      for (const map of n === 3 ? [woods] : [woods, birches]) {
-        const all = map.get(cell);
-        if (all) all.push(...same);
-        else map.set(cell, [...same]);
-      }
-    }
-    for (const l of birches.values())
-      crowd(far.birch, shapes[0].material, NEAR, MID, l);
-    const blocks = new Map<string, number[]>();
-    const block = (cell: string) =>
-      cell
-        .split(",")
-        .map((v) => Math.floor(Number(v) / 3))
-        .join(",");
-    for (const [cell, l] of woods) {
-      const key = block(cell);
-      const all = blocks.get(key);
-      if (all) all.push(...l);
-      else blocks.set(key, [...l]);
-    }
-    // Across the valley a few full trees look the same as many small ones.
-    const thinned = (l: number[], every: number, wide: number) => {
-      const some: number[] = [];
-      for (let i = 0; i < l.length; i += 7 * every)
-        some.push(
-          l[i],
-          l[i + 1],
-          l[i + 2],
-          l[i + 3] * wide,
-          l[i + 4],
-          (l[i + 5] * (1 + (wide - 1) * 0.35)) / wide,
-          l[i + 6],
-        );
-      return some;
-    };
-    const big = new Map<string, InstancedMesh>();
-    for (const [key, l] of blocks)
-      big.set(
-        key,
-        crowd(far.wood, shapes[0].material, MID, 2600, thinned(l, 4, 1.7)),
-      );
-    for (const [cell, l] of woods) {
-      crowd(far.wood, shapes[0].material, MID, 2600, thinned(l, 2, 1.3));
-      crowds[crowds.length - 1].block = big.get(block(cell));
-    }
-  }
   await breathe();
-
-  /* Guard stones along the drops, as on the real road. They aren't fixed down. */
-  const stones: {
-    x: number;
-    y: number;
-    z: number;
-    v: V3 | null;
-    turn: number;
-    size: number;
-  }[] = [];
-  for (let i = 4; i < N - 4; i++)
-    for (const q of [-1, 1]) {
-      const [c0, c1] = q < 0 ? [7, 4] : [8, 11];
-      const drop = ground.side(i, c0) - ground.side(i, c1);
-      const w = q < 0 ? road.left[i] : road.right[i];
-      const every = bridge(i) ? 1 : 3;
-      if (!(bridge(i) || drop > 1.5) || i % every) continue;
-      // As far out as there's still ground to stand on.
-      let o = bridge(i)
-        ? 2.85
-        : Math.min(Math.max(3, w), reach[q < 0 ? 0 : 1][i]);
-      const level = (d: number) =>
-        ground.height(
-          ...(roadPoint(i * STEP, d * q).slice(0, 2) as [number, number]),
-        );
-      while (o > 2.8 && level(o + 0.15) < road.z[i] - 0.35) o -= 0.15;
-      const [x, y] = roadPoint(i * STEP, o * q);
-      stones.push({
-        x,
-        y,
-        z: Math.min(level(o), road.z[i] + 0.3) + 0.12,
-        v: null,
-        turn: noise(i, q + 3) * 6,
-        size: 0.62 + noise(i, q + 9) * 0.3,
-      });
-    }
-  const loose = new Set<number>();
-  /* Every stone on the mountain, guard stones first: how it stands, and its shade. */
-  const lying = [
-    ...stones.map((s) => [s.x, s.y, s.z, s.size, s.turn, 1.05, 0.95]),
-    ...[...lists]
-      .filter(([key]) => key.startsWith("5,"))
-      .flatMap(([, l]) =>
-        Array.from({ length: l.length / 7 }, (_, i) =>
-          l.slice(i * 7, i * 7 + 7),
-        ),
-      ),
-  ];
-  const poses = new Float32Array(lying.length * 16);
-  lying.forEach(([x, y, z, size, turn, tall], i) =>
-    matrix
-      .makeScale(size, size, size * tall)
-      .premultiply(turnM.makeRotationZ(turn))
-      .setPosition(x, y, z)
-      .toArray(poses, i * 16),
-  );
-  /** How far each shape of stone goes, metres. */
-  const REACH = lite ? [16, 60, 220, 1e9] : [34, 110, 420, 1e9];
-  const heaps = plants.far.stones.map((geometry, n) => {
-    const m = new InstancedMesh(
-      geometry,
-      plants.shapes[5].material,
-      lying.length,
-    );
-    for (let i = 0; i < lying.length; i++)
-      m.setColorAt(i, tint.setRGB(1, 1, 1));
-    m.frustumCulled = false;
-    // The light is grey and soft, so only what stands by the road needs a shadow.
-    m.castShadow = !n;
-    m.receiveShadow = n < 2;
-    m.renderOrder = -3;
-    still.add(m);
-    return m;
-  });
-  const lined = new Vector3(1e9, 0, 0);
-  let linedTo = 0;
-  /** Puts out the stones near enough to see, the nearest in full. */
-  const lineUp = (eye: Vector3, fog: number) => {
-    const limit = Math.min(2600, fog);
-    if (
-      !loose.size &&
-      eye.distanceToSquared(lined) < 16 &&
-      Math.abs(limit - linedTo) < 30
-    )
-      return;
-    lined.copy(eye);
-    linedTo = limit;
-    const most = limit * limit;
-    const n = heaps.map(() => 0);
-    for (let i = 0; i < lying.length; i++) {
-      const o = i * 16;
-      const d =
-        (poses[o + 12] - eye.x) ** 2 +
-        (poses[o + 13] - eye.y) ** 2 +
-        (poses[o + 14] - eye.z) ** 2;
-      if (d > most) continue;
-      let k = 0;
-      while (d > REACH[k] ** 2) k++;
-      const at = n[k]++;
-      const to = heaps[k].instanceMatrix.array as Float32Array;
-      for (let q = 0; q < 16; q++) to[at * 16 + q] = poses[o + q];
-      const shade = heaps[k].instanceColor!.array as Float32Array;
-      const tone = lying[i][6];
-      shade[at * 3] = shade[at * 3 + 1] = tone;
-      shade[at * 3 + 2] = tone * 1.03;
-    }
-    heaps.forEach((m, k) => {
-      m.count = n[k];
-      m.visible = n[k] > 0;
-      for (const [a, each] of [
-        [m.instanceMatrix, 16],
-        [m.instanceColor!, 3],
-      ] as const) {
-        a.clearUpdateRanges();
-        a.addUpdateRange(0, n[k] * each);
-        a.needsUpdate = true;
-      }
-    });
-  };
-  // Norway's passing-place signs.
-  {
-    const c = document.createElement("canvas");
-    c.width = c.height = 128;
-    const x = c.getContext("2d")!;
-    x.fillStyle = "#f2f4f5";
-    x.fillRect(0, 0, 128, 128);
-    x.fillStyle = "#17479e";
-    x.fillRect(7, 7, 114, 114);
-    x.fillStyle = "#f2f4f5";
-    x.font = "700 92px Arial, sans-serif";
-    x.textAlign = "center";
-    x.textBaseline = "middle";
-    x.fillText("M", 64, 70);
-    const t = new Texture(c);
-    t.colorSpace = SRGBColorSpace;
-    t.needsUpdate = true;
-    const face = inFog(new MeshLambertMaterial({ map: t }));
-    const back = inFog(new MeshLambertMaterial({ color: "#8f9498" }));
-    for (const p of SPOTS) {
-      const w = road.right[Math.round(p.from / STEP)];
-      const [px, py] = roadPoint(p.from - 3, Math.max(3.2, w + 0.1));
-      const s = new Group();
-      const h = headingAt(p.from);
-      const front = new Mesh(new PlaneGeometry(0.62, 0.62), face);
-      front.rotation.set(Math.PI / 2, 0, 0);
-      front.position.set(0, -0.012, 2.0);
-      const rear = new Mesh(new PlaneGeometry(0.62, 0.62), back);
-      rear.rotation.set(-Math.PI / 2, 0, 0);
-      rear.position.set(0, 0.012, 2.0);
-      const post = new Mesh(new PlaneGeometry(0.06, 2.3), back);
-      post.rotation.set(Math.PI / 2, 0, 0);
-      post.position.set(0, 0, 1.12);
-      s.add(front, rear, post);
-      s.position.set(px, py, ground.height(px, py));
-      s.rotation.z = h - Math.PI / 2;
-      still.add(s);
-    }
-  }
 
   /* --------------------------------------------------------------- light */
 
@@ -1168,6 +388,29 @@ void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x
   const beam = new SpotLight("#ffe9c4", 0, 95, 0.52, 0.65, 0.65);
   const theirs = new SpotLight("#ffe9c4", 0, 60, 0.6, 0.8, 1.2);
   scene.add(hemi, sun, sun.target, beam, beam.target, theirs, theirs.target);
+
+  // How many lamps are lit is part of each shader, so it's settled first.
+  beam.visible = theirs.visible = dark;
+  /* The graphics chip can start on the ground's and the plants' shaders while
+     everything else is made: each is drawn on one triangle for now. */
+  const [landMat, stripMat] = [groundMat(false), groundMat(true)];
+  const early = new Group();
+  {
+    const speck = new BufferGeometry();
+    speck.setAttribute("position", new BufferAttribute(new Float32Array(9), 3));
+    speck.setAttribute("normal", new BufferAttribute(new Float32Array(9), 3));
+    speck.setAttribute("aRoad", new BufferAttribute(new Float32Array(12), 4));
+    for (const m of [landMat, stripMat]) early.add(new Mesh(speck, m));
+    for (const n of [0, 4, 5]) {
+      const { geometry, material } = plants.shapes[n];
+      const m = new InstancedMesh(geometry, material, 1);
+      m.setColorAt(0, new Color());
+      early.add(m);
+    }
+    scene.add(early);
+    gl.compile(scene, camera);
+  }
+  await breathe();
 
   /* The sky, and the same sky for the car to reflect. */
   const skyMat = new ShaderMaterial({
@@ -1203,7 +446,10 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
     );
     return pmrem.fromScene(s, 0.012).texture;
   };
-  const skies = [reflect(false), reflect(true)];
+  /** The sky a car reflects, by day and by night: made when it's first wanted. */
+  const skies: (Texture | undefined)[] = [];
+  const skyAt = (n: number): Texture => (skies[n] ??= reflect(n === 1));
+  const firstSky = skyAt(dark ? 1 : 0);
   await breathe();
 
   /* ------------------------------------------------------------ vehicles */
@@ -1228,11 +474,12 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
         }
       }
     });
-  const car: CarModel = makeCar(skies[0]);
+  const car: CarModel = makeCar(firstSky);
   dress(car.group);
   scene.add(car.group);
+  await breathe();
   const fleet: TruckModel[] = [0, 1, 2].map((n) => {
-    const t = makeTruck(n, skies[0]);
+    const t = makeTruck(n, firstSky);
     dress(t.group);
     t.group.visible = false;
     scene.add(t.group);
@@ -1443,12 +690,294 @@ void main(){ vec3 d=normalize(v); float a=atan(d.z,d.x); vec3 sky=mix(vec3(0.72,
     // By day nothing should pay for lamps that are off.
     beam.visible = theirs.visible = dark;
     skyMat.uniforms.uNight.value = night;
-    for (const m of shinies) m.envMap = skies[night];
+    for (const m of shinies) m.envMap = skyAt(night);
     for (const f of lightsOf) f(dark ? 0.1 : 1);
     puffMat.uniforms.uLight.value = dark ? 0.14 : 1;
     car.lamp.emissiveIntensity = dark ? 5 : 0.35;
     for (const t of fleet) t.lamps.emissiveIntensity = dark ? 9 : 3;
   };
+  /* ------------------------------------------------------------ the ground */
+
+  // The car's, the trucks' and the sky's, while the ground is on its way.
+  gl.compile(scene, camera);
+  const { laid, plan, far, strip, scans, bumps, relief } = await digging;
+  scene.remove(early);
+  const ground = makeTerrain(laid, far, strip);
+
+  const layers = (p: Pixels & { d: Uint8Array }, srgb: boolean) => {
+    const t = new DataArrayTexture(
+      p.d as Uint8Array<ArrayBuffer>,
+      p.w,
+      p.w,
+      p.h / p.w,
+    );
+    t.format = RGBAFormat;
+    t.type = UnsignedByteType;
+    t.wrapS = t.wrapT = RepeatWrapping;
+    t.minFilter = LinearMipmapLinearFilter;
+    t.magFilter = LinearFilter;
+    t.generateMipmaps = true;
+    t.anisotropy = lite ? 2 : 4;
+    if (srgb) t.colorSpace = SRGBColorSpace;
+    t.needsUpdate = true;
+    return t;
+  };
+  U.uTex.value = layers(scans, true);
+  U.uNor.value = layers(bumps, false);
+  const rel = new Texture(relief);
+  rel.flipY = false;
+  rel.minFilter = LinearMipmapLinearFilter;
+  rel.anisotropy = 4;
+  rel.needsUpdate = true;
+  U.uRelief.value = rel;
+  const single = (d: Uint8Array, w: number, h: number) => {
+    const t = new DataTexture(
+      d as Uint8Array<ArrayBuffer>,
+      w,
+      h,
+      RedFormat,
+      UnsignedByteType,
+    );
+    t.unpackAlignment = 1;
+    t.minFilter = t.magFilter = LinearFilter;
+    t.needsUpdate = true;
+    return t;
+  };
+  const cloudy = single(laid.noise, NOISE, NOISE);
+  cloudy.wrapS = cloudy.wrapT = RepeatWrapping;
+  U.uNoise.value = cloudy;
+  const landTex = new DataTexture(
+    laid.land as Uint8Array<ArrayBuffer>,
+    cols,
+    rows,
+    RGBAFormat,
+    UnsignedByteType,
+  );
+  landTex.minFilter = landTex.magFilter = LinearFilter;
+  landTex.needsUpdate = true;
+  U.uLand.value = landTex;
+  U.uCover.value = single(plan.d, plan.w, plan.h);
+
+  const add = (
+    geometry: BufferGeometry,
+    material: Material,
+    order: number,
+  ): void => {
+    const m = new Mesh(geometry, material);
+    m.receiveShadow = true;
+    m.renderOrder = order;
+    pieces.push(m);
+    still.add(m);
+  };
+  {
+    const { p, n, patches } = laid.walls;
+    const parts = {
+      position: new BufferAttribute(p, 3),
+      normal: new BufferAttribute(n, 3),
+    };
+    for (const q of patches) add(patch(q, parts), landMat, -1);
+  }
+  /* The road and its sides: 17 points across every 2 m. */
+  {
+    const { p, n, r, patches } = laid.strip;
+    const parts = {
+      position: new BufferAttribute(p, 3),
+      normal: new BufferAttribute(n, 3),
+      aRoad: new BufferAttribute(r, 4),
+    };
+    for (const q of patches) add(patch(q, parts), stripMat, -2);
+  }
+  /* The mountains further off. */
+  const hills = new BufferGeometry();
+  hills.setAttribute("position", new BufferAttribute(laid.hills.p, 3));
+  hills.setAttribute("normal", new BufferAttribute(laid.hills.n, 3));
+  hills.setIndex(new BufferAttribute(laid.hills.index, 1));
+  const range = new Mesh(hills, landMat);
+  still.add(range);
+  /* Rivers and falls. */
+  {
+    const w = new BufferGeometry();
+    w.setAttribute("position", new BufferAttribute(laid.rivers.p, 3));
+    w.setAttribute("aRun", new BufferAttribute(laid.rivers.run, 3));
+    w.setIndex(new BufferAttribute(laid.rivers.index, 1));
+    const water = new ShaderMaterial({
+      uniforms: { ...U, uLight: { value: 1 } },
+      vertexShader:
+        "attribute vec3 aRun; varying vec3 vRun; varying vec3 vWP; void main(){ vRun=aRun; vWP=position; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.0); }",
+      fragmentShader: `${FOG} varying vec3 vRun; uniform float uLight;
+void main(){ float s=vRun.z; float v=uTime*(1.6+7.0*s); float a=soft(vec2(vRun.x*2.6,(vRun.y-v)*0.55)); float b=soft(vec2(vRun.x*6.0+3.0,(vRun.y-v*1.25)*1.5)); float c=soft(vec2(vRun.x*14.0,(vRun.y-v*1.5)*3.2));
+ float foam=smoothstep(0.62-0.55*s,0.86-0.4*s,a*0.5+b*0.3+c*0.2+0.18*s); vec3 col=mix(vec3(0.16,0.29,0.31),vec3(0.30,0.46,0.47),a); col=mix(col,vec3(0.90,0.94,0.96)*(0.82+0.18*c),foam)*uLight;
+ float edge=1.0-smoothstep(0.62,1.0,abs(vRun.x)+(b-0.5)*0.5); if(edge<0.04) discard; gl_FragColor=vec4(col,edge); ${FOG_END} }`,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+    });
+    still.add(new Mesh(w, water));
+    lightsOf.push((v) => (water.uniforms.uLight.value = v));
+  }
+  await breathe();
+
+  /* What the car can hit: birches, which give, and stones, which don't. */
+  const solid = new Map<string, Thing[]>();
+  for (let i = 0; i < laid.solid.length; i += 6) {
+    const [x, y, z, r, tall, gives] = laid.solid.subarray(i, i + 6);
+    const k = `${Math.floor(x / 6)},${Math.floor(y / 6)}`;
+    const t: Thing = { x, y, z, r, tall, gives: gives === 1 };
+    const at = solid.get(k);
+    if (at) at.push(t);
+    else solid.set(k, [t]);
+  }
+  await breathe();
+
+  /* One square's worth of one thing, at the size it's drawn from here. Things
+     nearest the camera get every triangle, and those across the valley a few. */
+  const crowds: {
+    mesh: InstancedMesh;
+    at: Vector3;
+    r: number;
+    from: number;
+    to: number;
+    /** The block it's part of, drawn in its place once all of it is far enough. */
+    block?: InstancedMesh;
+  }[] = [];
+  for (const c of laid.crowds) {
+    const own = typeof c.what === "number" ? plants.shapes[c.what] : null;
+    const geometry = own?.geometry ?? plants.far[c.what as "birch" | "wood"];
+    const m = new InstancedMesh(
+      geometry,
+      own?.material ?? plants.shapes[0].material,
+      0,
+    );
+    m.instanceMatrix = new InstancedBufferAttribute(c.poses, 16);
+    m.instanceColor = new InstancedBufferAttribute(c.shades, 3);
+    m.count = c.poses.length / 16;
+    if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+    m.boundingSphere = ballOf(geometry.boundingSphere!, c.poses);
+    m.receiveShadow = c.what === 4;
+    m.renderOrder = -3;
+    still.add(m);
+    const { center, radius } = m.boundingSphere;
+    crowds.push({
+      mesh: m,
+      at: center,
+      r: radius,
+      from: c.from,
+      to: c.to,
+      block: c.block === undefined ? undefined : crowds[c.block].mesh,
+    });
+  }
+  await breathe();
+
+  const stones = laid.guards.map((s) => ({ ...s, v: null as V3 | null }));
+  const loose = new Set<number>();
+  const { poses, tones } = laid.lying;
+  const matrix = new Matrix4();
+  const [turnM, tint] = [new Matrix4(), new Color()];
+  /** How far each shape of stone goes, metres. */
+  const REACH = lite ? [16, 60, 220, 1e9] : [34, 110, 420, 1e9];
+  const heaps = plants.far.stones.map((geometry, n) => {
+    const m = new InstancedMesh(
+      geometry,
+      plants.shapes[5].material,
+      tones.length,
+    );
+    for (let i = 0; i < tones.length; i++)
+      m.setColorAt(i, tint.setRGB(1, 1, 1));
+    m.frustumCulled = false;
+    // The light is grey and soft, so only what stands by the road needs a shadow.
+    m.castShadow = !n;
+    m.receiveShadow = n < 2;
+    m.renderOrder = -3;
+    still.add(m);
+    return m;
+  });
+  const lined = new Vector3(1e9, 0, 0);
+  let linedTo = 0;
+  /** Puts out the stones near enough to see, the nearest in full. */
+  const lineUp = (eye: Vector3, fog: number) => {
+    const limit = Math.min(2600, fog);
+    if (
+      !loose.size &&
+      eye.distanceToSquared(lined) < 16 &&
+      Math.abs(limit - linedTo) < 30
+    )
+      return;
+    lined.copy(eye);
+    linedTo = limit;
+    const most = limit * limit;
+    const n = heaps.map(() => 0);
+    for (let i = 0; i < tones.length; i++) {
+      const o = i * 16;
+      const d =
+        (poses[o + 12] - eye.x) ** 2 +
+        (poses[o + 13] - eye.y) ** 2 +
+        (poses[o + 14] - eye.z) ** 2;
+      if (d > most) continue;
+      let k = 0;
+      while (d > REACH[k] ** 2) k++;
+      const at = n[k]++;
+      const to = heaps[k].instanceMatrix.array as Float32Array;
+      for (let q = 0; q < 16; q++) to[at * 16 + q] = poses[o + q];
+      const shade = heaps[k].instanceColor!.array as Float32Array;
+      const tone = tones[i];
+      shade[at * 3] = shade[at * 3 + 1] = tone;
+      shade[at * 3 + 2] = tone * 1.03;
+    }
+    heaps.forEach((m, k) => {
+      m.count = n[k];
+      m.visible = n[k] > 0;
+      for (const [a, each] of [
+        [m.instanceMatrix, 16],
+        [m.instanceColor!, 3],
+      ] as const) {
+        a.clearUpdateRanges();
+        a.addUpdateRange(0, n[k] * each);
+        a.needsUpdate = true;
+      }
+    });
+  };
+  // Norway's passing-place signs.
+  {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const x = c.getContext("2d")!;
+    x.fillStyle = "#f2f4f5";
+    x.fillRect(0, 0, 128, 128);
+    x.fillStyle = "#17479e";
+    x.fillRect(7, 7, 114, 114);
+    x.fillStyle = "#f2f4f5";
+    x.font = "700 92px Arial, sans-serif";
+    x.textAlign = "center";
+    x.textBaseline = "middle";
+    x.fillText("M", 64, 70);
+    const t = new Texture(c);
+    t.colorSpace = SRGBColorSpace;
+    t.needsUpdate = true;
+    const face = inFog(new MeshLambertMaterial({ map: t }));
+    const back = inFog(new MeshLambertMaterial({ color: "#8f9498" }));
+    for (const p of SPOTS) {
+      const w = road.right[Math.round(p.from / STEP)];
+      const [px, py] = roadPoint(p.from - 3, Math.max(3.2, w + 0.1));
+      const s = new Group();
+      const h = headingAt(p.from);
+      const front = new Mesh(new PlaneGeometry(0.62, 0.62), face);
+      front.rotation.set(Math.PI / 2, 0, 0);
+      front.position.set(0, -0.012, 2.0);
+      const rear = new Mesh(new PlaneGeometry(0.62, 0.62), back);
+      rear.rotation.set(-Math.PI / 2, 0, 0);
+      rear.position.set(0, 0.012, 2.0);
+      const post = new Mesh(new PlaneGeometry(0.06, 2.3), back);
+      post.rotation.set(Math.PI / 2, 0, 0);
+      post.position.set(0, 0, 1.12);
+      s.add(front, rear, post);
+      s.position.set(px, py, ground.height(px, py));
+      s.rotation.z = h - Math.PI / 2;
+      still.add(s);
+    }
+  }
+
   theme(dark);
 
   /* ------------------------------------------------------------- drawing */

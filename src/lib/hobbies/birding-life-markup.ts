@@ -7,6 +7,7 @@
  *
  * Counts read one way everywhere, ×2 (the November 2026 review, TTT-18).
  */
+import { commas } from "../plain-format";
 import { monthYear, type FamilyGroup, type Species } from "./birding-inat";
 
 type AttrValue = string | number | null | undefined | false;
@@ -74,7 +75,7 @@ function sightingUrl(s: Species, userId: string): string {
 
 /** "242 species", "1,001 species". */
 export function speciesCount(n: number): string {
-  return `${n.toLocaleString("en-US")} species`;
+  return `${commas(n)} species`;
 }
 
 /** How many times I've logged it: ×2 on screen, words for a screen reader. */
@@ -128,7 +129,7 @@ export function featuredCard(s: Species, userId: string): Markup {
       h(
         "p",
         { class: "text-[11px] leading-snug text-ink-2" },
-        `Globally uncommon · ~${s.globalCount.toLocaleString("en-US")} records on iNaturalist`,
+        `Globally uncommon · ~${commas(s.globalCount)} records on iNaturalist`,
       ),
       h(
         "div",

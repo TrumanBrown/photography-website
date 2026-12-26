@@ -14,7 +14,8 @@ import { describe, expect, it } from "vitest";
 const HOBBIES: Record<string, string[]> = {
   section: [
     "src/pages/hobbies/index.astro",
-    "src/pages/hobbies/[slug].astro",
+    "src/layouts/HobbyLayout.astro",
+    "src/layouts/GameLayout.astro",
     "src/components/HobbyCard.astro",
     "src/components/HobbyBand.astro",
     "src/lib/hobbies.ts",

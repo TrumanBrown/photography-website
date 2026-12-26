@@ -80,9 +80,24 @@ What has caused every gap so far, and the fix:
 | A page's own loop, or a watcher on `<html>`'s classes, running under a scene that covers it                                  | keep still while `covered()`, and react only to the change you care about                                                                      |
 | A canvas on the GPU drawn into one kept on the CPU (or the other way) moves its pixels across every frame                    | keep them on the same side: Narrow nature's map tiles follow the map canvas (`day-list-map.ts`)                                                |
 | Something waits for a page's scripts, which arrive in rounds as each import is found                                         | every page lists its scripts as modulepreloads (`scripts/modulepreload.mjs`), and a hover fetches them ahead (`prefetchPage` in `open.ts`)     |
-| `new AudioContext()` on the first tap opens the audio device on the main thread (80 ms)                                      | make it once the page is idle and still, and only resume it on the tap (`prepareSound` in `puzzle-sound.ts`)                                   |
+| `new AudioContext()` opens the speakers on the main thread (60 to 190 ms)                                                    | `openAudio` in `src/lib/audio-device.ts`: made with no output (`sinkId: { type: "none" }`), 1 ms, then pointed at the speakers with `setSinkId("")`, which waits in the background |
 | three.js `compileAsync` before a first frame never resolving in Safari, which can leave shaders unfinished until something draws | cap the wait and draw anyway (300 ms in `camera3d.ts`, front-door lesson 19)                                                                    |
 | A photo shown before it's decoded (a crossfade, PhotoSwipe's current slide), or a huge original swapped in mid-motion        | `img.decode()` before it shows (`LeadPhoto.astro`, `contentAppendImage` in `Lightbox.astro`), and swap big images when nothing moves           |
+
+## Start-up time
+
+Motion can only be smooth once the page's own thread is free. What filled it, and the fix (2026-12-26, all measured at a quarter of a laptop's speed, about a slow phone):
+
+| Cause | Fix |
+| --- | --- |
+| The first `Intl` formatter or `toLocaleString` loads the browser's language data: 105 to 125 ms | `commas`, `monthDay`, `weekdayDate` in `src/lib/plain-format.ts` |
+| Reading the page's layout after each write (`offsetHeight` after `style.setProperty`): Narrow nature laid itself out five times, 530 ms | read everything once, then write everything once (`layout` in `day-list.ts`) |
+| Text laid out in a fallback font, then again in its own | `BaseLayout` preloads the fonts, and `/fonts/*` is cached for a year, so a new version needs a new file name |
+| Arithmetic: Trollstigen's survey, 20,000 plants and stones | a worker that hands back typed arrays (`src/lib/trollstigen/groundwork.ts`), with the page building what doesn't need them meanwhile |
+| Shaders compiled at the end, with everyone waiting | start them first on one triangle each (`early` in `trollstigen/scene.ts`). How many lights are on is part of each shader, so set that before |
+| Everything on a page asked for at once | what's on the screen first, `fetchPriority = "high"`, and the rest nearest first once that has arrived (`placeCards` in `everest/climb.ts`) |
+
+To find the next one: build with `minify: false` into a second folder, serve it, and run `mocks/site-review-2026-12-25/tools/wprof.mjs 4 6000 <path>` (each long block, by function), `wstyle.mjs` (forced layouts and who forced them) and `wwhy.mjs` (what the largest picture waited for on a slow line).
 
 ## Rapid clicks and reduced motion
 

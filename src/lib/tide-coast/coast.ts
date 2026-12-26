@@ -8,6 +8,7 @@
  *
  * Mounted by src/components/hobbies/TideCoast.astro.
  */
+import { commas } from "../plain-format";
 import { SPECIES } from "../hobbies/tidepool-species";
 import { hex, type RGB } from "../hobbies/real-view";
 import { prefersReducedMotion } from "../motion";
@@ -23,8 +24,12 @@ const MAX = 14;
 /** Salt Creek's Tongue Point: open to everyone, and a lot has been logged there. */
 const START = { lat: 48.1663, lng: -123.7015 };
 
-const fmt = (o: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat("en-US", { timeZone: ZONE, ...o });
+/** Made the first time it's used: the coast sits below the fold. */
+const fmt = (o: Intl.DateTimeFormatOptions) => {
+  let made: Intl.DateTimeFormat | undefined;
+  return () =>
+    (made ??= new Intl.DateTimeFormat("en-US", { timeZone: ZONE, ...o }));
+};
 const TIME = fmt({ hour: "numeric", minute: "2-digit" });
 const DATE = fmt({ weekday: "long", month: "long", day: "numeric" });
 const SHORT = fmt({ weekday: "short", month: "short", day: "numeric" });
@@ -35,22 +40,25 @@ const CLOCK = fmt({
   hourCycle: "h23",
 });
 const time = (ms: number) =>
-  TIME.format(ms).replace(
-    /\s?([AP])M/,
-    (_, a: string) => ` ${a.toLowerCase()}m`,
-  );
+  TIME()
+    .format(ms)
+    .replace(/\s?([AP])M/, (_, a: string) => ` ${a.toLowerCase()}m`);
 const feet = (v: number) =>
   `${v < -0.05 ? "−" : ""}${Math.abs(v).toFixed(1)} ft`;
 /** The Pacific midnight that a moment's day began at. */
 function midnight(ms: number): number {
   const p = Object.fromEntries(
-    CLOCK.formatToParts(ms).map((x) => [x.type, Number(x.value)]),
+    CLOCK()
+      .formatToParts(ms)
+      .map((x) => [x.type, Number(x.value)]),
   );
   const back =
     ms - (p.hour * 3600 + p.minute * 60 + p.second) * 1000 - (ms % 1000);
   // The clocks change at 2 am, so that day's midnight is an hour off by the sum above.
   const h = Number(
-    CLOCK.formatToParts(back).find((x) => x.type === "hour")!.value,
+    CLOCK()
+      .formatToParts(back)
+      .find((x) => x.type === "hour")!.value,
   );
   return h === 23 ? back + 3600000 : h === 1 ? back - 3600000 : back;
 }
@@ -486,7 +494,7 @@ async function start(root: HTMLElement): Promise<void> {
       return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="var(--ink)"/><text class="tc-pt" x="${at.toFixed(1)}" y="${(t.high ? y - 8 : y + 16).toFixed(1)}" text-anchor="${end}">${feet(t.ft)}, ${time(t.at)}</text>`;
     });
     box.innerHTML =
-      `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Tide on ${DATE.format(day + DAY / 2)}: ${turns.map((t) => `${t.high ? "high" : "low"} ${feet(t.ft)} at ${time(t.at)}`).join(", ")}">` +
+      `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Tide on ${DATE().format(day + DAY / 2)}: ${turns.map((t) => `${t.high ? "high" : "low"} ${feet(t.ft)} at ${time(t.at)}`).join(", ")}">` +
       `<rect x="0" y="${top}" width="${X(sun.rise).toFixed(1)}" height="${foot - top}" fill="var(--band)"/><rect x="${X(sun.set).toFixed(1)}" y="${top}" width="${(w - X(sun.set)).toFixed(1)}" height="${foot - top}" fill="var(--band)"/>` +
       `<path d="M0 ${Y(0).toFixed(1)}H${w}" stroke="var(--rule)" fill="none"/>${Math.abs(v[n - 1]) > 3 ? `<text x="${w}" y="${(Y(0) - 4).toFixed(1)}" text-anchor="end">0 ft</text>` : `<text x="0" y="${(Y(0) - 4).toFixed(1)}">0 ft</text>`}` +
       `<path d="${line}" stroke="#3f83b0" stroke-width="2" fill="none"/>` +
@@ -497,7 +505,7 @@ async function start(root: HTMLElement): Promise<void> {
       hours.join("") +
       "</svg>";
     $("day").textContent =
-      `${now > day && now < to ? "Today, " : ""}${DATE.format(day + DAY / 2)}`;
+      `${now > day && now < to ? "Today, " : ""}${DATE().format(day + DAY / 2)}`;
   }
   /** The next five lows under 0 ft between sunrise and sunset. */
   function goodLows(): Turnover[] {
@@ -525,7 +533,7 @@ async function start(root: HTMLElement): Promise<void> {
             b.type = "button";
             b.setAttribute("aria-pressed", String(midnight(t.at) === day));
             b.append(
-              ...[SHORT.format(t.at), time(t.at), feet(t.ft)].map((s) =>
+              ...[SHORT().format(t.at), time(t.at), feet(t.ft)].map((s) =>
                 Object.assign(document.createElement("span"), {
                   textContent: s,
                 }),
@@ -554,7 +562,7 @@ async function start(root: HTMLElement): Promise<void> {
 
   const first = $<HTMLSelectElement>("first");
   const last = $<HTMLSelectElement>("last");
-  const thisMonth = Number(fmt({ month: "numeric" }).format(Date.now()));
+  const thisMonth = Number(fmt({ month: "numeric" })().format(Date.now()));
   first.value = String(((thisMonth + 10) % 12) + 1);
   last.value = String((thisMonth % 12) + 1);
   const MONTH = (m: string) => first.options[Number(m) - 1].text;
@@ -601,7 +609,7 @@ async function start(root: HTMLElement): Promise<void> {
         text.append(
           Object.assign(document.createElement("b"), { textContent: an.n }),
           Object.assign(document.createElement("small"), {
-            textContent: `Logged ${n === 1 ? "once" : `${n.toLocaleString("en-US")} times`}`,
+            textContent: `Logged ${n === 1 ? "once" : `${commas(n)} times`}`,
           }),
           ...(an.by
             ? [

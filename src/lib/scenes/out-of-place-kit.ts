@@ -1,3 +1,4 @@
+import { commas } from "../plain-format";
 import type { Painter } from "./engine";
 import {
   apply,
@@ -107,7 +108,7 @@ export function tape(km: number, steps = 18): string[] {
   for (let i = 0; i <= steps; i++) {
     const v =
       i === steps ? mi : Math.round((mi * easeOut(i / steps, 2.6)) / 10) * 10;
-    out.push(`${v.toLocaleString("en-US")} mi`);
+    out.push(`${commas(v)} mi`);
   }
   return out;
 }

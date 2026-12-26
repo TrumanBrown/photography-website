@@ -211,6 +211,9 @@ const UNLIT: RGB = [1, 1, 1];
 const MOON = [0.48 * 1.3, 0.56 * 1.3, 0.72 * 1.3];
 export const VIEW_ROWS = 16;
 
+/** Snow, bubbles, pollen and spray on the screen at once. */
+export const MOST_DOTS = 420;
+
 export class Picture {
   private readonly gl: WebGL2RenderingContext;
   private readonly sky: Program;
@@ -267,6 +270,10 @@ export class Picture {
     this.cloudData = gl.createBuffer()!;
     gl.bindVertexArray(this.cloud);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.cloudData);
+    // Made once at its largest. Given a new size every frame, Safari's engine
+    // checked the draw against the last one and threw it out, and its snow,
+    // bubbles and pollen never showed (2026-12-26).
+    gl.bufferData(gl.ARRAY_BUFFER, MOST_DOTS * 32, gl.DYNAMIC_DRAW);
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0);
     gl.enableVertexAttribArray(1);
@@ -583,7 +590,7 @@ export class Picture {
     this.use(this.dots);
     gl.bindVertexArray(this.cloud);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.cloudData);
-    gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, n * 8), gl.DYNAMIC_DRAW);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, n * 8);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.drawArrays(gl.POINTS, 0, n);

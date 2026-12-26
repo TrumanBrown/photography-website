@@ -17,8 +17,8 @@ Textures download once from Poly Haven into ~/.cache/tidepool/tex (or
 $TIDEPOOL_TEX). Colonies stamped from animal cutouts (mussels, goosenecks,
 aggregating anemones) use public/tidepool/<v>/animals/ when it exists.
 
-Output: public/tidepool/<v>/<beach>/ with base.webp (the lit ground), water.png
-(water depth at half size, 0 where dry), labels.png (what's where, at half size,
+Output: public/tidepool/<v>/<beach>/ with base.webp (the lit ground), water.webp
+(water depth at half size, 0 where dry), labels.webp (what's where, at half size,
 indices into `labels` in beach.json), one top and one underside sprite per
 loose rock, and beach.json. Bump VERSION when the art changes, since the files
 are served with a one-year cache (staticwebapp.config.json).
@@ -515,8 +515,8 @@ def finish(F: Field):
     half = (W // 2, H // 2)
     wat = cv2.resize(F.water, half, interpolation=cv2.INTER_AREA)
     wat = np.where(wat > 0.004, np.clip(wat, 1 / 255, 1), 0)
-    Image.fromarray((wat * 255).astype(np.uint8)).save(F.out / "water.png", optimize=True)
-    Image.fromarray(cv2.resize(F.lab, half, interpolation=cv2.INTER_NEAREST)).save(F.out / "labels.png", optimize=True)
+    Image.fromarray((wat * 255).astype(np.uint8)).convert("RGB").save(F.out / "water.webp", lossless=True, quality=100, method=6)
+    Image.fromarray(cv2.resize(F.lab, half, interpolation=cv2.INTER_NEAREST)).convert("RGB").save(F.out / "labels.webp", lossless=True, quality=100, method=6)
     for k in F.slots:
         F.rng.shuffle(F.slots[k])
     meta = dict(name=F.name, title=F.title, W=W, H=H, pxcm=F.pxcm, labels=LABELS, rocks=F.rocks,

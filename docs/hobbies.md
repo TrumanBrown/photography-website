@@ -16,7 +16,7 @@ This doc covers how the section is wired, how to add a hobby, the conventions ev
 | Content (one per hobby)     | `src/content/hobbies/<slug>.json`, a committed content collection                                                                                                                                                        |
 | Schema                      | [src/content.config.ts](../src/content.config.ts) → `hobbies` collection                                                                                                                                                 |
 | Landing grid                | [src/pages/hobbies/index.astro](../src/pages/hobbies/index.astro)                                                                                                                                                        |
-| Per-hobby page              | [src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro)                                                                                                                                                  |
+| Per-hobby page | One small file each in `src/pages/hobbies/` (`fishing.astro`), which puts the hobby's toy in [HobbyLayout.astro](../src/layouts/HobbyLayout.astro), or a game in [GameLayout.astro](../src/layouts/GameLayout.astro) |
 | Card                        | [src/components/HobbyCard.astro](../src/components/HobbyCard.astro)                                                                                                                                                      |
 | Card opening scenes         | [src/lib/scenes/](../src/lib/scenes/), see [Opening scenes](#opening-scenes)                                                                                                                                             |
 | Slug, sort, card verbs      | [src/lib/hobbies.ts](../src/lib/hobbies.ts)                                                                                                                                                                              |
@@ -56,11 +56,20 @@ The `sections.hobbies` flag only controls the header nav link (discoverability).
 
 2. **(Optional) build the interactive island**: see the pattern below. If you only want a static page (text/photos), skip this and leave `interactive` unset.
 
-3. **Wire the island** in [src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro): import the component and add a branch:
+3. **Give it its page**, `src/pages/hobbies/<slug>.astro`. The layout does the header, the intro, the photos and the video, and the toy goes inside:
 
    ```astro
-   {interactive === "pixel-hike" && <PixelHike />}
+   ---
+   import HobbyLayout from "@/layouts/HobbyLayout.astro";
+   import PixelHike from "@/components/hobbies/PixelHike.astro";
+   ---
+
+   <HobbyLayout slug="hiking">
+     <PixelHike />
+   </HobbyLayout>
    ```
+
+   Whatever else its JSON has (`trails`, `lifeList`, `inaturalist`, `herpMap`) goes in the `before-photos` or `after` slot. A game uses `GameLayout`, with `full` when it takes the whole screen. Every hobby has a file of its own so its page loads only its own styles: one page for all of them sent every visitor all fifteen hobbies' styles, 25 KB compressed before anything could show (2026-12-26). `npm test` fails when a hobby has no page, or its page leaves out something its JSON has.
 
 4. **(Optional) give the card an opening scene** in `src/lib/scenes/`, keyed by the slug in [index.ts](../src/lib/scenes/index.ts). See [Opening scenes](#opening-scenes). Without one, clicking the card plays the plain dive into its plate.
 
@@ -70,13 +79,13 @@ That's all a dependency-free hobby without a photo gallery needs. Optional media
 
 ### A card for a page outside /hobbies/
 
-Trollstigen lives at `/trollstigen/`, because it began as a link from its photos. Its entry has `"page": "/trollstigen/"`, which is where its card goes everywhere hobbies are listed (`hobbyHref` in [src/lib/hobbies.ts](../src/lib/hobbies.ts)), and `[slug].astro` builds no page for it. `/hobbies/trollstigen/` redirects there. Such a page calls `settleDots()` itself, or it stays covered after a card's plate opens it.
+Trollstigen lives at `/trollstigen/`, because it began as a link from its photos. Its entry has `"page": "/trollstigen/"`, which is where its card goes everywhere hobbies are listed (`hobbyHref` in [src/lib/hobbies.ts](../src/lib/hobbies.ts)), and it has no file in `src/pages/hobbies/`. `/hobbies/trollstigen/` redirects there. Such a page calls `settleDots()` itself, or it stays covered after a card's plate opens it.
 
 **The picture grows with the window.** Wrap a toy's picture in `<div class="big" style="--shape:1.9">` ([big.css](../src/styles/big.css), `--shape` is its width over its height) and import `@/styles/big.css`. From 1,500 px wide it outgrows the text's column, as big as the window's height allows, and it gets a **Full screen** key at every size ([big.ts](../src/lib/hobbies/big.ts)). The page itself goes full screen and the box covers it, so an animal's card or a photo still opens on top, and an iPhone, which can't go full screen, gets the same thing inside Safari. The toy has to watch its own size with a `ResizeObserver` and fill whatever it's given (`--tall` is the height to use). Pixel art gets bigger pixels, not more of them, or the view runs out at the sides. `data-key="left"` moves the key to the other corner.
 
 ### Phones: the toy first
 
-Below 640 px the toy comes straight after its title and the intro goes under it (`.toy-first` in `[slug].astro`). Safari leaves about 664 px of page on an iPhone, and with the intro on top the tide pool's beach started at 666. Birding keeps its intro first, since its toy opens by asking for a photo. Tide pooling's clues for today's three sit under the beach there too. The cards on /hobbies/ go two across with the description left off, so the page is four screens long instead of nine.
+Below 640 px the toy comes straight after its title and the intro goes under it (`.toy-first` in `HobbyLayout.astro`). Safari leaves about 664 px of page on an iPhone, and with the intro on top the tide pool's beach started at 666. Birding keeps its intro first, since its toy opens by asking for a photo. Tide pooling's clues for today's three sit under the beach there too. The cards on /hobbies/ go two across with the description left off, so the page is four screens long instead of nine.
 
 ### What downloads after the toy
 
@@ -131,7 +140,7 @@ The other shared pieces:
 - [FieldJournal.astro](../src/components/hobbies/FieldJournal.astro) and [SpecimenCard.astro](../src/components/hobbies/SpecimenCard.astro): the journal row and the reveal card shared by tide pooling and herping, driven through `data-tp-*` / `data-hp-*` hooks. The card is a modal: focus moves to its button, Escape or the scrim closes it, and focus returns.
 - Every card, on `/hobbies/` and in the home page's band, ends with the hobby's verb and an arrow ("Guess where →", "Take the wheel →"), from `hobbyVerb()` in [src/lib/hobbies.ts](../src/lib/hobbies.ts), so it says it can be played. On `/hobbies/` the verb sits at the foot of the card, so the verbs line up along a row whatever the summary's length. The `summary` above it is also the page's meta description and link-preview text.
 - [species-name.js](../src/lib/species-name.js): `speciesName()` puts a common name in sentence case and keeps proper nouns ("Western red-backed salamander", "Prince Henry's laughingthrush", "New Zealand red admiral"). Every name from iNaturalist goes through it (the birding life list and its family headings, the observations grid, the herp map, Narrow nature), and the photo captions pipeline uses the same function, so there's one list of proper nouns. A proper noun it lowercases goes in its lists, with a case in `species-name.test.ts`. Names typed into the hobby data are already sentence case, and `species-facts.test.ts` checks them.
-- The page header in [src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro): "← Things to try", a light sentence-case title, one tracked line of facts from [hobby-facts.ts](../src/lib/hobby-facts.ts) (counts are computed from each toy's data, so adding a species updates it), then the intro.
+- The page header in [HobbyLayout.astro](../src/layouts/HobbyLayout.astro): "← Things to try", a light sentence-case title, one tracked line of facts from [hobby-facts.ts](../src/lib/hobby-facts.ts) (counts are computed from each toy's data, so adding a species updates it), then the intro.
 
 ---
 
@@ -188,7 +197,7 @@ Pick one of my hikes (16 so far) and a small pixel hiker walks its real trail, w
 **Files**
 
 - [scripts/build-hikes.mjs](../scripts/build-hikes.mjs) makes the data: the trail, its heights and the view. The list of hikes is at the top of it.
-- [src/lib/hobbies/hiking-walks.json](../src/lib/hobbies/hiking-walks.json) and `public/hiking/v1/<id>.png`, what it writes.
+- [src/lib/hobbies/hiking-walks.json](../src/lib/hobbies/hiking-walks.json) and `public/hiking/v1/<id>.webp`, what it writes.
 - [src/lib/hobbies/hiking-scene.ts](../src/lib/hobbies/hiking-scene.ts), the painter: sky, view, ground, plants and the hiker, as whole pixels in a plain array.
 - [src/lib/hobbies/hiking-walk.ts](../src/lib/hobbies/hiking-walk.ts), the walk as numbers (where he is, which photo is next), and [hiking-walk.test.ts](../src/lib/hobbies/hiking-walk.test.ts), its tests with the painter's and the data's.
 - [src/lib/hobbies/hiking.ts](../src/lib/hobbies/hiking.ts), the page's behaviour, and [src/components/hobbies/PixelHike.astro](../src/components/hobbies/PixelHike.astro), the markup and each photo's links.
@@ -341,12 +350,12 @@ Nothing in a beach is a photograph of a real place. Round 1 of the mocks put the
 
 - **Surfaces are CC0 scans from Poly Haven** (polyhaven.com): `dark_rock`, `dark_rock_02`, `seaside_rock`, `rock_surface`, `rock_08`, `low_tide_rocks`, `ganges_river_pebbles`, `coast_sand_05`, `damp_beach_sand`, `aerial_beach_01` (only its ripples) and `sandstone_cracks`, each with its colour, normal and height maps. The script downloads the 2k versions once into `~/.cache/tidepool/tex` (or `$TIDEPOOL_TEX`).
 - **Each beach is laid out in code** (`build_cobble`, `build_potholes` and so on): where the pools are, the fixed stones, the loose rocks, cracks, the mussel bed, the barnacle band. The whole height field is lit by one sun from the upper left, about 35 degrees up, with cast shadows marched across it, ambient occlusion in the hollows, and wet highlights where the rock is wet. Tops of rocks dry paler and their sides stay dark.
-- **What lives on the rock is drawn on purpose**: acorn barnacles as shaded cones about a centimetre and a half across with their plates and opening, California mussels packed into a bed, aggregating anemones closed up and coated in gravel, coralline crust in the pools, green algae film, a washed-up bull kelp and eelgrass on the sand. Each goes into `labels.png`, so a tap on it is named right.
+- **What lives on the rock is drawn on purpose**: acorn barnacles as shaded cones about a centimetre and a half across with their plates and opening, California mussels packed into a bed, aggregating anemones closed up and coated in gravel, coralline crust in the pools, green algae film, a washed-up bull kelp and eelgrass on the sand. Each goes into `labels.webp`, so a tap on it is named right.
 - **Loose rocks are separate sprites**, a top and an underside, with the bed they sit on (darker, damp, a pale line where the edge sat) baked into the ground. The underside is the same stone, wet and filmed with silt, with patches of coralline crust, now and then a thin red sponge, and tube worms. `settle_falls` picks which way each one tips: onto open ground, clear of the fixed stones, the pools, the other rocks and where the others land.
 - **Slots** are the spots animals can sit, by kind (`stone`, `gap`, `puddle`, `pothole`, `bench`, `pool`, `sand`, `runnel` for shallow water over sand, `crack`, `bed-edge`, `rock`, `floor`, `ledge`), written to `beach.json` with the rocks, the seaweed anchors in the channel, and the field's scale (20 px per cm).
 - **Seaweed in the channel is drawn by the toy**, so it can sway and part: blade textures in `public/tidepool/<v>/weeds/` bent along a path slice by slice (surfgrass in tufts, kelp, rockweed hanging off the bench edge toward the water) and sea lettuce as translucent sheets.
 
-Run it with the stipple-plates venv: `~/.cache/stipple-plates/venv/bin/python scripts/tidepool/build-beaches.py [beach ...]` (about a minute and a half for all six, plus `weeds`). It writes `public/tidepool/<v>/<beach>/`: `base.webp` (the lit ground, 2400 by 1500), `water.png` (depth at half size), `labels.png` (half size), `rock<n>.webp` and `rock<n>-under.webp`, and `beach.json`. The files are served with a one-year cache (`/tidepool/*` in [staticwebapp.config.json](../staticwebapp.config.json)), so a change to the art bumps `VERSION` in both scripts and `ART_VERSION` in tidepool-beaches.ts. Move the folder with `git mv public/tidepool/v2 public/tidepool/v3` before rebuilding the beach that changed, so the files that didn't change stay the same blobs in git (v1 became v2 that way when the sandy beach was rebuilt in November 2026).
+Run it with the stipple-plates venv: `~/.cache/stipple-plates/venv/bin/python scripts/tidepool/build-beaches.py [beach ...]` (about a minute and a half for all six, plus `weeds`). It writes `public/tidepool/<v>/<beach>/`: `base.webp` (the lit ground, 2400 by 1500), `water.webp` (depth at half size), `labels.webp` (half size), `rock<n>.webp` and `rock<n>-under.webp`, and `beach.json`. The files are served with a one-year cache (`/tidepool/*` in [staticwebapp.config.json](../staticwebapp.config.json)), so a change to the art bumps `VERSION` in both scripts and `ART_VERSION` in tidepool-beaches.ts. Move the folder with `git mv public/tidepool/v2 public/tidepool/v3` before rebuilding the beach that changed, so the files that didn't change stay the same blobs in git (v1 became v2 that way when the sandy beach was rebuilt in November 2026).
 
 ### The animals
 
@@ -358,7 +367,7 @@ In the toy each animal is drawn at its real size against the rest (`cm` times th
 
 ### The water
 
-The beach and everything under water draw into an offscreen canvas, and [tidepool-water.ts](../src/lib/hobbies/tidepool-water.ts) puts water over it in one WebGL pass wherever `water.png` says there's depth: the bottom bent by a moving surface, light focused into caustics on it, colour soaked up with depth (red first, then green), the sky and a sun glint on the surface, and a bright wet line at the edge. A tap on water sends rings across it. Without WebGL the same scene gets a cool tint instead. The rocks, drips, the focus ring and the wave draw on a 2D canvas on top.
+The beach and everything under water draw into an offscreen canvas, and [tidepool-water.ts](../src/lib/hobbies/tidepool-water.ts) puts water over it in one WebGL pass wherever `water.webp` says there's depth: the bottom bent by a moving surface, light focused into caustics on it, colour soaked up with depth (red first, then green), the sky and a sun glint on the surface, and a bright wet line at the edge. A tap on water sends rings across it. Without WebGL the same scene gets a cool tint instead. The rocks, drips, the focus ring and the wave draw on a 2D canvas on top.
 
 ### How a rock, a heave, a find and a new beach move
 
@@ -537,7 +546,7 @@ Things to try has three groups: **Daily puzzles** on top, **Hobbies** under them
 of /photographs/. A hobby JSON with `"kind": "puzzle"` is a daily
 puzzle: `sortHobbies` puts the puzzles first, the page shows them under their own heading, and
 their page takes the whole screen with no header or footer, as Narrow nature's does
-([src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro)). Truman picked this
+([HobbyLayout.astro](../src/layouts/HobbyLayout.astro)). Truman picked this
 over a separate top-level section on 2026-11-28: no URL moves, no new menu item, and the hobbies
 stay findable. Every count says the same thing, "6 hobbies, 5 daily puzzles and 3 photo games"
 (`thingsToTryLine` in [src/lib/hobbies.ts](../src/lib/hobbies.ts)).
@@ -1742,7 +1751,7 @@ game is switched on by this block in the hobby's JSON:
 "dayList": { "heading": "Today's list" }
 ```
 
-A hobby with it gets the game in place of the usual hobby page: `[slug].astro` hands
+A hobby with it gets the game in place of the usual hobby page: `narrow-nature.astro` hands
 [BaseLayout.astro](../src/layouts/BaseLayout.astro) `section="game"`, which leaves out the site
 header, footer and skip link, and renders only `DayList` (with the hobby's title for its h1) inside
 the `data-toy` wrapper the analytics count plays by. The hobby's `intro`, facts line and gallery
@@ -2811,7 +2820,7 @@ Left out on purpose:
 
 | Part                    | Where                                                                                                                                   |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Page entry              | `src/content/hobbies/sea-to-everest.json`, `"kind": "photos"`. `[slug].astro` gives it the whole screen, like the puzzles               |
+| Page entry              | `src/content/hobbies/sea-to-everest.json`, `"kind": "photos"`. `GameLayout` with `full` gives it the whole screen, like the puzzles               |
 | Markup and styles       | [SeaToEverest.astro](../src/components/hobbies/SeaToEverest.astro), [everest.css](../src/styles/everest.css) over `pixel-game.css`      |
 | The page's behaviour    | [climb.ts](../src/lib/everest/climb.ts): scrolling, the Climb key, the ruler, the panels, the animals and the weather                   |
 | What stands at a height | [world.ts](../src/lib/everest/world.ts): the views, the light, what the cliff is made of, the way up, the camps, the animals            |
@@ -2839,7 +2848,7 @@ To add a photo, put its session, file, height, name and place in `photos.json` a
 
 ## Photo galleries (`hobby-media`)
 
-Any hobby can show a photo gallery, a hero image up top plus a thumbnail grid, each click opening the full-resolution original in the same PhotoSwipe lightbox the photography pages use. It's driven by the optional `media` field on the hobby (`hero` + `gallery`), with `mediaTitle` setting the heading (e.g. "My tank"). The render lives in [src/pages/hobbies/[slug].astro](../src/pages/hobbies/%5Bslug%5D.astro) and only appears when `media` is present.
+Any hobby can show a photo gallery, a hero image up top plus a thumbnail grid, each click opening the full-resolution original in the same PhotoSwipe lightbox the photography pages use. It's driven by the optional `media` field on the hobby (`hero` + `gallery`), with `mediaTitle` setting the heading (e.g. "My tank"). The render lives in [HobbyLayout.astro](../src/layouts/HobbyLayout.astro) and only appears when `media` is present.
 
 **Where the photos live.** A dedicated `hobby-media` blob container (public read) holds them, separate from `originals/`. The photography prebuild scans `originals/` and turns every folder there into a photography session, so hobby photos must live elsewhere to stay off the photography side. The container is defined in [infra/modules/storage.bicep](../infra/modules/storage.bicep). The site's CSP already allows blob images, so nothing else needs changing to display them.
 

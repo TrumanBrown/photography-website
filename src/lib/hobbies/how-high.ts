@@ -40,6 +40,7 @@
  *
  * Mounted by src/components/hobbies/HowHigh.astro via [data-hh-*] hooks.
  */
+import { commas, monthDay } from "../plain-format";
 import { initUnderlineTabs, prefersReducedMotion, rollTo } from "../motion";
 import { feetToMetres, metresToFeet } from "../units";
 import { outlined, px, shade, sprite, type Frame } from "./day-list-pixel";
@@ -293,8 +294,7 @@ const esc = (s: string) =>
     /[&<>"]/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!,
   );
-const NUM = new Intl.NumberFormat("en-US");
-const count = (v: number) => NUM.format(Math.round(v));
+const count = (v: number) => commas(Math.round(v));
 /** A duration, or none under reduced motion. */
 const ms = (n: number) => (prefersReducedMotion() ? 0 : n);
 const sleep = (n: number) => new Promise<void>((r) => setTimeout(r, ms(n)));
@@ -2592,7 +2592,7 @@ export function initHowHigh(root: HTMLElement): void {
   /** The line beside the title: today's number and date, or how far through More spots. */
   function syncMeta(): void {
     if (mode === "daily") {
-      listEl!.textContent = `${list} \u00b7 ${new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric" }).format(today)}`;
+      listEl!.textContent = `${list} \u00b7 ${monthDay(today)}`;
       return;
     }
     const n = Math.max(1, more.played.indexOf(moreAt) + 1);

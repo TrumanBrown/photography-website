@@ -22,7 +22,7 @@ let run: Run;
 const seen: { t: number; p: V3; s: number; on: boolean }[] = [];
 beforeAll(async () => {
   const px = async (n: string) => {
-    const { data, info } = await sharp(`public/trollstigen/v1/${n}.png`)
+    const { data, info } = await sharp(`public/trollstigen/v1/${n}.webp`)
       .ensureAlpha()
       .raw()
       .toBuffer({ resolveWithObject: true });

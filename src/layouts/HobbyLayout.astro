@@ -1,0 +1,231 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import HobbyVideo from "@/components/hobbies/HobbyVideo.astro";
+import Lightbox from "@/components/Lightbox.astro";
+import { hobbyFacts } from "@/lib/hobby-facts";
+import { hobbyPreview } from "@/lib/hobby-preview";
+import { hobbyEntry } from "@/lib/hobby-entry";
+
+/**
+ * The page of a hobby I do: its title and intro, the toy (the slot), then its
+ * photos. Whatever else a hobby has (a life list, a map) is its own page's
+ * `after` slot, so no page carries another's styles.
+ */
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const entry = await hobbyEntry(slug);
+const { title, summary, intro, interactive, media, mediaTitle, video } =
+  entry.data;
+// A video takes the hero's place, and the hero photo joins the grid.
+const heroPhoto = video ? undefined : media?.hero;
+const galleryItems = [
+  ...(video && media?.hero ? [media.hero] : []),
+  ...(media?.gallery ?? []),
+];
+const facts = hobbyFacts(entry);
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  section="hobbies"
+  {...hobbyPreview(slug, title)}
+>
+  <article
+    class:list={[
+      "mx-auto max-w-6xl px-4 py-10 sm:px-6",
+      /* Birding's toy is a request for a photo, so what it's for comes first. */
+      interactive && interactive !== "birding" && "toy-first",
+    ]}
+  >
+    <header class="hobby-head">
+      <a href="/hobbies/" class="hobby-back">
+        ← <span class="draw">Things to try</span>
+      </a>
+      <h1>{title}</h1>
+      {facts && <p class="u-label hobby-facts">{facts}</p>}
+      {intro && <p class="hobby-intro">{intro}</p>}
+    </header>
+
+    {
+      /* data-toy: the first press inside counts as playing (src/lib/analytics.ts). */
+    }
+    <div class="toy" data-toy={slug}>
+      <slot />
+    </div>
+
+    <slot name="before-photos" />
+
+    {
+      (media?.hero || video) && (
+        <section class="mt-12" aria-label={mediaTitle ?? "Photos"}>
+          <div class="mb-4">
+            <div class="shead">
+              <h2>{mediaTitle ?? "Photos"}</h2>
+              {video && (
+                <a
+                  href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shead-link"
+                >
+                  <span class="draw">{video.linkText}</span> →
+                </a>
+              )}
+            </div>
+            {video?.caption && <p class="shead-blurb">{video.caption}</p>}
+          </div>
+          {video && (
+            <HobbyVideo
+              youtubeId={video.youtubeId}
+              title={video.title}
+              lengthSeconds={video.lengthSeconds}
+              poster={
+                media?.hero && {
+                  src: media.hero.display,
+                  width: media.hero.width,
+                  height: media.hero.height,
+                }
+              }
+            />
+          )}
+          <div id="hobby-media">
+            {heroPhoto && (
+              <a
+                href={heroPhoto.src}
+                data-pswp-width={heroPhoto.width}
+                data-pswp-height={heroPhoto.height}
+                data-pswp-caption={heroPhoto.caption ?? ""}
+                class="group block overflow-hidden border border-rule no-underline"
+                aria-label={heroPhoto.caption || "Open full-resolution photo"}
+              >
+                <img
+                  src={heroPhoto.display}
+                  alt={heroPhoto.caption ?? ""}
+                  width={heroPhoto.width}
+                  height={heroPhoto.height}
+                  loading="lazy"
+                  class="block max-h-[70vh] w-full bg-band object-cover transition-opacity duration-300 group-hover:opacity-95"
+                />
+              </a>
+            )}
+            {galleryItems.length > 0 && (
+              <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {galleryItems.map((it) => (
+                  <li>
+                    <a
+                      href={it.src}
+                      data-pswp-width={it.width}
+                      data-pswp-height={it.height}
+                      data-pswp-caption={it.caption ?? ""}
+                      class="group block overflow-hidden bg-band no-underline"
+                      aria-label={it.caption || "Open full-resolution photo"}
+                    >
+                      <img
+                        src={it.display}
+                        alt={it.caption ?? ""}
+                        loading="lazy"
+                        class="aspect-square w-full object-cover transition-opacity duration-300 group-hover:opacity-90"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <Lightbox gallerySelector="#hobby-media" />
+        </section>
+      )
+    }
+
+    <slot name="after" />
+  </article>
+</BaseLayout>
+
+<script>
+  import { initBig } from "@/lib/hobbies/big";
+
+  initBig();
+</script>
+
+<style>
+  /* Only a marker for analytics: it mustn't change the layout. */
+  .toy {
+    display: contents;
+  }
+  /* On a phone the toy comes straight after its title, and the intro under it.
+     Above it, the intro pushed tide pooling's beach off the first screen and
+     left the night drive 146 px of it (2026-12-25). */
+  @media (max-width: 639px) {
+    .toy-first {
+      display: flex;
+      flex-direction: column;
+      padding-top: 18px;
+    }
+    .toy-first > :global(*),
+    .toy-first > .toy > :global(*) {
+      min-width: 0;
+      width: 100%;
+    }
+    .toy-first > .hobby-head {
+      display: contents;
+    }
+    .toy-first .hobby-back {
+      width: auto;
+      align-self: flex-start;
+    }
+    .toy-first .hobby-facts {
+      margin-bottom: 16px;
+    }
+    .toy-first .hobby-intro {
+      order: 1;
+      margin-top: 24px;
+    }
+    .toy-first > .toy > :global(section ~ section),
+    .toy-first > .toy ~ :global(*) {
+      order: 2;
+    }
+  }
+  /* The archive's heading voice: light weight, sentence case, one tracked
+     line of facts. */
+  .hobby-head {
+    margin-bottom: 28px;
+  }
+  .hobby-back {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .hobby-back:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .hobby-head h1 {
+    margin: 10px 0 0;
+    font-size: clamp(22px, 2.4vw, 27px);
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .hobby-facts {
+    margin: 6px 0 0;
+  }
+  .hobby-intro {
+    margin: 12px 0 0;
+    max-width: 62ch;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+</style>
+
+<script>
+  import { settleDots } from "@/lib/landing";
+
+  settleDots();
+</script>

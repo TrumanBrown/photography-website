@@ -1,0 +1,15 @@
+---
+import HobbyLayout from "@/layouts/HobbyLayout.astro";
+import TidePool from "@/components/hobbies/TidePool.astro";
+import TideCoast from "@/components/hobbies/TideCoast.astro";
+import INatObservations from "@/components/hobbies/INatObservations.astro";
+import { hobbyEntry } from "@/lib/hobby-entry";
+
+const { inaturalist } = (await hobbyEntry("tide-pooling")).data;
+---
+
+<HobbyLayout slug="tide-pooling">
+  <TidePool />
+  <TideCoast />
+  <INatObservations slot="after" {...inaturalist!} />
+</HobbyLayout>

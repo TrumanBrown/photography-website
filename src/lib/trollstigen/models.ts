@@ -125,6 +125,10 @@ export interface TruckModel {
   wheels: Group[];
   lamps: MeshStandardMaterial;
 }
+/** The parts of a truck, made once: the three on the road differ only in paint. */
+const PARTS: BufferGeometry[] = [];
+let rolling: ReturnType<typeof wheel> | null = null;
+
 /** A truck about 8.4 m long, its middle at 0, standing on z = 0. */
 export function makeTruck(kind: number, env: Texture): TruckModel {
   const [cabInk, boxInk, stripeInk] = LIVERY[kind % LIVERY.length];
@@ -179,25 +183,27 @@ export function makeTruck(kind: number, env: Texture): TruckModel {
     emissive: new Color("#ff2015"),
     emissiveIntensity: 0.5,
   });
-  const add = (m: Material, list: BufferGeometry[]) => {
-    const mesh = new Mesh(joined(list), m);
+  let part = 0;
+  const add = (m: Material, list: () => BufferGeometry[]) => {
+    const mesh = new Mesh((PARTS[part++] ??= joined(list())), m);
     mesh.castShadow = true;
     group.add(mesh);
   };
-  // The cab leans back a little at the windscreen.
-  const front = new RoundedBoxGeometry(2.36, 1.9, 2.3, 5, 0.16);
-  const v = front.getAttribute("position");
-  for (let i = 0; i < v.count; i++)
-    if (v.getZ(i) > 0.05 && v.getY(i) > 0)
-      v.setY(i, v.getY(i) - (v.getZ(i) - 0.05) * 0.2);
-  front.computeVertexNormals();
-  add(cab, [
-    move(front, 0, 3.22, 1.72),
-    move(new RoundedBoxGeometry(2.1, 0.9, 0.42, 4, 0.14), 0, 2.86, 3.02),
-  ]);
-  const screen = new RoundedBoxGeometry(2.12, 0.08, 0.92, 4, 0.03);
-  add(glass, [
-    move(screen, 0, 4.055, 2.2, 0.2),
+  add(cab, () => {
+    // The cab leans back a little at the windscreen.
+    const front = new RoundedBoxGeometry(2.36, 1.9, 2.3, 5, 0.16);
+    const v = front.getAttribute("position");
+    for (let i = 0; i < v.count; i++)
+      if (v.getZ(i) > 0.05 && v.getY(i) > 0)
+        v.setY(i, v.getY(i) - (v.getZ(i) - 0.05) * 0.2);
+    front.computeVertexNormals();
+    return [
+      move(front, 0, 3.22, 1.72),
+      move(new RoundedBoxGeometry(2.1, 0.9, 0.42, 4, 0.14), 0, 2.86, 3.02),
+    ];
+  });
+  add(glass, () => [
+    move(new RoundedBoxGeometry(2.12, 0.08, 0.92, 4, 0.03), 0, 4.055, 2.2, 0.2),
     ...[-1, 1].map((q) =>
       move(
         new RoundedBoxGeometry(0.06, 1.0, 0.72, 3, 0.03),
@@ -207,7 +213,7 @@ export function makeTruck(kind: number, env: Texture): TruckModel {
       ),
     ),
   ]);
-  add(black, [
+  add(black, () => [
     move(new RoundedBoxGeometry(2.34, 0.22, 0.42, 3, 0.06), 0, 4.14, 0.62),
     move(new RoundedBoxGeometry(1.7, 0.07, 0.56, 3, 0.03), 0, 4.165, 1.2),
     ...[-0.5, 0.35].map((x) =>
@@ -237,21 +243,24 @@ export function makeTruck(kind: number, env: Texture): TruckModel {
       move(new BoxGeometry(0.5, 0.05, 0.5), q * 0.9, -3.95, 0.5),
     ]),
   ]);
-  const ribs: BufferGeometry[] = [];
-  for (let y = -4; y <= 1.9; y += 0.59)
-    for (const q of [-1, 1])
-      ribs.push(move(new BoxGeometry(0.025, 0.035, 2.45), q * 1.235, y, 2.26));
-  add(box, [
-    move(new RoundedBoxGeometry(2.46, 6.1, 2.5, 3, 0.04), 0, -1.1, 2.26),
-    ...ribs,
-  ]);
-  add(
-    stripe,
+  add(box, () => {
+    const ribs: BufferGeometry[] = [];
+    for (let y = -4; y <= 1.9; y += 0.59)
+      for (const q of [-1, 1])
+        ribs.push(
+          move(new BoxGeometry(0.025, 0.035, 2.45), q * 1.235, y, 2.26),
+        );
+    return [
+      move(new RoundedBoxGeometry(2.46, 6.1, 2.5, 3, 0.04), 0, -1.1, 2.26),
+      ...ribs,
+    ];
+  });
+  add(stripe, () =>
     [-1, 1].map((q) =>
       move(new BoxGeometry(0.02, 6.0, 0.34), q * 1.245, -1.1, 1.55),
     ),
   );
-  add(metal, [
+  add(metal, () => [
     move(new BoxGeometry(2.48, 6.12, 0.07), 0, -1.1, 1.0),
     ...[0, 1, 2, 3].map((k) =>
       move(
@@ -272,8 +281,7 @@ export function makeTruck(kind: number, env: Texture): TruckModel {
       ),
     ),
   ]);
-  add(
-    lamps,
+  add(lamps, () =>
     [-1, 1].flatMap((q) => [
       move(
         new RoundedBoxGeometry(0.42, 0.07, 0.17, 3, 0.03),
@@ -289,8 +297,7 @@ export function makeTruck(kind: number, env: Texture): TruckModel {
       ),
     ]),
   );
-  add(
-    red,
+  add(red, () =>
     [-1, 1].map((q) =>
       move(
         new RoundedBoxGeometry(0.34, 0.05, 0.12, 2, 0.02),
@@ -300,7 +307,7 @@ export function makeTruck(kind: number, env: Texture): TruckModel {
       ),
     ),
   );
-  const w = wheel(0.5, 0.3, 8);
+  const w = (rolling ??= wheel(0.5, 0.3, 8));
   const rubber = new MeshStandardMaterial({
     color: "#19191a",
     roughness: 0.92,

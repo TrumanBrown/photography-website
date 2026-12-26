@@ -1,0 +1,17 @@
+---
+import HobbyLayout from "@/layouts/HobbyLayout.astro";
+import PixelHike from "@/components/hobbies/PixelHike.astro";
+import TrailsWalked from "@/components/hobbies/TrailsWalked.astro";
+import { hobbyEntry } from "@/lib/hobby-entry";
+
+const { trails } = (await hobbyEntry("hiking")).data;
+---
+
+<HobbyLayout slug="hiking">
+  <PixelHike />
+  <TrailsWalked
+    slot="before-photos"
+    heading={trails!.heading}
+    hikes={trails!.hikes}
+  />
+</HobbyLayout>

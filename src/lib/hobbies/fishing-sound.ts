@@ -8,6 +8,8 @@
  * Sound is off until it's turned on, and nothing is fetched before then. The
  * choice is kept on this device, apart from the puzzles' own.
  */
+import { openAudio } from "../audio-device";
+
 export const SOUND_KEY = "fishing-sound";
 const FILE = "/fishing/sound-1.mp3";
 
@@ -39,11 +41,8 @@ export const soundOn = (): boolean => on;
 /** Call inside a press: browsers only start audio from one. */
 export function wakeSound(): void {
   if (!on) return;
-  try {
-    ctx ??= new AudioContext();
-  } catch {
-    return;
-  }
+  ctx ??= openAudio();
+  if (!ctx) return;
   if (ctx.state === "suspended") void ctx.resume().catch(() => {});
   const c = ctx;
   sound ??= fetch(FILE)

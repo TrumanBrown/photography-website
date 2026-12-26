@@ -22,6 +22,7 @@
  * rocks, splashes, focus ring and the wave that brings a new beach draw on
  * the top canvas. Mounted by TidePool.astro through [data-tp-*] hooks.
  */
+import { drawPiece } from "../draw-piece";
 import { covered, whenUncovered } from "../covered";
 import {
   SPECIES,
@@ -215,8 +216,8 @@ function loadBeach(id: BeachId): Promise<BeachArt> {
       ).json()) as BeachData;
       const [base, depth, lab, ...rocks] = await Promise.all([
         loadImg(dir + "base.webp"),
-        loadImg(dir + "water.png"),
-        loadImg(dir + "labels.png"),
+        loadImg(dir + "water.webp"),
+        loadImg(dir + "labels.webp"),
         ...data.rocks.map((r) =>
           Promise.all([loadImg(dir + r.file), loadImg(dir + r.under)]),
         ),
@@ -1003,7 +1004,8 @@ export function initTidepool(root: HTMLElement): void {
           const ny = y + Math.sin(ang) * seg;
           c.setTransform(1, 0, 0, 1, (x - view.ox) * k, (y - view.oy) * k);
           c.rotate(ang - Math.PI / 2);
-          c.drawImage(
+          drawPiece(
+            c,
             tex,
             0,
             i * th,
@@ -1028,7 +1030,8 @@ export function initTidepool(root: HTMLElement): void {
     const k = view.s * view.dpr;
     const c = uctx;
     c.setTransform(1, 0, 0, 1, 0, 0);
-    c.drawImage(
+    drawPiece(
+      c,
       cur.base,
       view.ox,
       view.oy,
@@ -2063,12 +2066,10 @@ export function initTidepool(root: HTMLElement): void {
         })
         .join("") +
       "</ol>";
-    threeEl
-      .querySelector("[data-tp-today]")
-      ?.addEventListener("click", () => {
-        from = null;
-        newBeach(homeId, day);
-      });
+    threeEl.querySelector("[data-tp-today]")?.addEventListener("click", () => {
+      from = null;
+      newBeach(homeId, day);
+    });
     if (justFound && !reduced()) {
       const li = threeEl.querySelector<HTMLElement>(".is-new .tp-clue-name");
       li?.animate(

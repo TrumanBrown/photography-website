@@ -14,7 +14,7 @@
  * the tab is hidden.
  */
 
-import { covered } from "../covered";
+import { openAudio } from "../audio-device";
 
 export const SOUND_KEY = "puzzle-sound";
 /** Overall level before the limiter. Cues are mixed to sit well under it. */
@@ -78,47 +78,26 @@ export function unlockSound(): void {
 }
 
 /**
- * Opening the audio device holds the main thread: `new AudioContext()` took
- * 81 to 84 ms in Brave on Windows (2026-12-17), and made on a puzzle's first
- * tap it held the frame that starts the pin drop for 80 to 127 ms. So the
- * context is made ahead, once the page is idle and nothing on it moves. Made
- * without a gesture it waits suspended (Chromium logs a console note saying
- * so), and nothing sounds until `unlockSound()` runs in the first tap, as
- * before.
+ * The context is made ahead, once the page is idle, so the first tap only has
+ * to wake it. `openAudio` keeps that off the page's own thread. Made without a
+ * gesture it waits suspended (Chromium logs a console note saying so), and
+ * nothing sounds until `unlockSound()` runs in the first tap.
  */
 function prepareSound(): void {
   if (typeof window === "undefined" || typeof document === "undefined") return;
-  const later = (fn: () => void) =>
-    typeof window.requestIdleCallback === "function"
-      ? window.requestIdleCallback(fn, { timeout: 3000 })
-      : window.setTimeout(fn, 1500);
-  const attempt = () =>
-    later(() => {
-      if (ctx || muted) return;
-      const moving =
-        covered() ||
-        document.hidden ||
-        (typeof document.getAnimations === "function" &&
-          document.getAnimations().some((a) => a.playState === "running"));
-      if (moving) window.setTimeout(attempt, 500);
-      else make();
-    });
-  attempt();
+  const attempt = () => {
+    if (!ctx && !muted) make();
+  };
+  if (typeof window.requestIdleCallback === "function")
+    window.requestIdleCallback(attempt, { timeout: 3000 });
+  else window.setTimeout(attempt, 1500);
 }
 
 /** The context and its limiter, made once. */
 function make(): AudioContext | null {
   if (ctx) return ctx;
-  const AC =
-    window.AudioContext ??
-    (window as unknown as { webkitAudioContext?: typeof AudioContext })
-      .webkitAudioContext;
-  if (!AC) return null;
-  try {
-    ctx = new AC({ latencyHint: "interactive" });
-  } catch {
-    return null;
-  }
+  ctx = openAudio();
+  if (!ctx) return null;
   const limit = ctx.createDynamicsCompressor();
   limit.threshold.value = -16;
   limit.knee.value = 8;

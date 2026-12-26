@@ -11,6 +11,8 @@
  * played the list wraps round to the start.
  */
 
+import { commas, monthDay } from "../plain-format";
+
 /** Whether this page plays the day before's round: `?yesterday` on its address. */
 export const isYesterday = (): boolean =>
   typeof location !== "undefined" &&
@@ -68,10 +70,7 @@ export function dailyRound(
 }
 
 /** "November 28", for the share line and the title panel. */
-export const shortDate = (at: Date = playDate()): string =>
-  new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric" }).format(
-    at,
-  );
+export const shortDate = (at: Date = playDate()): string => monthDay(at);
 
 const load = (key: string): Record<string, unknown> | null => {
   try {
@@ -177,7 +176,7 @@ export function daysInARow(raw: unknown, day: number): number {
 
 /** "4 days in a row", and nothing until there's a second one. */
 export const runLine = (days: number): string =>
-  days > 1 ? `${days.toLocaleString("en-US")} days in a row` : "";
+  days > 1 ? `${commas(days)} days in a row` : "";
 
 /** Today's results by puzzle, empty once the day turns. */
 export function readToday(
@@ -196,9 +195,7 @@ export function readToday(
 /** The line on a puzzle's card, from today's results. */
 export function todayLine(result: number | string | undefined): string {
   if (result === undefined) return "Not played yet";
-  return typeof result === "number"
-    ? `Today: ${result.toLocaleString("en-US")}`
-    : result;
+  return typeof result === "number" ? `Today: ${commas(result)}` : result;
 }
 
 /** Fill in the cards on this page, again if it's come back to. */

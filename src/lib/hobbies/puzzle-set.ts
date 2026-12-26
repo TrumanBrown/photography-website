@@ -7,6 +7,7 @@
  * is over (rememberToday in puzzle-daily.ts), so More rounds don't count and
  * nothing is sent anywhere.
  */
+import { commas } from "../plain-format";
 import { siteConfig } from "../../../site.config";
 import {
   dayNumber,
@@ -75,7 +76,7 @@ function squareOf(share: number): string {
   return share >= 0.35 ? "\u{1F7E7}" : "\u{1F7E5}";
 }
 
-const count = (n: number) => n.toLocaleString("en-US");
+const count = commas;
 
 /** All five as text to paste: a square each, their scores, the total, where to play. */
 export function setText(results: Results, date: Date): string {

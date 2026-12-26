@@ -1,3 +1,4 @@
+import { commas } from "../plain-format";
 import type { CollectionEntry } from "astro:content";
 import { coverFileOf } from "../archive";
 import { formatDate, sessionSlug, splitSessionTitle } from "../sessions";
@@ -28,10 +29,8 @@ export function trailStats({
   gainFt,
 }: Pick<Hike, "miles" | "gainFt">): string {
   return [
-    miles
-      ? `${miles.toLocaleString("en-US", { maximumFractionDigits: 1 })} mi`
-      : "",
-    gainFt ? `${gainFt.toLocaleString("en-US")} ft gain` : "",
+    miles ? `${commas(Math.round(miles * 10) / 10)} mi` : "",
+    gainFt ? `${commas(gainFt)} ft gain` : "",
   ]
     .filter(Boolean)
     .join(" · ");

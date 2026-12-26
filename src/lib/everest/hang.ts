@@ -59,8 +59,20 @@ const TITLE = 336;
 /** Between prints on one line, wide enough to see the view through. */
 const GAP = 44;
 
+type Room = { side: -1 | 1; from: number; to: number; wide: number };
+/** Every way to cut the rows asks for the same few hundred heights. */
+const rooms = new WeakMap<Frame, Map<number, Room>>();
+
 /** The gap between the cliff and the edge of the screen round a height, CSS px. */
-export function room(ft: number, f: Frame, span = 170) {
+export function room(ft: number, f: Frame): Room {
+  let known = rooms.get(f);
+  if (!known) rooms.set(f, (known = new Map()));
+  let found = known.get(ft);
+  if (!found) known.set(ft, (found = measure(ft, f)));
+  return found;
+}
+
+function measure(ft: number, f: Frame, span = 170): Room {
   const { shape: s } = f;
   const beside = s.phone ? 8 : 34;
   const ruler = s.phone ? 30 : 74;
@@ -75,8 +87,8 @@ export function room(ft: number, f: Frame, span = 170) {
   const right = { from: (r + beside) * s.U, to: f.VW - ruler };
   const [a, b] = [left.from - left.to, right.to - right.from];
   return a > b
-    ? { side: -1 as const, ...left, wide: a }
-    : { side: 1 as const, ...right, wide: b };
+    ? { side: -1, ...left, wide: a }
+    : { side: 1, ...right, wide: b };
 }
 
 const most = (f: Frame) => (f.shape.phone ? 1 : 3);

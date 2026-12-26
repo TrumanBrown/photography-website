@@ -4,7 +4,7 @@
  * by real-view.mjs. Each view is cut into layers by distance, so near land
  * can slide past far land as you climb the way it does for real.
  *
- * Writes public/sea-to-everest/v1/<view>-<layer>.png (a byte a pixel, what
+ * Writes public/sea-to-everest/v1/<view>-<layer>.webp (a byte a pixel, what
  * the ground is, how lit and how far off) and
  * src/lib/everest/views.json.
  *
@@ -322,8 +322,8 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
       await sharp(Buffer.from(l.px), {
         raw: { width: W, height: H, channels: 1 },
       })
-        .png({ compressionLevel: 9, effort: 10 })
-        .toFile(`${OUT}${id}-${i}.png`);
+        .webp({ lossless: true, quality: 100, effort: 6 })
+        .toFile(`${OUT}${id}-${i}.webp`);
       info.push({ near: l.near, far: l.far, kinds: l.kinds });
     }
     const all = existsSync(JSON_AT)

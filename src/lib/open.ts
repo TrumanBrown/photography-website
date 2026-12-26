@@ -1,4 +1,4 @@
-import { loadBanner } from "./flight";
+import { loadBanner } from "./banner";
 import { dotsArt, HURRY_KEY, LANDING_KEY, type LandingNote } from "./landing";
 import { CARRY_KEY, leaveData } from "./scenes/carry";
 import {

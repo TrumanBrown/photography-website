@@ -11,6 +11,7 @@
  * pure functions in ./earth-day-rules. This file is the page: layout, the
  * view, the close-ups, the dial, the answer and the card.
  */
+import { fullDateUtc, monthDay as dayInWords } from "../plain-format";
 import DATA from "./earth-day.json";
 import { siteConfig } from "../../../site.config";
 import { initUnderlineTabs, prefersReducedMotion, rollTo } from "../motion";
@@ -1653,14 +1654,6 @@ export function initEarthDay(root: HTMLElement): void {
 
   /* ---------------------------------------------------------- the card */
 
-  const LONG_DATE = new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-
   function row(
     cls: string,
     label: string,
@@ -1693,7 +1686,7 @@ export function initEarthDay(root: HTMLElement): void {
       li.append(p);
       el.notes.append(li);
     }
-    el.when.textContent = LONG_DATE.format(new Date(`${round.date}T12:00:00Z`));
+    el.when.textContent = fullDateUtc(new Date(`${round.date}T12:00:00Z`));
     el.parts.textContent = "";
     const dateRow = row(
       "",
@@ -1975,14 +1968,9 @@ export function initEarthDay(root: HTMLElement): void {
 
   /* ------------------------------------------------------- the rounds */
 
-  const DATE = new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-  });
-
   function syncMeta(): void {
     if (play === "daily") {
-      el.meta.textContent = `No. ${list} \u00b7 ${DATE.format(playDate())}`;
+      el.meta.textContent = `No. ${list} \u00b7 ${dayInWords(playDate())}`;
       return;
     }
     const n = Math.max(1, more.played.indexOf(moreAt) + 1);

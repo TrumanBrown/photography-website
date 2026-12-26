@@ -125,6 +125,6 @@ The long version, including every accuracy rule, is [docs/hobbies.md](../../../d
 - The page has no theme toggle (no header). It follows `html.dark`, set from the visitor's choice elsewhere on the site or their device.
 - Puzzle data ships as JSON and photos load from the iNaturalist CDNs, so playing costs nothing per visit and works if the API is down. Keep it that way.
 
-- DayList.astro's global styles load on every hobby page, the other puzzles' too, since `[slug].astro` imports it. A puzzle on the shared `.dl` root that also toggles `is-phone` or `is-done` picks up rules like `.dl.is-phone .dl-ui > * { position: relative }`, which stacked One day on Earth's panels down the page in WebKit (2026-11-28). Give a puzzle's root states its own prefix (`ed-phone`).
+- Until 2026-12-26 DayList.astro's global styles loaded on every hobby page, and the others' on this one, since one page file imported them all. Now each puzzle has its own page and only `pixel-game.css` and `puzzle-set.css` are shared. A puzzle on the shared `.dl` root that also toggles `is-phone` or `is-done` picks up rules like `.dl.is-phone .dl-ui > * { position: relative }`, which stacked One day on Earth's panels down the page in WebKit (2026-11-28). Give a puzzle's root states its own prefix (`ed-phone`).
 
 Add new verdicts and lessons here, dated, in the commit that acts on them.

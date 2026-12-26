@@ -1,3 +1,4 @@
+import { commas } from "../plain-format";
 import { ACT, defineScene, LEAVE } from "./engine";
 import { finder } from "./finder";
 import {
@@ -88,7 +89,7 @@ function climbed(t: number): number {
 /** Heights in feet: the bands' lines to the nearest 100 ft (the plate's bands
  * are 1,000 m apart until it's redrawn in feet), the summit as published. */
 const label = (m: number, step = 100) =>
-  `${(Math.round((m * 3.28084) / step) * step).toLocaleString("en-US")} ft`;
+  `${commas(Math.round((m * 3.28084) / step) * step)} ft`;
 /** Rainier's published height, 14,410 ft (USGS, NGVD 29). */
 const SUMMIT_FT = "14,410 ft";
 

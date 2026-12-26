@@ -210,7 +210,7 @@ export function makePlate(
     const size = pickSize(FRAMES[k].sizes, host.geo.w * dpr);
     Promise.all([
       blobOf(`${DIR}land-${k}-${size}.webp`),
-      blobOf(`${DIR}depth-${k}.png`).then((b) => createImageBitmap(b)),
+      blobOf(`${DIR}depth-${k}.webp`).then((b) => createImageBitmap(b)),
       host.loadMoving(k, size),
     ])
       .then(async ([blob, dep]) => {

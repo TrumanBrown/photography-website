@@ -1,0 +1,53 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { hobbyPreview } from "@/lib/hobby-preview";
+import { hobbyEntry } from "@/lib/hobby-entry";
+
+/**
+ * The page of a game. The daily puzzles and Sea to Everest take the whole
+ * screen (`full`): no header, no footer, and the game's own title panel holds
+ * the page's name. A game made of my photos keeps the header and footer and
+ * has the rest of the page to itself: its question is the heading.
+ */
+interface Props {
+  slug: string;
+  full?: boolean;
+}
+
+const { slug, full = false } = Astro.props;
+const entry = await hobbyEntry(slug);
+const { title, summary } = entry.data;
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  section={full ? "game" : "hobbies"}
+  {...hobbyPreview(slug, title)}
+>
+  {
+    /* data-toy: the first press inside counts as playing (src/lib/analytics.ts). */
+  }
+  <div class="toy" data-toy={slug}>
+    <slot />
+  </div>
+</BaseLayout>
+
+<script>
+  import { initBig } from "@/lib/hobbies/big";
+
+  initBig();
+</script>
+
+<style>
+  /* Only a marker for analytics: it mustn't change the layout. */
+  .toy {
+    display: contents;
+  }
+</style>
+
+<script>
+  import { settleDots } from "@/lib/landing";
+
+  settleDots();
+</script>

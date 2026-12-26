@@ -10,6 +10,7 @@
  * February 28. A guess is measured the short way round, so December 30 is
  * three days from January 2.
  */
+import { commas } from "../plain-format";
 import { siteConfig } from "../../../site.config";
 import { count } from "../units";
 import { TIER_SQUARE } from "./pixel-game";
@@ -377,7 +378,7 @@ export function shareResult(
     date,
     [
       `\u{1F30D}${looks}`,
-      `${TIER_SQUARE[r.tier]} ${daysOff(r.days).toLowerCase()} \u00b7 ${r.used}/3 close-ups \u00b7 ${r.score.toLocaleString("en-US")}`,
+      `${TIER_SQUARE[r.tier]} ${daysOff(r.days).toLowerCase()} \u00b7 ${r.used}/3 close-ups \u00b7 ${commas(r.score)}`,
     ],
     url,
   );

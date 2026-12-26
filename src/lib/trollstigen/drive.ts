@@ -3,6 +3,7 @@
  * down the road, going over the edge, and getting to the top. No DOM and no
  * drawing, so it's tested on its own (drive.test.ts).
  */
+import { commas } from "../plain-format";
 import {
   fold,
   knock,
@@ -406,7 +407,7 @@ export function shareText(
 ): string {
   const trucks = `${g.passed} truck${g.passed === 1 ? "" : "s"}`;
   const over = g.falls
-    ? ` Went over the edge ${g.falls === 1 ? "once" : `${g.falls} times`}, ${Math.round(g.drop * 3.281).toLocaleString("en-US")} ft at the worst.`
+    ? ` Went over the edge ${g.falls === 1 ? "once" : `${g.falls} times`}, ${commas(Math.round(g.drop * 3.281))} ft at the worst.`
     : " Never went over the edge.";
   return `Drove up Trollstigen in ${clock} and met ${trucks}.${over}\n${url}`;
 }

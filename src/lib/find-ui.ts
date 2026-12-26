@@ -7,6 +7,7 @@
  * fetches the photo index then, so a visit that never searches pays for
  * neither.
  */
+import { commas } from "./plain-format";
 import {
   createFinder,
   didYouMean,
@@ -34,9 +35,8 @@ const ROWS = {
   narrow: { ratio: 2, most: 2 },
 };
 
-const number = (n: number) => n.toLocaleString("en-US");
 const plural = (n: number, one: string) =>
-  `${number(n)} ${one}${n === 1 ? "" : "s"}`;
+  `${commas(n)} ${one}${n === 1 ? "" : "s"}`;
 
 let loading: Promise<Finder> | null = null;
 
@@ -151,14 +151,14 @@ function railView() {
       const line = lineOf(item);
       const whole = line?.dataset.railCount ?? "";
       if (line)
-        line.textContent = count ? `${number(count)} of ${whole}` : whole;
+        line.textContent = count ? `${commas(count)} of ${whole}` : whole;
     });
     if (all) {
       const n = found.photos.length;
       all.hidden = !n;
       all.href = `/photographs/?${new URLSearchParams({ q: text })}`;
       all.firstChild!.textContent =
-        n === 1 ? "See the photograph " : `See all ${number(n)} photographs `;
+        n === 1 ? "See the photograph " : `See all ${commas(n)} photographs `;
     }
     if (none) {
       const close = didYouMean(finder, text);
@@ -265,14 +265,14 @@ function pageView(search: (query: string) => void, wide: MediaQueryList) {
     const add = (from: number, to: number) => {
       for (const { name, count } of found.species.slice(from, to)) {
         const button = wordButton(name, () => search(name));
-        button.append(el("i", "tabular-nums", number(count)));
+        button.append(el("i", "tabular-nums", commas(count)));
         row.append(button);
       }
     };
     add(0, limit);
     const more = found.species.length - limit;
     if (more > 0) {
-      const rest = wordButton(`${number(more)} more`, () => {
+      const rest = wordButton(`${commas(more)} more`, () => {
         rest.remove();
         add(limit, found.species.length);
         row.querySelectorAll("button")[limit]?.focus();

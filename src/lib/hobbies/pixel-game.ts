@@ -10,6 +10,7 @@
  * ./day-list-reveal (`revealPlan`), and `planForTier` lends it to a puzzle
  * whose error isn't in km.
  */
+import { commas } from "../plain-format";
 import {
   createWorldMap,
   graticuleStep,
@@ -55,8 +56,7 @@ export const easeInOut = (t: number): number => {
 };
 export const easeOutBack = (t: number, s = 1.4): number =>
   1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
-export const count = (v: number): string =>
-  Math.round(v).toLocaleString("en-US");
+export const count = (v: number): string => commas(Math.round(v));
 
 /* -------------------------------------------------------------- timing */
 

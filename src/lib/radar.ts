@@ -6,6 +6,8 @@
  * own code (balc_flights_led/presentation.py and display.py).
  */
 
+import { commas } from "./plain-format";
+
 export const PANEL = 64;
 export const FLIGHTS_URL = "https://seattlebalc.com/api/v1/flights";
 /** The API's default centre and range, used when a response leaves them out. */
@@ -586,7 +588,7 @@ export function describe(
   const parts = [
     f.type ? `a ${f.type}` : null,
     f.altitudeFeet !== null
-      ? `at ${Math.round(f.altitudeFeet).toLocaleString("en-US")} ft`
+      ? `at ${commas(Math.round(f.altitudeFeet))} ft`
       : null,
   ].filter(Boolean);
   return `${count} Nearest is ${f.label}${parts.length ? `, ${parts.join(" ")}` : ""}, ${near.distanceNm.toFixed(1)} nautical miles ${compassWord(near.bearing)}.`;

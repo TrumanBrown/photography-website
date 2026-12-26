@@ -514,7 +514,7 @@ export function createScene(
     if (!S.active) return;
     const want = S.geo.kind;
     if (S.near?.kind === want) return;
-    loadImg(`${DIR}near-${want}.png`)
+    loadImg(`${DIR}near-${want}.webp`)
       .then(async (im) => {
         const w = im.naturalWidth;
         const h = im.naturalHeight;

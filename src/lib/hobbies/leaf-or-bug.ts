@@ -11,6 +11,7 @@
  * photo is drawn under the piece while you're deciding, so it's on the
  * graphics chip before it has to move.
  */
+import { drawPiece } from "../draw-piece";
 import { siteConfig } from "../../../site.config";
 import { prefersReducedMotion } from "../motion";
 import {
@@ -130,7 +131,8 @@ export function initLeafOrBug(root: HTMLElement): void {
       bit.h * k,
     ] as const;
     if (whole)
-      ctx.drawImage(
+      drawPiece(
+        ctx,
         whole,
         view.x,
         view.y,

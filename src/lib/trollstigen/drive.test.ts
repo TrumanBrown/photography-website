@@ -16,7 +16,7 @@ import { makeTerrain, type Terrain } from "./terrain";
 let ground: Terrain;
 beforeAll(async () => {
   const px = async (n: string) => {
-    const { data, info } = await sharp(`public/trollstigen/v1/${n}.png`)
+    const { data, info } = await sharp(`public/trollstigen/v1/${n}.webp`)
       .ensureAlpha()
       .raw()
       .toBuffer({ resolveWithObject: true });

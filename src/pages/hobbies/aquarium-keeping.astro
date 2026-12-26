@@ -1,0 +1,11 @@
+---
+import HobbyLayout from "@/layouts/HobbyLayout.astro";
+import AquariumTank from "@/components/hobbies/AquariumTank.astro";
+import { hobbyEntry } from "@/lib/hobby-entry";
+
+const { video } = (await hobbyEntry("aquarium-keeping")).data;
+---
+
+<HobbyLayout slug="aquarium-keeping">
+  <AquariumTank moments={video?.moments} />
+</HobbyLayout>

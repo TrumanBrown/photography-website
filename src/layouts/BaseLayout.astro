@@ -42,6 +42,13 @@ const pageTitle = title
   ? `${siteConfig.siteTitle} | ${title}`
   : siteConfig.siteTitle;
 const pageDescription = description ?? siteConfig.siteDescription;
+// The games and the title screen are set in two pixel fonts as well.
+const fonts = [
+  ...(section === "game" || section === "home"
+    ? ["jersey-25", "jersey-15-2"]
+    : []),
+  "libre-franklin-latin",
+];
 const siteOrigin = Astro.site ?? `https://${siteConfig.domain}`;
 const blobOrigin = `https://${siteConfig.blobHost}`;
 const canonical = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -72,6 +79,22 @@ const ogImageAbsolute = previewImage
     {/* The theme toggle keeps this in step with the paper colour. */}
     <meta name="theme-color" content="#fbfaf8" />
     <link rel="preconnect" href={blobOrigin} />
+    {
+      /* Asked for with the page rather than once the styles have arrived, so
+        the text is laid out once, in its own letters. They're cached for a
+        year (staticwebapp.config.json): a new version needs a new name. */
+    }
+    {
+      fonts.map((name) => (
+        <link
+          rel="preload"
+          href={`/fonts/${name}.woff2`}
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      ))
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.siteTitle} />

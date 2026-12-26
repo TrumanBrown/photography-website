@@ -242,7 +242,7 @@ function trackTheme(events: Events): void {
 }
 
 // Photos (Lightbox.astro), Narrow nature (day-list.ts) and hobby toys
-// (data-toy wrappers in hobbies/[slug].astro) announce themselves.
+// (data-toy wrappers in the hobby layouts) announce themselves.
 function trackPlay(events: Events): void {
   window.addEventListener("tb:photo", (event) => {
     const detail = (

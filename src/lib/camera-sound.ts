@@ -5,6 +5,7 @@
  * src/assets/about/shutter.wav. It's fetched and decoded once the camera is
  * up and the page is idle, and only a press plays it.
  */
+import { openAudio } from "./audio-device";
 import clip from "@/assets/about/shutter.wav?url";
 
 const VOLUME = 0.7;
@@ -14,23 +15,14 @@ let buffer: AudioBuffer | null = null;
 let loading: Promise<void> | null = null;
 
 /**
- * Opens the audio device and decodes the clip ahead of the first press, since
- * `new AudioContext()` holds the main thread for about 80 ms (puzzle-sound.ts).
- * Made without a gesture it waits suspended, and the first press wakes it.
+ * Opens the audio device (audio-device.ts) and decodes the clip ahead of the
+ * first press. Made without a gesture it waits suspended, and the first press wakes it.
  */
 export function prepareShutter(): Promise<void> {
   if (loading) return loading;
   if (typeof window === "undefined") return Promise.resolve();
-  const AC =
-    window.AudioContext ??
-    (window as unknown as { webkitAudioContext?: typeof AudioContext })
-      .webkitAudioContext;
-  if (!AC) return Promise.resolve();
-  try {
-    ctx = new AC({ latencyHint: "interactive" });
-  } catch {
-    return Promise.resolve();
-  }
+  ctx = openAudio();
+  if (!ctx) return Promise.resolve();
   const c = ctx;
   loading = fetch(clip)
     .then((r) => r.arrayBuffer())

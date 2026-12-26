@@ -8,6 +8,7 @@
  * drive somebody already did in ./race. Mounted by
  * src/components/Trollstigen.astro through [data-tr-*].
  */
+import { commas } from "../plain-format";
 import {
   crashSound,
   glassSound,
@@ -50,11 +51,11 @@ import { FINISH, START, clock, headingAt, heightAt } from "./road";
 import road from "./road.json";
 import type { Look, World } from "./scene";
 import type { V3 } from "./terrain";
+import { dig } from "./dig";
 
 const ease = (t: number) => t * t * (3 - 2 * t);
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-const feet = (m: number) =>
-  `${Math.round(metresToFeet(m)).toLocaleString("en-US")} ft`;
+const feet = (m: number) => `${commas(Math.round(metresToFeet(m)))} ft`;
 
 /** How far you can see at each part of the climb, metres: clear in the valley, thick on the wall. */
 function seeAt(s: number, t: number): number {
@@ -973,8 +974,11 @@ export function initTrollstigen(root: HTMLElement): void {
   // Under the card's opening scene the mountain waits its turn: building it
   // takes the graphics chip the scene is drawing with.
   const clear = new Promise<void>((r) => (covered() ? whenUncovered(r) : r()));
+  // The arithmetic is done elsewhere, so it can start now.
+  const digging = dig(lite);
+  digging.catch(() => {});
   void Promise.all([import("./scene"), clear])
-    .then(([m]) => m.makeWorld(canvas, lite, isDark()))
+    .then(([m]) => m.makeWorld(canvas, lite, isDark(), digging))
     .then(async (w) => {
       pace = makePace(await restingRefresh());
       world = w;

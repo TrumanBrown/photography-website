@@ -3,6 +3,7 @@
  * layers sit behind him. No DOM, so it's tested on its own
  * (hiking-walk.test.ts); hiking.ts draws it.
  */
+import { commas } from "../plain-format";
 import { CORE } from "./hiking-scene";
 
 /** How fast he walks, scene px a second, and one step of the drawing. */
@@ -81,7 +82,7 @@ export const viewShift = (pos: number, wide: number, W: number): number =>
 
 /** "5,240 ft", to the nearest ten, from metres. */
 export function feetText(m: number): string {
-  return `${(Math.round((m * 3.28084) / 10) * 10).toLocaleString("en-US")} ft`;
+  return `${commas(Math.round((m * 3.28084) / 10) * 10)} ft`;
 }
 
 /**

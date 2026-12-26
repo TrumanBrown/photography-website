@@ -1,0 +1,13 @@
+---
+import GameLayout from "@/layouts/GameLayout.astro";
+// Shared with the other puzzles, and before its own styles, which win.
+import "@/styles/pixel-game.css";
+import DayList from "@/components/hobbies/DayList.astro";
+import { hobbyEntry } from "@/lib/hobby-entry";
+
+const { title, dayList } = (await hobbyEntry("narrow-nature")).data;
+---
+
+<GameLayout slug="narrow-nature" full>
+  <DayList title={title} heading={dayList!.heading} />
+</GameLayout>
