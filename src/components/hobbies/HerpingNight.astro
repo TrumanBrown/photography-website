@@ -8,6 +8,7 @@
  * The mounting script is an Astro-processed module (served from /_astro/), so
  * it satisfies the strict `script-src 'self'` CSP.
  */
+import "@/styles/big.css";
 import FieldJournal from "@/components/hobbies/FieldJournal.astro";
 import SpecimenCard from "@/components/hobbies/SpecimenCard.astro";
 import { SPECIES } from "@/lib/hobbies/herping-species";
@@ -16,29 +17,31 @@ import { SPECIES } from "@/lib/hobbies/herping-species";
 <section data-herping aria-label="Herping night drive game" class="not-prose">
   <FieldJournal prefix="hp" total={SPECIES.length} resetLabel="New road" />
 
-  <div
-    class="hp-frame"
-    data-hp-frame
-    tabindex="0"
-    role="application"
-    aria-label="A wet forest road at night, seen from the driver's seat. Steer the beam over the ferns and the road, watch for the eyeshine of animals crossing, then tap a lit one to identify it. Arrow keys steer, Enter stops for whatever's in the beam."
-  >
-    <picture>
-      <source
-        media="(max-width: 639px)"
-        srcset="/herping/v1/still-phone.webp"
-      />
-      <img
-        class="hp-still"
-        src="/herping/v1/still.webp"
-        alt=""
-        width="1104"
-        height="560"
-        fetchpriority="high"
-        draggable="false"
-      />
-    </picture>
-    <canvas data-hp-canvas class="hp-canvas" aria-hidden="true"></canvas>
+  <div class="big" style="--shape:1.9">
+    <div
+      class="hp-frame"
+      data-hp-frame
+      tabindex="0"
+      role="application"
+      aria-label="A wet forest road at night, seen from the driver's seat. Steer the beam over the ferns and the road, watch for the eyeshine of animals crossing, then tap a lit one to identify it. Arrow keys steer, Enter stops for whatever's in the beam."
+    >
+      <picture>
+        <source
+          media="(max-width: 639px)"
+          srcset="/herping/v1/still-phone.webp"
+        />
+        <img
+          class="hp-still"
+          src="/herping/v1/still.webp"
+          alt=""
+          width="1104"
+          height="560"
+          fetchpriority="high"
+          draggable="false"
+        />
+      </picture>
+      <canvas data-hp-canvas class="hp-canvas" aria-hidden="true"></canvas>
+    </div>
   </div>
   <p class="sr-only" aria-live="polite" data-hp-live></p>
   <div class="hp-switch" data-hp-reveal-switch hidden></div>
@@ -83,6 +86,19 @@ import { SPECIES } from "@/lib/hobbies/herping-species";
     cursor: crosshair;
     touch-action: none;
   }
+  @media (min-width: 1500px) and (min-height: 700px) {
+    .hp-frame {
+      height: var(--tall);
+      max-height: none;
+      aspect-ratio: auto;
+    }
+  }
+  .is-big > .hp-frame {
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    border: 0;
+  }
   .hp-still,
   .hp-canvas {
     position: absolute;
@@ -113,24 +129,6 @@ import { SPECIES } from "@/lib/hobbies/herping-species";
     font-size: 12px;
     line-height: 1.5;
     color: var(--ink-2);
-  }
-  .hp-credits {
-    margin: 6px 0 0;
-    max-width: 72ch;
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--ink-2);
-  }
-  .hp-credits summary {
-    width: fit-content;
-    cursor: pointer;
-  }
-  .hp-credits p {
-    margin: 4px 0 0;
-  }
-  .hp-credits a {
-    color: inherit;
-    text-underline-offset: 2px;
   }
 </style>
 
