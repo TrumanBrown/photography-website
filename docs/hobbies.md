@@ -202,15 +202,18 @@ Pick one of my hikes (16 so far) and a small pixel hiker walks its real trail, w
 
 ## Reference implementation: the aquarium island
 
-A planted-tank stocking sandbox. Tap a species to add it, resize the tank, and watch a bioload meter react. It is meant to be fun and roughly believable, not a real stocking calculator.
+A planted-tank stocking sandbox, drawn from my own tank. It opens on my 10 gallon as it is in the photo further down the page, with what lives in it. Tap a species to add it, resize the tank, and watch a bioload meter react. It is meant to be fun and roughly believable, not a real stocking calculator.
 
 **Files**
 
 - [src/components/hobbies/AquariumTank.astro](../src/components/hobbies/AquariumTank.astro), the markup (canvas, the species picker rendered at build time, the tank panel) and the mounting `<script>`.
 - [src/lib/hobbies/aquarium-species.ts](../src/lib/hobbies/aquarium-species.ts), the species data: a pure module, so the page can render the picker from it at build time.
-- [src/lib/hobbies/aquarium.ts](../src/lib/hobbies/aquarium.ts), the whole engine: the canvas pixel rendering, adding and removing fish, and the UI sync. It has no dependencies.
+- [src/lib/hobbies/aquarium.ts](../src/lib/hobbies/aquarium.ts), the engine: the drawing loop, how fish swim, adding and removing them, and the UI sync. It has no dependencies.
+- [src/lib/hobbies/aquarium-scape.ts](../src/lib/hobbies/aquarium-scape.ts), where everything stands for a tank of any size.
+- [src/lib/hobbies/aquarium-art.ts](../src/lib/hobbies/aquarium-art.ts), which brings the pictures down to the tank's pixel grid.
+- [scripts/aquarium/tank.py](../scripts/aquarium/tank.py) and [fish.py](../scripts/aquarium/fish.py), which make the two pictures in `public/aquarium/` and the JSON beside the engine that says where each piece is.
 
-**Single source of truth.** The `SPECIES` array in `aquarium-species.ts` (35 freshwater species) drives everything. The picker lists them grouped by where they swim (top, middle, bottom), each with a two-color swatch taken from its own sprite colors and its minimum tank size; the stocking list is built from it at runtime. Each entry stores an approximate adult length (inches), a relative `bioload` weight, a sensible `minGallons`, a swim `zone` (top/mid/bottom), a body `shape`, and two colors.
+**Single source of truth.** The `SPECIES` array in `aquarium-species.ts` (35 freshwater species) drives everything. The picker lists them grouped by where they swim (top, middle, bottom), each with a two-color swatch in its own colors and its minimum tank size; the stocking list is built from it at runtime. Each entry stores an approximate adult length (inches), a relative `bioload` weight, a sensible `minGallons`, a swim `zone` (top/mid/bottom), a body `shape`, and two colors.
 
 ### How the stocking math works
 
@@ -234,7 +237,7 @@ The meter label comes straight from `load%`. The meter itself is a 1px ink rule 
 
 Separately, each species carries a `minGallons`. If the current tank is smaller than any stocked species likes, a note appears (for example "Angelfish likes 29+ gallons"). That check is independent of the bioload percentage, because some fish need swimming room regardless of waste.
 
-**Tank size also scales the scene.** The canvas stays the same size, but a bigger tank renders the fish smaller (apparent size roughly 1/∛volume, clamped ~0.72 to 1.3×) and grows the plant and floating-cover density (~0.65 to 1.7×). A small tank shows big fish and sparse planting. Dragging the gallons slider changes the scene at once: fish resize live and the planting re-aquascapes on a short debounce. See `fishScale()` / `plantFactor()` in [src/lib/hobbies/aquarium.ts](../src/lib/hobbies/aquarium.ts).
+**Tank size also scales the scene.** The frame never changes size. Ten gallons is my tank as the photo has it, 5 is a corner of it closer up, and anything bigger is the same view from further back: the fish and plants get smaller, and there's room for more of them (`zoomFor` and `scape` in [aquarium-scape.ts](../src/lib/hobbies/aquarium-scape.ts)). Every extra rock and plant in `PLAN` has its own place and the amount of room it needs, and nothing is random, so dragging the slider only ever adds to the tank and never reshuffles it. The tests hold it to that.
 
 ### Where the numbers and species come from
 
@@ -247,21 +250,37 @@ I want anyone to be able to learn how this works, so here is where it all comes 
 
 ### How the pixel art is made
 
-Everything you see in the tank (fish, plants, rocks, driftwood, bubbles, light) is drawn in code with canvas `fillRect` calls. There are no image files, sprite sheets, stock photos, or AI-generated art anywhere in the scene, so there is nothing to license or attribute. (Real tank photos are separate: see [Photo galleries](#photo-galleries-hobby-media) below.)
+**The tank is cut from my photo of it.** `tank.py` takes the lava rock with its moss and anubias, the sword plant, the stems, the clover, the low carpets and the filter out of `aquarium-full-pic.jpeg` (the coordinates in the script are pixels on that photo at 3,000 across) and puts them on one sheet, `tank-<v>.webp`. Three things needed help. The top of the rock is under the floating plants' roots in the photo, so it borrows stone from just below. The clover in front of its foot is painted out with stone from further up. The floating plants are blown out by the lamp, so their pads come from the close-up of the gourami, over roots drawn in the colors they have there. The gravel is drawn as round pellets in the photo's colors, and the long grass at the back is drawn because it's a blur in the photo.
 
-- **The pixel look** comes from a fixed block size `PIX` (4 CSS pixels). Every shape snaps to that grid and image smoothing is turned off, which gives the chunky 8-bit feel. Dropping `PIX` makes finer pixels; raising it makes chunkier ones.
-- **Fish are procedural.** Each one is built from its species params: a body drawn as horizontal pixel rows of an ellipse (`fishBody`), a tail, fins, a lateral stripe or vertical bars, and a small eye. A `shade()` helper mixes the body color toward white for the top rows and toward black for the bottom for a bit of lighting. There are eight silhouettes: `fish` (tetras/barbs/livebearers), `gourami` (oval body with its trailing pelvic feelers), `betta` (small body, big flowing fins), `angelfish` (tall diamond with long swept-back dorsal/anal fins + ventral filaments), `tall` (oval cichlids/rams), `long` (cories/loaches/plecos, with a downturned barbeled snout), `shrimp`, and `snail`, routed in `drawFish` by `shape`. Fish are drawn back-to-front by depth `zone` for layering.
-- **The scene is layered for performance.** A baked offscreen background (water gradient, dark silhouette plants for depth, four rocks, two driftwood pieces, gravel substrate, and a carpet of plants along the front) is rendered once and only redrawn on resize. Each animation frame just blits that image and then draws the moving parts: slanted caustic light, two swaying foreground plant types (tall vallisneria and stems), fish, floating surface plants with dangling roots, and rising bubbles.
-- **Layout is seeded, not random each frame.** Plant, rock, and bubble positions come from a tiny seeded pseudo-random generator (`makeRng`) keyed to the tank width, so the scene is stable but adapts when the canvas resizes.
+**The fish are painted.** `fish.py` paints 34 species side on, each from its own outline, fins and markings, with scales and light from above, onto `fish-<v>.webp`. The honey gourami is mine, cut from the close-up with its fins and eye brought out. Free photos of tank fish are mostly blurred, tilted or behind a plant, so none is copied: CC0 and CC BY ones from Wikimedia Commons and iNaturalist were only looked over to check shapes and colors. There's nothing to license or credit.
+
+**The browser turns both into pixels.** A photo that's only shrunk is mush. `shrink` averages each pixel's area, pushes it away from its neighbors, snaps it to the tank's own 48 colors (worked out from the photo by `tank.py`) plus the water's, and draws a line round leaves in a dark shade of the leaf. A black line made every plant look cut out and stuck on. Fish keep their own colors, in steps. It happens at whatever size the tank needs, so a rock in a 75 gallon is drawn in the same whole pixels as one in a 10.
+
+**The canvas is the grid.** One canvas pixel is one block on the page, a whole number of screen pixels: about 2 CSS px on a desktop and 1.3 on a phone, and more in a frame big enough to need it (`fit`). CSS scales it up. From back to front:
+
+1. The water in dithered bands, the filter and the gravel, painted once into one picture.
+2. Long grass and stems at the back.
+3. Fish behind the rock.
+4. The rocks, painted once, with stems and swords beside them.
+5. Fish in the middle.
+6. Clover, carpets and the big sword plant along the front.
+7. Fish at the glass, bubbles from the filter, the floating plants and the surface.
+
+Each plant is painted once and then slid a row at a time by whole pixels, further toward its tip (`drawPlant`), so it leans in the current without being redrawn. A fish has four beats of its tail, which folds where it joins the body (`TAIL`), and it narrows as it comes about. It only changes depth where nothing would hide the switch (`clear`). Schooling species share an idea of where to be, and shrimp, snails, cories and loaches keep to the gravel and stop to graze.
+
+To change a picture, run its script with the stipple-plates venv, look at `--preview`, and raise its `VERSION`, since `/aquarium/*` is cached for a year.
+
 
 ### Mobile and performance
 
-- The canvas resizes to its container via `ResizeObserver`; height clamps to 220 to 460px and fish scale with canvas width.
-- Because the static background is baked and blitted, only fish, foreground plants, floaters, and bubbles are recomputed per frame.
+- The frame has its size in CSS (100:52, 222 to 462px tall), so the page doesn't move when the script runs, and the engine draws to whatever size it finds there, through `ResizeObserver`.
+- The two sheets are preloaded, the tank first. Until they're in, the frame is dark water.
+- A tank is painted a few milliseconds at a time (`pump`) and swapped in when it's finished, so dragging the slider never holds up a frame.
+- It's drawn on the CPU (`willReadFrequently`). At this size that costs very little, and the GPU has no shader to compile the first time a fish turns or a net comes down.
 - The loop pauses when the canvas scrolls offscreen (`IntersectionObserver`) or the tab is hidden (`visibilitychange`), so it costs nothing when not in view.
 - Touch friendly: native range slider, a species list with 32px rows, and tap-to-add (after picking a species, tapping in the tank drops one at that point).
 - **On a phone the tank stays in view.** Held upright (below 1024px wide, and at most 4:5 wide to tall), the tank pins to the top of the screen on a strip of paper while the tank panel and the species list scroll under it, so a fish you add always lands where you can see it. It's one list at every size; a phone on its side, a short window and a desktop keep the page as it was. Because a pinned tank moves on the page as you scroll, the jump, its splash and the tip's pour follow it (`where` in [aquarium-jump.ts](../src/lib/hobbies/aquarium-jump.ts)), controls you tab to scroll clear of it (`scroll-margin-top`), and `main` clips sideways overflow (`overflow-x: clip`) so the tipped tank can't widen the page and slide out of place.
-- **Adding a fish is a jump.** It leaps from the swatch you tapped, growing from the two-colour swatch into its sprite and flicking water off its tail, comes down through the surface with a splash, and sinks to its depth nose-first, levelling out and trailing bubbles. A tap in the tank drops one in over that spot the same way. The leap is drawn on a fixed canvas that only exists while something's in the air, snapped to the tank's pixel grid so the fish lands on the pixels it flew on; the tank takes over at the surface. Each tap is its own jump, so tapping fast sends a run of fish in, and the stocking list counts each one as it lands. See [aquarium-jump.ts](../src/lib/hobbies/aquarium-jump.ts).
+- **Adding a fish is a jump.** It leaps from the swatch you tapped, growing from the two-colour swatch into its sprite and flicking water off its tail, comes down through the surface with a splash, and sinks to its depth nose-first, levelling out and trailing bubbles. A tap in the tank drops one in over that spot the same way. The leap is drawn on a fixed canvas that only exists while something's in the air. One of its pixels is one block of the tank, lined up with the tank's own, so the fish lands on the pixels it flew on; the tank takes over at the surface. Each tap is its own jump, so tapping fast sends a run of fish in, and the stocking list counts each one as it lands. See [aquarium-jump.ts](../src/lib/hobbies/aquarium-jump.ts).
 - **Taking a fish out is a net.** The "−" beside a species takes one off the list at once and sends a pixel net down for it: in from above the surface, a quick scoop, then up and out with the fish (`netPath`). Several can be in the water at once.
 - **Start over tips the tank.** The frame leans over on its low bottom corner (`tipLean`); everything in it rushes for the low corner of the rim and pours out with the water, falling clear on the same layer the jumps use, and the tank rocks back level, empty.
 - `prefers-reduced-motion` slows everything, stops the plant sway, and adds and removes fish straight away, without the jump, the net or the tip.
@@ -272,9 +291,10 @@ Everything you see in the tank (fish, plants, rocks, driftwood, bubbles, light) 
 
 - Species roster and balance: the `SPECIES` array in [aquarium-species.ts](../src/lib/hobbies/aquarium-species.ts). The picker, the swatches and the "35 species to stock" line all follow it.
 - Overall stocking feel: `PLANTED_CAPACITY_PER_GALLON` (now in [src/lib/hobbies/stocking.ts](../src/lib/hobbies/stocking.ts), unit-tested).
-- How tank size scales the visuals: `fishScale()` (fish shrink in bigger tanks) and `plantFactor()` (denser planting).
-- Starting community shown on load: `STARTER`.
-- The look of anything: the `draw*` / `bake*` functions and the `PIX` constant.
+- How tank size scales the visuals: `zoomFor()` in [aquarium-scape.ts](../src/lib/hobbies/aquarium-scape.ts), and `longOf()` in the engine for fish.
+- What stands where, and the tank size it appears at: `PLAN` in the same file.
+- Starting stock, which is what lives in my tank: `STARTER`.
+- The look of anything in the tank: the two scripts in `scripts/aquarium/`. The size of a pixel: `fit()`.
 
 ## Reference implementation: the tide pooling island
 

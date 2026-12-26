@@ -291,6 +291,8 @@ export function initAquarium(root: HTMLElement): void {
   // ------------------------------------------------------------- the pictures
   let tankSheet: Pixels | null = null;
   let fishSheet: Pixels | null = null;
+  /** The fish are in, or never coming: until then the tank shows without them. */
+  let fishKnown = false;
   /** The scene on show. The old one stays up until the next is ready. */
   let plan: Scape | null = null;
   let back: HTMLCanvasElement | null = null;
@@ -1059,6 +1061,7 @@ export function initAquarium(root: HTMLElement): void {
     const c = ctx!;
     const t = now / 1000;
     const lane = (n: Lane) => {
+      if (!fishKnown) return;
       for (const f of fish) if (f.lane === n) drawFish(c, f);
     };
     if (!back || !rocks) {
@@ -1205,6 +1208,7 @@ export function initAquarium(root: HTMLElement): void {
   });
   void loadFish().then((sheet) => {
     fishSheet = sheet;
+    fishKnown = true;
     swimmers.clear();
     if (!running) render(performance.now());
   });
