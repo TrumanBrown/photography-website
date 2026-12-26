@@ -236,9 +236,16 @@ export function initFishing(root: HTMLElement): void {
     paintAll();
     toyIsIn();
   });
-  // The bank's code comes once the maps have had their turn.
+  // The bank's code comes once the maps have had their turn, then the photos
+  // of my catches. On a slow phone three of those held the fish up by a second.
+  const photos = () => {
+    for (const img of document.querySelectorAll<HTMLImageElement>('#fishing-catches img[data-src]')) {
+      img.src = img.dataset.src!;
+      img.removeAttribute('data-src');
+    }
+  };
   afterToy(() => {
-    const later = () => void getToy().catch(() => {});
+    const later = () => void getToy().catch(() => {}).then(photos);
     if (typeof requestIdleCallback === 'function') requestIdleCallback(later, { timeout: 4000 });
     else setTimeout(later, 1500);
   });

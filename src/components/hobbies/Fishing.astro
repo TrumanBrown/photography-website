@@ -257,7 +257,7 @@ const groups = [
                   aria-label={`Open photo: ${card.name}, ${card.where}`}
                 >
                   <img
-                    src={card.thumb}
+                    data-src={card.thumb}
                     alt={card.alt}
                     loading="lazy"
                     style={card.focus ? `object-position:${card.focus}` : undefined}
