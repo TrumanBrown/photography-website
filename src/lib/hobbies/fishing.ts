@@ -18,6 +18,7 @@
  */
 import { canvasFont, canvasFontIsReady, canvasFontReady } from '../canvas-font';
 import { covered, whenUncovered } from '../covered';
+import { afterToy, toyIsIn } from './after-toy';
 import geo from './fishing-geo.json';
 import watersJson from './fishing-waters.json';
 import type { Toy } from './fishing-cast';
@@ -88,8 +89,16 @@ export function initFishing(root: HTMLElement): void {
   // The bank has its own code, fetched once the maps are up, or at the first
   // sign of a tap.
   let toy: Promise<Toy> | null = null;
-  const getToy = () => (toy ??= import('./fishing-cast').then((m) => m.initCast(bank!, backToMap)));
-  const warm = (id: string) => void getToy().then((t) => t.warm(id));
+  const trouble = root.querySelector<HTMLElement>('[data-fish-trouble]');
+  const getToy = () => {
+    if (!toy) {
+      toy = import('./fishing-cast').then((m) => m.initCast(bank!, backToMap));
+      // A download that failed is tried again at the next tap.
+      toy.catch(() => (toy = null));
+    }
+    return toy;
+  };
+  const warm = (id: string) => void getToy().then((t) => t.warm(id), () => {});
 
   // The bank takes the maps' place, and going back puts the page as it was.
   let returnFocus: HTMLElement | null = null;
@@ -101,7 +110,16 @@ export function initFishing(root: HTMLElement): void {
       bank.classList.add('is-setting');
       bank.hidden = false;
     }
-    const t = await getToy();
+    if (trouble) trouble.hidden = true;
+    let t: Toy;
+    try {
+      t = await getToy();
+    } catch {
+      bank.hidden = true;
+      bank.classList.remove('is-setting');
+      if (trouble) trouble.hidden = false;
+      return;
+    }
     await t.open(waterId, () => {
       returnFocus = from;
       returnTo = scrollY;
@@ -117,7 +135,7 @@ export function initFishing(root: HTMLElement): void {
   }
   function backToMap(): void {
     if (!maps || !bank || !maps.hidden) return;
-    void getToy().then((t) => t.close());
+    void getToy().then((t) => t.close(), () => {});
     bank.hidden = true;
     maps.hidden = false;
     scrollTo({ top: returnTo, behavior: 'instant' });
@@ -211,16 +229,19 @@ export function initFishing(root: HTMLElement): void {
 
   // The fish themselves, on every map and beside each photo of a catch.
   void loadFish().then(() => {
-    root.querySelectorAll<HTMLCanvasElement>('[data-fish-sprite]').forEach((cv) => {
+    document.querySelectorAll<HTMLCanvasElement>('[data-fish-sprite]').forEach((cv) => {
       const c = cv.getContext('2d');
       if (c) drawFish(c, cv.dataset.fishSprite ?? '', cv.width / 2, cv.height / 2, 2.2);
     });
     paintAll();
+    toyIsIn();
   });
   // The bank's code comes once the maps have had their turn.
-  const later = () => void getToy();
-  if (typeof requestIdleCallback === 'function') requestIdleCallback(later, { timeout: 4000 });
-  else setTimeout(later, 1500);
+  afterToy(() => {
+    const later = () => void getToy().catch(() => {});
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(later, { timeout: 4000 });
+    else setTimeout(later, 1500);
+  });
 
   // animation loop (shared; pauses offscreen / hidden)
   let raf = 0, running = false, onscreen = true;

@@ -112,6 +112,8 @@ const KEY: Record<Mode, string> = {
 };
 /** A full throw, held this long. */
 const HOLD = 0.85;
+/** How long a bank waits for its view. */
+const LATE_MS = 2500;
 /** Swimming poses for one fish. */
 const BEATS = 8;
 
@@ -240,14 +242,32 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
     const { W, H } = measure();
     dark = isDark();
     const next = [water.id, W, H, S, dark].join();
-    if (next === painted) return true;
-    const view = await loadView(water.id);
+    if (painted === next) return true;
+    // A view that's slow to come doesn't hold the bank up: it's painted
+    // without one, and again once it's in.
+    const coming = loadView(water.id);
+    const view = await Promise.race([
+      coming,
+      new Promise<"late">((r) => setTimeout(() => r("late"), LATE_MS)),
+    ]);
+    if (view === "late")
+      void coming.then((v) => {
+        if (!v || !open || !painted.startsWith(`${next},`)) return;
+        painted = "";
+        again();
+      });
     await loadFish();
     if (mine !== job) return false;
     const l = layBank(W, H, Boolean(bank.dock));
     const f: Pixels = { W, H, d: new Uint8ClampedArray(W * H * 4) };
     let since = performance.now();
-    for (const _ of paintBank(f, l, bank, view, dark)) {
+    for (const _ of paintBank(
+      f,
+      l,
+      bank,
+      view === "late" ? null : view,
+      dark,
+    )) {
       if (performance.now() - since < 7) continue;
       await breathe();
       if (mine !== job) return false;
@@ -256,7 +276,7 @@ export function initCast(root: HTMLElement, onClose: () => void): Toy {
     await breathe();
     if (mine !== job) return false;
     lay = l;
-    painted = next;
+    painted = view === "late" ? `${next},late` : next;
     shades = waterFor(bank, dark);
     glow = css(
       mix(

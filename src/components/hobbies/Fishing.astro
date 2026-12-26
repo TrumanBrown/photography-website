@@ -175,6 +175,7 @@ const groups = [
   <p class="fish-more">
     <button type="button" class="linkbtn draw" data-fish-small><span>Fish a small river</span></button>
     <span data-fish-count hidden></span>
+    <span role="status" data-fish-trouble hidden>Network error. Please try again.</span>
   </p>
   </div>
 
@@ -217,64 +218,64 @@ const groups = [
     <p class="sr-only" aria-live="assertive" data-bank-live-text></p>
   </div>
   </div>
+</section>
 
-  <!-- personal catch gallery -->
-  <section class="mt-12" aria-label="Fish I've caught">
-    <div class="shead">
-      <h2>Fish I've caught</h2>
-    </div>
-    <p class="shead-blurb">
-      The fish I've caught, next to their pixel versions. Tap a photo to take a closer look.
-    </p>
-    <div id="fishing-catches" class="mt-6 space-y-8">
-      {
-        groups.map((g) => (
-          <div>
-            <div class="u-label mb-3">
-              {g.label}
-            </div>
-            <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {g.cards.map((card) => (
-                <li class="overflow-hidden border border-rule">
-                  <div class="flex items-center justify-center border-b border-rule bg-band py-2">
-                    <canvas
-                      data-fish-sprite={card.fishId}
-                      width="48"
-                      height="24"
-                      style="image-rendering: pixelated; width: 96px; height: 48px"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <a
-                    href={card.view}
-                    data-pswp-full={card.full}
-                    data-pswp-width={card.w}
-                    data-pswp-height={card.h}
-                    data-pswp-caption={`${card.name} · ${card.where}`}
-                    class="group block no-underline"
-                    aria-label={`Open photo: ${card.name}, ${card.where}`}
-                  >
-                    <img
-                      src={card.thumb}
-                      alt={card.alt}
-                      loading="lazy"
-                      style={card.focus ? `object-position:${card.focus}` : undefined}
-                      class="block aspect-[4/3] w-full bg-band object-cover transition-opacity duration-300 group-hover:opacity-90"
-                    />
-                  </a>
-                  <div class="p-2">
-                    <div class="text-xs leading-tight text-ink">{card.name}</div>
-                    <div class="mt-0.5 text-[11px] text-ink-2">{card.where}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+<!-- my catches: a section of its own, so on a phone the intro comes between it and the toy -->
+<section class="not-prose mt-12" aria-label="Fish I've caught">
+  <div class="shead">
+    <h2>Fish I've caught</h2>
+  </div>
+  <p class="shead-blurb">
+    The fish I've caught, next to their pixel versions. Tap a photo to take a closer look.
+  </p>
+  <div id="fishing-catches" class="mt-6 space-y-8">
+    {
+      groups.map((g) => (
+        <div>
+          <div class="u-label mb-3">
+            {g.label}
           </div>
-        ))
-      }
-    </div>
-    <Lightbox gallerySelector="#fishing-catches" />
-  </section>
+          <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {g.cards.map((card) => (
+              <li class="overflow-hidden border border-rule">
+                <div class="flex items-center justify-center border-b border-rule bg-band py-2">
+                  <canvas
+                    data-fish-sprite={card.fishId}
+                    width="48"
+                    height="24"
+                    style="image-rendering: pixelated; width: 96px; height: 48px"
+                    aria-hidden="true"
+                  />
+                </div>
+                <a
+                  href={card.view}
+                  data-pswp-full={card.full}
+                  data-pswp-width={card.w}
+                  data-pswp-height={card.h}
+                  data-pswp-caption={`${card.name} · ${card.where}`}
+                  class="group block no-underline"
+                  aria-label={`Open photo: ${card.name}, ${card.where}`}
+                >
+                  <img
+                    src={card.thumb}
+                    alt={card.alt}
+                    loading="lazy"
+                    style={card.focus ? `object-position:${card.focus}` : undefined}
+                    class="block aspect-[4/3] w-full bg-band object-cover transition-opacity duration-300 group-hover:opacity-90"
+                  />
+                </a>
+                <div class="p-2">
+                  <div class="text-xs leading-tight text-ink">{card.name}</div>
+                  <div class="mt-0.5 text-[11px] text-ink-2">{card.where}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <Lightbox gallerySelector="#fishing-catches" />
 </section>
 
 <style>
