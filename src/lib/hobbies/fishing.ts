@@ -178,13 +178,6 @@ export function initFishing(root: HTMLElement): void {
     for (const v of views) if (v.drawAir(c, dpr, now)) busy = true;
     return busy;
   });
-  root.querySelectorAll<HTMLCanvasElement>('[data-fish-canvas]').forEach((cv) => {
-    const key = cv.dataset.fishCanvas ?? '';
-    if (REGIONS[key])
-      views.push(
-        makeView(key, cv, (id, ms) => pick(id, ms, cv), reduce, key in INSET_KEYS, announce, () => theme, air.wake),
-      );
-  });
   const paintAll = () => {
     const now = performance.now();
     for (const v of views) v.frame(now);
@@ -201,7 +194,21 @@ export function initFishing(root: HTMLElement): void {
       v.frame(now);
     }
   });
-  for (const v of views) ro.observe(v.canvas);
+  // One map a turn: all four together held the page for 40 ms, in the middle
+  // of the card's opening scene.
+  const canvases = [...root.querySelectorAll<HTMLCanvasElement>('[data-fish-canvas]')].filter(
+    (cv) => (cv.dataset.fishCanvas ?? '') in REGIONS,
+  );
+  const nextMap = () => {
+    const cv = canvases.shift();
+    if (!cv) return;
+    const key = cv.dataset.fishCanvas!;
+    const v = makeView(key, cv, (id, ms) => pick(id, ms, cv), reduce, key in INSET_KEYS, announce, () => theme, air.wake);
+    views.push(v);
+    ro.observe(cv); // which also draws it for the first time
+    setTimeout(nextMap, 0);
+  };
+  nextMap();
 
   // The theme toggle swaps a class on <html>: rebake the art in the other
   // theme's colours and redraw what sits on top of it.
@@ -263,7 +270,6 @@ export function initFishing(root: HTMLElement): void {
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (onscreen && !reduce) start(); });
   whenUncovered(() => { if (onscreen && !document.hidden && !reduce) start(); });
 
-  for (const v of views) v.frame(0); // initial static paint
   if (!reduce) start();
 }
 
