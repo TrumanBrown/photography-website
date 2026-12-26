@@ -77,8 +77,12 @@ import {
   pickMore,
   readMore,
   readStore,
+  isYesterday,
+  otherName,
+  playDate,
   rememberToday,
   sharesNatively,
+  toToday,
   startMore,
   writeStore,
   type MoreState,
@@ -471,7 +475,10 @@ export function initHowHigh(root: HTMLElement): void {
   let more: MoreSave = readMoreSave();
   /** The More round on the board, by its index in the pool. */
   let moreAt = -1;
-  const today = new Date();
+  const today = playDate();
+  // Until More spots has a full pool, the page is today's spot alone, except
+  // on yesterday's, where the other key leads to today's.
+  const twoModes = DATA.moreReady || isYesterday();
   /** The answer in metres, where the drawing needs it. */
   const trueM = () => feetToMetres(round.ft);
   const guessM = () => (guess == null ? 0 : feetToMetres(guess));
@@ -2265,7 +2272,7 @@ export function initHowHigh(root: HTMLElement): void {
     const acts =
       mode === "daily"
         ? setKey("how-high") +
-          `${DATA.moreReady ? `<button type="button" class="dl-key" data-hh-to-more>More spots</button>` : ""}` +
+          `${twoModes ? `<button type="button" class="dl-key" data-hh-to-more>${otherName("spot")}</button>` : ""}` +
           `<button type="button" class="dl-key" data-hh-copy>${share}</button>`
         : `${canDeal() ? `<button type="button" class="dl-key dl-key-amber" data-hh-next>Next spot</button>` : ""}` +
           `<button type="button" class="dl-key" data-hh-to-daily>Today's spot</button>`;
@@ -2697,6 +2704,7 @@ export function initHowHigh(root: HTMLElement): void {
   let switching = 0;
 
   async function setMode(next: Mode, fromUser: boolean): Promise<void> {
+    if (next === "more" && toToday()) return;
     const ticket = ++switching;
     wanted = next;
     showMode(next, fromUser);
@@ -2742,12 +2750,11 @@ export function initHowHigh(root: HTMLElement): void {
     }
   }
 
-  // Until More spots has a full pool, the page is today's spot alone.
-  if (!DATA.moreReady)
+  if (!twoModes)
     root
       .querySelectorAll<HTMLElement>("[data-hh-modes],[data-hh-more-note]")
       .forEach((el) => (el.hidden = true));
-  if (modes && DATA.moreReady) {
+  if (modes && twoModes) {
     initUnderlineTabs(modes);
     modes.addEventListener("utabs:change", (e) => {
       const v = (e as CustomEvent<string>).detail;

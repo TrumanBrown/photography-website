@@ -524,6 +524,12 @@ ahead while the result is read. A new daily puzzle goes in `SET` with the most i
 
 **Days in a row.** Finishing any one of the five counts the day (`runAfter` in puzzle-daily.ts). From the second day, Things to try and each result say "4 days in a row". A missed day starts it over. It's kept in the browser as `puzzles-run-v1` and goes nowhere. A phone's result cards have no line to spare, so there only Things to try says it.
 
+**Yesterday's five.** Add `?yesterday` to a puzzle's address and it plays the day before's round
+(`playDate` in puzzle-daily.ts). Things to try links to it before the first of today's five and after
+the last. Its saves sit beside today's under the same key with `-yesterday` on the end, and the day's
+first save moves an unfinished round there, so it opens where it was left. It never counts toward days
+in a row. It has no More rounds: that key goes to today's instead.
+
 The puzzles after Narrow nature share three files, so they look and behave like its siblings:
 
 - [src/styles/pixel-game.css](../src/styles/pixel-game.css): Narrow nature's look lifted out of

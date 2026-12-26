@@ -50,8 +50,11 @@ import {
   pickMore,
   readDay,
   readStore,
+  otherName,
+  playDate,
   rememberToday,
   sharesNatively,
+  toToday,
   startMore,
   writeStore,
 } from "./puzzle-daily";
@@ -1743,6 +1746,7 @@ export function initEarthDay(root: HTMLElement): void {
     const left = more.played.length < MORE_PER_DAY;
     el.copy.hidden = !daily;
     el.toMore.hidden = !daily;
+    el.toMore.textContent = otherName("day");
     el.nextDay.hidden = daily || !left;
     el.toDaily.hidden = daily;
     el.keys.querySelector("[data-set]")?.remove();
@@ -1794,7 +1798,7 @@ export function initEarthDay(root: HTMLElement): void {
     const r = S.result;
     if (!r) return;
     press(el.copy);
-    const text = shareResult(list, new Date(), r, SHARE_URL);
+    const text = shareResult(list, playDate(), r, SHARE_URL);
     const label = sharesNatively() ? "Share result" : "Copy result";
     if (sharesNatively()) {
       try {
@@ -1978,7 +1982,7 @@ export function initEarthDay(root: HTMLElement): void {
 
   function syncMeta(): void {
     if (play === "daily") {
-      el.meta.textContent = `No. ${list} \u00b7 ${DATE.format(new Date())}`;
+      el.meta.textContent = `No. ${list} \u00b7 ${DATE.format(playDate())}`;
       return;
     }
     const n = Math.max(1, more.played.indexOf(moreAt) + 1);
@@ -2132,6 +2136,7 @@ export function initEarthDay(root: HTMLElement): void {
   let switching = 0;
 
   async function setMode(next: Play, fromUser: boolean): Promise<void> {
+    if (next === "more" && toToday()) return;
     flush();
     const ticket = ++switching;
     wanted = next;

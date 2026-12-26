@@ -58,9 +58,12 @@ import {
   pickMore,
   readMore,
   readStore,
+  otherName,
+  playDate,
   rememberToday,
   shareText,
   sharesNatively,
+  toToday,
   shortDate,
   startMore,
   writeStore,
@@ -1050,7 +1053,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
       const share = sharesNatively() ? "Share result" : "Copy result";
       cardKeys.innerHTML =
         setKey("downstream", "dl-key dl-key-small dl-key-amber") +
-        key("to-more", "More drops") +
+        key("to-more", otherName("drop")) +
         key("copy", share) +
         tail;
       total = setLine();
@@ -1361,7 +1364,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     const text = shareText(
       "Downstream",
       list,
-      new Date(),
+      playDate(),
       shareLines(res, read, never),
       SHARE_URL,
     );
@@ -1532,6 +1535,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
   // board, so the two differ while More drops loads.
   let wanted: Mode = "daily";
   async function setMode(next: Mode, fromUser: boolean): Promise<void> {
+    if (next === "more" && toToday()) return;
     wanted = next;
     showMode(next, fromUser);
     if (next === "daily") {

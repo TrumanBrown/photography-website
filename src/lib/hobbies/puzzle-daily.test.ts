@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   dailyRound,
   dayNumber,
@@ -9,12 +9,17 @@ import {
   pickMore,
   readDay,
   readMore,
+  readStore,
   readToday,
+  rememberToday,
+  RUN_KEY,
   runAfter,
   runLine,
   shareText,
   startMore,
+  TODAY_KEY,
   todayLine,
+  writeStore,
 } from "./puzzle-daily";
 
 describe("dayNumber", () => {
@@ -163,5 +168,62 @@ describe("days in a row", () => {
     expect(runLine(1)).toBe("");
     for (const raw of [null, "x", {}, { last: "a", days: 2 }])
       expect(daysInARow(raw, 1)).toBe(0);
+  });
+});
+
+describe("?yesterday", () => {
+  const at = (search: string) => vi.stubGlobal("location", { search });
+  const today = () => dayNumber(new Date());
+
+  beforeEach(() => {
+    const kept = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => kept.get(k) ?? null,
+      setItem: (k: string, v: string) => void kept.set(k, v),
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("plays the day before", () => {
+    at("?yesterday");
+    expect(dayNumber()).toBe(today() - 1);
+    at("");
+    expect(dayNumber()).toBe(today());
+  });
+
+  it("opens to how far you got the day before, after today's is started", () => {
+    at("");
+    localStorage.setItem("p", JSON.stringify({ day: today() - 1, guess: 7 }));
+    writeStore("p", { day: today(), guess: 1 });
+    writeStore("p", { day: today(), guess: 2 });
+    expect(readStore("p")).toMatchObject({ guess: 2 });
+    at("?yesterday");
+    expect(readStore("p")).toMatchObject({ guess: 7 });
+  });
+
+  it("isn't written over by an older save when today's begins", () => {
+    localStorage.setItem("p", JSON.stringify({ day: today() - 1, guess: 7 }));
+    at("?yesterday");
+    writeStore("p", { day: dayNumber(), guess: 8 });
+    at("");
+    writeStore("p", { day: today(), guess: 1 });
+    at("?yesterday");
+    expect(readStore("p")).toMatchObject({ guess: 8 });
+  });
+
+  it("keeps its results out of today's and out of the run", () => {
+    at("");
+    rememberToday("how-high", dayNumber(), 4000);
+    const run = readStore(RUN_KEY);
+    at("?yesterday");
+    rememberToday("downstream", dayNumber(), 1200);
+    expect(readToday(readStore(TODAY_KEY), dayNumber())).toEqual({
+      downstream: 1200,
+    });
+    at("");
+    expect(readToday(readStore(TODAY_KEY), dayNumber())).toEqual({
+      "how-high": 4000,
+    });
+    expect(readStore(RUN_KEY)).toEqual(run);
   });
 });

@@ -94,9 +94,16 @@ import { TIER_RGB, entryFraction } from "./pixel-game";
 import {
   MORE_PER_DAY,
   backKey,
+  dailyName,
   dailyRound,
+  dayNumber,
   dayOf,
+  otherName,
+  playDate,
+  readStore,
   rememberToday,
+  toToday,
+  writeStore,
 } from "./puzzle-daily";
 import { initSet, setKey, setLine } from "./puzzle-set";
 import {
@@ -272,30 +279,6 @@ const degrees = (v: number, pos: string, neg: string) =>
 /** "43.4° N · 142.5° E", the way the hobby scene's finder box labels a spot. */
 export function coords(at: LonLat): string {
   return `${degrees(at.lat, "N", "S")} · ${degrees(at.lon, "E", "W")}`;
-}
-
-function todayNumber(): number {
-  const now = new Date();
-  return Math.floor(
-    Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000,
-  );
-}
-
-function readStore(key: string): unknown {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeStore(key: string, value: unknown): void {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    /* private browsing; the puzzle still plays, it just won't persist */
-  }
 }
 
 const isNum = (v: unknown): v is number =>
@@ -939,7 +922,7 @@ export function initDayList(root: HTMLElement): void {
   const credits = q<HTMLDetailsElement>("[data-daylist-credits]");
   const creditList = q<HTMLElement>("[data-daylist-credit-list]");
 
-  const day = todayNumber();
+  const day = dayNumber();
   const today = dailyRound(day, EPOCH, ROUNDS.length);
   const daily = ROUNDS[today.index];
   const isDark = () => document.documentElement.classList.contains("dark");
@@ -3085,7 +3068,7 @@ export function initDayList(root: HTMLElement): void {
     const actions =
       mode === "daily"
         ? `${setKey("narrow-nature")}
-           <button type="button" class="dl-key" data-daylist-to-extra>More lists</button>
+           <button type="button" class="dl-key" data-daylist-to-extra>${otherName("list")}</button>
            <button type="button" class="dl-key" data-daylist-copy>${shareLabel}</button>`
         : `${
             canNext
@@ -3744,7 +3727,7 @@ export function initDayList(root: HTMLElement): void {
     const shareLabel = sharesNatively() ? "Share result" : "Copy result";
     const text = shareText({
       list: today.list,
-      date: new Date(),
+      date: playDate(),
       km: result.km,
       off: result.off,
       used: result.used,
@@ -3778,7 +3761,7 @@ export function initDayList(root: HTMLElement): void {
   function syncMeta(): void {
     if (!metaEl) return;
     if (mode === "daily") {
-      metaEl.textContent = DATE_LONG.format(new Date());
+      metaEl.textContent = DATE_LONG.format(playDate());
       return;
     }
     const n = Math.max(1, extra.played.indexOf(round.placeId) + 1);
@@ -3948,7 +3931,8 @@ export function initDayList(root: HTMLElement): void {
         ),
       );
     if (boardTitle) {
-      boardTitle.textContent = next === "daily" ? "Today's list" : "More lists";
+      boardTitle.textContent =
+        next === "daily" ? dailyName("list") : "More lists";
     }
     if (fromUser) {
       const url = `${location.pathname}${location.search}${
@@ -3976,6 +3960,7 @@ export function initDayList(root: HTMLElement): void {
   let switching = 0;
 
   async function setMode(next: Mode, fromUser: boolean): Promise<void> {
+    if (next === "extra" && toToday()) return;
     const ticket = ++switching;
     wanted = next;
     showMode(next, fromUser);

@@ -11,8 +11,38 @@
  * played the list wraps round to the start.
  */
 
+/** Whether this page plays the day before's round: `?yesterday` on its address. */
+export const isYesterday = (): boolean =>
+  typeof location !== "undefined" &&
+  new URLSearchParams(location.search).has("yesterday");
+
+/** The day being played: today, or the day before on `?yesterday`. */
+export function playDate(now: Date = new Date()): Date {
+  return isYesterday()
+    ? new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)
+    : now;
+}
+
+/** "Today's spot", or "Yesterday's spot" where that's what's on the board. */
+export const dailyName = (noun: string): string =>
+  `${isYesterday() ? "Yesterday's" : "Today's"} ${noun}`;
+
+/** The other mode's key: "More spots", or from yesterday's, "Today's spot". */
+export const otherName = (noun: string): string =>
+  isYesterday() ? `Today's ${noun}` : `More ${noun}s`;
+
+/**
+ * Yesterday's page has no More rounds: that key goes to today's instead. True
+ * if it's on its way there. Replaces the page, so Back still leads out.
+ */
+export function toToday(): boolean {
+  if (!isYesterday()) return false;
+  location.replace(location.pathname);
+  return true;
+}
+
 /** Days since 1970 by the visitor's own calendar, so the list turns at their midnight. */
-export function dayNumber(at: Date = new Date()): number {
+export function dayNumber(at: Date = playDate()): number {
   return Math.floor(
     Date.UTC(at.getFullYear(), at.getMonth(), at.getDate()) / 86_400_000,
   );
@@ -38,22 +68,42 @@ export function dailyRound(
 }
 
 /** "November 28", for the share line and the title panel. */
-export const shortDate = (at: Date = new Date()): string =>
+export const shortDate = (at: Date = playDate()): string =>
   new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric" }).format(
     at,
   );
 
-export function readStore(key: string): unknown {
+const load = (key: string): Record<string, unknown> | null => {
   try {
     const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
   }
+};
+
+/** Where yesterday's save goes once there's one for today. */
+const before = (key: string): string => `${key}-yesterday`;
+
+/** What's saved under `key`, and on `?yesterday` what was saved the day before. */
+export function readStore(key: string, yesterday = isYesterday()): unknown {
+  if (!yesterday) return load(key);
+  const own = load(before(key));
+  return own?.day === dayNumber(new Date()) - 1 ? own : load(key);
 }
 
 export function writeStore(key: string, value: unknown): void {
   try {
+    const old = load(key);
+    if (isYesterday()) key = before(key);
+    // The day's first save would write over yesterday's, which can still be
+    // opened. More rounds (`seen`) have no yesterday.
+    else if (
+      old?.day === dayNumber() - 1 &&
+      !("seen" in old) &&
+      load(before(key))?.day !== old.day
+    )
+      localStorage.setItem(before(key), JSON.stringify(old));
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
     /* private browsing; the puzzle still plays, it just won't persist */
@@ -92,11 +142,14 @@ export function rememberToday(
     day,
     results: { ...readToday(readStore(TODAY_KEY), day), [slug]: result },
   });
-  if (typeof result === "number")
+  if (typeof result === "number" && !isYesterday())
     writeStore(RUN_KEY, runAfter(readStore(RUN_KEY), day));
 }
 
-/** How many days in a row this browser has finished at least one puzzle. */
+/**
+ * How many days in a row this browser has finished at least one puzzle, on the
+ * day itself: catching up on yesterday's doesn't mend a gap.
+ */
 export const RUN_KEY = "puzzles-run-v1";
 
 const runOf = (raw: unknown): { last: number; days: number } | null => {

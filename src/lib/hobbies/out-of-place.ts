@@ -67,14 +67,18 @@ import { shortTurn } from "./day-list-map";
 import {
   MORE_PER_DAY,
   dailyRound,
+  dailyName,
   dayNumber,
   dayOf,
   dayOrder,
   pickMore,
   readMore,
   readStore,
+  otherName,
+  playDate,
   rememberToday,
   sharesNatively,
+  toToday,
   shareText,
   shortDate,
   startMore,
@@ -309,7 +313,7 @@ export function initOutOfPlace(root: HTMLElement): void {
 
   type Mode = "daily" | "more";
   const day = dayNumber();
-  const today = new Date();
+  const today = playDate();
   const { list, index: dailyIndex } = dailyRound(
     day,
     dayOf(DAILY.epoch ?? "2026-11-28"),
@@ -1876,7 +1880,7 @@ export function initOutOfPlace(root: HTMLElement): void {
     upEl!.textContent = "Set total";
     worthEl!.textContent = count(total);
     handNoEl!.textContent =
-      mode === "daily" ? "Today's set" : `More set ${moreNo()}`;
+      mode === "daily" ? dailyName("set") : `More set ${moreNo()}`;
     const credits = hands.flatMap((hand) =>
       hand.cards.map(
         (c) =>
@@ -1896,7 +1900,7 @@ export function initOutOfPlace(root: HTMLElement): void {
     if (mode === "daily") {
       keys =
         setKey("out-of-place") +
-        `<button type="button" class="dl-key" data-op-to="more">More sets</button>` +
+        `<button type="button" class="dl-key" data-op-to="more">${otherName("set")}</button>` +
         `<button type="button" class="dl-key" data-op-copy>${native ? "Share result" : "Copy result"}</button>` +
         `<p class="dl-px15">${setLine()}</p>`;
     } else if (more.played.length < MORE_PER_DAY) {
@@ -2344,6 +2348,7 @@ export function initOutOfPlace(root: HTMLElement): void {
   let wanted: Mode = "daily";
   let switching = 0;
   async function setMode(next: Mode, fromUser: boolean): Promise<void> {
+    if (next === "more" && toToday()) return;
     // A hand mid-answer finishes first; its flights and timers own the board.
     if (H?.busy) {
       showMode(mode, false);

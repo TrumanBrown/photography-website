@@ -11,6 +11,8 @@ import { siteConfig } from "../../../site.config";
 import {
   dayNumber,
   daysInARow,
+  isYesterday,
+  playDate,
   readStore,
   readToday,
   RUN_KEY,
@@ -78,7 +80,7 @@ const count = (n: number) => n.toLocaleString("en-US");
 /** All five as text to paste: a square each, their scores, the total, where to play. */
 export function setText(results: Results, date: Date): string {
   return [
-    `Today's five puzzles, ${shortDate(date)}`,
+    `${isYesterday() ? "Five" : "Today's five"} puzzles, ${shortDate(date)}`,
     SET.map(({ slug, best }) =>
       squareOf((scoreOf(results, slug) ?? 0) / best),
     ).join(""),
@@ -94,14 +96,25 @@ export const todaysResults = (): Results =>
   readToday(readStore(TODAY_KEY), dayNumber());
 
 /** How long this browser has kept it up, "" for a day on its own. */
-const run = (): string => runLine(daysInARow(readStore(RUN_KEY), dayNumber()));
+const run = (): string =>
+  isYesterday() ? "" : runLine(daysInARow(readStore(RUN_KEY), dayNumber()));
+
+/** A puzzle's page, on the same day as this one. */
+const pageOf = (slug: string, yesterday = isYesterday()): string =>
+  `/hobbies/${slug}/${yesterday ? "?yesterday" : ""}`;
+
+/** The first of yesterday's five this browser hasn't finished, if any. */
+function missed(): SetPuzzle | undefined {
+  const results = readToday(readStore(TODAY_KEY, true), dayNumber() - 1);
+  return SET.find(({ slug }) => scoreOf(results, slug) === null);
+}
 
 const shareLabel = () =>
   sharesNatively() ? "Share all five" : "Copy all five";
 
 /** Share all five on a phone, copy them anywhere else, and say so on the key. */
 export async function shareSet(key: HTMLElement): Promise<void> {
-  const text = setText(todaysResults(), new Date());
+  const text = setText(todaysResults(), playDate());
   if (sharesNatively()) {
     try {
       await navigator.share({ text });
@@ -146,11 +159,14 @@ export function fillSet(root: HTMLElement): void {
     ]
       .filter(Boolean)
       .join(" · ");
-    if (played && next) {
+    // The way on: the next of today's, or before the first and after the last
+    // of them, yesterday's.
+    const old = played && next ? undefined : missed();
+    if (old || (played && next)) {
       const link = document.createElement("a");
-      link.href = `/hobbies/${next.slug}/`;
+      link.href = old ? pageOf(old.slug, true) : pageOf(next!.slug);
       link.className = "draw";
-      link.textContent = `Next: ${next.name}`;
+      link.textContent = old ? "Yesterday's five" : `Next: ${next!.name}`;
       line.append(" · ", link);
     }
     done.hidden = Boolean(next);
@@ -191,7 +207,7 @@ export function setKey(slug: string, cls = "dl-key dl-key-amber"): string {
   const own = `class="${cls}" data-set="${slug}"`;
   if (!next)
     return `<button type="button" ${own} data-set-share>${shareLabel()}</button>`;
-  const href = `/hobbies/${next.slug}/`;
+  const href = pageOf(next.slug);
   fetchAhead(href);
   return `<a ${own} href="${href}">Next: ${next.name}</a>`;
 }
@@ -206,7 +222,7 @@ const lineOf = (): string => {
   const words =
     played === SET.length
       ? `All five played, ${count(totalOf(results))} of ${count(BEST)}`
-      : `${played} of today's five played`;
+      : `${played} of ${isYesterday() ? "yesterday" : "today"}'s five played`;
   const days = run();
   return `<span class="dl-set-pips" aria-hidden="true">${pips}</span>${words}${days ? `<span class="dl-set-run"> · ${days}</span>` : ""}`;
 };
@@ -221,6 +237,12 @@ export const setLine = (): string =>
  * page.
  */
 export function initSet(root: HTMLElement): void {
+  // The tabs are in the page's HTML, which doesn't know about ?yesterday.
+  const [daily, other] = root.querySelectorAll<HTMLElement>(".dl-tab");
+  if (isYesterday() && daily && other) {
+    daily.textContent = "Yesterday";
+    other.textContent = "Today";
+  }
   root.addEventListener("click", (event) => {
     const key = (event.target as Element).closest<HTMLElement>(
       "[data-set-share]",
