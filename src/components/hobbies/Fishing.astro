@@ -352,10 +352,10 @@ const groups = [
   /* On a phone the Cast key runs the whole width, so the other sits over it,
      and out of the way of a catch. */
   @media (max-width: 759px) {
-    .big > :global(.big-key) {
+    .bank .big > .big-key {
       bottom: 74px;
     }
-    .big:has([data-bank-card]:not([hidden])) > :global(.big-key) {
+    .bank .big:has([data-bank-card]:not([hidden])) > .big-key {
       visibility: hidden;
     }
   }
