@@ -17,11 +17,12 @@
  * checked again in October 2026, and species-facts.test.ts holds every fact to
  * the site's copy rules (.github/instructions/site-copy.instructions.md).
  *
- * Each species maps to a CATEGORY, the outline the night drive stipples it
- * from (herping-drive.ts), at its `size`, more densely the darker its `color`
- * prints in the theme's ink. `rarity` weights how often a species turns up on
- * the road. `eyeshine` records the tapetal glint's colour; the drive draws
- * every glint in the page's ink, in the plates' one pen, so it isn't shown.
+ * Each species maps to a CATEGORY: how it moves on the night drive
+ * (night/road.ts), and in the stippled fallback the outline it's drawn from
+ * (herping-drive.ts), more densely the darker its `color`. `size` is how big it
+ * is beside the others, `rarity` weights how often it turns up on the road, and
+ * `eyeshine` is the colour its eyes throw back. Its picture on the road is the
+ * cutout of the same id in night/animals.json.
  */
 
 export type HerpCategory =
@@ -39,7 +40,7 @@ export interface HerpSpecies {
   common: string;
   scientific: string;
   category: HerpCategory;
-  /** Body colour: how densely the drive stipples it. */
+  /** Body colour: how densely the stippled fallback draws it. */
   color: string;
   /** Secondary colour (stripe, belly, markings). */
   accent: string;

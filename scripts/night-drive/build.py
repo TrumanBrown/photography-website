@@ -221,7 +221,7 @@ def animals():
     sheet[..., :3] = sheet[idx[0], idx[1], :3]
     Image.fromarray((np.clip(sheet, 0, 1) * 255).astype(np.uint8), "RGBA").save(OUT / "animals.webp", quality=84, method=6, exact=True)
     META.parent.mkdir(parents=True, exist_ok=True)
-    META.write_text(json.dumps(dict(w=1024, h=H, at=meta), indent=1) + "\n")
+    META.write_text(json.dumps(dict(w=1024, h=H, at=meta), indent=2) + "\n")
 
 
 def scan(aid: str, kind="Diffuse") -> np.ndarray:

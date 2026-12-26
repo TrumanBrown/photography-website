@@ -176,14 +176,14 @@ void main(){ float u=aAt.x,v=aAt.y; vUV=uRect.xy+vec2(uBody.x>0.0?u:u,1.0-v)*uRe
   vec4 a=path(uOn.x); vec3 foot=vec3(a.x+cos(a.w)*uOn.y,a.y,a.z+sin(a.w)*uOn.y); vec3 right=vec3(uView.x,0.0,uView.y);
   if(uShade>0.5){ // Its shadow lies on the road behind it, longer the lower the lamps come in.
     vec3 lamp=vec3(uView.z,0.0,-1.7); vec3 way=foot-lamp; way.y=0.0; way=normalize(way); float reach=(v*uOn.w+uBody.y)*min(6.0,length(foot-lamp)/0.55); 
-    float side=(u-0.5)*uOn.z*uBody.z*1.06*uBody.x; vP=foot+right*side+way*(reach-0.012); vec4 b=a; vP.y=a.y+0.006; }
+    float side=(u-0.5)*uOn.z*uBody.z*1.06*uBody.x; vP=foot+right*side+way*(reach-0.045); vec4 b=a; vP.y=a.y+0.006; }
   else vP=foot+right*q.x+vec3(0.0,q.y+uBody.y-0.012,0.0);
   vE=eyed(vP); gl_Position=shown(uFlip<0.0?eyed(vec3(vP.x,2.0*a.y-vP.y,vP.z)):vE); }`;
 
 export const BEAST_F = `${HEAD}${LIGHT}
 in vec2 vUV; in vec2 vAt; out vec4 o; uniform sampler2D uSheet; uniform vec4 uBody; uniform float uShade; uniform vec4 uRect; uniform float uShow; uniform float uKeep;
 void main(){
-  if(uShade>0.5){ float a=textureLod(uSheet,vUV,3.0).a; float foot=exp(-pow(vAt.y/0.26,2.0))*sm(0.0,0.2,vAt.x)*sm(1.0,0.84,vAt.x)*0.72; o=vec4(0.0,0.0,0.0,max(a*0.72*(1.0-0.55*vAt.y),foot)*uShow); return; }
+  if(uShade>0.5){ float a=textureLod(uSheet,vUV,3.0).a; float foot=exp(-pow(vAt.y/0.26,2.0))*sm(0.0,0.2,vAt.x)*sm(1.0,0.84,vAt.x)*0.72; o=vec4(0.0,0.0,0.0,max(a*0.72*(1.0-0.55*vAt.y),foot)*sm(0.0,0.16,vAt.y)*uShow); return; }
   vec4 t=texture(uSheet,vUV); float a=t.a; a=uFlip<0.0?step(0.5,a):clamp((a-0.45)/max(fwidth(a),0.02)+0.5,0.0,1.0); if(a<0.04) discard;
   // Its roundness, read from its own outline a few sizes down, then its skin.
   vec2 e=vec2(uRect.z,0.0)*0.03,f=vec2(0.0,uRect.w)*0.07; vec2 g=vec2(textureLod(uSheet,vUV-e,3.2).a-textureLod(uSheet,vUV+e,3.2).a,textureLod(uSheet,vUV+f,3.2).a-textureLod(uSheet,vUV-f,3.2).a);
