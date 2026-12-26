@@ -610,7 +610,7 @@ export async function makeNightRoad(
       for (const m of moss) stand(m.of, m.limbs.n);
       tint(0.62, 0.74, 0.6, 0.05);
       stand(crowds.bough);
-      tint(0.74, 0.82, 0.66, 0.12);
+      tint(0.64, 0.71, 0.6, 0.12);
       stand(crowds.fernA);
       stand(crowds.fernB);
       stand(crowds.fernC);

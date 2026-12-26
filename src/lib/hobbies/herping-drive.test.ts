@@ -19,6 +19,9 @@ import {
   spotDistance,
   TRUNKS,
 } from "./herping-drive";
+import { SPECIES } from "./herping-species";
+import { at as cutouts } from "./night/animals.json";
+import * as night from "./night/road";
 
 const load = (name: string) => {
   const b = readFileSync(
@@ -147,5 +150,87 @@ describe("the bends", () => {
   it("is straight and flat without a road", () => {
     const c = camera(900, 560, 0);
     expect([c.cx, across(c, ROAD.camX, 50), rise(c, 50)]).toEqual([450, 0, 0]);
+  });
+});
+
+/* The 3D road (night/road.ts), which the dots above stand in for. */
+describe("the 3D road", () => {
+  // Hobby-pages lesson 9 again: the light has to bring the eyes up, not put
+  // them out.
+  it("shines eyes brightest in the middle of the beam", () => {
+    const v = night.view(1104, 562, 0, 1);
+    const at = { x: 400, y: 300 };
+    const shine = (dx: number) =>
+      night.shineAt(v, at, 40, 30, at.x + dx, at.y);
+    expect(shine(0)).toBe(1);
+    for (let dx = 0; dx < 500; dx += 40)
+      expect(shine(dx + 40)).toBeLessThanOrEqual(shine(dx) + 1e-9);
+    // In the low beams, a glint far past where they light the road.
+    expect(night.lampsAt(0, 62)).toBe(0);
+    expect(
+      night.shineAt(v, { x: 0, y: 560 }, 0, 62, 600, 250),
+    ).toBeGreaterThan(0.3);
+  });
+
+  it("follows the real road without a jump", () => {
+    const far = (night.POINTS - 2) * 4;
+    for (let z = 0; z < 7300; z += 41) {
+      const a = night.pathFrom(z, 1);
+      const b = night.pathFrom(z + 0.05, 1);
+      expect(Math.abs(a[far] - b[far])).toBeLessThan(0.6);
+      expect(Math.abs(a[far + 1] - b[far + 1])).toBeLessThan(0.1);
+    }
+  });
+
+  it("plants nothing on the road, and the same stretch every time", () => {
+    for (let t = 0; t < 24; t++) {
+      const { limbA, limbB, limbC, bough, ...ground } = night.plant(t, 2);
+      const over = [limbA, limbB, limbC, bough].flat();
+      expect(over.every((p) => p.h > 1.5)).toBe(true);
+      for (const one of Object.values(ground).flat())
+        expect(Math.abs(one.d)).toBeGreaterThan(night.HALF);
+    }
+    expect(night.plant(5, 2)).toEqual(night.plant(5, 2));
+    expect(night.plant(5, 3)).not.toEqual(night.plant(5, 2));
+  });
+
+  // Nothing may be in the car's way as its front goes by.
+  it.each(["salamander", "frog", "toad", "lizard"])(
+    "never runs over a %s",
+    (kind) => {
+      for (let seed = 1; seed <= 300; seed++) {
+        const a: night.Gait = {
+          x: -3 + ((seed * 37) % 60) / 10,
+          dir: seed % 2 ? 1 : -1,
+          speed: 0.08 + ((seed * 13) % 20) / 100,
+          seed: seed * 7919,
+        };
+        // Some turn up close, with the car already going.
+        let ahead = seed % 5 ? 70 : 14;
+        let speed = night.CRUISE;
+        const dt = 1 / 60;
+        for (let t = 0; t < 120 && ahead > 0; t += dt) {
+          night.walkOn(a, kind, ahead, speed, dt);
+          const on = [{ d: a.x, dir: a.dir, ahead }];
+          speed = night.easeTo(speed, night.paceFor(on), dt);
+          ahead -= speed * dt;
+          if (ahead < 2.4)
+            expect(a.x < 0.5 || a.x > 2.4, `${seed} at ${a.x}`).toBe(true);
+        }
+        // And the car gets past in the end.
+        expect(ahead, `${seed} at ${a.x}`).toBeLessThanOrEqual(0);
+      }
+    },
+  );
+
+  it("has a cutout of every species, with its eye and whose photo it is", () => {
+    for (const { id } of SPECIES) {
+      const c = cutouts[id as keyof typeof cutouts];
+      expect(c, id).toBeTruthy();
+      for (const k of c.eye) expect(k > 0 && k < 1, id).toBe(true);
+      if (c.license !== "CC BY") continue;
+      expect(c.by, id).not.toBe("");
+      expect(c.photo, id).toMatch(/^https:/);
+    }
   });
 });

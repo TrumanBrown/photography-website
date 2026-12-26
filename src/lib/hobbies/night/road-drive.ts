@@ -10,20 +10,20 @@ import type { Animal, Drive, World } from "./drive";
 import {
   beamAt,
   beamDistance,
-  crossingPace,
-  CRUISE,
-  EASE,
-  giveWay,
+  easeTo,
+  type Gait,
   HALF,
+  HOP,
   lampsAt,
   look,
-  NOSE,
   overHill,
+  paceFor,
   POINTS,
   shineAt,
   shownLength,
   view,
   type View,
+  walkOn,
 } from "./road";
 import {
   type Beast,
@@ -45,20 +45,11 @@ const LONG: Record<string, number> = {
   snake: 1.9,
   lizard: 1.25,
 };
-/** A hop: how far, metres, how high, and how long in the air, seconds. */
-const HOP: Record<string, [number, number, number]> = {
-  frog: [0.62, 0.2, 0.44],
-  toad: [0.26, 0.08, 0.3],
-};
-
-type Walker = Animal & {
-  /** Seconds into a hop, or less than 0 for the seconds left to sit. */
-  hop?: number;
-  /** Where the walk is, radians. */
-  phase?: number;
-  /** Seconds since it was found. */
-  gone?: number;
-};
+type Walker = Animal &
+  Gait & {
+    /** Seconds since it was found. */
+    gone?: number;
+  };
 
 const hex = (c: string): [number, number, number] =>
   [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255) as [
@@ -185,8 +176,9 @@ export async function roadDrive(
     if (shine < 0.03) return;
     const flick = world.still ? 1 : 0.88 + 0.12 * Math.sin(now / 110 + a.seed);
     const r =
-      Math.max(1.05, Math.min(2.6, a.len * 0.02)) * (0.8 + 0.45 * shine);
-    const apart = Math.max(a.len * 0.028, r * 1.25);
+      Math.max(1.05, Math.min(2.4, a.len * 0.017)) * (0.8 + 0.45 * shine);
+    // It's seen from the side, so up close there's one eye to catch the light.
+    const apart = r * 1.25 * (1 - ease((a.len - 26) / 26));
     const one = {
       y,
       dz,
@@ -194,13 +186,16 @@ export async function roadDrive(
       color: hex(a.sp.eyeshine),
       a: Math.min(1, (0.45 + 0.65 * shine) * flick),
     };
-    out.push({ ...one, x: x - apart }, { ...one, x: x + apart });
+    const head = x - apart * a.dir;
+    out.push({ ...one, x: head - apart });
+    if (apart > 0.2) out.push({ ...one, x: head + apart });
   };
 
   return {
     canvas,
     ready: true,
     sharp: 300,
+    tall: (a) => road.tall(a.sp.id),
     fit,
     newRoad() {
       v = null;
@@ -226,40 +221,18 @@ export async function roadDrive(
       return { dir, z, x: Math.max(0.1 - HALF, Math.min(HALF - 0.1, from)) };
     },
     walk(a: Walker, dt) {
-      const ahead = a.z - world.carZ;
-      const snake = a.sp.category === "snake";
-      const own = a.speed * (snake ? 1 : 1.4);
-      const go = crossingPace(a.x, a.dir, own, ahead, world.speed);
-      const h = HOP[a.sp.category];
-      a.phase ??= a.seed % 6;
-      if (h) {
-        a.hop ??= -((a.seed % 97) / 97) * 1.6;
-        a.hop += dt;
-        if (a.hop > 0) a.x += (a.dir * h[0] * dt) / h[2];
-        if (a.hop >= h[2])
-          a.hop = -Math.max(0.08, h[0] / Math.max(go, 0.12) - h[2]);
-        return;
-      }
-      a.x += a.dir * go * dt;
-      // A stride covers about half its length, whatever its pace.
-      a.phase += (dt * go * 2 * Math.PI) / (snake ? 0.34 : 0.2 * a.sp.size);
+      walkOn(a, a.sp.category, a.z - world.carZ, world.speed, dt);
     },
     drive(dt) {
-      let want = world.stopped ? 0 : CRUISE;
-      for (const a of world.animals) {
-        const ahead = a.z - world.carZ;
-        if (a.found || ahead < NOSE || ahead > 26) continue;
-        if (Math.abs(a.x) > HALF + 0.3) continue;
-        want = Math.min(
-          want,
-          EASE + (CRUISE - EASE) * ease((ahead - 13) / 13),
-          giveWay(a.x, a.dir, ahead),
-        );
-      }
       const before = world.speed;
-      const most = want < before ? 4.4 : 1.7;
-      const step = (want - before) * Math.min(1, dt * 2.6);
-      world.speed += Math.max(-most * dt, Math.min(most * dt, step));
+      const want = world.stopped
+        ? 0
+        : paceFor(
+            world.animals
+              .filter((a) => !a.found)
+              .map((a) => ({ d: a.x, dir: a.dir, ahead: a.z - world.carZ })),
+          );
+      world.speed = easeTo(before, want, dt);
       world.carZ += world.speed * dt;
       // The nose goes down under the brakes and comes back up.
       const g = dt ? (before - world.speed) / dt : 0;

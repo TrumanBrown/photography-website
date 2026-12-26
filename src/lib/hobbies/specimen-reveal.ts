@@ -37,6 +37,8 @@ export interface RevealSource {
   sprite: HTMLCanvasElement;
   /** How much of the sprite's width the animal itself spans, 0 to 1. */
   fill?: number;
+  /** Its height over its length, so a long low one gets a long low shadow. */
+  tall?: number;
   /** The visible scene, and where it is on screen, for the lens to magnify. */
   scene?: { canvas: HTMLCanvasElement; rect: Box };
 }
@@ -345,7 +347,9 @@ export function playReveal(o: RevealOptions): void {
     );
     const shadow = document.createElement("div");
     const inset = ((1 - fill * 0.86) / 2) * 100;
-    shadow.style.cssText = `position:absolute;inset:${inset}%;border-radius:50%;background:rgba(10,12,10,0.36);filter:blur(${Math.max(4, s1 * fill * 0.05)}px);`;
+    const flat = Math.min(1, Math.max(0.12, from.tall ?? 1));
+    const above = ((1 - fill * 0.86 * flat) / 2) * 100;
+    shadow.style.cssText = `position:absolute;inset:${above}% ${inset}%;border-radius:50%;background:rgba(10,12,10,0.36);filter:blur(${Math.max(4, s1 * fill * 0.05)}px);`;
     fly.append(shadow, spr);
     const f = liftFrames(
       { x: from.rect.x + from.rect.w / 2, y: from.rect.y + from.rect.h / 2 },

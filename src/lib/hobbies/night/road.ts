@@ -96,7 +96,7 @@ export function view(
     W,
     H,
     f,
-    horizon: H * 0.4,
+    horizon: H * 0.45,
     yaw: Math.atan2(p[at], -p[at + 2]) * 0.72,
     dip,
     car,
@@ -266,6 +266,88 @@ export function giveWay(d: number, dir: number, ahead: number): number {
   const inTrack = d > TRACK[0] && d < TRACK[1];
   if (!inTrack || toClear <= 0) return Infinity;
   return Math.max(0, ahead - NOSE - 0.4) / (toClear / 0.8);
+}
+
+/** How an animal is getting along, kept on the animal itself. */
+export interface Gait {
+  x: number;
+  dir: number;
+  /** Its own pace, metres a second. */
+  speed: number;
+  seed: number;
+  /** Where the walk is, radians. */
+  phase?: number;
+  /** Seconds into a hop, or less than 0 for the seconds left to sit. */
+  hop?: number;
+}
+/** A hop: how far, metres, how high, and how long in the air, seconds. */
+export const HOP: Record<string, [number, number, number]> = {
+  frog: [0.62, 0.2, 0.44],
+  toad: [0.26, 0.08, 0.3],
+};
+/** Move one along for `dt` seconds, with the car that far behind it. */
+export function walkOn(
+  a: Gait,
+  kind: string,
+  ahead: number,
+  speed: number,
+  dt: number,
+): void {
+  const snake = kind === "snake";
+  const own = a.speed * (snake ? 1 : 1.4);
+  const go = crossingPace(a.x, a.dir, own, ahead, speed);
+  a.phase ??= a.seed % 6;
+  const h = HOP[kind];
+  if (h) {
+    a.hop ??= -((a.seed % 97) / 97) * 1.6;
+    a.hop += dt;
+    if (a.hop > 0) a.x += (a.dir * h[0] * dt) / h[2];
+    // It sits between hops for as long as makes its pace come out right.
+    if (a.hop >= h[2])
+      a.hop = -Math.max(0.08, h[0] / Math.max(go, 0.12) - h[2]);
+    // One at the edge of the car's way sits until the car has gone by.
+    if (a.hop <= 0 && a.hop > -0.05 && !hopClear(a, h, ahead, speed))
+      a.hop = -0.05;
+    return;
+  }
+  a.x += a.dir * go * dt;
+  // A stride covers about half its length, whatever its pace.
+  a.phase += (dt * go * 2 * Math.PI) / (snake ? 0.34 : 0.2);
+}
+/** Whether it can hop now and be out of the car's way in time. */
+function hopClear(
+  a: Gait,
+  [far, , long]: [number, number, number],
+  ahead: number,
+  speed: number,
+): boolean {
+  const [l, r] = TRACK;
+  const inWay = (x: number) => x > l && x < r;
+  if (!inWay(a.x + a.dir * far) || inWay(a.x) || ahead < 0) return true;
+  const hops = Math.ceil((a.dir > 0 ? r - a.x : a.x - l) / far);
+  return hops * (long + 0.1) < (ahead - NOSE) / Math.max(speed, 0.3);
+}
+
+/** How fast the car wants to go, with these ahead of it. */
+export function paceFor(
+  ahead: { d: number; dir: number; ahead: number }[],
+): number {
+  let want = CRUISE;
+  for (const a of ahead) {
+    if (a.ahead < NOSE || a.ahead > 26 || Math.abs(a.d) > HALF + 0.3) continue;
+    want = Math.min(
+      want,
+      EASE + (CRUISE - EASE) * smooth((a.ahead - 13) / 13),
+      giveWay(a.d, a.dir, a.ahead),
+    );
+  }
+  return want;
+}
+/** The car's speed `dt` on: it brakes harder than it pulls away. */
+export function easeTo(speed: number, want: number, dt: number): number {
+  const most = (want < speed ? 4.4 : 1.7) * dt;
+  const step = (want - speed) * Math.min(1, dt * 2.6);
+  return speed + Math.max(-most, Math.min(most, step));
 }
 
 /**

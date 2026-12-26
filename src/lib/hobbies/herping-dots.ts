@@ -747,6 +747,7 @@ export function dotDrive(
     },
     // Its dots are the pen's size, so it's lifted as it lies.
     sharp: 0,
+    tall: () => 1,
     fit,
     newRoad() {
       shape = null;

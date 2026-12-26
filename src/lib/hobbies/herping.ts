@@ -75,7 +75,7 @@ const CRAWL: Record<HerpCategory, number> = {
 };
 type Rarity = HerpSpecies["rarity"];
 /** Where the spotlight rests until it's steered, as shares of the frame. */
-const REST = { x: 0.37, y: 0.5 };
+const REST = { x: 0.37, y: 0.54 };
 
 function loadDiscovered(): Set<string> {
   try {
@@ -583,6 +583,7 @@ export function initHerping(root: HTMLElement): void {
         // the lens magnifies the animal itself.
         sprite: sprite.color,
         fill: long / size,
+        tall: drive!.tall(a),
       },
       style: revealStyle(),
       reduced: reduceMotion,
