@@ -7,6 +7,7 @@ import fishingWaters from "@/lib/hobbies/fishing-waters.json";
 import howHigh from "@/lib/hobbies/how-high.json";
 import everest from "@/lib/everest/photos.json";
 import whatWasThat from "@/lib/hobbies/what-was-that.json";
+import leafOrBug from "@/lib/hobbies/leaf-or-bug.json";
 import hikes from "@/lib/hobbies/hiking-walks.json";
 
 type Hobby = CollectionEntry<"hobbies">;
@@ -45,6 +46,8 @@ export function hobbyFacts(entry: Hobby): string | undefined {
       return "New drop every day · 10 more a day";
     case "what-was-that":
       return `${whatWasThat.rounds.length} bad photos · 10 a game`;
+    case "leaf-or-bug":
+      return `${leafOrBug.rounds.length} close-ups · 10 a game`;
     case "sea-to-everest":
       return `${everest.photos.length} photos · 29,032 ft up`;
   }

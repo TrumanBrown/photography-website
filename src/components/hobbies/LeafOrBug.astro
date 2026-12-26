@@ -1,0 +1,352 @@
+---
+/**
+ * Leaf or bug?, a photo game: a small piece of one of my photos, two keys, and
+ * then the whole photo. It has the page to itself under the site's header, like
+ * What was that?.
+ *
+ * Behaviour lives in @/lib/hobbies/leaf-or-bug, bound via [data-lob-*]. The
+ * first piece is in the HTML, so it's there before the script is. The styles
+ * are global, under .lob, because the marks and the wall are built at runtime.
+ *
+ * The pictures' addresses are in data-pics: a script can't import an image the
+ * deploy moves to Blob. Their file names are opaque, so the page's source
+ * doesn't give an answer away.
+ */
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import type { RoundPictures } from "@/lib/hobbies/leaf-or-bug";
+import {
+  deal,
+  OPENING,
+  PER_GAME,
+  ROUNDS,
+} from "@/lib/hobbies/leaf-or-bug-game";
+
+interface Props {
+  /** The page's name, which the question itself carries as its h1. */
+  title: string;
+}
+const { title } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/hobbies/leaf-or-bug/*.webp",
+  { eager: true },
+);
+async function picture(file: string, quality: number) {
+  const src = files[`/src/assets/hobbies/leaf-or-bug/${file}.webp`]?.default;
+  if (!src) throw new Error(`Leaf or bug?: no picture ${file}.webp`);
+  const { width, height } = src;
+  const image = await getImage({ src, width, height, format: "webp", quality });
+  return { src: image.src, w: width, h: height };
+}
+const pics: RoundPictures[] = await Promise.all(
+  ROUNDS.map(async ({ piece, whole }) => ({
+    piece: await picture(piece, 80),
+    whole: await picture(whole, 76),
+  })),
+);
+const { piece } = pics[deal(0)[0]];
+---
+
+<div class="lob" data-lob data-pics={JSON.stringify(pics)}>
+  <section class="stage" data-lob-stage aria-label="The photo">
+    <div class="first" data-lob-first>
+      <img
+        src={piece.src}
+        width={piece.w}
+        height={piece.h}
+        alt="A close-up. Is it a leaf or a bug?"
+        fetchpriority="high"
+        draggable="false"
+      />
+    </div>
+    <canvas data-lob-canvas role="img" hidden></canvas>
+    <p class="cap" data-lob-cap></p>
+    <div class="wall" data-lob-wall hidden></div>
+  </section>
+
+  <section class="side" aria-label="The question">
+    <div class="meter">
+      <span class="u-label" data-lob-count>1 of {PER_GAME}</span>
+      <span class="marks" data-lob-marks aria-hidden="true"></span>
+    </div>
+    <h1 data-lob-title tabindex="-1">{title}</h1>
+    <p class="line" data-lob-line>{OPENING}</p>
+    <div class="panel">
+      <div class="pick" data-lob-pick role="group" aria-label="Pick one">
+        <button type="button" data-lob-say="leaf">Leaf</button>
+        <button type="button" data-lob-say="bug">Bug</button>
+      </div>
+      <div data-lob-after hidden>
+        <button type="button" class="btn btn-ink" data-lob-next>Next one</button
+        >
+      </div>
+      <div data-lob-end hidden>
+        <p class="copy" data-lob-copyline></p>
+        <div class="row">
+          <button type="button" class="btn btn-ink" data-lob-copy
+            >Copy that</button
+          >
+          <button type="button" class="btn" data-lob-again>Go again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="sr-only" role="status" data-lob-status></p>
+</div>
+
+<script>
+  import { initLeafOrBug } from "@/lib/hobbies/leaf-or-bug";
+
+  const root = document.querySelector<HTMLElement>("[data-lob]");
+  if (root) initLeafOrBug(root);
+</script>
+
+<style is:global>
+  /* As big as it fits, so this page is wider than its neighbors and the header
+     lines up with it, as on What was that?. */
+  body:has(.lob) .site-header > div {
+    max-width: 1600px;
+  }
+  @media (min-width: 768px) {
+    body:has(.lob) .site-header > div {
+      padding-inline: 40px;
+    }
+  }
+  .lob {
+    --side: 320px;
+    /* The header above it, at this width. */
+    --head: 57px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--side);
+    gap: 48px;
+    height: calc(100vh - var(--head));
+    height: calc(100svh - var(--head));
+    min-height: 520px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px 40px 32px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .lob [hidden] {
+    display: none;
+  }
+  .lob .stage {
+    --cap: 28px;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+  }
+  .lob canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* The first piece until the script draws it, in the same place. */
+  .lob .first {
+    position: absolute;
+    inset: 0 0 var(--cap);
+  }
+  .lob .first img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .lob .cap {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--cap);
+    margin: 0;
+    padding-top: 7px;
+    overflow: hidden;
+    color: var(--ink-2);
+    font-size: 13px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lob .side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .lob .meter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 15px;
+  }
+  .lob .meter .u-label {
+    font-variant-numeric: tabular-nums;
+  }
+  .lob .marks {
+    display: flex;
+    gap: 5px;
+    min-height: 11px;
+  }
+  .lob .mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--stack-2);
+  }
+  .lob .mark.now,
+  .lob .mark.no {
+    border-color: var(--ink);
+  }
+  .lob .mark.yes {
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+  .lob .mark.no::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 13px;
+    height: 1px;
+    background: var(--ink);
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+  .lob h1 {
+    margin-top: 14px;
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  /* Only the script focuses it, to start a screen reader at the question. */
+  .lob h1:focus-visible {
+    outline: none;
+  }
+  .lob .line {
+    min-height: 63px;
+    margin-top: 8px;
+    color: var(--ink-3);
+  }
+  .lob .panel {
+    min-height: 116px;
+    margin-top: 14px;
+  }
+  .lob .pick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .lob .pick button {
+    height: 96px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) {
+    .lob .pick button:hover {
+      background: var(--hover);
+    }
+  }
+  .lob .pick button:active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .lob [data-lob-next] {
+    min-width: 132px;
+  }
+  .lob .copy {
+    color: var(--ink);
+    font-size: 15px;
+  }
+  .lob .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .lob [data-lob-copy] {
+    min-width: 104px;
+  }
+
+  /* The wall: ten pieces, as big as fits. */
+  .lob .wall {
+    --gap: 14px;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--gap);
+    align-content: center;
+    width: 100%;
+    max-width: calc((100svh - var(--head) - 60px - 52px - var(--gap)) / 2 * 5);
+    margin: 0 auto;
+  }
+  .lob .wall button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-3);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .lob .wall img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .lob .wall span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 26px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .lob {
+      --side: 250px;
+      gap: 32px;
+      padding: 24px 40px;
+    }
+  }
+  @media (max-width: 767px) {
+    .lob {
+      --head: 82px;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 14px;
+      min-height: 480px;
+      padding: 14px 16px 16px;
+    }
+    .lob h1 {
+      margin-top: 8px;
+      font-size: 26px;
+    }
+    .lob .line {
+      min-height: 42px;
+      margin-top: 4px;
+    }
+    .lob .panel {
+      min-height: 76px;
+      margin-top: 10px;
+    }
+    .lob .pick button {
+      height: 72px;
+    }
+    .lob .wall {
+      --gap: 8px;
+      max-width: none;
+    }
+  }
+</style>

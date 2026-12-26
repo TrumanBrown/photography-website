@@ -20,6 +20,7 @@ import OutOfPlace from "@/components/hobbies/OutOfPlace.astro";
 import HowHigh from "@/components/hobbies/HowHigh.astro";
 import Downstream from "@/components/hobbies/Downstream.astro";
 import WhatWasThat from "@/components/hobbies/WhatWasThat.astro";
+import LeafOrBug from "@/components/hobbies/LeafOrBug.astro";
 import SeaToEverest from "@/components/hobbies/SeaToEverest.astro";
 import Lightbox from "@/components/Lightbox.astro";
 import { hobbySlug, isPhotoGame } from "@/lib/hobbies";
@@ -124,6 +125,13 @@ const hasPlate = Object.keys(
     interactive === "what-was-that" && (
       <div class="toy" data-toy={slug}>
         <WhatWasThat title={title} />
+      </div>
+    )
+  }
+  {
+    interactive === "leaf-or-bug" && (
+      <div class="toy" data-toy={slug}>
+        <LeafOrBug title={title} />
       </div>
     )
   }

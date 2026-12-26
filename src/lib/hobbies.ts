@@ -67,6 +67,7 @@ const VERBS: Record<string, string> = {
   hiking: "Walk a trail",
   "earth-day": "Guess the date",
   "what-was-that": "Take a guess",
+  "leaf-or-bug": "Take a look",
   "sea-to-everest": "Start climbing",
   trollstigen: "Drive up",
 };

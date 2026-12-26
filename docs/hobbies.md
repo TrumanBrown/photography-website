@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands, five daily puzzles and three photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream and One day on Earth are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
+> Status: the shell, six islands, five daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream and One day on Earth are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
 
 ---
 
@@ -487,7 +487,7 @@ Like the other islands, the loop pauses offscreen and when the tab is hidden, an
 ## Daily puzzles
 
 Things to try has three groups: **Daily puzzles** on top, **Hobbies** under them and **My photos**
-([What was that?](#what-was-that) and [Sea to Everest](#sea-to-everest)) last, on /hobbies/ and in the band at the foot
+([What was that?](#what-was-that), [Leaf or bug?](#leaf-or-bug) and [Sea to Everest](#sea-to-everest)) last, on /hobbies/ and in the band at the foot
 of /photographs/. A hobby JSON with `"kind": "puzzle"` is a daily
 puzzle: `sortHobbies` puts the puzzles first, the page shows them under their own heading, and
 their page takes the whole screen with no header or footer, as Narrow nature's does
@@ -2737,6 +2737,27 @@ Left out on purpose:
 3. Rounds are dealt ten at a time, so new ones wait until there are thirty. The first ten stay as they are, since people compare them.
 4. `npx vitest run src/lib/hobbies/what-was-that.test.ts` checks the answers, the clue, the names, and that every picture is there and used once.
 
+## Leaf or bug?
+
+`/hobbies/leaf-or-bug/` shows a small piece of one of my photos. You say leaf or bug, and it pulls back to the whole photo with a box round the piece you were looking at. Ten is a game, and it ends on a wall of the ten pieces. Press one to see its photo again.
+
+| Part                          | Where                                                                                                                  |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Page entry                    | `src/content/hobbies/leaf-or-bug.json`, with `"kind": "photos"`                                                        |
+| Markup and styles             | [LeafOrBug.astro](../src/components/hobbies/LeafOrBug.astro)                                                           |
+| The page's behaviour          | [leaf-or-bug.ts](../src/lib/hobbies/leaf-or-bug.ts)                                                                    |
+| The deal, the zoom, the words | [leaf-or-bug-game.ts](../src/lib/hobbies/leaf-or-bug-game.ts), tested in `leaf-or-bug.test.ts`                         |
+| The rounds                    | [leaf-or-bug.json](../src/lib/hobbies/leaf-or-bug.json)                                                                |
+| The pictures                  | `src/assets/hobbies/leaf-or-bug/`, made by [build-leaf-or-bug.mjs](../scripts/build-leaf-or-bug.mjs)                   |
+
+**A game.** The first is the same ten in the same order for everyone, like What was that?. Go again deals the next ten, shuffled, and after the third game they start over. L and B answer, or the left and right arrows. Nothing is saved.
+
+**The zoom** is one canvas. Every moment pulls back by the same share (`pullBack`), so it feels like one steady move from an inch across to the whole picture. The piece is cut from the full-size original, so it's sharp up close, and it fades into the smaller whole photo on the way out. The whole photo is drawn underneath while you're still deciding, so nothing has to load when it moves.
+
+**Fair rounds.** The leaves are cut from the same photos as the bugs, so the light and the focus don't give it away. A piece can't have a leg, an eye or an antenna in it, and that goes for the leaves too, where a stray antenna would make it a trick.
+
+**To add a round:** add an entry to `leaf-or-bug.json` with the `answer`, a short plain sentence for `says`, the photo in `from` as `<session>/<file>`, and `cut`: the middle of the piece across and down, 0 to 1, and its width as a share of the photo. Give `piece` and `whole` new six-letter names that mean nothing. Then run `node scripts/build-leaf-or-bug.mjs`, which cuts both pictures and fills in `rect`. Rounds come ten at a time, four to six of them bugs, with no photo twice in one game (the test checks all of it).
+
 ## Sea to Everest
 
 `/hobbies/sea-to-everest/` is one page you climb. It starts on the shore of Puget Sound and ends on top of Everest, and one CSS pixel is one foot the whole way up. 98 of my photos hang beside a pixel cliff at the heights I took them, and behind the cliff is the real view from a real place at about that height.
@@ -2823,7 +2844,7 @@ The section pairs each playful interactive with something real and personal, so 
 - **Birding**: my life list from iNaturalist, written into the page at build time with the rarest species as cards, plus a written "spark bird" story beside my own photo of that bird.
 - **Herping**: the game's reveal photos are real CC-licensed shots, and below the game a live world map heat-maps every reptile and amphibian I've logged on iNaturalist in tints of ink, on a coarse grid. Tap a country (or the US, then a state) to zoom in to each find and a details grid, with a Reptiles/Amphibians toggle.
 - **Hiking**: Trails I've walked, under the walk: the hikes in my photo archive, newest first, each a card that opens its session ([below](#trails-ive-walked-hiking)).
-- **What was that?** and **Sea to Everest**: the photos are the game, and they're all mine.
+- **What was that?**, **Leaf or bug?** and **Sea to Everest**: the photos are the game, and they're all mine.
 
 New hobbies should follow the same pattern: build the game, then add a real personal artifact (photos, a map of real trips, real observations, and so on).
 

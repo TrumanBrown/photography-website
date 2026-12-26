@@ -439,6 +439,14 @@
     "rim": 0.8,
     "floor": 0.05
   },
+  "leaf-or-bug": {
+    "note": "Not a leaf · Monteverde, September 2026",
+    "src": "costa-rica-monteverde-natural-reserve-august-2026/DSC08108.JPEG",
+    "crop": [0.43, 0.24, 0.79, 0.68],
+    "fill": [0.94, 0.86],
+    "cy": 0.5,
+    "weight": 0.42
+  },
   "sea-to-everest": {
     "note": "Yak · Namtso, Tibet",
     "src": "nagqu-may-2026/DSC00077.JPEG",

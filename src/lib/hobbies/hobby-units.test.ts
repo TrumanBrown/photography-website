@@ -102,6 +102,13 @@ const HOBBIES: Record<string, string[]> = {
     "src/lib/hobbies/what-was-that-game.ts",
     "src/lib/hobbies/what-was-that.json",
   ],
+  "leaf-or-bug": [
+    "src/content/hobbies/leaf-or-bug.json",
+    "src/components/hobbies/LeafOrBug.astro",
+    "src/lib/hobbies/leaf-or-bug.ts",
+    "src/lib/hobbies/leaf-or-bug-game.ts",
+    "src/lib/hobbies/leaf-or-bug.json",
+  ],
 };
 
 const NUMBER = String.raw`\d(?:[\d,.]*\d)?`;
