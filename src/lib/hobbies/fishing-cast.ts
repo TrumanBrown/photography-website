@@ -180,11 +180,14 @@ const need = <T extends HTMLElement>(root: HTMLElement, name: string): T => {
   if (!el) throw new Error(`fishing: no ${name}`);
   return el;
 };
-/** A turn for everything else, once the next frame is out. */
+/**
+ * A turn for everything else, once the next frame is out. If frames stop
+ * coming it carries on without one, so a bank can't get stuck half painted.
+ */
 const breathe = () =>
   new Promise<void>((r) => {
-    if (document.hidden) setTimeout(r, 0);
-    else requestAnimationFrame(() => setTimeout(r, 0));
+    setTimeout(r, document.hidden ? 0 : 150);
+    if (!document.hidden) requestAnimationFrame(() => setTimeout(r, 0));
   });
 
 export interface Toy {
