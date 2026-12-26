@@ -26,11 +26,12 @@ const GO_MS = 1150;
 /** How far it gets in one round of its legs, card units. */
 const STRIDE = 270;
 /** Legs start here, and each swings in its own time: from and to across the plate, and when. */
-const KNEE = 452;
+const KNEE = 458;
 const LEGS = [
-  [108, 180, 0],
-  [226, 304, 0.55],
-  [470, 552, 0.3],
+  [108, 176, 0],
+  [216, 304, 0.55],
+  [444, 509, 0.5],
+  [509, 592, 0.04],
 ] as const;
 /** Its head turns on its neck. */
 const NECK = [636, 262] as const;

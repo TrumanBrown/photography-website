@@ -1,5 +1,6 @@
 import aquarium from "./aquarium";
 import birding from "./birding";
+import coati from "./coati";
 import crab from "./crab";
 import downstream from "./downstream";
 import earthDay from "./earth-day";
@@ -10,7 +11,6 @@ import herping from "./herping";
 import hiking from "./hiking";
 import howHigh from "./how-high";
 import katydid from "./katydid";
-import merganser from "./merganser";
 import outOfPlace from "./out-of-place";
 import { type Dots, median, split } from "./stage";
 import trollstigen from "./trollstigen";
@@ -32,7 +32,7 @@ export const SCENES: Record<string, Scene> = {
   birding,
   herping,
   hiking,
-  "what-was-that": merganser,
+  "what-was-that": coati,
   "leaf-or-bug": katydid,
   "sea-to-everest": yak,
   trollstigen,

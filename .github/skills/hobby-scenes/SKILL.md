@@ -20,7 +20,7 @@ Clicking a hobby card, on /hobbies/ or in the band on the home page, plays a sho
 | Path                                                | Role                                                                                                                                                                                   |
 | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/lib/scenes/table.ts`                           | `SCENES`, keyed by hobby slug                                                                                                                                                          |
-| `src/lib/scenes/<name>.ts`                          | one scene each (`globe`, `aquarium`, `crab`, `fishing`, `birding`, `herping` with `hand.ts`, `hiking`, `out-of-place`, `how-high`, `downstream`, `earth-day`, `merganser`, `katydid`, `yak`, `trollstigen`), written with `defineScene({ parts, prepare, start })`                          |
+| `src/lib/scenes/<name>.ts`                          | one scene each (`globe`, `aquarium`, `crab`, `fishing`, `birding`, `herping` with `hand.ts`, `hiking`, `out-of-place`, `how-high`, `downstream`, `earth-day`, `coati`, `katydid`, `yak`, `trollstigen`), written with `defineScene({ parts, prepare, start })`                          |
 | `src/lib/scenes/engine.ts`                          | timing (`LIFT_MS`, `LEAVE`, `HOLD`, `ACT`, `HOLD_ZOOM`, `PUSH_MS`, `PUSH_EASE`), the painter, the debug hooks                                                                          |
 | `src/lib/scenes/stage.ts`                           | the maths: `split`, `stipple`, `aim`, `wakeTimes`, `wakeHoles`, `exitDistance`, card units 880×660                                                                                     |
 | `src/lib/scenes/trail.ts`, `finder.ts` | shared by the newer scenes: the page opening behind something as it leaves, and Narrow nature's red box |
@@ -81,6 +81,7 @@ Judge smoothness on `npm run build && npm run preview` or the live site, never t
 - 2026-11-12, on the site review's idea to play each scene once per browser: "i dont think we should hide them from users ever, we spent a lot of time on them. maybe speed them up a bit, particularly when you first click it freezes a tiny bit sometimes, and maybe clicking again should make it go way faster but should still go through the animation".
 - 2026-12-17, after the stalls came out (lesson 11): "this is good, the hobby scenes are much better now. again, i shouldn't have had to tell you this, you should've made them this smooth on the original pass." A scene, or any change to a hobby page under one, is measured with `scripts/motion-check.mjs` before it ships (site-motion, "Measure it before it ships").
 - 2026-12-26, on the eight new openings, tried on a local build: "actually do all the hobbies they all look good". Before that: "don't push the new hobby animations until i OK them" (2026-12-25).
+- 2026-12-26, later: What was that?'s merganser was "a bad pic", so the coati replaced it with an opening of its own ("i meant just rebuild the animation for that hobby"), and the yak got its missing legs.
 
 ## Hard-won lessons
 

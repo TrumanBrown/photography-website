@@ -71,6 +71,24 @@ What stippled well (the current set, all chosen or approved by Truman):
   darkest mass, like the stone beds under the animals; and `sides`, `curve`
   and `fit` for an oval vignette that dissolves instead of ending in walls.
 - **Globe:** generated from the site's own coastline data, not a photo.
+- **Yak (DSC00077):** pale coat with black patches, side-on. In the photo the
+  two front feet stand side by side under the hair and print as one, and he
+  sent it back: "yak is missing legs" (2026-12-26). Four `graft`s now set four
+  of its own legs apart and a little longer. Its black legs vanish on the dark
+  plate, so `dark.lift` brightens them.
+- **Coati (DSC07951):** side-on, all four legs showing, a masked face. The
+  tail ran flat out of the photo and made the animal small, so nine `graft`s
+  bend it up in the curve a coati carries it in. "it doesnr have to look
+  exactly like my picture, you can change it a bit to look more clearly like
+  an animal" (2026-12-26).
+
+**It has to read as an animal at card size, and all its legs have to show.**
+The back of a merganser, picked so the drawing wouldn't give a round away,
+came back as "a bad pic, use something more clear" (2026-12-26). What didn't
+work in its place: a backlit marmot facing the camera (its face printed as a
+penguin's), a macaque's head and shoulders (gray eyes on paper, and a head cut
+off at the neck looks odd beside whole animals), a gazelle looking back (its
+hind legs overlap, so three show). Count the legs before rendering.
 
 Earlier picks that worked but were replaced by Truman's choices: a pika
 (fur is ideal for stippling), a different coho and gourami, and Mount
