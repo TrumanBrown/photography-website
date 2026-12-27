@@ -211,6 +211,27 @@ const { title = "One day on Earth" } = Astro.props;
 </script>
 
 <style is:global>
+  /* On a phone, under the opening: the title, the score, the view, the
+     close-ups and the dial in turn (under-scene in pixel-game.css). At once
+     they held a frame for 60 ms. A laptop is no better for it. */
+  @media (max-width: 759px) {
+    .landing-scene .ed .dl-ui > * {
+      animation: under-scene 400ms;
+    }
+    .landing-scene .ed .dl-ui > :nth-child(2) {
+      animation-duration: 480ms;
+    }
+    .landing-scene .ed .dl-ui > :nth-child(3) {
+      animation-duration: 560ms;
+    }
+    .landing-scene .ed .dl-ui > :nth-child(4) {
+      animation-duration: 640ms;
+    }
+    .landing-scene .ed .dl-ui > :nth-child(5) {
+      animation-duration: 720ms;
+    }
+  }
+
   /* One day on Earth's own parts, under .ed beside the shared .dl look.
      Positions come from layout() in earth-day.ts; this is the look. The
      root's states are ed-phone, ed-done and so on, never Narrow nature's
