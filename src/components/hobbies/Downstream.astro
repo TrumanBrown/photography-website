@@ -216,6 +216,22 @@ const { title = "Downstream" } = Astro.props;
 <style is:global>
   /* Downstream: the pixel world with a raindrop's clues along the foot and
      the answer as a card on the right (docked at the foot on a phone). */
+
+  /* Under the raindrop: the map, then the title, the score, the zoom keys and
+     the foot in turn (under-scene in pixel-game.css). Its keys are outside
+     the panels, and painted with the map they held a frame for 60 ms. */
+  .landing-scene .ds .dl-ui > * {
+    animation: under-scene 300ms;
+  }
+  .landing-scene .ds .dl-ui > :nth-child(4n + 2) {
+    animation-duration: 380ms;
+  }
+  .landing-scene .ds .dl-ui > :nth-child(4n + 3) {
+    animation-duration: 460ms;
+  }
+  .landing-scene .ds .dl-ui > :nth-child(4n) {
+    animation-duration: 540ms;
+  }
   .ds {
     --water: #5cc8ff;
     --water-hi: #d9f3ff;

@@ -106,6 +106,29 @@ const STEPS = [128, 160, 192, 206];
 const stepOf = (g: number) =>
   g < STEPS[0] ? 0 : g < STEPS[1] ? 1 : g < STEPS[2] ? 2 : g < STEPS[3] ? 3 : 4;
 
+/**
+ * What each pixel the map draws stands for, by its green and its blue: 0 for
+ * sea, 1 to 5 for a land step, and 8 more under a border. Worked out once,
+ * because this is asked for every pixel of every frame.
+ */
+let kinds: Uint8Array | null = null;
+function kindTable(): Uint8Array {
+  if (kinds) return kinds;
+  kinds = new Uint8Array(65536);
+  for (let B = 0; B < 256; B++)
+    for (let G = 0; G < 256; G++) {
+      const ab = B > G ? (B - G) / 255 : 0;
+      const g = G / Math.max(0.2, 1 - ab);
+      const k = g < LAND_AT ? 0 : 1 + stepOf(g);
+      kinds[(B << 8) | G] = ab > 0.045 ? k | 8 : k;
+    }
+  return kinds;
+}
+
+/** A colour as one 32-bit pixel, in whatever order this machine keeps them. */
+const packed = (c: RGB): number =>
+  new Uint32Array(Uint8ClampedArray.of(c[0], c[1], c[2], 255).buffer)[0];
+
 /** A map frame's pixels and the palette they're painted in. */
 export interface Frame {
   d: Uint8ClampedArray;
@@ -142,15 +165,8 @@ export function recolour(
   const { d, W, H, P } = f;
   const n = W * H;
   const cls = classes;
-  for (let i = 0; i < n; i++) {
-    const G = d[i * 4 + 1];
-    const B = d[i * 4 + 2];
-    const ab = B > G ? (B - G) / 255 : 0;
-    const g = G / Math.max(0.2, 1 - ab);
-    let k = g < LAND_AT ? 0 : 1 + stepOf(g);
-    if (ab > 0.045) k |= 8;
-    cls[i] = k;
-  }
+  const kind = kindTable();
+  for (let i = 0; i < n; i++) cls[i] = kind[(d[i * 4 + 2] << 8) | d[i * 4 + 1]];
   const last = Math.ceil(south) - 1;
   if (last < H && last > 0) {
     for (let y = Math.max(0, last); y < H; y++) {
@@ -167,43 +183,30 @@ export function recolour(
       }
     }
   }
-  const put = (i: number, col: RGB) => {
-    d[i * 4] = col[0];
-    d[i * 4 + 1] = col[1];
-    d[i * 4 + 2] = col[2];
-    d[i * 4 + 3] = 255;
-  };
-  const isLand = (x: number, y: number) =>
-    x >= 0 && y >= 0 && x < W && y < H && (cls[y * W + x] & 7) > 0;
-  const isSea = (x: number, y: number) =>
-    x >= 0 && y >= 0 && x < W && y < H && (cls[y * W + x] & 7) === 0;
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const i = y * W + x;
+  const out = new Uint32Array(d.buffer, d.byteOffset, n);
+  const sea = packed(P.sea);
+  const dots = packed(P.dots);
+  const shallow = packed(P.shallow);
+  const coast = packed(P.coast);
+  const border = packed(P.border);
+  const borderHigh = packed(P.borderHigh);
+  const land = P.land.map(packed);
+  for (let y = 0, i = 0; y < H; y++) {
+    for (let x = 0; x < W; x++, i++) {
       const k = cls[i];
       const step = k & 7;
+      // What's either side, above and below. Off the frame counts as more of
+      // the same, so the frame's own edge is never a coast.
+      const l = x > 0 ? cls[i - 1] & 7 : step;
+      const r = x < W - 1 ? cls[i + 1] & 7 : step;
+      const u = y > 0 ? cls[i - W] & 7 : step;
+      const b = y < H - 1 ? cls[i + W] & 7 : step;
       if (!step) {
-        if (
-          isLand(x - 1, y) ||
-          isLand(x + 1, y) ||
-          isLand(x, y - 1) ||
-          isLand(x, y + 1)
-        ) {
-          put(i, P.shallow);
-        } else if (k & 16 && (x + y) % 2 === 0) put(i, P.dots);
-        else put(i, P.sea);
-      } else if (
-        isSea(x - 1, y) ||
-        isSea(x + 1, y) ||
-        isSea(x, y - 1) ||
-        isSea(x, y + 1)
-      ) {
-        put(i, step === 5 ? P.land[4] : P.coast);
-      } else if (k & 8) {
-        put(i, step >= 4 ? P.borderHigh : P.border);
-      } else {
-        put(i, P.land[step - 1]);
-      }
+        if (l || r || u || b) out[i] = shallow;
+        else out[i] = k & 16 && (x + y) % 2 === 0 ? dots : sea;
+      } else if (!l || !r || !u || !b) out[i] = step === 5 ? land[4] : coast;
+      else if (k & 8) out[i] = step >= 4 ? borderHigh : border;
+      else out[i] = land[step - 1];
     }
   }
 }

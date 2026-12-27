@@ -5,12 +5,13 @@ type Sink = {
 type Switchable = AudioContext & { setSinkId?(id: string): Promise<void> };
 
 /**
- * A Web Audio context that doesn't hold the page up. `new AudioContext()`
- * opens the speakers on the main thread: 60 to 190 ms in Edge on Windows, a
- * frame or ten gone in the middle of whatever is moving. Made with no output
- * and pointed at the speakers straight after, it takes 1 ms and the browser
- * opens them in the background (2026-12-26). Safari and Firefox don't know
- * `sinkId` and make a plain one, which costs them a few milliseconds.
+ * A Web Audio context that holds the page up as little as it can.
+ * `new AudioContext()` opens the speakers on the main thread: about 75 ms in
+ * Edge on Windows, and up to 190. Made with no output and pointed at the
+ * speakers straight after, it takes 1 ms, then 25 a moment later when they
+ * open. Brave takes 65 to 105 ms whichever way it's asked (2026-12-26), so
+ * make one ahead of time only when nothing on the page is moving. Safari and
+ * Firefox don't know `sinkId` and make a plain one.
  *
  * Null where there's no Web Audio. Made before a tap it waits suspended, and
  * `resume()` inside one starts it.

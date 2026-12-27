@@ -39,7 +39,6 @@ import {
   answerView,
   shortTurn,
   createWorldMap,
-  graticuleStep,
   type Box,
   type Inset,
   type LonLat,
@@ -60,12 +59,10 @@ import {
   outlined,
   px,
   rasterRing,
-  recolour,
   shade,
   sprite,
   type Frame,
   type Geo,
-  type Grid,
 } from "./day-list-pixel";
 import {
   assignTints,
@@ -124,6 +121,7 @@ import {
 import { kmToMiles, miles, milesToKm } from "../units";
 import puzzles from "./day-list.json";
 import { nameParts } from "./day-list-names";
+import { createMapFrames, type MapFrame } from "./map-frame";
 import { speciesName } from "../species-name";
 import { siteConfig } from "../../../site.config";
 
@@ -815,11 +813,6 @@ interface Item {
   rpx: number;
 }
 
-/** A frame's pixels, their palette, and frame pixels to a CSS pixel. */
-interface MapFrame extends Frame {
-  s: number;
-}
-
 /** The camera's move to the answer. */
 const CAMERA_MS = 820;
 /** Each species' bearing round its ring, for its token. */
@@ -980,6 +973,7 @@ export function initDayList(root: HTMLElement): void {
     onTap: (at) => placePin(at, "tap"),
     focusPoint: () => pin ?? centre ?? null,
     drawOverlay: draw,
+    keepsMap: true,
     onView: syncMapControls,
     wheelZoom: true,
     colours: () => ENCODED,
@@ -993,21 +987,18 @@ export function initDayList(root: HTMLElement): void {
   const visNow = () => vis ?? { x0: 0, y0: 0, x1: m.width, y1: m.height };
 
   let frame: MapFrame | null = null;
-  let classes: Uint8Array | null = null;
   let geo: Geo | null = null;
+  const frameOf = createMapFrames();
 
-  /** Recolour the map's frame into the palette, then draw the game on it. */
-  function draw(ctx: CanvasRenderingContext2D, wm: WorldMap): void {
-    const c = ctx.canvas;
-    const W = c.width;
-    const H = c.height;
-    if (!W || !H || !wm.width) return;
+  /** Draw the game on the recoloured map. */
+  function draw(
+    ctx: CanvasRenderingContext2D,
+    wm: WorldMap,
+    same: boolean,
+  ): void {
+    if (!ctx.canvas.width || !ctx.canvas.height || !wm.width) return;
     const P = isDark() ? PALETTES.night : PALETTES.day;
-    const img = ctx.getImageData(0, 0, W, H);
-    if (!classes || classes.length !== W * H) classes = new Uint8Array(W * H);
-    const s = W / wm.width;
-    const f: MapFrame = { d: img.data, W, H, P, s };
-    recolour(f, classes, wm.project(0, -90).y * s, gridFor(wm, W, H, s));
+    const { f, img } = frameOf(ctx, wm, P, same);
     frame = f;
     // The hold darkens the map alone, so the pin, the line and the rings
     // stay lit; the flash goes over everything.
@@ -1017,42 +1008,6 @@ export function initDayList(root: HTMLElement): void {
     ctx.putImageData(img, 0, 0);
     frame = null;
     if (busy) wm.redraw();
-  }
-
-  let grid: Grid | null = null;
-  /**
-   * The frame's columns and rows the graticule runs along, as far apart as
-   * the map's own (graticuleStep), and on past the world's edges into the
-   * sea on a wide screen.
-   */
-  function gridFor(wm: WorldMap, W: number, H: number, s: number): Grid {
-    const cols =
-      grid?.cols.length === W ? grid.cols.fill(0) : new Uint8Array(W);
-    const rows =
-      grid?.rows.length === H ? grid.rows.fill(0) : new Uint8Array(H);
-    const step = graticuleStep(wm.worldWidth / 360);
-    const nw = wm.unproject(0, 0);
-    const se = wm.unproject(wm.width, wm.height);
-    for (
-      let lon = Math.ceil(nw.lon / step) * step;
-      lon <= se.lon;
-      lon += step
-    ) {
-      if (Math.abs(lon) % 360 === 180) continue;
-      const x = Math.floor((Math.round(wm.project(lon, 0).x) + 0.5) * s);
-      if (x >= 0 && x < W) cols[x] = 1;
-    }
-    for (
-      let lat = Math.ceil(se.lat / step) * step;
-      lat <= nw.lat;
-      lat += step
-    ) {
-      if (Math.abs(lat) >= 90) continue;
-      const y = Math.floor((Math.round(wm.project(0, lat).y) + 0.5) * s);
-      if (y >= 0 && y < H) rows[y] = 1;
-    }
-    grid = { cols, rows };
-    return grid;
   }
 
   /** A place on the frame, in whole frame pixels. */

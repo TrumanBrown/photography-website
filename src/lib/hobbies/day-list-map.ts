@@ -352,7 +352,17 @@ export interface WorldMapOptions {
   onTap?: (at: LonLat) => void;
   /** Where + and - zoom toward from the keyboard (the pin), if anywhere. */
   focusPoint?: () => LonLat | null;
-  drawOverlay?: (ctx: CanvasRenderingContext2D, map: WorldMap) => void;
+  /** `same` only with `keepsMap`: the map wasn't drawn again. */
+  drawOverlay?: (
+    ctx: CanvasRenderingContext2D,
+    map: WorldMap,
+    same: boolean,
+  ) => void;
+  /**
+   * `drawOverlay` keeps its own copy of the map (map-frame.ts), so while the
+   * view, the theme and the tiles stay as they were, only it is run.
+   */
+  keepsMap?: boolean;
   /** After every change of zoom or centre. */
   onView?: (map: WorldMap) => void;
   /** A plain scroll over the map, which scrolls the page rather than zooming. */
@@ -394,6 +404,8 @@ export interface WorldMap {
   project(lon: number, lat: number): Point;
   unproject(x: number, y: number): LonLat;
   redraw(): void;
+  /** Redraw the map as well, after something it's drawn from has changed. */
+  refresh(): void;
   zoomBy(factor: number, at?: Point): void;
   /** Slide the view by a number of CSS pixels. */
   panBy(dx: number, dy: number): void;
@@ -455,7 +467,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
   let palette = readPalette();
   const tiles = new Map<string, Tile>();
   const widths = RELIEF.levels.map((l) => l.w);
-  const borders = createBorders(() => redraw());
+  const borders = createBorders(() => refresh());
 
   let scratch: CanvasRenderingContext2D | null = null;
 
@@ -545,7 +557,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
         tile.w = w;
         tile.h = h;
         tile.state = "ready";
-        redraw();
+        refresh();
       } catch {
         tile.state = "failed";
       }
@@ -707,9 +719,23 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     ctx!.globalAlpha = 1;
   }
 
+  /** What the map on the canvas was drawn from, or null if it's out of date. */
+  let drawnAs: { view: View; free: boolean } | null = null;
+  const unchanged = () =>
+    drawnAs !== null &&
+    drawnAs.free === free &&
+    drawnAs.view.k === view.k &&
+    drawnAs.view.cu === view.cu &&
+    drawnAs.view.cv === view.cv;
+
   function render(): void {
     frame = 0;
     if (!width || !height) return;
+    if (options.keepsMap && unchanged()) {
+      options.drawOverlay?.(ctx!, map, true);
+      return;
+    }
+    drawnAs = { view, free };
     tick++;
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx!.imageSmoothingEnabled = true;
@@ -752,13 +778,18 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
         { ink: palette.ink, dark: palette.dark },
       );
     }
-    options.drawOverlay?.(ctx!, map);
+    options.drawOverlay?.(ctx!, map, false);
     evict();
   }
 
   function redraw(): void {
     if (frame) return;
     frame = requestAnimationFrame(render);
+  }
+
+  function refresh(): void {
+    drawnAs = null;
+    redraw();
   }
 
   /* ----------------------------------------------------------- the view */
@@ -1023,7 +1054,8 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     const at = focus ? project(focus.lon, focus.lat) : undefined;
     if (e.key === "+" || e.key === "=") zoomBy(2, at);
     else if (e.key === "-" || e.key === "_") zoomBy(0.5, at);
-    else if (e.key === "0") void whole(); else return;
+    else if (e.key === "0") void whole();
+    else return;
     e.preventDefault();
   });
 
@@ -1039,6 +1071,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     baseW = worldBase(width, height, options.maxAspect, options.minAspect);
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
+    drawnAs = null;
     setView(view);
     render();
   }
@@ -1058,7 +1091,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     const next = readPalette();
     if (next.key === palette.key) return;
     palette = next;
-    redraw();
+    refresh();
   }).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["class"],
@@ -1086,6 +1119,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     project,
     unproject,
     redraw,
+    refresh,
     zoomBy,
     panBy(dx, dy) {
       stopAnimation();

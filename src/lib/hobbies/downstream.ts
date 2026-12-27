@@ -239,11 +239,13 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
       if (done) return;
       placePin(at, "tap");
     },
+    under: (f, g) => ready && paintLakes(f, g),
     draw,
   });
   if (!map) return;
   const m = map;
   ready = true;
+  m.refresh();
 
   /* ------------------------------------------------------------ path */
 
@@ -411,7 +413,6 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
     if (!ready) return false;
     const t = now();
     let busy = false;
-    paintLakes(f, g);
     const W = water();
     const drop = g.at(dropPt.lon, dropPt.lat);
     const end = g.at(endPt.lon, endPt.lat);
@@ -1555,6 +1556,7 @@ export async function initDownstream(root: HTMLElement): Promise<void> {
         if (!extra.rounds.length) throw new Error("no More drops");
         pool = extra.rounds;
         LAKES = [...data.lakes, ...extra.lakes];
+        m.refresh();
       } catch {
         root.classList.remove("ds-loading");
         if (wanted !== "more") return;

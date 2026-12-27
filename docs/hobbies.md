@@ -592,6 +592,12 @@ The puzzles after Narrow nature share three files, so they look and behave like 
   labels, the distance tape, the verdict banner in its tier colours), under the same `.dl` root.
   Each puzzle's component imports it, and its own styles use their own prefix. DayList.astro still
   has its own copy; keep the two in step.
+- [src/lib/hobbies/map-frame.ts](../src/lib/hobbies/map-frame.ts): the map's frame, recolored and
+  ready to draw on, for Narrow nature and `pixelMap`. Drawing and recoloring the map is most of a
+  frame's work, and a river running, a pin dropping or the rings leave the map as it was, so the
+  finished map is kept and each frame starts from that copy until the view, the theme or a tile
+  changes (`keepsMap` in day-list-map.ts). Anything else painted into the map, such as Downstream's
+  lakes (`under`), needs `map.refresh()` when its data changes.
 - [src/lib/hobbies/pixel-game.ts](../src/lib/hobbies/pixel-game.ts): the world map in the pixel
   palettes with a hook to draw a game into it (`pixelMap`), and the answer's parts (the pin, the
   dotted line, the finder, the hold's dark, the flash and the ripples in the tier's colour). The

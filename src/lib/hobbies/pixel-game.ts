@@ -13,7 +13,6 @@
 import { commas } from "../plain-format";
 import {
   createWorldMap,
-  graticuleStep,
   type Box,
   type LonLat,
   type WorldMap,
@@ -28,19 +27,18 @@ import {
   line,
   outlined,
   px,
-  recolour,
   shade,
   sprite,
   type Frame,
-  type Grid,
   type PixelPalette,
 } from "./day-list-pixel";
 import { hexRgb, type RGB } from "./day-list-tints";
+import { createMapFrames, type MapFrame } from "./map-frame";
 import type { createPinMotion } from "./pin-drop";
 import { revealPlan, shadeAt, type RevealPlan } from "./day-list-reveal";
 import { prefersReducedMotion } from "../motion";
 
-export type { Box, LonLat, WorldMap, Frame, PixelPalette, RGB };
+export type { Box, LonLat, MapFrame, WorldMap, Frame, PixelPalette, RGB };
 
 /* ------------------------------------------------------------- numbers */
 
@@ -173,11 +171,6 @@ export function planForTier(tier: number): RevealPlan {
 
 /* ------------------------------------------------------------ the map */
 
-/** A recoloured frame of the map, with frame pixels per CSS pixel. */
-export interface MapFrame extends Frame {
-  s: number;
-}
-
 export interface DrawGeo {
   /** A place in whole frame pixels. */
   at(lon: number, lat: number): { x: number; y: number };
@@ -193,6 +186,11 @@ export interface PixelMapOptions {
   onTap?: (at: LonLat) => void;
   focusPoint?: () => LonLat | null;
   onView?: (map: WorldMap) => void;
+  /**
+   * Paint what's part of the map itself (lakes), under the game. It's kept
+   * with the map until the view changes: `refresh()` if its data does.
+   */
+  under?: (f: MapFrame, g: DrawGeo) => void;
   /** Draw the game into the recoloured frame. True while still moving. */
   draw?: (f: MapFrame, g: DrawGeo) => boolean | void;
   /** Frame pixels per CSS pixel: 0.25 on a laptop, 0.5 on a phone. */
@@ -209,38 +207,19 @@ export function pixelMap(o: PixelMapOptions): WorldMap | null {
   // The draw pass reads its frame back every time, so the canvas keeps its
   // pixels where the CPU can reach them.
   o.canvas.getContext("2d", { willReadFrequently: true });
-  let classes: Uint8Array | null = null;
-  let grid: Grid | null = null;
-
-  function gridFor(wm: WorldMap, W: number, H: number, s: number): Grid {
-    const cols =
-      grid?.cols.length === W ? grid.cols.fill(0) : new Uint8Array(W);
-    const rows =
-      grid?.rows.length === H ? grid.rows.fill(0) : new Uint8Array(H);
-    const step = graticuleStep(wm.worldWidth / 360);
-    const nw = wm.unproject(0, 0);
-    const se = wm.unproject(wm.width, wm.height);
-    for (
-      let lon = Math.ceil(nw.lon / step) * step;
-      lon <= se.lon;
-      lon += step
-    ) {
-      if (Math.abs(lon) % 360 === 180) continue;
-      const x = Math.floor((Math.round(wm.project(lon, 0).x) + 0.5) * s);
-      if (x >= 0 && x < W) cols[x] = 1;
-    }
-    for (
-      let lat = Math.ceil(se.lat / step) * step;
-      lat <= nw.lat;
-      lat += step
-    ) {
-      if (Math.abs(lat) >= 90) continue;
-      const y = Math.floor((Math.round(wm.project(0, lat).y) + 0.5) * s);
-      if (y >= 0 && y < H) rows[y] = 1;
-    }
-    grid = { cols, rows };
-    return grid;
-  }
+  const geoOf = (f: MapFrame, map: WorldMap): DrawGeo => ({
+    at(lon, lat) {
+      const p = map.project(lon, lat);
+      return { x: Math.floor(p.x * f.s), y: Math.floor(p.y * f.s) };
+    },
+    map,
+    P: f.P,
+    s: f.s,
+  });
+  const { under } = o;
+  const frameOf = createMapFrames(
+    under && ((f, map) => under(f, geoOf(f, map))),
+  );
 
   return createWorldMap({
     canvas: o.canvas,
@@ -254,22 +233,11 @@ export function pixelMap(o: PixelMapOptions): WorldMap | null {
     maxAspect: o.maxAspect ?? 2,
     minAspect: o.minAspect,
     shownWidth: o.shownWidth,
-    drawOverlay(ctx, wm) {
-      const c = ctx.canvas;
-      const W = c.width;
-      const H = c.height;
-      if (!W || !H || !wm.width) return;
-      const P = palette();
-      const img = ctx.getImageData(0, 0, W, H);
-      if (!classes || classes.length !== W * H) classes = new Uint8Array(W * H);
-      const s = W / wm.width;
-      const f: MapFrame = { d: img.data, W, H, P, s };
-      recolour(f, classes, wm.project(0, -90).y * s, gridFor(wm, W, H, s));
-      const at = (lon: number, lat: number) => {
-        const p = wm.project(lon, lat);
-        return { x: Math.floor(p.x * s), y: Math.floor(p.y * s) };
-      };
-      const busy = o.draw ? o.draw(f, { at, map: wm, P, s }) : false;
+    keepsMap: true,
+    drawOverlay(ctx, wm, same) {
+      if (!ctx.canvas.width || !ctx.canvas.height || !wm.width) return;
+      const { f, img } = frameOf(ctx, wm, palette(), same);
+      const busy = o.draw?.(f, geoOf(f, wm));
       ctx.putImageData(img, 0, 0);
       if (busy) wm.redraw();
     },

@@ -15,6 +15,7 @@
  */
 
 import { openAudio } from "../audio-device";
+import { covered, whenUncovered } from "../covered";
 
 export const SOUND_KEY = "puzzle-sound";
 /** Overall level before the limiter. Cues are mixed to sit well under it. */
@@ -77,20 +78,29 @@ export function unlockSound(): void {
   if (c && c.state === "suspended") c.resume().catch(() => {});
 }
 
+/** How long after the page has arrived to open the speakers. */
+const PREPARE_MS = 700;
+
 /**
- * The context is made ahead, once the page is idle, so the first tap only has
- * to wake it. `openAudio` keeps that off the page's own thread. Made without a
- * gesture it waits suspended (Chromium logs a console note saying so), and
- * nothing sounds until `unlockSound()` runs in the first tap.
+ * The context is made ahead, so the first tap only has to wake it. It holds
+ * the page for a moment (audio-device.ts), so it waits until the opening is
+ * over and the page is idle. Made without a gesture it stays suspended
+ * (Chromium logs a console note saying so), and nothing sounds until
+ * `unlockSound()` runs in the first tap, which makes it if it isn't there yet.
  */
 function prepareSound(): void {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   const attempt = () => {
     if (!ctx && !muted) make();
   };
-  if (typeof window.requestIdleCallback === "function")
-    window.requestIdleCallback(attempt, { timeout: 3000 });
-  else window.setTimeout(attempt, 1500);
+  const soon = () =>
+    window.setTimeout(() => {
+      if (typeof window.requestIdleCallback === "function")
+        window.requestIdleCallback(attempt, { timeout: 3000 });
+      else attempt();
+    }, PREPARE_MS);
+  if (covered()) whenUncovered(soon);
+  else soon();
 }
 
 /** The context and its limiter, made once. */

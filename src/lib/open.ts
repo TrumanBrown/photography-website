@@ -456,7 +456,7 @@ const savingData = () =>
   );
 
 /**
- * Fetch a hobby page and the scripts and styles it uses, so that when a
+ * Fetch a hobby page and the scripts, styles and fonts it uses, so that when a
  * scene changes to it, it comes up as fast as it can: the scene waits in its
  * hold until the page is ready to carry it on. Ahead of a click (`early`),
  * not when the visitor is saving data.
@@ -472,6 +472,8 @@ function prefetchPage(href: string, early = false): void {
         // Everything those scripts import, listed by scripts/modulepreload.mjs.
         ...html.matchAll(/<link rel="modulepreload" href="([^"]+)"/g),
         ...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g),
+        // The page's fonts: the browser holds its first paint for them.
+        ...html.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g),
       ].map((match) => match[1]);
       for (const url of new Set(assets))
         fetch(url, { priority: "low" } as RequestInit).catch(() => undefined);
