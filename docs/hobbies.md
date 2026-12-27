@@ -294,7 +294,7 @@ To change a picture, run its script with the stipple-plates venv, look at `--pre
 
 - The frame has its size in CSS (100:52, 222 to 462px tall), so the page doesn't move when the script runs, and the engine draws to whatever size it finds there, through `ResizeObserver`.
 - The script fetches the two sheets as it starts and tries again once if one fails. Until they're in, the frame is dark water. They aren't preloaded: a `preload` with `as="fetch"` that's still coming in when `fetch()` asks for it fails on a slow line.
-- A tank is painted a few milliseconds at a time (`pump`) and swapped in when it's finished, and fish are repainted a few a frame, so dragging the slider doesn't hold the tank up.
+- A tank is painted a few milliseconds at a time (`pump`) and swapped in when it's finished, and fish are repainted a few a frame, so dragging the slider doesn't hold the tank up. A piece that takes longer than that, like the big rock, stops part way for the next frame. When the frame changes size (full screen, a turned phone), the tank you had keeps swimming, blown up to fill it, until the new one is painted.
 - It's drawn on the CPU (`willReadFrequently`). At this size that costs very little, and the GPU has no shader to compile the first time a fish turns or a net comes down.
 - The loop pauses when the canvas scrolls offscreen (`IntersectionObserver`) or the tab is hidden (`visibilitychange`), so it costs nothing when not in view.
 - Touch friendly: native range slider, a species list with 32px rows, and tap-to-add (after picking a species, tapping in the tank drops one at that point).

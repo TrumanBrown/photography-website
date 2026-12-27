@@ -27,6 +27,8 @@ interface Props {
    * the whole screen (Narrow nature), with no header or footer at all.
    */
   section?: "photography" | "hobbies" | "home" | "game";
+  /** A page as wide as the screen: the header lines up with it. */
+  wide?: boolean;
 }
 
 const {
@@ -37,6 +39,7 @@ const {
   noindex = false,
   activeSlug,
   section = "photography",
+  wide = false,
 } = Astro.props;
 const pageTitle = title
   ? `${siteConfig.siteTitle} | ${title}`
@@ -128,7 +131,7 @@ const ogImageAbsolute = previewImage
     <script is:inline set:html={themeBootstrap} />
     <script is:inline set:html={landingBootstrap} />
   </head>
-  <body class="min-h-screen">
+  <body class:list={["min-h-screen", wide && "page-wide"]}>
     {
       section !== "game" && (
         <a class="skip-link" href="#main">

@@ -163,7 +163,9 @@ const groups = [
   /* Added by fillSet, so it can't be scoped. */
   .shead-link :global(a) {
     display: inline-block;
+    /* Room for a finger that the line above the cards doesn't grow by. */
     padding-block: 5px;
+    margin-block: -5px;
     color: var(--ink);
   }
   @media (max-width: 639px) {

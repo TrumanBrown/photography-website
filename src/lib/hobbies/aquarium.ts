@@ -345,24 +345,36 @@ export function initAquarium(root: HTMLElement): void {
   }
 
   /** Work done a few milliseconds at a time, so nothing on the page waits. */
-  let jobs: Array<() => void> = [];
+  let jobs: Array<() => void | Generator<void>> = [];
+  let job: Generator<void> | null = null;
   let pumping = false;
   function pump(): void {
     pumping = true;
-    const until = performance.now() + 5;
-    while (jobs.length && performance.now() < until) jobs.shift()?.();
-    if (jobs.length) setTimeout(pump, 0);
+    const until = performance.now() + 4;
+    while ((job || jobs.length) && performance.now() < until) {
+      job ??= jobs.shift()?.() || null;
+      if (job?.next().done) job = null;
+    }
+    if (job || jobs.length) setTimeout(pump, 0);
     else pumping = false;
   }
 
   /** Paint the tank for its size now, then swap it in. */
   function build(): void {
     jobs = [];
+    job = null;
     const sheet = tankSheet;
     if (!sheet || !G) return;
-    const next = scape(gallons, G, D);
+    const size = coming;
+    const [G2, D2] = size ? [size.G, size.D] : [G, D];
+    const next = scape(gallons, G2, D2);
     if (pieces.size > 260) pieces.clear();
-    const paint = (p: { piece: string; k: number; flip: boolean; dim: number }): HTMLCanvasElement => {
+    const paint = function* (p: {
+      piece: string;
+      k: number;
+      flip: boolean;
+      dim: number;
+    }): Generator<void, HTMLCanvasElement> {
       const w = Math.max(1, Math.round(PIECES[p.piece][2] * p.k));
       const key = `${p.piece}:${w}:${p.flip}:${p.dim}`;
       let art = pieces.get(key);
@@ -370,7 +382,7 @@ export function initAquarium(root: HTMLElement): void {
         const stone = p.piece.startsWith('rock') || p.piece === 'gravel';
         const wispy = /^(tuft|moss|grass|gravel|clover|filter|floaters)/.test(p.piece);
         art = toCanvas(
-          pieceAt(sheet, p.piece, w / PIECES[p.piece][2], { crisp: stone ? 0.6 : 0.8, line: !wispy, dim: p.dim }),
+          yield* pieceAt(sheet, p.piece, w / PIECES[p.piece][2], { crisp: stone ? 0.6 : 0.8, line: !wispy, dim: p.dim }),
           p.flip,
         );
         pieces.set(key, art);
@@ -382,8 +394,8 @@ export function initAquarium(root: HTMLElement): void {
     let water: HTMLCanvasElement | null = null;
     let stones: HTMLCanvasElement | null = null;
     next.pieces.forEach((p, i) => {
-      jobs.push(() => {
-        const image = paint(p);
+      jobs.push(function* () {
+        const image = yield* paint(p);
         const h = image.height;
         const hangs = p.layer === 'top';
         const reach = new Float32Array(h);
@@ -398,31 +410,34 @@ export function initAquarium(root: HTMLElement): void {
         });
       });
     });
-    jobs.push(() => {
-      gravel = paint({ piece: 'gravel', k: next.gravel, flip: false, dim: 0 });
+    jobs.push(function* () {
+      gravel = yield* paint({ piece: 'gravel', k: next.gravel, flip: false, dim: 0 });
     });
     jobs.push(() => {
-      water = paintWater(next);
+      water = paintWater(next, G2, D2);
     });
     jobs.push(() => {
       const c = water?.getContext('2d', cpu);
       if (!c || !gravel) return;
       for (const p of made.far) if (p.piece === 'filter') c.drawImage(p.image, p.left, p.top);
       made.far = made.far.filter((p) => p.piece !== 'filter');
-      layGravel(c, gravel, next);
+      layGravel(c, gravel, next, G2, D2);
     });
     jobs.push(() => {
       stones = document.createElement('canvas');
-      stones.width = G;
-      stones.height = D;
+      stones.width = G2;
+      stones.height = D2;
       const c = stones.getContext('2d', cpu);
       if (c) for (const p of made.rock) c.drawImage(p.image, p.left, p.top);
     });
     jobs.push(() => {
+      if (size) take(size);
+      coming = null;
       plan = next;
       back = water;
       rocks = stones;
       grown = made;
+      if (size) rescaleFish();
       stockBubbles();
       for (const f of fish) settle(f);
       if (!running) render(performance.now());
@@ -431,7 +446,7 @@ export function initAquarium(root: HTMLElement): void {
   }
 
   /** Dark water, lighter up under the lamp, in dithered bands. */
-  function paintWater(next: Scape): HTMLCanvasElement {
+  function paintWater(next: Scape, G: number, D: number): HTMLCanvasElement {
     const art = document.createElement('canvas');
     art.width = G;
     art.height = D;
@@ -458,7 +473,13 @@ export function initAquarium(root: HTMLElement): void {
     return art;
   }
 
-  function layGravel(c: CanvasRenderingContext2D, tile: HTMLCanvasElement, next: Scape): void {
+  function layGravel(
+    c: CanvasRenderingContext2D,
+    tile: HTMLCanvasElement,
+    next: Scape,
+    G: number,
+    D: number,
+  ): void {
     const top = Math.round(next.ground - 15 * next.gravel);
     c.fillStyle = '#0b090a';
     c.fillRect(0, top + tile.height - 2, G, D);
@@ -466,6 +487,13 @@ export function initAquarium(root: HTMLElement): void {
   }
 
   // ---------------------------------------------------------------- sizing
+  interface Size {
+    G: number;
+    D: number;
+    pix: number;
+  }
+  /** The size it's being painted for, while the old scene still plays. */
+  let coming: Size | null = null;
   function fit(): void {
     W = tank.clientWidth || 640;
     H = tank.clientHeight || Math.max(220, Math.min(460, Math.round(W * 0.52)));
@@ -474,12 +502,26 @@ export function initAquarium(root: HTMLElement): void {
     const dpr = window.devicePixelRatio || 1;
     let block = Math.max(1, W < 600 ? Math.ceil(1.2 * dpr) : Math.floor(2 * dpr + 0.01));
     while ((W * dpr) / block > 800 || (H * dpr) / block > 330) block++;
-    pix = block / dpr;
-    const wide = Math.ceil(W / pix);
-    const deep = Math.ceil(H / pix);
+    const each = block / dpr;
+    const size = { G: Math.ceil(W / each), D: Math.ceil(H / each), pix: each };
+    if (!plan) {
+      take(size);
+      rescaleFish();
+      build();
+      return;
+    }
+    // The tank carries on, blown up to fill its new frame, until the scene for
+    // this size is painted: it used to go blank for half a second.
+    coming = size;
+    const by = Math.max(W / (G * pix), H / (D * pix));
+    canvas!.style.transform = `translate(${(W - G * pix * by) / 2}px,${H - D * pix * by}px) scale(${by})`;
+    build();
+  }
+
+  function take(size: Size): void {
     const was = { G, D };
-    G = wide;
-    D = deep;
+    ({ G, D, pix } = size);
+    canvas!.style.transform = '';
     canvas!.width = G;
     canvas!.height = D;
     canvas!.style.width = `${G * pix}px`;
@@ -496,8 +538,6 @@ export function initAquarium(root: HTMLElement): void {
     // The old scene doesn't fit this grid.
     plan = back = rocks = null;
     grown = { far: [], rock: [], mid: [], front: [], top: [] };
-    rescaleFish();
-    build();
   }
 
   const ground = (): number => plan?.ground ?? Math.round(D * 0.88);

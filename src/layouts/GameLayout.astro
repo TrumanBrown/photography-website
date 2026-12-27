@@ -23,6 +23,7 @@ const { title, summary } = entry.data;
   title={title}
   description={summary}
   section={full ? "game" : "hobbies"}
+  wide={!full}
   {...hobbyPreview(slug, title)}
 >
   {
@@ -38,6 +39,20 @@ const { title, summary } = entry.data;
 
   initBig();
 </script>
+
+<style is:global>
+  /* The photo's as big as it fits, so these pages are wider than their
+     neighbors. It's on the body from the start: asked for by what's further
+     down the page, the header was drawn narrow first and then jumped. */
+  body.page-wide .site-header > div {
+    max-width: 1600px;
+  }
+  @media (min-width: 768px) {
+    body.page-wide .site-header > div {
+      padding-inline: 40px;
+    }
+  }
+</style>
 
 <style>
   /* Only a marker for analytics: it mustn't change the layout. */

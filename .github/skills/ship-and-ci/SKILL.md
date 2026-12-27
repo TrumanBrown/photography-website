@@ -98,6 +98,7 @@ The default is to push. The exception is when he asks: "because these are a lot 
 - 2026-11-12: "give file path, clearly you didnt learn that lesson from the other machine. i cant open them from wsl vs code window", after the desktop handed him a report as a `file:///C:/` link that showed only the file name (lesson 15).
 - 2026-11-13: "theres no path, you do this often I cant find where to check", when the Instagram drafts page's path was only in a command's output and the question form said "path above" (step 3 of "Let Truman try it first").
 - 2026-12-20: "stop adding yourself as co author and such in my repoisitiories and commits." Commits carry no `Co-authored-by: Copilot` trailer from then on (step 5), and VS Code's `git.addAICoAuthor` is `off` in his settings.
+- 2026-12-26, after I sat idle for four hours with six test servers running: "what are you stuck on. there are a lot of background commands running make sure you only have running what oyu need". Start a test server with a limit (`timeout 240 node ...`) in the same command as the run that needs it, so it stops by itself, and check `ss -ltnp` before ending. A run that fails on a dropped connection is started again, not left: look at the laptop's battery and sleep first (`Win32_Battery`).
 
 ## Hard-won lessons
 

@@ -67,7 +67,10 @@ const photo = pics[first.index].bad;
 
 <div class="wwt" data-wwt data-state="ask" data-pics={JSON.stringify(pics)}>
   <section class="stage" data-wwt-stage aria-label="The photo">
-    <figure class="print first">
+    <figure
+      class="print first"
+      style={`--shape:${photo.w / photo.h};--most:${photo.w * 1.5}px`}
+    >
       <img
         src={photo.src}
         width={photo.w}
@@ -131,16 +134,6 @@ const photo = pics[first.index].bad;
 </script>
 
 <style is:global>
-  /* The photo's as big as it fits, so this page is wider than its neighbors
-     and the header lines up with it. */
-  body:has(.wwt) .site-header > div {
-    max-width: 1600px;
-  }
-  @media (min-width: 768px) {
-    body:has(.wwt) .site-header > div {
-      padding-inline: 40px;
-    }
-  }
   .wwt {
     --side: 320px;
     /* The header above it, at this width. */
@@ -339,6 +332,22 @@ const photo = pics[first.index].bad;
   .wwt .print.first img {
     object-fit: contain;
   }
+  /* And the same size, worked out as askRect does (what-was-that-game.ts), so
+     nothing moves when the script takes over. */
+  @supports (width: 1cqw) {
+    .wwt .stage:has(> .first) {
+      container-type: size;
+    }
+    .wwt .print.first {
+      --cap: 26px;
+      --w: min(100cqw, (100cqh - var(--cap)) * var(--shape), var(--most));
+      inset: auto;
+      left: calc((100cqw - var(--w)) / 2);
+      top: calc((100cqh - var(--cap) - var(--w) / var(--shape)) / 2);
+      width: var(--w);
+      height: calc(var(--w) / var(--shape));
+    }
+  }
   .wwt .print.swap {
     cursor: pointer;
   }
@@ -493,7 +502,8 @@ const photo = pics[first.index].bad;
       margin-top: 10px;
     }
     .wwt .print.first {
-      bottom: 20px;
+      --cap: 20px;
+      bottom: var(--cap);
     }
     .wwt .panel {
       order: 4;

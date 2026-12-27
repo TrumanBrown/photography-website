@@ -97,6 +97,8 @@ Motion can only be smooth once the page's own thread is free. What filled it, an
 | Shaders compiled at the end, with everyone waiting | start them first on one triangle each (`early` in `trollstigen/scene.ts`). How many lights are on is part of each shader, so set that before |
 | Everything on a page asked for at once | what's on the screen first, `fetchPriority = "high"`, and the rest nearest first once that has arrived (`placeCards` in `everest/climb.ts`) |
 
+Nothing should move while a page loads either. What did, and the fix (2026-12-26): a style on the header asked for by what's further down (`body:has(.wwt)`), so the header was drawn narrow first (put a class on the body); a box a script sizes after the first paint (work the size out in CSS, as What was that?'s photo does with container units); a canvas with no `width` and `height` in the HTML, which starts at 2:1; and a line that grows when a script adds a link to it. `wshift.mjs <path>` there lists what moved, from where to where.
+
 To find the next one: build with `minify: false` into a second folder, serve it, and run `mocks/site-review-2026-12-25/tools/wprof.mjs 4 6000 <path>` (each long block, by function), `wstyle.mjs` (forced layouts and who forced them) and `wwhy.mjs` (what the largest picture waited for on a slow line).
 
 ## Rapid clicks and reduced motion

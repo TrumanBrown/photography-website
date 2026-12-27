@@ -134,35 +134,59 @@ export function shrink(
   src: Pixels,
   cols: Spans,
   rows: Spans,
-  { crisp = 0.7, line = false, dim = 0, own = false }: ShrinkOptions = {},
+  options: ShrinkOptions = {},
 ): Pixels {
+  return finish(shrinking(src, cols, rows, options));
+}
+
+/** Runs something that stops for breath straight through. */
+export function finish<T>(steps: Generator<void, T>): T {
+  for (;;) {
+    const { done, value } = steps.next();
+    if (done) return value;
+  }
+}
+
+/** The same, a few rows at a time: the big rock takes a fifth of a second. */
+function* shrinking(
+  src: Pixels,
+  cols: Spans,
+  rows: Spans,
+  { crisp = 0.7, line = false, dim = 0, own = false }: ShrinkOptions = {},
+): Generator<void, Pixels> {
   const w = cols.length;
   const h = rows.length;
   const y0 = Math.max(0, Math.floor(rows[0]?.[0] ?? 0));
   const y1 = Math.min(src.height, Math.ceil(rows[h - 1]?.[1] ?? 0));
   // Across: colour times cover, and cover, for every row of the sheet.
   const wide = new Float32Array((y1 - y0) * w * 4);
+  // Which of the sheet's columns go into which of ours, and how much of each.
+  const parts: number[] = [];
   for (let x = 0; x < w; x++) {
     const span = cols[x];
     if (!span) continue;
-    const from = Math.floor(span[0]);
     const to = Math.min(src.width, Math.ceil(span[1]));
     const long = span[1] - span[0];
-    for (let sx = from; sx < to; sx++) {
+    for (let sx = Math.floor(span[0]); sx < to; sx++) {
       const part = (Math.min(sx + 1, span[1]) - Math.max(sx, span[0])) / long;
-      if (part <= 0) continue;
-      for (let sy = y0; sy < y1; sy++) {
-        const i = (sy * src.width + sx) * 4;
-        const a = src.data[i + 3];
-        if (!a) continue;
-        const k = (a / 255) * part;
-        const o = ((sy - y0) * w + x) * 4;
-        wide[o] += src.data[i] * k;
-        wide[o + 1] += src.data[i + 1] * k;
-        wide[o + 2] += src.data[i + 2] * k;
-        wide[o + 3] += k;
-      }
+      if (part > 0) parts.push(sx * 4, x * 4, part);
     }
+  }
+  for (let sy = y0; sy < y1; sy++) {
+    const at = sy * src.width * 4;
+    const to = (sy - y0) * w * 4;
+    for (let p = 0; p < parts.length; p += 3) {
+      const i = at + parts[p];
+      const a = src.data[i + 3];
+      if (!a) continue;
+      const k = (a / 255) * parts[p + 2];
+      const o = to + parts[p + 1];
+      wide[o] += src.data[i] * k;
+      wide[o + 1] += src.data[i + 1] * k;
+      wide[o + 2] += src.data[i + 2] * k;
+      wide[o + 3] += k;
+    }
+    if (sy % 32 === 0) yield;
   }
   // Down.
   const sum = new Float32Array(w * h * 4);
@@ -181,9 +205,13 @@ export function shrink(
       const to = y * w * 4;
       for (let i = 0; i < w * 4; i++) sum[to + i] += wide[from + i] * part;
     }
+    if (y % 32 === 0) yield;
   }
   // What's round each pixel: a soft blur, there and back.
-  const soft = blur(blur(sum, w, h, 4, w * 4), w, h, w * 4, 4);
+  const across = blur(sum, w, h, 4, w * 4);
+  yield;
+  const soft = blur(across, w, h, w * 4, 4);
+  yield;
 
   const W = w + 2;
   const H = h + 2;
@@ -217,6 +245,7 @@ export function shrink(
       }
       out[o + 3] = 255;
     }
+    if (y % 16 === 0) yield;
   }
   if (line) outline(out, W, H);
   return { data: out, width: W, height: H };
@@ -295,9 +324,9 @@ export function pieceAt(
   name: string,
   k: number,
   options: ShrinkOptions,
-): Pixels {
+): Generator<void, Pixels> {
   const [x, y, w, h] = PIECES[name];
-  return shrink(
+  return shrinking(
     src,
     even(x, w, Math.max(1, Math.round(w * k))),
     even(y, h, Math.max(1, Math.round(h * k))),

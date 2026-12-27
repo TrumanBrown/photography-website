@@ -14,6 +14,7 @@ import "@/styles/big.css";
 import catchesJson from '@/lib/hobbies/fishing-catches.json';
 import { FISH_BY_ID } from '@/lib/hobbies/fishing-species';
 import sheet from '@/lib/hobbies/fishing-sheet.json';
+import geo from '@/lib/hobbies/fishing-geo.json';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Lightbox from '@/components/Lightbox.astro';
@@ -32,6 +33,8 @@ interface Catch {
 }
 
 const catches: Catch[] = catchesJson.catches;
+/** Each map's shape, so its box is the right height before it's drawn. */
+const shapes = { ...geo.states, ...geo.insets };
 
 // A small copy of each catch photo lives in src/assets and goes through Astro's
 // image pipeline for the thumbnail and the lightbox's quick preview; the
@@ -120,6 +123,8 @@ const groups = [
           aria-label="Pixel map of Minnesota fishing waters. Tap a fish to see its species. Arrow keys pick a water, Enter opens it.">
           <canvas
             data-fish-canvas="mn"
+            width={shapes.mn.gw * 3}
+            height={shapes.mn.gh * 3}
             class="block w-full"
             aria-hidden="true"></canvas>
         </div>
@@ -133,6 +138,8 @@ const groups = [
           aria-label="Zoomed pixel map of the Twin Cities metro lakes. Tap a fish to see its species. Arrow keys pick a lake, Enter opens it.">
           <canvas
             data-fish-canvas="metro"
+            width={shapes.metro.gw * 3}
+            height={shapes.metro.gh * 3}
             class="block w-full"
             aria-hidden="true"></canvas>
         </div>
@@ -148,6 +155,8 @@ const groups = [
           aria-label="Pixel map of Washington fishing waters. Tap a fish to see its species. Arrow keys pick a water, Enter opens it.">
           <canvas
             data-fish-canvas="wa"
+            width={shapes.wa.gw * 3}
+            height={shapes.wa.gh * 3}
             class="block w-full"
             aria-hidden="true"></canvas>
         </div>
@@ -161,6 +170,8 @@ const groups = [
           aria-label="Zoomed pixel map of Puget Sound and the waters around Seattle. Tap a fish to see its species. Arrow keys pick a water, Enter opens it.">
           <canvas
             data-fish-canvas="seattle"
+            width={shapes.seattle.gw * 3}
+            height={shapes.seattle.gh * 3}
             class="block w-full"
             aria-hidden="true"></canvas>
         </div>
