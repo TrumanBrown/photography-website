@@ -3,6 +3,7 @@ import {
   HEAT_BANDS,
   heatBands,
   nameClusters,
+  pictureOf,
   type Place,
   type Pt,
 } from "./inat-herp-map";
@@ -86,5 +87,23 @@ describe("herp map labels", () => {
         place("Idaho", 8, 58, 44),
       ]),
     ).toEqual(["United States"]);
+  });
+});
+
+describe("a find's photo", () => {
+  const url = "https://static.inaturalist.org/photos/1/square.jpg";
+  it("keeps its own shape, and each size its own width", () => {
+    const tall = pictureOf({
+      url,
+      original_dimensions: { width: 1000, height: 2000 },
+    })!;
+    expect(tall.ratio).toBe(0.5);
+    expect(tall.src).toContain("/medium.jpg");
+    expect(tall.srcset).toMatch(/medium\.jpg 250w, .*large\.jpg 512w/);
+  });
+  it("is an ordinary landscape when its size isn't known", () => {
+    expect(pictureOf({ url })!.ratio).toBe(1.5);
+    expect(pictureOf({ url, original_dimensions: null })!.ratio).toBe(1.5);
+    expect(pictureOf({})).toBeNull();
   });
 });

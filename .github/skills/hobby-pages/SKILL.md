@@ -143,6 +143,7 @@ On a phone, the result of a tap must land on screen. Tap the last item in every 
 - 2026-12-24, on the Sea to Everest mock: "sea to everest is realyl good but bland. needs way more detailed background and fun scrolling. i expect professional work on this. do it like a ux expert tailored to this site. show live build". Rebuilt on the hiking page's real views and pixel hiker, and shown to him on a local build first. On that build: "looks good push it".
 - 2026-12-25, on the December 25 review (`mocks/site-review-2026-12-25/`): "do everything except d6, d11, and don't push the new hobby animations until i OK them . the rest can be pushed". D-6 was showing three birds in Birding's empty box and D-11 was new names for the nine sessions that share four, so neither comes back without a new reason. The openings (D-9) wait for his OK on a local build.
 - 2026-12-26, after playing Leaf or bug?: "the is a leaf or a bug game is really really good", then on the praying mantis round, "this is not a good picture though. its blurry. do a pass to make sure others aren't like that". 17 of the 30 pieces were cut again or swapped (the lesson on sharpness below).
+- 2026-12-26, on the finds listed under the herp map, 64 px thumbnails in three columns of text: "a lot of white space and not a lot of spcae for the pics on herping". They're rows of whole photos now, like a session's page. Anywhere his photos are listed, the photo gets the room and the words go under it.
 
 ## Hard-won lessons
 

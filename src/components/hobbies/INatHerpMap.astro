@@ -157,6 +157,83 @@ const {
   }
 </style>
 
+<style is:global>
+  /* The finds under the map, built by the script. Rows of whole photos, as on a
+     session's page: each takes room by its own shape, so a row's photos share a
+     height, nothing is cropped and both edges stay flush. */
+  .hm-finds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The last row keeps its height rather than stretching across. */
+  .hm-finds::after {
+    content: "";
+    flex: 9999 0 0;
+  }
+  .hm-finds > li {
+    flex: var(--ratio) 0 calc(var(--ratio) * 210px);
+    min-width: 0;
+    max-width: calc(var(--ratio) * 330px);
+  }
+  .hm-finds a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .hm-finds img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    background: var(--band);
+  }
+  .hm-finds p {
+    margin: 0;
+    line-height: 1.4;
+  }
+  .hm-finds .hm-name {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .hm-finds a:hover .hm-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .hm-finds .hm-sci {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--ink-3);
+  }
+  .hm-finds .hm-when {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  /* Two across on a phone, squared off so a tall one doesn't take the screen. */
+  @media (max-width: 639px) {
+    .hm-finds {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 10px;
+    }
+    .hm-finds::after {
+      content: none;
+    }
+    .hm-finds > li {
+      max-width: none;
+    }
+    .hm-finds img {
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+  }
+</style>
+
 <script>
   import { initHerpMap } from "@/lib/hobbies/inat-herp-map";
   import { initAllUnderlineTabs } from "@/lib/motion";

@@ -233,11 +233,12 @@ interface Obs {
   sci: string;
   place: string;
   date: string;
-  thumb: string;
+  photo: Picture;
 }
 
 interface INatPhoto {
   url?: string;
+  original_dimensions?: { width?: number; height?: number } | null;
 }
 interface INatTaxon {
   name?: string;
@@ -257,8 +258,34 @@ interface INatObs {
   location?: string | null;
 }
 
-function upgrade(url: string): string {
-  return url.replace("/square.", "/small.");
+/** Finds listed under the map before "Show all". */
+const FIRST_FINDS = 24;
+
+interface Picture {
+  src: string;
+  srcset: string;
+  /** Width over height. */
+  ratio: number;
+}
+
+/**
+ * A find's photo at the sizes iNaturalist keeps (500 and 1,024 px on its long
+ * side), with its shape, so the list can show it whole and leave it its room.
+ */
+export function pictureOf(photo: INatPhoto): Picture | null {
+  if (!photo.url) return null;
+  const { width = 0, height = 0 } = photo.original_dimensions ?? {};
+  const ratio =
+    width > 0 && height > 0
+      ? Math.min(2.4, Math.max(0.5, width / height))
+      : 1.5;
+  const at = (size: string) => photo.url!.replace("/square.", `/${size}.`);
+  const wide = (long: number) => Math.round(long * Math.min(1, ratio));
+  return {
+    src: at("medium"),
+    srcset: `${at("medium")} ${wide(500)}w, ${at("large")} ${wide(1024)}w`,
+    ratio,
+  };
 }
 function allowedHost(url: string): boolean {
   return PHOTO_HOSTS.some((h) => url.startsWith(h));
@@ -1291,51 +1318,59 @@ export function initHerpMap(root: HTMLElement): void {
     head.className = "mb-3 text-sm font-normal text-ink";
     head.textContent = `${detail.title}${detail.items.length} observation${detail.items.length === 1 ? "" : "s"}`;
 
-    const grid = document.createElement("div");
-    grid.className = "grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3";
-    grid.setAttribute("role", "list");
-    for (const o of detail.items) {
-      const a = document.createElement("a");
-      a.href = o.uri;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.className =
-        "group flex gap-3 border-b border-rule-soft py-2 pr-2 no-underline transition-colors hover:bg-hover hover:no-underline";
-      a.setAttribute("role", "listitem");
+    const list = document.createElement("ul");
+    list.className = "hm-finds";
+    const first = detail.items.slice(0, FIRST_FINDS);
+    const rest = detail.items.slice(FIRST_FINDS);
+    list.append(...first.map(findCard));
+    detailEl.replaceChildren(head, list);
+    if (!rest.length) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "btn mt-6";
+    more.textContent = `Show all ${detail.items.length}`;
+    more.addEventListener("click", () => {
+      const cards = rest.map(findCard);
+      list.append(...cards);
+      more.remove();
+      // The button had the focus and is gone, so it goes to the next find.
+      cards[0].querySelector("a")?.focus({ preventScroll: true });
+    });
+    detailEl.append(more);
+  }
 
-      const img = document.createElement("img");
-      img.src = o.thumb;
-      img.alt = o.name;
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.width = 64;
-      img.height = 64;
-      img.className = "h-16 w-16 shrink-0 bg-band object-cover";
-      a.appendChild(img);
-
-      const meta = document.createElement("div");
-      meta.className = "min-w-0 flex-1";
-      const nm = document.createElement("p");
-      nm.className = "truncate text-sm text-ink";
-      nm.textContent = o.name;
-      const sci = document.createElement("p");
-      sci.className = "truncate text-xs italic text-ink-3";
-      sci.textContent = o.sci;
-      const sub = document.createElement("p");
-      sub.className = "mt-1 truncate text-xs text-ink-2";
-      const bits = [fmtDate(o.date), o.place].filter(Boolean);
-      sub.textContent = bits.join(" · ");
-      if (o.obscured) {
-        const tag = document.createElement("span");
-        tag.className = "ml-1 whitespace-nowrap text-[10px] text-ink-2";
-        tag.textContent = "approx.";
-        sub.appendChild(tag);
-      }
-      meta.append(nm, sci, sub);
-      a.appendChild(meta);
-      grid.appendChild(a);
-    }
-    detailEl.replaceChildren(head, grid);
+  /** A find: its whole photo, then its name, and when and where. */
+  function findCard(o: Obs): HTMLLIElement {
+    const li = document.createElement("li");
+    li.style.setProperty("--ratio", o.photo.ratio.toFixed(3));
+    const a = document.createElement("a");
+    a.href = o.uri;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.alt = "";
+    img.width = Math.round(240 * o.photo.ratio);
+    img.height = 240;
+    img.sizes = `(max-width: 639px) 46vw, ${Math.round(300 * o.photo.ratio)}px`;
+    img.srcset = o.photo.srcset;
+    img.src = o.photo.src;
+    const line = (cls: string, text: string) => {
+      const p = document.createElement("p");
+      p.className = cls;
+      p.textContent = text;
+      return p;
+    };
+    const when = [
+      fmtDate(o.date),
+      o.place && (o.obscured ? `${o.place} (approx.)` : o.place),
+    ];
+    a.append(img, line("hm-name", o.name));
+    if (o.sci && o.sci !== o.name) a.append(line("hm-sci", o.sci));
+    a.append(line("hm-when", when.filter(Boolean).join(" \u00b7 ")));
+    li.append(a);
+    return li;
   }
 
   function openRegion(key: string): void {
@@ -1393,10 +1428,8 @@ export function initHerpMap(root: HTMLElement): void {
       };
       const results = data.results ?? [];
       for (const o of results) {
-        const raw = o.photos?.[0]?.url;
-        if (!raw) continue;
-        const thumb = upgrade(raw);
-        if (!allowedHost(thumb)) continue;
+        const photo = o.photos?.[0] && pictureOf(o.photos[0]);
+        if (!photo || !allowedHost(photo.src)) continue;
         const [lng, lat] = coordsOf(o);
         const state = stateOf(o);
         // Country from coordinates; fall back to US when a US state matched.
@@ -1419,7 +1452,7 @@ export function initHerpMap(root: HTMLElement): void {
           sci: o.taxon?.name || "",
           place: coarsePlace(o.place_guess),
           date: o.observed_on || "",
-          thumb,
+          photo,
         });
       }
       if (
