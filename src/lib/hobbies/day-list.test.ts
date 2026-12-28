@@ -87,6 +87,19 @@ describe("the two puzzle sets", () => {
     }
   });
 
+  // Abisko opened on two butterflies, a dragonfly and two bumble bees, and 44
+  // of the 208 rounds had three insects or more (2026-12-28).
+  it("give no round more than two insects or spiders", () => {
+    const over = [...daily, ...extra]
+      .map((r) => ({
+        name: r.name,
+        bugs: r.clues.filter((c) => /^(Insecta|Arachnida)$/.test(c.group))
+          .length,
+      }))
+      .filter((r) => r.bugs > 2);
+    expect(over).toEqual([]);
+  });
+
   it("hold enough extra places for a week of ten a day", () => {
     expect(new Set(extra.map((r) => r.placeId)).size).toBeGreaterThanOrEqual(
       EXTRA_PER_DAY * 6,

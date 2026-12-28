@@ -2133,6 +2133,15 @@ The puzzle is aimed at people who know the species, so the builder is strict abo
   ahead of plants inside every band, a round allows at most two botanical clues, and plants only go
   in the three widest bands (500 km and up), because the last lines are the ones that give the
   place away.
+- **At most two insects or spiders a round.** They're often the most local animals a place has, so
+  the builder kept picking them: 44 of the 208 rounds had three or more, and Abisko's was two
+  butterflies, a dragonfly, two bumble bees and a birch. Since 2026-12-28 other animals sort ahead of
+  them in every band, the narrowest band picks first so the two go where nothing else is as local, and
+  `npm run build:day-list -- --swap-bugs` (add `--extra`) brings a round that's over the limit back
+  under it. It swapped 68 clues in 44 rounds and left the rest alone. It works from the saved surveys,
+  so it needs few requests, and it changes clues, so check none of the daily rounds it lists is being
+  played. Three rounds are picked by hand in `SWAP_BY_HAND`: Haleakala has no other animals that point
+  at Hawaii, so it takes ʻōhiʻa lehua and māmane, the trees its honeycreepers feed on.
 - **Species are labelled native or introduced for that place**, from iNaturalist's own
   establishment means. The Laughing Kookaburra on the Cradle Mountain list, for one, is introduced
   to Tasmania, and presenting it as a native indicator would be wrong. iNaturalist flags

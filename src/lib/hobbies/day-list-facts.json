@@ -69,6 +69,10 @@
       "fact": "Chicks escape predators by dropping into the water and swimming away, then climb back to the nest with the two claws on each wing.",
       "wiki": "https://en.wikipedia.org/wiki/Hoatzin"
     },
+    "1677": {
+      "name": "Greater Coucal",
+      "fact": "Its deep, booming call is taken as an omen in many parts of its range, and it eats the toxic fruit of yellow oleander."
+    },
     "1986": {
       "name": "Greater Roadrunner",
       "fact": "Early in the morning it sunbathes, back to the sun and feathers ruffled to bare its black skin, sometimes for two or three hours.",
@@ -335,6 +339,10 @@
       "name": "Collared Pratincole",
       "fact": "Unusual for a wader, it hunts insects on the wing like a swallow, often near water in the evening."
     },
+    "4626": {
+      "name": "Common Loon",
+      "fact": "Solid bones help it dive as deep as 200 feet, and it has to run across the water to take off."
+    },
     "4627": {
       "name": "Red-throated Loon",
       "fact": "The smallest of the world's loons, it only gets its reddish throat patch in breeding season and is plain grey and white in winter."
@@ -360,6 +368,10 @@
       "name": "Black-thighed Falconet",
       "fact": "About the size of a sparrow, it's one of the smallest birds of prey and usually breeds in an old barbet nest hole.",
       "wiki": "https://en.wikipedia.org/wiki/Black-thighed_falconet"
+    },
+    "4744": {
+      "name": "Yellow-billed Stork",
+      "fact": "It wades with its bill partly open, stirs up the bottom with one foot, and snaps the bill shut when a fish touches it."
     },
     "4747": {
       "name": "Andean Condor",
@@ -474,10 +486,22 @@
       "fact": "",
       "why": "Its Wikipedia article gives only the countries it lives in and its disputed taxonomy."
     },
+    "5242": {
+      "name": "Short-toed Snake-Eagle",
+      "fact": "It hovers over open country like a kestrel to hunt snakes, and sometimes ends up tangled with a big one on the ground."
+    },
+    "5267": {
+      "name": "Red Kite",
+      "fact": "It ate the animal waste thrown into Britain's streets in the 1400s, and was among the first species protected in England and Wales."
+    },
     "5305": {
       "name": "Bald Eagle",
       "fact": "In 2017 a pair in British Columbia adopted a red-tailed hawk chick they'd likely carried home as prey, and it went on to fledge.",
       "wiki": "https://en.wikipedia.org/wiki/Bald_eagle"
+    },
+    "5323": {
+      "name": "Crowned Eagle",
+      "fact": "It hunts monkeys and small antelope, and some are reported to whistle softly to draw monkeys closer before attacking."
     },
     "5325": {
       "name": "European Honey-buzzard",
@@ -601,6 +625,10 @@
       "fact": "Its toes are less webbed than a typical goose's, an adaptation for walking on the cooled lava of its volcanic home.",
       "wiki": "https://en.wikipedia.org/wiki/Nene_(bird)"
     },
+    "7107": {
+      "name": "Wood Duck",
+      "fact": "The day after hatching, ducklings jump from the nest hole, sometimes 50 feet up, and land in water or soft leaf litter."
+    },
     "7117": {
       "name": "Upland Goose",
       "fact": "Darwin noted in On the Origin of Species that the webbing between its toes seemed 'rudimentary in function, though not in structure'.",
@@ -632,6 +660,10 @@
     "7875": {
       "name": "Black-hooded Oriole",
       "fact": "Spending much of its time up in the tree canopy, it feeds on insects and fruit, especially figs."
+    },
+    "8004": {
+      "name": "White-necked Raven",
+      "fact": "It has been seen dropping a tortoise onto rocks to crack it open, then picking it up to try again."
     },
     "8021": {
       "name": "American Crow",
@@ -752,6 +784,10 @@
     "9183": {
       "name": "Rufous-collared Sparrow",
       "fact": "It's been seen picking termites out of spider webs, and its diverse vocalizations have been studied intensely since the 1970s."
+    },
+    "9193": {
+      "name": "Rock Bunting",
+      "fact": "Look for the male's pale gray head with black stripes in dry, rocky mountains, where it usually nests on the ground."
     },
     "9201": {
       "name": "Reed Bunting",
@@ -1006,6 +1042,10 @@
       "name": "Collared Bush-Robin",
       "fact": "Males of this Taiwan mountain endemic have a slate-black head, a white eyebrow and a rufous collar across the breast and back."
     },
+    "12992": {
+      "name": "Common Redstart",
+      "fact": "The 'start' in its name is an old word for tail, and it often quivers its own orange-red one."
+    },
     "13000": {
       "name": "Black Redstart",
       "fact": "It breeds in rocky places across Eurasia and North Africa, from the British Isles to Morocco and east to central China."
@@ -1040,6 +1080,10 @@
       "name": "Tree Pipit",
       "fact": "It breeds across Europe to the East Siberian Mountains, nests on the ground and winters in Africa and southern Asia.",
       "wiki": "https://en.wikipedia.org/wiki/Anthus_trivialis"
+    },
+    "13729": {
+      "name": "Meadow Pipit",
+      "fact": "It nests on the ground and is one of the birds cuckoos most often trick into raising their chicks."
     },
     "13734": {
       "name": "Rock Pipit",
@@ -1086,6 +1130,10 @@
       "name": "Long-tailed Widowbird",
       "fact": "Breeding males are almost all black, with orange and white shoulder patches, and it is one of the most common birds where it lives.",
       "wiki": "https://en.wikipedia.org/wiki/Euplectes_progne"
+    },
+    "13996": {
+      "name": "Alpine Accentor",
+      "fact": "It breeds in groups of three or four males with as many females, and the young in one nest often have different fathers."
     },
     "14005": {
       "name": "Red-billed Quelea",
@@ -1545,6 +1593,10 @@
       "name": "Eastern Montpellier Snake",
       "fact": "This mildly venomous snake has its fangs at the back of the mouth, and it ranges from the Adriatic coast to Iran."
     },
+    "29569": {
+      "name": "Banded Wolf Snake",
+      "fact": "Broad purplish-black rings circle its whole body with yellowish or reddish gaps between, except the first one, which stops short at the neck."
+    },
     "29818": {
       "name": "Speckled Kingsnake",
       "fact": "Nicknamed the salt-and-pepper snake, it's black with a small yellow-white speck in the center of almost every scale."
@@ -1564,6 +1616,10 @@
     "30901": {
       "name": "Meadow Viper",
       "fact": "Europe's smallest viper is also its most threatened snake, at risk from grazing, mowing, fire and illegal collecting."
+    },
+    "30953": {
+      "name": "Chinese Green Tree Viper",
+      "fact": "People say its bite feels like being branded with a hot iron, and the pain lasts about 24 hours."
     },
     "30983": {
       "name": "Pygmy Rattlesnake",
@@ -1720,6 +1776,11 @@
       "name": "Angulate dwarf gecko",
       "fact": "",
       "why": "Its Wikipedia article gives only where it lives and its subspecies."
+    },
+    "34609": {
+      "name": "Palm Gecko",
+      "fact": "",
+      "why": "Its Wikipedia article is two lines, giving only its names and the country it lives in."
     },
     "35303": {
       "name": "Black Spiny-tailed Iguana",
@@ -1929,6 +1990,10 @@
     "39659": {
       "name": "Green Sea Turtle",
       "fact": "The green in its name comes from the fat under its shell, colored by a seagrass diet, while the shell itself is olive to black."
+    },
+    "39771": {
+      "name": "Painted Turtle",
+      "fact": "It usually spends winter in the mud at the bottom of a pond without breathing, taking in a little oxygen through its skin."
     },
     "39782": {
       "name": "Pond Slider",
@@ -2179,6 +2244,10 @@
       "name": "Rufous-bellied Pademelon",
       "fact": "It's been reported standing upright to yank up clumps of grass and throw them against its chest, possibly as a signal."
     },
+    "42973": {
+      "name": "Swamp Wallaby",
+      "fact": "Its swampy smell earned it the nickname stinker in Queensland, and it hops with its head low and its tail straight out."
+    },
     "42983": {
       "name": "Koala",
       "fact": "Its eucalyptus diet is low in nutrition and toxic enough to deter most other mammals, and it sleeps up to twenty hours a day."
@@ -2312,6 +2381,10 @@
       "fact": "Apart from its main range in the northwestern Amazon, there's a separate population in the Magdalena River valley of northern Colombia.",
       "wiki": "https://en.wikipedia.org/wiki/Black_agouti"
     },
+    "43793": {
+      "name": "Eurasian Beaver",
+      "fact": "Hunted for its fur and castoreum down to about 1,200 animals in the early 1900s, it had recovered to 1.5 million by 2020."
+    },
     "45941": {
       "name": "Northern Gray-bellied Squirrel",
       "fact": "True to its name, its belly is usually gray, while its back is gray, yellowish-olive or reddish depending on subspecies and season.",
@@ -2375,6 +2448,14 @@
       "name": "Douglas's Squirrel",
       "fact": "Native Americans of the Kings River called it the 'Pillillooeet', copying the sound of its alarm call.",
       "wiki": "https://en.wikipedia.org/wiki/Douglas_squirrel"
+    },
+    "46285": {
+      "name": "Mountain Treeshrew",
+      "fact": "It feeds on sweet secretions from the lids of pitcher plants, and defecates into the pitcher while it's there."
+    },
+    "46970": {
+      "name": "European Mole",
+      "fact": "Toxins in its saliva paralyze earthworms, its main food, though it also eats insects, centipedes and even other moles."
     },
     "47067": {
       "name": "Brown-throated Three-toed Sloth",
@@ -2758,6 +2839,10 @@
       "name": "Western Ribbon Snake",
       "fact": "A whitish, unmarked upper lip stands out against the dark head, and the very long tail makes up about a third of its length."
     },
+    "60447": {
+      "name": "ʻŌhiʻa Lehua",
+      "fact": "Usually the first plant to grow on a new lava flow, it's sacred to Pele, the volcano goddess, and Laka, the goddess of hula."
+    },
     "60551": {
       "name": "Eastern Tiger Swallowtail",
       "fact": "John White drew one on Sir Walter Raleigh's 1587 expedition to Virginia, the first known drawing of a North American butterfly."
@@ -2855,6 +2940,10 @@
       "name": "Yosemite Toad",
       "fact": "Nicknamed the tiptoeing toad, it has a habit of crossing snowdrifts without letting its belly touch the cold snow.",
       "wiki": "https://en.wikipedia.org/wiki/Yosemite_toad"
+    },
+    "64984": {
+      "name": "Red-spotted Toad",
+      "fact": "It waits out dry spells in burrows or under rocks, then comes out in large numbers when it rains."
     },
     "65564": {
       "name": "Brown Marsh Frog",
@@ -2990,6 +3079,10 @@
     "69893": {
       "name": "Inflated Beetle",
       "fact": "Its inflated wing covers, black with dense white spots, are fused down the middle, so this beetle can't fly."
+    },
+    "70036": {
+      "name": "Māmane",
+      "fact": "Its unripe seeds are almost all the endangered palila eats in season, yet house finches die within minutes of eating the seeds."
     },
     "70071": {
       "name": "Leafy Spurge Hawkmoth",
@@ -3211,6 +3304,10 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its other common name, its Pacific range and its maximum length."
     },
+    "94163": {
+      "name": "Border Anole",
+      "fact": "About 4.7 inches long with its tail, it's also called the slender anole and lives from Guatemala to Panama."
+    },
     "94966": {
       "name": "Jade Hunter",
       "fact": "A tiny to medium-sized black and yellow dragonfly, it lives on streams, rivers and lakes from north of Brisbane to Victoria."
@@ -3364,6 +3461,10 @@
       "name": "European Minnow",
       "fact": "An injured minnow releases Schreckstoff, German for 'fear substance', from its skin, and the rest of the shoal bunches tighter together."
     },
+    "109764": {
+      "name": "Japanese Skink",
+      "fact": "Young ones have a shiny blue tail and five golden stripes on a black body, and males can lose the stripes as adults."
+    },
     "109983": {
       "name": "Chalkhill Blue",
       "fact": "It turns in early, settling for the night with its wings closed on grass stalks or flower tops while it's still full daylight.",
@@ -3376,6 +3477,10 @@
     "111712": {
       "name": "Brown Amur Goby",
       "fact": "Guarding eggs under a rock for up to two weeks without feeding, a worn-out male may end up eating them."
+    },
+    "111716": {
+      "name": "Ribbon Eel",
+      "fact": "Young ones are jet black, grown males turn blue and yellow, and the bigger females, thought to start out male, are yellow."
     },
     "112568": {
       "name": "Rivulated Rabbitfish",
@@ -3518,6 +3623,10 @@
     "118559": {
       "name": "Red Milkweed Beetle",
       "fact": "When startled it makes a shrill noise, but it purrs when interacting with another beetle."
+    },
+    "118667": {
+      "name": "Common Two-banded Seabream",
+      "fact": "It has eight teeth like incisors at the front of each jaw with rows of molars behind, and eats sea urchins and snails."
     },
     "118708": {
       "name": "Bucchich's Goby",
@@ -3805,6 +3914,10 @@
       "name": "Pallas's Gull",
       "fact": "Easily the world's largest black-headed gull, it's the only gull this big to wear a black hood in summer."
     },
+    "144539": {
+      "name": "Royal Tern",
+      "fact": "About two weeks after hatching, chicks gather in a crowd that can reach thousands, and parents find their own by voice and looks."
+    },
     "144626": {
       "name": "Caroline Islands Swiftlet",
       "fact": "",
@@ -3835,6 +3948,10 @@
     "144823": {
       "name": "Coal Tit",
       "fact": "Linnaeus first knew it as the black-headed tit with a white nape, an ash-gray back and a white breast."
+    },
+    "144830": {
+      "name": "Crested Tit",
+      "fact": "The tip of its crest often curves back, and it makes its nest in a hole in a rotting stump."
     },
     "144849": {
       "name": "Eurasian Blue Tit",
@@ -3893,6 +4010,10 @@
       "name": "Yellow-rumped Warbler",
       "fact": "It's the only warbler that can digest waxy berries like wax myrtle, so its eastern birds sometimes winter as far north as Newfoundland.",
       "wiki": "https://en.wikipedia.org/wiki/Yellow-rumped_warbler"
+    },
+    "145289": {
+      "name": "Canyon Towhee",
+      "fact": "In parking lots it picks insects off car grilles, and hides under the cars when something disturbs it."
     },
     "145304": {
       "name": "Pine Siskin",
@@ -4192,6 +4313,10 @@
       "fact": "It fills much the same role in Eurasia as the American crow does in North America, but is larger and stockier.",
       "wiki": "https://en.wikipedia.org/wiki/Corvus_corone"
     },
+    "204519": {
+      "name": "White-throated Kingfisher",
+      "fact": "It's often found well away from water, and eats small reptiles, amphibians, crabs, small rodents and even birds."
+    },
     "204520": {
       "name": "New Zealand Pigeon",
       "fact": "After eating, it often suns itself, which can ferment the fruit in its crop and leave the bird drunk.",
@@ -4206,6 +4331,10 @@
       "fact": "",
       "why": "Its Wikipedia link leads to a page on several gulls that share the name, so there is nothing to check a fact against.",
       "wiki": "https://en.wikipedia.org/wiki/Herring_gull"
+    },
+    "204541": {
+      "name": "Blue-throated Bee-eater",
+      "fact": "Unlike most bee-eaters, which dig nest burrows into sandy cliffs, it often digs its own into flat ground."
     },
     "204554": {
       "name": "Red-winged Starling",
@@ -4930,6 +5059,11 @@
       "name": "North Island Robin",
       "fact": "Mates raid each other's food caches, and a robin is less likely to stash food while its partner is around."
     },
+    "495184": {
+      "name": "Speckle-lipped Mabuya",
+      "fact": "",
+      "why": "Its Wikipedia article gives only its names and its range."
+    },
     "495935": {
       "name": "Lluciapomaresius stalii",
       "fact": "",
@@ -5458,6 +5592,10 @@
       "name": "Dark-fronted Babbler",
       "fact": "Small chestnut-brown birds with a black cap, they forage in flocks in the forest undergrowth, calling constantly."
     },
+    "1289472": {
+      "name": "Sardinian Warbler",
+      "fact": "Look for the male's black head, white throat and red eyes, and listen for its fast, rattling song."
+    },
     "1289529": {
       "name": "Fire-eyed Diucon",
       "fact": "It lives in Argentina and Chile and has turned up as a vagrant on the Falkland Islands."
@@ -5481,6 +5619,10 @@
       "fact": "",
       "why": "Its Wikipedia article gives only where it lives and how its classification has changed.",
       "wiki": "https://en.wikipedia.org/wiki/Riccordia_ricordii"
+    },
+    "1319807": {
+      "name": "Marsh Frog",
+      "fact": "Often the largest frog around at up to 5.9 inches, it will eat rodents, fish, young birds and smaller frogs, its own species included."
     },
     "1321829": {
       "name": "Marbled Skipper",
@@ -5531,6 +5673,10 @@
     "1425711": {
       "name": "Malayan Crested Fireback",
       "fact": "Look for white central tail feathers and red legs, which set it apart from the Bornean crested fireback it was once lumped with."
+    },
+    "1429237": {
+      "name": "African Woolly-necked Stork",
+      "fact": "It's drawn to grass fires, where it catches insects trying to escape, and it sometimes nests on cell phone towers."
     },
     "1430934": {
       "name": "Damara Dik-dik",

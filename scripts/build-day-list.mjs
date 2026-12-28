@@ -56,6 +56,10 @@
  *   npm run build:day-list -- --photos [--extra] swap any photo listed in
  *                                               day-list-photos.json or from
  *                                               a captive animal, same species
+ *   npm run build:day-list -- --swap-bugs [--extra] bring every round over the
+ *                                               limit of two insects or
+ *                                               spiders back under it, and
+ *                                               change nothing else
  *   npm run build:day-list -- --endemics [--extra] label endemic only what
  *                                               day-list-endemics.json lists,
  *                                               no network
@@ -77,6 +81,7 @@ const EXTRA = process.argv.includes("--extra");
 const RETAG = process.argv.includes("--retag");
 const FACTS = process.argv.includes("--facts");
 const PHOTOS = process.argv.includes("--photos");
+const SWAP_BUGS = process.argv.includes("--swap-bugs");
 const ENDEMICS_ONLY = process.argv.includes("--endemics");
 const APPEND = process.argv.includes("--append");
 const BATCH = (() => {
@@ -543,6 +548,9 @@ const EXCLUDED = {
   185014: [339831],
   72792: [228713],
   119679: [110536],
+  // Warbling white-eye and chukar on Haleakala: both brought to Hawaii, and
+  // their other records are in East Asia and the Mountain West (2026-12-28).
+  56788: [980262, 846],
   // Muscovy duck on Barbados: the domestic form, with no wild birds there.
   10285: [7120],
 };
@@ -709,12 +717,12 @@ function reachFrom(shares, rings = RINGS) {
  * The place and the species recorded there that month, each with its reach
  * and its share of records within NEAR_KM, from the cache when it's fresh.
  */
-async function survey(entry) {
+async function survey(entry, days = CACHE_DAYS) {
   const file = join(CACHE_DIR, `${entry.id}-${entry.month}.json`);
   if (existsSync(file)) {
     const cached = JSON.parse(readFileSync(file, "utf8"));
     const age = (Date.now() - Date.parse(cached.fetched)) / 86_400_000;
-    if (age < CACHE_DAYS && cached.rings.join() === RINGS.join()) {
+    if (age < days && cached.rings.join() === RINGS.join()) {
       return measure(cached, entry.id);
     }
   }
@@ -861,6 +869,17 @@ const BOTANICAL = new Set(["Plantae", "Fungi", "Chromista", "Protozoa"]);
 const MAX_BOTANICAL_PER_ROUND = 2;
 
 /**
+ * Insects and spiders, at most two a round. They're often the most local
+ * animals a place has, so they earn the last lines, but five of them read as
+ * a list of moths and dragonflies that only an entomologist can place
+ * (2026-12-28: 44 of 208 rounds had three or more).
+ */
+const BUGS = new Set(["Insecta", "Arachnida"]);
+const MAX_BUGS_PER_ROUND = 2;
+/** Other animals first, then insects and spiders, then plants. */
+const kind = (s) => (BOTANICAL.has(s.group) ? 2 : BUGS.has(s.group) ? 1 : 0);
+
+/**
  * Species already on the board in an earlier round of this set. Every round
  * opening on American Robin would get old fast, so a band takes one it hasn't
  * used when it has the choice.
@@ -869,7 +888,7 @@ const onBoard = new Set();
 
 /**
  * Inside a band: species that belong to this part of the world first, then
- * animals, then ones this set hasn't used, then ones with a common name, then
+ * animals (insects and spiders after the rest), then ones this set hasn't used, then ones with a common name, then
  * the best known. When none belong, the one with most of its records nearby,
  * not the most recorded, which would be a Mallard.
  */
@@ -877,9 +896,7 @@ function preferred(a, b) {
   const an = a.near >= NEAR_SHARE;
   const bn = b.near >= NEAR_SHARE;
   if (an !== bn) return an ? -1 : 1;
-  const ab = BOTANICAL.has(a.group) ? 1 : 0;
-  const bb = BOTANICAL.has(b.group) ? 1 : 0;
-  if (ab !== bb) return ab - bb;
+  if (kind(a) !== kind(b)) return kind(a) - kind(b);
   if (!an && a.near !== b.near) return b.near - a.near;
   const au = onBoard.has(a.id);
   const bu = onBoard.has(b.id);
@@ -982,12 +999,14 @@ async function buildClues(list) {
   const picked = [];
   const empty = [];
   let botanical = 0;
+  let bugs = 0;
 
   // Plants only in the wide bands (500 km and up), so the last lines, the
   // ones that give the place away, are animals: somebody can reason from a
   // honeyeater, not from a sedge.
   const allowed = (s, band) =>
     !used.has(s.id) &&
+    (!BUGS.has(s.group) || bugs < MAX_BUGS_PER_ROUND) &&
     (!BOTANICAL.has(s.group) ||
       (band <= 2 && botanical < MAX_BOTANICAL_PER_ROUND));
 
@@ -998,6 +1017,7 @@ async function buildClues(list) {
       used.add(candidate.id);
       picked.push(clue);
       if (BOTANICAL.has(candidate.group)) botanical += 1;
+      if (BUGS.has(candidate.group)) bugs += 1;
       return true;
     }
     return false;
@@ -1020,7 +1040,9 @@ async function buildClues(list) {
     /* each one is fetched on its own as it's tried */
   }
 
-  for (let band = 0; band < BANDS.length; band++) {
+  // The narrowest band first, so the two insects a round may have go where
+  // nothing else is as local.
+  for (let band = BANDS.length - 1; band >= 0; band--) {
     const [lo, hi] = BANDS[band];
     const inBand = pool
       .filter((s) => s.reach >= lo && s.reach < hi && allowed(s, band))
@@ -1197,6 +1219,196 @@ if (PHOTOS) {
       `\nNo other usable photo, so these keep a skipped one:\n  ${stuck.join("\n  ")}`,
     );
   }
+  process.exit(0);
+}
+
+/**
+ * --swap-bugs picks made by hand, by place id: the insects to drop and what
+ * takes their place.
+ */
+const SWAP_BY_HAND = {
+  // Haleakala: a wasp and a beetle for ohia lehua and mamane, the two trees
+  // its honeycreepers feed on, since no other animal there points at Hawaii.
+  56788: {
+    drop: [568268, 500625],
+    add: [60447, 70036],
+  },
+  // Itasca: the next choice was a rock bass, and every open photo of one is in
+  // a tank or a hand.
+  117396: {
+    drop: [120215, 107662],
+    add: [4457, 6915],
+  },
+  // Xishuangbanna: a butterfly for the banded wolf snake. The next choice was
+  // a land snail with no common name.
+  27840: { drop: [465796], add: [29569] },
+};
+
+/** Every way to take `n` of `list`. */
+function* choose(list, n, from = 0) {
+  if (n === 0) {
+    yield [];
+    return;
+  }
+  for (let i = from; i <= list.length - n; i++) {
+    for (const rest of choose(list, n - 1, i + 1)) yield [list[i], ...rest];
+  }
+}
+
+/**
+ * --swap-bugs: a round over the limit of insects and spiders keeps two of
+ * them and every other clue, and the rest give way to other animals from the
+ * place's saved survey, whatever its age (the records in it are as real as
+ * they were). It takes the mix whose six reaches step down most evenly.
+ * Rounds under the limit aren't touched. It changes clues, so check no round
+ * it lists is a daily one being played.
+ */
+if (SWAP_BUGS) {
+  const set = JSON.parse(readFileSync(OUT, "utf8"));
+  const over = set.rounds.filter(
+    (r) => r.clues.filter((c) => BUGS.has(c.group)).length > MAX_BUGS_PER_ROUND,
+  );
+  for (const r of set.rounds) for (const c of r.clues) onBoard.add(c.id);
+
+  // How far a round's reaches are from the steps the bands aim for, the last
+  // two counting most, with a little more for a clue that's a poorer one to
+  // be given: from far off, with no common name, a shell or a crab, or on
+  // the board already.
+  const WEIGHT = [1, 1, 1, 1, 1.5, 2];
+  const poor = (s) =>
+    (s.near >= NEAR_SHARE ? 0 : 1) +
+    (s.common ? 0 : 0.5) +
+    (s.group === "Mollusca" || s.group === "Animalia" ? 0.35 : 0) +
+    (onBoard.has(s.id) ? 0.3 : 0) -
+    Math.min(0.5, Math.log10(Math.max(1, s.global)) / 10);
+  const cost = (clues, added) => {
+    const reaches = clues
+      .map((c) => c.reach ?? RINGS.at(-1))
+      .sort((a, b) => b - a);
+    const birds = clues.filter((c) => c.group === "Aves").length;
+    return (
+      reaches.reduce(
+        (sum, r, i) => sum + WEIGHT[i] * Math.abs(Math.log(r / BAND_AIM[i])),
+        0,
+      ) +
+      added.reduce((sum, s) => sum + poor(s), 0) +
+      Math.max(0, birds - 3) * 0.3
+    );
+  };
+
+  /** The two insects a round keeps and what replaces the rest, or null. */
+  function plan({ round, candidates, noPhoto }) {
+    const stay = round.clues.filter((c) => !BUGS.has(c.group));
+    const bugs = round.clues.filter((c) => BUGS.has(c.group));
+    const need = bugs.length - MAX_BUGS_PER_ROUND;
+    const hand = SWAP_BY_HAND[round.placeId];
+    if (hand) {
+      return {
+        stay,
+        bugs,
+        kept: bugs.filter((c) => !hand.drop.includes(c.id)),
+        added: candidates.filter((s) => hand.add.includes(s.id)),
+      };
+    }
+    const has = new Set([...round.clues.map((c) => c.id), ...noPhoto]);
+    const others = candidates.filter(
+      (s) => kind(s) === 0 && Number.isFinite(s.reach) && !has.has(s.id),
+    );
+    // The best few near each step, so every mix can be tried.
+    const few = (list) => [
+      ...new Set(
+        BAND_AIM.flatMap((aim) => {
+          const off = (s) => Math.abs(Math.log(s.reach / aim)) + poor(s);
+          return list
+            .slice()
+            .sort((a, b) => off(a) - off(b))
+            .slice(0, 6);
+        }),
+      ),
+    ];
+    const pool = few(others);
+    let best = null;
+    for (const kept of choose(bugs, MAX_BUGS_PER_ROUND)) {
+      for (const added of choose(pool, need)) {
+        const c = cost([...stay, ...kept, ...added], added);
+        if (!best || c < best.c) best = { c, stay, bugs, kept, added };
+      }
+    }
+    return best;
+  }
+
+  // Every round is planned before any photo is checked: the captive check
+  // reads the whole photo table, 40 seconds a time, so it runs once for all.
+  let todo = [];
+  for (const round of over) {
+    const { candidates } = await survey(
+      { id: round.placeId, month: round.month },
+      Infinity,
+    );
+    todo.push({ round, candidates, noPhoto: new Set() });
+  }
+  let changed = 0;
+  while (todo.length) {
+    const plans = [];
+    for (const job of todo) {
+      const best = plan(job);
+      if (best) {
+        plans.push({ ...job, ...best });
+        for (const s of best.added) onBoard.add(s.id);
+      } else
+        console.log(`${job.round.name}: not enough others, left as it was`);
+    }
+    const ids = plans.flatMap((p) => p.added.map((s) => s.id));
+    await prefetchTaxa(ids);
+    await checkCaptive(
+      ids.flatMap((id) => photosOf(TAXA.get(id)).map((p) => p.id)),
+    );
+    todo = [];
+    for (const { round, candidates, noPhoto, ...best } of plans) {
+      const fresh = [];
+      for (const s of best.added) {
+        const clue = await enrich(s);
+        if (clue) fresh.push(clue);
+        else noPhoto.add(s.id);
+      }
+      if (fresh.length < best.added.length) {
+        todo.push({ round, candidates, noPhoto });
+        continue;
+      }
+      const labels = await standings(
+        round.placeId,
+        fresh.map((c) => c.id),
+        round.name,
+      );
+      for (const clue of fresh) {
+        clue.standing = labels.get(clue.id) || "native";
+        onBoard.add(clue.id);
+        const named = namedIn(clue.name, round.near || []);
+        if (named.length) {
+          console.log(
+            `  ${round.name}: ${clue.name} names ${named.join(", ")}, nearby; check it's hidden`,
+          );
+        }
+      }
+      labelEndemics(round.placeId, fresh);
+      const gone = best.bugs.filter((c) => !best.kept.includes(c));
+      round.clues = [...best.stay, ...best.kept, ...fresh].sort(
+        (a, b) =>
+          (b.reach ?? Infinity) - (a.reach ?? Infinity) || b.global - a.global,
+      );
+      console.log(
+        `${round.name}: ${gone.map((c) => c.name).join(", ")} -> ${fresh
+          .map((c) => `${c.name} (${c.reach})`)
+          .join(
+            ", ",
+          )}; ${round.clues.map((c) => c.reach ?? "far").join(" > ")}`,
+      );
+      changed += fresh.length;
+      writeFileSync(OUT, `${JSON.stringify(set, null, 2)}\n`);
+    }
+  }
+  console.log(`\nSwapped ${changed} clues in ${over.length} rounds in ${OUT}.`);
+  reportUnwritten(set.rounds);
   process.exit(0);
 }
 
