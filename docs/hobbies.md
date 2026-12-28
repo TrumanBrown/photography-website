@@ -16,7 +16,7 @@ This doc covers how the section is wired, how to add a hobby, the conventions ev
 | Content (one per hobby)     | `src/content/hobbies/<slug>.json`, a committed content collection                                                                                                                                                        |
 | Schema                      | [src/content.config.ts](../src/content.config.ts) → `hobbies` collection                                                                                                                                                 |
 | Landing grid                | [src/pages/hobbies/index.astro](../src/pages/hobbies/index.astro)                                                                                                                                                        |
-| Per-hobby page | One small file each in `src/pages/hobbies/` (`fishing.astro`), which puts the hobby's toy in [HobbyLayout.astro](../src/layouts/HobbyLayout.astro), or a game in [GameLayout.astro](../src/layouts/GameLayout.astro) |
+| Per-hobby page              | One small file each in `src/pages/hobbies/` (`fishing.astro`), which puts the hobby's toy in [HobbyLayout.astro](../src/layouts/HobbyLayout.astro), or a game in [GameLayout.astro](../src/layouts/GameLayout.astro)     |
 | Card                        | [src/components/HobbyCard.astro](../src/components/HobbyCard.astro)                                                                                                                                                      |
 | Card opening scenes         | [src/lib/scenes/](../src/lib/scenes/), see [Opening scenes](#opening-scenes)                                                                                                                                             |
 | Slug, sort, card verbs      | [src/lib/hobbies.ts](../src/lib/hobbies.ts)                                                                                                                                                                              |
@@ -148,23 +148,23 @@ The other shared pieces:
 
 Clicking a hobby card, on `/hobbies/` or in the home page's band, plays a short scene made from the card's own stipple plate, about two seconds long (1.8 to 2.4 s). The plate's dots lift off the card onto a sheet of paper and act something out, and the way the scene ends opens the hobby page. It plays on every click, every visit.
 
-| Hobby            | Scene                                                                                                                                                                                                                                        | Module                                       |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Narrow nature    | The globe spins and stops on a random inland spot; a red finder box closes in and locks on with its coordinates; the camera dives in, and the page opens through big dots.                                                                   | [globe.ts](../src/lib/scenes/globe.ts)       |
-| Aquarium keeping | Bubbles rise, the gourami swims right, turns around head first, backs up a touch as its tail comes round and darts off the left of the screen; ripples spread from its wake with the page inside them.                                       | [aquarium.ts](../src/lib/scenes/aquarium.ts) |
-| Tide pooling     | The crab rears up bigger and raises its right claw, open; it draws back and jabs in one go, snaps it on the screen, and a shockwave rings out from the pinch, sweeping the dots away.                                                        | [crab.ts](../src/lib/scenes/crab.ts)         |
-| Fishing          | The trout holds in the current, tail working, while a rod swings in and casts; the lure lands a little way off its nose, the trout draws back and strikes, and it's hauled off the top of the screen; the page opens in dots behind it.      | [fishing.ts](../src/lib/scenes/fishing.ts)   |
-| Birding          | The oystercatcher tips and turns its head, crouches and springs up, wings opening, and flies up out of the screen with its legs trailing; its shadow thins away and the page opens along its trail.                                          | [birding.ts](../src/lib/scenes/birding.ts)   |
-| Herping          | A hand slides in along the ground, scoops up the salamander, lifts it up close and holds it there while its tail sways, then pulls it off the side; the page opens where it went. The hand is drawn in [hand.ts](../src/lib/scenes/hand.ts). | [herping.ts](../src/lib/scenes/herping.ts)   |
-| Hiking           | A little hiker walks the ridge to the summit (the mountain's real skyline, read off its dots), turns to face you with his arms up, and the view rushes in on him as it fades.                                                                | [hiking.ts](../src/lib/scenes/hiking.ts)     |
-| Out of place     | The red finder box closes on the swan. It throws its neck up, opens its wings and flies off home along a dotted line, a tape counting the miles under it, and the page opens along its trail. | [out-of-place](../src/lib/scenes/out-of-place.ts) |
-| How high         | Mount Rainier, cut through its summit, sinks below sea level and climbs back out a 1,000 m band at a time against a gauge. A flag plants on top, sea level rises up the screen and the page opens under it. | [how-high](../src/lib/scenes/how-high.ts) |
-| Downstream       | Every river in the Mississippi's basin fills, the headwaters first, down to the Gulf. The finder box locks on where it reaches the sea, and the page opens out from there. | [downstream](../src/lib/scenes/downstream.ts) |
-| One day on Earth | NOAA-20 paints in the side of the globe the day hasn't reached, a pole-to-pole strip an orbit. The finder box snaps onto Typhoon Hagibis with the date under it, and the page opens along the last strip. | [earth-day](../src/lib/scenes/earth-day.ts) |
-| What was that?   | The coati has a sniff, looks up and bolts off the left while a camera's frame chases it and shuts too late: all the picture gets is its tail. The page opens behind it. | [coati](../src/lib/scenes/coati.ts) |
-| Leaf or bug?     | The leaf sways in the wind, crouches and jumps off the top of the screen, and the page opens behind it. | [katydid](../src/lib/scenes/katydid.ts) |
-| Sea to Everest   | The yak lifts its head for a look, leans back and trots off the right of the screen, its long hair swinging. The page opens behind it. | [yak](../src/lib/scenes/yak.ts) |
-| Trollstigen      | A small red car drives up the road, round the hairpin at the top and back down toward you, and the view goes in on it as the drawing clears off the real road. | [trollstigen](../src/lib/scenes/trollstigen.ts) |
+| Hobby            | Scene                                                                                                                                                                                                                                        | Module                                            |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Narrow nature    | The globe spins and stops on a random inland spot; a red finder box closes in and locks on with its coordinates; the camera dives in, and the page opens through big dots.                                                                   | [globe.ts](../src/lib/scenes/globe.ts)            |
+| Aquarium keeping | Bubbles rise, the gourami swims right, turns around head first, backs up a touch as its tail comes round and darts off the left of the screen; ripples spread from its wake with the page inside them.                                       | [aquarium.ts](../src/lib/scenes/aquarium.ts)      |
+| Tide pooling     | The crab rears up bigger and raises its right claw, open; it draws back and jabs in one go, snaps it on the screen, and a shockwave rings out from the pinch, sweeping the dots away.                                                        | [crab.ts](../src/lib/scenes/crab.ts)              |
+| Fishing          | The trout holds in the current, tail working, while a rod swings in and casts; the lure lands a little way off its nose, the trout draws back and strikes, and it's hauled off the top of the screen; the page opens in dots behind it.      | [fishing.ts](../src/lib/scenes/fishing.ts)        |
+| Birding          | The oystercatcher tips and turns its head, crouches and springs up, wings opening, and flies up out of the screen with its legs trailing; its shadow thins away and the page opens along its trail.                                          | [birding.ts](../src/lib/scenes/birding.ts)        |
+| Herping          | A hand slides in along the ground, scoops up the salamander, lifts it up close and holds it there while its tail sways, then pulls it off the side; the page opens where it went. The hand is drawn in [hand.ts](../src/lib/scenes/hand.ts). | [herping.ts](../src/lib/scenes/herping.ts)        |
+| Hiking           | A little hiker walks the ridge to the summit (the mountain's real skyline, read off its dots), turns to face you with his arms up, and the view rushes in on him as it fades.                                                                | [hiking.ts](../src/lib/scenes/hiking.ts)          |
+| Out of place     | The red finder box closes on the swan. It throws its neck up, opens its wings and flies off home along a dotted line, a tape counting the miles under it, and the page opens along its trail.                                                | [out-of-place](../src/lib/scenes/out-of-place.ts) |
+| How high         | Mount Rainier, cut through its summit, sinks below sea level and climbs back out a 1,000 m band at a time against a gauge. A flag plants on top, sea level rises up the screen and the page opens under it.                                  | [how-high](../src/lib/scenes/how-high.ts)         |
+| Downstream       | Every river in the Mississippi's basin fills, the headwaters first, down to the Gulf. The finder box locks on where it reaches the sea, and the page opens out from there.                                                                   | [downstream](../src/lib/scenes/downstream.ts)     |
+| One day on Earth | NOAA-20 paints in the side of the globe the day hasn't reached, a pole-to-pole strip an orbit. The finder box snaps onto Typhoon Hagibis with the date under it, and the page opens along the last strip.                                    | [earth-day](../src/lib/scenes/earth-day.ts)       |
+| What was that?   | The coati has a sniff, looks up and bolts off the left while a camera's frame chases it and shuts too late: all the picture gets is its tail. The page opens behind it.                                                                      | [coati](../src/lib/scenes/coati.ts)               |
+| Leaf or bug?     | The leaf sways in the wind, crouches and jumps off the top of the screen, and the page opens behind it.                                                                                                                                      | [katydid](../src/lib/scenes/katydid.ts)           |
+| Sea to Everest   | The yak lifts its head for a look, leans back and trots off the right of the screen, its long hair swinging. The page opens behind it.                                                                                                       | [yak](../src/lib/scenes/yak.ts)                   |
+| Trollstigen      | A small red car drives up the road, round the hairpin at the top and back down toward you, and the view goes in on it as the drawing clears off the real road.                                                                               | [trollstigen](../src/lib/scenes/trollstigen.ts)   |
 
 Most scenes end by uncovering the hobby page itself, so that part has to play over the hobby page. Those scenes change page as soon as the plate has lifted off its card (`LEAVE` in [engine.ts](../src/lib/scenes/engine.ts)), before anything in them moves, and hold still for a beat (`ACT`), or for as long as the hobby page takes to bring the scene back up, which is usually longer: 0.2 to 0.4 s on a fast laptop. From the moment the page changes, the camera pushes in a touch, easing out over 1.4 s by the clock (`pushZoom`), so a hobby page that's slow to pick the scene up still shows it moving rather than frozen; the hobby page does the same in CSS until the scene's canvas is up (`landing-hold` in [global.css](../src/styles/global.css), timed off the note, on the same curve). The old page leaves a note with the scene's seed, the plate it was drawn from, its timing and the frame it left on, as dots, and, under a key of its own, the plate's dots and the scene's props ([carry.ts](../src/lib/scenes/carry.ts)), so the hobby page doesn't decode the plate or draw the props again.
 
@@ -288,7 +288,6 @@ I want anyone to be able to learn how this works, so here is where it all comes 
 Each plant is painted once and then slid a row at a time by whole pixels, further toward its tip (`drawPlant`), so it leans in the current without being redrawn. A fish has four beats of its tail, which folds where it joins the body (`TAIL`), and it narrows as it comes about. It only changes depth where nothing would hide the switch (`clear`). Schooling species share an idea of where to be, and shrimp, snails, cories and loaches keep to the gravel and stop to graze.
 
 To change a picture, run its script with the stipple-plates venv, look at `--preview`, and raise its `VERSION`, since `/aquarium/*` is cached for a year.
-
 
 ### Mobile and performance
 
@@ -1960,13 +1959,15 @@ for the answer.
   The hand, the months, Lock it in and the postcard are drawn for a 1440x900 screen and grow with a
   bigger one (`--hud-b`: the smaller of the width over 1440 and the height over 900, from 1 to 1.6),
   so a big laptop screen shows them at the same share of the screen. A 1985x1148 window draws them
-  1.27 times as big. The cards are 205px tall at that scale, the band along the bottom where the
-  world map has least land, and never taller. They take any spare width beside the 372px months,
-  up to 1.25 times as wide as tall, and the photo takes whatever the name and the reach leave: 145
-  by 120px at 1440x900 and 194 by 153px at 1985x1148, where it used to be 116px square at both.
-  At the whole-world view the cards still cover Torres del Paine and Tierra del Fuego, so those
-  need a zoom. A screen under 760px tall keeps the tall card, up to 104px wide and 1.6 times as
-  tall. A card under 112px wide switches to a compact face through a container query, with the
+  1.27 times as big. The cards fill the row beside the 372px months, until the photo is 1.5 times as
+  wide as tall, and grow taller with it to keep the photo about 1.2 times as wide as tall. They stop
+  just under southern Africa, which ends 69.4% of the way down the world map (`--card-max`), so no
+  part of Africa is ever under a card at the whole-world view. The photo takes whatever the name and
+  the reach leave: 145 by 121px at 1440x900, 161 by 118 at 1536x730 and 219 by 176 at 1920x950.
+  Until 2026-12-28 a window under 760px tall held them to 104px wide and wide screens to 164, so
+  1536x730 got photos of 92 by 91 beside 434px of empty sea. At the whole-world view the cards cover
+  South America from about 35 to 45 degrees south, depending on the window, so Patagonia needs a zoom. A card
+  under 112px wide switches to a compact face through a container query, with the
   name, the reach and the price a size smaller. From 760 to 1,009px wide (a tablet, a small window)
   six cards can't sit beside the months, so they go in two rows of three, and the rules line and
   the readout drop the words a phone drops.
@@ -2803,14 +2804,14 @@ Left out on purpose:
 
 `/hobbies/leaf-or-bug/` shows a small piece of one of my photos. You say leaf or bug, and it pulls back to the whole photo with a box round the piece you were looking at. Ten is a game, and it ends on a wall of the ten pieces. Press one to see its photo again.
 
-| Part                          | Where                                                                                                                  |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Page entry                    | `src/content/hobbies/leaf-or-bug.json`, with `"kind": "photos"`                                                        |
-| Markup and styles             | [LeafOrBug.astro](../src/components/hobbies/LeafOrBug.astro)                                                           |
-| The page's behaviour          | [leaf-or-bug.ts](../src/lib/hobbies/leaf-or-bug.ts)                                                                    |
-| The deal, the zoom, the words | [leaf-or-bug-game.ts](../src/lib/hobbies/leaf-or-bug-game.ts), tested in `leaf-or-bug.test.ts`                         |
-| The rounds                    | [leaf-or-bug.json](../src/lib/hobbies/leaf-or-bug.json)                                                                |
-| The pictures                  | `src/assets/hobbies/leaf-or-bug/`, made by [build-leaf-or-bug.mjs](../scripts/build-leaf-or-bug.mjs)                   |
+| Part                          | Where                                                                                                |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Page entry                    | `src/content/hobbies/leaf-or-bug.json`, with `"kind": "photos"`                                      |
+| Markup and styles             | [LeafOrBug.astro](../src/components/hobbies/LeafOrBug.astro)                                         |
+| The page's behaviour          | [leaf-or-bug.ts](../src/lib/hobbies/leaf-or-bug.ts)                                                  |
+| The deal, the zoom, the words | [leaf-or-bug-game.ts](../src/lib/hobbies/leaf-or-bug-game.ts), tested in `leaf-or-bug.test.ts`       |
+| The rounds                    | [leaf-or-bug.json](../src/lib/hobbies/leaf-or-bug.json)                                              |
+| The pictures                  | `src/assets/hobbies/leaf-or-bug/`, made by [build-leaf-or-bug.mjs](../scripts/build-leaf-or-bug.mjs) |
 
 **A game.** The first is the same ten in the same order for everyone, like What was that?. Go again deals the next ten, shuffled, and after the third game they start over. L and B answer, or the left and right arrows. Nothing is saved.
 
@@ -2826,7 +2827,7 @@ Left out on purpose:
 
 | Part                    | Where                                                                                                                                   |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Page entry              | `src/content/hobbies/sea-to-everest.json`, `"kind": "photos"`. `GameLayout` with `full` gives it the whole screen, like the puzzles               |
+| Page entry              | `src/content/hobbies/sea-to-everest.json`, `"kind": "photos"`. `GameLayout` with `full` gives it the whole screen, like the puzzles     |
 | Markup and styles       | [SeaToEverest.astro](../src/components/hobbies/SeaToEverest.astro), [everest.css](../src/styles/everest.css) over `pixel-game.css`      |
 | The page's behaviour    | [climb.ts](../src/lib/everest/climb.ts): scrolling, the Climb key, the ruler, the panels, the animals and the weather                   |
 | What stands at a height | [world.ts](../src/lib/everest/world.ts): the views, the light, what the cliff is made of, the way up, the camps, the animals            |

@@ -334,17 +334,29 @@ const MONTHS = [
        the same share of the screen (--hud-b, one of their pixels). */
     --hud-b: clamp(1px, min(calc(100vw / 1440), calc(100vh / 900)), 1.6px);
     --b: 1px;
+    /* The room under the hand, the months and the postcard, less of it in a
+       short window. */
+    --foot: min(calc(19 * var(--hud-b)), 2.12vh);
     /* Six cards in a row beside the months: the hand starts 18px in, with
        five 14px gaps, then a 22px gap and the 372px months 18px from the
-       right edge. They're as tall as the band under the map allows and
-       take any spare width, up to 1.25 times as wide as tall, as a wider
-       photo, so the cards never cover more of the map's southern edge. */
+       right edge. The cards fill that row until their photo is 1.5 times as
+       wide as tall, and grow taller with it, but never past --card-max:
+       southern Africa ends 69.4% of the way down the world, and the hand
+       stays under it. A card spends 85 of its pixels on the name, the reach
+       and its frame, and 12 on its sides. */
+    --card-max: calc(30.4vh - var(--foot) - 3 * var(--hud-b));
     --card-w: clamp(
       84px,
       calc((100vw - 500 * var(--hud-b)) / 6),
-      calc(164 * var(--hud-b))
+      calc(1.5 * (var(--card-max) - 85 * var(--hud-b)) + 12 * var(--hud-b))
     );
-    --card-hd: calc(205 * var(--hud-b));
+    --card-hd: min(
+      var(--card-max),
+      max(
+        calc(205 * var(--hud-b)),
+        calc((var(--card-w) - 12 * var(--hud-b)) / 1.2 + 85 * var(--hud-b))
+      )
+    );
     --edge: 15px;
   }
   html.dark .dl {
@@ -1175,7 +1187,7 @@ const MONTHS = [
   .dl-hand {
     position: absolute;
     left: calc(18 * var(--b));
-    bottom: calc(19 * var(--b));
+    bottom: var(--foot);
     transition:
       translate 260ms var(--ease-out),
       opacity 200ms linear;
@@ -1255,7 +1267,7 @@ const MONTHS = [
     padding: calc(3 * var(--b)) calc(4 * var(--b));
     background: var(--card-paper);
     box-shadow: 0 0 0 calc(3 * var(--b)) var(--drop);
-    font-size: calc(13 * var(--b));
+    font-size: max(calc(13 * var(--b)), min(6.6cqi, calc(14.7 * var(--b))));
     font-weight: 500;
     line-height: 1.15;
     color: var(--card-ink);
@@ -1412,7 +1424,7 @@ const MONTHS = [
   .dl-guess {
     position: absolute;
     right: calc(18 * var(--b));
-    bottom: calc(19 * var(--b));
+    bottom: var(--foot);
     width: calc(372 * var(--b));
     display: grid;
     gap: calc(12 * var(--b));
@@ -1479,7 +1491,7 @@ const MONTHS = [
   .dl-post {
     position: absolute;
     left: calc(18 * var(--b));
-    bottom: calc(19 * var(--b));
+    bottom: var(--foot);
     z-index: 4;
     width: min(calc(900 * var(--b)), calc(100vw - 2 * var(--edge) - 12px));
     display: grid;
@@ -1803,13 +1815,21 @@ const MONTHS = [
     }
   }
   @media (max-height: 760px) and (min-width: 760px) {
-    .dl {
-      /* Shorter cards, but never wider than the row beside the months allows. */
-      --card-w: clamp(84px, calc((100vw - 500px) / 6), 104px);
-      --card-hd: calc(var(--card-w) * 1.6);
-    }
     .dl-title h1 {
       font-size: 50px;
+    }
+  }
+  /* The name and the reach give a short window's cards back some photo. */
+  @media (max-height: 700px) and (min-width: 1010px) {
+    .dl:not(.is-phone) .dl-card-name {
+      height: 34px;
+      line-height: 1.05;
+    }
+    .dl:not(.is-phone) .dl-card-reach {
+      font-size: 18px;
+    }
+    .dl:not(.is-phone) .dl-card-reach small {
+      font-size: 13px;
     }
   }
   /* Too narrow for six cards in a row beside the months (tablets and small

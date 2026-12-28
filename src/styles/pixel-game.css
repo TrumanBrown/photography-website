@@ -52,17 +52,6 @@
      the same share of the screen (--hud-b, one of their pixels). */
   --hud-b: clamp(1px, min(calc(100vw / 1440), calc(100vh / 900)), 1.6px);
   --b: 1px;
-  /* Six cards in a row beside the months: the hand starts 18px in, with
-     five 14px gaps, then a 22px gap and the 372px months 18px from the
-     right edge. They're as tall as the band under the map allows and
-     take any spare width, up to 1.25 times as wide as tall, as a wider
-     photo, so the cards never cover more of the map's southern edge. */
-  --card-w: clamp(
-    84px,
-    calc((100vw - 500 * var(--hud-b)) / 6),
-    calc(164 * var(--hud-b))
-  );
-  --card-hd: calc(205 * var(--hud-b));
   --edge: 15px;
 }
 html.dark .dl {
