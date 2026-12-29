@@ -75,7 +75,7 @@ All inside resource group `rg-photography-prod`, except the bootstrap identity (
 | ↳ Federated credentials `github-main`, `github-pull-request` | Trust JWTs from this specific repo + branch. No long-lived secrets. |
 | **Azure OpenAI account** `oai-photography-<env>-<suffix>` | Created only when `enableDescribeModel=true`. One model deployment (`gpt-6.1-sol`, US data zone) that the photo pipeline uses to look at each photo once and write captions and session descriptions ([docs/photos.md](photos.md)). API keys are disabled; workflows reach it through their OIDC login, with inference-only access. |
 | **Communication Services** `acs-photography-<env>-<suffix>` and **Email Communication Service** `email-photography-<env>-<suffix>` | Created only when `enableContactEmail=true`. Emails you a copy of each contact form message from an Azure-managed sending address (`DoNotReply@<id>.azurecomm.net`), so there's no DNS to set up. See [Contact form email](#contact-form-email). |
-| **Logic App** `logic-photography-<env>-warmup` | Created only when `enableApiWarmup=true`. Calls `GET /api/track?warm=1` every minute, so the Functions process never idles out and no visitor waits on a cold start ([docs/analytics.md](analytics.md#warm-up-ping)). No secrets. |
+| **Logic App** `logic-photography-<env>-warmup` | Created only when `enableApiWarmup=true`. Calls `GET /api/track?warm=1` every three minutes, so the Functions process never idles out and no visitor waits on a cold start ([docs/analytics.md](analytics.md#warm-up-ping)). No secrets. |
 | **Logic App** `logic-photography-<env>-scheduler` | Created only when `enableSocialScheduler=true`. A timer that starts the Instagram posting and photo workflows on GitHub, because GitHub's own scheduler skips many runs ([docs/social.md](social.md#what-runs-automatically)). Uses the Static Web App's `GITHUB_TOKEN` setting. |
 | **App Service Domain** `yourdomain.com` | `.com` registration. Only created when `domainName` is set; first-time purchase needs `az appservice domain create --accept-terms` once. |
 | **Azure DNS zone** `yourdomain.com` | Holds `A` (apex → SWA), `CNAME` `www`, `TXT` (SWA ownership token). |
@@ -88,27 +88,46 @@ Full module-by-module breakdown: [iac-bicep.md#what-the-bicep-deploys-resource-b
 
 ## Monthly cost
 
-Measured from the bill for September 16 to October 15, 2026, without the build's own downloads, which stopped on October 16 ([image-pipeline.md](image-pipeline.md#why-the-build-works-from-copies)). About 17 GB stored and about 19 GB a month read by public URL. Region `westus3`.
+Measured from the bill for the 30 days to December 27, 2026, with what each line should be after the changes made at the end of that month. The second column is an estimate at pay-as-you-go prices until a full month has been billed. About 34 GB was stored, and about 16 GB a month read by public URL. Region `westus3`.
 
-| Service | Tier / Usage | Monthly |
-|---|---|---|
-| Static Web Apps | Free tier (100 GB bandwidth, TLS, PR previews) | $0.00 |
-| Blob capacity | About 17 GB hot LRS @ ~$0.018/GB | $0.31 |
-| Blob requests | About 2.7M a month, most of them the build checking which page images and admin thumbnails are already uploaded (about 15,000 per build) | $1.35 |
-| Egress | About 19 GB a month read by public URL, mostly by visitors, at $0.087/GB from the first GB (this subscription gets no free 100 GB). Builds run on GitHub's runners, Azure VMs in other regions, so what they download is $0.02/GB: they read 2,400 px build copies, about 2 GB when their cache is cold | $1.66 |
-| App Service Domain (`.com`) | $11.99/yr amortized | ~$1.00 |
-| Azure DNS zone | 1 zone @ $0.50 | $0.49 |
-| Log Analytics | Not created by default; free allowance covers optional storage diagnostics | $0.00 |
-| Azure OpenAI (optional) | Pay per use: about $10–15 once for an 800-photo archive, then cents per new session, nothing while idle | $0.14 |
-| Azure Monitor alert | One metric alert rule (new contact message), made by hand before the email copy existed | $0.10 |
-| Communication Services email (optional) | $0.00025 a message plus $0.00012 a MB, capped at ten an hour | under $0.01 |
-| Logic App timer (optional) | Consumption, about 1,000 runs a month | $0.01 |
-| Logic App warm-up ping (optional) | Consumption, a run every minute (about 43,800 a month), one HTTP action each, past the free allowance | ~$2.10 |
-| Analytics lookup files | DB-IP Lite, about 65 MB in `metadata/geo/`, read once per cold Functions instance | under $0.05 |
-| Bicep deployments | Always free | $0.00 |
-| **Total** | | **~$7.20** |
+| Service | Tier / Usage | Measured | After the changes |
+|---|---|---|---|
+| Azure OpenAI (optional) | Captions, descriptions and Instagram posts: 2.8M tokens in and 0.2M out. About $1.35 for 90 new photos, and about 8 cents on a day with nothing new. Prompt caching is off now, since it billed 25% extra for prompts nothing read back ([photos.md](photos.md#cost-and-speed)) | $9.84 | $8.65 |
+| Logic App warm-up ping (optional) | Consumption, two actions a run, 4,000 free a month. Every minute before, every three minutes now ([analytics.md](analytics.md#warm-up-ping)) | $2.14 | $0.63 |
+| Egress to the public | About 16 GB. Pay-as-you-go includes 100 GB a month, then it's $0.087/GB. The subscription measured here had no free amount | $1.42 | $0.00 |
+| Transfer between regions | $0.02/GB. The Functions run in West US 2 and storage is in West US 3, so each new process loading the 65 MB analytics lookup counts (about 31 GB a month), and so do builds with a cold cache (about 11 GB) | $1.16 | $1.16 |
+| Blob requests | 2.7M checks a month on whether an image was already uploaded, one at a time. It's one listing now, except for the admin's thumbnails | $1.25 | $0.37 |
+| Blob capacity | 34 GB hot LRS @ $0.0184/GB. Half of it was page images no page used ([image-pipeline.md](image-pipeline.md#old-page-images)) | $0.55 | $0.31 |
+| Azure DNS zone | 1 zone @ $0.50, plus queries | $0.52 | $0.52 |
+| Azure Monitor alerts | $0.10 a rule. Pay-as-you-go includes ten | $0.10 | $0.00 |
+| Functions, email and the posting timer | Static Web Apps' Functions, Communication Services, about 1,000 timer runs | $0.09 | $0.05 |
+| Static Web Apps | Free tier (100 GB bandwidth, TLS, PR previews) | $0.00 | $0.00 |
+| App Service Domain (`.com`) | $11.99/yr | $1.00 | $1.00 |
+| **Total** | | **$18.07** | **about $12.70** |
 
-At 10× the traffic and 100 GB stored it would be about $25 a month, mostly egress, and still well inside the $150/mo credits.
+At ten times the traffic, egress adds about $9 a month. The most the site should cost is $15 a month, and the next section is what guards that.
+
+### The photo switch
+
+A pay-as-you-go subscription has no spending limit, and photos are public by URL, so someone downloading them in a loop could run up a bill: 10 TB is about $860. [infra/guard.bicep](../infra/guard.bicep) is the answer to that:
+
+- Two alerts watch what storage sends to the public: 20 GB in an hour, or 40 GB in a day. The busiest hour so far was about 10 GB, and the busiest day 24.
+- Either one emails the subscription's owner and starts the Logic App `logic-photography-photo-switch`, which turns off public access to the storage account. The pages stay up, without photos.
+- A $15 monthly budget on the resource group emails at 50%, 80% and 100%, and when the month is heading past 100%. A budget only sends email.
+
+Turn the photos back on once you know what happened:
+
+```bash
+az storage account update -g rg-photography-prod -n <storage-account> --allow-blob-public-access true
+```
+
+Running the Infra workflow turns them back on too, because `storage.bicep` sets it, so don't run it while something is still downloading.
+
+The subscription's owner deploys it by hand. The Infra workflow never does, because its identity can only assign the three roles the site needs, and this one needs a fourth:
+
+```bash
+az deployment group create -g rg-photography-prod -f infra/guard.bicep -p storageAccountName=<storage-account>
+```
 
 ### Contact form email
 

@@ -108,6 +108,22 @@ export function azureChatUrl(endpoint) {
     : `${base}/openai/v1/chat/completions`;
 }
 
+/**
+ * GPT-5.6 and later bill a prompt at 1.25 times the normal rate to keep it in
+ * a cache, and do it unless told otherwise. Hardly anything here is sent twice
+ * inside the half hour a cached prompt lasts, so that was money for nothing.
+ * "explicit" with no breakpoints means no caching and no surcharge. Older
+ * models reject the option.
+ */
+export function promptCacheOptions(model) {
+  const version = /^gpt-(\d+)(?:\.(\d+))?/.exec(String(model ?? ""));
+  if (!version) return {};
+  const [major, minor] = [Number(version[1]), Number(version[2] ?? 0)];
+  return major > 5 || (major === 5 && minor >= 6)
+    ? { prompt_cache_options: { mode: "explicit" } }
+    : {};
+}
+
 let azureCredential;
 let azureToken;
 async function azureBearer() {
@@ -126,6 +142,7 @@ async function azureBearer() {
 /**
  * Send a prompt plus images and get a JSON object back.
  * `images` are base64 JPEGs; the first is always the photo being described.
+ * `onUsage` gets the reply's token counts, when a caller wants to add up a cost.
  */
 export async function askJson({
   provider,
@@ -137,6 +154,7 @@ export async function askJson({
   env = process.env,
   fetchImpl = fetch,
   mock,
+  onUsage,
 }) {
   if (provider === "mock") {
     if (!mock) throw new Error("mock provider needs a mock function");
@@ -172,9 +190,11 @@ export async function askJson({
         // Reasoning models count their thinking against this, so it's generous.
         max_completion_tokens: maxTokens,
         response_format: { type: "json_object" },
+        ...promptCacheOptions(model),
       },
       fetchImpl,
     );
+    onUsage?.(json.usage);
     return parseJsonReply(json.choices?.[0]?.message?.content);
   }
 

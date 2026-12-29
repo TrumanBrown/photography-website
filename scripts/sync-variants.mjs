@@ -21,14 +21,16 @@
  * Auth: uses DefaultAzureCredential (az login locally, OIDC in GitHub Actions).
  * Env: AZURE_STORAGE_ACCOUNT must be set.
  */
-import { readFile, writeFile, readdir, stat, rm } from 'node:fs/promises';
-import { join, extname, resolve } from 'node:path';
+import { mkdir, readFile, writeFile, readdir, stat, rm } from 'node:fs/promises';
+import { dirname, join, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = join(__dirname, '..');
 const DIST = join(ROOT, 'dist');
 const ASTRO_DIR = join(DIST, '_astro');
+/** Written after the upload: every image name this build uses. */
+export const IN_USE_FILE = join(ROOT, '.cache', 'variants-in-use.json');
 
 const STORAGE = process.env.AZURE_STORAGE_ACCOUNT;
 
@@ -75,6 +77,10 @@ async function main() {
   // Container should already exist (created by Bicep), but be safe:
   await container.createIfNotExists();
 
+  // What Blob already has, from a few listing pages. Asking about each image
+  // on its own was 13,000 requests a build, most of the site's request bill.
+  const existing = await existingSizes(container);
+
   // Concurrency-limited upload.
   let uploaded = 0;
   let reused = 0;
@@ -86,16 +92,11 @@ async function main() {
 
     // Skip if already present with matching size — Astro uses content-hashed
     // names, so same size + same name == same content.
-    try {
-      const props = await blob.getProperties();
+    if (existing.has(filename)) {
       const local = await stat(localPath);
-      if (props.contentLength === local.size) {
+      if (existing.get(filename) === local.size) {
         reused++;
         return;
-      }
-    } catch (e) {
-      if (e.statusCode !== 404) {
-        console.warn(`  probe failed for ${filename}: ${e.message}`);
       }
     }
 
@@ -117,6 +118,10 @@ async function main() {
   if (failed > 0) {
     process.exit(1);
   }
+
+  // The images this build uses, for prune-variants.mjs once it's live.
+  await mkdir(dirname(IN_USE_FILE), { recursive: true });
+  await writeFile(IN_USE_FILE, JSON.stringify(imageFiles));
 
   // 4. Delete from dist/_astro/ now that blob has them.
   let deleted = 0;
@@ -179,7 +184,20 @@ export async function walkAndRewrite(
   }
 }
 
-async function runWithConcurrency(items, concurrency, worker) {
+/**
+ * Name -> size of every image at the top of the container. The admin's
+ * thumbnails sit in folders (thumbs/, thumbs-lg/) and come back as prefixes,
+ * so they're left out.
+ */
+export async function existingSizes(container) {
+  const sizes = new Map();
+  for await (const item of container.listBlobsByHierarchy('/')) {
+    if (item.kind === 'blob') sizes.set(item.name, item.properties.contentLength);
+  }
+  return sizes;
+}
+
+export async function runWithConcurrency(items, concurrency, worker) {
   let i = 0;
   const runners = Array.from({ length: concurrency }, async () => {
     while (i < items.length) {

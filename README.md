@@ -29,7 +29,7 @@ On the engineering side:
 - The site sends a strict Content Security Policy (hashed inline scripts, no `'unsafe-inline'` scripts) and HSTS preload, deploys through two least-privilege Azure identities with no stored keys, and pins every GitHub action to a commit. CodeQL, Dependabot and secret scanning with push protection watch the repo, and photos lose their GPS position before they're published ([docs/security.md](docs/security.md)).
 - Every Azure resource is in Bicep and deploys from a manual workflow behind a GitHub environment ([docs/iac-bicep.md](docs/iac-bicep.md)).
 - Builds run on every push and every hour, pick up new photos from Blob Storage, and move the image variants back to Blob so the Static Web Apps deploy stays a few megabytes. Azure sign-ins retry, so a GitHub token hiccup doesn't fail a deploy ([docs/cicd.md](docs/cicd.md)).
-- It costs about $7 a month, domain included ([What it costs](#what-it-costs)).
+- It cost about $18 a month in December, domain included, and should come down to about $13 ([What it costs](#what-it-costs)).
 
 ## Quick links
 
@@ -69,7 +69,7 @@ The site is a static Astro build on Azure Static Web Apps, with the photos in Az
 - Domain and DNS: Azure App Service Domain and Azure DNS.
 - IaC: Bicep ([docs/iac-bicep.md](docs/iac-bicep.md)).
 - CI/CD: GitHub Actions with OIDC federation and no long-lived secrets, a blob-only identity for builds and a separate one for the manual infra deploy ([docs/cicd.md](docs/cicd.md)).
-- Cost: about $7 a month at personal traffic, `.com` domain included ([What it costs](#what-it-costs), [docs/azure.md](docs/azure.md#monthly-cost)).
+- Cost: about $13 a month at personal traffic, `.com` domain included ([What it costs](#what-it-costs), [docs/azure.md](docs/azure.md#monthly-cost)).
 - My name and other personal details in this repo: [docs/privacy.md](docs/privacy.md).
 
 ## The Instagram pipeline
@@ -113,20 +113,32 @@ Setting up your own copy on Azure, from an empty subscription to a live domain: 
 
 ## What it costs
 
-The site costs about $7 a month to run. About $5 of that is the bill for the
-month to October 15, 2026, without the build's old downloads (below), plus a
-twelfth of the domain's yearly fee. About $1.65 is photos sent to visitors, $1.50 is the
-`.com` domain and its DNS zone, about $1.35 is storage requests, and the
-remaining 55 cents is storage space, the caption model, an alert rule and the
-posting timer. Emailing me a copy of each contact message adds a fraction of a
-cent a message, and it sends at most ten an hour, so spam can't run it up.
-Analytics adds about $2.10, mostly a timer that pings the site every minute
-so the API answers without waiting for a server to start.
-Details are in [docs/azure.md](docs/azure.md#monthly-cost).
+The site cost about $18 a month in December 2026: $17.06 on the Azure bill for
+the 30 days to December 27, and about $1 a month for the domain. More than half
+of it, $9.84, was the model that writes photo captions and Instagram posts. A
+batch of 90 new photos costs about $1.35, and a day with nothing new about 8
+cents.
+
+Then I cut what nobody would notice:
+
+- The model was billed extra to remember every prompt, and almost none were
+  used again. It doesn't keep them now.
+- The build asked storage about 13,000 page images one at a time. Now it reads
+  one list.
+- The timer that keeps the API awake runs every three minutes instead of every
+  minute.
+- Page images no page uses anymore get deleted. There were 19,000, about half
+  of everything stored.
+
+That should bring it to about $12.70. A monthly budget emails me when the bill
+passes half of $15, and if downloads ever run away, a switch turns the photos
+off ([docs/azure.md](docs/azure.md#the-photo-switch)). The full table is in
+[docs/azure.md](docs/azure.md#monthly-cost).
 
 The line Azure calls Bandwidth is data leaving the storage account. Anything
-that reads a photo by its public URL counts. That's mostly visitors, about
-19 GB a month, at $0.087/GB from the first GB on this subscription. The other
+that reads a photo by its public URL counts, which is people, crawlers and my own
+testing, about 16 GB a month. The first 100 GB a month are free on a
+pay-as-you-go subscription, then it's $0.087/GB. The other
 reader is the build. GitHub's runners are Azure VMs in other regions, so
 whatever prebuild downloads from Blob is billed as transfer between regions,
 at $0.02/GB.
@@ -159,8 +171,7 @@ az monitor metrics list \
 
 In the Egress numbers, `OAuth` is the build and anything else signed in to
 Azure, like a local prebuild, and `Anonymous` is photos read by public URL,
-mostly by visitors. The subscription has no budget alert. Cost Management can
-email you when the month's forecast passes an amount you set.
+mostly by visitors and crawlers.
 
 ## Repository layout
 

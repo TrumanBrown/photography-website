@@ -237,6 +237,18 @@ HTML, CSS, and JavaScript out to its CDN edge locations.
 
 PR builds get their own preview environment automatically.
 
+### Old page images
+
+Astro names every page image after its contents, so changing a photo or a size makes a new file and leaves the old one in `variants/`. Nothing removed them, and by December 2026 there were 19,000 old images there (17.5 GB) next to the 13,000 in use.
+
+After a deploy succeeds, [scripts/prune-variants.mjs](../scripts/prune-variants.mjs) compares what's stored with the list `sync-variants.mjs` wrote for this build. It only counts them until the repository variable `PRUNE_VARIANTS` is `true`. These keep it safe:
+
+- It runs after the deploy. Until then the live pages still use the last build's images.
+- Images newer than 14 days stay, because a pull request's preview may be using them.
+- The admin's thumbnails (`thumbs/`, `thumbs-lg/`) are never looked at.
+- It stops if the build's list is short, if storage is missing an image the build uses, or if it would delete more than 2,000. `PRUNE_VARIANTS_MAX` raises that for one big cleanup.
+- Storage keeps what it deletes for 7 days (`az storage blob undelete`).
+
 ---
 
 ## Viewing: full resolution without the wait

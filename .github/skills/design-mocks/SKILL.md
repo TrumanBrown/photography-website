@@ -15,7 +15,7 @@ New directions get tried as mocks before they touch the site: self-contained HTM
 - **Real beats invented.** The hiking walk is the rebuild he liked most on sight, with no mock round first: "wow hiking looks SOOOO MUCH better" (2026-12-22). Real trails, real mountains worked out from height data, his photos along the way, one button. Look for what's made up on a page and could be his or could be measured before styling it again (hobby-pages lesson 47).
 - **Unique and useful.** "this is good but not unique, its the same idea as kriliion... inatguesser was unique and good" (2026-10-08). "are these really ones people would come back to?" (2026-09-28).
 - **A flagship needn't be a game or about nature.** "it needs to be unique, solves an interesting use case, and a clean, profession UX. more fleshed out than the mini games" (2026-09-28), and it "isn't super basic like some of the hobbies we have done". Geography is an interest the site doesn't show yet. Ones he points to: iNatGuessr, The Pudding's 3D city, Krillion, and Magnitudle's "Size it up" ("people will come back to and it is learning as well").
-- **Not held back by Azure cost.** Scope the idea at its best; the credit covers it (azure-ops).
+- **Say what it adds to the bill.** The whole site has to stay under $15 a month since the end of 2026 (azure-ops). Most ideas run in the browser and cost nothing.
 - **Simple.** The first redesign round was "far too complicated, too much going on in the screen" (2026-10-06).
 - **Portfolio looks must suit every session**, not only wildlife: "it's not just field photography, it's landscapes, cities, etc" (2026-10-06).
 - **Desktop and a true phone view** in every mock, visible without resizing the window.

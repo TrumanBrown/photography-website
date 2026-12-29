@@ -21,7 +21,7 @@ Astro writes the page variants into `dist/_astro/`, and `scripts/sync-variants.m
 
 - **Full resolution, every time, for everyone.** The current slide always ends on the original. No Save-Data exception, no slow-network exception, no quality switch (`a810c65`). A speed fix that leaves a smaller copy in the lightbox is a regression, however fast it is.
 - **Cut cost only where no visitor can see it.** Truman's gate for the build copies was "if no visible difference to customers, then implement this change" (2026-10-15). Prove it before proposing a change: flip between the two on the hardest photos and measure (SSIMULACRA2 was used), then explain the impact very simply.
-- **Performance over cost.** He has a monthly Azure credit and has said many times not to hold features back to save it. The exception is waste nobody sees, like the build's own downloads.
+- **Quality first, inside $15 a month.** He pays for the site himself since the end of 2026 and wants it under $15, less if possible (azure-ops). Full resolution stays. Cut waste nobody sees, like the build's own downloads and old page images.
 - **Performance over build time too.** "website performance is highest priority. if build times have to be a bit slower i am ok with that" (2026-06-09). Page variants are WebP and JPEG. AVIF was left out on 2026-06-08 only to keep builds short ("no i think we didn't do avif to save on build time", 2026-06-17), so a slower build alone isn't a reason to turn down something visitors would notice.
 - **A caption never covers its photo** at any size, in the lightbox or anywhere else. The photo gets smaller to make room ([site-design rules](../../instructions/site-design.instructions.md)).
 
@@ -53,7 +53,7 @@ Truman checks against the iCloud original, so check the same way.
 
 - Only the likely LCP image is eager with `fetchpriority="high"`: the first row of cards, the banner (also `decoding="sync"`, so the page change never shows bare paper), the lead photo's first frame, the birding spark photo. Everything else is lazy. Marking every image above the fold high made them compete (`196cf33`).
 - The lightbox preloads bridges for the next slides, never originals. Only the current slide gets its original.
-- Widths in `[slug].astro`, `SessionCard.astro` and `LeadPhoto.astro` decide how many variants exist. More widths mean more files to upload and HEAD on every deploy (about 15,000 already). `TrailsWalked.astro` on the hiking page copies SessionCard's widths and formats, so its covers reuse the archive's files; change the two together. `PixelHike.astro` does the same with the session grid's 480, 800, 1,200 and 1,600.
+- Widths in `[slug].astro`, `SessionCard.astro` and `LeadPhoto.astro` decide how many variants exist. More widths mean more files to make and store (about 13,000 already). `TrailsWalked.astro` on the hiking page copies SessionCard's widths and formats, so its covers reuse the archive's files; change the two together. `PixelHike.astro` does the same with the session grid's 480, 800, 1,200 and 1,600.
 - Bumping `BUILD_COPY_VERSION` remakes every build copy and changes every Astro variant once (the first run took 19 minutes). Change the `astro-cache-v2-` key in the workflow in the same commit. Bumping `DERIVATIVE_VERSION` reconverts every HEIC and RAW photo.
 
 ## Cost checks
@@ -101,7 +101,7 @@ Truman checks against the iCloud original, so check the same way.
 - Local `dist/` is gigabytes because sync-variants doesn't run locally. It says nothing about the deploy size.
 - `npm run prebuild:remote` downloads build copies over the internet and is billed (a test run cost about $0.35). It also writes to production containers.
 - A lazy image that's `display: none` is never fetched, which is why PlateArt's light and dark pair are both lazy. Don't make both eager.
-- About 1.7 GB of variants from before the build copies are orphaned in Blob. They cost cents a month and nothing removes them.
+- Old page images are removed after a deploy by `scripts/prune-variants.mjs`, once the repository variable `PRUNE_VARIANTS` is `true` ([docs/image-pipeline.md](../../../docs/image-pipeline.md#old-page-images)). Before December 2026 nothing did, and 19,000 of them (17.5 GB) had piled up.
 - A remote photo given to `getImage` (the birding spark photo, from iNaturalist) is downloaded after the pages render, and if that first download fails, the whole build fails. Later builds reuse the copy in `.cache/astro` and fall back to it when the host is down. `BirdingSpark.astro` checks the photo answers before asking for variants, and its host has to be in `image.remotePatterns` in astro.config.mjs or Astro passes the URL through unprocessed.
 
 Add new verdicts and lessons here, dated, in the commit that acts on them.
