@@ -1,0 +1,449 @@
+# The biggest lakes in the world, biggest first.
+# Wikipedia, "List of lakes by area", December 2026.
+Caspian Sea | Caspian
+Lake Superior | Superior
+Lake Victoria | Victoria
+Lake Huron | Huron
+Lake Michigan | Michigan
+Lake Tanganyika | Tanganyika
+Lake Baikal | Baikal
+Great Bear Lake | Great Bear
+Lake Malawi | Malawi | Nyasa | Lake Nyasa
+Great Slave Lake | Great Slave
+Lake Erie | Erie
+Lake Winnipeg | Winnipeg
+Lake Ontario | Ontario
+Lake Ladoga | Ladoga
+Lake Balkhash | Balkhash
+Lake Onega | Onega
+Lake Titicaca | Titicaca
+Lake Nicaragua | Nicaragua
+Lake Athabasca | Athabasca
+Reindeer Lake | Reindeer
+Lake Turkana | Turkana
+Issyk-Kul | Lake Issyk-Kul
+Vänern | Lake Vänern
+Lake Rukwa | Rukwa
+Lake Albert | Albert
+Lake Nettilling | Nettilling | Nettilling Lake
+Lake Winnipegosis | Winnipegosis
+Lake Mweru | Mweru
+Lake Nipigon | Nipigon
+Lake Manitoba | Manitoba
+Lake Taymyr | Taymyr | Taimyr
+Lake Qinghai | Qinghai | Qinghai Lake
+Saimaa | Lake Saimaa
+Lake of the Woods | Lake Lake of the Woods | of the Woods
+Lake Khanka | Khanka
+Lake Sarygamysh | Sarygamysh | Sarygamysh Lake
+Lake Dubawnt | Dubawnt
+Lake Van | Van
+Lake Peipus | Peipus | Chudskoye
+Lake Uvs | Uvs | Uvs Lake
+North Aral Sea | Lake North Aral Sea | Aral Sea | Aral
+Lake Poyang | Poyang | Poyang Lake
+Lake Tana | Tana
+Lake Amadjuak | Amadjuak
+Lake Melville | Melville
+Lake Bangweulu | Bangweulu
+
+## Known, and not in the ranking above
+Achensee
+Achit Lake
+Ägerisee
+Aibi Lake
+Ammersee
+Argentino Lake
+Attersee
+Aydar Lake
+Ayding Lake
+Baltic Sea = The Baltic Sea opens to the ocean, so it isn't a lake
+Bear Lake
+Beloye Lake
+Big Bear Lake
+Black Lake
+Black Sea = The Black Sea opens to the ocean, so it isn't a lake
+Blue Lagoon
+Bolmen
+Bosten Lake
+Bratsk Reservoir
+Buada Lagoon
+Buir Lake
+Cahora Bassa Reservoir
+Cayuga Lake
+Černé jezero
+Chatyr-Kul
+Chebarkul Lake
+Chiemsee
+Chott Melrhir
+Clear Lake
+Crater Lake
+Dąbie Lake
+Dal Lake
+Dead Sea
+Devils Lake
+Dian Lake
+Dojran Lake
+Don Juan Pond
+Dongting Lake
+Donner Lake
+Donuzlav
+Drūkšiai
+Łebsko Lake | Lebsko Lake
+Elephant Butte
+Erhai Lake
+Etosha Pan
+Euphrates Lake
+Femund
+Finger Lakes
+Flathead Lake
+Fort Peck Lake
+Gatun Lake
+Gazivoda Lake
+Great Bitter Lake
+Great Salt Lake | Salt Lake
+Hallstätter See
+Hańcza
+Heaven Lake
+Heaven Lake of Tian Shan
+Hjälmaren
+Hongze Lake
+Hóp
+Hornavan
+Hornindalsvatnet
+Hudson Bay = The Hudson Bay opens to the ocean, so it isn't a lake
+Hulun Lake
+Ilmen
+Imandra
+Þingvallavatn | Thingvallavatn
+Inle Lake
+Iskanderkul
+Jackson Lake
+Kakhovka Reservoir
+Kanas Lake
+Karakul
+Kartsakhi Lake
+Karujärv
+Kentucky Lake
+Khar-Us Lake
+Khyargas Nuur
+Königssee
+Kremenchuk Reservoir
+Kubenskoe
+Kurile Lake
+Kuybyshev Reservoir
+Kyiv Reservoir
+Laacher See
+Lac de Joux
+Lacha
+Lagoa dos Patos
+Lagoa Mirim
+Laguna Colorada
+Lake Abaya | Abaya
+Lake Abbe | Abbe
+Lake Alakol | Alakol
+Lake Alaotra | Alaotra
+Lake Albano | Albano
+Lake Almanor
+Lake Amadeus | Amadeus
+Lake Arenal
+Lake Arpi | Arpi
+Lake Ashi | Ashi
+Lake Atitlan | Atitlán
+Lake Avernus | Avernus
+Lake Balaton | Balaton
+Lake Baringo | Baringo
+Lake Berryessa
+Lake Beyşehir | Beyşehir
+Lake Biel | Biel
+Lake Biwa | Biwa
+Lake Bled | Bled
+Lake Bodom | Bodom
+Lake Bogoria | Bogoria
+Lake Bohinj | Bohinj
+lake Bolsena
+Lake Bracciano | Bracciano
+Lake Brienz | Brienz
+Lake Burdur | Burdur
+Lake Çıldır | Çıldır | Lake Çildir | Çildir
+Lake Chad | Chad
+Lake Champlain | Champlain
+Lake Chany | Chany
+Lake Chapala | Chapala
+Lake Chaubunagungamaug | Chaubunagungamaug
+Lake Chelan | Chelan
+Lake Chilwa | Chilwa
+Lake Coeur d'Alene
+Lake Como | Como
+Lake Conroe
+Lake Constance | Constance | Bodensee
+Lake Copais | Copais
+Lake Crescent | Crescent Lake
+Lake Cushman
+Lake Edward | Edward
+Lake Eğirdir | Eğirdir
+Lake Elmenteita | Elmenteita
+Lake Elsinore
+Lake Elton | Elton
+Lake Enriquillo | Enriquillo
+Lake Eyasi | Eyasi
+Lake Eyre | Eyre
+Lake Fagnano | Fagnano
+Lake Garda | Garda
+Lake Geneva | Geneva | Lac Leman
+Lake George | George
+Lake Göygöl | Göygöl
+Lake Hallwil | Hallwil
+Lake Havasu
+Lake Hillier | Hillier
+Lake Iliamna | Iliamna Lake | Iliamna
+Lake Ilopango | Ilopango
+Lake Inari | Inari
+Lake Iseo | Iseo
+Lake Izabal | Izabal
+Lake İznik | İznik
+Lake Junín | Junín
+Lake Kaindy | Kaindy
+Lake Karachay | Karachay
+Lake Kariba | Kariba
+Lake Kasumigaura | Kasumigaura
+Lake Keitele | Keitele
+Lake Khasan | Khasan
+Lake Kivu | Kivu
+Lake Kulunda | Kulunda
+Lake Kussharo | Kussharo
+Lake Lanao | Lanao
+Lake Langano | Langano
+Lake Lanier
+Lake Livingston
+Lake Louise
+Lake Lovozero | Lovozero
+Lake Lubāns | Lubāns
+Lake Lucerne | Lucerne
+Lake Lugano | Lugano
+Lake Mackay | Mackay
+Lake Magadi | Magadi
+Lake Maggiore | Maggiore
+Lake Mai-Ndombe | Mai-Ndombe
+Lake Malombe | Malombe
+Lake Mamry | Mamry
+Lake Managua | Managua
+Lake Manasarovar | Manasarovar
+Lake Manyara | Manyara
+Lake Manzala | Manzala
+Lake Maracaibo | Maracaibo
+Lake Marion
+Lake Matano | Matano
+Lake Mead | Mead
+Lake Merritt
+Lake Mille Lacs | Mille Lacs
+Lake Minnetonka | Minnetonka
+Lake Moeris | Moeris
+Lake Murten | Murten
+Lake Naivasha | Naivasha
+Lake Nakuru
+Lake Nasser | Nasser
+Lake Natron
+Lake Nemi | Nemi
+Lake Neuchâtel | Neuchâtel
+Lake Nokoué | Nokoué
+Lake Norman
+Lake Nyos | Nyos
+Lake Oahe
+Lake of the Ozarks
+Lake of Tunis | of Tunis
+Lake Ohrid | Ohrid
+Lake Okeechobee | Okeechobee
+Lake Oneida | Oneida Lake
+Lake Orestiada | Orestiada
+Lake Oroville
+Lake Orta | Orta
+Lake Ossiach | Ossiach
+Lake Pamvotida | Pamvotida
+Lake Pend Oreille
+Lake Petén Itzá | Petén Itzá
+Lake Pihkva | Pihkva
+Lake Placid
+Lake Placid Florida
+Lake Pontchartrain | Pontchartrain
+Lake Poopo | Poopó Lake | Poopó
+Lake Powell | Powell
+Lake Prespa | Prespa
+Lake Quinault
+Lake Rakshastal | Rakshastal
+Lake Retba | Retba
+Lake Rweru | Rweru
+Lake St. Clair | Saint Clair
+Lake Sakakawea
+Lake Sammamish
+Lake Sarysu | Sarysu
+Lake Sasykkol | Sasykkol
+Lake Schwerin | Schwerin
+Lake Sempach | Sempach
+Lake Sevan | Sevan
+Lake Shasta | Shasta Lake
+Lake Sils | Sils
+Lake Silvaplana | Silvaplana
+Lake Simcoe | Simcoe
+Lake Skadar | Skadar
+Lake Starnberg | Starnberg
+Lake Tahoe | Tahoe
+Lake Tai | Tai
+Lake Taupo | Taupō
+Lake Te Anau | Te Anau
+Lake Tekapo | Tekapo
+Lake Tengiz | Tengiz
+Lake Texcocan | Texcocan
+Lake Texoma | Texoma
+Lake Tharthar | Tharthar
+Lake Thun | Thun
+Lake Tisza | Tisza
+Lake Toba | Toba
+Lake Torrens | Torrens
+Lake Towada | Towada
+Lake Tōya | Tōya
+Lake Trasimeno | Trasimeno
+Lake Travis
+Lake Trichonida | Trichonida
+Lake Tumba | Tumba
+Lake Ülemiste | Ülemiste
+Lake Union
+Lake Urmia | Urmia
+Lake Vagula | Vagula
+Lake Varese | Varese
+Lake Vegoritida | Vegoritida
+Lake Velence | Velence
+Lake Vermilion
+Lake Vivi | Vivi
+Lake Volta | Volta
+Lake Volvi | Volvi
+Lake Wakatipu | Wakatipu
+Lake Wanaka | Wānaka
+Lake Washington | Washington
+Lake Windermere | Windermere
+Lake Winnebago | Winnebago
+Lake Winnipesaukee | Winnipesaukee
+Lake Yojoa | Yojoa
+Lake Zaysan | Zaysan
+Lake Zell | Zell
+Lake Zug | Zug
+Lake Zurich | Zurich
+Leech Lake
+Lesser Slave Lake
+Lisi Lake
+Llanquihue Lake
+Loch Awe
+Loch Lomond
+Loch Maree
+Loch Morar
+Loch Ness
+Loch Tay
+Loktak Lake
+Lop Nur
+Lough Corrib
+Lough Derg
+Lough Erne
+Lough Neagh
+Lough Ree
+Lugu Lake
+Mälaren
+Manicouagan Reservoir
+Manych-Gudilo
+Mar Chiquita
+Mediterranean Sea = The Mediterranean Sea opens to the ocean, so it isn't a lake
+Millstätter See
+Mingachevir reservoir
+Mjøsa | Mjosa
+Mondsee
+Mono Lake
+Moosehead Lake
+Moraine Lake
+Mullutu-Suurlaht
+Müritz
+Mývatn
+Namak Lake
+Namtso
+Narač
+Narva Reservoir
+Näsijärvi
+Nero
+Oeschinen Lake
+Þórisvatn | Thórisvatn
+Oulujärvi
+Päijänne
+Pangong Tso
+Paravani Lake
+Phewa Lake
+Pielinen
+Pool Malebo
+Pool of Bethesda
+Pool of Siloam
+Pühajärv
+Pyaozero
+Pyramid Lake
+Røssvatnet | Rossvatnet
+Rainy Lake
+Ranco Lake
+Randsfjorden
+Rara Lake
+Red Lake
+Red Sea = The Red Sea opens to the ocean, so it isn't a lake
+Ritsa
+Rybinsk Reservoir
+Sørvágsvatn | Sorvágsvatn
+Saadjärv
+Salar de Atacama
+Salton Sea
+Sarez Lake
+Sayram Lake
+Sea of Azov = The Sea of Azov opens to the ocean, so it isn't a lake
+Sea of Galilee
+Seliger
+Seneca Lake
+Siljan
+Small Prespa lake
+Smallwood Reservoir
+Śniardwy
+Song Kol Lake
+Songkhla Lake
+Steinhuder Meer
+Storsjön
+Sun Moon Lake
+Syamozero
+Synevyr
+Taal Lake
+Tegernsee
+Teletskoye
+Tjörnin
+Toledo Bend
+Tonle Sap
+Topozero
+Torneträsk
+Traunsee
+Tsimlyansk Reservoir
+Tyrifjorden
+Uddjaure
+Utah Lake
+Vättern
+Veisjärv
+Vembanad
+Villarrica Lake
+Vištytis
+Võrtsjärv
+Vygozero
+Walchensee
+Walden Pond
+Walensee
+Weissensee
+West Lake
+Wolfgangsee
+Wörthersee
+Wular Lake
+Yamdrok Lake
+Yellowstone Lake
+Zorkul
+
+## Fair to try and not counted, so they cost nothing
+Lake Vostok | Vostok = Lake Vostok is under the ice in Antarctica, so it isn't counted.
+Michigan-Huron | Lake Michigan-Huron = Lake Michigan and Lake Huron are counted apart here. Name one.
+Great Lakes = There are five of them. Name one at a time.

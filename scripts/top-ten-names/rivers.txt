@@ -1,0 +1,623 @@
+# The longest river systems in the world, longest first, each measured from its farthest stream.
+# Wikipedia, "List of river systems by length", December 2026.
+Nile | White Nile | Kagera
+Amazon
+Yangtze | Chang Jiang | Yangtse | Yangtze Kiang
+Mississippi and Missouri | Mississippi | Missouri | Mississippi Missouri | Missouri River
+Yenisei | Yenisey | Angara | Selenga
+Yellow River | Huang He | Yellow
+Ob and Irtysh | Ob | Irtysh | Ob Irtysh
+Paraná | Rio de la Plata | La Plata
+Congo | Zaire | Lualaba
+Amur | Heilong Jiang | Argun
+Lena
+Mekong | Lancang Jiang
+Mackenzie | Peace | Slave | Finlay
+Niger
+Brahmaputra | Yarlung Tsangpo
+Murray and Darling | Murray | Darling | Murray Darling
+Tocantins | Araguaia
+Volga
+Euphrates | Shatt al-Arab
+Madeira | Mamoré
+Purús
+Yukon
+Indus
+São Francisco
+Syr Darya | Naryn
+Salween | Nu Jiang | Nu
+St. Lawrence
+Rio Grande | Rio Bravo
+Lower Tunguska
+Colorado | Green
+Danube | Donau | Dunăre | Duna | Dunav | Dunaj
+Irrawaddy
+Zambezi | Zambesi
+Vilyuy
+Ganges | Ganga | Padma
+Amu Darya
+Japurá | Caquetá
+Nelson | Saskatchewan
+Paraguay | Rio Paraguay
+Kolyma
+Pilcomayo
+Katun
+Ishim
+Orange River | Orange
+Ural
+Juruá
+Arkansas
+Songhua | Sungari
+Olenyok
+Dnieper | Dnipro
+Aldan
+Ubangi
+Rio Negro | Negro
+Columbia | Snake | Snake River
+Tapajós
+Pearl River | Xi | Pearl | Xi Jiang | Zhujiang
+Red River | Red
+Kasai
+Ohio | Allegheny
+Orinoco
+Tarim
+Xingu
+Jubba | Shebelle
+Brazos
+Northern Salado
+Içá | Putumayo
+Vitim
+Chenab
+Tigris
+Don
+Stony Tunguska
+Pechora
+Kama
+Limpopo
+Chulym
+Guaviare
+Marañón
+Indigirka
+Platte
+Senegal
+Khatanga
+Ganale Dorya
+Uruguay
+Churchill
+Blue Nile
+Okavango | Cubango
+Volta
+Beni
+Shilka
+Tobol
+Alazeya
+Kafue
+Yalong
+Magdalena
+Han | Han River
+Kura | Mtkvari
+Oka
+Upper Murray
+Yana
+Pecos
+Murrumbidgee
+Upper Yenisey | Kaa-Hem
+Godavari
+Sangha
+Vaal
+Satluj | Sutlej
+Ili | Yili
+Olyokma
+Upper Columbia
+Upper Tocantins
+Belaya
+Cooper
+Dniester
+Taz
+Benue
+Chari
+Parnaíba
+Warburton
+Colorado, Texas
+Yamuna
+Apaporis
+Nen | Nonni
+Vyatka
+Fraser
+Grande, Brazil
+Kızıl | Kizil
+Madre de Dios
+Liao
+Lachlan
+Narmada
+Hai
+Branco
+Iguaçu | Iguazu
+Taseyeva
+Javari
+Northern Dvina
+Inírida
+Iriri
+Neva
+Ruki
+Krishna
+Lomami
+Ottawa
+Rio Grande de Santiago
+Guaporé | Itenez
+Red River of the North
+Elbe | Vltava | Labe
+Zeya
+Juruena
+Upper Mississippi
+Rhine | Rhein
+Athabasca
+Markha
+Canadian
+North Saskatchewan
+Kansas | Republican
+Vistula | Wisla
+Awash
+Shire
+Ogooué | Ogowe
+Fimi
+Mobile River
+Lukuga
+Min
+Aripuanã
+Milk River
+Mun
+White River
+Chindwin
+Sankuru
+Wu
+Red River, Vietnam
+James River, Dakotas
+Kapuas
+Paraíba do Sul
+Yobe
+Desna
+Helmand
+Tietê
+Vychegda
+Sepik
+Sobat
+Orkhon
+Cimarron
+Anadyr
+Jialing
+Liard
+Omolon
+Mamberamo
+Cumberland
+Omo
+Bani
+Huallaga
+Kwango
+Draa
+Gambia
+Tyung
+Barito
+Maya
+Yellowstone
+Ghaghara
+Huai
+Aras
+Chu
+Sanaga
+Seversky Donets
+Bermejo
+Cunene
+Fly
+Kuskokwim
+Tennessee
+Oder | Odra | Warta
+Apure
+Logone
+Aruwimi
+Chambal
+Pur
+Daugava
+Gila
+Essequibo
+Loire
+Khopyor
+Tagus | Tajo/Tejo | Tajo | Tejo
+Flinders
+Koksoak
+Usumacinta
+
+## Known, and not in the ranking above
+Aare
+Abakan
+Achelous
+Acheron
+Adda
+Adige
+Adour
+Aisne
+Akhurian
+Alaknanda
+Alatyr
+Alazani
+Aller
+Allier
+Alma
+Altmühl
+Alzette
+Amga
+Amstel
+Anabar
+Andalien
+Apurímac
+Aragón
+Aragvi
+Arda
+Argeș
+Ariège
+Arno
+Arpa
+Atbarah
+Atrek
+Aube
+Bagmati
+Bandama
+Beas
+Berezina
+Big Horn
+Bío Bío
+Biya
+Black Drin
+Black Volta
+Bóbr
+Bosna
+Brda
+Brenta
+Buna
+Bureya
+Cauca
+Chao Phraya
+Charles River | Charles
+Chattahoochee
+Chelif
+Cheptsa
+Cher
+Chicago River | Chicago
+Chusovaya
+Clyde | River Clyde
+Connecticut River | Connecticut
+Çoruh
+Cuando
+Cuyahoga
+Dalälven
+Dâmbovița
+Damodar
+Debed
+Delaware
+Detroit
+Diyala
+Donets
+Dordogne
+Doubs
+Douro | Duero
+Drava
+Drin
+Drina
+Dunajec
+Durance
+East River
+Ebola
+Ebro
+Eider
+Emajõgi
+Emba
+Ems
+Enguri
+Enns
+Eure
+Fulda
+Gandaki
+Garonne
+Gauja
+Geba
+Glomma
+Gomti
+Göta älv
+Gran Valira
+Great Menderes
+Great Morava
+Great Zab
+Guadalquivir
+Guadiana
+Haliacmon
+Hari
+Havel
+Hoh
+Hooghly
+Horyn
+Hrazdan
+Hron
+Huangpu
+Hudson
+Humboldt
+Ialomița
+Ibar
+IJssel
+IJsselmeer
+Ill
+Iller
+Illinois River | Illinois
+Indre
+Ingoda
+Inhulets
+Inn
+Iori
+Irkut
+Isar
+Isère
+Iset
+Ishikari
+Iskar
+Jamuna
+Jhelum
+Jiu
+Jordan
+Þjórsá | Thjórsá
+Júcar
+Kızılırmak | Kizilirmak
+Kabul
+Kalmius
+Kamchatka
+Kara Darya
+Karun
+Kasari
+Kazanka
+Kemijoki
+Kennebec
+Ket
+Khabur
+Kherlen
+Klamath
+Klyazma
+Kodori
+Komoé
+Körös
+Kosi
+Kostroma
+Krka
+Kuban
+Kuma
+Kupa
+Kwai
+Lahn
+Leine
+Leitha
+Li
+Lielupe
+Liffey
+Limmat
+Lippe
+Litani
+Little Bighorn
+Little Zab
+Ljubljanica
+Loa
+Los Angeles River
+Lot
+Lovat
+Luangwa
+Luga
+Lusatian Nysa
+Lys
+Mahanadi
+Main
+Mara
+Marghab
+Maritsa
+Marne
+Mbomou
+Medjerda
+Meghna
+Merrimack
+Mersey
+Meuse
+Mezen
+Minho
+Moksha
+Mologa
+Mondego
+Monongahela
+Morača
+Morava
+Moselle | Mosel
+Moskva
+Moulouya
+Mulde
+Mur
+Mureș
+Nakdong
+Napo
+Narew
+Narva
+Neckar
+Neman
+Neretva
+Neris
+Nestos
+Niagara
+Nitra
+Nizhnyaya Tunguska
+Noteć
+Oglio
+Ohře
+Oise
+Olt
+Om
+Onega
+Onon
+Orontes
+Oskil
+Oti
+Oum Er-Rbia
+Paatsjoki
+Pamir
+Panj
+Pärnu
+Penobscot
+Piave
+Pilica
+Pisuerga
+Po
+Podkamennaya Tunguska
+Potomac
+Powder River
+Pregolya
+Pripyat
+Prut
+Psel
+Pyasina
+Rába
+Ravi
+Regen
+Reuss
+Rhone
+Rioni
+River Avon
+River Bann
+River Dee
+River Forth
+River Great Ouse
+River Spey
+River Trent
+River Tweed
+River Tyne
+River Wye
+Rogue
+Rubicon
+Rufiji
+Ruhr
+Rur
+Ruvuma
+Saale
+Saar
+Sabarmati
+Sabine
+Sacramento
+Sakarya
+Salhyr
+Salmon River
+Salzach
+Samara
+Sambre
+Samur
+San
+San Joaquin
+Saône
+Sauer
+Sava
+Savannah River
+Scheldt
+Segre
+Segura
+Seine
+Semois
+Severn | River Severn
+Seym
+Shannon | River Shannon
+Shenandoah
+Shinano
+Shkumbin
+Siret
+Skagit
+Snowy River
+Someș
+Southern Bug
+Sozh
+Spokane River
+Spree
+Struma
+Styr
+Sukhona
+Sumida
+Sunzha
+Sura
+Susquehanna
+Svir
+Swan
+Swannee | Suwannee
+Taedong
+Tagliamento
+Talas
+Tana
+Tanaro
+Tapti
+Tara
+Tarn
+Tay | River Tay
+Teesta
+Terek
+Teteriv
+Thames | River Thames
+Tiber
+Ticino
+Timiș
+Timok
+Tisza
+Tom
+Tombigbee
+Torne
+Trinity
+Trishuli
+Tugela
+Tumen
+Tungabhadra
+Tura
+Turia
+Tuul
+Ucayali
+Uele
+Ufa
+Ugra
+Una
+Urubamba
+Ussuri
+Váh
+Vakhsh
+Vardar
+Velikaya
+Venta
+Vetluga
+Vézère
+Vienne
+Vishera
+Vjosa
+Võhandu
+Volkhov
+Voronezh
+Vorotan
+Vorskla
+Vrbas
+Vuoksa
+Waal
+Wabash
+Waikato
+Wei
+Werra
+Weser
+Western Bug
+White Drin
+White Elster
+White Volta
+Wieprz
+Willamette
+Wisconsin
+Yakima River
+Yalu
+Yantra
+Yarmuk
+Yarra
+Yazoo
+Yonne
+Yser
+Zbruch
+Zeravshan

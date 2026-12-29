@@ -1,0 +1,554 @@
+# Every kind anyone has recorded in the US, most sightings first. iNaturalist, December 29, 2026.
+White-tailed Deer | Whitetail | Whitetail Deer
+Eastern Gray Squirrel | Gray Squirrel | Grey Squirrel | Eastern Grey Squirrel
+Eastern Fox Squirrel | Fox Squirrel
+Mule Deer | Black-tailed Deer | Blacktail Deer
+Eastern Cottontail | Cottontail | Cottontail Rabbit | Rabbit
+Common Raccoon | Raccoon | Racoon
+Coyote
+Eastern Chipmunk | Chipmunk
+Virginia Opossum | Opossum | Possum
+California Ground Squirrel
+American Beaver | Beaver | North American Beaver
+American Black Bear | Black Bear | Bear
+Red Fox | Fox | Cascade Red Fox
+Elk | Wapiti | Roosevelt Elk
+Groundhog | Woodchuck
+Desert Cottontail
+American Red Squirrel | Red Squirrel
+Bobcat
+Harbor Seal | Seal
+Striped Skunk | Skunk
+Domestic Cat | Cat | House Cat | Feral Cat
+California Sea Lion | Sea Lion
+Mexican Long-nosed Armadillo | Armadillo | Nine-banded Armadillo
+Gray Fox | Grey Fox
+Moose
+Common Muskrat | Muskrat
+North American River Otter | River Otter | Otter
+Bighorn Sheep | Bighorn
+American Bison | Buffalo | Bison
+Pronghorn | Antelope | Pronghorn Antelope
+Common Golden-mantled Ground Squirrel | Golden-mantled Ground Squirrel
+North American Porcupine | Porcupine
+Black-tailed Jackrabbit | Jackrabbit
+Western Gray Squirrel | Western Grey Squirrel
+Rock Squirrel
+Yellow-bellied Marmot
+Black-tailed Prairie Dog | Prairie Dog
+Sea Otter
+Eurasian Wild Pig
+Douglas's Squirrel | Douglas Squirrel
+Humpback Whale | Humpback
+American Mink | Mink
+Northern Short-tailed Shrew
+Northern Elephant Seal | Elephant Seal
+American Pika | Pika
+Marsh Rabbit
+Collared Peccary | Javelina | Peccary
+Nutria
+Brush Rabbit
+West Indian Manatee | Manatee
+Mountain Lion | Cougar | Puma | Catamount
+Common Bottlenose Dolphin | Dolphin | Bottlenose Dolphin
+Domestic Horse | Horse | Wild Horse | Mustang
+Mountain Goat | Goat
+Brown Bear | Grizzly Bear | Grizzly
+Brown Rat | Rat | Norway Rat | Sewer Rat
+Snowshoe Hare
+Douglas's Ground Squirrel
+White-tailed Antelope Squirrel
+Big Brown Bat
+Hispid Cotton Rat
+Steller Sea Lion
+Thirteen-lined Ground Squirrel
+Hoary Marmot | Marmot
+American Badger | Badger
+Townsend's Chipmunk
+Long-tailed Weasel
+Swamp Rabbit
+Donkey
+Least Chipmunk
+Eastern Mole | Mole
+Uinta Ground Squirrel
+Southern Flying Squirrel | Flying Squirrel
+Mexican Free-tailed Bat
+Tamanend's Bottlenose Dolphin
+Eastern Red Bat
+Abert's Squirrel
+Mountain Cottontail
+Orca | Killer Whale
+Merriam's Chipmunk
+Black Rat
+Island Fox
+House Mouse | Mouse
+Gray Seal | Grey Seal
+Round-tailed Ground Squirrel
+Hawaiian Monk Seal
+White-footed Mouse
+Columbian Ground Squirrel
+Ringtail
+Gray Wolf | Wolf | Grey Wolf
+Fisher
+Botta's Pocket Gopher
+Cliff Chipmunk
+Small Indian Mongoose
+Gray Whale | Grey Whale
+Harris' Antelope Squirrel
+Cascade Golden-mantled Ground Squirrel
+Tricolored Bat
+Gunnison's Prairie Dog
+Arizona Gray Squirrel | Arizona Grey Squirrel
+Belding's Ground Squirrel
+Uinta Chipmunk
+Eastern Meadow Vole
+Yellow-pine Chipmunk
+European Rabbit
+Fremont's Squirrel
+White-nosed Coati | Coati | Coatimundi
+Common Dolphin
+Western Deer Mouse
+Caribou | Reindeer
+Dusky-footed Woodrat
+California Vole
+Silver-haired Bat
+Arctic Ground Squirrel
+Domestic Dog | Dog
+American Shrewmole
+Harbor Porpoise | Porpoise | Harbour Porpoise
+Northern Broad-footed Mole
+Wyoming Ground Squirrel
+Bushy-tailed Woodrat
+Aoudad
+American Short-tailed Weasel
+Thinhorn Sheep
+Risso's Dolphin
+Chital
+Rio Grande Ground Squirrel
+Pallid Bat
+Lodgepole Chipmunk
+Kit Fox
+White-tailed Prairie Dog
+Pacific Marten
+Domestic Cattle | Cow | Cattle
+Sonoma Chipmunk
+Northern Hoary Bat
+Spinner Dolphin
+Star-nosed Mole
+Masked Shrew
+Franklin's Ground Squirrel
+Hairy-tailed Mole
+Domestic Goat
+White-tailed Jackrabbit
+Olympic Marmot
+Southern Short-tailed Shrew
+Sika Deer
+Western Meadow Vole
+Hopi Chipmunk
+Townsend's Big-eared Bat
+Plains Pocket Gopher
+Fulvous Pocket Gopher
+Evening Bat
+American Marten
+Humboldt's Flying Squirrel
+Colorado Chipmunk
+Nilgai
+Northern Fur Seal
+North American Least Shrew
+Northern Meadow Jumping Mouse
+American Hog-nosed Skunk
+Canyon Bat
+Merriam's Kangaroo Rat
+Mexican Fox Squirrel
+Fin Whale
+Muskox
+Woodland Vole
+Nelson's Antelope Squirrel
+Western Spotted Skunk
+Richardson's Ground Squirrel
+Southeastern Myotis
+Southern Red-backed Vole
+Spotted Ground Squirrel
+Little Brown Bat
+Attwater's Pocket Gopher
+Eastern Woodrat
+Canada Lynx | Lynx
+Pacific White-sided Dolphin
+Dall's Porpoise
+Southeastern Pocket Gopher
+Domestic Sheep | Sheep
+Ord's Kangaroo Rat
+Baird's Pocket Gopher
+Northern Flying Squirrel
+Arctic Fox
+Gambel's Deer Mouse
+Northern California Pocket Gopher
+Blue Whale
+Western Harvest Mouse
+Utah Prairie Dog
+Rhesus Macaque
+Mountain Beaver
+White-throated Woodrat
+Blackbuck
+Arizona Cotton Rat
+Desert Kangaroo Rat
+Northern Pocket Gopher
+Long-eared Chipmunk
+Texas Antelope Squirrel
+Swift Fox
+European Fallow Deer
+Eastern Deer Mouse
+Southern Broad-footed Mole
+Common Minke Whale | Minke Whale
+Big-eared Woodrat
+Desert Woodrat
+Hooded Skunk
+Antelope Jackrabbit
+Gemsbok
+Wolverine
+Shadow Chipmunk
+Gray-collared Chipmunk | Grey-collared Chipmunk
+Palmer's Chipmunk
+Beluga
+Gray-footed Chipmunk | Grey-footed Chipmunk
+Alleghanian Spotted Skunk
+Rafinesque's Big-eared Bat
+Desert Spotted Skunk
+Eastern Woodland Jumping Mouse
+Collared Pika
+Seminole Bat
+Northern Red-backed Vole
+North Atlantic Right Whale
+Coast Mole
+Long-eared Myotis
+Beringian Stoat
+Townsend's Vole
+Vagrant Shrew
+Texas Pocket Gopher
+Plains Zebra
+Lesser Long-nosed Bat
+Cotton Mouse
+Eastern Small-footed Myotis
+Trowbridge's Shrew
+Yellow-cheeked Chipmunk
+Desert Pocket Mouse
+Western Red Bat
+Appalachian Cottontail
+Long-tongued Bat
+Polar Bear
+Cave Myotis
+Least Weasel
+Siskiyou Chipmunk
+California Pocket Mouse
+Yuma Myotis
+Guadalupe Fur Seal
+Bryant's Woodrat
+Red Wolf
+Heermann's Kangaroo Rat
+Camas Pocket Gopher
+Harp Seal
+Northern Yellow Bat
+California Chipmunk
+Atlantic White-sided Dolphin
+Central Pacific Jumping Mouse
+Dulzura Kangaroo Rat
+Holzner Cottontail
+Crater Chipmunk
+Northern Right Whale Dolphin
+Northern Pacific Jumping Mouse
+California Kangaroo Rat
+Sperm Whale
+Western Small-footed Myotis
+Alpine Chipmunk
+Golden Mouse
+Cactus Deermouse
+California Myotis
+Scimitar-horned Oryx
+Snake River Plains Ground Squirrel
+Townsend's Mole
+Green Monkey
+Sambar
+Northern Myotis
+Llano Pocket Gopher
+Hispid Pocket Mouse
+Prairie Vole
+Southern Plains Woodrat
+San Diego Pocket Mouse
+Pinyon Deermouse
+California Mouse
+Giant Kangaroo Rat
+Ornate Shrew
+Smoky Shrew
+Gray Bat | Grey Bat
+Allegheny Woodrat
+California Leaf-nosed Bat
+Merriam's Pocket Mouse
+Red-tailed Chipmunk
+Banner-tailed Kangaroo Rat
+Panamint Chipmunk
+Black-footed Ferret
+Yellow-nosed Cotton Rat
+Silky Pocket Mouse
+Short-finned Pilot Whale
+Idaho Ground Squirrel
+Hawaiian Hoary Bat
+Agile Kangaroo Rat
+Fringed Myotis
+Montane Vole
+Merriam's Ground Squirrel
+Pygmy Rabbit
+Plains Spotted Skunk
+Tundra Vole
+Sonoma Tree Vole
+Walrus
+Northern Pygmy Mouse
+Florida Mouse
+Florida Bonneted Bat
+Northeastern Marsh Rice Rat
+Red Deer
+Western Yellow Bat
+New England Cottontail
+Nearctic Brown Lemming
+Ringed Seal
+Columbia Plateau Pocket Mouse
+Brush Deermouse
+Northern Grasshopper Mouse
+Little Pocket Mouse
+Piute Ground Squirrel
+Yellow-faced Pocket Gopher
+Long-tailed Pocket Mouse
+Townsend's Ground Squirrel
+Northern Baja Deer Mouse
+Long-legged Myotis
+Mohave Ground Squirrel
+Spotted Bat
+Mule
+Creeping Vole
+Crawford's Gray Shrew | Crawford's Grey Shrew
+Southwestern Texas Pocket Gopher
+Round-tailed Muskrat
+Southern Grasshopper Mouse
+Narrow-faced Kangaroo Rat
+Oldfield Mouse
+Fulvous Harvest Mouse
+Salt Marsh Harvest Mouse
+Pantropical Spotted Dolphin
+Sagebrush Vole
+Northwestern Jumping Mouse
+Spotted Seal
+Gulf Coast Kangaroo Rat
+Spiny Pocket Mouse
+San Joaquin Pocket Mouse
+Long-tailed Vole
+Bowhead Whale
+Indiana Bat
+Eastern Harvest Mouse
+Great Basin Pocket Mouse
+Pygmy Sperm Whale
+Mountain Pocket Gopher
+Ticul's Desert Shrew
+Northwestern Marsh Rice Rat
+Southern California Pocket Gopher
+Western Bonneted Bat
+Rock Pocket Mouse
+Southern Bog Lemming
+Fog Shrew
+Sei Whale
+Jones' Pocket Gopher
+Washington Ground Squirrel
+Panamint Kangaroo Rat
+Western Pocket Gopher
+Plains Harvest Mouse
+Mexican Woodrat
+Alaska Marmot
+Western Water Shrew
+Striped Dolphin
+Alaskan Hare
+Southeastern Shrew
+Elliot's Short-tailed Shrew
+Atlantic Spotted Dolphin
+Long-finned Pilot Whale
+Fresno Kangaroo Rat
+American Pygmy Shrew
+Allen's Big-eared Bat
+Dense-beaked Whale
+White-sided Jackrabbit
+Mule × White-tailed Deer
+Southern Pacific Jumping Mouse
+Big Free-tailed Bat
+Gray-tailed Vole | Grey-tailed Vole
+Northern Collared Lemming
+Northwestern Deer Mouse
+Pocketed Free-tailed Bat
+Chisel-toothed Kangaroo Rat
+Texas Deermouse
+Cuvier's Beaked Whale
+Domestic Guinea Pig | Guinea Pig
+Northern Montane Shrew
+Ghost-faced Bat
+Bailey's Pocket Mouse
+Southern Meadow Jumping Mouse
+Plains Pocket Mouse
+Red Tree Vole
+Bonneville Kangaroo Mouse
+Common Squirrel Monkey | Squirrel Monkey
+Northern White-ankled Deermouse
+Baird's Beaked Whale
+Stephens's Kangaroo Rat
+Pribilof Island Shrew
+Mogollon Vole
+Western Red-backed Vole
+False Killer Whale
+Oregon Jumping Mouse
+Southwestern Myotis
+Rough-toothed Dolphin
+Eastern Desert Pocket Mouse
+Arizona Pocket Mouse
+Polynesian Rat
+Everglades Short-tailed Shrew
+Pygmy Killer Whale
+Ocelot
+Arizona Myotis
+Ruidoso Pocket Gopher
+Bearded Seal
+Insular Vole
+Mongolian Gerbil
+Northern Water Shrew
+Arctic Shrew
+Wild Goat
+White-toothed Woodrat
+Mexican Spiny Pocket Mouse
+Southern Pocket Gopher
+Impala
+Southwestern Jumping Mouse
+Desert Pocket Gopher
+Arizona Woodrat
+Capybara
+Coulee Chipmunk
+Melon-headed Whale
+Four-toed Hedgehog
+Nevada Kangaroo Mouse
+Père David's Deer
+Western Heather Vole
+Bendire's Shrew
+Tundra Shrew
+Barasingha
+Red-rumped Agouti
+Sand Hills Pocket Gopher
+Velvety Free-tailed Bat
+Gulf Stream Beaked Whale
+North Pacific Right Whale
+Patagonian Mara
+Stephens's Woodrat
+Mount Lyell Shrew
+New Mexico Pocket Gopher
+Oregon Kangaroo Mouse
+Dwarf Sperm Whale
+Ring-tailed Lemur
+Singing Vole
+Eastern Water Shrew
+Townsend's Pocket Gopher
+Southern Yellow Bat
+Bering Sea Beaked Whale
+Ribbon Seal
+Hooded Seal
+Addax
+Nelson's Pocket Mouse
+Lahontan Kangaroo Mouse
+Taiga Vole
+Rock Vole
+Canyon Mouse
+Tawny-bellied Cotton Rat
+Chihuahuan Grasshopper Mouse
+White-footed Vole
+Highland Coarse-haired Pocket Mouse
+Bryde's Whale
+Keen's Myotis
+Underwood's Bonneted Bat
+True's Beaked Whale
+Jaguar
+Serval
+Common Warthog | Warthog
+Nubian Ibex
+Spider Monkeys
+Wyoming Pocket Gopher
+Olive-backed Pocket Mouse
+Cape Porcupine
+Water Vole
+Golden Hamster
+Merriam's Shrew
+Baja Pocket Mouse
+Southern Deer Mouse
+Beringian Brown Lemming
+Rice's Whale
+Hall's Pocket Gopher
+Strecker's Pocket Gopher
+Elk × Red Deer
+Kawich Kangaroo Mouse
+Buffy Flower Bat
+Hubbs' Beaked Whale
+Ginkgo-toothed Beaked Whale
+White-beaked Dolphin
+Fraser's Dolphin
+Bat-eared Fox
+Himalayan Tahr
+Waterbuck
+Lechwe
+Greater Kudu
+Nyala
+Common Hedgehog | Hedgehog
+Texas Kangaroo Rat
+Yellow-necked Field Mouse
+Pacific Shrew
+Saint Lawrence Island Shrew
+Gray Long-tailed Shrew | Grey Long-tailed Shrew
+Hayden's Shrew
+Southern Montane Shrew
+Arizona Shrew
+Cockrum's Gray Shrew | Cockrum's Grey Shrew
+Thomson's Gazelle
+Dama Gazelle
+White-eared Pocket Mouse
+Olympic Shrew
+Common Eland | Eland
+Dromedary Camel
+Llama
+Asian Mouflon
+Haida Ermine
+Blue × Fin Whale
+Bengal Cat
+
+## Known, and not in the ranking above
+Cheetah = Cheetah isn't on the US list
+Chimpanzee | Chimp = Chimpanzee isn't on the US list
+Elephant = Elephant isn't on the US list
+Giant Panda | Panda = Giant Panda isn't on the US list
+Giraffe = Giraffe isn't on the US list
+Gorilla = Gorilla isn't on the US list
+Hippopotamus | Hippo = Hippopotamus isn't on the US list
+Kangaroo = Kangaroo isn't on the US list
+Koala = Koala isn't on the US list
+Leopard = Leopard isn't on the US list
+Lion = Lion isn't on the US list
+Monkey = Monkey isn't on the US list
+Red Panda = Red Panda isn't on the US list
+Rhinoceros | Rhino = Rhinoceros isn't on the US list
+Sloth = Sloth isn't on the US list
+Tiger = Tiger isn't on the US list
+Zebra = Zebra isn't on the US list
+
+## Fair to try and not counted, so they cost nothing
+Squirrel | Squirrels = There's more than one kind of squirrel. Name the one you mean.
+Deer = There's more than one kind of deer. Name the one you mean.
+Hare | Hares = There's more than one kind of hare. Name the one you mean.
+Bunny | Rabbits = There's more than one kind of rabbit. Name the one you mean.
+Bat | Bats = There's more than one kind of bat. Name the one you mean.
+Whale | Whales = There's more than one kind of whale. Name the one you mean.
+Ground Squirrel | Ground Squirrels = There's more than one kind of ground squirrel. Name the one you mean.
+Weasel | Weasels = There's more than one kind of weasel. Name the one you mean.
+Vole | Voles = There's more than one kind of vole. Name the one you mean.
+Shrew | Shrews = There's more than one kind of shrew. Name the one you mean.
+Wild Cat | Cats = There's more than one kind of cat. Name the one you mean.
+Rodent | Rodents = There's more than one kind of rodent. Name the one you mean.
+Gopher | Gophers = There's more than one kind of gopher. Name the one you mean.
+Human | People | Humans = People aren't counted.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import guesses from "../../../scripts/top-ten-guesses.json";
 import raw from "./top-ten.json";
-import { fold, named, suggest } from "./good-neighbors-core";
 import { dayOf } from "./puzzle-daily";
 import {
   MAX_SCORE,
@@ -9,25 +9,43 @@ import {
   TEN,
   TOP_TEN,
   boardOf,
+  find,
   fresh,
+  keyOf,
   lettersOf,
+  missLine,
   moreOrder,
+  offersFor,
   ordinal,
   readProgress,
   shareLines,
   stateOf,
   todays,
   worthOf,
+  type Board,
   type Data,
+  type Names,
 } from "./top-ten-core";
 
 const data = raw as unknown as Data;
 const SINCE = dayOf(TOP_TEN.since);
+const files = import.meta.glob<Names>("./top-ten-names/*.json", {
+  eager: true,
+  import: "default",
+});
 const boardFor = (id: string) =>
   boardOf(
     data.lists.find((l) => l.id === id)!,
     data.pools,
+    files[`./top-ten-names/${id}.json`],
   );
+/** What a guess is told, or undefined when the game has never heard of it. */
+const told = (text: string, board: Board) => {
+  const c = find(text, board)?.c;
+  return c && (board.free.get(c) ?? missLine(board, c));
+};
+const offered = (text: string, board: Board) =>
+  offersFor(text, board, new Set(), 40).map(({ name }) => name.n);
 const chains = boardFor("fast-food");
 const ten = chains.ten.map(({ c }) => c);
 
@@ -40,7 +58,7 @@ describe("the scoring", () => {
   });
 
   it("takes a miss off, never below nothing, and ends on the fifth", () => {
-    const wrong = chains.list.rest.map(({ n }) => n);
+    const wrong = [...chains.rank.keys()].slice(TEN);
     const one = { ...fresh(), picks: ["McDonald's", wrong[0]] };
     expect(stateOf(chains, one).score).toBe(worthOf(1) - MISS_COST);
     const over = { ...fresh(), picks: [...wrong.slice(0, MISSES), ten[0]] };
@@ -56,29 +74,88 @@ describe("the scoring", () => {
 
 describe("typing", () => {
   it("takes a name however it's spelled", () => {
-    for (const [typed, n] of [
-      ["mcdonalds", "McDonald's"],
-      ["Chick fil a", "Chick-fil-A"],
-      ["chickfila", "Chick-fil-A"],
-      ["dominos pizza", "Domino's"],
-      ["BK", "Burger King"],
+    for (const [typed, id, n] of [
+      ["mcdonalds", "fast-food", "McDonald's"],
+      ["Chick fil a", "fast-food", "Chick-fil-A"],
+      ["dominos pizza", "fast-food", "Domino's"],
+      ["BK", "fast-food", "Burger King"],
+      ["mt everest", "mountains", "Mount Everest"],
+      ["mississippi river", "rivers", "Mississippi and Missouri"],
+      ["raccoons", "us-mammals", "Common Raccoon"],
+      ["ohare airport", "us-airports", "Chicago O'Hare"],
+      ["pele", "home-runs", undefined],
     ])
-      expect(named(typed, chains.names)?.n).toBe(n);
+      expect(find(typed!, boardFor(id!))?.n, typed).toBe(n);
   });
 
-  it("offers a name from its first few letters, spaces or not", () => {
-    expect(suggest("chickf", chains.names)[0].name.n).toBe("Chick-fil-A");
-    const people = boardFor("people");
-    expect(suggest("unitedst", people.names)[0].name.c).toBe("USA");
+  it("offers a name from its first letters, or one that's nearly right", () => {
+    expect(offered("chickf", chains)[0]).toBe("Chick-fil-A");
+    expect(offered("unitedst", boardFor("people"))[0]).toBe("United States");
+    const cities = boardFor("us-cities");
+    expect(offered("pheonix", cities)[0]).toBe("Phoenix");
+    expect(offered("new", cities).slice(0, 4)).toEqual(
+      "New Braunfels,New Haven,New Orleans,New York".split(","),
+    );
   });
 
-  it("knows every country for a list of countries, ranked or not", () => {
-    const people = boardFor("people");
-    expect(named("Tuvalu", people.names)?.c).toBe("TUV");
-    expect(people.rank.get("IND")).toBe(1);
-    expect(people.rank.has("TUV")).toBe(false);
+  it("never offers names in the order of the list", () => {
+    for (const { id } of data.lists) {
+      const board = boardFor(id);
+      if (board.names.length < 60) continue;
+      const own = offersFor("ma", board, new Set(), 40)
+        .filter(({ name, via }) => !via && /^ma/i.test(name.n))
+        .map(({ name }) => name.n);
+      if (board.deep < 800)
+        expect(own, id).toEqual(
+          own.toSorted((a, b) => a.localeCompare(b, "en")),
+        );
+    }
+  });
+});
+
+describe("a wrong guess", () => {
+  it("is told where it really came", () => {
+    const cities = boardFor("us-cities");
+    expect(told("boston", cities)).toBe("Boston is 25th");
+    expect(told("atlanta", cities)).toBe("Atlanta is 36th");
+    expect(told("denmark", boardFor("land"))).toMatch(/^Denmark is 1\d\dth$/);
+    expect(told("the philippines", boardFor("people"))).toBe(
+      "The Philippines is 14th",
+    );
+    expect(told("denali", boardFor("mountains"))).toBe(
+      "Denali isn't in the top 108",
+    );
   });
 
+  it("costs nothing when it would be fair to try and doesn't count", () => {
+    for (const [text, id] of [
+      ["washington dc", "states-dense"],
+      ["puerto rico", "states-people"],
+      ["greenland", "coastlines"],
+      ["eiffel tower", "buildings"],
+      ["lebron", "nba-points"],
+      ["ps5", "consoles"],
+      ["owl", "us-birds"],
+      ["golden gate", "parks-visited"],
+    ]) {
+      const board = boardFor(id);
+      expect(board.free.has(find(text, board)!.c), text).toBe(true);
+    }
+  });
+
+  it("is something the game has heard of", () => {
+    // Written by somebody who had only seen the questions.
+    const unknown = Object.entries(guesses).flatMap(([id, all]) => {
+      const board = boardFor(id);
+      return all
+        .filter((text) => !find(text, board) && !offered(text, board).length)
+        .map((text) => `${id}: ${text}`);
+    });
+    expect(unknown).toEqual([]);
+  });
+});
+
+describe("the letters", () => {
   it("shows first letters and leaves gaps for the rest", () => {
     expect(lettersOf("Burger King")).toEqual([
       ["B", 5],
@@ -94,14 +171,15 @@ describe("typing", () => {
 describe("the lists", () => {
   it("are all fair: ten, a source and a date, and every name one answer", () => {
     for (const list of data.lists) {
-      const { names, ten: top } = boardOf(list, data.pools);
+      const { names, rank, ten: top } = boardFor(list.id);
       expect(top.filter(Boolean), list.id).toHaveLength(TEN);
+      expect([...rank.keys()].slice(0, TEN)).toEqual(list.top.map((r) => r.n));
       expect(list.url, list.id).toMatch(/^https:\/\//);
       expect(list.date, list.id).toMatch(/\d{4}$/);
       const typed = new Map<string, string>();
       for (const { c, n, a = [] } of names)
         for (const text of [n, ...a]) {
-          const key = fold(text).replace(/ /g, "");
+          const key = keyOf(text).replace(/ /g, "");
           expect(typed.get(key) ?? c, `${list.id}: ${text}`).toBe(c);
           typed.set(key, c);
         }

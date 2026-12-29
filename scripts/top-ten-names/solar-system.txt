@@ -1,0 +1,313 @@
+# Everything in the solar system about 125 miles across or more, widest first.
+# Wikipedia, "List of Solar System objects by size", December 2026.
+Sun | Sol
+Jupiter
+Saturn
+Uranus
+Neptune
+Earth
+Venus
+Mars
+Ganymede | Jupiter III
+Titan | Saturn VI
+Mercury
+Callisto | Jupiter IV
+Io | Jupiter I
+Moon | Our Moon | Luna | Earth I | Earths Moon
+Europa | Jupiter II
+Triton | Neptune I
+Pluto
+Eris
+Titania | Uranus III
+Haumea
+Rhea | Saturn V
+Oberon | Uranus IV
+Iapetus | Saturn VIII
+Makemake
+Gonggong
+Charon | Pluto I
+Umbriel | Uranus II
+Ariel | Uranus I
+Dione | Saturn IV
+Quaoar
+Tethys | Saturn III
+Sedna
+Ceres
+Orcus
+Salacia
+Aya
+Máni
+Achlys
+2010 JO179
+Chiminigagua
+Varda
+2021 DR15
+2017 OF201
+Ixion
+Goibniu
+Ritona
+2015 RR245
+Uni
+Varuna
+2003 UZ413
+Rumina
+2014 UZ224
+2026 ED138
+Gǃkúnǁʼhòmdímà
+2008 OG19
+Dysnomia | Eris I
+2007 JJ43
+2004 XR190
+2005 QU182
+2014 EZ51
+Xewioso
+2010 RE64
+2014 AN55
+2005 UQ513
+Geyagugv
+Vesta
+2003 VS2
+Pallas
+2004 TY364
+2005 TB190
+Enceladus | Saturn II
+2002 TC302
+2018 VG18
+Miranda | Uranus V
+Dziewanna
+2002 XV93
+1999 DE9
+2003 FY128
+2012 VP113
+2002 VR128
+2011 GM27
+Vanth | Orcus I
+Hygiea
+2004 NT33
+Proteus | Neptune VIII
+Chaos
+2001 QF298
+Huya
+2004 PF115
+Ilmarë | Varda I
+2004 UX10
+1993 SC
+Mimas | Saturn I
+Actaea | Salacia I
+1998 SN165
+2002 KX14
+Hiʻiaka | Haumea I
+2001 UR163
+Nereid | Neptune II
+1996 TL66
+2004 XA192
+Interamnia
+Europa the asteroid
+2007 OC10
+1999 CD158
+2023 KQ14
+Davida
+2002 TX300
+2003 OP32
+Sylvia
+Lempo
+Eunomia
+Hyperion | Saturn VII
+Euphrosyne
+1998 SM165
+2013 KY18
+Cybele
+Juno
+Mbabamwanawaresa
+Hiisi | Lempo II
+Hektor
+Chariklo
+Sila
+2007 RW10
+Altjira
+Nunam
+Bamberga
+Patientia
+Psyche
+Ceto
+Herculina
+Leleākūhonua
+Thisbe
+Doris
+Phoebe | Saturn IX
+Fortuna
+Camilla
+Themis
+Amphitrite
+Egeria
+Iris
+
+## Known, and not in the ranking above
+2020 CD3
+Adrastea
+Aegaeon
+Aegir
+Aitne
+Albiorix
+Amalthea
+Ananke
+Anthe
+Aoede
+Apophis
+Arche
+Arrokoth | Ultima Thule
+Atlas
+Autonoe
+Bebhionn
+Belinda
+Bennu
+Bergelmir
+Bestla
+Bianca
+Black Knight satellite conspiracy theory
+Caliban
+Callirrhoe
+Calypso
+Carme
+Carpo
+Chaldene
+Cordelia
+Cressida
+Cupid
+Cyllene
+Dactyl
+Daphnis
+Deimos
+Desdemona
+Despina
+Dia
+Eirene
+Elara
+Epimetheus
+Erinome
+Eros
+Erriapus
+Ersa
+Euanthe
+Eukelade
+Eupheme
+Euporie
+Eurydome
+Farbauti
+Fenrir
+Ferdinand
+Fornjot
+Francisco
+Galatea
+Gaspra
+Greip
+Hale-Bopp
+Halimede
+Halley's Comet | Halley | Comet Halley
+Harpalyke
+Hati
+Hegemone
+Helene
+Helike
+Hermippe
+Herse
+Himalia
+Hippocamp
+Hydra
+Hyrrokkin
+Ida
+Ijiraq
+Iocaste
+Isonoe
+Itokawa
+Janus
+Jarnsaxa
+Juliet
+Jupiter LI
+Jupiter LII
+Jupiter LXXIII
+Kale
+Kallichore
+Kalyke
+Kari
+Kerberos
+Kiviuq
+Kore
+Laomedeia
+Larissa
+Leda
+Loge
+Lysithea
+Mab
+Margaret
+Mathilde
+Megaclite
+Methone
+Metis
+Mneme
+Mundilfari
+Naiad
+Narvi
+Neso
+Nix
+Ophelia
+Orthosie
+Paaliaq
+Pallene
+Pan
+Pandia
+Pandora
+Pasiphae
+Pasithee
+Perdita
+Philophrosyne
+Phobos
+Polydeuces
+Portia
+Praxidike
+Prometheus
+Prospero
+Psamathe
+Puck
+Rosalind
+Ryugu
+Sao
+Setebos
+Siarnaq
+Sinope
+Skathi
+Skoll
+Sponde
+Stephano
+Styx
+Surtur
+Suttungr
+Sycorax
+Tarqeq
+Tarvos
+Taygete
+Telesto
+Thalassa
+Thebe
+Thelxinoe
+Themisto
+Thrymr
+Thyone
+Trinculo
+Valetudo
+Weywot
+Ymir
+
+## Fair to try and not counted, so they cost nothing
+Great Red Spot = The Great Red Spot is a storm on Jupiter.
+Asteroid Belt = The asteroid belt is millions of separate rocks. Name one thing.
+Kuiper Belt = The Kuiper Belt is a whole region. Name one thing in it.
+Oort Cloud = The Oort cloud is a whole region. Name one thing.
+Saturn's Rings = Saturn's rings are part of Saturn.
+Milky Way = The Milky Way is the galaxy the solar system is in.
+Alpha Centauri = Alpha Centauri is another star, outside the solar system.
+Proxima Centauri = Proxima Centauri is another star, outside the solar system.
+Betelgeuse = Betelgeuse is another star, outside the solar system.
+Sirius = Sirius is another star, outside the solar system.
+Planet Nine | Planet X = Nobody has found a ninth planet that big yet.
+Andromeda = Andromeda is another galaxy.

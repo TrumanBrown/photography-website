@@ -21,4 +21,6 @@ src/lib/hobbies/state-lines-shapes
 
 # Generated Top ten lists, and the file they're built from, one item a line.
 src/lib/hobbies/top-ten.json
+src/lib/hobbies/top-ten-names/
 scripts/top-ten-lists.json
+scripts/top-ten-guesses.json

@@ -1,0 +1,4905 @@
+# Every US city and town of 5,000 people or more, biggest first, inside the city limits. US Census Bureau, July 2025.
+New York | New York City | NYC | New York, New York | Big Apple
+Los Angeles | LA | Los Angeles, California
+Chicago | Chicago, Illinois
+Houston | Houston, Texas | H Town
+Phoenix | Phoenix, Arizona | PHX
+Philadelphia | Philly | Philadelphia, Pennsylvania | Phila
+San Antonio | San Antonio, Texas | San Antone
+San Diego | San Diego, California | SD
+Dallas | Dallas, Texas
+Fort Worth | Fort Worth, Texas
+Jacksonville | Jacksonville, Florida | Jax
+Austin | Austin, Texas
+San Jose | San Jose, California
+Charlotte | Charlotte, North Carolina
+Columbus | Columbus, Ohio
+Indianapolis | Indianapolis, Indiana | Indy
+San Francisco | SF | San Francisco, California | San Fran | Frisco SF
+Seattle | Seattle, Washington
+Denver | Denver, Colorado
+Nashville | Nashville, Tennessee
+Oklahoma City | Oklahoma City, Oklahoma | OKC
+Washington | Washington DC | DC | Washington, District of Columbia
+El Paso | El Paso, Texas
+Las Vegas | Las Vegas, Nevada | Vegas
+Boston | Boston, Massachusetts | Beantown
+Detroit | Detroit, Michigan | Motor City
+Louisville | Louisville, Kentucky
+Portland | Portland, Oregon
+Memphis | Memphis, Tennessee
+Baltimore | Baltimore, Maryland
+Milwaukee | Milwaukee, Wisconsin
+Albuquerque | Albuquerque, New Mexico | ABQ
+Fresno | Fresno, California
+Tucson | Tucson, Arizona
+Sacramento | Sacramento, California
+Atlanta | Atlanta, Georgia | ATL
+Kansas City, Missouri | Kansas City | KC
+Mesa | Mesa, Arizona
+Raleigh | Raleigh, North Carolina
+Colorado Springs | Colorado Springs, Colorado | CO Springs
+Miami | Miami, Florida
+Omaha | Omaha, Nebraska
+Virginia Beach | Virginia Beach, Virginia | VA Beach
+Long Beach | Long Beach, California
+Oakland | Oakland, California
+Minneapolis | Minneapolis, Minnesota | Mpls
+Bakersfield | Bakersfield, California
+Tulsa | Tulsa, Oklahoma
+Tampa | Tampa, Florida
+Aurora, Colorado | Aurora
+Arlington | Arlington, Texas
+Wichita | Wichita, Kansas
+Cleveland | Cleveland, Ohio
+New Orleans | New Orleans, Louisiana | NOLA
+Henderson | Henderson, Nevada
+Honolulu | Honolulu, Hawaii
+Anaheim | Anaheim, California
+Orlando | Orlando, Florida
+Lexington | Lexington, Kentucky
+Stockton | Stockton, California
+Newark | Newark, New Jersey
+Riverside | Riverside, California
+Irvine | Irvine, California
+Corpus Christi | Corpus Christi, Texas
+Santa Ana | Santa Ana, California
+Cincinnati | Cincinnati, Ohio | Cincy
+Greensboro | Greensboro, North Carolina
+Pittsburgh | Pittsburgh, Pennsylvania
+St. Paul | St. Paul, Minnesota
+Durham | Durham, North Carolina
+Jersey City | Jersey City, New Jersey
+Lincoln | Lincoln, Nebraska
+North Las Vegas | North Las Vegas, Nevada
+Plano | Plano, Texas
+Gilbert | Gilbert, Arizona
+Anchorage | Anchorage, Alaska
+Madison, Wisconsin | Madison
+Reno | Reno, Nevada
+Chandler | Chandler, Arizona
+St. Louis | St. Louis, Missouri | STL
+Chula Vista | Chula Vista, California
+Fort Wayne | Fort Wayne, Indiana
+Buffalo | Buffalo, New York
+Lubbock | Lubbock, Texas
+Laredo | Laredo, Texas
+Port St. Lucie | Port St. Lucie, Florida
+St. Petersburg | St. Petersburg, Florida | St Pete
+Toledo | Toledo, Ohio
+Glendale, Arizona | Glendale
+Winston-Salem | Winston-Salem, North Carolina
+Irving | Irving, Texas
+Chesapeake | Chesapeake, Virginia
+Garland | Garland, Texas
+Scottsdale | Scottsdale, Arizona
+Boise | Boise, Idaho
+Richmond, Virginia | Richmond
+Frisco | Frisco, Texas
+Cape Coral | Cape Coral, Florida
+McKinney | McKinney, Texas
+Huntsville, Alabama | Huntsville
+Norfolk | Norfolk, Virginia
+Hialeah | Hialeah, Florida
+Spokane | Spokane, Washington
+Tacoma | Tacoma, Washington
+Santa Clarita | Santa Clarita, California
+Fremont | Fremont, California
+Baton Rouge | Baton Rouge, Louisiana
+San Bernardino | San Bernardino, California
+Fontana | Fontana, California
+Modesto | Modesto, California
+Salt Lake City | Salt Lake City, Utah | SLC | Salt Lake
+Moreno Valley | Moreno Valley, California
+Worcester | Worcester, Massachusetts
+Sioux Falls | Sioux Falls, South Dakota
+Yonkers | Yonkers, New York
+Des Moines | Des Moines, Iowa
+Grand Prairie | Grand Prairie, Texas
+Fayetteville, North Carolina | Fayetteville
+Little Rock | Little Rock, Arkansas
+Rochester, New York | Rochester
+Amarillo | Amarillo, Texas
+Tallahassee | Tallahassee, Florida
+Overland Park | Overland Park, Kansas
+Columbus, Georgia
+Knoxville | Knoxville, Tennessee
+Augusta | Augusta, Georgia
+Grand Rapids | Grand Rapids, Michigan
+Peoria, Arizona | Peoria
+Mobile | Mobile, Alabama
+Vancouver | Vancouver, Washington
+Oxnard | Oxnard, California
+Birmingham | Birmingham, Alabama
+Providence | Providence, Rhode Island
+Montgomery | Montgomery, Alabama
+Chattanooga | Chattanooga, Tennessee
+Brownsville | Brownsville, Texas
+Huntington Beach | Huntington Beach, California
+Tempe | Tempe, Arizona
+Akron | Akron, Ohio
+Clarksville | Clarksville, Tennessee
+Fort Lauderdale | Fort Lauderdale, Florida
+Glendale, California
+Ontario | Ontario, California
+Elk Grove | Elk Grove, California
+Cary | Cary, North Carolina
+Newport News | Newport News, Virginia
+Salem, Oregon | Salem
+Aurora, Illinois
+Santa Rosa | Santa Rosa, California
+Eugene | Eugene, Oregon
+Rancho Cucamonga | Rancho Cucamonga, California
+Pembroke Pines | Pembroke Pines, Florida
+Shreveport | Shreveport, Louisiana
+Surprise | Surprise, Arizona
+Fort Collins | Fort Collins, Colorado
+Murfreesboro | Murfreesboro, Tennessee
+Oceanside | Oceanside, California
+Garden Grove | Garden Grove, California
+Lancaster, California | Lancaster
+Springfield, Missouri | Springfield
+Denton | Denton, Texas
+Roseville, California | Roseville
+Killeen | Killeen, Texas
+Palmdale | Palmdale, California
+Paterson | Paterson, New Jersey
+Corona | Corona, California
+Alexandria, Virginia | Alexandria
+Charleston, South Carolina | Charleston
+Salinas | Salinas, California
+Kansas City, Kansas
+Macon | Macon, Georgia
+Hayward | Hayward, California
+Hollywood | Hollywood, Florida
+Lakewood, Colorado | Lakewood
+Sunnyvale | Sunnyvale, California
+Springfield, Massachusetts
+Bellevue, Washington | Bellevue
+Naperville | Naperville, Illinois
+Bridgeport | Bridgeport, Connecticut
+Joliet | Joliet, Illinois
+Mesquite | Mesquite, Texas
+McAllen | McAllen, Texas
+Olathe | Olathe, Kansas
+Savannah | Savannah, Georgia
+Gainesville, Florida | Gainesville
+Pasadena, Texas | Pasadena
+Palm Bay | Palm Bay, Florida
+Pomona | Pomona, California
+Waco | Waco, Texas
+Thornton | Thornton, Colorado
+Midland, Texas | Midland
+Rockford | Rockford, Illinois
+Columbia, South Carolina | Columbia
+Visalia | Visalia, California
+Escondido | Escondido, California
+Syracuse, New York | Syracuse
+Meridian, Idaho | Meridian
+Miramar | Miramar, Florida
+Elizabeth | Elizabeth, New Jersey
+Victorville | Victorville, California
+Round Rock | Round Rock, Texas
+Jackson, Mississippi | Jackson
+Stamford | Stamford, Connecticut
+Lewisville | Lewisville, Texas
+Coral Springs | Coral Springs, Florida
+New Haven | New Haven, Connecticut
+Fullerton | Fullerton, California
+Torrance | Torrance, California
+Orange | Orange, California
+Cedar Rapids | Cedar Rapids, Iowa
+West Valley City | West Valley City, Utah
+Hampton | Hampton, Virginia
+Warren, Michigan | Warren
+Dayton | Dayton, Ohio
+Fargo | Fargo, North Dakota
+Pasadena, California
+Kent, Washington | Kent
+Carrollton, Texas | Carrollton
+Sterling Heights | Sterling Heights, Michigan
+Santa Clara | Santa Clara, California
+Abilene | Abilene, Texas
+Norman | Norman, Oklahoma
+Columbia, Missouri
+Pearland | Pearland, Texas
+Clovis, California | Clovis
+North Charleston | North Charleston, South Carolina
+Athens, Georgia | Athens
+College Station | College Station, Texas
+West Palm Beach | West Palm Beach, Florida
+Wilmington, North Carolina | Wilmington
+Allentown | Allentown, Pennsylvania
+Topeka | Topeka, Kansas
+Lakeland | Lakeland, Florida
+Buckeye | Buckeye, Arizona
+Goodyear | Goodyear, Arizona
+Broken Arrow | Broken Arrow, Oklahoma
+Simi Valley | Simi Valley, California
+Rochester, Minnesota
+Lafayette, Louisiana
+Vallejo | Vallejo, California
+Concord, California | Concord
+Arvada | Arvada, Colorado
+Odessa | Odessa, Texas
+Cambridge | Cambridge, Massachusetts
+New Braunfels | New Braunfels, Texas
+Fairfield, California | Fairfield
+Ann Arbor | Ann Arbor, Michigan
+Thousand Oaks | Thousand Oaks, California
+Hartford | Hartford, Connecticut
+Berkeley | Berkeley, California
+Independence, Missouri | Independence
+Billings | Billings, Montana
+High Point | High Point, North Carolina
+Nampa | Nampa, Idaho
+Lowell | Lowell, Massachusetts
+League City | League City, Texas
+Conroe | Conroe, Texas
+Antioch | Antioch, California
+Menifee | Menifee, California
+Richardson | Richardson, Texas
+Pompano Beach | Pompano Beach, Florida
+Las Cruces | Las Cruces, New Mexico
+Manchester | Manchester, New Hampshire
+West Jordan | West Jordan, Utah
+Westminster, Colorado | Westminster
+Evansville | Evansville, Indiana
+Waterbury | Waterbury, Connecticut
+Elgin | Elgin, Illinois
+Greeley | Greeley, Colorado
+Temecula | Temecula, California
+Richmond, California
+Concord, North Carolina
+Provo | Provo, Utah
+Rio Rancho | Rio Rancho, New Mexico
+Clearwater | Clearwater, Florida
+Tuscaloosa | Tuscaloosa, Alabama
+Murrieta | Murrieta, California
+Lansing, Michigan | Lansing
+Tyler | Tyler, Texas
+Miami Gardens | Miami Gardens, Florida
+Everett, Washington | Everett
+Allen | Allen, Texas
+Springfield, Illinois
+Beaumont, Texas | Beaumont
+South Fulton | South Fulton, Georgia
+Carlsbad, California | Carlsbad
+Sparks | Sparks, Nevada
+Gresham | Gresham, Oregon
+Santa Maria | Santa Maria, California
+Hillsboro | Hillsboro, Oregon
+Peoria, Illinois
+Davie | Davie, Florida
+Edinburg | Edinburg, Texas
+Pueblo | Pueblo, Colorado
+Ventura | Ventura, California
+Palm Coast | Palm Coast, Florida
+Costa Mesa | Costa Mesa, California
+St. George, Utah | St. George
+Centennial | Centennial, Colorado
+Downey | Downey, California
+Spokane Valley | Spokane Valley, Washington
+Sugar Land | Sugar Land, Texas
+Lee's Summit | Lee's Summit, Missouri
+Bend | Bend, Oregon
+Jurupa Valley | Jurupa Valley, California
+Georgetown, Texas | Georgetown
+Green Bay | Green Bay, Wisconsin
+Fayetteville, Arkansas
+Rialto | Rialto, California
+Brockton | Brockton, Massachusetts
+Boulder | Boulder, Colorado
+Carmel | Carmel, Indiana
+Dearborn | Dearborn, Michigan
+West Covina | West Covina, California
+Yuma | Yuma, Arizona
+Chico | Chico, California
+El Monte | El Monte, California
+Sandy Springs | Sandy Springs, Georgia
+Renton | Renton, Washington
+Fishers | Fishers, Indiana
+Suffolk | Suffolk, Virginia
+Lynn | Lynn, Massachusetts
+Vacaville | Vacaville, California
+San Mateo | San Mateo, California
+South Bend | South Bend, Indiana
+Quincy, Massachusetts | Quincy
+Burbank, California | Burbank
+Hesperia | Hesperia, California
+Wichita Falls | Wichita Falls, Texas
+Tracy | Tracy, California
+New Bedford | New Bedford, Massachusetts
+El Cajon | El Cajon, California
+Albany, New York | Albany
+Inglewood | Inglewood, California
+Boca Raton | Boca Raton, Florida
+Fort Myers | Fort Myers, Florida
+Daly City | Daly City, California
+Avondale | Avondale, Arizona
+San Angelo | San Angelo, Texas
+Edmond | Edmond, Oklahoma
+Davenport | Davenport, Iowa
+Deltona | Deltona, Florida
+Longmont | Longmont, Colorado
+Federal Way
+Merced
+Kenosha
+Plantation
+Roanoke
+Sunrise
+Temple
+Vista
+Beaverton
+Yakima
+Kirkland
+Norwalk, California | Norwalk
+Chino
+Portsmouth, Virginia | Portsmouth
+Manteca
+North Port
+Greenville, North Carolina | Greenville
+Bellingham
+Lawrence, Kansas | Lawrence
+O'Fallon, Missouri | O'Fallon
+Reading
+Mount Pleasant, South Carolina | Mount Pleasant
+Lehi
+Fall River
+Orem
+San Marcos, California | San Marcos
+Norwalk, Connecticut
+Indio
+Redding
+Hemet
+Hoover
+Asheville
+Livonia
+Nashua
+Sandy
+Frederick
+Bryan
+Folsom
+Erie, Pennsylvania | Erie
+Trenton
+Roswell, Georgia | Roswell
+Champaign
+Leander
+Clifton
+Fort Smith
+Carson
+Newton, Massachusetts | Newton
+Springdale
+Lawton
+Compton
+Mission Viejo
+Franklin, Tennessee | Franklin
+Santa Monica
+South Gate
+Santa Fe
+Queen Creek
+Ogden
+Deerfield Beach
+Lawrence, Massachusetts
+Bloomington, Minnesota | Bloomington
+Danbury
+Mission
+Westminster, California
+Troy, Michigan | Troy
+Daytona Beach
+Kennewick
+Duluth, Minnesota | Duluth
+Waukegan
+Warner Robins
+South Jordan
+Rancho Cordova
+Melbourne
+Gastonia
+Baytown
+Medford, Oregon | Medford
+Santa Barbara
+Sioux City
+Citrus Heights
+Lake Forest, California | Lake Forest
+Auburn, Washington | Auburn
+Homestead
+San Ramon
+New Rochelle
+Whittier
+Kissimmee
+Mountain View
+San Leandro
+Layton
+Auburn, Alabama
+Cranston
+Mansfield, Texas | Mansfield
+Somerville
+Warwick
+Castle Rock
+Brooklyn Park
+Livermore
+Bloomington, Indiana
+Jonesboro
+Farmington Hills
+Perris
+Longview, Texas
+Pasco
+Hawthorne, California | Hawthorne
+Lake Charles
+Redmond, Washington | Redmond
+Boynton Beach
+Westland
+Redwood City
+Newport Beach
+Cicero
+Buena Park
+Doral
+Miami Beach
+Woodbury
+Loveland
+Lynchburg
+Pharr
+Largo
+Rapid City
+Apex
+Johns Creek
+Alhambra
+Bethlehem
+Flower Mound
+Upland
+Flint
+Lakeville
+Broomfield
+Cedar Park
+Plymouth
+Missoula
+Mableton
+Bloomington, Illinois
+Milpitas
+Wyoming
+Parma
+St. George, Louisiana
+Bowling Green, Kentucky | Bowling Green
+Maricopa
+Lakewood, California
+Bismarck
+Racine
+Tustin
+Ankeny
+San Marcos, Texas
+Marysville, Washington | Marysville
+Pittsburg, California | Pittsburg
+Rochester Hills
+Chino Hills
+Missouri City
+Flagstaff
+Schaumburg
+Pawtucket
+Rogers, Arkansas | Rogers
+Alameda
+Rocklin
+Caldwell
+Blaine
+Napa
+Gulfport
+Evanston
+New Britain
+Iowa City
+Arlington Heights
+Southfield
+Noblesville
+Rock Hill
+Hammond, Indiana | Hammond
+Lauderhill
+Scranton
+Appleton
+Greenville, South Carolina
+Apple Valley, California | Apple Valley
+Lake Elsinore
+St. Cloud, Florida | St. Cloud
+Johnson City
+Bolingbrook
+Bayonne
+Bellflower
+Pleasanton
+West Des Moines
+Tamarac
+Redlands
+Tulare
+Maple Grove
+Wilmington, Delaware
+Framingham
+Turlock
+Jacksonville, North Carolina
+Kalamazoo
+St. Cloud, Minnesota
+St. Charles, Missouri | St. Charles
+Harlingen
+Eau Claire
+Commerce City
+Conway, Arkansas | Conway
+Mount Vernon, New York | Mount Vernon
+East Orange
+Dothan
+Grand Junction
+Idaho Falls
+Ocala
+Dublin, California | Dublin
+Camden
+Passaic
+Lafayette, Indiana
+Gaithersburg
+St. Joseph
+Waukesha
+North Richland Hills
+Eastvale
+Walnut Creek
+Kyle
+Portland, Maine
+Shawnee, Kansas | Shawnee
+Delray Beach
+Casa Grande
+Weston, Florida | Weston
+Yuba City
+Schenectady
+Greenwood, Indiana | Greenwood
+Jackson, Tennessee
+Lodi, California | Lodi
+Madera
+Canton, Ohio | Canton
+Baldwin Park
+Camarillo
+Huntersville
+Haverhill
+Pflugerville
+Ames
+Madison, Alabama
+Rowlett
+Decatur, Illinois | Decatur
+Palo Alto
+Rockville
+Sanford, Florida | Sanford
+Oshkosh
+Novi
+Gary
+Redondo Beach
+Eagan
+Janesville
+Alpharetta
+Waterloo
+Albany, Georgia
+Union City, New Jersey | Union City
+Brentwood, California | Brentwood
+Eagle Mountain
+Skokie
+Shoreline
+Cheyenne
+Victoria
+Port Orange
+Malden
+Westfield, Indiana | Westfield
+Davis
+Sammamish
+Parker
+Palatine
+Yorba Linda
+Apopka
+Marana
+Muncie
+Lorain
+Union City, California
+Richland
+Burnsville
+Kenner
+North Little Rock
+Waltham
+South San Francisco
+Bellevue, Nebraska
+Hamilton
+Fulshear
+Celina
+Hendersonville, Tennessee | Hendersonville
+Coon Rapids
+Laguna Niguel
+Millcreek
+Palm Beach Gardens
+Wylie
+Moore
+Marietta, Georgia | Marietta
+Chapel Hill
+Lynwood
+Smyrna, Tennessee | Smyrna
+Herriman
+Bossier City
+Porterville
+Eden Prairie
+Bentonville
+Utica
+White Plains
+Lakewood, Washington
+Little Elm
+Vineland
+Council Bluffs
+Wellington
+Taunton
+Woodland
+Jupiter
+Bristol, Connecticut | Bristol
+Winter Haven
+Hanford
+San Clemente
+Pontiac
+Santa Cruz
+Kannapolis
+Blue Springs
+Corvallis
+Burlington, North Carolina | Burlington
+St. Peters
+Springfield, Oregon
+Saratoga Springs, Utah | Saratoga Springs
+Stonecrest
+Spring Hill
+Taylor, Michigan | Taylor
+La Habra
+Owensboro
+North Miami
+Beaumont, California
+Meriden
+Gilroy
+Encinitas
+Montebello
+Dearborn Heights
+Lenexa
+Grand Forks
+Great Falls
+Revere
+West Allis
+Margate
+Euless
+Kokomo
+La Mesa
+Medford, Massachusetts
+Hempstead
+Weymouth
+Texas City
+Petaluma
+Brookhaven
+San Rafael
+Lake Havasu City
+Dubuque
+Hoboken
+Pico Rivera
+Lacey
+Youngstown
+Bozeman
+Midwest City
+Des Plaines
+Pocatello
+Casper
+Terre Haute
+Coconut Creek
+Carson City
+Gardena
+Sarasota
+Bowie
+Lancaster, Pennsylvania
+Cupertino
+Springfield, Ohio
+Santee
+Coeur d'Alene
+Wake Forest
+Decatur, Alabama
+Bradenton
+Orland Park
+Tigard
+St. Clair Shores
+Southaven
+National City
+Bonita Springs
+Highland, California | Highland
+Royal Oak
+Kingsport
+Smyrna, Georgia
+Taylorsville
+Monterey Park
+Kettering
+Lincoln, California
+Plainfield, New Jersey | Plainfield
+New Brunswick
+Burleson
+Albany, Oregon
+Perth Amboy
+Olympia
+DeSoto
+Oak Lawn
+Bartlett, Tennessee | Bartlett
+West Sacramento
+Twin Falls
+Valdosta
+Anderson, Indiana | Anderson
+San Jacinto
+Peabody
+Mooresville
+Port Arthur
+Logan
+Fountain Valley
+Mount Prospect
+West Haven, Connecticut | West Haven
+Chicopee
+Apple Valley, Minnesota
+Tinley Park
+Rocky Mount
+Berwyn
+Yucaipa
+Placentia
+Kentwood
+Manhattan, Kansas
+Gallatin
+Methuen
+Edina
+Jeffersonville
+Arcadia
+Elkhart
+Wheaton
+Rockwall
+Minnetonka
+Grand Island
+Joplin
+Pensacola
+Galveston
+Elyria
+Everett, Massachusetts
+Lebanon, Tennessee | Lebanon
+Colton
+Murray, Utah | Murray
+Normal
+Palm Desert
+West New York
+Summerville
+Oak Park, Illinois | Oak Park
+Clermont
+Columbus, Indiana
+Prescott Valley
+Sherman
+Cathedral City
+Delano
+Pinellas Park
+Bothell
+Middletown, Ohio | Middletown
+Battle Creek
+Goose Creek
+Novato
+Ocoee
+Collierville
+Diamond Bar
+Burien
+Dunwoody
+Fort Pierce
+Huntington Park
+Newark, Ohio
+Mishawaka
+Milford, Connecticut | Milford
+Cleveland, Tennessee
+Florissant
+Cuyahoga Falls
+Troy, New York
+Hoffman Estates
+Harrisonburg
+La Crosse
+Paramount
+Watsonville
+Grapevine
+Draper
+San Luis Obispo
+Harrisburg, Pennsylvania | Harrisburg
+Lawrence, Indiana
+Downers Grove
+Enid
+Holly Springs, North Carolina | Holly Springs
+Barnstable
+Waxahachie
+Columbia, Tennessee
+Stillwater, Oklahoma | Stillwater
+Plainfield, Illinois
+St. Louis Park
+Greer
+Leesburg, Virginia | Leesburg
+Portage, Michigan | Portage
+Aliso Viejo
+Cedar Hill
+Titusville
+Glendora
+Los Banos
+Coral Gables
+Wilson
+Wentzville
+Rosemead
+Covina
+Sheboygan
+Shakopee
+East Lansing
+Chesterfield
+Gainesville, Georgia
+Poway
+Dublin, Ohio
+Huntsville, Texas
+Lakewood, Ohio
+Ceres
+Spanish Fork
+Hattiesburg
+Cypress
+Wauwatosa
+Urbandale
+Fuquay-Varina
+Biloxi
+Middletown, Connecticut
+Prescott
+East Providence
+Beavercreek
+Oro Valley
+Winter Garden
+Altamonte Springs
+Euclid
+Bedford, Texas | Bedford
+Newark, California
+Glenview
+Oakley
+Olive Branch
+Azusa
+Attleboro
+Riverton, Utah | Riverton
+Mansfield, Ohio
+Minot
+Brea
+Niagara Falls
+Kiryas Joel
+Mentor
+Roswell, New Mexico
+Roseville, Michigan
+Monroe, Louisiana | Monroe
+Sayreville
+Post Falls
+Midlothian, Texas | Midlothian
+Delaware
+Moorhead
+Mankato
+Binghamton
+Hackensack
+Cerritos
+DeLand
+Littleton
+North Miami Beach
+The Colony
+Charleston, West Virginia
+Elmhurst
+Salina
+Keller
+Farmington, New Mexico | Farmington
+Hutto
+Schertz
+Hickory
+Haines City
+La Mirada
+Newnan
+Rancho Santa Margarita
+Linden
+West Lafayette
+North Lauderdale
+Hollister
+Apache Junction
+Strongsville
+Morgan Hill
+Prosper
+Haltom City
+Bremerton
+Coachella
+Brighton
+Salem, Massachusetts
+York, Pennsylvania | York
+Oakland Park
+Palm Springs, California | Palm Springs
+Brentwood, Tennessee
+Grove City
+Mount Juliet
+Blacksburg
+Bountiful
+Sierra Vista
+Huntington, West Virginia | Huntington
+Rohnert Park
+Cutler Bay
+Greenacres
+Ormond Beach
+Fairfield, Ohio
+Concord, New Hampshire
+Woonsocket
+Fond du Lac
+Wilkes-Barre
+Lombard
+Charlottesville
+El Centro
+Manassas
+Indian Trail
+Hagerstown
+Weslaco
+Leominster
+Freeport, New York | Freeport
+Plant City
+Burlington, Vermont
+Bullhead City
+Lake Worth Beach
+Woburn
+Huber Heights
+Windsor, Colorado | Windsor
+Cleveland Heights
+Cottage Grove, Minnesota | Cottage Grove
+Princeton, Texas | Princeton
+Beverly
+Reynoldsburg
+Lompoc
+Danville, California | Danville
+Owasso
+Sumter
+Alexandria, Louisiana
+Pittsfield
+Shelton, Connecticut | Shelton
+Saginaw, Michigan | Saginaw
+Buffalo Grove
+Midland, Michigan
+Lathrop
+Marlborough
+Edmonds
+Marion, Iowa | Marion
+Rosenberg
+Hallandale Beach
+Puyallup
+Monroe, North Carolina
+Florence, Alabama | Florence
+Peachtree Corners
+Campbell
+Jefferson City, Missouri | Jefferson City
+Royal Palm Beach
+Moline
+Altoona, Pennsylvania | Altoona
+San Bruno
+Crystal Lake
+Tooele
+La Vergne
+Fitchburg, Massachusetts | Fitchburg
+Lynnwood
+Lake Stevens
+San Luis
+Lancaster, Ohio
+Cedar City
+Covington, Kentucky | Covington
+Forney
+Danville, Virginia
+Garner
+Douglasville
+Brookfield, Wisconsin | Brookfield
+Mulberry
+Coppell
+Friendswood
+Oviedo
+Menomonee Falls
+Romeoville
+Milton, Georgia | Milton
+Cedar Falls
+Florence, South Carolina
+West Fargo
+Seguin
+American Fork
+Cape Girardeau
+Myrtle Beach
+Amherst, Massachusetts | Amherst
+Erie, Colorado
+Georgetown, Kentucky
+Peachtree City
+Hobbs
+Kearny
+Bartlett, Illinois
+State College
+Canton, Georgia
+Maplewood
+Bettendorf
+Richmond, Kentucky
+Weatherford, Texas | Weatherford
+Annapolis
+Dover, Delaware | Dover
+Prattville
+Westfield, Massachusetts
+Lancaster, Texas
+DeKalb
+Valley Stream
+Findlay
+Fort Lee
+Rexburg
+Belleville
+Wausau
+Stanton
+Chelsea, Massachusetts | Chelsea
+Copperas Cove
+Norwich
+Germantown, Tennessee | Germantown
+Spartanburg
+New Berlin
+Oswego, Illinois | Oswego
+Cleburne
+Syracuse, Utah
+Woodstock, Georgia | Woodstock
+Aventura
+Lake Oswego
+Urbana, Illinois | Urbana
+Rancho Palos Verdes
+Hutchinson, Kansas | Hutchinson
+Winter Springs
+Penn Hills
+Culver City
+La Quinta
+Issaquah
+Riviera Beach
+Carol Stream
+Grants Pass
+Sun Prairie
+Parkland
+Keizer
+Cibolo
+Hurst
+Braintree
+Rome, Georgia | Rome
+Quincy, Illinois
+Duncanville
+Leesburg, Florida
+Hilliard
+Benton
+Northglenn
+Lewiston, Maine | Lewiston
+Adelanto
+Roy
+Atlantic City
+Socorro, Texas | Socorro
+Fort Mill
+Portage, Indiana
+Calexico
+Plainfield, Indiana
+Redmond, Oregon
+Lincoln Park, Michigan | Lincoln Park
+Park Ridge, Illinois | Park Ridge
+Wheeling, Illinois | Wheeling
+Estero
+Longview, Washington
+Phenix City
+Warren, Ohio
+Farmers Branch
+Vestavia Hills
+Oak Creek
+Bartlesville
+Streamwood
+Monrovia
+East Point
+Pine Bluff
+Cookeville
+Hilton Head Island
+San Gabriel
+Oregon City
+Westerville
+Tupelo
+Holyoke
+La Porte, Texas | La Porte
+Hot Springs
+Kennesaw
+Wildomar
+San Juan = San Juan is in Puerto Rico, and only the states and DC are counted.
+Panama City
+North Ridgeville
+Pleasant Grove, Utah | Pleasant Grove
+Sahuarita
+Montclair
+New Albany, Indiana | New Albany
+Merrillville
+Bell Gardens
+Tucker
+Muskegon
+Greenfield, Wisconsin | Greenfield
+Fair Lawn
+Clovis, New Mexico
+Washington, Utah
+Greenville, Texas
+Carpentersville
+Leavenworth
+Lauderdale Lakes
+Pacifica
+Salisbury, North Carolina | Salisbury
+Inver Grove Heights
+Martinez
+Bluffton, South Carolina | Bluffton
+Muskogee
+Franklin, Wisconsin
+Hinesville
+Beloit
+Richfield, Minnesota | Richfield
+Hanover Park
+La Puente
+Stockbridge
+Rock Island
+Texarkana, Texas | Texarkana
+Midvale
+Gahanna
+Norristown
+Upper Arlington
+Claremont, California | Claremont
+Mason, Ohio | Mason
+Kingman
+El Mirage
+Torrington
+Opelika
+Addison, Illinois | Addison
+Fairborn
+Leland
+Watertown, Massachusetts | Watertown
+Springville
+Roseville, Minnesota
+Crown Point
+Marion, Ohio
+Wenatchee
+University Place
+Butte
+Elizabethtown, Kentucky | Elizabethtown
+College Park, Maryland | College Park
+Kearns
+Magna
+Oak Ridge, Tennessee | Oak Ridge
+Richmond, Indiana
+Holland
+Statesboro
+Dalton
+Englewood, Colorado | Englewood
+Anna
+Dunedin
+Harker Heights
+Mount Vernon, Washington
+Valparaiso
+Clearfield
+Helena, Montana | Helena
+Temple City
+San Juan Capistrano
+Brunswick, Ohio | Brunswick
+Cornelius, North Carolina | Cornelius
+Cooper City
+Moorpark
+Goldsboro
+Wildwood, Missouri | Wildwood
+Randolph
+Long Beach, New York
+Waukee
+Calumet City
+Kearney, Nebraska | Kearney
+Alabaster
+Northbrook
+LaGrange
+New Bern
+Lewiston, Idaho
+Lima
+Manitowoc
+Eagle, Idaho | Eagle
+University City
+McMinnville, Oregon | McMinnville
+Dover, New Hampshire
+Fitchburg, Wisconsin
+SeaTac
+Goshen
+Bella Vista
+Del Rio
+Spring Valley
+Lufkin
+Deer Park
+West Hollywood
+Athens, Alabama
+Sanford, North Carolina
+Leawood
+Brownsburg
+Walla Walla
+North Chicago
+Woodridge
+Gillette
+Florence, Kentucky
+Pleasant Hill, California | Pleasant Hill
+Desert Hot Springs
+Chester, Pennsylvania | Chester
+Franklin, Massachusetts
+Stow
+Westlake, Ohio | Westlake
+Andover, Minnesota | Andover
+Nicholasville
+Salisbury, Maryland
+Duluth, Georgia
+Eastpointe
+Aiken
+Pullman
+Petersburg
+Rochester, New Hampshire
+Ithaca
+Zionsville
+Sherwood, Arkansas | Sherwood
+St. Charles, Illinois
+Morristown, Tennessee | Morristown
+McDonough
+Meridian, Mississippi
+Gadsden
+Garfield
+Long Branch
+Kaysville
+New Smyrna Beach
+Manhattan Beach
+Miami Lakes
+Des Moines, Washington
+San Dimas
+Savage
+Sachse
+Lawrenceville
+Dania Beach
+Matthews
+Bixby
+Pooler
+Menlo Park
+Mundelein
+O'Fallon, Illinois
+Glendale Heights
+Clayton, North Carolina | Clayton
+Westfield, New Jersey
+Los Gatos
+Mount Lebanon
+Carlsbad, New Mexico
+Bangor
+Nacogdoches
+Poughkeepsie
+Converse
+Shawnee, Oklahoma
+Morrisville, North Carolina | Morrisville
+Maryville, Tennessee | Maryville
+Foster City
+Goleta
+Chamblee
+Port Chester
+Laramie
+Harrison, New York | Harrison
+West Bend
+Cottonwood Heights
+Dana Point
+Naugatuck
+Statesville
+Massillon
+Atwater
+Wheat Ridge
+Bethel Park
+Woodburn
+Burlingame
+Alamogordo
+Elk Grove Village
+Rosemount
+Casselberry
+Bay City, Michigan | Bay City
+Banning
+Kalispell
+Brooklyn Center
+Santa Paula
+Houma
+Rome, New York
+San Pablo
+Northport, Alabama
+Seaside, California | Seaside
+Paso Robles
+Bell
+Juneau
+North Olmsted
+Kuna
+North Attleborough
+Princeton, New Jersey
+Fairbanks
+Mauldin
+Daphne
+Rockledge
+Michigan City
+Anderson, South Carolina
+Liberty, Missouri | Liberty
+West Melbourne
+Pekin
+Enterprise
+Crestview
+Bowling Green, Ohio
+Southlake
+Holladay
+Paragould
+Northampton, Massachusetts | Northampton
+Jackson, Michigan
+Rahway
+Los Altos
+North Royalton
+Ballwin
+Fridley
+Algonquin
+Highland Park, Illinois | Highland Park
+Beverly Hills, California | Beverly Hills
+Gloucester
+Conway, South Carolina
+Oakdale, Minnesota | Oakdale
+Chaska
+Venice
+Gurnee
+Winter Park
+Niles, Illinois | Niles
+Saratoga
+Hopkinsville
+Easton, Pennsylvania | Easton
+Fredericksburg, Virginia | Fredericksburg
+Newark, Delaware
+Foley
+Central
+Morgantown
+Hazleton
+Laurel, Maryland | Laurel
+Independence, Kentucky
+Marysville, Ohio
+La Verne
+Lafayette, Colorado
+Alvin
+Middletown, New York
+Englewood, New Jersey
+Laguna Hills
+Melissa
+Union City, Georgia
+Lawndale
+Schererville
+North Tonawanda
+Ramsey, Minnesota | Ramsey
+Melrose
+Williston
+Russellville, Arkansas | Russellville
+Mint Hill
+Atascadero
+Jacksonville, Arkansas
+Suisun City
+Fountain
+Kirkwood
+Burton
+Bridgewater, Massachusetts | Bridgewater
+Hobart, Indiana | Hobart
+Sugar Hill
+San Carlos
+McHenry
+Jeffersontown
+Raytown
+Huntley
+Kernersville
+Texarkana, Arkansas
+Oak Park, Michigan
+Fate
+Monterey
+Eagle Pass
+Happy Valley
+New Lenox
+East Palo Alto
+Pearl
+West Springfield
+Garfield Heights
+Agawam
+Saratoga Springs, New York
+Bergenfield
+Belmont, California | Belmont
+Glen Ellyn
+Frankfort, Kentucky | Frankfort
+Parkersburg
+Lake in the Hills
+Galesburg
+Burbank, Illinois
+Madison, Mississippi
+Maple Valley
+Shaker Heights
+Simpsonville
+Katy
+Fremont, Nebraska
+Slidell
+Ridgecrest
+Bridgeton, New Jersey | Bridgeton
+Royse City
+Palm Springs, Florida
+Madison Heights
+Port Huron
+Winchester, Virginia | Winchester
+Mount Pleasant, Wisconsin
+Marion, Indiana
+Glen Cove
+Jenks
+Prior Lake
+Tualatin
+Danville, Illinois
+Homewood, Alabama | Homewood
+Bristol, Tennessee
+Millville
+Lansing, Illinois
+Newburgh
+Tumwater
+Brawley
+New London, Connecticut | New London
+Asheboro
+Aberdeen, South Dakota | Aberdeen
+Lemon Grove
+Carrollton, Georgia
+Elk River
+Wilsonville
+Lockport, Illinois | Lockport
+Henderson, Kentucky
+Lake Jackson
+Camas
+Kent, Ohio
+Thomasville, North Carolina | Thomasville
+Cabot
+Monroeville, Pennsylvania | Monroeville
+Jamestown, New York | Jamestown
+Dodge City
+Neenah
+Yukon
+Ossining
+Maryland Heights
+Green
+Marshalltown
+Gladstone, Missouri | Gladstone
+Moses Lake
+Wilmette
+Allen Park
+Garden City, Kansas | Garden City
+Williamsport
+Sebastian
+Troy, Ohio
+Easley
+Walnut
+Lemoore
+Trussville
+Hamtramck
+Balch Springs
+Lindenhurst, New York | Lindenhurst
+Forest Grove
+Sanger, California | Sanger
+Centerton
+Wooster
+Temple Terrace
+South Portland
+North Augusta
+Reedley
+Galt
+South Salt Lake
+Shoreview
+Round Lake Beach
+Newberg
+Mason City
+Vernon Hills
+Denison, Texas | Denison
+Granite City
+Staunton
+Oak Forest
+Oxford, Mississippi | Oxford
+Fairfax, Virginia | Fairfax
+Franklin, Indiana
+Horn Lake
+Yorkville
+Paducah
+Paramus
+Moscow
+Saginaw, Texas
+Austin, Minnesota
+Norfolk, Nebraska
+Grandview, Missouri | Grandview
+Clinton, Mississippi | Clinton
+Raymore
+Owatonna
+Fairhope
+Derby, Kansas | Derby
+Nixa
+Patterson, California | Patterson
+Batavia, Illinois | Batavia
+West Linn
+Riverbank
+Greenfield, Indiana
+Cliffside Park
+New Iberia
+Winona
+Greenville, Mississippi
+Ridgewood
+Wasco
+Chicago Heights
+Avon Lake
+Lebanon, Pennsylvania
+Edwardsville
+Xenia
+Benicia
+Superior, Wisconsin | Superior
+Stevens Point
+Soledad
+Pickerington
+Hercules
+Garden City, Michigan
+Farmington, Utah
+Plum
+Fernley
+Belton, Missouri | Belton
+Lodi, New Jersey
+Gardner, Kansas | Gardner
+Shelbyville, Tennessee | Shelbyville
+Brandon, Mississippi | Brandon
+El Cerrito
+Elmira
+Belton, Texas
+Dinuba
+Auburn, New York
+Twentynine Palms
+Auburn Hills
+Peekskill
+Walker, Michigan | Walker
+Dickinson, North Dakota | Dickinson
+Windsor, California
+Salem, Virginia
+Middletown, Delaware
+Carteret
+Rockville Centre
+Starkville
+Chanhassen
+Hurricane, Utah | Hurricane
+Woodstock, Illinois
+Lexington, South Carolina
+Colleyville
+Perry, Georgia | Perry
+Ennis
+Medina, Ohio | Medina
+Wheeling, West Virginia
+Pelham, Alabama | Pelham
+South Elgin
+West Haven, Utah
+Avon, Ohio | Avon
+East Chicago
+Muskego
+Tarpon Springs
+De Pere
+Kerrville
+Groveland
+Herndon
+South Pasadena, California | South Pasadena
+Corsicana
+Eustis
+Belvidere
+Perrysburg
+Auburn, Maine
+Mountlake Terrace
+Farmington, Minnesota
+Mercer Island
+Brookings, South Dakota | Brookings
+Avon, Indiana
+Cartersville
+University Park, Texas | University Park
+Ottumwa
+Mountain House
+Lafayette, California
+Athens, Ohio
+Eureka, California | Eureka
+Corinth, Texas | Corinth
+West Chicago
+Decatur, Georgia
+Columbus, Nebraska
+Caledonia
+Florence, Arizona
+Loma Linda
+Imperial Beach
+Paris, Texas | Paris
+Centerville, Ohio | Centerville
+Zanesville
+Papillion
+Hastings, Nebraska | Hastings
+Farragut
+Mequon
+Horizon City
+Norton Shores
+Norco
+Johnston
+Mandan
+Faribault
+Alton, Illinois | Alton
+Key West
+Bessemer
+San Benito
+Inkster
+Ardmore
+Greenbelt
+South Plainfield
+Palmetto Bay
+Homer Glen
+Hazelwood
+St. John, Indiana | St. John
+Fort Dodge
+Barstow
+Edgewater, Florida | Edgewater
+Ridgeland
+Barberton
+Wadsworth
+Riverside, Ohio
+Selma, California | Selma
+Bainbridge Island
+Kingsville
+Payson, Utah | Payson
+Morton Grove
+Mustang
+Van Buren
+Romulus
+Otsego
+Glassboro
+Marshall, Texas | Marshall
+Zion
+Searcy
+Benbrook
+Newport, Rhode Island | Newport
+Kenmore, Washington | Kenmore
+Willoughby
+Ponca City
+Westmont
+Alton, Texas
+Emporia, Kansas | Emporia
+Oak Harbor
+Seal Beach
+Wyandotte
+Clinton, Iowa
+Boerne
+Hammond, Louisiana
+Sandusky
+Mesquite, Nevada
+Coralville
+Waynesboro, Virginia | Waynesboro
+Kingston, New York | Kingston
+Melrose Park
+Terrell
+Griffin
+Shafter
+Clinton, Utah
+Watertown, South Dakota
+Collinsville, Illinois | Collinsville
+Loves Park
+Albertville, Alabama | Albertville
+Sapulpa
+Roseburg
+Rolling Meadows
+Solon
+Elmwood Park, Illinois | Elmwood Park
+Fountain Hills
+Bartow
+Jacksonville Beach
+Maywood, California | Maywood
+North Salt Lake
+Ozark, Missouri | Ozark
+DeBary
+Watertown, New York
+Battle Ground
+Munster
+Webster Groves
+San Fernando
+Lisle
+Highland, Indiana
+Kankakee
+White Bear Lake
+Helena, Alabama
+Chambersburg
+Burlington, Iowa
+West Memphis
+Maywood, Illinois
+Pottstown
+Summit, New Jersey | Summit
+Shelby, North Carolina | Shelby
+Roselle, New Jersey | Roselle
+Hopewell
+Marina
+Oakdale, California
+Duncan
+Lino Lakes
+Freeport, Illinois
+Trotwood
+Muscatine
+Knightdale
+Waxhaw
+Champlin
+Central Falls
+Middleton, Wisconsin | Middleton
+Hudson, Ohio | Hudson
+Keene, New Hampshire | Keene
+Manor
+Garden City, New York
+Suwanee
+Portsmouth, New Hampshire
+Prairie Village
+Watauga
+Rock Springs
+Acworth
+Maple Heights
+North Plainfield
+Millbrae
+Duarte
+Bryant
+Clemmons
+Machesney Park
+Altoona, Iowa
+Columbus, Mississippi
+Hialeah Gardens
+American Canyon
+Roselle, Illinois
+Greenwood, South Carolina
+Watertown, Wisconsin
+Carlisle, Pennsylvania | Carlisle
+Sanford, Maine
+Secaucus
+Sedalia
+La Porte, Indiana
+Junction City, Kansas | Junction City
+Radcliff
+Hastings, Minnesota
+North Platte
+Evans
+St. Michael
+Tavares
+Columbia Heights
+Lynn Haven
+Snellville
+Bloomingdale, Illinois | Bloomingdale
+Seymour
+Zephyrhills
+Christiansburg
+Johnstown, Colorado | Johnstown
+Hanahan
+Republic
+Biddeford
+Ruston
+Sunny Isles Beach
+Laguna Beach
+Oxford, Ohio
+Corcoran, California | Corcoran
+Imperial
+Big Spring
+Clarksville, Indiana
+Crystal
+Howard
+Oxford, Alabama
+New Brighton, Minnesota | New Brighton
+Bonney Lake
+Milwaukie
+Klamath Falls
+Lebanon, Ohio
+Harrison, New Jersey
+East Peoria
+Culpeper
+Darien
+Arlington, Washington
+Calabasas
+Tukwila
+Willmar
+Northfield, Minnesota | Northfield
+Montgomery, Illinois
+North Liberty
+Mebane
+Lindenwold
+West St. Paul
+Marquette
+Birmingham, Michigan
+East Ridge
+Dickinson, Texas
+Villa Park, Illinois | Villa Park
+Yucca Valley
+Chillicothe, Ohio | Chillicothe
+Carbondale, Illinois | Carbondale
+Blue Island
+Pleasant Prairie
+Stephenville
+North Ogden
+Mountain Brook
+Montrose
+Alliance, Ohio | Alliance
+Highland, Utah
+Westbrook
+Durant
+Elmwood Park, New Jersey
+Covington, Washington
+Gardner, Massachusetts
+Cudahy, California | Cudahy
+Pascagoula
+Rocky River
+South Burlington
+Mineola, New York | Mineola
+Auburndale
+Frankfort, Illinois
+North Myrtle Beach
+Golden Valley
+Ellensburg
+Kingsland
+Siloam Springs
+Angleton
+Tullahoma
+Hays
+Winder
+South Euclid
+Mukilteo
+Shelbyville, Indiana
+New Castle, Pennsylvania | New Castle
+Saco
+Hyattsville
+Grayslake
+Del City
+Greenfield, California
+Geneva, Illinois | Geneva
+Dixon, California | Dixon
+South Lake Tahoe
+Fort Walton Beach
+Coronado
+Park Forest
+Seagoville
+Piqua
+Minneola
+Germantown, Wisconsin
+Villa Rica
+Elko
+Powder Springs
+Ashland, Kentucky | Ashland
+Arnold
+Port Hueneme
+Murphy
+Carrboro
+Crowley, Texas | Crowley
+Forest Lake
+Anniston
+Mount Pleasant, Michigan
+Ashland, Oregon
+Star
+Lynbrook
+Pleasantville, New Jersey | Pleasantville
+Portland, Texas
+Sweetwater, Florida | Sweetwater
+New Hope
+Cullman
+Morristown, New Jersey
+South Holland
+Harrisburg, North Carolina
+El Reno
+Libertyville
+Manvel
+Crest Hill
+Claremore
+Dolton
+Painesville
+Murrysville
+Brigham City
+Alamo
+Zachary
+Moncks Corner
+Westminster, Maryland
+Rolla
+Louisville, Colorado
+Los Lunas
+Pittsburg, Kansas
+St. Marys, Georgia | St. Marys
+Sherwood, Oregon
+South St. Paul
+Baldwin, Pennsylvania | Baldwin
+Iowa Colony
+Sulphur
+Fayetteville, Georgia
+East Moline
+Oroville
+Miamisburg
+Universal City
+Sand Springs
+Red Oak, Texas | Red Oak
+Golden
+Punta Gorda
+Conyers
+Panama City Beach
+Phoenixville
+Parma Heights
+Glenn Heights
+La Marque
+Palisades Park
+Bethany
+Onalaska
+Warrensburg
+Lebanon, Oregon
+Holly Springs, Georgia
+Lockport, New York
+Lexington, North Carolina
+Calhoun
+Adrian
+South Milwaukee
+Hawthorne, New Jersey
+Erlanger
+Port Angeles
+Graham, North Carolina | Graham
+Firestone
+Sidney, Ohio | Sidney
+Ammon
+Oconomowoc
+Naples
+Springfield, Tennessee
+Monroe, Michigan
+Forest Park, Ohio | Forest Park
+Monroe, Washington
+Richmond Hill
+Sheridan, Wyoming | Sheridan
+Youngsville
+Gallup
+Eloy
+Coolidge
+Brenham
+Boone, North Carolina | Boone
+Sartell
+Hermiston
+Mokena
+Mamaroneck
+Lake Zurich
+Clive
+Harvey
+Port Orchard
+Vicksburg
+Arvin
+Whitehall, Ohio
+Maumelle
+Cocoa
+Ypsilanti
+Broadview Heights
+Plattsburgh
+Durango
+Lake Forest, Illinois
+Lomita
+Point Pleasant
+Kinston
+Wendell
+Oregon, Ohio | Oregon
+Mayfield Heights
+Norwood, Ohio | Norwood
+Heber
+Deerfield
+Elizabeth City
+Springboro
+West Chester
+Palestine
+Tinton Falls
+Hopkins
+Winchester, Kentucky
+Maitland
+Orinda
+Bluffdale
+Nogales
+La Cañada Flintridge
+Lackawanna
+Stuart
+Wildwood, Florida
+Madisonville, Kentucky | Madisonville
+Orange, Texas
+North Aurora
+Centralia, Washington | Centralia
+Stillwater, Minnesota
+Fox Crossing
+Plainview
+Evergreen Park
+West Richland
+Agoura Hills
+Farmington, Missouri
+Ansonia
+Ferndale, Michigan | Ferndale
+Martinsburg
+Albany, California
+Forest Park, Georgia
+Augusta, Maine
+Newburyport
+Central Point
+Rutherford
+Lake St. Louis
+Norcross
+Sycamore
+Gautier
+Arcata
+Mount Holly
+Lakeway
+Sevierville
+Liberal
+Seminole, Florida | Seminole
+Ocean Springs
+Calera
+Mount Washington
+Santaquin
+Lansdale
+Marshfield, Wisconsin | Marshfield
+Murray, Kentucky
+South El Monte
+Lumberton, North Carolina | Lumberton
+Clemson
+Twinsburg
+Dover, New Jersey
+Sylvania
+Brookfield, Illinois
+Prichard
+Hernando
+Cumberland, Maryland | Cumberland
+Santa Fe Springs
+Mount Dora
+Buford
+Homewood, Illinois
+Colonial Heights
+Ashland, Ohio
+Chowchilla
+Altus
+West Mifflin
+Ottawa, Illinois | Ottawa
+Pinehurst
+Thomasville, Georgia
+Wisconsin Rapids
+Lake Wales
+Winthrop
+Pinecrest
+Brownwood
+Matteson
+Pinole
+Shorewood, Illinois | Shorewood
+Pataskala
+Gainesville, Texas
+Round Lake
+Bensenville
+Tallmadge
+Cohoes
+Kaukauna
+Lemont
+Hermosa Beach
+Dumont
+Braselton
+West Columbia
+Alsip
+Creve Coeur
+Shelbyville, Kentucky
+Taylor, Texas
+Menasha
+Aberdeen, Maryland
+Lenoir
+Newton, Kansas
+Hope Mills
+New Port Richey
+Logansport
+Powell, Ohio | Powell
+Sunland Park
+Frederick, Colorado
+Albert Lea
+Brook Park
+Scarsdale
+Anoka
+Lockhart
+Weirton
+Arroyo Grande
+Bellwood
+Niles, Ohio
+Davenport, Florida
+Nederland
+Southbridge
+Amsterdam
+Anacortes
+Manchester, Missouri
+Franklin Park, Illinois | Franklin Park
+McAlester
+Stafford
+Fairmont, West Virginia | Fairmont
+Washougal
+Palos Hills
+Troy, Alabama
+Aurora, Ohio
+Canby
+Ferguson
+Niceville
+Grovetown
+Cary, Illinois
+White Settlement
+Steubenville
+Berea, Ohio | Berea
+River Falls
+Mercedes
+Lebanon, Indiana
+Dallas, Oregon
+Rancho Mirage
+White House
+St. Matthews
+Kirksville
+Morganton
+Trenton, Michigan
+Clayton, Missouri
+Tiffin, Ohio | Tiffin
+Albemarle
+Stallings
+Jacksonville, Illinois
+Danville, Kentucky
+Streetsboro
+Chelsea, Alabama
+South Ogden
+North Canton
+Greenfield, Massachusetts
+East St. Louis
+Muscle Shoals
+Laurel, Mississippi
+Bourbonnais
+Cudahy, Wisconsin
+Johnstown, Pennsylvania
+Millbrook
+Godfrey
+Port Wentworth
+Vero Beach
+Tifton
+Amesbury
+Waterville, Maine | Waterville
+Hinsdale
+Morton
+Ferndale, Washington
+Kerman
+Alice
+Tahlequah
+Goodlettsville
+Lady Lake
+Bay City, Texas
+Covington, Georgia
+Ashtabula
+Charleston, Illinois
+Bellaire
+Havelock
+New Philadelphia
+Grimes
+Ashwaubenon
+Cortland, New York | Cortland
+Gulf Shores
+New Castle, Indiana
+Andover, Kansas
+Hayden
+Gretna, Louisiana | Gretna
+Eastlake
+Southern Pines
+Chickasha
+Wixom
+Long Beach, Mississippi
+Easton, Maryland
+Mount Vernon, Ohio
+Portsmouth, Ohio
+Coalinga
+Jasper, Indiana | Jasper
+Truckee
+Takoma Park
+Laconia
+Radford
+Belle Glade
+Loganville
+Addison, Texas
+Norwalk, Ohio
+Jefferson, Georgia | Jefferson
+Hugo, Minnesota | Hugo
+Huntington, Indiana
+Marion, Illinois
+Natchitoches
+Fort Thomas
+Fairburn
+New Milford
+Ham Lake
+Aberdeen, Washington
+Wayne, Michigan | Wayne
+Sulphur Springs
+Dickson
+Cañon City
+Oswego, New York
+Grandville
+Defiance
+Massapequa Park
+Pendleton, Oregon | Pendleton
+Fillmore
+Grain Valley
+Groves
+McKeesport
+Clearlake
+Longwood
+Lynden
+Buffalo, Minnesota
+Cahokia Heights
+Laguna Woods
+Frankfort, Indiana
+Milledgeville
+Indianola, Iowa | Indianola
+Chubbuck
+Verona
+Red Wing
+Hannibal
+Cedar Lake
+Lake Mary
+Mountain Home, Idaho | Mountain Home
+Bellevue, Wisconsin
+Hewitt
+Fairview Park
+Crawfordsville
+Donna
+Payson, Arizona
+Vienna, Virginia | Vienna
+Hanover
+Elkton
+Mattoon
+Menomonie
+Davidson
+Berea, Kentucky
+Ada
+Saraland
+Port Royal
+Safety Harbor
+Rye
+El Dorado, Arkansas | El Dorado
+Madison, New Jersey
+North Arlington
+Dublin, Georgia
+Manassas Park
+La Vista
+Beaver Dam
+Bridgeview
+Canyon
+Monroe, Georgia
+Humble
+Centerville, Utah
+Grantsville
+Hardeeville
+Sunnyside
+Live Oak, Texas | Live Oak
+Gardendale
+Gatesville
+Marco Island
+Bristol, Virginia
+Belmont, North Carolina
+Pampa
+Waunakee
+South Houston
+El Segundo
+Vincennes
+Pewaukee, Wisconsin | Pewaukee
+Beckley
+Lilburn
+Doraville
+New Haven, Indiana
+Moraga
+Hartselle
+Hermitage
+Poplar Bluff
+Mapleton
+Dyer
+South River
+Mount Pleasant, Texas
+Country Club Hills
+Opa-locka
+Fairview Heights
+Buda
+Hueytown
+Greeneville
+St. Augustine
+Ripon, California | Ripon
+Griffith
+Ridgefield, Washington | Ridgefield
+Warsaw
+Scottsboro
+Floral Park
+Vineyard
+Selma, Alabama
+Ukiah
+Douglas, Arizona | Douglas
+Whitewater
+Jackson, Missouri
+Highland Village
+Hartford, Wisconsin
+Sikeston
+Mineral Wells
+Westbury
+La Grange, Illinois
+Weston, Wisconsin
+Dyersburg
+Washington, Missouri
+Washington, Illinois
+Carthage, Missouri | Carthage
+Shively
+Monroe, Ohio
+Palmview
+Hendersonville, North Carolina
+Williamsburg, Virginia | Williamsburg
+Easthampton
+Traverse City
+Hibbing
+Yankton
+Broussard
+Grosse Pointe Woods
+Bay Village
+Artesia, California | Artesia
+Nolensville
+Troutdale
+Beaufort
+Bemidji
+Tomball
+Whitestown
+Fremont, Ohio
+Mitchell
+The Dalles
+Newton, Iowa
+Brunswick, Georgia
+Front Royal
+Arlington, Tennessee
+Jamestown, North Dakota
+Coos Bay
+Monticello, Minnesota | Monticello
+Oneonta, New York | Oneonta
+Lebanon, Missouri
+Asbury Park
+Havre de Grace
+Americus
+Rogers, Minnesota
+Roselle Park
+Castle Pines
+Thibodaux
+Clarksburg
+Middleburg Heights
+Prospect Heights
+Center Point
+Cornelius, Oregon
+Fairview, New Jersey | Fairview
+Eden
+Edgewater, New Jersey
+Lebanon, New Hampshire
+Overland
+Phillipsburg
+Uvalde
+Rio Grande City
+West Park
+Mount Clemens
+Dallas, Georgia
+Hidalgo
+Azle
+Rutland
+Metuchen
+Greenwood Village
+Orange City, Florida | Orange City
+Glasgow
+Chippewa Falls
+Lone Tree
+Athens, Tennessee
+Highland Park, New Jersey
+Tenafly
+Bradley
+Warrenville
+Troy, Missouri
+Newcastle, Oklahoma
+Fort Payne
+Batavia, New York
+Falls Church
+West University Place
+Smithfield, Utah | Smithfield
+Berkley
+Opelousas
+Hammonton
+Alexandria, Minnesota
+Blythe
+Dardenne Prairie
+Hudson, Wisconsin
+Vandalia, Ohio | Vandalia
+Henderson, North Carolina
+Norwalk, Iowa
+Antioch, Illinois
+Franklin Park, Pennsylvania
+Hereford
+Moultrie
+Deming
+Hazel Park
+Somerton
+Beacon
+Shepherdsville
+Ramsey, New Jersey
+La Palma
+Boulder City
+Natchez
+Dumas
+Harper Woods
+Tonawanda
+Talladega
+Hopatcong
+Key Biscayne
+Lindenhurst, Illinois
+Norridge
+Kenmore, New York
+Depew
+Glendale, Wisconsin
+Gloversville
+Middlesex
+Milford, Delaware
+Fountain Inn
+McFarland, California | McFarland
+Glenpool
+Indiana
+Reidsville
+Livingston, California | Livingston
+Beech Grove
+Morris, Illinois | Morris
+Somerville, New Jersey
+Pacific Grove
+Jacksonville, Texas
+Hutchinson, Minnesota
+Riverdale, Georgia | Riverdale
+Chesterton
+Circleville
+Parlier
+Locust Grove
+Huron, South Dakota | Huron
+Bainbridge
+Shiloh
+Jasper, Alabama
+Laurinburg
+Dixon, Illinois
+Johnson City, New York
+Chatham, Illinois | Chatham
+Woodinville
+Worthington, Ohio | Worthington
+Channahon
+Macomb
+Oldsmar
+Whitehall, Pennsylvania
+Weddington
+Alexander City
+Fraser
+Harrison, Wisconsin
+Whitefish Bay
+Greensburg, Pennsylvania | Greensburg
+Tega Cay
+Florham Park
+St. Helens
+Owosso
+Clarkston, Georgia | Clarkston
+Brainerd
+Greendale
+Lakeland, Tennessee
+Lewisville, North Carolina
+East Wenatchee
+Red Bluff
+Jacksonville, Alabama
+Sterling, Illinois | Sterling
+Collingswood
+Roanoke Rapids
+Glens Falls
+Lake Elmo
+Washington Court House
+Speedway
+Callaway
+Swansea
+Elizabethton
+Corinth, Mississippi
+Pell City
+Plover
+Salem Lakes
+Ozark, Alabama
+Great Bend
+Scottsbluff
+Dunmore
+Fergus Falls
+Trenton, Ohio
+Coldwater
+Mount Vernon, Illinois
+Willowick
+Marshall, Minnesota
+North Mankato
+Bardstown
+South Sioux City
+Spearfish
+Bellefontaine
+Lumberton, Texas
+Beach Park
+Waconia
+Hickory Hills
+New Providence
+Wood Dale
+Berthoud
+Neosho
+Federal Heights
+Auburn, Indiana
+Festus
+Forest Hill
+Destin
+Chicago Ridge
+Grass Valley
+Robbinsdale
+Liberty Lake
+Fruita
+King City, California | King City
+Newport, Kentucky
+Sharonville
+Wauconda
+Worthington, Minnesota
+Seabrook
+Pineville, Louisiana | Pineville
+Bedford, Indiana
+McMinnville, Tennessee
+Box Elder
+Waycross
+Gonzales, Louisiana | Gonzales
+McPherson
+Santa Fe, Texas
+Glen Carbon
+South Daytona
+College Park, Georgia
+New Franklin
+Athens, Texas
+Fernandina Beach
+New Ulm
+Martinsville, Virginia | Martinsville
+Pierre
+Auburn, California
+Brecksville
+Midlothian, Illinois
+Allouez
+Chino Valley
+Forest Park, Illinois
+Newton, North Carolina
+Monument
+Harrison, Arkansas
+Mill Valley
+Harrison, Ohio
+Manchester, Tennessee
+Sauk Rapids
+Port Neches
+Marshall, Missouri
+Jerome
+Moberly
+Blue Ash
+Trophy Club
+Alcoa
+Cayce
+Beachwood, Ohio | Beachwood
+Andrews
+South Miami
+Portland, Tennessee
+Ephrata, Pennsylvania | Ephrata
+New Carrollton
+Clarksdale
+Snoqualmie
+Superior, Colorado
+Woodland Park, New Jersey | Woodland Park
+Miami Springs
+Eatontown
+Wilkinsburg
+Western Springs
+Florida City
+Palmetto, Florida | Palmetto
+Moody
+Steamboat Springs
+D'Iberville
+Edgewood, Washington | Edgewood
+Irondale
+Kilgore
+Lyndhurst
+Maumee
+Lewisburg, Tennessee | Lewisburg
+Olean
+Henderson, Texas
+Avenal
+Soddy-Daisy
+Shorewood, Wisconsin
+Kingston, Pennsylvania
+Webb City
+Cambridge, Maryland
+La Grange Park
+Union, Missouri | Union
+Greenwood, Mississippi
+Eureka, Missouri
+Danville, Indiana
+Connersville
+Clayton, Ohio
+Grafton, Wisconsin | Grafton
+Richmond, Texas
+Greenville, Wisconsin
+Orangeburg
+Bastrop, Texas | Bastrop
+Marion, Arkansas
+Washington, Pennsylvania
+Bloomsburg
+Hawaiian Gardens
+Mountain Home, Arkansas
+Ridgefield Park
+Blackfoot
+Warrensville Heights
+Englewood, Ohio
+Smyrna, Delaware
+Elgin, Texas
+Sandy, Oregon
+North Palm Beach
+Liberty Hill
+Sedro-Woolley
+California City
+Canton, Illinois
+Poquoson
+Loveland, Ohio
+Coatesville
+Holly Hill
+Granbury
+Stoughton
+Emeryville
+Kingsburg
+Atlantic Beach
+East Cleveland
+Rathdrum
+Carencro
+Baraboo
+University Heights
+Lake Forest Park
+Enumclaw
+Pottsville
+Suamico
+Newcastle, Washington
+Smithfield, North Carolina
+Crossville
+Flowery Branch
+Belgrade
+DeForest
+McCordsville
+Jennings, Missouri | Jennings
+Beeville
+Sault Ste. Marie
+South Charleston
+Endicott
+West Point, Utah | West Point
+Sterling, Colorado
+Marietta, Ohio
+Vadnais Heights
+Garden City, Idaho
+Lincolnwood
+Bound Brook
+Claremont, New Hampshire
+Robinson, Texas | Robinson
+Hazel Crest
+Washington, Indiana
+La Grande
+Lincoln, Illinois
+Lake Station
+Amherst, Ohio
+West Carrollton
+Millington
+Dover, Ohio
+Grand Terrace
+Tremonton
+Lovejoy
+Big Lake
+Derby, Connecticut
+Branson
+Fostoria
+Mandeville
+Cedarburg
+Minooka
+Red Bank, New Jersey | Red Bank
+Miami, Oklahoma
+Butler, Pennsylvania | Butler
+Fulton, Missouri | Fulton
+Rolesville
+Oakland, New Jersey
+Leeds
+Rochester, Michigan
+Brown Deer
+Susanville
+Wilmington, Ohio
+Kelso
+Haverstraw
+Lake City, Florida | Lake City
+Mounds View
+West Plains
+North St. Paul
+Sussex
+Mendota, California | Mendota
+Poulsbo
+Haddonfield
+Marysville, California
+Artesia, New Mexico
+Carpinteria
+Bedford, Ohio
+Ottawa, Kansas
+Cottonwood
+Byram
+El Dorado, Kansas
+Somerset, Kentucky | Somerset
+Greenville, Ohio
+Plano, Illinois
+James Island
+Port Washington
+Cheney
+Wickliffe
+Sharon
+Gig Harbor
+Hartsville, Tennessee | Hartsville
+Larkspur
+St. Ann
+East Bethel
+Solana Beach
+Middleton, Idaho
+Gaffney
+Camp Verde
+Lindsay
+Las Vegas, New Mexico
+Freehold
+Palos Verdes Estates
+San Anselmo
+Geneva, New York
+Choctaw
+Pingree Grove
+Lenoir City
+Winnetka
+Emmaus
+Levelland
+Webster, Texas | Webster
+Woodhaven
+Providence Village
+Cumming
+Patchogue
+Richton Park
+West Monroe
+Show Low
+Boone, Iowa
+Lincolnton
+Northlake, Illinois | Northlake
+Grover Beach
+Newman
+Bexley
+Lantana
+Victoria, Minnesota
+Eufaula
+Burley
+Effingham
+Red Bank, Tennessee
+Cloquet
+North Branch
+Fort Atkinson
+North Adams
+Palmer, Massachusetts | Palmer
+Jefferson Hills
+Lawrenceburg, Kentucky | Lawrenceburg
+Dunkirk
+Melvindale
+Yeadon
+Beatrice
+Greensburg, Indiana
+Forrest City
+Madison, Indiana
+Glen Rock
+Justice
+Babylon
+St. Peter
+Herrin
+Guthrie
+Escanaba
+Archdale
+St. Marys, Pennsylvania
+Paradise Valley
+Conneaut
+Guymon
+Lawrenceburg, Tennessee
+Salem, Utah
+Meadville
+Blytheville
+Hasbrouck Heights
+Ionia
+Crestwood, Missouri | Crestwood
+Irmo
+Streator
+Lowell, Arkansas
+Somersworth
+Wellington, Colorado
+River Edge
+Macedonia
+El Campo
+Martinsville, Indiana
+La Plata
+Baker
+New Baltimore
+Kings Mountain
+Kewanee
+South Lyon
+Holmen
+Wallington
+Grenada
+Palos Heights
+Grandview, Washington
+Sebring
+Sylacauga
+Yelm
+Northlake, Texas
+Fair Oaks Ranch
+Picayune
+Oregon, Wisconsin
+Lindon
+Weatherford, Oklahoma
+Fortuna
+Prineville
+Bolivar, Missouri | Bolivar
+Rantoul
+San Marino
+Elizabethtown, Pennsylvania
+Ontario, Oregon
+Selma, Texas
+Yorktown
+Riverview
+Zebulon
+Guttenberg
+Pike Road
+Fredericksburg, Texas
+Troy, Illinois
+Tarrytown
+Lavon
+Bellmawr
+Gladstone, Oregon
+Douglas, Georgia
+Centralia, Illinois
+Bargersville
+Batesville, Arkansas | Batesville
+Ringwood
+Lowell, Indiana
+Tehachapi
+Pineville, North Carolina
+Borger
+Severance
+Fort Morgan
+Platteville
+Airway Heights
+New Albany, Ohio
+Arkansas City
+Little Chute
+Suffern
+Richfield, Wisconsin
+Campbellsville
+Fenton
+New Kensington
+Winfield, Kansas | Winfield
+Moss Point
+Portales
+Rincon
+Covington, Louisiana
+Vermillion
+Evanston, Wyoming
+Los Alamitos
+McComb
+Petal
+Commerce, California | Commerce
+Hobart, Wisconsin
+Heath, Texas | Heath
+Miami Shores
+Niles, Michigan
+East Grand Rapids
+Salem, Ohio
+Wilton Manors
+Scotts Valley
+Franklin, Ohio
+Brookhaven, Mississippi
+Dobbs Ferry
+Gloucester City
+Woodward
+Bucyrus
+Lovington
+Town and Country
+North Logan
+Huntertown
+Timnath
+Storm Lake
+Woodbury, New York
+Leon Valley
+Mexico
+Ridgefield, New Jersey
+Ivins
+Roma
+Monmouth, Oregon | Monmouth
+Pleasanton, Texas
+Merriam
+Collegedale
+Oskaloosa
+Norton
+Mendota Heights
+Sleepy Hollow
+Coweta
+Lower Burrell
+Seven Hills
+Green River
+Milton, Florida
+Woods Cross
+Pleasant View, Utah | Pleasant View
+Wanaque
+Farmington, Michigan
+Gulfport, Florida
+Dayton, Minnesota
+Okmulgee
+River Forest
+Elon
+Satellite Beach
+Westwood
+Burlington, Washington
+Haysville
+Rockport
+Beachwood, New Jersey
+Elk City
+Lansing, Kansas
+Summerfield
+Schiller Park
+Cocoa Beach
+Clawson
+Brandon, South Dakota
+Lyndon
+Kearney, Missouri
+Half Moon Bay
+Wyomissing
+Bridgeton, Missouri
+Markham
+Bonham
+Spring Lake
+Pompton Lakes
+Pleasant Hill, Iowa
+Pea Ridge
+Crowley, Louisiana
+Two Rivers
+Spencer
+Hillsborough, California | Hillsborough
+Spanish Fort
+Van Wert
+Waynesboro, Pennsylvania
+Fulton, New York
+Grand Rapids, Minnesota
+Franklin Lakes
+Burr Ridge
+Lexington, Nebraska
+Healdsburg
+Coshocton
+Lake Grove
+Marinette
+Dripping Springs
+Totowa
+Snyder
+Smithville, Missouri | Smithville
+Signal Hill
+Lisbon
+Waupun
+Malvern
+Great Neck
+Lansdowne
+Urbana, Ohio
+Ravenna
+Springdale, Ohio
+Hyrum
+Waterloo, Illinois
+Anderson, California
+Canyon Lake
+Calimesa
+Minden
+Ocean City, New Jersey | Ocean City
+Little Ferry
+Grosse Pointe Park
+Cambridge, Minnesota
+Plymouth, Indiana
+Brooklyn = Brooklyn is part of New York.
+Fife
+Martin
+Port Lavaca
+Burkburnett
+Grand Haven
+Roscoe
+West Haverstraw
+Waynesville, North Carolina | Waynesville
+Flowood
+Alexandria, Kentucky
+Pella
+New Richmond
+Chestnut Ridge
+Tarboro
+Winterville
+Peru, Indiana | Peru
+Burlington, Wisconsin
+Lincoln Park, New Jersey
+Manhattan, Illinois
+Celina, Ohio
+Manville
+Roanoke, Texas
+Montgomery, Ohio
+Essex Junction
+Shelton, Washington
+Fairview, Texas
+Riverton, Wyoming
+Pine Hill
+Russellville, Alabama
+Sturgis, Michigan | Sturgis
+Campton Hills
+Newberry, South Carolina | Newberry
+Vidalia
+Fairview, Tennessee
+Canton, Mississippi
+Palatka
+Sumner
+Fort Oglethorpe
+Columbia, Illinois
+Abbeville
+Heath, Ohio
+Cottage Grove, Oregon
+Fox Lake
+Rifle
+Clayton, California
+Oakland, Tennessee
+Clute
+Excelsior Springs
+Union City, Tennessee
+London, Ohio | London
+Pontiac, Illinois
+Atchison
+Spring Hill, Kansas
+Fairview, Oregon
+Le Mars
+Franklin, Kentucky
+Morgan City
+Mount Kisco
+Lighthouse Point
+Summit, Illinois
+Hartland
+Versailles
+Jackson, Wyoming
+Snohomish
+Kaufman
+Nanticoke
+Worth
+Vermilion
+Bedford Heights
+Placerville
+Mount Airy, North Carolina | Mount Airy
+Port Townsend
+Mont Belvieu
+Vernal
+La Grange, Kentucky
+Darby
+Magnolia, Arkansas | Magnolia
+Farmington, Arkansas
+Sandpoint
+Atoka
+Tipp City
+Piedmont, California | Piedmont
+Reedsburg
+Bay St. Louis
+Airmont
+Kennedale
+Sierra Madre
+York, South Carolina
+Boaz
+Morro Bay
+Alachua
+Bellmead
+Somers Point
+Barrington, Illinois | Barrington
+Bluffton, Indiana
+Monroe, Wisconsin
+Northampton, Pennsylvania
+Little Canada
+East Rutherford
+Waverly
+Wasilla
+Warr Acres
+Sonoma
+Crestwood, Illinois
+Rio Vista
+Taylorville
+Mahomet
+Avon Park
+Cedartown
+Corning, New York | Corning
+Garden City, Georgia
+Freeport, Texas
+Bel Air
+Lago Vista
+Reading, Ohio
+Richmond Heights, Ohio | Richmond Heights
+Paris, Tennessee
+Clinton, Tennessee
+Española
+Silverton
+Beverly Hills, Michigan
+Alpine, Utah | Alpine
+Cadillac
+Winchester, Tennessee
+Morehead City
+Lyons
+River Grove
+Rainbow City
+Harrisburg, South Dakota
+South Amboy
+Fort Lupton
+Glenwood Springs
+Forest Acres
+Helotes
+Town of Pecos
+Newport, Oregon
+Cody
+Kendallville
+Galion
+Bellefontaine Neighbors
+Galena Park
+Canandaigua
+Farmersville, California | Farmersville
+Robstown
+Vienna, West Virginia
+Bogalusa
+Ellisville
+Columbia, Pennsylvania
+Sweet Home
+Sellersburg
+Jesup
+Berwick
+Valley
+Bel Aire
+Riverdale, Illinois
+Safford
+Columbia City
+Munhall
+Waldwick
+Monett
+Burlington, New Jersey
+Watervliet
+Sanger, Texas
+New Hyde Park
+Dayton, Texas
+Wood River
+Flat Rock
+Hillsdale, New Jersey | Hillsdale
+New Square
+Warrenton, Virginia | Warrenton
+St. Albans, West Virginia | St. Albans
+Josephine
+Shasta Lake
+Clay
+Independence, Oregon
+Wabash
+Hackettstown
+Mooresville, Indiana
+Dade City
+Maywood, New Jersey
+Groton
+Mascotte
+Cairo
+Ironton
+Winfield, Illinois
+Brooksville
+Sweetwater, Texas
+San Elizario
+Kinnelon
+Cleveland, Mississippi
+Woodbury, New Jersey
+Paris, Kentucky
+Camden, Arkansas
+Mission, Kansas
+Exeter, California | Exeter
+Kennett
+Lincoln City
+Montvale
+Auburn, Georgia
+Hermantown
+Lake Alfred
+Molalla
+Fairmont, Minnesota
+East Rockaway
+Maryville, Missouri
+Decatur, Indiana
+Alpena
+Carroll
+Windsor, Wisconsin
+Ingleside
+Raymondville
+Green Cove Springs
+Baker City
+Aberdeen, North Carolina
+Marathon
+Canal Winchester
+Cambridge, Ohio
+Hailey
+Elkhorn
+Highland, Illinois
+Harrisonville
+Mechanicsburg
+Chatham, New Jersey
+Paradise
+Detroit Lakes
+Blanchard
+Oneida
+Lancaster, New York
+Willoughby Hills
+St. Anthony
+Sparta, Wisconsin | Sparta
+Whitehouse, Texas
+Bristol, Pennsylvania
+North Bend, Oregon | North Bend
+Cape Canaveral
+Portage, Wisconsin
+Collinsville, Oklahoma
+Rye Brook
+Middletown, Kentucky
+Cleveland, Texas
+Fort Madison
+Corte Madera
+Commerce, Texas
+Greencastle
+College Place
+Sturgeon Bay
+Arkadelphia
+Washington, North Carolina
+Navasota
+Massena
+Howell
+Gibsonville
+Louisville, Ohio
+Marysville, Michigan
+Yazoo City
+Eagle Point
+Mount Airy, Maryland
+Thomaston
+Mayfield
+Alamosa
+Hamburg
+Astoria
+Struthers
+Keansburg
+Bogota
+Orange Cove
+Delta
+Amityville
+Greenwood, Arkansas
+Peru, Illinois
+Hillsborough, North Carolina
+DuPont
+Middletown, Pennsylvania
+Muskegon Heights
+Matawan
+Cedar Hills
+Woodway
+Vernon, Texas | Vernon
+West Point, Mississippi
+Hooper
+Grosse Pointe Farms
+Pryor Creek
+Southside
+Wapakoneta
+Anaconda
+Shawano
+Lititz
+Hawthorn Woods
+Bladensburg
+Warrenton, Missouri
+Morrisville, Pennsylvania
+Cordele
+Bondurant
+Bridge City
+Madeira
+Brewer
+Scott
+Marble Falls
+Clarksville, Arkansas
+Sauk Village
+Lancaster, South Carolina
+Sedona
+Tomah
+Brentwood, Pennsylvania
+Vidor
+Arden Hills
+Harrodsburg
+Malibu
+Park Ridge, New Jersey
+Fallon
+East Liverpool
+Wesley Chapel
+North College Hill
+Fruitland Park
+Toccoa
+Providence, Utah
+Canonsburg
+Elsmere, Kentucky | Elsmere
+Keokuk
+Centerville, Georgia
+Clinton, Missouri
+Harvard
+DeRidder
+Berlin, New Hampshire | Berlin
+Rochelle
+Sunbury, Pennsylvania | Sunbury
+Itasca
+Fairfield, Alabama
+Oak Grove, Minnesota | Oak Grove
+Thompson's Station
+Florence, Oregon
+Live Oak, California
+Monroe, New York
+Park City, Kansas | Park City
+Minnetrista
+Leonia
+Oakwood, Ohio | Oakwood
+Diamondhead
+Duvall
+East Stroudsburg
+Uniontown
+Grinnell
+Piedmont, Oklahoma
+Bridgeport, West Virginia
+Seneca
+Palm Beach
+Stanwood
+Rensselaer, New York | Rensselaer
+Sheffield
+Angier
+Guntersville
+Merrill
+LaSalle
+Jacinto City
+Girard
+Sugar Grove
+Brunswick, Maryland
+Denham Springs
+Beebe
+Altoona, Wisconsin
+Caldwell, New Jersey
+Dacula
+Oak Grove, Missouri
+Angola
+Whitefish
+Flossmoor
+Joshua
+Steger
+Hampton, Georgia
+Pleasant Grove, Alabama
+Ventnor City
+Capitola
+Oak Island
+Tuscumbia
+Charles
+Laurens
+Parsons
+Perkasie
+Fultondale
+Charlotte, Michigan
+Alma, Michigan | Alma
+Commerce, Georgia
+Oil City
+Brownsville, Tennessee
+Lynwood, Illinois
+Livingston, Montana
+Clanton
+Silver City
+Fredonia
+Ione
+Millersville, Pennsylvania | Millersville
+Little Falls
+The Village
+Corcoran, Minnesota
+Conshohocken
+Hampshire
+Havre
+Waterford, California | Waterford
+Booneville
+Cresskill
+Plain City
+Greenville, Michigan
+Mascoutah
+Othello
+Quakertown
+Jennings, Louisiana
+Shelby, Ohio
+Delavan
+Tolleson
+Fairfield, Iowa
+Fort Valley
+Baxter
+Gypsum
+Absecon
+Gretna, Nebraska
+Riverdale, Utah
+Bethalto
+Camden, South Carolina
+Lapeer
+Manteno
+Milliken
+Poteau
+Pearsall
+Seaford
+Plymouth, Michigan
+Bernalillo
+Bluefield
+McFarland, Wisconsin
+Winfield, Indiana
+Travelers Rest
+Liberty, Texas
+Hondo
+Willowbrook
+Cortez
+Haledon
+Lake Park
+Ogdensburg
+Chillicothe, Missouri
+Savoy
+Smithfield, Virginia
+Grandview Heights
+Floresville
+Jefferson City, Tennessee
+Des Peres
+Economy
+Parkville
+Richmond Heights, Missouri
+North Haledon
+Gilberts
+Sunset Hills
+Washington Terrace
+Augusta, Kansas
+Aubrey
+Mound
+Arab
+Warren, Pennsylvania
+Westlake, Florida
+Clayton, New Jersey
+Hillsboro, Texas
+Eunice
+Waseca
+Decatur, Texas
+Hillview
+Sunnyvale, Texas
+Aliquippa
+Saline
+Prairie Grove
+Oxford, North Carolina
+Nibley
+Sheffield Lake
+Prairie View
+Pitman
+Skiatook
+Pleasant Hill, Missouri
+St. Francis, Wisconsin | St. Francis
+Orange Park
+Riverside, Illinois
+Conover
+Olivette
+Ladue
+Grants
+Cottage Grove, Wisconsin
+Boonton
+Newark, New York
+Harahan
+Indian Harbour Beach
+Milton, Washington
+Bastrop, Louisiana
+East Grand Forks
+Anthony
+Emmett
+Collingdale
+Lucas
+Ecorse
+Purcellville
+Orting
+Rice Lake
+Fitzgerald
+Tiburon
+Craig
+Venus
+Georgetown, South Carolina
+Sioux Center
+Ellsworth
+Sunbury, Ohio
+Enoch
+Guadalupe, California | Guadalupe
+Aransas Pass
+Franklin, New Hampshire
+Bath, Maine | Bath
+Ephrata, Washington
+Beaver Falls
+Audubon
+Signal Mountain
+Plymouth, Wisconsin
+Lake Geneva
+Rockingham
+Graham, Texas
+Dunn
+Payette
+Pulaski, Virginia | Pulaski
+Wyoming, Ohio
+Benton Harbor
+Charlestown
+Thief River Falls
+Orange Beach
+Sallisaw
+Middlesborough
+Lochbuie
+Wharton, Texas | Wharton
+Firebaugh
+Highland Park, Texas
+Andalusia
+Brownfield
+Harwood Heights
+North Bend, Washington
+Park Hills
+Fort Mitchell
+Wolfforth
+Carbondale, Pennsylvania
+Glencoe, Illinois | Glencoe
+Santa Clara, Utah
+Hoquiam
+Tuttle
+Los Fresnos
+Cloverdale
+Presque Isle
+Lake Villa
+New Paltz
+Maysville
+Sheboygan Falls
+Clarendon Hills
+Napoleon
+Selah
+Olmsted Falls
+Monona
+Closter
+Upper Saddle River
+Tuskegee
+Old Forge
+Indianola, Mississippi
+Sutherlin
+St. Francis, Minnesota
+Toppenish
+West Long Branch
+Cheviot
+Big Rapids
+Hoschton
+Newberry, Florida
+Tecumseh, Michigan | Tecumseh
+Oberlin
+Kenilworth
+Monmouth, Illinois
+Hatboro
+Perryville
+Park City, Utah
+Covington, Tennessee
+Chanute
+Farmingdale
+Bryan, Ohio
+West Dundee
+Houghton
+Highland Heights, Ohio | Highland Heights
+Bay Minette
+St. Pete Beach
+Springfield, Florida
+Mukwonago
+Albertville, Minnesota
+Gering
+Richland Hills
+Elwood
+Princeton, Indiana
+Rock Falls
+Port Jervis
+Raritan
+Quincy, Washington
+Waukesha, Wisconsin
+Edgewood, Kentucky
+Center Line
+Lock Haven
+Mount Pleasant, Iowa
+Northfield, New Jersey
+Black Mountain
+Jeannette
+Stayton
+Newton, New Jersey
+Corrales
+Carl Junction
+Richfield, Utah
+Franklin, Virginia
+Malverne
+Senatobia
+Clinton, North Carolina
+Cusseta-Chattahoochee County
+Winslow
+Bee Cave
+Orrville
+Coffeyville
+Waite Park
+Miles City
+Hope
+Runnemede
+Hastings-on-Hudson
+Los Altos Hills
+Glenwood, Illinois | Glenwood
+Maryville, Illinois
+Kronenwetter
+Jerseyville
+Wagoner
+Nevada, Missouri | Nevada
+St. Marys, Ohio
+Pulaski, Tennessee
+Cushing
+Lewistown, Pennsylvania | Lewistown
+Downingtown
+Orland
+Roxboro
+Dalhart
+Fletcher
+Price
+Milan, Tennessee | Milan
+Gettysburg
+Brookhaven, Pennsylvania
+Atmore
+Olney
+Crete, Illinois | Crete
+Long Grove
+Brazil
+Austell
+Dunellen
+Doylestown
+Eaton, Ohio | Eaton
+Jackson, Wisconsin
+Sitka
+Mount Joy
+Westwego
+Hood River
+Gonzales, California
+Mount Rainier
+Winnemucca
+Port Jefferson
+Wickenburg
+Clinton, Oklahoma
+Orono
+Oradell
+Georgetown, Delaware
+York, Nebraska
+Abingdon
+Croton-on-Hudson
+Monticello, Arkansas
+Cuero
+Mason, Michigan
+Socorro, New Mexico
+Corning, California
+Glen Ridge
+Taneytown
+Scappoose
+Macclenny
+Basehor
+Highland Park, Michigan
+Rhinelander
+Winooski
+New Prague
+Spotswood
+Woodfin
+Umatilla
+South Weber
+Helena-West Helena
+Sequim
+Denison, Iowa
+Winters
+Barre
+Pleasant Hills
+Kirby
+Perry, Iowa
+Hutchins
+Camp Hill
+Swissvale
+Newport, Arkansas
+Independence, Kansas
+Mahtomedi
+Virginia
+Butler, New Jersey
+Flushing
+Menominee
+Somers
+Farr West
+Quincy, Florida
+Wilson, Pennsylvania
+Siler City
+Bellevue, Ohio
+Wahpeton
+Hillside
+Lexington, Tennessee
+Wytheville
+Wyoming, Minnesota
+Butner
+Lincoln, Alabama
+Oak Brook
+North Bay Village
+Brevard
+Magnolia, Texas
+Trinidad
+Tyrone, Georgia | Tyrone
+Brentwood, Missouri
+Marshfield, Missouri
+Union, South Carolina
+Woodlake
+Cumberland, Indiana
+Antigo
+Pilot Point
+Hughson
+Island Lake
+Tontitown
+Arcadia, Florida
+Fanwood
+Maplewood, Missouri
+Fort Stockton
+Paris, Illinois
+Berkeley, Missouri
+Hornell
+Johnstown, New York
+Potsdam
+Tea
+Woodland Park, Colorado
+Van Alstyne
+Castle Shannon
+Hillsdale, Michigan
+Blair
+South Beloit
+Lampasas
+Nolanville
+Ashland, Virginia
+Silvis
+King
+Vinton, Virginia | Vinton
+Bernardsville
+Hudsonville
+Lincolnshire
+Bonner Springs
+Rolling Hills Estates
+Ketchikan
+Union, Kentucky
+Sealy
+Ashland, Wisconsin
+Kenai
+Harrisburg, Illinois
+Dahlonega
+Clinton, South Carolina
+Alliance, Nebraska
+Corbin
+Bedford, Virginia
+Pismo Beach
+Three Rivers
+Brighton, Michigan
+Oak Ridge, North Carolina
+Park City, Illinois
+St. Joseph, Michigan
+Ocean Shores
+Seward
+Millsboro
+Great Neck Plaza
+Bellevue, Pennsylvania
+Wynne
+Grand Blanc
+Montevallo
+Broadview
+Rockton
+Boonville, Missouri | Boonville
+Bloomingdale, New Jersey
+Grand Ledge
+Maize
+Lake Dallas
+Dexter
+Perryton
+Round Lake Park
+Humboldt
+Oak Grove, Kentucky
+Pinson
+Madras
+Latrobe
+Pacific, Missouri | Pacific
+Montpelier
+Dayton, Tennessee
+Dormont
+Webster City
+Jefferson, Wisconsin
+Kenton
+Villa Hills
+Inverness, Florida | Inverness
+South Boston
+Delano, Minnesota
+St. Johns
+Carnegie
+Southwest Ranches
+Lexington, Virginia
+Chehalis
+Palmyra, Pennsylvania | Palmyra
+Robertsdale
+Geneseo, New York | Geneseo
+New Albany, Mississippi
+Ponchatoula
+Bremen
+Noble
+Crete, Nebraska
+Fowler
+Rawlins
+Hales Corners
+Ripon, Wisconsin
+Marengo
+Brockport
+Kill Devil Hills
+Seminole, Texas
+Crandall
+Jersey Village
+New London, Wisconsin
+Mount Horeb
+Hitchcock
+Campbell, Ohio
+Pittston
+Isanti
+Yreka
+Grove City, Pennsylvania
+Savannah, Tennessee
+Belle Isle
+Aurora, Missouri
+Valley Center
+Addis
+Colonie
+Princeton, Illinois
+Palmyra, New Jersey
+Clover
+Moundsville
+Brigantine
+Breaux Bridge
+Willis
+London, Kentucky
+Ludington
+Alamo Heights
+Belle Plaine
+Richland, Mississippi
+Oak Hill
+Berlin, New Jersey
+Pocahontas
+Shorewood, Minnesota
+Wharton, New Jersey
+Haddon Heights
+Pelham, New York
+Archbald
+Clewiston
+Farmville
+New Cumberland
+Belen
+Old
+Lamar
+Mount Sterling
+Canfield
+Baldwinsville
+Ruidoso
+Bennettsville
+Bellbrook
+Kimberly, Wisconsin | Kimberly
+Freeport, Florida
+Wellington, Kansas
+Alvarado
+Wetumpka
+Sebastopol
+Hubbard
+Trumann
+Stuttgart
+Williston Park
+Nebraska City
+Jasper, Texas
+Nyack
+Westlake Village
+Mills River
+Fort Scott
+Ripley, Tennessee | Ripley
+Hastings, Michigan
+Ilion
+Nephi
+Briarcliff Manor
+Scottsburg
+Ojai
+Albion, Michigan | Albion
+Catoosa
+Knoxville, Iowa
+Greenville, Illinois
+Iron Mountain
+River Oaks
+Vernon, Wisconsin
+Medina, Minnesota
+Independence, Ohio
+Russellville, Kentucky
+Bradford
+Tell City
+Marion, North Carolina
+Flatwoods
+Willow Park
+Swainsboro
+Hiawatha
+Wauseon
+Monahans
+Inverness, Illinois
+Fairfax, California
+Decorah
+Forest City
+Hapeville
+St. Louis, Michigan
+Selma, North Carolina
+Batesville, Indiana
+Grove
+Lake Hallie
+Escalon
+Huron, California
+Seminole, Oklahoma
+Pleasantville, New York
+Lindale
+Sandwich
+Strasburg
+Lander
+Crookston
+Hartsville, South Carolina
+Emerson
+Hurricane, West Virginia
+Ellwood City
+Longboat Key
+Kasson
+Cotati
+Mountainside
+Riverdale Park
+Obetz
+Cameron, Missouri | Cameron
+DeFuniak Springs
+Bulverde
+Northport, New York
+Creston
+Bloomfield, New Mexico | Bloomfield
+Cedarhurst
+Hudson Falls
+Devils Lake
+Perry, Florida
+East Hills
+Washington, New Jersey
+Batesville, Mississippi
+Heber Springs
+Unionville
+Caribou
+Walled Lake
+St. James
+Delafield
+Church Hill
+Scotia
+Mabank
+Marianna
+Souderton
+White Oak, Pennsylvania | White Oak
+Justin
+Robinson, Illinois
+Rib Mountain
+Eagle, Colorado
+Trinity
+Pikeville
+Washington, Iowa
+Gridley
+Ward
+Ridley Park
+DuBois
+Live Oak, Florida
+Oakwood, Georgia
+Lacy-Lakeview
+Gonzales, Texas
+Keyport
+Blythewood
+Baldwin, Minnesota
+Sultan
+Junction City, Oregon
+La Feria
+Glenolden
+Fruitland, Idaho | Fruitland
+Harrah
+Laurel, Montana
+Stratford
+Carver
+Herkimer
+Morrilton
+Monticello, New York
+Hempstead, Texas
+Globe
+Clarkston, Washington
+Union, Ohio
+La Follette
+Greenbrier, Tennessee | Greenbrier
+Logan, Ohio
+North Riverside
+LaFayette
+Rumson
+McCook
+Tiffin, Iowa
+Barrington, New Jersey
+Harrisville
+Margaret
+Page
+Taylor Mill
+Rockland
+Manorhaven
+Gun Barrel City
+Spring Lake Park
+West Miami
+Aledo
+Mentor-on-the-Lake
+Allendale
+Keene, Texas
+Vandalia, Illinois
+West Frankfort
+Lyman
+Milltown
+Adel, Iowa | Adel
+Delphos
+Donaldsonville
+Seaside, Oregon
+Mexia
+Elburn
+De Soto, Kansas
+Fayetteville, Tennessee
+Gulf Breeze
+Pacific, Washington
+Linwood
+Dunbar
+Newport, Tennessee
+Waveland
+Mead
+Marvin
+Midland Park
+Youngtown
+Salem, Illinois
+Roosevelt
+Purcell
+Mulvane
+Milton-Freewater
+Tuckahoe
+Cortland, Ohio
+Oneonta, Alabama
+Neptune Beach
+University Park, Illinois
+Sausalito
+Vine Grove
+Leitchfield
+Charles City
+Loomis
+Horace
+Munford
+Rayne
+Taft
+Jonesborough
+Belfast
+Jordan
+St. Gabriel
+Frostburg
+Black Diamond
+Murphysboro
+Nevada, Iowa
+South Lebanon
+Loudon
+Atherton
+Fircrest
+Plattsmouth
+Islamorada, Village of Islands
+Eldridge
+Fort Bragg
+Ambridge
+Sullivan
+Burnet
+St. Albans, Vermont
+Walden
+Idabel
+Tamaqua
+Kirtland
+Bridgewater, Virginia
+Sturgis, South Dakota
+Lynchburg, Moore County
+Mount Healthy
+Bridgeport, Texas
+Greenville, Alabama
+Oak Point
+Willard, Missouri | Willard
+Zimmerman
+Snowflake
+Stickney
+Mendota, Illinois
+Canton, New York
+Kennett Square
+Pepper Pike
+Nappanee
+Hickory Creek
+Boiling Spring Lakes
+Carolina Beach
+Mammoth Lakes
+La Junta
+Huntingdon
+Philadelphia, Mississippi
+Ranson
+Sturtevant
+Satsuma
+Stewartville
+Chester, Illinois
+Lawrence, New York
+St. Joseph, Minnesota
+Dacono
+Ellettsville
+Ocean City, Maryland
+Ambler
+Gunnison
+Clifton Heights
+Indiantown
+North Caldwell
+River Rouge
+St. Augustine Beach
+Krum
+Volo
+Marshall, Michigan
+Schuyler
+Clinton, Illinois
+Lanett
+Bayville
+Folcroft
+Morehead
+North Syracuse
+Calumet Park
+Hamilton, Alabama
+Wilmer
+Valley Park
+Shamokin
+Thomson
+Hillsboro, Ohio
+High Springs
+Carbondale, Colorado
+Columbiana, Ohio | Columbiana
+Larchmont
+Eatonton
+New Haven, Michigan
+Byron, Minnesota | Byron
+Opp
+Litchfield Park
+Mount Carmel, Illinois | Mount Carmel
+Kosciusko
+Cottleville
+Palmer, Alaska
+Sweetwater, Tennessee
+Cave Springs
+Lebanon, Kentucky
+Garrett
+Ontario, Ohio
+Boonville, Indiana
+Old Tappan
+Roeland Park
+Atlantic
+Buena Vista
+Galax
+Orland Hills
+Upper Sandusky
+Belpre
+Monessen
+Lake Mills
+Prosser
+Steilacoom
+Greenbrier, Arkansas
+Demopolis
+Carthage, Texas
+Cold Spring
+Goddard
+Bonne Terre
+Rockaway
+Polk City
+Moraine
+Bethel
+Elkins
+Union Gap
+Silsbee
+Woodland, Washington
+Blakely, Pennsylvania | Blakely
+Normandy Park
+Litchfield, Illinois | Litchfield
+Pigeon Forge
+Brier
+Henderson, Tennessee
+Catasauqua
+Morris Plains
+Huron, Ohio
+Fox Point
+Watchung
+Crestwood, Kentucky
+Oakmont
+Cynthiana
+Pratt
+Powell, Wyoming
+Connellsville
+Byron, Georgia
+Temple, Georgia
+Stone Mountain
+Swarthmore
+North Vernon
+Benton, Illinois
+Abilene, Kansas
+Black Jack
+Iowa Park
+Oceanport
+Norwich, New York
+Everman
+Warwick, New York
+Irvington
+Litchfield, Minnesota
+De Soto, Missouri
+Taos
+Oakdale, Louisiana
+Columbia, Mississippi
+Winthrop Harbor
+Red Lion
+Cherryville
+Huntingburg
+Milford, Michigan
+Colusa
+Belleview
+Eudora
+Geneseo, Illinois
+Bronxville
+Walkersville
+Penitas
+Slinger
+Aspen
+Wesley Hills
+Walker, Louisiana
+Blaine, Washington
+Douglas, Wyoming
+Orange City, Iowa
+Chesapeake Beach
+Parker, Texas
+Rupert
+Pass Christian
+Milton, Pennsylvania
+Prospect Park, New Jersey | Prospect Park
+Osceola, Arkansas | Osceola
+Lakemoor
+Johnsburg
+St. John, Missouri
+Millersville, Tennessee
+Milford, Ohio
+Sidney, Nebraska
+Brookings, Oregon
+Valley City
+Solvay
+Salem, Indiana
+Pembroke Park
+Dundee, Florida | Dundee
+Glenarden
+Roseland
+Eagle Lake
+Carlstadt
+Prospect Park, Pennsylvania
+Dumfries
+McGregor
+Tecumseh, Oklahoma
+Holly Springs, Mississippi
+Treasure Island
+Ephraim
+Dallas, North Carolina
+Cherry Hills Village
+Amory
+Ralston
+Wilmore
+Watford City
+Argyle
+Bloomfield, Wisconsin
+Rossford
+Peculiar
+Clyde
+Battlefield
+West View
+Elm Grove
+Waupaca
+Crockett
+Highland Heights, Kentucky
+Wayne, Nebraska
+Twin Lakes
+Thurmont
+Homer
+Paulsboro
+Barnesville
+Steelton
+Greenwood, Missouri
+Rockford, Michigan
+Independence, Iowa
+Warrenton, Oregon
+Gladewater
+Sanibel
+Kingston, Tennessee
+Tequesta
+Talent
+Mount Vernon, Indiana
+Mocksville
+Hampstead
+Lauderdale-by-the-Sea
+Senoia
+Horseheads
+Huntington Woods
+Nitro
+Countryside
+Semmes
+Braidwood
+Granville
+Weiser
+Sheridan, Oregon
+Fort Wright
+Pevely
+Portland, Indiana
+Jackson, Ohio
+Taylor, Pennsylvania
+Shrewsbury
+Dillon
+Perry, Utah
+Franklin, Louisiana
+Sidney, Montana
+Morrow
+Tonganoxie
+Gardiner
+Torrington, Wyoming
+Ishpeming
+Elsmere, Delaware
+Woodcliff Lake
+Harriman
+White Oak, Texas
+Hillsboro, Illinois
+Avon, Colorado
+Lewistown, Montana
+Preston
+Ville Platte
+Rushville
+Princeton, Kentucky
+Chickasaw
+Cheverly
+Edgewood, New Mexico
+Manistee
+Pauls Valley
+Pontotoc
+Hellertown
+Stokesdale
+East Rochester
+Rochester, Indiana
+Loxley
+Willard, Ohio
+Little Silver
+South Williamsport
+Kaser
+Edgerton
+Walkertown
+Locust
+Rittman
+Willows
+Forest Hills
+The Village of Indian Hill
+Bowie, Texas
+Gustine
+Fair Haven
+Nazareth
+Aztec
+Brookshire
+Dunlap
+Edna
+Gas City
+Monticello, Illinois
+Darlington
+Alma, Arkansas
+Madison, South Dakota
+Glendale, Missouri
+Wappingers Falls
+Martins Ferry
+Jonesboro, Georgia
+De Queen
+Waterville, Ohio
+Asbury
+Chillicothe, Illinois
+Blackwell
+Marion, South Carolina
+Maquoketa
+Woodruff
+Waterford, Wisconsin
+Milton, Wisconsin
+Odenville
+Bay Harbor Islands
+Rainsville
+Lafayette, Tennessee
+Erwin
+Kermit
+Northville
+Calipatria
+Midway, Utah | Midway
+Dundee, Michigan
+Hightstown
+Fruitland, Maryland
+Woodstock, Virginia
+Crescent City
+Belding
+Brookville
+Sharon Hill
+Corry
+Moosic
+Alpine, Texas
+Mount Arlington
+Salida
+Grant-Valkaria
+Dickson City
+Dayton, Kentucky
+Milan, Michigan
+Sheridan, Colorado
+Richmond, Missouri
+Sinton
+Starke
+Chisago City
+Manasquan
+Fruit Heights
+Raton
+Truth or Consequences
+East Aurora
+Germantown, Ohio
+Solvang
+Poolesville
+Lake City, South Carolina
+District Heights
+New Whiteland
+West Bountiful
+Pendleton, Indiana
+Richmond, Michigan
+Norwood, Pennsylvania
+Holdenville
+Louisville, Mississippi
+Luling
+Media
+Nashville, North Carolina
+Holly Ridge
+Holly
+Anamosa
+Yoakum
+Franklin, Pennsylvania
+Hartford City
+Plaquemine
+Verdigris
+Oxford, Pennsylvania
+Pontoon Beach
+Carlisle, Ohio
+Jackson, Georgia
+Whiteland
+Mount Zion
+Paola
+Clairton
+Port Clinton
+Sandy Oaks
+Hilton
+Crystal City
+Hamlet
+Jarrell
+Walton
+Bellefonte
+Medina, New York
+Wright City
+Adel, Georgia
+Belmar
+Eaton, Colorado
+Bellevue, Kentucky
+Albion, New York
+Carterville
+Evansville, Wisconsin
+Bessemer City
+St. Clair
+Coal City
+Swartz Creek
+West Jefferson
+Somerdale
+Elsa
+Jamesburg
+Groveport
+Norwood, New Jersey
+Somerset, Pennsylvania
+Estacada
+Medina, Tennessee
+Berryville
+Okeechobee
+Windcrest
+Stroudsburg
+Estherville
+Attalla
+Geneva, Ohio
+Bartonville
+Plymouth, Pennsylvania
+Kimberly, Idaho
+Pleasant View, Tennessee
+Wake Village
+Pahokee
+Central City
+Belle Fourche
+Edinboro
+Los Ranchos de Albuquerque
+Crafton
+Willow Springs
+Hyde Park
+Estes Park
+Petoskey
+Peoria Heights
+Grafton, Ohio
+Webster, New York
+Bridgeport, Pennsylvania
+Monroeville, Alabama
+Rigby
+Oelwein
+Rogersville
+New Holland
+LaBelle
+Columbia Falls
+Clearfield, Pennsylvania
+Sheridan, Indiana
+Goshen, New York
+Clementon
+Metropolis
+New Castle, Delaware
+Dowagiac
+Odessa, Missouri
+Hudson, New York
+Monticello, Kentucky
+Salamanca
+Caddo Mills
+Cramerton
+Kings Point
+Union Beach
+DeWitt
+Philomath
+Dos Palos
+Beardstown
+Thatcher
+Buckley
+Rockdale
+Slaton
+Rensselaer, Indiana
+Covington, Virginia
+Winston
+Osceola, Iowa
+Littlefield
+Chestertown
+New Hempstead
+Polson
+Hollywood, South Carolina
+Childress
+Ashland City
+Archer Lodge
+Villa Park, California
+Credit River
+Washingtonville
+Tarrant
+Zeeland
+McKenzie
+Glencoe, Minnesota
+Northfield, Illinois
+Pelham Manor
+McLendon-Chisholm
+Rothschild
+McKees Rocks
+East Alton
+Henryetta
+Smithville, Tennessee
+Shippensburg
+Palmerton
+Wilmington, Illinois
+North Kansas City
+Mena
+Rockwood
+Headland
+St. Robert
+Marlin
+Springville, Alabama
+Smiths Station
+Monticello, Indiana
+Flagler Beach
+Wonder Lake
+Holtville
+Surfside
+Berlin, Wisconsin
+Exeter, Pennsylvania
+Hiram
+Cicero, Indiana
+Mount Carmel, Pennsylvania
+Princeton, West Virginia
+Douglass Hills
+Sheldon
+Eastman
+Grayson
+Du Quoin
+Rusk
+Creswell
+Patterson, Louisiana
+Lake Bluff
+Waynesville, Missouri
+Punxsutawney
+Deer Park, Ohio
+Trenton, Missouri
+Marion, Virginia
+Holdrege
+Sunset
+Genoa
+Bath, New York
+Shillington
+Carolina Shores
+Mount Carmel, Tennessee
+Mineola, Texas
+Social Circle
+White Hall
+Benson
+Macon, Missouri
+Farmersville, Texas
+Williams
+Spring Grove
+Spirit Lake
+New Carlisle
+Newport, Minnesota
+Ulysses
+Winterset
+Tallulah
+Waynesboro, Georgia
+Whispering Pines
+New Brighton, Pennsylvania
+Granite Shoals
+Grosse Pointe
+Colby
+Cameron, Texas
+Selinsgrove
+Wellston
+Walterboro
+North Hills
+International Falls
+Princeton, Minnesota
+Primera
+Walnut Ridge
+Atlanta, Texas
+Williamsville
+Johnstown, Ohio
+Hollidaysburg
+Carlinville
+Cornelia
+Monaca
+Barling
+Hamilton, Montana
+Anadarko
+Emporia, Virginia
+McRae-Helena
+Roanoke, Alabama
+Forest
+Sylvester
+Madisonville, Tennessee
+Manchester, Maryland
+Glencoe, Alabama
+North Fond du Lac
+Giddings
+Becker
+Vinita
+Chelsea, Michigan
+Sansom Park
+Silverthorne
+Canal Fulton
+Spring Valley, Illinois
+Prairie du Chien
+Greenville, Pennsylvania
+Sheridan, Arkansas
+Posen
+Herculaneum
+Jasper, Georgia
+Columbus, Wisconsin
+Sandersville
+St. Paul Park
+Olyphant
+Garwood
+Salem, New Jersey
+Red Oak, Iowa
+Long View
+Westville
+Livingston, Texas
+Englewood Cliffs
+Waller
+Fort Meade
+Ripley, Mississippi
+Williamsburg, Kentucky
+Deer Park, Washington
+Union Grove
+Rockmart
+Orange, Virginia
+Manchester, Iowa
+Batesburg-Leesville
+Horseshoe Bay
+Brush
+Reminderville
+Berlin, Maryland
+Montevideo
+Shallotte
+Kanab
+Hudson, Texas
+Sayre
+La Habra Heights
+Centerville, Iowa
+Fairport
+Sergeant Bluff
+Chester, South Carolina
+Summit, Wisconsin
+Highwood
+Malone
+Grambling
+Algona
+Lake City, Minnesota
+Shelley
+Port Isabel
+Bullard
+Weldon Spring
+Bristol, Wisconsin
+Elko New Market
+Louisburg
+Central, South Carolina
+Palmetto, Georgia
+West Salem
+Collegeville
+Glenwood, Iowa
+Gilmer
+Fort Myers Beach
+West Hazleton
+North Oaks
+Kodiak
+Coraopolis
+Clarinda
+Penn Yan
+Haslet
+Ayden
+Tipton
+La Crescent
+La Joya
+Schuylkill Haven
+Northwood
+Chardon
+Springfield, Michigan
+Center
+Linton
+Lone Grove
+Triana
+Lawrenceburg, Indiana
+Iola
+Lehighton
+North Manchester
+St. Martinville
+Lewisburg, Pennsylvania
+Tyrone, Pennsylvania
+Alexandria, Indiana
+Ashland, Missouri
+Eaton Rapids
+Terrell Hills
+Caruthersville
+Leesville
+Nassau Bay
+Poplar Grove
+Moab
+Springtown
+Elmsford
+Kingfisher
+Frankenmuth
+Margate City
+St. Helena
+Gladstone, Michigan
+Daytona Beach Shores
+Omak
+Mayville
+Woodside
+Madison, Georgia
+South Pasadena, Florida
+Porter
+Pleasant Garden
+Muleshoe
+Tillamook
+Birdsboro
+Cave Creek
+Buellton
+Duryea
+Blakely, Georgia
+Swoyersville
+Midland, North Carolina
+Morris, Minnesota
+Toronto
+Progreso
+Alfred
+White City
+Warren, Arkansas
+Uhrichsville
+Surf City
+Berkeley, Illinois
+South Bay
+Fox Chapel
+Veneta
+Lake Barrington
+Eureka, Illinois
+Allegan
+Winona Lake
+Diboll
+Breckenridge, Texas | Breckenridge
+Cherokee
+Monee
+Bangor, Pennsylvania
+Lonsdale
+Colville
+New Freedom
+Utica, Michigan
+Brewton
+Titusville, Pennsylvania
+West York
+Savannah, Missouri
+Columbiana, Alabama
+Sawmills
+Midway, North Carolina
+Mount Pleasant, Tennessee
+Big Stone Gap
+Adairsville
+Jackson, California
+Liberty, New York
+Kingsford
+Guadalupe, Arizona
+Godley
+Williamston
+Franklin, New Jersey
+Hugo, Oklahoma
+Tucumcari
+Connell
+Osage Beach
+Dodgeville
+Denton, Maryland
+Whitehouse, Ohio
+Falcon Heights
+Old Westbury
+South Barrington
+Canton, Texas
+Island Park
+Clarks Summit
+Wildwood, New Jersey
+Ste. Genevieve
+Saltillo
+Lakeport
+Windsor Heights
+Baxley
+Middletown, Maryland
+Pittsboro
+Buckhannon
+Harrington Park
+Richlands
+Creedmoor
+King City, Oregon
+Bolivar, Tennessee
+Redwood Falls
+Lillington
+Davison
+Lindstrom
+New Martinsville
+Sparta, Tennessee
+Nashville, Georgia
+Wadesboro
+Leonardtown
+Sea Cliff
+Chatsworth
+Milan, Illinois
+Fellsmere
+Glennville
+Wahoo
+Mechanicville
+Richland Center
+Duquesne
+Big Bear Lake
+Breckenridge, Colorado
+Port Allen
+Iowa Falls
+Pana
+Ardsley
+Vinton, Iowa
+
+## Fair to try and not counted, so they cost nothing
+Manhattan = Manhattan is part of New York.
+Queens = Queens is part of New York.
+The Bronx = The Bronx is part of New York.
+Staten Island = Staten Island is part of New York.
+Long Island = Long Island is a lot of separate towns, so it isn't one city.
+Hollywood, California = Hollywood is part of Los Angeles.
+Silicon Valley = Silicon Valley is a lot of separate cities.
+Puerto Rico = Puerto Rico isn't a city.
+Arlington, Virginia = Arlington, Virginia is a county, so it isn't counted as a city.

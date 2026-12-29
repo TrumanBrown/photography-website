@@ -1,0 +1,984 @@
+# The highest mountains on Earth, highest first, with at least 1,640 feet of their own height.
+# Wikipedia, "List of highest mountains on Earth", December 2026.
+Mount Everest | Everest | Sagarmatha | Chomolungma
+K2 | Mount Godwin-Austen | Chhogori
+Kangchenjunga | Kanchenjunga | Kangchendzonga
+Lhotse
+Makalu
+Cho Oyu
+Dhaulagiri | Dhaulagiri I
+Manaslu
+Nanga Parbat
+Annapurna | Annapurna I
+Gasherbrum I | Hidden Peak | K5
+Broad Peak
+Gasherbrum II | K4
+Shishapangma | Gosainthan
+Gyachung Kang
+Annapurna II
+Gasherbrum IV | K3
+Himalchuli
+Distaghil Sar
+Ngadi Chuli
+Khunyang Chhish
+Masherbrum | K1
+Nanda Devi
+Chomo Lonzo
+Batura Sar
+Rakaposhi
+Namcha Barwa
+Kanjut Sar
+Kamet
+Dhaulagiri II
+Saltoro Kangri | K10
+Jannu | Kumbhakarna
+Tirich Mir | Terich Mir
+Gurla Mandhata
+Saser Kangri I | K22 | Saser Kangri
+Chogolisa
+Kongur Tagh
+Shispare
+Trivor
+Gangkhar Puensum
+Gongga Shan | Minya Konka | Mount Gongga
+Annapurna III
+Skyang Kangri
+Changtse
+Kula Kangri
+Kongur Tiube
+Mamostong Kangri
+Saser Kangri II E
+Muztagh Ata
+Ismoil Somoni Peak | Communism Peak
+Saser Kangri III
+Noshaq
+Pumari Chhish
+Passu Sar
+Yukshin Gardan Sar
+Teram Kangri I
+Jongsong Peak
+Malubiting
+Gangapurna
+Jengish Chokusu | Tömür | Pik Pobedy
+K12
+Yangra | Ganesh I
+Sia Kangri
+Momhil Sar
+Kabru North
+Skil Brum
+Haramosh Peak
+Istor-o-Nal
+Ghent Kangri
+Ultar
+Rimo I
+Churen Himal
+Teram Kangri III
+Sherpi Kangri
+Labuche Kang
+Kirat Chuli
+Saraghrar
+Jomolhari | Chomo Lhari
+Chamlang
+Chongtar
+Baltoro Kangri
+Siguang Ri
+The Crown | Huang Guan Shan
+Gyala Peri
+Porong Ri
+Baintha Brakk | The Ogre
+Yutmaru Sar
+K6 | Baltistan Peak
+Kangpenqing | Gang Benchhen
+Muztagh Tower
+Mana Peak
+Diran
+Labuche Kang III | Labuche Kang East
+Putha Hiunchuli
+Apsarasas Kangri
+Mukut Parbat
+Rimo III
+Langtang Lirung
+Karjiang
+Annapurna South
+Khartaphu
+Tongshanjiabu
+Malangutti Sar
+Noijin Kangsang | Norin Kang
+Langtang Ri
+Kangphu Kang | Shimokangri
+Singhi Kangri
+Lupghar Sar
+
+## Known, and not in the ranking above
+Abi Gamin = Abi Gamin counts as part of the mountain beside it
+Aburaj
+Acatenango
+Aconcagua
+Acotango
+Adam's Peak
+Adrar des Ifoghas
+Ai-Petri
+Aiguille du Midi
+Aletschhorn
+Allalinhorn
+Alpamayo
+Alphubel
+Altyn-Tagh
+Ama Dablam
+Ambrym
+Anamudi
+Aneto
+Annapurna IV = Annapurna IV counts as part of the mountain beside it
+Antisana volcano
+Antofalla
+Antsiferov Island
+Aoba Island
+Arashiyama
+Arenal Volcano
+Arthur's Seat
+Ascraeus Mons
+Askja
+Aspromonte
+Atlasov Island
+Aukštojas Hill
+Avachinsky
+Avala
+Baba Mountain
+Babia Góra
+Bárðarbunga | Bárdarbunga
+Barbeau Peak
+Barre des Écrins
+Barren Island
+Bayuda Desert
+Beerenberg
+Belasica
+Belukha Mountain
+Ben Nevis
+Bezymianny
+Bietschhorn
+Biokovo
+Bjelašnica
+Blue Mountain Peak
+Bobotov Kuk
+Bogd Khan Mountain
+Bohemian Paradise
+Borah Peak
+Botev Peak
+Brandberg
+Brecon Beacons
+Breithorn
+Brocken
+Bükk
+Burkhan Khaldun
+Calbuco
+Campi Flegrei
+Capitol Peak
+Carrauntoohil
+Carstensz Pyramid | Puncak Jaya
+Cayambe
+Cerro Aconcagua
+Cerro Bonete
+Cerro Chirripó
+Cerro Fitz Roy | Fitz Roy
+Cerro Rico
+Cerro Torre
+Cévennes
+Chacaltaya
+Chaîne des Puys
+Chaitén
+Changabang
+Chappal Waddi
+Chatyr-Dag
+Cheekha Dar
+Chimborazo
+Cilento
+Clingmans Dome | Kuwohi
+Coma Pedrosa
+Concepción
+Copahue
+Copper Canyon
+Corcovado
+Cordillera Blanca
+Cordillera de Talamanca
+Cordillera Oriental
+Cordillera Real
+Corno Grande
+Cotopaxi
+Crestone Needle
+Croagh Patrick
+Cumbre Vieja
+Dallol
+Dempo
+Denali | McKinley
+Dent Blanche
+Dent d'Hérens
+Devils Tower
+Dhaulagiri IV = Dhaulagiri IV counts as part of the mountain beside it
+Dhaulagiri V = Dhaulagiri V counts as part of the mountain beside it
+Dhaulagiri VI = Dhaulagiri VI counts as part of the mountain beside it
+Diamond Head
+Dinara
+Doi Inthanon
+Dom
+Dufourspitze
+Durmitor
+Dykh-Tau
+Dzhugdzhur
+East Pacific Rise
+Eiger
+El Capitan
+El Chichón
+Eldfell
+Esja
+Española Island
+Fagradalsfjall
+Fansipan
+Feldberg
+Finsteraarhorn
+Floreana Island
+Fouta Djallon
+Franconian Jura
+Fruška gora
+Galdhøpiggen | Galdhopiggen
+Galeras
+Galičica
+Gannett Peak
+Gasherbrum III | K3a = Gasherbrum III counts as part of the mountain beside it
+Gauri Sankar
+Gaztelugatxe
+Gerlachovský štít
+Gimmigela Chuli | The Twins = Gimmigela Chuli counts as part of the mountain beside it
+Gjeravica
+Glittertind
+Gramos
+Gran Paradiso
+Gran Sasso
+Grand Combin
+Grand Teton
+Grandes Jorasses
+Granite Peak
+Grauspitz
+Grímsvötn
+Großer Arber | Grosser Arber
+Großvenediger | Grossvenediger
+Gross Fiescherhorn
+Grossglockner
+Gunnbjørn Fjeld | Gunnbjorn Fjeld
+Gunung Galunggung
+Gunung Raung
+Haleakala
+Half Dome
+Hanish Islands
+Hardangervidda
+Hauran
+Hayli Gubbi
+Hekla
+Hengill
+Herðubreið | Herdubreid
+High Fens
+Highland of Aldan
+Hkakabo Razi
+Hochkönig
+Hochwanner
+Hoher Dachstein
+Hoverla
+Huangshan
+Huascarán
+Huayna Picchu
+Huayna Potosí
+Huaynaputina
+Hüiten Peak
+Humphreys Peak
+Hunsrück
+Hvannadalshnúkur
+Hymettus
+Île Amsterdam
+Île Saint-Paul
+Illampu
+Illimani
+Illinizas
+Incahuasi
+Irazú Volcano
+Iremel
+Island Peak
+Iztaccíhuatl
+Jabal al-Nour
+Jabal an Nabi Shu'ayb
+Jade Dragon Snow Mountain
+Jahorina
+Jakupica
+Janq'u Uma
+Jebel Barkal
+Jebel ech Chambi
+Jebel Moussa
+Jebel Shams
+Jezercë
+Jotunheimen
+Jungfrau
+Kala Patthar
+Kanlaon Volcano
+Kata Tjuta
+Katla
+Kawah Ijen
+Kebnekaise
+Kedarnath
+Kékes
+Keli Mutubuurai
+Kelut
+Khamar-Daban
+Khan Tengri
+Khazret Sultan
+Kilauea
+Kilimanjaro | Kibo | Uhuru Peak
+King Peak
+Kings Peak
+Kinyeti
+Kithairon
+Kitzsteinhorn
+Klyuchevskaya Sopka
+Koh-e Baba
+Kopaonik
+Köpet Dag
+Korab
+Koryaksky
+Krafla
+Krakatoa
+Kras
+Krasheninnikov
+Kriváň
+Kronotsky
+Kun
+La Soufrière
+Laila Peak
+Lake Yojoa
+Lanín
+Lassen Peak
+Le Morne Brabant
+Lefka Ori
+Lenin Peak
+Lhotse Shar = Lhotse Shar counts as part of Lhotse
+Licancabur
+Llaima
+Llullaillaco
+Lobuche
+Lomnický štít
+Longs Peak
+Loreley
+Lovćen
+Lyskamm
+Machhapuchhre
+Maderas
+Maglić
+Marapi
+Marmolada
+Maromokotro
+Maroon Bells
+Massif Central
+Mátra
+Matterhorn
+Mauna Kea
+Mauna Loa
+Mawson Peak
+Mayon
+Medvednica
+Mehetia
+Mera Peak
+Mercedario
+Meron
+Meru Peak
+Midžor
+Misti
+Molamenqing = Molamenqing counts as part of the mountain beside it
+Moldoveanu Peak
+Momotombo
+Mönch
+Monkh Saridag
+Mont Blanc
+Mont Cenis
+Mont Dolent
+Mont Orohena
+Mont Ventoux
+Monte Cassino
+Monte Hacho
+Monte Perdido
+Monte Pissis
+Monte Rosa
+Monte San Giorgio
+Monte Titano
+Montjuïc
+Montserrat
+Monviso
+Morne Diablotins
+Mount Adams
+Mount Agung
+Mount Amiata
+Mount Apo
+Mount Arafat
+Mount Aragats
+Mount Ararat
+Mount Aso
+Mount Aspiring
+Mount Assiniboine
+Mount Athos
+Mount Baker
+Mount Batur
+Mount Bazardüzü
+Mount Blackburn
+Mount Bona
+Mount Bromo
+Mount Bulusan
+Mount Cameroon
+Mount Catherine
+Mount Cleveland
+Mount Cook | Aoraki
+Mount Dajti
+Mount Damavand
+Mount Elbert
+Mount Elbrus | Elbrus
+Mount Elgon
+Mount Emei
+Mount Erciyes
+Mount Erebus
+Mount Etna | Etna
+Mount Evans | Mount Blue Sky
+Mount Fairweather
+Mount Foraker
+Mount Fuji | Fujiyama
+Mount Gerizim
+Mount Gilboa
+Mount Haku
+Mount Hamiguitan
+Mount Hasan
+Mount Helicon
+Mount Hermon
+Mount Herzl
+Mount Hiei
+Mount Hombori
+Mount Hood
+Mount Hua
+Mount Hudson
+Mount Hunter
+Mount Ida
+Mount Jiuhua
+Mount Kailash
+Mount Karisimbi
+Mount Katahdin | Katahdin
+Mount Kazbek
+Mount Kenya
+Mount Kinabalu
+Mount Kirkpatrick
+Mount Kita
+Mount Kosciuszko
+Mount Kōya
+Mount Kumgang
+Mount Lebanon
+Mount Lemmon
+Mount Logan
+Mount Longonot
+Mount Lu
+Mount Lucania
+Mount Lycabettus
+Mount Marcy
+Mount Massive
+Mount Melbourne
+Mount Merapi
+Mount Meru
+Mount Mitchell
+Mount Moco
+Mount Narodnaya
+Mount Nebo
+Mount Nemrut | Nemrut
+Mount Nyangani
+Mount Nyiragongo
+Mount Obama
+Mount of Olives
+Mount Ontake
+Mount Ossa
+Mount Paektu
+Mount Parnassus
+Mount Pelée
+Mount Pico
+Mount Pinatubo
+Mount Pulag
+Mount Qasioun
+Mount Qingcheng
+Mount Rainier
+Mount Redoubt
+Mount Richard-Molard
+Mount Robson
+Mount Roraima
+Mount Ruapehu
+Mount Rushmore
+Mount Sabyinyo
+Mount Saint Elias
+Mount St. Helens
+Mount Sanford
+Mount Sanqing
+Mount Scenery
+Mount Scopus
+Mount Shasta
+Mount Shishaldin
+Mount Sidley
+Mount Sinai | Jebel Musa
+Mount Snowdon | Snowdon | Yr Wyddfa
+Mount Song
+Mount Steele
+Mount Süphan
+Mount Suribachi
+Mount Tabor
+Mount Tabwemasana
+Mount Taftan
+Mount Tahan
+Mount Tahat
+Mount Tai
+Mount Takao
+Mount Tambora
+Mount Taranaki | Taranaki | Mount Egmont
+Mount Tarawera
+Mount Temple
+Mount Terror
+Mount Tongariro
+Mount Uhud
+Mount Waddington
+Mount Washington
+Mount Whitney
+Mount Wilhelm
+Mount Wutai
+Mount Yamantau
+Mount Yasur
+Mount Yōtei
+Mount Zion
+Mountain Merbabu
+Mountain Slamet
+Mousa Ali
+Mugalzhar
+Mulhacén
+Murovdagh
+Musala
+Nangpai Gosum = Nangpai Gosum counts as part of the mountain beside it
+Nevado del Huila
+Nevado del Ruiz
+Nevado del Tolima
+Nevado Mismi
+Nevado Sajama
+Nevado Tres Cruces
+Newtontoppen
+Novarupta
+Nun
+Nuptse = Nuptse counts as part of the mountain beside it
+Obshchy Syrt
+Odenwald
+Ojos del Salado
+Ol Doinyo Lengai
+Olympus Mons
+Olympus | Mount Olympus
+Öræfajökull | Öraefajökull
+Orizaba | Pico de Orizaba | Citlaltepetl
+Ortler
+Osogovo
+Osorno
+Pacaya
+Pangaion
+Parícutin
+Parinacota
+Parnitha
+Peak Ozodi
+Pelion
+Penteliko Mountain
+Petřín
+Phnom Aural
+Phou Bia
+Pichincha
+Pichincha Volcano
+Pico Almanzor
+Pico Basilé
+Pico Bolívar
+Pico Cristóbal Colón
+Pico da Bandeira
+Pico da Neblina
+Pico de São Tomé
+Pico Duarte
+Pico Ruivo
+Pico Turquino
+Picos de Europa
+Pidurutalagala
+Pieniny
+Pikes Peak
+Pilatus | Mount Pilatus
+Pinta Island
+Pir Panjal
+Pirin
+Piton de la Fournaise
+Piton des Neiges
+Pitons
+Piz Bernina
+Piz Buin
+Piz Palü
+Pomerape
+Popa Hill
+Popocatépetl
+Porak
+Pumori
+Puncak Mandala
+Puy de Dôme
+Puy de Sancy
+Puyehue-Cordón Caulle
+Qinling
+Quilotoa
+Qurnat as Sawda'
+Ras Dashen
+Reventador
+Rheinwaldhorn
+Rif
+Rigi
+Rila
+Rimpfischhorn
+Rinjani
+Roman-Kosh
+Rysy
+Sabalan
+Sahand
+San Miguel
+Sangay
+Santiago Island
+Säntis
+Santorini caldera
+Savo Island
+Saxon Switzerland
+Scafell Pike
+Schneeberg
+Schreckhorn
+Serra da Estrela
+Serra de Tramuntana
+Serra do Mar
+Serra dos Aimorés
+Shirakami-Sanchi
+Shiveluch
+Shivling
+Shkhara
+Siebengebirge
+Sierra de Gredos
+Sierra de Guadarrama
+Sierra Madre de Chiapas
+Sierra Madre del Sur
+Sierra Madre Occidental
+Sierra Madre Oriental
+Sierra Maestra
+Sierra Morena
+Sierra Nevada
+Sierra Nevada de Santa Marta
+Signal de Botrange
+Sikhote-Alin
+Silisili
+Sistema Central
+Slættaratindur | Slaettaratindur
+Smolikas
+Snæfellsjökull | Snaefellsjökull
+Sněžka
+Snowdonia
+Socompa
+Socorro Island
+Solfatara
+Soufrière
+South Summit | Everest South Summit = The South Summit counts as part of Everest
+Southern Ural
+Spantik
+Sredna Gora
+Stok Kangri
+Stone Mountain
+Strandzha
+Stromboli
+Sudirmanbergen
+Sugarloaf | Sugarloaf Mountain
+Sulaiman-Too
+Sunanda Devi | Nanda Devi East = Sunanda Devi counts as part of the mountain beside it
+Syrtis Major Planum
+Taal Volcano
+Table Mountain
+Tadrart Acacus
+Tai Mo Shan
+Talung = Talung counts as part of the mountain beside it
+Tassili n'Ajjer
+Tatamailau
+Tavan Bogd
+Taygetus
+Teide
+Thabana Ntlenyana
+Thalay Sagar
+Tianmen Mountain
+Tibidabo
+Tilicho Peak
+Titlis
+Tolbachik
+Toubkal
+Tre Cime di Lavaredo
+Triglav
+Trisul
+Trolltunga
+Tronador
+Tungurahua
+Tupungato
+Tur Abdin
+Turrialba
+The Twelve Apostles
+Ubinas
+Uludağ
+Uluru | Ayers Rock
+Ushba
+Velebit
+Vesuvius | Mount Vesuvius
+Victoria Peak
+Vignemale
+Vihren
+Villarrica
+Vinicunca
+Vinson | Vinson Massif | Mount Vinson
+Viso
+Vitosha
+Vodno
+Vogelsberg
+Volcán Barú
+Volcán de Agua
+Volcán de Colima
+Volcán de Fuego
+Volcán Maipo
+Volcán San Cristóbal
+Volcán Tacaná
+Volcán Wolf
+Vulcano
+Weisshorn
+Weissmies
+Westerwald
+Wheeler Peak
+Wildspitze
+Witwatersrand
+Yalung Kang = Yalung Kang counts as part of Kangchenjunga
+Yellowstone volcano
+Yerupajá
+Yushan Main Peak
+Zavodovski Island
+Zla Kolata
+Zlatibor
+Zugspitze
+
+## Fair to try and not counted, so they cost nothing
+Gasherbrum = There's more than one Gasherbrum. Name the one you mean.
+Trango Towers | Trango Tower = The Trango Towers are a group of spires. Name one mountain.
+Alps = That's a whole range. Name one mountain in it.
+Himalayas | Himalaya = That's a whole range. Name one mountain in it.
+Andes = That's a whole range. Name one mountain in it.
+Rocky Mountains | The Rockies = That's a whole range. Name one mountain in it.
+Ural Mountains = That's a whole range. Name one mountain in it.
+Pyrenees = That's a whole range. Name one mountain in it.
+Carpathians = That's a whole range. Name one mountain in it.
+Caucasus Mountains = That's a whole range. Name one mountain in it.
+Apennines = That's a whole range. Name one mountain in it.
+Hindu Kush = That's a whole range. Name one mountain in it.
+Karakoram = That's a whole range. Name one mountain in it.
+Tianshan Mountains = That's a whole range. Name one mountain in it.
+Atlas Mountains = That's a whole range. Name one mountain in it.
+Appalachian Mountains | Appalachians = That's a whole range. Name one mountain in it.
+Altai Mountains = That's a whole range. Name one mountain in it.
+Pamir Mountains = That's a whole range. Name one mountain in it.
+Zagros Mountains = That's a whole range. Name one mountain in it.
+Western Ghats = That's a whole range. Name one mountain in it.
+Balkan Mountains = That's a whole range. Name one mountain in it.
+Taurus Mountains = That's a whole range. Name one mountain in it.
+Alborz = That's a whole range. Name one mountain in it.
+Dolomites = That's a whole range. Name one mountain in it.
+Kunlun Mountains = That's a whole range. Name one mountain in it.
+Drakensberg = That's a whole range. Name one mountain in it.
+Scandinavian Mountains = That's a whole range. Name one mountain in it.
+Tatra Mountains = That's a whole range. Name one mountain in it.
+Cascade Range | Cascades | Cascade Mountains = That's a whole range. Name one mountain in it.
+Sayan Mountains = That's a whole range. Name one mountain in it.
+Great Dividing Range = That's a whole range. Name one mountain in it.
+Greater Caucasus = That's a whole range. Name one mountain in it.
+Eifel = That's a whole range. Name one mountain in it.
+Rhodope Mountains = That's a whole range. Name one mountain in it.
+Hoggar Mountains = That's a whole range. Name one mountain in it.
+Ethiopian Highlands = That's a whole range. Name one mountain in it.
+Vosges Mountains = That's a whole range. Name one mountain in it.
+Sudetes = That's a whole range. Name one mountain in it.
+Harz = That's a whole range. Name one mountain in it.
+Lesser Caucasus = That's a whole range. Name one mountain in it.
+Dinaric Alps = That's a whole range. Name one mountain in it.
+Armenian Highlands = That's a whole range. Name one mountain in it.
+Pontic Mountains = That's a whole range. Name one mountain in it.
+Anti-Lebanon mountains = That's a whole range. Name one mountain in it.
+Transantarctic Mountains = That's a whole range. Name one mountain in it.
+Pennines = That's a whole range. Name one mountain in it.
+Adirondack Mountains = That's a whole range. Name one mountain in it.
+Crimean Mountains = That's a whole range. Name one mountain in it.
+Rwenzori Mountains = That's a whole range. Name one mountain in it.
+Eastern Ghats = That's a whole range. Name one mountain in it.
+Giant Mountains = That's a whole range. Name one mountain in it.
+Pindus = That's a whole range. Name one mountain in it.
+Monte Rosa Massif = That's a whole range. Name one mountain in it.
+Aïr Mountains = That's a whole range. Name one mountain in it.
+Julian Alps = That's a whole range. Name one mountain in it.
+Troodos Mountains = That's a whole range. Name one mountain in it.
+Beskids = That's a whole range. Name one mountain in it.
+Wuyi Mountains = That's a whole range. Name one mountain in it.
+Black Hills = That's a whole range. Name one mountain in it.
+Cantabrian Mountains = That's a whole range. Name one mountain in it.
+Verkhoyansk Range = That's a whole range. Name one mountain in it.
+Bohemian Forest = That's a whole range. Name one mountain in it.
+Aravalli Range = That's a whole range. Name one mountain in it.
+Vindhya Range = That's a whole range. Name one mountain in it.
+Valdai Hills = That's a whole range. Name one mountain in it.
+Sivalik Hills = That's a whole range. Name one mountain in it.
+High Tatras = That's a whole range. Name one mountain in it.
+Wudang Mountains = That's a whole range. Name one mountain in it.
+Baikal Mountains = That's a whole range. Name one mountain in it.
+Blue Mountains = That's a whole range. Name one mountain in it.
+Australian Alps = That's a whole range. Name one mountain in it.
+Talysh Mountains = That's a whole range. Name one mountain in it.
+Alaska Range = That's a whole range. Name one mountain in it.
+Stanovoy Range = That's a whole range. Name one mountain in it.
+Tibesti Mountains = That's a whole range. Name one mountain in it.
+Al Hajar Mountains = That's a whole range. Name one mountain in it.
+Bavarian Forest = That's a whole range. Name one mountain in it.
+Greater Khingan = That's a whole range. Name one mountain in it.
+Judaean Mountains = That's a whole range. Name one mountain in it.
+Virunga Mountains = That's a whole range. Name one mountain in it.
+Annamite Range = That's a whole range. Name one mountain in it.
+Accursed Mountains = That's a whole range. Name one mountain in it.
+Ozarks = That's a whole range. Name one mountain in it.
+Šar Mountains = That's a whole range. Name one mountain in it.
+High Atlas = That's a whole range. Name one mountain in it.
+Nilgiri Mountains = That's a whole range. Name one mountain in it.
+Japanese Alps = That's a whole range. Name one mountain in it.
+Blue Ridge Mountains = That's a whole range. Name one mountain in it.
+Yablonoi Mountains = That's a whole range. Name one mountain in it.
+Khangai Mountains = That's a whole range. Name one mountain in it.
+Moyen Atlas = That's a whole range. Name one mountain in it.
+Chersky Range = That's a whole range. Name one mountain in it.
+Southern Carpathians = That's a whole range. Name one mountain in it.
+Khentii Mountains = That's a whole range. Name one mountain in it.
+Canadian Rockies = That's a whole range. Name one mountain in it.
+Grampian Mountains = That's a whole range. Name one mountain in it.
+Western Alps = That's a whole range. Name one mountain in it.
+Taihang Mountains = That's a whole range. Name one mountain in it.
+Anti-Atlas = That's a whole range. Name one mountain in it.
+Changbai Mountains = That's a whole range. Name one mountain in it.
+Satpura Range = That's a whole range. Name one mountain in it.
+Alay Mountains = That's a whole range. Name one mountain in it.
+Mulanje Massif = That's a whole range. Name one mountain in it.
+Saharan Atlas = That's a whole range. Name one mountain in it.
+Catskill Mountains = That's a whole range. Name one mountain in it.
+Swiss Alps = That's a whole range. Name one mountain in it.
+Iberian System = That's a whole range. Name one mountain in it.
+Ötztal Alps = That's a whole range. Name one mountain in it.
+Sulaiman Mountains = That's a whole range. Name one mountain in it.
+Aurès Mountains = That's a whole range. Name one mountain in it.
+Eastern Alps = That's a whole range. Name one mountain in it.
+Khibiny Mountains = That's a whole range. Name one mountain in it.
+Rhön Mountains = That's a whole range. Name one mountain in it.
+Kyrenia Mountains = That's a whole range. Name one mountain in it.
+Ellsworth Mountains = That's a whole range. Name one mountain in it.
+Alban Hills = That's a whole range. Name one mountain in it.
+Tell Atlas = That's a whole range. Name one mountain in it.
+Soufrière Hills = That's a whole range. Name one mountain in it.
+Fichtel Mountains = That's a whole range. Name one mountain in it.
+Apuseni Mountains = That's a whole range. Name one mountain in it.
+Low Tatras = That's a whole range. Name one mountain in it.
+Wicklow Mountains = That's a whole range. Name one mountain in it.
+Nuba Mountains = That's a whole range. Name one mountain in it.
+Mexican Plateau = That's a whole range. Name one mountain in it.
+Hisar Range = That's a whole range. Name one mountain in it.
+Saint Elias Mountains = That's a whole range. Name one mountain in it.
+Trans-Mexican Volcanic Belt = That's a whole range. Name one mountain in it.
+Byrranga Mountains = That's a whole range. Name one mountain in it.
+Transhimalaya = That's a whole range. Name one mountain in it.
+Western Caucasus = That's a whole range. Name one mountain in it.
+Tannu-Ola mountains = That's a whole range. Name one mountain in it.
+Cardamom Mountains = That's a whole range. Name one mountain in it.
+Gegham mountains = That's a whole range. Name one mountain in it.
+Turkestan Range = That's a whole range. Name one mountain in it.
+Ennedi Plateau = That's a whole range. Name one mountain in it.
+Dzungarian Alatau = That's a whole range. Name one mountain in it.
+French Alps = That's a whole range. Name one mountain in it.
+Anti-Taurus Mountains = That's a whole range. Name one mountain in it.
+Chiltern Hills = That's a whole range. Name one mountain in it.
+Hengduan Mountains = That's a whole range. Name one mountain in it.
+Little Carpathians = That's a whole range. Name one mountain in it.
+Nur Mountains = That's a whole range. Name one mountain in it.
+Malá Fatra = That's a whole range. Name one mountain in it.
+Baetic System = That's a whole range. Name one mountain in it.
+Făgăraș Mountains = That's a whole range. Name one mountain in it.
+Qilian Mountains = That's a whole range. Name one mountain in it.
+Aleutian Range = That's a whole range. Name one mountain in it.
+Cambrian Mountains = That's a whole range. Name one mountain in it.
+Snowy Mountains = That's a whole range. Name one mountain in it.
+Genting Highlands = That's a whole range. Name one mountain in it.
+Bieszczady Mountains = That's a whole range. Name one mountain in it.
+Adamawa Plateau = That's a whole range. Name one mountain in it.
+Elbe Sandstone Mountains = That's a whole range. Name one mountain in it.
+Bismarck Range = That's a whole range. Name one mountain in it.
+Brooks Range = That's a whole range. Name one mountain in it.
+Barisan Mountains = That's a whole range. Name one mountain in it.
+Likhi Range = That's a whole range. Name one mountain in it.
+Coast Mountains = That's a whole range. Name one mountain in it.
+Jizera Mountains = That's a whole range. Name one mountain in it.
+Allgäu Alps = That's a whole range. Name one mountain in it.
+Lusatian Mountains = That's a whole range. Name one mountain in it.
+Lesser Khingan = That's a whole range. Name one mountain in it.
+Dauphiné Alps = That's a whole range. Name one mountain in it.
+Allegheny Mountains = That's a whole range. Name one mountain in it.
+Sredinny Range = That's a whole range. Name one mountain in it.
+Kolyma Mountains = That's a whole range. Name one mountain in it.
+Wasatch Range = That's a whole range. Name one mountain in it.
+Kyrgyz Alatau = That's a whole range. Name one mountain in it.
+Rhaetian Alps = That's a whole range. Name one mountain in it.
+Green Mountains = That's a whole range. Name one mountain in it.
+Franconian Forest = That's a whole range. Name one mountain in it.
+Jos Plateau = That's a whole range. Name one mountain in it.
+Greater Fatra = That's a whole range. Name one mountain in it.
+Arakan Mountains = That's a whole range. Name one mountain in it.
+White Carpathians = That's a whole range. Name one mountain in it.
+Sinjar Mountains = That's a whole range. Name one mountain in it.
+Zhiguli Mountains = That's a whole range. Name one mountain in it.
+Central Indian Ridge = That's a whole range. Name one mountain in it.
+Olympic Mountains = That's a whole range. Name one mountain in it.
+Maya Mountains = That's a whole range. Name one mountain in it.
+Adrar Plateau = That's a whole range. Name one mountain in it.
+Togo Mountains = That's a whole range. Name one mountain in it.
+Zarafshan Range = That's a whole range. Name one mountain in it.
+Wrangell Mountains = That's a whole range. Name one mountain in it.
+Dângrêk Mountains = That's a whole range. Name one mountain in it.
+Western Carpathians = That's a whole range. Name one mountain in it.
+Hida Mountains = That's a whole range. Name one mountain in it.
+Lebombo Mountains = That's a whole range. Name one mountain in it.
+Great Smoky Mountains = That's a whole range. Name one mountain in it.
+MacGillycuddy's Reeks = That's a whole range. Name one mountain in it.
+Mandara Mountains = That's a whole range. Name one mountain in it.
+Saint-Gotthard Massif = That's a whole range. Name one mountain in it.
+Trans-Alay Range = That's a whole range. Name one mountain in it.
+Zangezur Mountains = That's a whole range. Name one mountain in it.
+Świętokrzyskie Mountains = That's a whole range. Name one mountain in it.
+Kuznetsk Alatau = That's a whole range. Name one mountain in it.
+Mantiqueira Mountains = That's a whole range. Name one mountain in it.
+Akaishi Mountains = That's a whole range. Name one mountain in it.
+Abakan Range = That's a whole range. Name one mountain in it.
+Trialeti Range = That's a whole range. Name one mountain in it.
+Bucegi Mountains = That's a whole range. Name one mountain in it.
+Usambara Mountains = That's a whole range. Name one mountain in it.
+Titiwangsa Mountains = That's a whole range. Name one mountain in it.
+Salt Range = That's a whole range. Name one mountain in it.
+Palatinate Forest = That's a whole range. Name one mountain in it.
+Southern Uplands = That's a whole range. Name one mountain in it.
+Semien Mountains = That's a whole range. Name one mountain in it.
+Shan Hills = That's a whole range. Name one mountain in it.
+Koryak Mountains = That's a whole range. Name one mountain in it.
+MacDonnell Ranges = That's a whole range. Name one mountain in it.
+Chugach Mountains = That's a whole range. Name one mountain in it.
+Southwest Indian Ridge = That's a whole range. Name one mountain in it.
+Helan Mountains = That's a whole range. Name one mountain in it.
+Taebaek Mountains = That's a whole range. Name one mountain in it.
+Western Tatras = That's a whole range. Name one mountain in it.
+Yan Mountains = That's a whole range. Name one mountain in it.
+Mackenzie Mountains = That's a whole range. Name one mountain in it.
+Silesian Beskids = That's a whole range. Name one mountain in it.
+Kiso Mountains = That's a whole range. Name one mountain in it.
+Lomonosov Ridge = That's a whole range. Name one mountain in it.

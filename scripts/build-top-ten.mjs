@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Builds Top ten's lists from scripts/top-ten-lists.json, which is written and
- * edited by hand (docs/hobbies.md says where each number came from).
+ * Builds Top ten's lists from scripts/top-ten-lists.json, the ten of each with
+ * their numbers, and scripts/top-ten-names/, everything a player could type for
+ * them. Both are kept by hand (docs/hobbies.md says where each came from).
  *
  *   npm run build:top-ten             writes src/lib/hobbies/top-ten.json
  *   npm run build:top-ten -- --sheet  prints every list as it'll be shown
@@ -15,24 +16,39 @@
  *   ask                the whole question, for screen readers and the card
  *   measure, unit      what the number is, and how to write it (`say` below)
  *   date, source, url  when the numbers are from, and where to check them
- *   pool               "country" or "state": items are codes, and any country
- *                      or state can be guessed. Without it the items are names,
- *                      and only the names here can be
- *   items              { n, v, a }: name, value, what else people type. Ranked,
- *                      past the tenth, so a near miss can say where it came
- *   notes              answers it would be fair to try and that don't count,
- *                      with why. Naming one costs nothing
+ *   pool               "country" or "state": the names are the ones the borders
+ *                      games know, and items are their codes
+ *   drop               words that don't have to be typed: "river", "lake"
+ *   items              { n, v }: name and value, best first, a couple past the
+ *                      tenth so a tie for it shows
  *   foot               one line on what's counted
  *   tie                two in the ten have the same number, and the foot says so
  *   by                 the last day it should be played by, for a list that dates
  *
- * It stops on anything that would make a round unfair: fewer than ten, a tie
- * for tenth place, a name two answers share, a list with no source or date.
+ * A list's names, scripts/top-ten-names/<id>.txt, one to a line:
+ *   Name | what else people type | ... = why it's wrong, or why it's free
+ * Lines starting with # say where they came from. The first part is the whole
+ * ranking as far as its source goes, best first, so a wrong guess can say where
+ * it came. A reason there makes it free: too close to call, say. Under "## Known"
+ * are real things past the end of the ranking, which cost a miss, and under
+ * "## Fair" the ones it would be fair to try and that don't count, which don't.
  *
- * Output (committed; Prettier skips it): the lists, the names for the pools,
- * and which list each day plays.
+ * It stops on anything that would make a round unfair: fewer than ten, a tie
+ * for tenth place, a name two answers share, a list with no source or date, a
+ * ten that isn't the first ten of its names.
+ *
+ * Output (committed; Prettier skips it): the lists, the names for the pools and
+ * which list each day plays in top-ten.json, and each list's names in a file of
+ * its own in top-ten-names/, which the page loads when it plays it.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { seeded } from "./borders-lib.mjs";
@@ -40,6 +56,7 @@ import { seeded } from "./borders-lib.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
 const OUT = join(root, "src/lib/hobbies/top-ten.json");
+const NAMES = join(root, "src/lib/hobbies/top-ten-names");
 /** List 1's day (TOP_TEN.since in top-ten-core.ts). */
 const SINCE = "2026-12-29";
 /** The first week, picked by hand. */
@@ -127,16 +144,70 @@ function written(values, unit) {
 
 /* ------------------------------------------------------------- the lists */
 
-/** As top-ten-core.ts reads what's typed: letters and numbers, nothing else. */
+/** As top-ten-core.ts reads what's typed: `keyOf` there. */
+const SHORT = { st: "saint", mt: "mount", ft: "fort" };
 const plain = (s) =>
   s
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u0300-\u036f'\u2019.]/g, "")
     .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "");
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/^the /, "")
+    .split(" ")
+    .map((w) => SHORT[w] ?? w)
+    .join("");
+
+/** One list's names file, checked against its ten. */
+function namesOf(list, pool) {
+  const path = join(root, "scripts/top-ten-names", `${list.id}.txt`);
+  if (!existsSync(path)) return bad(list, "no names file");
+  const text = readFileSync(path, "utf8");
+  if (!text.startsWith("# ")) bad(list, "its names don't say where from");
+  if (/[\u2013\u2014\u2018\u2019;]/.test(text))
+    bad(list, "a curly quote, a long dash or a semicolon in its names");
+  const code = pool && new Map(pool.map((x) => [x.n, x.c]));
+  const parts = { r: [], k: [], f: [] };
+  const typed = new Map();
+  let part = "r";
+  for (const line of text.split("\n")) {
+    if (line.startsWith("## ")) part = line.startsWith("## Fair") ? "f" : "k";
+    if (!line.trim() || line.startsWith("#")) continue;
+    const [names, why] = line.split(" = ");
+    const [n, ...also] = names.split(" | ");
+    if (part === "f" && !why) bad(list, `${n} is free and doesn't say why`);
+    for (const name of [n, ...also]) {
+      const key = plain(name);
+      if (!key) bad(list, `${name} has nothing to type`);
+      const had = typed.get(key);
+      if (had && had !== n) bad(list, `"${name}" is both ${had} and ${n}`);
+      typed.set(key, n);
+    }
+    // A pool's own names are in the main file already, so a code will do.
+    const at = code?.get(n);
+    if (code && part === "r" && !at) bad(list, `${n} isn't a ${list.pool}`);
+    parts[part].push(
+      [at ?? n, ...(at ? [] : also)].join("|") + (why ? `=${why}` : ""),
+    );
+  }
+  const first = parts.r.map((x) => x.split(/[|=]/)[0]);
+  for (const [i, { n }] of list.items.entries())
+    if (first[i] !== n)
+      bad(list, `number ${i + 1} is ${n}, and ${first[i]} in its names`);
+  if (code)
+    for (const { n } of pool)
+      if (!typed.has(plain(n))) bad(list, `${n} isn't in its names`);
+  return {
+    ...(list.drop ? { d: list.drop } : {}),
+    r: parts.r.join("\n"),
+    ...(parts.k.length ? { k: parts.k.join("\n") } : {}),
+    ...(parts.f.length ? { f: parts.f.join("\n") } : {}),
+  };
+}
 
 const ids = new Set();
+const names = new Map();
 const out = lists.map((list) => {
   if (ids.has(list.id)) bad(list, "that id is used twice");
   ids.add(list.id);
@@ -163,25 +234,7 @@ const out = lists.map((list) => {
 
   const pool = list.pool && POOLS[list.pool];
   if (list.pool && !pool) bad(list, `no pool called ${list.pool}`);
-  if (pool)
-    for (const { n } of items)
-      if (!pool.some((x) => x.c === n)) bad(list, `${n} isn't a ${list.pool}`);
-  // Every name leads to one answer.
-  const typed = new Map();
-  const claim = (name, who) => {
-    const key = plain(name);
-    if (!key) return bad(list, `${name} has nothing to type`);
-    const had = typed.get(key);
-    if (had && had !== who) bad(list, `"${name}" is both ${had} and ${who}`);
-    typed.set(key, who);
-  };
-  if (!pool) {
-    for (const it of items)
-      for (const name of [it.n, ...(it.a ?? [])]) claim(name, it.n);
-    for (const name of Object.keys(list.notes ?? {})) claim(name, name);
-  } else
-    for (const c of Object.keys(list.notes ?? {}))
-      if (!pool.some((x) => x.c === c)) bad(list, `a note on ${c}`);
+  names.set(list.id, namesOf(list, pool));
 
   const top = items.slice(0, 10);
   const text = ranked
@@ -193,7 +246,6 @@ const out = lists.map((list) => {
   const most = Math.max(...top.map((x) => x.v ?? 0));
   const row = (it, i) => ({
     n: it.n,
-    ...(it.a?.length ? { a: it.a } : {}),
     // The bar's length, in thousandths of the longest one's.
     ...(ranked
       ? {}
@@ -209,12 +261,7 @@ const out = lists.map((list) => {
     url: list.url,
     ...(list.pool ? { pool: list.pool } : {}),
     ...(list.foot ? { foot: list.foot } : {}),
-    ...(list.notes ? { notes: list.notes } : {}),
     top: top.map(row),
-    // Past the tenth only the order matters.
-    rest: items
-      .slice(10)
-      .map((it) => (it.a?.length ? { n: it.n, a: it.a } : { n: it.n })),
   };
 });
 
@@ -313,8 +360,17 @@ writeFileSync(
     .replace(/(\{"id":)/g, "\n$1")
     .replace(/("lists":|"daily":)/g, "\n$1")}\n`,
 );
+mkdirSync(NAMES, { recursive: true });
+for (const file of readdirSync(NAMES))
+  if (!ids.has(file.replace(/\.json$/, ""))) rmSync(join(NAMES, file));
+let known = 0;
+for (const [id, parts] of names) {
+  writeFileSync(join(NAMES, `${id}.json`), `${JSON.stringify(parts)}\n`);
+  for (const part of [parts.r, parts.k, parts.f])
+    known += part ? part.split("\n").length : 0;
+}
 console.log(
-  `${out.length} lists, ${(JSON.stringify(built).length / 1024).toFixed(0)} KB`,
+  `${out.length} lists, ${(JSON.stringify(built).length / 1024).toFixed(0)} KB, and ${commas(known)} names to guess from`,
 );
 if (process.argv.includes("--sheet"))
   for (const [i, l] of plan.order.entries()) {

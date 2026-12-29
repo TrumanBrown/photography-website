@@ -1,0 +1,174 @@
+# Every kind anyone has recorded in Washington, most sightings first. iNaturalist, December 29, 2026.
+Mule Deer | Black-tailed Deer | Blacktail Deer
+Eastern Cottontail | Cottontail | Cottontail Rabbit | Rabbit
+Eastern Gray Squirrel | Gray Squirrel | Grey Squirrel | Eastern Grey Squirrel
+Harbor Seal | Seal
+Douglas's Squirrel | Douglas Squirrel
+Common Raccoon | Raccoon | Racoon
+Hoary Marmot | Marmot
+American Beaver | Beaver | North American Beaver
+Elk | Wapiti | Roosevelt Elk
+Cascade Golden-mantled Ground Squirrel | Golden-mantled Ground Squirrel
+Coyote
+North American River Otter | River Otter | Otter
+American Pika | Pika
+American Black Bear | Black Bear | Bear
+Townsend's Chipmunk
+Orca | Killer Whale
+Mountain Goat | Goat
+Yellow-bellied Marmot
+Yellow-pine Chipmunk
+California Sea Lion | Sea Lion
+White-tailed Deer | Whitetail | Whitetail Deer
+Steller Sea Lion
+Red Fox | Fox | Cascade Red Fox
+Olympic Marmot
+Domestic Cat | House Cat | Feral Cat | Cat
+Snowshoe Hare
+Common Muskrat | Muskrat
+Virginia Opossum | Opossum | Possum
+Moose
+Bobcat
+Humpback Whale | Humpback
+Bighorn Sheep | Bighorn
+Nutria
+Eastern Fox Squirrel | Fox Squirrel
+Harbor Porpoise | Porpoise | Harbour Porpoise
+Western Deer Mouse
+American Red Squirrel | Red Squirrel
+Brown Rat | Rat | Norway Rat | Sewer Rat
+North American Porcupine | Porcupine
+Gray Whale | Grey Whale
+American Mink | Mink
+European Rabbit
+Sea Otter
+Mountain Lion | Cougar | Puma | Catamount
+American Shrewmole
+Long-tailed Weasel
+Douglas's Ground Squirrel
+Columbian Ground Squirrel
+Striped Skunk | Skunk
+Black Rat
+Mountain Beaver
+Northern Elephant Seal | Elephant Seal
+Townsend's Vole
+Northern Pacific Jumping Mouse
+Mountain Cottontail
+Coast Mole
+Pacific Marten
+American Short-tailed Weasel
+Bushy-tailed Woodrat
+American Badger | Badger
+Gray Wolf | Wolf | Grey Wolf
+Northern Pocket Gopher
+Common Minke Whale | Minke Whale
+Domestic Sheep | Sheep
+Northern Flying Squirrel
+Silver-haired Bat
+Pronghorn | Antelope | Pronghorn Antelope
+Least Chipmunk
+Townsend's Ground Squirrel
+Townsend's Mole
+Townsend's Big-eared Bat
+House Mouse | Mouse
+European Fallow Deer
+Western Gray Squirrel | Western Grey Squirrel
+Columbia Plateau Pocket Mouse
+Big Brown Bat
+Black-tailed Jackrabbit | Jackrabbit
+Wolverine
+Vagrant Shrew
+Trowbridge's Shrew
+Domestic Cattle | Cow | Cattle
+Little Brown Bat
+Dall's Porpoise
+Domestic Dog | Dog
+Domestic Horse | Horse | Wild Horse | Mustang
+Pacific White-sided Dolphin
+Washington Ground Squirrel
+Common Golden-mantled Ground Squirrel
+Western Meadow Vole
+Creeping Vole
+Southern Red-backed Vole
+California Myotis
+Long-eared Myotis
+Red-tailed Chipmunk
+Pygmy Rabbit
+Eurasian Wild Pig
+Western Harvest Mouse
+Fin Whale
+Ord's Kangaroo Rat
+Canada Lynx | Lynx
+Western Pocket Gopher
+Western Spotted Skunk
+Sika Deer
+Northwestern Deer Mouse
+Humboldt's Flying Squirrel
+Coulee Chipmunk
+Montane Vole
+Northern Hoary Bat
+Sagebrush Vole
+Masked Shrew
+Common Dolphin | Dolphin
+Brown Bear | Grizzly Bear | Grizzly
+Northern Fur Seal
+White-tailed Jackrabbit
+Domestic Goat
+Beluga
+Long-tailed Vole
+Western Heather Vole
+Western Water Shrew
+Yuma Myotis
+Pallid Bat
+Baird's Beaked Whale
+Cuvier's Beaked Whale
+Bendire's Shrew
+Western Small-footed Myotis
+Sperm Whale
+Fisher
+Northwestern Jumping Mouse
+Keen's Myotis
+Striped Dolphin
+Northern Right Whale Dolphin
+Guadalupe Fur Seal
+American Marten
+Mule × White-tailed Deer
+Fringed Myotis
+Spotted Bat
+Dense-beaked Whale
+Olympic Shrew
+Domestic Guinea Pig | Guinea Pig
+Canyon Bat
+American Bison | Buffalo | Bison
+
+## Known, and not in the ranking above
+Armadillo | Nine-banded Armadillo = Armadillo isn't on Washington's list
+Eastern Chipmunk | Chipmunk Eastern = Eastern Chipmunk isn't on Washington's list
+Hedgehog = Hedgehog isn't on Washington's list
+Javelina | Collared Peccary = Javelina isn't on Washington's list
+Lion = Lion isn't on Washington's list
+Manatee = Manatee isn't on Washington's list
+Panda = Panda isn't on Washington's list
+Polar Bear = Polar Bear isn't on Washington's list
+Sloth = Sloth isn't on Washington's list
+Tiger = Tiger isn't on Washington's list
+
+## Fair to try and not counted, so they cost nothing
+Squirrel | Squirrels = There's more than one kind of squirrel. Name the one you mean.
+Deer = There's more than one kind of deer. Name the one you mean.
+Hare | Hares = There's more than one kind of hare. Name the one you mean.
+Bunny | Rabbits = There's more than one kind of rabbit. Name the one you mean.
+Bat | Bats = There's more than one kind of bat. Name the one you mean.
+Whale | Whales = There's more than one kind of whale. Name the one you mean.
+Chipmunk | Chipmunks = There's more than one kind of chipmunk. Name the one you mean.
+Ground Squirrel | Ground Squirrels = There's more than one kind of ground squirrel. Name the one you mean.
+Weasel | Weasels = There's more than one kind of weasel. Name the one you mean.
+Vole | Voles = There's more than one kind of vole. Name the one you mean.
+Mole | Moles = There's more than one kind of mole. Name the one you mean.
+Shrew | Shrews = There's more than one kind of shrew. Name the one you mean.
+Wild Cat | Cats = There's more than one kind of cat. Name the one you mean.
+Rodent | Rodents = There's more than one kind of rodent. Name the one you mean.
+Gopher | Gophers = There's more than one kind of gopher. Name the one you mean.
+Prairie Dog | Prairie Dogs = There's more than one kind of prairie dog. Name the one you mean.
+Flying Squirrel | Flying Squirrels = There's more than one kind of flying squirrel. Name the one you mean.
+Human | People | Humans = People aren't counted.

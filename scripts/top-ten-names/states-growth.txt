@@ -1,0 +1,59 @@
+# All fifty states by growth since April 2020, fastest first. US Census Bureau, July 2026.
+Idaho
+South Carolina
+Florida
+Texas
+Utah
+North Carolina
+Delaware
+Arizona
+Tennessee
+South Dakota
+Montana
+Nevada
+Georgia
+Oklahoma
+Colorado
+Washington
+Alabama
+Maine
+Arkansas
+Indiana
+New Hampshire
+Virginia
+Nebraska
+North Dakota
+New Jersey
+Minnesota
+Kentucky
+Connecticut
+Wyoming
+Missouri
+Rhode Island
+Iowa
+Massachusetts
+Kansas
+Wisconsin
+Maryland
+Ohio
+Oregon
+Michigan
+Pennsylvania
+Alaska
+New Mexico
+Vermont
+Mississippi
+California
+Louisiana
+Illinois
+New York
+West Virginia
+Hawaii
+
+## Fair to try and not counted, so they cost nothing
+District of Columbia = Washington, DC isn't a state.
+Puerto Rico | PR = Puerto Rico isn't a state.
+Guam = Guam isn't a state.
+US Virgin Islands | Virgin Islands = US Virgin Islands isn't a state.
+American Samoa = American Samoa isn't a state.
+Northern Mariana Islands = Northern Mariana Islands isn't a state.

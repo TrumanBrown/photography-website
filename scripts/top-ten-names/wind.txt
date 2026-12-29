@@ -1,0 +1,321 @@
+# Every country that made any, most first. US Energy Information Administration, 2025.
+China
+United States
+Germany
+India
+Brazil
+United Kingdom
+Spain
+Canada
+France
+Australia
+Turkey = Turkey is about 3% behind tenth place, and some counts swap them. It costs nothing.
+Sweden
+Netherlands
+Poland
+Finland
+Mexico
+Italy
+Denmark
+Argentina
+Norway
+Portugal
+Belgium
+Vietnam
+Chile
+Taiwan
+Japan
+Ireland
+Greece
+Morocco
+Austria
+Egypt
+Russia
+Romania
+Uruguay
+Pakistan
+Lithuania
+Peru
+New Zealand
+Thailand
+South Korea
+Croatia
+Jordan
+Saudi Arabia
+Ukraine
+Costa Rica
+Estonia
+Serbia
+Philippines
+Bulgaria
+South Africa
+Dominican Republic
+Uzbekistan
+Sri Lanka
+Israel
+Iran
+Ethiopia
+Honduras
+Panama
+Czechia
+Bosnia and Herzegovina
+Nicaragua
+Hungary
+Mongolia
+Bolivia
+Indonesia
+Luxembourg
+Cape Verde
+Senegal
+Mauritania
+Tunisia
+Djibouti
+Guatemala
+Montenegro
+North Macedonia
+Moldova
+Jamaica
+United Arab Emirates
+Ecuador
+Belarus
+Latvia
+Cyprus
+Switzerland
+Colombia
+El Salvador
+Oman
+Kenya
+Georgia
+Kuwait
+Cuba
+Azerbaijan
+Namibia
+Venezuela
+Syria
+Iceland
+Algeria
+Mauritius
+Chad
+Nepal
+Slovenia
+Somalia
+Seychelles
+Saint Kitts and Nevis
+Bangladesh
+
+## Known, and not in the ranking above
+Afghanistan = Afghanistan made next to none in 2025
+Albania = Albania made next to none in 2025
+Angola = Angola made next to none in 2025
+Antigua and Barbuda = Antigua and Barbuda made next to none in 2025
+Armenia = Armenia made next to none in 2025
+Bahamas = The Bahamas made next to none in 2025
+Bahrain = Bahrain made next to none in 2025
+Barbados = Barbados made next to none in 2025
+Belize = Belize made next to none in 2025
+Benin = Benin made next to none in 2025
+Bhutan = Bhutan made next to none in 2025
+Botswana = Botswana made next to none in 2025
+Brunei = Brunei made next to none in 2025
+Burkina Faso = Burkina Faso made next to none in 2025
+Burundi = Burundi made next to none in 2025
+Cambodia = Cambodia made next to none in 2025
+Cameroon = Cameroon made next to none in 2025
+Central African Republic = The Central African Republic made next to none in 2025
+Comoros = The Comoros made next to none in 2025
+Dominica = Dominica made next to none in 2025
+DR Congo = The DR Congo made next to none in 2025
+Equatorial Guinea = Equatorial Guinea made next to none in 2025
+Eritrea = Eritrea made next to none in 2025
+Eswatini = Eswatini made next to none in 2025
+Fiji = Fiji made next to none in 2025
+Gabon = Gabon made next to none in 2025
+Gambia = The Gambia made next to none in 2025
+Ghana = Ghana made next to none in 2025
+Grenada = Grenada made next to none in 2025
+Guinea-Bissau = Guinea-Bissau made next to none in 2025
+Guinea = Guinea made next to none in 2025
+Guyana = Guyana made next to none in 2025
+Haiti = Haiti made next to none in 2025
+Iraq = Iraq made next to none in 2025
+Ivory Coast = Ivory Coast made next to none in 2025
+Kiribati = Kiribati made next to none in 2025
+Kyrgyzstan = Kyrgyzstan made next to none in 2025
+Laos = Laos made next to none in 2025
+Lebanon = Lebanon made next to none in 2025
+Lesotho = Lesotho made next to none in 2025
+Liberia = Liberia made next to none in 2025
+Libya = Libya made next to none in 2025
+Madagascar = Madagascar made next to none in 2025
+Malawi = Malawi made next to none in 2025
+Malaysia = Malaysia made next to none in 2025
+Maldives = The Maldives made next to none in 2025
+Mali = Mali made next to none in 2025
+Malta = Malta made next to none in 2025
+Mozambique = Mozambique made next to none in 2025
+Myanmar = Myanmar made next to none in 2025
+Nauru = Nauru made next to none in 2025
+Niger = Niger made next to none in 2025
+Nigeria = Nigeria made next to none in 2025
+North Korea = North Korea made next to none in 2025
+Palestine = Palestine made next to none in 2025
+Papua New Guinea = Papua New Guinea made next to none in 2025
+Paraguay = Paraguay made next to none in 2025
+Qatar = Qatar made next to none in 2025
+Republic of the Congo = The Republic of the Congo made next to none in 2025
+Rwanda = Rwanda made next to none in 2025
+Saint Lucia = Saint Lucia made next to none in 2025
+Samoa = Samoa made next to none in 2025
+Sao Tome and Principe = Sao Tome and Principe made next to none in 2025
+Sierra Leone = Sierra Leone made next to none in 2025
+Singapore = Singapore made next to none in 2025
+Slovakia = Slovakia made next to none in 2025
+Solomon Islands = The Solomon Islands made next to none in 2025
+South Sudan = South Sudan made next to none in 2025
+Sudan = Sudan made next to none in 2025
+Suriname = Suriname made next to none in 2025
+Tajikistan = Tajikistan made next to none in 2025
+Tanzania = Tanzania made next to none in 2025
+Timor-Leste = Timor-Leste made next to none in 2025
+Togo = Togo made next to none in 2025
+Tonga = Tonga made next to none in 2025
+Trinidad and Tobago = Trinidad and Tobago made next to none in 2025
+Turkmenistan = Turkmenistan made next to none in 2025
+Uganda = Uganda made next to none in 2025
+Vanuatu = Vanuatu made next to none in 2025
+Western Sahara = Western Sahara made next to none in 2025
+Yemen = Yemen made next to none in 2025
+Zambia = Zambia made next to none in 2025
+Zimbabwe = Zimbabwe made next to none in 2025
+
+## Fair to try and not counted, so they cost nothing
+Greenland = Greenland is part of Denmark, so it isn't counted on its own.
+Faroe Islands = The Faroe Islands are part of Denmark, so they aren't counted on their own.
+Puerto Rico = Puerto Rico is part of the United States, so it isn't counted on its own.
+Guam = Guam is part of the United States, so it isn't counted on its own.
+American Samoa = American Samoa is part of the United States, so it isn't counted on its own.
+US Virgin Islands | Virgin Islands = The US Virgin Islands are part of the United States, so they aren't counted on their own.
+Hawaii = Hawaii is part of the United States, so it isn't counted on its own.
+Alaska = Alaska is part of the United States, so it isn't counted on its own.
+Hong Kong = Hong Kong is part of China, so it isn't counted on its own.
+Macau | Macao = Macau is part of China, so it isn't counted on its own.
+Tibet = Tibet is part of China, so it isn't counted on its own.
+Gibraltar = Gibraltar is part of the United Kingdom, so it isn't counted on its own.
+Bermuda = Bermuda is part of the United Kingdom, so it isn't counted on its own.
+Cayman Islands = The Cayman Islands are part of the United Kingdom, so they aren't counted on their own.
+British Virgin Islands = The British Virgin Islands are part of the United Kingdom, so they aren't counted on their own.
+Falkland Islands | Falklands = The Falkland Islands are part of the United Kingdom, so they aren't counted on their own.
+Turks and Caicos | Turks and Caicos Islands = Turks and Caicos is part of the United Kingdom, so it isn't counted on its own.
+Anguilla = Anguilla is part of the United Kingdom, so it isn't counted on its own.
+Montserrat = Montserrat is part of the United Kingdom, so it isn't counted on its own.
+Northern Ireland = Northern Ireland is part of the United Kingdom, so it isn't counted on its own.
+Aruba = Aruba is part of the Netherlands, so it isn't counted on its own.
+Curaçao = Curaçao is part of the Netherlands, so it isn't counted on its own.
+Sint Maarten = Sint Maarten is part of the Netherlands, so it isn't counted on its own.
+French Polynesia | Tahiti = French Polynesia is part of France, so it isn't counted on its own.
+New Caledonia = New Caledonia is part of France, so it isn't counted on its own.
+Martinique = Martinique is part of France, so it isn't counted on its own.
+Guadeloupe = Guadeloupe is part of France, so it isn't counted on its own.
+Réunion = Réunion is part of France, so it isn't counted on its own.
+Mayotte = Mayotte is part of France, so it isn't counted on its own.
+Saint Martin = Saint Martin is part of France, so it isn't counted on its own.
+Svalbard = Svalbard is part of Norway, so it isn't counted on its own.
+Canary Islands = The Canary Islands are part of Spain, so they aren't counted on their own.
+Siberia = Siberia is part of Russia, so it isn't counted on its own.
+Tasmania = Tasmania is part of Australia, so it isn't counted on its own.
+Alabama = Alabama is part of the United States, so it isn't counted on its own.
+Arizona = Arizona is part of the United States, so it isn't counted on its own.
+Arkansas = Arkansas is part of the United States, so it isn't counted on its own.
+California = California is part of the United States, so it isn't counted on its own.
+Colorado = Colorado is part of the United States, so it isn't counted on its own.
+Connecticut = Connecticut is part of the United States, so it isn't counted on its own.
+Delaware = Delaware is part of the United States, so it isn't counted on its own.
+Florida = Florida is part of the United States, so it isn't counted on its own.
+Idaho = Idaho is part of the United States, so it isn't counted on its own.
+Illinois = Illinois is part of the United States, so it isn't counted on its own.
+Indiana = Indiana is part of the United States, so it isn't counted on its own.
+Iowa = Iowa is part of the United States, so it isn't counted on its own.
+Kansas = Kansas is part of the United States, so it isn't counted on its own.
+Kentucky = Kentucky is part of the United States, so it isn't counted on its own.
+Louisiana = Louisiana is part of the United States, so it isn't counted on its own.
+Maine = Maine is part of the United States, so it isn't counted on its own.
+Maryland = Maryland is part of the United States, so it isn't counted on its own.
+Massachusetts = Massachusetts is part of the United States, so it isn't counted on its own.
+Michigan = Michigan is part of the United States, so it isn't counted on its own.
+Minnesota = Minnesota is part of the United States, so it isn't counted on its own.
+Mississippi = Mississippi is part of the United States, so it isn't counted on its own.
+Missouri = Missouri is part of the United States, so it isn't counted on its own.
+Montana = Montana is part of the United States, so it isn't counted on its own.
+Nebraska = Nebraska is part of the United States, so it isn't counted on its own.
+Nevada = Nevada is part of the United States, so it isn't counted on its own.
+New Hampshire = New Hampshire is part of the United States, so it isn't counted on its own.
+New Jersey = New Jersey is part of the United States, so it isn't counted on its own.
+New Mexico = New Mexico is part of the United States, so it isn't counted on its own.
+New York = New York is part of the United States, so it isn't counted on its own.
+North Carolina = North Carolina is part of the United States, so it isn't counted on its own.
+North Dakota = North Dakota is part of the United States, so it isn't counted on its own.
+Ohio = Ohio is part of the United States, so it isn't counted on its own.
+Oklahoma = Oklahoma is part of the United States, so it isn't counted on its own.
+Oregon = Oregon is part of the United States, so it isn't counted on its own.
+Pennsylvania = Pennsylvania is part of the United States, so it isn't counted on its own.
+Rhode Island = Rhode Island is part of the United States, so it isn't counted on its own.
+South Carolina = South Carolina is part of the United States, so it isn't counted on its own.
+South Dakota = South Dakota is part of the United States, so it isn't counted on its own.
+Tennessee = Tennessee is part of the United States, so it isn't counted on its own.
+Texas = Texas is part of the United States, so it isn't counted on its own.
+Utah = Utah is part of the United States, so it isn't counted on its own.
+Vermont = Vermont is part of the United States, so it isn't counted on its own.
+Virginia = Virginia is part of the United States, so it isn't counted on its own.
+Washington | Washington state = Washington is part of the United States, so it isn't counted on its own.
+West Virginia = West Virginia is part of the United States, so it isn't counted on its own.
+Wisconsin = Wisconsin is part of the United States, so it isn't counted on its own.
+Wyoming = Wyoming is part of the United States, so it isn't counted on its own.
+Dubai = Dubai is part of the United Arab Emirates, so it isn't counted on its own.
+Abu Dhabi = Abu Dhabi is part of the United Arab Emirates, so it isn't counted on its own.
+Zanzibar = Zanzibar is part of Tanzania, so it isn't counted on its own.
+Bali = Bali is part of Indonesia, so it isn't counted on its own.
+Java = Java is part of Indonesia, so it isn't counted on its own.
+Sumatra = Sumatra is part of Indonesia, so it isn't counted on its own.
+Quebec = Quebec is part of Canada, so it isn't counted on its own.
+Ontario = Ontario is part of Canada, so it isn't counted on its own.
+British Columbia = British Columbia is part of Canada, so it isn't counted on its own.
+Alberta = Alberta is part of Canada, so it isn't counted on its own.
+Sicily = Sicily is part of Italy, so it isn't counted on its own.
+Tuscany = Tuscany is part of Italy, so it isn't counted on its own.
+Catalonia = Catalonia is part of Spain, so it isn't counted on its own.
+Bordeaux = Bordeaux is part of France, so it isn't counted on its own.
+Champagne = Champagne is part of France, so it isn't counted on its own.
+Napa | Napa Valley = Napa is part of the United States, so it isn't counted on its own.
+Kona = Kona is part of the United States, so it isn't counted on its own.
+Kurdistan = Kurdistan isn't counted as a country here.
+Somaliland = Somaliland isn't counted as a country here.
+Transnistria = Transnistria isn't counted as a country here.
+Northern Cyprus = Northern Cyprus isn't counted as a country here.
+Sealand = Sealand isn't counted as a country here.
+Borneo = Borneo isn't counted as a country here.
+Amazon | Amazon Rainforest = The Amazon isn't counted as a country here.
+Sahara = The Sahara isn't counted as a country here.
+New Guinea = New Guinea isn't counted as a country here.
+Cook Islands = The Cook Islands aren't counted as a country here.
+Isle of Man = The Isle of Man isn't counted as a country here.
+Jersey = Jersey isn't counted as a country here.
+Guernsey = Guernsey isn't counted as a country here.
+Antarctica = Antarctica isn't a country.
+European Union | EU | Europe = Guess one country at a time.
+Africa = Guess one country at a time.
+Soviet Union | USSR = The Soviet Union ended in 1991. These are today's countries.
+Yugoslavia = Yugoslavia broke up in the 1990s. These are today's countries.
+Czechoslovakia = Czechoslovakia split in 1993. These are today's countries.
+Andorra = There's no figure for Andorra, so it isn't ranked.
+French Guiana = French Guiana is part of France, so it isn't counted on its own.
+Kazakhstan = There's no figure for Kazakhstan, so it isn't ranked.
+Kosovo = There's no figure for Kosovo, so it isn't ranked.
+Liechtenstein = There's no figure for Liechtenstein, so it isn't ranked.
+Marshall Islands = There's no figure for Marshall Islands, so it isn't ranked.
+Micronesia = There's no figure for Micronesia, so it isn't ranked.
+Monaco = There's no figure for Monaco, so it isn't ranked.
+Palau = There's no figure for Palau, so it isn't ranked.
+Saint Vincent and the Grenadines = There's no figure for Saint Vincent and the Grenadines, so it isn't ranked.
+San Marino = There's no figure for San Marino, so it isn't ranked.
+Tuvalu = There's no figure for Tuvalu, so it isn't ranked.
+Vatican City = There's no figure for Vatican City, so it isn't ranked.

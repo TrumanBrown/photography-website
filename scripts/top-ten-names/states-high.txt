@@ -1,0 +1,59 @@
+# All fifty states by their highest point, highest first. Wikipedia, "List of U.S. states and territories by elevation", December 2026.
+Alaska
+California
+Colorado
+Washington
+Wyoming
+Hawaii
+Utah
+New Mexico
+Nevada
+Montana
+Idaho
+Arizona
+Oregon
+Texas
+South Dakota
+North Carolina
+Tennessee
+Virginia
+Nebraska
+New York
+Maine
+Oklahoma
+West Virginia
+Georgia
+Kentucky
+Kansas
+South Carolina
+North Dakota
+Massachusetts
+Maryland
+Pennsylvania
+Arkansas
+Alabama
+Connecticut
+Minnesota
+Michigan
+Wisconsin
+New Jersey
+Missouri
+Iowa
+Ohio
+Indiana
+Illinois
+Rhode Island
+Mississippi
+Louisiana
+Delaware
+Florida
+New Hampshire
+Vermont
+
+## Fair to try and not counted, so they cost nothing
+District of Columbia = Washington, DC isn't a state.
+Puerto Rico | PR = Puerto Rico isn't a state.
+Guam = Guam isn't a state.
+US Virgin Islands | Virgin Islands = US Virgin Islands isn't a state.
+American Samoa = American Samoa isn't a state.
+Northern Mariana Islands = Northern Mariana Islands isn't a state.

@@ -1,0 +1,321 @@
+# Every country with a figure, most first. Energy Institute through Our World in Data, 2025.
+United States
+Saudi Arabia
+Russia
+Canada
+Iran
+China
+Iraq
+Brazil
+United Arab Emirates
+Kuwait
+Kazakhstan
+Norway
+Mexico
+Nigeria
+Qatar
+Argentina
+Libya
+Algeria
+Venezuela
+Angola
+Oman
+Colombia
+Guyana
+India
+United Kingdom
+Indonesia
+Azerbaijan
+Egypt
+Malaysia
+Ecuador
+Republic of the Congo
+Australia
+Thailand
+Gabon
+Turkmenistan
+Vietnam
+South Sudan
+Chad
+Brunei
+Peru
+Italy
+Denmark
+Equatorial Guinea
+Trinidad and Tobago
+Romania
+Uzbekistan
+Syria
+Tunisia
+Sudan
+Yemen
+
+## Known, and not in the ranking above
+Afghanistan = Afghanistan isn't one of the countries counted for oil
+Albania = Albania isn't one of the countries counted for oil
+Andorra = Andorra isn't one of the countries counted for oil
+Antigua and Barbuda = Antigua and Barbuda isn't one of the countries counted for oil
+Armenia = Armenia isn't one of the countries counted for oil
+Austria = Austria isn't one of the countries counted for oil
+Bahamas = The Bahamas isn't one of the countries counted for oil
+Bahrain = Bahrain isn't one of the countries counted for oil
+Bangladesh = Bangladesh isn't one of the countries counted for oil
+Barbados = Barbados isn't one of the countries counted for oil
+Belarus = Belarus isn't one of the countries counted for oil
+Belgium = Belgium isn't one of the countries counted for oil
+Belize = Belize isn't one of the countries counted for oil
+Benin = Benin isn't one of the countries counted for oil
+Bhutan = Bhutan isn't one of the countries counted for oil
+Bolivia = Bolivia isn't one of the countries counted for oil
+Bosnia and Herzegovina = Bosnia and Herzegovina isn't one of the countries counted for oil
+Botswana = Botswana isn't one of the countries counted for oil
+Bulgaria = Bulgaria isn't one of the countries counted for oil
+Burkina Faso = Burkina Faso isn't one of the countries counted for oil
+Burundi = Burundi isn't one of the countries counted for oil
+Cambodia = Cambodia isn't one of the countries counted for oil
+Cameroon = Cameroon isn't one of the countries counted for oil
+Cape Verde = Cape Verde isn't one of the countries counted for oil
+Central African Republic = The Central African Republic isn't one of the countries counted for oil
+Chile = Chile isn't one of the countries counted for oil
+Comoros = The Comoros isn't one of the countries counted for oil
+Costa Rica = Costa Rica isn't one of the countries counted for oil
+Croatia = Croatia isn't one of the countries counted for oil
+Cuba = Cuba isn't one of the countries counted for oil
+Cyprus = Cyprus isn't one of the countries counted for oil
+Czechia = Czechia isn't one of the countries counted for oil
+Djibouti = Djibouti isn't one of the countries counted for oil
+Dominica = Dominica isn't one of the countries counted for oil
+Dominican Republic = The Dominican Republic isn't one of the countries counted for oil
+DR Congo = The DR Congo isn't one of the countries counted for oil
+El Salvador = El Salvador isn't one of the countries counted for oil
+Eritrea = Eritrea isn't one of the countries counted for oil
+Estonia = Estonia isn't one of the countries counted for oil
+Eswatini = Eswatini isn't one of the countries counted for oil
+Ethiopia = Ethiopia isn't one of the countries counted for oil
+Fiji = Fiji isn't one of the countries counted for oil
+Finland = Finland isn't one of the countries counted for oil
+France = France isn't one of the countries counted for oil
+Gambia = The Gambia isn't one of the countries counted for oil
+Georgia = Georgia isn't one of the countries counted for oil
+Germany = Germany isn't one of the countries counted for oil
+Ghana = Ghana isn't one of the countries counted for oil
+Greece = Greece isn't one of the countries counted for oil
+Grenada = Grenada isn't one of the countries counted for oil
+Guatemala = Guatemala isn't one of the countries counted for oil
+Guinea-Bissau = Guinea-Bissau isn't one of the countries counted for oil
+Guinea = Guinea isn't one of the countries counted for oil
+Haiti = Haiti isn't one of the countries counted for oil
+Honduras = Honduras isn't one of the countries counted for oil
+Hungary = Hungary isn't one of the countries counted for oil
+Iceland = Iceland isn't one of the countries counted for oil
+Ireland = Ireland isn't one of the countries counted for oil
+Israel = Israel isn't one of the countries counted for oil
+Ivory Coast = Ivory Coast isn't one of the countries counted for oil
+Jamaica = Jamaica isn't one of the countries counted for oil
+Japan = Japan isn't one of the countries counted for oil
+Jordan = Jordan isn't one of the countries counted for oil
+Kenya = Kenya isn't one of the countries counted for oil
+Kiribati = Kiribati isn't one of the countries counted for oil
+Kosovo = Kosovo isn't one of the countries counted for oil
+Kyrgyzstan = Kyrgyzstan isn't one of the countries counted for oil
+Laos = Laos isn't one of the countries counted for oil
+Latvia = Latvia isn't one of the countries counted for oil
+Lebanon = Lebanon isn't one of the countries counted for oil
+Lesotho = Lesotho isn't one of the countries counted for oil
+Liberia = Liberia isn't one of the countries counted for oil
+Liechtenstein = Liechtenstein isn't one of the countries counted for oil
+Lithuania = Lithuania isn't one of the countries counted for oil
+Luxembourg = Luxembourg isn't one of the countries counted for oil
+Madagascar = Madagascar isn't one of the countries counted for oil
+Malawi = Malawi isn't one of the countries counted for oil
+Maldives = The Maldives isn't one of the countries counted for oil
+Mali = Mali isn't one of the countries counted for oil
+Malta = Malta isn't one of the countries counted for oil
+Marshall Islands = The Marshall Islands isn't one of the countries counted for oil
+Mauritania = Mauritania isn't one of the countries counted for oil
+Mauritius = Mauritius isn't one of the countries counted for oil
+Micronesia = Micronesia isn't one of the countries counted for oil
+Moldova = Moldova isn't one of the countries counted for oil
+Monaco = Monaco isn't one of the countries counted for oil
+Mongolia = Mongolia isn't one of the countries counted for oil
+Montenegro = Montenegro isn't one of the countries counted for oil
+Morocco = Morocco isn't one of the countries counted for oil
+Mozambique = Mozambique isn't one of the countries counted for oil
+Myanmar = Myanmar isn't one of the countries counted for oil
+Namibia = Namibia isn't one of the countries counted for oil
+Nauru = Nauru isn't one of the countries counted for oil
+Nepal = Nepal isn't one of the countries counted for oil
+Netherlands = The Netherlands isn't one of the countries counted for oil
+New Zealand = New Zealand isn't one of the countries counted for oil
+Nicaragua = Nicaragua isn't one of the countries counted for oil
+Niger = Niger isn't one of the countries counted for oil
+North Korea = North Korea isn't one of the countries counted for oil
+North Macedonia = North Macedonia isn't one of the countries counted for oil
+Pakistan = Pakistan isn't one of the countries counted for oil
+Palau = Palau isn't one of the countries counted for oil
+Palestine = Palestine isn't one of the countries counted for oil
+Panama = Panama isn't one of the countries counted for oil
+Papua New Guinea = Papua New Guinea isn't one of the countries counted for oil
+Paraguay = Paraguay isn't one of the countries counted for oil
+Philippines = The Philippines isn't one of the countries counted for oil
+Poland = Poland isn't one of the countries counted for oil
+Portugal = Portugal isn't one of the countries counted for oil
+Rwanda = Rwanda isn't one of the countries counted for oil
+Saint Kitts and Nevis = Saint Kitts and Nevis isn't one of the countries counted for oil
+Saint Lucia = Saint Lucia isn't one of the countries counted for oil
+Saint Vincent and the Grenadines = Saint Vincent and the Grenadines isn't one of the countries counted for oil
+Samoa = Samoa isn't one of the countries counted for oil
+San Marino = San Marino isn't one of the countries counted for oil
+Sao Tome and Principe = Sao Tome and Principe isn't one of the countries counted for oil
+Senegal = Senegal isn't one of the countries counted for oil
+Serbia = Serbia isn't one of the countries counted for oil
+Seychelles = The Seychelles isn't one of the countries counted for oil
+Sierra Leone = Sierra Leone isn't one of the countries counted for oil
+Singapore = Singapore isn't one of the countries counted for oil
+Slovakia = Slovakia isn't one of the countries counted for oil
+Slovenia = Slovenia isn't one of the countries counted for oil
+Solomon Islands = The Solomon Islands isn't one of the countries counted for oil
+Somalia = Somalia isn't one of the countries counted for oil
+South Africa = South Africa isn't one of the countries counted for oil
+South Korea = South Korea isn't one of the countries counted for oil
+Spain = Spain isn't one of the countries counted for oil
+Sri Lanka = Sri Lanka isn't one of the countries counted for oil
+Suriname = Suriname isn't one of the countries counted for oil
+Sweden = Sweden isn't one of the countries counted for oil
+Switzerland = Switzerland isn't one of the countries counted for oil
+Taiwan = Taiwan isn't one of the countries counted for oil
+Tajikistan = Tajikistan isn't one of the countries counted for oil
+Tanzania = Tanzania isn't one of the countries counted for oil
+Timor-Leste = Timor-Leste isn't one of the countries counted for oil
+Togo = Togo isn't one of the countries counted for oil
+Tonga = Tonga isn't one of the countries counted for oil
+Turkey = Turkey isn't one of the countries counted for oil
+Tuvalu = Tuvalu isn't one of the countries counted for oil
+Uganda = Uganda isn't one of the countries counted for oil
+Ukraine = Ukraine isn't one of the countries counted for oil
+Uruguay = Uruguay isn't one of the countries counted for oil
+Vanuatu = Vanuatu isn't one of the countries counted for oil
+Vatican City = Vatican City isn't one of the countries counted for oil
+Western Sahara = Western Sahara isn't one of the countries counted for oil
+Zambia = Zambia isn't one of the countries counted for oil
+Zimbabwe = Zimbabwe isn't one of the countries counted for oil
+
+## Fair to try and not counted, so they cost nothing
+Greenland = Greenland is part of Denmark, so it isn't counted on its own.
+Faroe Islands = The Faroe Islands are part of Denmark, so they aren't counted on their own.
+Puerto Rico = Puerto Rico is part of the United States, so it isn't counted on its own.
+Guam = Guam is part of the United States, so it isn't counted on its own.
+American Samoa = American Samoa is part of the United States, so it isn't counted on its own.
+US Virgin Islands | Virgin Islands = The US Virgin Islands are part of the United States, so they aren't counted on their own.
+Hawaii = Hawaii is part of the United States, so it isn't counted on its own.
+Alaska = Alaska is part of the United States, so it isn't counted on its own.
+Hong Kong = Hong Kong is part of China, so it isn't counted on its own.
+Macau | Macao = Macau is part of China, so it isn't counted on its own.
+Tibet = Tibet is part of China, so it isn't counted on its own.
+Gibraltar = Gibraltar is part of the United Kingdom, so it isn't counted on its own.
+Bermuda = Bermuda is part of the United Kingdom, so it isn't counted on its own.
+Cayman Islands = The Cayman Islands are part of the United Kingdom, so they aren't counted on their own.
+British Virgin Islands = The British Virgin Islands are part of the United Kingdom, so they aren't counted on their own.
+Falkland Islands | Falklands = The Falkland Islands are part of the United Kingdom, so they aren't counted on their own.
+Turks and Caicos | Turks and Caicos Islands = Turks and Caicos is part of the United Kingdom, so it isn't counted on its own.
+Anguilla = Anguilla is part of the United Kingdom, so it isn't counted on its own.
+Montserrat = Montserrat is part of the United Kingdom, so it isn't counted on its own.
+Northern Ireland = Northern Ireland is part of the United Kingdom, so it isn't counted on its own.
+Aruba = Aruba is part of the Netherlands, so it isn't counted on its own.
+Curaçao = Curaçao is part of the Netherlands, so it isn't counted on its own.
+Sint Maarten = Sint Maarten is part of the Netherlands, so it isn't counted on its own.
+French Polynesia | Tahiti = French Polynesia is part of France, so it isn't counted on its own.
+New Caledonia = New Caledonia is part of France, so it isn't counted on its own.
+Martinique = Martinique is part of France, so it isn't counted on its own.
+Guadeloupe = Guadeloupe is part of France, so it isn't counted on its own.
+Réunion = Réunion is part of France, so it isn't counted on its own.
+Mayotte = Mayotte is part of France, so it isn't counted on its own.
+Saint Martin = Saint Martin is part of France, so it isn't counted on its own.
+Svalbard = Svalbard is part of Norway, so it isn't counted on its own.
+Canary Islands = The Canary Islands are part of Spain, so they aren't counted on their own.
+Siberia = Siberia is part of Russia, so it isn't counted on its own.
+Tasmania = Tasmania is part of Australia, so it isn't counted on its own.
+Alabama = Alabama is part of the United States, so it isn't counted on its own.
+Arizona = Arizona is part of the United States, so it isn't counted on its own.
+Arkansas = Arkansas is part of the United States, so it isn't counted on its own.
+California = California is part of the United States, so it isn't counted on its own.
+Colorado = Colorado is part of the United States, so it isn't counted on its own.
+Connecticut = Connecticut is part of the United States, so it isn't counted on its own.
+Delaware = Delaware is part of the United States, so it isn't counted on its own.
+Florida = Florida is part of the United States, so it isn't counted on its own.
+Idaho = Idaho is part of the United States, so it isn't counted on its own.
+Illinois = Illinois is part of the United States, so it isn't counted on its own.
+Indiana = Indiana is part of the United States, so it isn't counted on its own.
+Iowa = Iowa is part of the United States, so it isn't counted on its own.
+Kansas = Kansas is part of the United States, so it isn't counted on its own.
+Kentucky = Kentucky is part of the United States, so it isn't counted on its own.
+Louisiana = Louisiana is part of the United States, so it isn't counted on its own.
+Maine = Maine is part of the United States, so it isn't counted on its own.
+Maryland = Maryland is part of the United States, so it isn't counted on its own.
+Massachusetts = Massachusetts is part of the United States, so it isn't counted on its own.
+Michigan = Michigan is part of the United States, so it isn't counted on its own.
+Minnesota = Minnesota is part of the United States, so it isn't counted on its own.
+Mississippi = Mississippi is part of the United States, so it isn't counted on its own.
+Missouri = Missouri is part of the United States, so it isn't counted on its own.
+Montana = Montana is part of the United States, so it isn't counted on its own.
+Nebraska = Nebraska is part of the United States, so it isn't counted on its own.
+Nevada = Nevada is part of the United States, so it isn't counted on its own.
+New Hampshire = New Hampshire is part of the United States, so it isn't counted on its own.
+New Jersey = New Jersey is part of the United States, so it isn't counted on its own.
+New Mexico = New Mexico is part of the United States, so it isn't counted on its own.
+New York = New York is part of the United States, so it isn't counted on its own.
+North Carolina = North Carolina is part of the United States, so it isn't counted on its own.
+North Dakota = North Dakota is part of the United States, so it isn't counted on its own.
+Ohio = Ohio is part of the United States, so it isn't counted on its own.
+Oklahoma = Oklahoma is part of the United States, so it isn't counted on its own.
+Oregon = Oregon is part of the United States, so it isn't counted on its own.
+Pennsylvania = Pennsylvania is part of the United States, so it isn't counted on its own.
+Rhode Island = Rhode Island is part of the United States, so it isn't counted on its own.
+South Carolina = South Carolina is part of the United States, so it isn't counted on its own.
+South Dakota = South Dakota is part of the United States, so it isn't counted on its own.
+Tennessee = Tennessee is part of the United States, so it isn't counted on its own.
+Texas = Texas is part of the United States, so it isn't counted on its own.
+Utah = Utah is part of the United States, so it isn't counted on its own.
+Vermont = Vermont is part of the United States, so it isn't counted on its own.
+Virginia = Virginia is part of the United States, so it isn't counted on its own.
+Washington | Washington state = Washington is part of the United States, so it isn't counted on its own.
+West Virginia = West Virginia is part of the United States, so it isn't counted on its own.
+Wisconsin = Wisconsin is part of the United States, so it isn't counted on its own.
+Wyoming = Wyoming is part of the United States, so it isn't counted on its own.
+Dubai = Dubai is part of the United Arab Emirates, so it isn't counted on its own.
+Abu Dhabi = Abu Dhabi is part of the United Arab Emirates, so it isn't counted on its own.
+Zanzibar = Zanzibar is part of Tanzania, so it isn't counted on its own.
+Bali = Bali is part of Indonesia, so it isn't counted on its own.
+Java = Java is part of Indonesia, so it isn't counted on its own.
+Sumatra = Sumatra is part of Indonesia, so it isn't counted on its own.
+Quebec = Quebec is part of Canada, so it isn't counted on its own.
+Ontario = Ontario is part of Canada, so it isn't counted on its own.
+British Columbia = British Columbia is part of Canada, so it isn't counted on its own.
+Alberta = Alberta is part of Canada, so it isn't counted on its own.
+Sicily = Sicily is part of Italy, so it isn't counted on its own.
+Tuscany = Tuscany is part of Italy, so it isn't counted on its own.
+Catalonia = Catalonia is part of Spain, so it isn't counted on its own.
+Bordeaux = Bordeaux is part of France, so it isn't counted on its own.
+Champagne = Champagne is part of France, so it isn't counted on its own.
+Napa | Napa Valley = Napa is part of the United States, so it isn't counted on its own.
+Kona = Kona is part of the United States, so it isn't counted on its own.
+Kurdistan = Kurdistan isn't counted as a country here.
+Somaliland = Somaliland isn't counted as a country here.
+Transnistria = Transnistria isn't counted as a country here.
+Northern Cyprus = Northern Cyprus isn't counted as a country here.
+Sealand = Sealand isn't counted as a country here.
+Borneo = Borneo isn't counted as a country here.
+Amazon | Amazon Rainforest = The Amazon isn't counted as a country here.
+Sahara = The Sahara isn't counted as a country here.
+New Guinea = New Guinea isn't counted as a country here.
+Cook Islands = The Cook Islands aren't counted as a country here.
+Isle of Man = The Isle of Man isn't counted as a country here.
+Jersey = Jersey isn't counted as a country here.
+Guernsey = Guernsey isn't counted as a country here.
+Antarctica = Antarctica isn't a country.
+European Union | EU | Europe = Guess one country at a time.
+Africa = Guess one country at a time.
+Soviet Union | USSR = The Soviet Union ended in 1991. These are today's countries.
+Yugoslavia = Yugoslavia broke up in the 1990s. These are today's countries.
+Czechoslovakia = Czechoslovakia split in 1993. These are today's countries.
+French Guiana = French Guiana is part of France, so it isn't counted on its own.

@@ -1,0 +1,517 @@
+# Every US airport with 2,500 boardings or more in 2025, busiest first. FAA.
+Atlanta | ATL | Hartsfield Jackson | Hartsfield
+Dallas Fort Worth | DFW | Dallas
+Chicago O'Hare | ORD | O'Hare | Chicago
+Denver | DEN | DIA
+Los Angeles | LAX | LA
+New York JFK | JFK | Kennedy | John F Kennedy
+Orlando | MCO
+Las Vegas | LAS | Harry Reid | McCarran | Vegas
+Miami | MIA
+San Francisco | SFO | SF
+Charlotte | CLT | Charlotte Douglas
+Seattle | SEA | Seattle Tacoma | SeaTac
+Phoenix | PHX | Sky Harbor | Phoenix Sky Harbor
+Newark | EWR | Newark Liberty
+Houston | IAH | Houston Intercontinental | Bush Intercontinental | George Bush | George Bush Intercontinental | Bush
+Boston | BOS | Logan | Boston Logan | Logan International | General Edward Lawrence Logan
+Minneapolis | MSP | Minneapolis Saint Paul | Saint Paul
+Detroit | DTW | Detroit Metro | Detroit Metro Wayne
+LaGuardia | LGA | New York LaGuardia
+Fort Lauderdale | FLL
+Philadelphia | PHL | Philly
+Washington Dulles | IAD | Dulles
+Salt Lake City | SLC | Salt Lake
+San Diego | SAN
+Nashville | BNA
+Baltimore | BWI | Baltimore Washington | Thurgood Marshall
+Tampa | TPA | Tampa Bay
+Washington Reagan | DCA | Reagan | Reagan National | Ronald Reagan | Washington National | Ronald Reagan Washington
+Austin | AUS | Austin Bergstrom
+Honolulu | HNL | Hawaii | Daniel K Inouye
+Chicago Midway | MDW | Midway
+Portland | PDX | Portland, Oregon
+Dallas Love Field | DAL | Love Field
+Raleigh-Durham | RDU | Raleigh | Durham
+St. Louis | STL | Lambert | St Louis Lambert
+Sacramento | SMF
+Houston Hobby | HOU | Hobby | William P Hobby
+San Juan | SJU | Puerto Rico | Luis Munoz Marin
+New Orleans | MSY | Louis Armstrong | NOLA | Louis Armstrong New Orleans
+Kansas City | MCI | KC
+Santa Ana | SNA | John Wayne | Orange County
+Fort Myers | RSW | Southwest Florida
+San Jose | SJC | San Jose Mineta | Mineta San Jose
+San Antonio | SAT
+Indianapolis | IND | Indy
+Cleveland | CLE | Cleveland Hopkins
+Pittsburgh | PIT
+Oakland | OAK | Oakland San Francisco Bay
+Columbus | CMH | John Glenn | John Glenn Columbus
+Cincinnati | CVG | Northern Kentucky
+West Palm Beach | DJT | Palm Beach | PBI | President Donald J Trump
+Jacksonville | JAX
+Ontario | ONT
+Maui | OGG | Kahului
+Hartford | BDL | Bradley | Windsor Locks | Connecticut
+Burbank | BUR | Hollywood Burbank | Bob Hope
+Charleston | CHS | Charleston AFB
+Milwaukee | MKE | Mitchell | General Mitchell
+Anchorage | ANC | Alaska | Ted Stevens Anchorage
+Boise | BOI
+Omaha | OMA | Eppley | Eppley Airfield
+Albuquerque | ABQ | Sunport
+Buffalo | BUF | Buffalo Niagara
+Richmond | RIC
+Norfolk | ORF
+Reno | RNO | Reno Tahoe
+Memphis | MEM | Frederick W Smith
+Oklahoma City | OKC | Okc Will Rogers
+Sarasota | SRQ
+Louisville | SDF | Muhammad Ali | Louisville Muhammad Ali
+Grand Rapids | GRR | Gerald R Ford
+Providence | PVD | Rhode Island | TF Green | Rhode Island Tf Green
+Spokane | GEG
+Savannah | SAV | Hilton Head
+Kona | KOA | Kailua Kona | Ellison Onizuka Kona
+El Paso | ELP
+Tucson | TUS
+Long Beach | LGB | Long Beach (Daugherty Field)
+Lihue | LIH | Kauai
+Knoxville | TYS | McGhee Tyson
+Myrtle Beach | MYR
+Palm Springs | PSP
+Birmingham | BHM | Birmingham-Shuttlesworth
+Tulsa | TUL
+Des Moines | DSM
+Albany | ALB
+Orlando Sanford | SFB | Sanford
+Pensacola | PNS
+Greenville | GSP | Greenville-Spartanburg | Spartanburg
+Syracuse | SYR | Syracuse Hancock
+Bozeman | BZN | Bozeman Yellowstone
+St. Pete-Clearwater | PIE | Clearwater | St Petersburg
+Fresno | FAT | Fresno Yosemite
+Rochester | ROC
+Portland, Maine | PWM
+Northwest Arkansas | XNA | Bentonville | Fayetteville Arkansas
+Colorado Springs | COS | City of Colorado Springs
+Madison | MSN
+Destin | VPS | Fort Walton Beach
+White Plains | HPN | Westchester
+Punta Gorda | PGD
+Little Rock | LIT | Bill and Hillary Clinton
+Asheville | AVL
+Mesa | IWA | Phoenix Mesa | Mesa Gateway
+Greensboro | GSO | Piedmont Triad
+Guam | GUM
+Panama City, Florida | ECP | Panama City Beach | Northwest Florida Beaches
+Wilmington | ILM
+Wichita | ICT | Wichita Dwight D Eisenhower
+Huntsville | HSV
+Eugene | EUG | Mahlon Sweet Field
+Harrisburg | MDT
+St. Thomas | STT | Charlotte Amalie | Cyril E King
+Cedar Rapids | CID | The Eastern Iowa
+Lexington | LEX | Blue Grass
+Long Island | ISP | Islip | MacArthur | Long Island MacArthur
+Springfield | SGF | Springfield-Branson
+Key West | EYW
+Midland | MAF
+Sioux Falls | FSD | Joe Foss Field
+Santa Barbara | SBA
+New Haven | HVN
+Burlington | BTV | Patrick Leahy Burlington
+Hilo | ITO
+Manchester | MHT | Manchester Boston
+Columbia | CAE | Columbia Metro
+Redmond | RDM
+Dayton | DAY | James M Cox Dayton
+Chattanooga | CHA | Lovell Field
+Appleton | ATW
+Jackson, Mississippi | JAN | Jackson-Medgar Wiley Evers
+Fargo | FAR | Hector
+Harlingen | HRL | Valley
+Jackson Hole | JAC | Jackson, Wyoming
+Lubbock | LBB | Lubbock Preston Smith
+McAllen | MFE
+Fairbanks | FAI
+Kalispell | GPI | Glacier Park
+South Bend | SBN
+Medford | MFR | Rogue Valley
+Provo | PVU
+Pasco | PSC | Tri-Cities
+Missoula | MSO | Missoula Montana
+Billings | BIL | Billings Logan
+Fort Wayne | FWA
+Akron | CAK | Akron-Canton
+Allentown | ABE | Lehigh Valley
+Traverse City | TVC | Cherry Capital
+Rapid City | RAP
+Tallahassee | TLH
+Bangor | BGR
+Gulfport | GPT | Gulfport-Biloxi
+Baton Rouge | BTR | Baton Rouge Metro, Ryan Field
+Roanoke | ROA
+Amarillo | AMA | Rick Husband Amarillo
+Peoria | PIA | General Downing - Peoria
+San Luis Obispo | SBP
+Atlantic City | ACY
+Santa Rosa | STS
+Shreveport | SHV
+Daytona Beach | DAB | Daytona
+Corpus Christi | CRP
+Juneau | JNU
+Aspen | ASE
+Green Bay | GRB
+Charlottesville-Albemarle | CHO
+Idaho Falls | IDA
+Flint | FNT
+Moline | MLI | Quad Cities
+Mobile | MOB
+Aguadilla | BQN
+Monterey | MRY
+Eagle | EGE | Vail
+Augusta | AGS
+Melbourne | MLB
+Bismarck | BIS
+Grand Junction | GJT
+Everett | PAE | Paine Field
+Lafayette | LFT
+Gainesville | GNV
+Durango | DRO
+Alexandria | AEX
+Christiansted | STX
+Montrose | MTJ
+Bristol/Johnson/Kingsport | TRI
+Hayden | HDN
+Evansville | EVV
+Bellingham | BLI
+Scranton | AVP | Wilkes-Barre
+Charleston, WV | CRW
+St. George | SGU
+Bakersfield | BFL
+Santa Fe | SAF
+Montgomery | MGM
+Concord | JQF
+Belleville | BLV
+Great Falls | GTF
+Minot | MOT
+Columbus, OH | LCK
+Bethel | BET
+Wilmington, DE | ILG
+Fayetteville | FAY
+Trenton | TTN
+Bloomington-Normal | BMI
+Saipan | GSN
+Richlands | OAJ
+Nantucket | ACK
+State College | UNV
+Ketchikan | KTN
+Rockford | RFD
+Newburgh | SWF | Stewart
+Hailey | SUN
+Duluth | DLH
+Laredo | LRD
+Brownsville | BRO
+Arcata | ACV
+Lincoln | LNK
+Vero Beach | VRB
+Columbia, MO | COU
+Hilton Head Island | HXD
+Clinton (Township of) | LAN
+Monroe | MLU
+Saginaw | MBS
+Killeen | GRK
+Huntington | HTS
+Deadhorse | SCC
+Elmira | ELM
+Worcester | ORH
+Abilene | ABI
+Rochester, MN | RST
+Williston | XWA
+Casper | CPR
+Helena | HLN
+Ponce | PSE
+Sitka | SIT
+Grand Forks | GFK
+Lake Charles | LCH
+Lakeland | LAL
+Portsmouth | PSM
+Kalamazoo | AZO
+Manhattan | MHK
+Martha's Vineyard | MVY
+Mosinee | CWA
+New Bern | EWN
+Savoy | CMI
+Redding | RDD
+Plattsburgh | PBG
+Yuma | NYL
+Kodiak | ADQ
+- Flagstaff | FLG
+Grand Island | GRI
+Bullhead City | IFP
+Kaunakakai | MKK
+Pullman | PUW
+Nome | OME
+Timberlake | LYH
+Gunnison | GUC
+College Station | CLL
+Ithaca | ITH
+Niagara Falls | IAG
+Carlsbad | CRQ
+Toledo | TOL
+Stockton | SCK
+Erie | ERI
+Salisbury | SBY
+Kenai | ENA
+Latrobe | LBE
+Fort Smith | FSM
+Columbus, MS | GTR
+Newport News | PHF
+Kotzebue | OTZ
+Gwinn | SAW
+Valdosta | VLD
+Brunswick | BQK
+Boulder City | BVU
+Waco | ACT
+Dothan | DHN
+Tyler | TYR
+San Angelo | SJT
+Lanai City | LNY
+Springfield, IL | SPI
+Roswell | ROW
+Hagerstown | HGR
+Yakima | YKM
+La Crosse | LSE
+Barrow | BRW
+Columbus, GA | CSG
+East Wenatchee | EAT
+Pago Pago | PPG
+Greenville, NC | PGV
+Clarksburg | CKB
+Lawton | LAW
+Walla Walla | ALW
+Gulf Shores | JKA
+Albany, GA | ABY
+Lewiston | LWS
+King Salmon | AKN
+Vieques | VQS
+Cody | COD
+Salina | SLN
+Garden City | GCK
+Texarkana | TXK
+Twin Falls | TWF
+Hyannis | HYA
+Dillingham | DLG
+Longview | GGG
+Stillwater | SWO
+Beaumont | BPT
+Wichita Falls | SPS
+Pellston | PLN
+Seattle, WA | BFI
+Rhinelander | RHI
+Cheyenne | CYS
+Hancock | CMX
+Sault Ste. Marie | CIU
+Sheridan | SHR
+Gillette | GCC
+Sioux City | SUX
+Hobbs | HOB
+St. Cloud | STC
+Bemidji | BJI
+Peach Springs | 1G4
+Prescott | PRC
+Anchorage, AK | MRI
+Aberdeen | ABR
+North Bend | OTH
+Rock Springs | RKS
+Eau Claire | EAU
+San Bernardino | SBD
+Watertown | ART
+Riverton | RIW
+Florence | FLO
+Dickinson | DIK
+Tinian (Municipality) | TNI
+Petersburg | PSG
+Kearney | EAR
+Butte | BTM
+Ceiba | RVR
+Joplin | JLN
+Page | PGA
+Homer | HOM
+Presque Isle | PQI
+Unalaska | DUT
+Waterloo | ALO
+Arbon Valley | PIH
+Iron Mountain | IMT
+Block Island | BID
+Culebra | CPX
+Westerly | WST
+Johnstown | JST
+Laramie | LAR
+Meridian | MEI
+Lititz | LNS
+Cordova | CDV
+Tupelo | TUP
+Moselle | PIB
+San Juan, PR | SIG
+Hays | HYS
+Escanaba | ESC
+Santa Maria | SMX
+Klawock | AKW
+Brainerd | BRD
+Ogdensburg | OGS
+Elko | EKO
+Pierre | PIR
+Macon | MCN
+North Platte | LBF
+Morgantown | MGW
+International Falls | INL
+Binghamton | BGM
+Scottsbluff | BFF
+Wrangell | WRG
+Victoria | VCT
+Watertown, SD | ATY
+Paducah | PAH
+Bishop | BIH
+Cedar City | CDC
+Marion | MWA
+Alpena | APN
+Moab | CNY
+Ogden | OGD
+Hibbing | HIB
+Vernal | VEL
+Galena | GAL
+Alamosa | ALS
+West Yellowstone | WYS
+Jamestown | JMS
+Clovis | CVN
+West Lafayette | LAF
+Yakutat | YAK
+Friday Harbor | FHR
+Fort Leonard Wood (U.S. Army) | TBN
+Salem | SLE
+Decatur | DEC
+Altoona | AOO
+Jackson | MKL
+Devils Lake | DVL
+Cape Girardeau | CGI
+Telluride | TEX
+Show Low | SOW
+Gustavus | GST
+Youngstown | YNG
+Bar Harbor | BHB
+Emmonak | ENM
+Liberal | LBL
+Lebanon | LEB
+Northern Islands (Municipality) | GRO
+Fort Dodge | FOD
+Muscle Shoals | MSL
+Dodge City | DDC
+Mayaguez | MAZ
+Lewisburg | LWB
+Owensboro | OWB
+Clear Lake | MCW
+Weyers Cave | SHD
+Thief River Falls | TVF
+Taos | SKX
+Dubuque | DBQ
+Manistee | MBL
+Eastsound | ORS
+Fort Lauderdale, FL | FXE
+Crescent City | CEC
+Farmington | FMN
+Ironwood | IWD
+Greenville, MS | GLH
+Cortez | CEZ
+Sidney | SDY
+Muskegon | MKG
+Pendleton | PDT
+Rockland | RKD
+Silver City | SVC
+Aniak | ANI
+Haines | HNS
+Hawthorne | HHR
+Beckley | BKW
+Quinhagak | AQH
+Hoonah | HNH
+Chevak | VAK
+Provincetown | PVC
+Friday Harbor, WA | W33
+Massena | MSS
+Kirksville | IRK
+Fort Yukon | FYU
+Kipnuk | IIK
+Parkersburg | PKB
+Hooper Bay | HPB
+Coldfoot | CXF
+Rutland | RUT
+Merced | MCE
+Skagway | SGY
+Kasigluk | Z09
+Burlington, IA | BRL
+Unalakleet | UNK
+Saranac Lake | SLK
+Augusta, ME | AUG
+Carlsbad, NM | CNM
+Brookville | DUJ
+Pilot Station | 0AK
+Saint Mary's | KSM
+Seldovia | SOV
+Alakanuk | AUK
+Kamuela | MUE
+Alliance | AIA
+Tuntutuliak | A61
+Gallup | GUP
+Mountain Village | MOU
+Scammon Bay | SCM
+Point Hope | PHO
+Toksook Bay | OOK
+Selawik | WLK
+Noatak | WTK
+Kalaupapa | LUP
+Chefornak | CFK
+Harrison | HRO
+Kotlik | 2A9
+Wainwright | AWI
+Quincy | UIN
+Akiachak | Z13
+Buckland | BVK
+Stuart | SUA
+Noorvik | D76
+Kwethluk | KWT
+Kake | AFE
+Kongiganak | DUY
+Imperial | IPL
+Shishmaref | SHH
+Anaktuvuk Pass | AKP
+Mammoth Lakes | MMH
+Savoonga | SVA
+Eek
+Russian Mission | RSH
+Nunapitchuk | 16A
+Iliamna | ILI
+Marshall | MDM
+Huslia | HLA
+Havre | HVR
+New Bedford | EWB
+Upper Kalskag (native name: Kalskag) | KLG
+Glasgow | GGW
+Wolf Point | OLF
+Valdez | VDZ
+Pueblo | PUB
+McGrath | MCG
+Atmautluak | 4A2
+Akiak | AKI
+Gambell | GAM
+Bradford | BFD
+Hot Springs | HOT
+Kivalina | KVL
+Tuluksak | TLT
+Kwigillingok | GGV
+Togiak | TOG
+Nulato | NUL
+Cold Bay | CDB
+Adak (Naval) Station/Mitchell Field | ADK
+Kiana | IAN

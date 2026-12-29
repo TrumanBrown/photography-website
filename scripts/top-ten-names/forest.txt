@@ -1,0 +1,321 @@
+# Every country by forest area, most first. World Bank.
+Russia
+Brazil
+Canada
+United States
+China
+DR Congo
+Australia
+Indonesia
+India
+Peru
+Mexico
+Angola
+Colombia
+Bolivia
+Venezuela
+Argentina
+Central African Republic
+Zambia
+Tanzania
+Papua New Guinea
+Mozambique
+Sweden
+Myanmar
+Ethiopia
+Japan
+Gabon
+South Africa
+Turkey
+Finland
+Sudan
+Republic of the Congo
+Thailand
+Cameroon
+Spain
+Malaysia
+Guyana
+Chile
+France
+Nigeria
+Botswana
+Vietnam
+Suriname
+Paraguay
+Mongolia
+Zimbabwe
+Laos
+Ecuador
+Norway
+Germany
+Iran
+Mali
+New Zealand
+Ukraine
+Madagascar
+Poland
+Italy
+Belarus
+Senegal
+Namibia
+North Korea
+Philippines
+South Sudan
+Ghana
+Romania
+Cambodia
+Liberia
+South Korea
+Nepal
+Honduras
+Morocco
+Guinea
+Somalia
+Greece
+Panama
+Bulgaria
+Kenya
+Austria
+Uzbekistan
+Ivory Coast
+Cuba
+Chad
+Guatemala
+Kazakhstan
+Serbia
+Latvia
+Portugal
+United Kingdom
+Burkina Faso
+Pakistan
+Benin
+Nicaragua
+Georgia
+Costa Rica
+Czechia
+Saudi Arabia
+Bhutan
+Solomon Islands
+Estonia
+Sierra Leone
+Equatorial Guinea
+Uganda
+Turkmenistan
+Dominican Republic
+Lithuania
+Bosnia and Herzegovina
+Sri Lanka
+Guinea-Bissau
+Hungary
+Malawi
+Uruguay
+Croatia
+Slovakia
+Bangladesh
+Algeria
+Eritrea
+Belize
+Switzerland
+Kyrgyzstan
+Slovenia
+Togo
+Azerbaijan
+Afghanistan
+Fiji
+Niger
+Timor-Leste
+North Macedonia
+Mauritania
+Albania
+Vanuatu
+Ireland
+Montenegro
+Iraq
+Tunisia
+El Salvador
+Belgium
+Denmark
+Rwanda
+Jamaica
+Yemen
+Syria
+Bahamas
+Eswatini
+Tajikistan
+Brunei
+Haiti
+Moldova
+Netherlands
+Armenia
+United Arab Emirates
+Burundi
+Trinidad and Tobago
+Gambia
+Libya
+Cyprus
+Samoa
+Israel
+Lebanon
+Luxembourg
+Jordan
+Micronesia
+Iceland
+Dominica
+Sao Tome and Principe
+Cape Verde
+Palau
+Mauritius
+Lesotho
+Comoros
+Saint Lucia
+Saint Vincent and the Grenadines
+Seychelles
+Andorra
+Grenada
+Singapore
+Palestine
+Saint Kitts and Nevis
+Marshall Islands
+Tonga
+Antigua and Barbuda
+Barbados
+Kuwait
+Liechtenstein
+Djibouti
+Bahrain
+Egypt
+Maldives
+Oman
+Qatar
+Kiribati
+Tuvalu
+San Marino
+Malta
+
+## Known, and not in the ranking above
+Kosovo = Kosovo has no forest to speak of
+Monaco = Monaco has no forest to speak of
+Nauru = Nauru has no forest to speak of
+
+## Fair to try and not counted, so they cost nothing
+Greenland = Greenland is part of Denmark, so it isn't counted on its own.
+Faroe Islands = The Faroe Islands are part of Denmark, so they aren't counted on their own.
+Puerto Rico = Puerto Rico is part of the United States, so it isn't counted on its own.
+Guam = Guam is part of the United States, so it isn't counted on its own.
+American Samoa = American Samoa is part of the United States, so it isn't counted on its own.
+US Virgin Islands | Virgin Islands = The US Virgin Islands are part of the United States, so they aren't counted on their own.
+Hawaii = Hawaii is part of the United States, so it isn't counted on its own.
+Alaska = Alaska is part of the United States, so it isn't counted on its own.
+Hong Kong = Hong Kong is part of China, so it isn't counted on its own.
+Macau | Macao = Macau is part of China, so it isn't counted on its own.
+Tibet = Tibet is part of China, so it isn't counted on its own.
+Gibraltar = Gibraltar is part of the United Kingdom, so it isn't counted on its own.
+Bermuda = Bermuda is part of the United Kingdom, so it isn't counted on its own.
+Cayman Islands = The Cayman Islands are part of the United Kingdom, so they aren't counted on their own.
+British Virgin Islands = The British Virgin Islands are part of the United Kingdom, so they aren't counted on their own.
+Falkland Islands | Falklands = The Falkland Islands are part of the United Kingdom, so they aren't counted on their own.
+Turks and Caicos | Turks and Caicos Islands = Turks and Caicos is part of the United Kingdom, so it isn't counted on its own.
+Anguilla = Anguilla is part of the United Kingdom, so it isn't counted on its own.
+Montserrat = Montserrat is part of the United Kingdom, so it isn't counted on its own.
+Northern Ireland = Northern Ireland is part of the United Kingdom, so it isn't counted on its own.
+Aruba = Aruba is part of the Netherlands, so it isn't counted on its own.
+Curaçao = Curaçao is part of the Netherlands, so it isn't counted on its own.
+Sint Maarten = Sint Maarten is part of the Netherlands, so it isn't counted on its own.
+French Polynesia | Tahiti = French Polynesia is part of France, so it isn't counted on its own.
+New Caledonia = New Caledonia is part of France, so it isn't counted on its own.
+Martinique = Martinique is part of France, so it isn't counted on its own.
+Guadeloupe = Guadeloupe is part of France, so it isn't counted on its own.
+Réunion = Réunion is part of France, so it isn't counted on its own.
+Mayotte = Mayotte is part of France, so it isn't counted on its own.
+Saint Martin = Saint Martin is part of France, so it isn't counted on its own.
+Svalbard = Svalbard is part of Norway, so it isn't counted on its own.
+Canary Islands = The Canary Islands are part of Spain, so they aren't counted on their own.
+Siberia = Siberia is part of Russia, so it isn't counted on its own.
+Tasmania = Tasmania is part of Australia, so it isn't counted on its own.
+Alabama = Alabama is part of the United States, so it isn't counted on its own.
+Arizona = Arizona is part of the United States, so it isn't counted on its own.
+Arkansas = Arkansas is part of the United States, so it isn't counted on its own.
+California = California is part of the United States, so it isn't counted on its own.
+Colorado = Colorado is part of the United States, so it isn't counted on its own.
+Connecticut = Connecticut is part of the United States, so it isn't counted on its own.
+Delaware = Delaware is part of the United States, so it isn't counted on its own.
+Florida = Florida is part of the United States, so it isn't counted on its own.
+Idaho = Idaho is part of the United States, so it isn't counted on its own.
+Illinois = Illinois is part of the United States, so it isn't counted on its own.
+Indiana = Indiana is part of the United States, so it isn't counted on its own.
+Iowa = Iowa is part of the United States, so it isn't counted on its own.
+Kansas = Kansas is part of the United States, so it isn't counted on its own.
+Kentucky = Kentucky is part of the United States, so it isn't counted on its own.
+Louisiana = Louisiana is part of the United States, so it isn't counted on its own.
+Maine = Maine is part of the United States, so it isn't counted on its own.
+Maryland = Maryland is part of the United States, so it isn't counted on its own.
+Massachusetts = Massachusetts is part of the United States, so it isn't counted on its own.
+Michigan = Michigan is part of the United States, so it isn't counted on its own.
+Minnesota = Minnesota is part of the United States, so it isn't counted on its own.
+Mississippi = Mississippi is part of the United States, so it isn't counted on its own.
+Missouri = Missouri is part of the United States, so it isn't counted on its own.
+Montana = Montana is part of the United States, so it isn't counted on its own.
+Nebraska = Nebraska is part of the United States, so it isn't counted on its own.
+Nevada = Nevada is part of the United States, so it isn't counted on its own.
+New Hampshire = New Hampshire is part of the United States, so it isn't counted on its own.
+New Jersey = New Jersey is part of the United States, so it isn't counted on its own.
+New Mexico = New Mexico is part of the United States, so it isn't counted on its own.
+New York = New York is part of the United States, so it isn't counted on its own.
+North Carolina = North Carolina is part of the United States, so it isn't counted on its own.
+North Dakota = North Dakota is part of the United States, so it isn't counted on its own.
+Ohio = Ohio is part of the United States, so it isn't counted on its own.
+Oklahoma = Oklahoma is part of the United States, so it isn't counted on its own.
+Oregon = Oregon is part of the United States, so it isn't counted on its own.
+Pennsylvania = Pennsylvania is part of the United States, so it isn't counted on its own.
+Rhode Island = Rhode Island is part of the United States, so it isn't counted on its own.
+South Carolina = South Carolina is part of the United States, so it isn't counted on its own.
+South Dakota = South Dakota is part of the United States, so it isn't counted on its own.
+Tennessee = Tennessee is part of the United States, so it isn't counted on its own.
+Texas = Texas is part of the United States, so it isn't counted on its own.
+Utah = Utah is part of the United States, so it isn't counted on its own.
+Vermont = Vermont is part of the United States, so it isn't counted on its own.
+Virginia = Virginia is part of the United States, so it isn't counted on its own.
+Washington | Washington state = Washington is part of the United States, so it isn't counted on its own.
+West Virginia = West Virginia is part of the United States, so it isn't counted on its own.
+Wisconsin = Wisconsin is part of the United States, so it isn't counted on its own.
+Wyoming = Wyoming is part of the United States, so it isn't counted on its own.
+Dubai = Dubai is part of the United Arab Emirates, so it isn't counted on its own.
+Abu Dhabi = Abu Dhabi is part of the United Arab Emirates, so it isn't counted on its own.
+Zanzibar = Zanzibar is part of Tanzania, so it isn't counted on its own.
+Bali = Bali is part of Indonesia, so it isn't counted on its own.
+Java = Java is part of Indonesia, so it isn't counted on its own.
+Sumatra = Sumatra is part of Indonesia, so it isn't counted on its own.
+Quebec = Quebec is part of Canada, so it isn't counted on its own.
+Ontario = Ontario is part of Canada, so it isn't counted on its own.
+British Columbia = British Columbia is part of Canada, so it isn't counted on its own.
+Alberta = Alberta is part of Canada, so it isn't counted on its own.
+Sicily = Sicily is part of Italy, so it isn't counted on its own.
+Tuscany = Tuscany is part of Italy, so it isn't counted on its own.
+Catalonia = Catalonia is part of Spain, so it isn't counted on its own.
+Bordeaux = Bordeaux is part of France, so it isn't counted on its own.
+Champagne = Champagne is part of France, so it isn't counted on its own.
+Napa | Napa Valley = Napa is part of the United States, so it isn't counted on its own.
+Kona = Kona is part of the United States, so it isn't counted on its own.
+Kurdistan = Kurdistan isn't counted as a country here.
+Somaliland = Somaliland isn't counted as a country here.
+Transnistria = Transnistria isn't counted as a country here.
+Northern Cyprus = Northern Cyprus isn't counted as a country here.
+Sealand = Sealand isn't counted as a country here.
+Borneo = Borneo isn't counted as a country here.
+Amazon | Amazon Rainforest = The Amazon isn't counted as a country here.
+Sahara = The Sahara isn't counted as a country here.
+New Guinea = New Guinea isn't counted as a country here.
+Cook Islands = The Cook Islands aren't counted as a country here.
+Isle of Man = The Isle of Man isn't counted as a country here.
+Jersey = Jersey isn't counted as a country here.
+Guernsey = Guernsey isn't counted as a country here.
+Antarctica = Antarctica isn't a country.
+European Union | EU | Europe = Guess one country at a time.
+Africa = Guess one country at a time.
+Soviet Union | USSR = The Soviet Union ended in 1991. These are today's countries.
+Yugoslavia = Yugoslavia broke up in the 1990s. These are today's countries.
+Czechoslovakia = Czechoslovakia split in 1993. These are today's countries.
+French Guiana = French Guiana is part of France, so it isn't counted on its own.
+Taiwan = The World Bank doesn't count Taiwan on its own.
+Vatican City = The World Bank doesn't count Vatican City.
+Western Sahara = Western Sahara is claimed by Morocco, and it isn't counted here.

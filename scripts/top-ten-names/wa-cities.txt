@@ -1,0 +1,309 @@
+# Every city and town in Washington, biggest first, inside the city limits. US Census Bureau, July 2025.
+Seattle
+Spokane
+Tacoma
+Vancouver
+Bellevue
+Kent
+Everett
+Spokane Valley
+Renton
+Federal Way
+Yakima
+Kirkland
+Bellingham
+Kennewick
+Auburn
+Pasco
+Redmond
+Marysville
+Shoreline
+Sammamish
+Richland
+Lakewood
+Lacey
+Olympia
+Bothell
+Burien
+Bremerton
+Edmonds
+Puyallup
+Lynnwood
+Lake Stevens
+Issaquah
+Longview
+Wenatchee
+University Place
+Mount Vernon
+SeaTac
+Walla Walla
+Pullman
+Des Moines
+Maple Valley
+Tumwater
+Camas
+Moses Lake
+Mountlake Terrace
+Mercer Island
+Bainbridge Island
+Kenmore
+Oak Harbor
+Battle Ground
+Bonney Lake
+Arlington
+Tukwila
+Covington
+Ellensburg
+Mukilteo
+Mill Creek
+Port Angeles
+Monroe
+Port Orchard
+Centralia
+West Richland
+Anacortes
+Washougal
+Ferndale
+Aberdeen
+Lynden
+Sunnyside
+Ridgefield
+Woodinville
+East Wenatchee
+Liberty Lake
+Snoqualmie
+Edgewood
+Sedro-Woolley
+Lake Forest Park
+Enumclaw
+Newcastle
+Kelso
+Poulsbo
+Cheney
+Gig Harbor
+Grandview
+Yelm
+Airway Heights
+Burlington
+Fife
+Shelton
+Sumner
+Snohomish
+Port Townsend
+College Place
+DuPont
+Duvall
+Stanwood
+Othello
+Milton
+Orting
+Ephrata
+North Bend
+Hoquiam
+Selah
+Toppenish
+Quincy
+Sequim
+Ocean Shores
+Chehalis
+Sultan
+Clarkston
+Pacific
+Black Diamond
+Fircrest
+Prosser
+Steilacoom
+Union Gap
+Woodland
+Normandy Park
+Brier
+Blaine
+Buckley
+Deer Park
+Omak
+Colville
+Connell
+Medical Lake
+Moxee
+Granite Falls
+Chelan
+Wapato
+La Center
+Montesano
+Benton City
+Mattawa
+Granger
+Elma
+Goldendale
+Forks
+Leavenworth
+Cashmere
+Everson
+Algona
+Raymond
+Kalama
+Clyde Hill
+Zillah
+Medina
+Eatonville
+Warden
+Friday Harbor
+Chewelah
+Colfax
+White Salmon
+Winlock
+Gold Bar
+Dayton
+Rainier
+Okanogan
+Carnation
+Castle Rock
+Westport
+Cle Elum
+Bridgeport
+Newport
+Napavine
+Brewster
+McCleary
+Mabton
+Tenino
+Oroville
+Coupeville
+Royal City
+Nooksack
+Millwood
+Davenport
+Soap Lake
+South Bend
+Long Beach
+Rock Island
+Yacolt
+Ritzville
+Sumas
+Kettle Falls
+Tieton
+Cosmopolis
+Stevenson
+Entiat
+Darrington
+Pomeroy
+Kittitas
+North Bonneville
+Woodway
+Coulee Dam
+Asotin
+Waitsburg
+Waterville
+Yarrow Point
+Tonasket
+Langley
+Twisp
+Ilwaco
+Morton
+Naches
+Ruston
+George
+Palouse
+Republic
+La Conner
+Roslyn
+Electric City
+Bingen
+Grand Coulee
+Wilbur
+Odessa
+Concrete
+Tekoa
+Mossyrock
+Roy
+Toledo
+Oakville
+Carbonado
+Vader
+Reardan
+Pe Ell
+Pateros
+Rockford
+Bucoda
+Winthrop
+Cathlamet
+Harrah
+Fairfield
+South Cle Elum
+St. John
+Rosalia
+Coulee City
+Garfield
+Albion
+Sprague
+Lind
+Wilkeson
+Hunts Point
+Harrington
+Ione
+Lyman
+Colton
+Uniontown
+Oakesdale
+Mesa
+Springdale
+Prescott
+South Prairie
+Riverside
+Mansfield
+Almira
+Beaux Arts Village
+Endicott
+Northport
+Hamilton
+LaCrosse
+Metaline Falls
+Spangle
+Elmer City
+Malden
+Creston
+Marcus
+Wilson Creek
+Washtucna
+Nespelem
+Conconully
+Cusick
+Hartline
+Latah
+Hatton
+Index
+Metaline
+Skykomish
+Starbuck
+Kahlotus
+Farmington
+Waverly
+Lamont
+Krupp
+
+## Fair to try and not counted, so they cost nothing
+Silverdale = Silverdale isn't a city. Its people are counted by the county.
+Spanaway = Spanaway isn't a city. Its people are counted by the county.
+Graham = Graham isn't a city. Its people are counted by the county.
+Parkland = Parkland isn't a city. Its people are counted by the county.
+South Hill = South Hill isn't a city. Its people are counted by the county.
+Vashon = Vashon isn't a city. Its people are counted by the county.
+Hazel Dell = Hazel Dell isn't a city. Its people are counted by the county.
+Salmon Creek = Salmon Creek isn't a city. Its people are counted by the county.
+Frederickson = Frederickson isn't a city. Its people are counted by the county.
+Union Hill-Novelty Hill = Union Hill-Novelty Hill isn't a city. Its people are counted by the county.
+Kingston = Kingston isn't a city. Its people are counted by the county.
+Port Hadlock = Port Hadlock isn't a city. Its people are counted by the county.
+Fall City = Fall City isn't a city. Its people are counted by the county.
+Freeland = Freeland isn't a city. Its people are counted by the county.
+Stehekin = Stehekin isn't a city. Its people are counted by the county.
+Mazama = Mazama isn't a city. Its people are counted by the county.
+Tri-Cities = The Tri-Cities are Kennewick, Pasco and Richland. Name one.
+Portland = Portland is in Oregon.
+Boise = Boise is in Idaho.
+Coeur d'Alene = Coeur d'Alene is in Idaho.
+Eugene | Salem = That's in Oregon.
+Washington DC = Washington, DC isn't in Washington state.
+Ballard = Ballard is part of Seattle.
+West Seattle = West Seattle is part of Seattle.
+Capitol Hill = Capitol Hill is part of Seattle.

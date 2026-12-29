@@ -1,0 +1,59 @@
+# All fifty states by land, most first. Lakes, rivers and coastal water left out. US Census Bureau, 2025.
+Alaska
+Texas
+California
+Montana
+New Mexico
+Arizona
+Nevada
+Colorado
+Wyoming
+Oregon
+Idaho
+Utah
+Kansas
+Minnesota
+Nebraska
+South Dakota
+North Dakota
+Missouri
+Oklahoma
+Washington
+Georgia
+Michigan
+Iowa
+Illinois
+Wisconsin
+Florida
+Arkansas
+Alabama
+North Carolina
+New York
+Mississippi
+Pennsylvania
+Louisiana
+Tennessee
+Ohio
+Kentucky
+Virginia
+Indiana
+Maine
+South Carolina
+West Virginia
+Maryland
+Vermont
+New Hampshire
+Massachusetts
+New Jersey
+Hawaii
+Connecticut
+Delaware
+Rhode Island
+
+## Fair to try and not counted, so they cost nothing
+District of Columbia = Washington, DC isn't a state.
+Puerto Rico | PR = Puerto Rico isn't a state.
+Guam = Guam isn't a state.
+US Virgin Islands | Virgin Islands = US Virgin Islands isn't a state.
+American Samoa = American Samoa isn't a state.
+Northern Mariana Islands = Northern Mariana Islands isn't a state.

@@ -1,0 +1,240 @@
+# Every breed the American Kennel Club ranks, most registered first. 2025.
+French Bulldog | Frenchie
+Labrador Retriever | Lab | Labrador | Black Lab | Yellow Lab | Chocolate Lab
+Golden Retriever | Golden
+German Shepherd | German Shepherd Dog
+Dachshund | Wiener Dog | Weiner Dog | Sausage Dog | Doxie
+Poodle | Standard Poodle | Teacup Poodle | Toy Poodle | Miniature Poodle | Mini Poodle
+Beagle
+Rottweiler | Rottie
+German Shorthaired Pointer | GSP | Shorthaired Pointer
+Bulldog | English Bulldog
+Cane Corso
+Cavalier King Charles Spaniel | Cavalier | King Charles | King Charles Spaniel
+Yorkshire Terrier | Yorkie
+Australian Shepherd | Aussie
+Doberman Pinscher | Doberman
+Pembroke Welsh Corgi | Corgi | Welsh Corgi
+Miniature Schnauzer | Mini Schnauzer | Schnauzer
+Boxer
+Pomeranian | Pom
+Bernese Mountain Dog | Bernese | Berner
+Shih Tzu
+Great Dane
+Boston Terrier
+Chihuahua
+Havanese
+Border Collie
+English Springer Spaniel | Springer Spaniel
+Miniature American Shepherd
+Shetland Sheepdog | Sheltie
+Siberian Husky | Husky
+Brittany | Brittany Spaniel
+Belgian Malinois | Malinois | Belgian Shepherd
+Cocker Spaniel
+Basset Hound
+English Cocker Spaniel
+Vizsla
+Maltese
+Pug
+Collie | Rough Collie | Lassie
+Mastiff | English Mastiff
+Rhodesian Ridgeback | Ridgeback
+Papillon
+Portuguese Water Dog
+Shiba Inu | Shiba
+West Highland White Terrier | Westie
+Newfoundland | Newfie
+Australian Cattle Dog | Blue Heeler | Heeler | Cattle Dog | Red Heeler
+Whippet
+Bichon Frise | Bichon
+Dalmatian
+Wirehaired Pointing Griffon
+Giant Schnauzer
+Italian Greyhound
+Weimaraner
+Samoyed
+Chesapeake Bay Retriever | Chessie
+Scottish Terrier | Scottie
+German Wirehaired Pointer
+Bloodhound
+Russell Terrier | Jack Russell | Jack Russell Terrier
+Staffordshire Bull Terrier | Staffy | Staffie
+Akita
+Saint Bernard
+Boykin Spaniel
+Cardigan Welsh Corgi
+Great Pyrenees | Pyrenees
+Miniature Pinscher | Min Pin
+Cairn Terrier
+Nova Scotia Duck Tolling Retriever
+Airedale Terrier | Airedale
+Great Swiss Mountain Dog
+Chinese Crested
+Irish Setter
+Biewer Terrier
+Irish Wolfhound
+Soft Coated Wheaten Terrier | Wheaten Terrier | Wheaten
+Lagotto Romagnolo
+Bullmastiffs
+Coton de Tulear | Coton
+Chinese Shar-Pei | Shar Pei
+Alaskan Malamute | Malamute
+Brussels Griffon
+Lhasa Apso
+Rat Terrier
+Keeshond
+Bull Terrier
+Old English Sheepdog | Sheepdog
+Anatolian Shepherd Dog
+English Setter
+Pekingese
+Border Terrier
+Basenji
+Standard Schnauzer
+Chow Chow | Chow
+Dogue de Bordeaux
+Leonberger
+American Staffordshire Terrier | Amstaff
+Flat-Coated Retriever
+Borzoi
+Bouvier des Flandres
+Dogo Argentino
+Beauceron
+Japanese Chin
+Gordon Setter
+Miniature Bull Terrier
+Toy Fox Terrier
+Wire Fox Terrier
+American Hairless Terrier
+Norwich Terrier
+Schipperke
+Pointer
+Boerboel
+Spinone Italiano
+Welsh Terrier
+Belgian Tervuren
+Silky Terrier
+Afghan Hound
+Tibetan Terrier
+Neopolitan Mastiff
+Belgian Sheepdog
+Parson Russell Terrier
+Tibetan Spaniel
+Xoloitzcuintli
+American Eskimo Dog
+Mudi
+Norfolk Terrier
+Finnish Lapphund
+Norwegian Elkhound
+Barbet
+Wirehaired Vizsla
+Manchester Terrier
+Bluetick Coonhound
+Clumber Spaniel
+English Toy Spaniel
+Saluki
+Bracco Italiano
+Black and Tan Coonhound
+Icelandic Sheepdog
+German Pinscher
+Bearded Collie
+Welsh Springer Spaniel
+Tibetan Mastiff
+Treeing Walker Coonhound
+Smooth Fox Terrier
+Russian Toy
+Redbone Coonhound
+Bedlington Terrier
+Field Spaniel
+Irish Terrier
+Australian Terrier
+Greyhound
+Swedish Vallhund
+Affenpinscher
+Black Russian Terrier
+Kerry Blue Terrier
+Scottish Deerhound
+Lakeland Terrier
+Nederlandse Kooikerhondje
+Löwchen
+Pumi
+Petit Basset Griffon Vendéen
+Irish Red and White Setter
+Sealyham Terrier
+Portuguese Podengo Pequeno
+Glen of Imaal Terrier
+Berger Picard
+Spanish Water Dog
+Curly-Coated Retriever
+Irish Water Spaniel
+Danish-Swedish Farmdog
+Plott Hound
+Briard
+Norwegian Buhund
+Ibizan Hound
+Sussex Spaniel
+American Water Spaniel
+Puli
+Entlebucher Mountain Dog
+Kuvasz
+Pharaoh Hound
+Skye Terrier
+American English Coonhound
+Bergamasco Sheepdog
+Cirnecho dell'Etna
+Komondor
+Dandie Dinmont Terrier
+English Foxhound
+American Foxhound
+Otterhound
+Lancashire Heeler
+Pyrenean Shepherd
+Polish Lowland Sheepdog
+Canaan Dog
+Finnish Spitz
+Azawakh
+Belgian Laekenois
+Cesky Terrier
+Chinook
+Harrier
+Grand Basset Griffon Vendeen
+Sloughi
+Norwegian Lundehund
+
+## Known, and not in the ranking above
+Alaskan Husky = Alaskan Huskys aren't registered with the kennel club
+American Bulldog = American Bulldogs aren't registered with the kennel club
+American Bully | XL Bully = The kennel club doesn't register the American Bully
+Aussiedoodle = Aussiedoodles are a mix, so the kennel club doesn't count them
+Bernedoodle = Bernedoodles are a mix, so the kennel club doesn't count them
+Blue Lacy = Blue Lacys aren't registered with the kennel club
+Carolina Dog = Carolina Dogs aren't registered with the kennel club
+Catahoula | Catahoula Leopard Dog = Catahoulas aren't registered with the kennel club
+Cavapoo = Cavapoos are a mix, so the kennel club doesn't count them
+Chiweenie = Chiweenies are a mix, so the kennel club doesn't count them
+Chorkie = Chorkies are a mix, so the kennel club doesn't count them
+Cockapoo = Cockapoos are a mix, so the kennel club doesn't count them
+Gerberian Shepsky = Gerberian Shepskys are a mix, so the kennel club doesn't count them
+Goldendoodle | Doodle = Goldendoodles are a mix, so the kennel club doesn't count them
+Labradoodle = Labradoodles are a mix, so the kennel club doesn't count them
+Maltipoo = Maltipoos are a mix, so the kennel club doesn't count them
+Morkie = Morkies are a mix, so the kennel club doesn't count them
+Mutt | Mixed Breed | Mix = Mutts are a mix, so the kennel club doesn't count them
+Olde English Bulldogge = Olde English Bulldogges aren't registered with the kennel club
+Pit Bull | American Pit Bull Terrier | Pit | Pittie = The kennel club doesn't register pit bulls as a breed
+Pitsky = Pitskys are a mix, so the kennel club doesn't count them
+Pomsky = Pomskys are a mix, so the kennel club doesn't count them
+Puggle = Puggles are a mix, so the kennel club doesn't count them
+Schnoodle = Schnoodles are a mix, so the kennel club doesn't count them
+Sheepadoodle = Sheepadoodles are a mix, so the kennel club doesn't count them
+Shihpoo = Shihpoos are a mix, so the kennel club doesn't count them
+Yorkipoo = Yorkipoos are a mix, so the kennel club doesn't count them
+
+## Fair to try and not counted, so they cost nothing
+Hound | Hounds = There's more than one kind of hound. Name the one you mean.
+Coonhound | Coonhounds = There's more than one kind of coonhound. Name the one you mean.
+Retriever | Retrievers = There's more than one kind of retriever. Name the one you mean.
+Setter | Setters = There's more than one kind of setter. Name the one you mean.
+Terrier | Terriers = There's more than one kind of terrier. Name the one you mean.
+Spaniel | Spaniels = There's more than one kind of spaniel. Name the one you mean.

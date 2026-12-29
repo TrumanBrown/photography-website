@@ -203,10 +203,11 @@ const ranks = Array.from({ length: 10 }, (_, i) => i + 1);
       <p class="tt-how-note">
         Name them in any order. The lower down the list, the more it's worth:
         320 points for the first up to 680 for the tenth, and 5,000 for all ten.
-        A wrong one costs 100 and says where it came if it was close, and the
-        fifth ends it. Tap an empty row to see its first letters for half its
-        points. A name the list doesn't know costs nothing. Today's list is the
-        same for everyone. More lists has as many others as you like.
+        A wrong one costs 100 and says where it really came, and the fifth ends
+        it. Tap an empty row to see its first letters for half its points. If
+        something doesn't count, or the game has never heard of it, it costs
+        nothing. Today's list is the same for everyone. More lists has as many
+        others as you like.
       </p>
       <button type="button" class="dl-key dl-key-small" data-tt-how-close
         >Back to the list</button
@@ -602,6 +603,11 @@ const ranks = Array.from({ length: 10 }, (_, i) => i + 1);
     width: 341px;
     margin: 0;
     padding: 5px;
+    /* Its height comes from the room there is (offer in top-ten.ts). */
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dim) transparent;
+    overscroll-behavior: contain;
     list-style: none;
     font-size: 23px;
     line-height: 1;

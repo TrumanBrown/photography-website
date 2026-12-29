@@ -2145,54 +2145,97 @@ name fills with a bar as long as its real number. More lists has no daily cap.
 
 - The first is worth 320 points and each one after it 40 more, up to 680 for the tenth, because the
   bottom of a list is harder to think of than the top. All ten make 5,000.
-- A wrong answer costs 100 and the fifth ends it. If it's on the list further down, it says where
-  ("Panda Express is 11th, one short"), and the wrong ones stay beside the box with their places.
+- A wrong answer costs 100 and the fifth ends it. It always says why it's wrong: where it really came
+  ("Atlanta is 36th", "Panda Express is 11th, one short"), that it isn't in the ranking at all ("Denali
+  isn't in the top 108"), or what it is instead ("Olive Garden is a sit-down chain, so it isn't
+  counted"). The wrong ones stay beside the box with their places.
 - Tapping an empty row asks whether you want its first letters for half its points, and a second tap
   buys them, so a slip of the thumb costs nothing.
-- A name the list doesn't know is free, since it may only be a spelling. So is an answer that would be
-  fair to try and doesn't count (`notes`): Kevin Durant, on the list of retired players, says he's
-  still playing.
+- An answer that would be fair to try and doesn't count is free, and says why: Kevin Durant, on the list
+  of retired players, is still playing, and Washington, DC isn't a state. So is one that's too close to
+  call, and a name the game has never heard of, since it may only be a spelling.
 - When it ends, the rows nobody named fill in from the tenth up. The result has the points, the
   eleventh to the thirteenth, and a link to where the numbers came from.
 
 **Files**
 
 - [scripts/top-ten-lists.json](../scripts/top-ten-lists.json): the 83 lists, by hand. Each has its
-  question, what the number is, its date, its source and a link, and its items ranked past the tenth.
+  question, what the number is, its date, its source and a link, and its first ten or twelve items with
+  their numbers.
+- [scripts/top-ten-names/](../scripts/top-ten-names/): everything that can be typed for each list, a text
+  file each, one name to a line. "What the game knows" below says what's in one.
+- [scripts/top-ten-guesses.json](../scripts/top-ten-guesses.json): 4,800 guesses written by somebody who
+  had only seen the questions. A test types them all, and every one has to be known.
 - [scripts/build-top-ten.mjs](../scripts/build-top-ten.mjs) (`npm run build:top-ten`): checks them,
-  writes the numbers out ("$55.1 billion"), sets the bars and picks which list each day plays.
+  writes the numbers out ("$55.1 billion"), sets the bars and picks which list each day plays. The lists
+  go in `top-ten.json`, which comes with the page, and each list's names in a file of its own in
+  `top-ten-names/`, which the page loads when it plays that list (1 to 30 KB, compressed).
   `-- --sheet` prints every list as a visitor sees it, which is how to proofread one.
 - [src/lib/hobbies/top-ten-core.ts](../src/lib/hobbies/top-ten-core.ts) has the rules and
-  [top-ten.ts](../src/lib/hobbies/top-ten.ts) the page. It shares typing (`named`, `suggest`) with
-  Good neighbors, and the days, sounds, set and look with every puzzle here. There's no map: the rows
+  [top-ten.ts](../src/lib/hobbies/top-ten.ts) the page. It shares the days, sounds, set and look with every puzzle here. There's no map: the rows
   are HTML, and the ground behind them is one small dithered canvas.
 
 **A fair list.** The builder stops on fewer than ten items, a tie for tenth place, a name two answers
-share, and a list with no source, link or date. It can't tell a wrong number from a right one, so read
-the sheet. That's how the farm data's ninth place in coffee for the Central African Republic was caught
+share, a list with no source, link or date, and a ten that isn't the first ten of its own names. It can't
+tell a wrong number from a right one, so read the sheet. That's how the farm data's ninth place in coffee for the Central African Republic was caught
 (the list uses the US Department of Agriculture now), and China fifth in wine (now the wine industry's
 own report). Left out for the same reason: anything with a tie in the ten (video games, World Series
 wins), and a ranking about to change (career rushing yards, with an active player one good game from
 sixth). A list that dates gets a `by` day and is played before it. Movies stop at the end of 2025, so a
 film still in theaters can't move them. No lists of insects ([his verdict](../.github/skills/hobby-pages/SKILL.md)).
 
-| Lists                                              | Where the numbers come from                                                                               |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| People, economies, forest and room, by country     | World Bank API, latest year                                                                               |
-| Crops, oil, nuclear, hydro and wind                | Our World in Data (UN FAO, the Energy Institute and Ember), as a share of the world                       |
-| Coffee and wine                                    | USDA's production tables, and the International Organisation of Vine and Wine                             |
-| Fast food and burger chains                        | QSR magazine's QSR 50 for 2026, which has 2025 sales                                                      |
-| Stores, companies, cars and dogs                   | National Retail Federation, Fortune 500, Kelley Blue Book, American Kennel Club                           |
-| States, cities and last names                      | US Census Bureau                                                                                          |
-| Baby names                                         | Social Security Administration                                                                            |
-| Animals people photograph                          | iNaturalist's API, confirmed sightings on December 29, 2026                                               |
-| Letters and words                                  | Peter Norvig's count of Google Books                                                                      |
-| Mountains, rivers, records, movies and the rest    | Wikipedia's lists, December 2026. The ones that pass on somebody else's figures say whose                 |
+| Lists                                           | Where the numbers come from                                                               |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| People, economies, forest and room, by country  | World Bank API, latest year                                                               |
+| Crops and oil                                   | Our World in Data (UN FAO and the Energy Institute), as a share of the world              |
+| Nuclear, hydro and wind                         | US Energy Information Administration, as a share of the world                             |
+| Coffee and wine                                 | USDA's production tables, and the International Organisation of Vine and Wine             |
+| Fast food and burger chains                     | QSR magazine's QSR 50 for 2026, which has 2025 sales                                      |
+| Stores, companies, cars and dogs                | National Retail Federation, Fortune 500, GoodCarBadCar, American Kennel Club              |
+| States, cities and last names                   | US Census Bureau                                                                          |
+| Baby names                                      | Social Security Administration                                                            |
+| Animals people photograph                       | iNaturalist's API, confirmed sightings on December 29, 2026                               |
+| Letters and words                               | Peter Norvig's count of Google Books                                                      |
+| Mountains, rivers, records, movies and the rest | Wikipedia's lists, December 2026. The ones that pass on somebody else's figures say whose |
 
-**Typing.** In a list of countries or states, any of them can be guessed, and they're suggested from the
-first letter. In the others the only names are the ones on the list, so nothing is suggested until the
-third letter: two would give half the answers away. Spaces, accents and apostrophes don't matter
-("chickfila").
+**The second check.** On December 29, 2026 every list was checked again, against a source other than its
+own. Three had a wrong member, all from a table or chart that looked complete: the Olympic medals were
+the Summer Games alone (Sweden is in and Hungary out), and Our World in Data has no 2025 row for
+Venezuela's hydropower or Ukraine's nuclear, so both were missing. Those two and wind come from the
+US Energy Information Administration now, which has a figure for nearly every country. When a source
+leaves a country out, find out whether it's small or only missing. Last names moved to the 2020 census,
+which came out in April, and Mount Rainier is 14,410 ft on both lists it's on.
+
+**What the game knows.** The first version kept 24 items a list and called everything else unknown, so
+Boston and Atlanta "weren't on the list" of US cities. A names file has three parts:
+
+1. The whole ranking as far as its source goes: every country, 4,893 US cities, all 1,000 of Fortune's
+   companies, 10,000 last names. A wrong guess gets its true place from here.
+2. `## Known`: real things past the end of the ranking, 100 to 2,600 a list. They cost a miss too.
+3. `## Fair`: what would be fair to try and doesn't count, with why. They're free.
+
+A line is `Name | what else people type | ... = why`. The builder stops if a spelling leads to two
+answers. Rankings came from the same source as the ten wherever it goes on far enough. The rest of the
+names are from Wikidata, Wikipedia's categories, OurAirports, Natural Earth, the EPA's car models and
+lists written by hand. Before trusting a new names file, look for one thing under two names, since the
+second is then told it isn't in the ranking: "Kanchenjunga" was, beside a Kangchenjunga in third.
+
+| Ranked further than the ten's source | Where the rest of the ranking comes from                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Movies                               | Wikipedia for the first 46, then Box Office Mojo's 1,000. Wikidata says which are animated |
+| Home runs, NBA points                | Baseball-Reference's 1,000 and Basketball-Reference's 250                                  |
+| World cities                         | The UN's own file, every city of 500,000 or more                                           |
+| US airports                          | The FAA's file, all 516                                                                    |
+| Cars                                 | GoodCarBadCar, all 323 sold in 2025                                                        |
+| Animals                              | Every species iNaturalist has for the place, by the same count                             |
+
+**Typing.** Countries are suggested from the first letter and everything else from the second. The names
+are in the order of the alphabet, never the list's, so the first one offered means nothing. Where a
+ranking runs past 800, its first 300 are offered ahead of the ones few people know, which is too many to
+give anything away. Spaces, accents, apostrophes and plurals don't matter ("chickfila", "raccoons"), nor
+do the words a list drops (`drop`: "mississippi river", "lake erie"). With nothing found, names one or
+two letters off are offered ("pheonix"). A guess that isn't a whole name fills the box with the one
+that's pointed at, and a second press makes it.
 
 **The days.** 83 lists run to March 21, 2027 and then come round again. The first week was picked by hand
 (`FIRST`). After that the order keeps two lists alike a week apart, and never puts two of countries or two

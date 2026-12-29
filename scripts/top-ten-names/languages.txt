@@ -1,0 +1,344 @@
+# Languages with 50 million speakers or more, first and second languages together, most first. Ethnologue 2026 through Wikipedia.
+English
+Mandarin | Chinese | Mandarin Chinese
+Hindi
+Spanish
+Arabic | Modern Standard Arabic | Standard Arabic
+French
+Bengali | Bangla
+Portuguese | Brazilian
+Indonesian | Malay | Bahasa Indonesia
+Urdu
+Russian
+German | Standard German
+Japanese
+Nigerian Pidgin
+Egyptian Arabic
+Marathi
+Vietnamese
+Telugu
+Swahili | Kiswahili
+Hausa
+Turkish
+Western Punjabi | Punjabi | Panjabi
+Tagalog | Filipino
+Tamil
+Cantonese | Yue | Yue Chinese
+Shanghainese | Wu | Wu Chinese
+Persian | Farsi | Iranian Persian
+Korean
+Amharic
+Thai
+Javanese
+Italian
+Gujarati
+Kannada
+Levantine Arabic
+Sudanese Arabic
+Yoruba
+Bhojpuri
+
+## Known, and not in the ranking above
+Abaza
+Abkhaz
+Acehnese
+Adyghe
+Afar
+Afrikaans
+Ainu
+Akan
+Albanian
+Alemannic
+Aleut
+Algerian Arabic
+Alsatian
+Altai
+American English
+American Sign Language | ASL | Sign Language
+Aragonese
+Aramaic
+Armenian
+Aromanian
+Assamese
+Asturian
+Avar
+Awadhi
+Aymara
+Azerbaijani | Azeri
+Balinese
+Balochi
+Bambara
+Banjar
+Bashkir
+Basque
+Bavarian
+Belarusian
+Berber
+Bishnupriya Manipuri
+Bislama
+Bodo
+Bokmål
+Bosnian
+Brahui
+Breton
+Bugis
+Bulgarian
+Burmese
+Burushaski
+Buryat
+Catalan
+Cebuano
+Chamorro
+Chechen
+Cherokee
+Chewa
+Chhattisgarhi
+Chukchi
+Chuvash
+Comorian
+Cornish
+Corsican
+Cree
+Crimean Tatar
+Croatian
+Czech
+Danish
+Dari
+Dogri
+Dungan
+Dutch
+Dzongkha
+Eastern Punjabi
+Erzya
+Esperanto
+Estonian
+Evenki
+Ewe
+Extremaduran
+Faroese
+Fiji Hindi
+Fijian
+Finnish
+Flemish
+Fon
+Frisian
+Friulian
+Fula | Fulani
+Gagauz
+Galician
+Gan Chinese
+Georgian
+Gikuyu
+Gilaki
+Gilbertese
+Greek
+Greenlandic
+Guarani
+Gulf Arabic
+Haitian Creole
+Hakka
+Hakka Chinese
+Haryanvi
+Hawaiian
+Hebrew
+Herero
+Hiri Motu
+Hokkien | Min Nan | Taiwanese
+Hungarian
+Icelandic
+Igbo
+Ilocano
+Inari Sami
+Ingrian
+Ingush
+Inuktitut
+Iñupiaq
+Iraqi Arabic
+Irish | Irish Gaelic | Gaelic
+Jamaican Patois | Patois
+Kabardian
+Kabyle
+Kalmyk
+Kanuri
+Kapampangan
+Karachay-Balkar
+Karakalpak
+Karelian
+Kashmiri
+Kashubian
+Kazakh
+Khakas
+Khanty
+Khmer | Cambodian
+Kinyarwanda | Rwanda
+Kirundi
+Klingon
+Komi
+Komi-Permyak
+Kongo
+Konkani
+Kumyk
+Kurdish
+Kyrgyz
+Ladin
+Lak
+Lao
+Latin
+Latvian
+Laz
+Leonese
+Lezgian
+Ligurian
+Lingala
+Lithuanian
+Livonian
+Lombard
+Low German
+Lower Sorbian
+Luganda
+Luxembourgish
+Macedonian
+Madurese
+Magahi
+Maithili
+Malagasy
+Malayalam
+Maldivian
+Maltese
+Manchu
+Mansi
+Manx
+Maori
+Mapudungun
+Mari
+Marshallese
+Marwari
+Mazanderani
+Meänkieli
+Meitei
+Min Chinese
+Minangkabau
+Mingrelian
+Mirandese
+Modern Greek
+Moksha
+Mon
+Mongolian
+Montenegrin
+Mooré
+Moroccan Arabic
+Nahuatl
+Nauruan
+Navajo
+Neapolitan
+Nenets
+Nepali
+Newar
+Niuean
+Nogai
+Norman
+Norn
+North Frisian
+Northern Sami
+Northern Sotho
+Norwegian
+Nynorsk
+Occitan
+Odia | Oriya
+Okinawan
+Oromo
+Ossetian
+Palauan
+Papiamento
+Pashto
+Pennsylvania German
+Picard
+Piedmontese
+Polish
+Quechua
+Rajasthani
+Rapa Nui
+Romani
+Romanian
+Romansh
+Rusyn
+Rutulian
+Saidi Arabic
+Samoan
+Samogitian
+Sango
+Sanskrit
+Santali
+Sardinian
+Saterland Frisian
+Scots
+Scottish Gaelic
+Serbian
+Serbo-Croatian
+Sesotho
+Shona
+Sicilian
+Silesian
+Sindhi
+Sinhala | Sinhalese
+Slovak
+Slovene
+Slovenian
+Somali
+Sorani
+Southern Min
+Southern Ndebele
+Southern Sami
+Sranan Tongo
+Standard Chinese
+Sundanese
+Svan
+Swazi
+Swedish
+Swiss German
+Sylheti
+Syriac
+Tahitian
+Tajik
+Talysh
+Tarifit
+Tatar
+Tetum
+Tibetan
+Tigrinya
+Tok Pisin
+Toki Pona
+Tongan
+Tsonga
+Tswana
+Tulu
+Turkmen
+Tuvaluan
+Tuvan
+Twi
+Udmurt
+Ugaritic
+Ukrainian
+Upper Sorbian
+Uyghur
+Uzbek
+Valencian
+Venda
+Venetian
+Veps
+Võro
+Votic
+Vulgar Latin
+Walloon
+Waray
+Welsh
+West Frisian
+Wolof
+Xhosa
+Yakut
+Yiddish
+Zhuang
+Zulu
+
+## Fair to try and not counted, so they cost nothing
+Hindustani | Hindi Urdu = Hindi and Urdu are counted apart here. Name one.

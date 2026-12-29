@@ -1,0 +1,978 @@
+# Every kind anyone has recorded in Costa Rica, most sightings first. iNaturalist, December 29, 2026.
+Scarlet-rumped Tanager | Passerini's Tanager | Cherrie's Tanager
+Yellow-throated Toucan | Chestnut-mandibled Toucan | Black-mandibled Toucan
+Great Kiskadee | Kiskadee
+Scarlet Macaw
+Great-tailed Grackle
+Clay-colored Thrush | Yiguirro | Clay-colored Robin
+Black Vulture
+Blue-gray Tanager
+Rufous-tailed Hummingbird
+Bare-throated Tiger-Heron | Tiger Heron
+Lesson's Motmot | Blue-crowned Motmot | Blue-diademed Motmot
+Great Curassow
+Tropical Kingbird
+Crested Guan
+Green-crowned Brilliant
+Montezuma Oropendola | Oropendola
+Keel-billed Toucan | Rainbow-billed Toucan
+Lesser Violetear
+Collared Aracari | Aracari
+Little Blue Heron
+Resplendent Quetzal | Quetzal
+Red-legged Honeycreeper
+Green Heron
+Rufous-collared Sparrow
+White-throated Magpie-Jay
+Yellow-headed Caracara
+Summer Tanager
+Common Black Hawk | Black Hawk
+Northern Jacana
+Palm Tanager
+Gray-headed Chachalaca | Grey-headed Chachalaca
+Violet Sabrewing
+Spotted Sandpiper
+Baltimore Oriole | Oriole
+Hoffmann's Woodpecker
+Brown Pelican | Pelican
+Anhinga
+White-winged Dove
+Turkey Vulture | Buzzard
+Golden-hooded Tanager
+Green Honeycreeper
+Social Flycatcher
+Crested Caracara
+Variable Seedeater
+Rufous-backed Wren
+Magnificent Frigatebird | Frigatebird
+Roadside Hawk
+Purple-throated Mountain-gem
+Black-cheeked Woodpecker
+Bananaquit
+Great Egret | Egret
+Talamanca Hummingbird
+Yellow-crowned Night Heron
+Boat-billed Heron
+Orange-chinned Parakeet
+White Ibis | Ibis
+Brown Jay
+Slaty-tailed Trogon
+Red-lored Amazon
+Snowy Egret
+Northern Emerald-Toucanet
+Graceful Black-throated Trogon
+Green Kingfisher
+Buff-throated Saltator
+Crimson-fronted Parakeet
+Yellow-throated Euphonia
+Inca Dove
+Turquoise-browed Motmot | Motmot
+Common Squirrel-Cuckoo | Squirrel-Cuckoo
+Chestnut-sided Warbler
+Fiery-billed Aracari
+Fiery-throated Hummingbird
+Broad-billed Motmot
+Pale-billed Woodpecker
+Silver-throated Tanager
+Hudsonian Whimbrel
+Tennessee Warbler
+Groove-billed Ani
+Ringed Kingfisher
+Red-billed Pigeon
+Amazon Kingfisher
+White-necked Jacobin
+Coppery-headed Emerald
+Flame-colored Tanager
+Southern House Wren
+Black-bellied Whistling-Duck
+Southern Lapwing
+Neotropic Cormorant
+Broad-winged Hawk
+Common Pauraque | Pauraque
+Tropical Mockingbird
+Crowned Woodnymph
+Masked Tityra
+Mangrove Swallow
+Common Tody-Flycatcher | Tody-Flycatcher
+Ruddy Ground Dove
+Russet-naped Wood-Rail
+Western Cattle-Egret
+White-throated Mountain-gem
+White-tipped Dove
+Lineated Woodpecker
+Tricolored Heron
+Gray Hawk | Grey Hawk
+Laughing Falcon
+Olive-backed Euphonia
+Great Green Macaw | Green Macaw
+Gray-cowled Wood-Rail | Grey-cowled Wood-Rail
+Volcano Hummingbird
+Gray-capped Flycatcher | Grey-capped Flycatcher
+Wood Stork | Stork
+Black-headed Trogon
+Gartered Violaceous Trogon
+Rufous Motmot
+Common Chlorospingus | Chlorospingus
+Roseate Spoonbill | Spoonbill
+Yellow-faced Grassquit
+Green Ibis
+Black Guan
+Slate-throated Whitestart
+Muscovy Duck
+Purple Gallinule
+Rufous-tailed Jacamar
+Osprey | Fish Hawk
+Great Blue Heron | Blue Heron
+White-collared Manakin
+Black-hooded Antshrike
+White-crowned Parrot
+Melodious Blackbird
+Acorn Woodpecker
+Pale-vented Pigeon
+Stripe-tailed Hummingbird
+Collared Whitestart
+Collared Trogon
+Sooty-capped Chlorospingus
+Slaty Flowerpiercer
+Willet
+Boat-billed Flycatcher
+Crimson-collared Tanager
+Royal Tern
+Green Hermit
+Great Tinamou
+Violet-headed Hummingbird
+Long-tailed Silky-flycatcher
+King Vulture
+Cinnamon-bellied Saltator
+White-fronted Amazon
+Black-necked Stilt
+Chestnut-backed Antbird
+Orange-fronted Parakeet
+Black Phoebe
+White-whiskered Puffbird
+Streak-headed Woodcreeper
+Orange-billed Sparrow
+Spectacled Owl
+Buff-rumped Warbler
+Scaly-breasted Hummingbird
+Dusky-capped Flycatcher
+Streaked Flycatcher
+Sooty Thrush
+Bay-headed Tanager
+Golden-naped Woodpecker
+Black-cowled Oriole
+Swallow-tailed Kite
+Green-breasted Mango
+Northern Yellow Warbler
+Yellowish Flycatcher
+Black-striped Sparrow
+White-eared Ground-Sparrow
+Wedge-billed Woodcreeper
+Scarlet-thighed Dacnis
+Blue-and-white Swallow
+Morelet's Seedeater
+Stripe-throated Hermit
+Red-capped Manakin
+Shining Honeycreeper
+Long-billed Hermit
+Golden-browed Chlorophonia
+Double-striped Thick-knee
+Black-faced Solitaire
+Yellow-thighed Brushfinch
+Large-footed Finch
+Red-throated Ant-Tanager
+Common Potoo | Potoo
+Barred Antshrike
+Mistletoe Tyrannulet
+Double-toothed Kite
+Ferruginous Pygmy-Owl
+Cinnamon Hummingbird
+Magenta-throated Woodstar
+Red-crowned Woodpecker
+Blue-vented Hummingbird
+Chestnut-headed Oropendola
+Semipalmated Plover
+Snowcap
+Crested Owl
+Black-billed Nightingale-Thrush
+Streak-backed Oriole
+Black-and-white Owl
+American Pygmy Kingfisher
+Sunbittern
+Rock Pigeon | Pigeon | Rock Dove | City Pigeon | Feral Pigeon
+Cocos Booby
+Ruddy Turnstone
+Mountain Thrush
+Blue-black Grassquit
+Northern Barred-Woodcreeper
+Mottled Owl
+White Hawk
+Long-tailed Tyrant
+Yellow-naped Amazon
+Rose-breasted Grosbeak
+Mealy Amazon
+Gray-breasted Martin | Grey-breasted Martin
+Chestnut-capped Warbler
+Lemon-bellied Tufted-flycatcher
+Black-crowned Antshrike
+Black-crowned Tityra
+Stripe-headed Sparrow
+Green Thorntail
+Three-wattled Bellbird | Bellbird
+Charming Hummingbird
+Short-tailed Hawk
+Bronze-tailed Plumeleteer
+Emerald Tanager
+Swainson's Thrush
+Long-tailed Manakin
+Brown-hooded Parrot
+Riverside Wren
+Volcano Junco
+Wilson's Warbler
+Yellow-crowned Euphonia
+Cocoa Woodcreeper
+Yellow-bellied Elaenia
+Jabiru | Jabiru Stork
+Black-and-white Warbler
+White-necked Puffbird
+Red-headed Barbet
+Great Potoo
+Costa Rican Warbler
+Mountain Elaenia
+Prong-billed Barbet
+Gray-headed Tanager | Grey-headed Tanager
+Brown Violetear
+Bat Falcon
+Piratic Flycatcher
+Purple-crowned Fairy
+Laughing Gull
+Cinnamon Becard
+Slaty-backed Nightingale-Thrush
+Scintillant Hummingbird
+Blue Dacnis
+Prothonotary Warbler
+Pacific Screech-Owl
+Speckled Tanager
+Black-crested Coquette
+Ruddy-capped Nightingale-Thrush
+Blue-throated Goldentail
+Golden-olive Woodpecker
+Spangle-cheeked Tanager
+Red-winged Blackbird
+Olive-throated Parakeet
+Thick-billed Seed-Finch
+Least Sandpiper
+Black-capped Flycatcher
+Spot-crowned Euphonia
+Northern Waterthrush
+Wood Thrush
+Ochre-bellied Flycatcher
+Black-crowned Night Heron | Night Heron
+Rose-throated Becard
+House Sparrow
+Yellow-olive Flatbill
+Black-and-yellow Silky-flycatcher
+Tawny-capped Euphonia
+Lesser Greenlet
+Spotted Wood-Quail
+Black-faced Grosbeak
+Sanderling
+Baird's Trogon
+Sulphur-bellied Flycatcher
+Ruby-throated Hummingbird
+Bronzed Cowbird
+Velvety Manakin
+Torrent Tyrannulet
+Scissor-tailed Flycatcher
+Ruddy Treerunner
+Scarlet-rumped Cacique
+Yellow-throated Vireo
+Philadelphia Vireo
+Chestnut-colored Woodpecker
+Black-bellied Hummingbird
+Orange-collared Manakin
+Bright-rumped Attila
+Flame-throated Warbler
+Sungrebe
+Blackburnian Warbler
+Black-headed Saltator
+Least Grebe
+Short-billed Pigeon
+Northern Plain-Xenops
+Gray-headed Kite | Grey-headed Kite
+Black-throated Green Warbler
+Golden-winged Warbler
+Hairy Woodpecker
+Southern Rough-winged Swallow
+Chestnut-capped Brushfinch
+Rufous-winged Woodpecker
+Bicolored Antbird
+Fasciated Tiger-Heron
+Gray-crowned Yellowthroat | Grey-crowned Yellowthroat
+White-throated Thrush
+Smooth-billed Ani
+Ornate Hawk-Eagle
+White-ruffed Manakin
+Bay Wren
+Tropical Screech-Owl
+White-browed Gnatcatcher
+Spotted Antbird
+Black-bellied Plover
+Band-tailed Barbthroat
+Black-cheeked Warbler
+Semiplumbeous Hawk
+Canivet's Emerald
+Cabanis's Wren
+White-shouldered Tanager
+Mangrove Yellow Warbler
+Blue-winged Teal
+Thick-billed Euphonia
+Band-tailed Pigeon
+Agami Heron
+White-tailed Kite
+Red-tailed Hawk | Red Tail Hawk | Redtail
+White-collared Swift
+Sandwich Tern
+Scarlet Tanager
+Blue-black Grosbeak
+Limpkin
+Red-eyed Vireo
+Tropical Parula
+Sulphur-winged Parakeet
+Hepatic Tanager
+White-throated Shrike-Tanager
+Snail Kite
+Gray-breasted Wood-Wren | Grey-breasted Wood-Wren
+Common Ground Dove | Ground Dove
+Elegant Trogon
+White-crested Coquette
+Lesser Goldfinch
+Bay-breasted Warbler
+Golden-crowned Warbler
+Eye-ringed Flatbill
+Yellow-bellied Flycatcher
+White-naped Brushfinch
+Collared Forest-Falcon
+Northern Tropical Pewee
+Red-breasted Meadowlark
+Yellow-winged Vireo
+Black-collared Hawk
+Keel-billed Motmot
+Yellow-green Vireo
+Spot-crowned Woodcreeper
+Barn Swallow
+Eastern Meadowlark
+Olivaceous Piculet
+Blue-chested Hummingbird
+Spotted Barbtail
+Gray-chested Dove | Grey-chested Dove
+Tawny-crested Tanager
+Yellow Tyrannulet
+American Barn Owl
+Turquoise Cotinga
+White-lored Gnatcatcher
+Great Crested Flycatcher
+American Oystercatcher
+Red-faced Spinetail
+Buff-fronted Quail-Dove
+Tawny-winged Woodcreeper
+Carmiol's Tanager
+Long-billed Starthroat
+Snowy-bellied Hummingbird
+Spot-breasted Oriole
+Tropical Royal Flycatcher
+Olivaceous Woodcreeper
+Elegant Euphonia
+Hook-billed Kite
+Ochraceous Wren
+Rufous-and-white Wren
+Orchard Oriole
+Bicolored Hawk
+Black-and-yellow Tanager
+White-lined Tanager
+Striped Owl
+Blue Grosbeak
+Crane Hawk
+Spotted Woodcreeper
+Orange-billed Nightingale-Thrush
+Peregrine Falcon | Peregrine
+Smoky-brown Woodpecker
+American Dipper | Dipper
+Ruddy Quail-Dove
+Mangrove Cuckoo
+White-breasted Wood-Wren
+Stripe-breasted Wren
+Black-cheeked Ant-Tanager
+Plain-brown Woodcreeper
+Olive-sided Flycatcher
+Louisiana Waterthrush
+Rufous Mourner
+White-winged Becard
+Dot-winged Antwren
+Painted Bunting
+White-throated Crake
+Eastern Kingbird
+White-fronted Nunbird
+Snowy Cotinga
+Yellow-bellied Siskin
+Greater Yellowlegs
+Black Hawk-Eagle
+Garden Emerald
+Middle American Screech-Owl
+Banded Wren
+Shiny Cowbird
+Reddish Egret
+Collared Plover
+Golden-crowned Spadebill
+Cinnamon Woodpecker
+Scrub Euphonia
+Sulphur-rumped Flycatcher
+Scale-crested Pygmy-Tyrant
+Northern Rough-winged Swallow
+Green-fronted Lancebill
+Olive-crowned Yellowthroat
+Solitary Sandpiper
+Olive-streaked Flycatcher
+Black-striped Woodcreeper
+Golden-bellied Flycatcher
+Lesser Nighthawk
+American Kestrel | Kestrel | Sparrow Hawk
+Yellow-eared Toucanet
+Mourning Warbler
+Red Junglefowl | Chicken | Rooster
+Cabanis's Ground-Sparrow
+Bare-shanked Screech-Owl
+Black-headed Nightingale-Thrush
+Eastern Wood-Pewee
+Sooty-faced Finch
+Wilson's Plover
+Zone-tailed Hawk
+Nicaraguan Grackle
+Giant Cowbird
+Azure-hooded Jay
+Long-billed Gnatwren
+Black-thighed Grosbeak
+Swainson's Hawk
+Ocellated Antbird
+White-vented Euphonia
+Fork-tailed Flycatcher
+Fasciated Antshrike
+Blue-headed Parrot
+Nicaraguan Seed-Finch
+Rufous-winged Tanager
+Russet Antshrike
+Streak-chested Antpitta
+Rufous Piha
+Rufous-breasted Wren
+Ruddy-tailed Flycatcher
+Belted Kingfisher | Kingfisher
+Purple-throated Fruitcrow
+Slaty-capped Flycatcher
+Lesser Ground-Cuckoo
+Blue-and-gold Tanager
+Plain-capped Starthroat
+Elegant Tern
+Lesser Yellowlegs
+Mangrove Hummingbird
+Olive Sparrow
+Ruddy Woodcreeper
+Striped Cuckoo
+White-bellied Mountain-gem
+Blue Ground Dove
+Plain-colored Tanager
+Rufous-browed Peppershrike
+Scaled Pigeon
+Plumbeous Kite
+Glossy Ibis
+Ruddy-breasted Seedeater
+Streaked Saltator
+Crested Oropendola
+Dark Pewee
+Western Sandpiper
+White-tipped Sicklebill
+Bronzy Hermit
+Franklin's Gull
+American Redstart
+Plain Antvireo
+Dull-mantled Antbird
+Great Black Hawk
+White-throated Spadebill
+White-tailed Emerald
+Pearl Kite
+Fawn-throated Foliage-gleaner
+Plain Chachalaca
+Band-backed Wren
+Bare-necked Umbrellabird
+Canada Warbler
+Timberline Wren
+Great Antshrike
+Northern Bentbill
+Barred Becard
+Brown-capped Vireo
+Ovenbird
+Zeledon's Antbird
+Chiriqui Foliage-gleaner
+Lesser Yellow-headed Vulture
+Harris's Hawk
+Ruddy Pigeon
+Yellow-billed Cotinga
+Buffy-crowned Wood-Partridge
+Killdeer
+Slaty Antwren
+Scaled Antpitta
+Isthmian Wren
+Tody Motmot
+Yellow-billed Cacique
+Panama Flycatcher
+Brown-crested Flycatcher
+Lesser Scaup
+Yellow-rumped Warbler
+Gray-lined Hawk | Grey-lined Hawk
+Blue-footed Booby
+Black-breasted Wood-Quail
+Indigo Bunting
+Thicket Tinamou
+Red-crowned Ant-Tanager
+Buffy Tuftedcheek
+Costa Rican Pygmy-Owl
+Spot-bellied Bobwhite
+Pied Puffbird
+Streak-crowned Antvireo
+Black Skimmer
+Pinnated Bittern
+Black-faced Antthrush
+Cocos Finch
+Barred Hawk
+Marbled Wood-Quail
+Short-billed Dowitcher
+Brown Noddy
+Yellow-bellied Seedeater
+Dickcissel
+Chiriqui Quail-Dove
+Ochre-crowned Brownlet
+Semipalmated Sandpiper
+Rufescent Tiger-Heron
+Dusky Nightjar
+Kentucky Warbler
+Wrenthrush
+Cape May Warbler
+Slaty Spinetail
+Red-footed Booby
+Streak-breasted Treehunter
+Little Tinamou
+Dusky-faced Tanager
+Eurasian Collared-Dove
+Mallard | Mallard Duck
+White-winged Tanager
+Lineated Foliage-gleaner
+Slate-colored Grosbeak
+Brown-billed Scythebill
+American Flamingo | Flamingo
+Merlin
+Green-and-rufous Kingfisher
+Northern Potoo
+Yellow-breasted Crake
+Pectoral Sandpiper
+Central American Pygmy-Owl
+Yellow-billed Cuckoo
+Black Tern
+Black-chested Jay
+Western Wood-Pewee
+Lattice-tailed Trogon
+Black-throated Wren
+Barred Forest-Falcon
+Veraguan Mango
+Peg-billed Finch
+Surfbird
+Helmeted Guineafowl
+Dusky Antbird
+Gray-cheeked Thrush | Grey-cheeked Thrush
+Black-capped Pygmy-Tyrant
+Pale-breasted Spinetail
+Rufous-vented Ground-Cuckoo
+Chestnut-collared Swift
+Middle American Leaftosser
+Greenish Elaenia
+Plain-breasted Ground Dove
+Vaux's Swift
+Black-headed Tody-Flycatcher
+Lovely Cotinga
+Gray-throated Leaftosser | Grey-throated Leaftosser
+Tawny-chested Flycatcher
+Northern Schiffornis
+Nutting's Flycatcher
+Common Gallinule | Gallinule
+Black-bellied Wren
+Townsend's Warbler
+Tiny Hawk
+Mourning Dove
+Scaly-throated Leaftosser
+Ochraceous Pewee
+Great Jacamar
+Western Tanager
+Northern Beardless-Tyrannulet
+Mississippi Kite
+Lesser Swallow-tailed Swift
+Tawny-faced Gnatwren
+Mangrove Vireo
+Rosy Thrush-Tanager
+Bare-crowned Antbird
+Brown-throated Parakeet
+Acadian Flycatcher
+White-ringed Flycatcher
+Hooded Warbler
+Cliff Swallow
+Gray Catbird | Catbird | Grey Catbird
+Checker-throated Stipplethroat
+Yellow-winged Tanager
+Western Kingbird
+Olive-backed Quail-Dove
+Gray-headed Dove | Grey-headed Dove
+Marbled Godwit
+Yellow-tailed Oriole
+Bank Swallow
+Silvery-fronted Tapaculo
+Wandering Tattler
+Thicket Antpitta
+Sapphire-throated Hummingbird
+Spot-fronted Swift
+Nightingale Wren
+Streaked Xenops
+Magnolia Warbler
+Canebrake Wren
+Panama Beardless-Tyrannulet
+Uniform Crake
+Pale-vented Thrush
+Song Wren
+Northern Scrub-Flycatcher
+Costa Rican Brushfinch
+White-crowned Manakin
+Sora
+Stilt Sandpiper
+Costa Rican Swift
+Black Swift
+White-flanked Antwren
+Slate-headed Tody-Flycatcher
+Blue-billed White-Tern
+Yellow-crowned Tyrannulet
+Catalina Macaw
+Ivory-billed Woodcreeper
+Yellow-bellied Sapsucker
+White-crowned Pigeon
+Pied-billed Grebe
+Savanna Hawk
+Scrub Greenlet
+Purplish-backed Quail-Dove
+Cooper's Hawk
+Common Tern | Tern
+Cedar Waxwing | Waxwing
+Bran-colored Flycatcher
+Green Shrike-Vireo
+Red-rumped Woodpecker
+American Coot | Coot
+Upland Sandpiper
+Great Frigatebird
+Scaly-breasted Wren
+Ashy-throated Chlorospingus
+Barred Parakeet
+Oilbird
+Highland Tinamou
+Gull-billed Tern
+Baird's Sandpiper
+Worm-eating Warbler
+Spot-breasted Wren
+Yellow-throated Warbler
+Western Woodhaunter
+American Golden-Plover
+Gray-rumped Swift | Grey-rumped Swift
+Silvery-throated Jay
+Grasshopper Sparrow
+Least Bittern
+Red-billed Tropicbird
+White-throated Flycatcher
+Rusty-margined Flycatcher
+Unspotted Saw-whet Owl
+Wilson's Snipe
+Northern Harrier
+Maroon-chested Ground Dove
+Aplomado Falcon
+Red-throated Caracara
+Grass Wren
+Slaty Finch
+Scaly-throated Foliage-gleaner
+Wilson's Phalarope
+Northern Shoveler
+Lesser Elaenia
+Brown Booby
+Sabine's Gull
+Sharp-shinned Hawk
+Wedge-tailed Grass-Finch
+Nazca Booby
+Striated Heron
+Cerulean Warbler
+Black-billed Cuckoo
+Fulvous Whistling-Duck
+Gray-headed Piprites | Grey-headed Piprites
+Slaty-breasted Tinamou
+Ochre-breasted Antpitta
+Lanceolated Monklet
+Lance-tailed Manakin
+Gray Kingbird | Grey Kingbird
+Sharpbill
+Chuck-will's-widow
+Mallard × Muscovy Duck
+Green-winged × Blue-winged Teal
+Cocos Cuckoo
+Long-billed Curlew
+American Bittern
+Caspian Tern
+Great Green × Scarlet Macaw
+American Herring Gull
+Greater Ani
+Inca Tern
+Slate-colored Seedeater
+Blue Seedeater
+Stub-tailed Spadebill
+Bridled Tern
+MacGillivray's Warbler
+Ocellated Crake
+Rufous-necked Wood-Rail
+Pacific Golden-Plover
+Sulphur-rumped Tanager
+Purple Martin
+Blackpoll Warbler
+Tricolored Munia
+Wedge-rumped Storm-Petrel
+Snowy Plover
+Indian Peafowl | Peacock | Peafowl
+Peruvian Booby
+Long-billed Dowitcher
+Heermann's Gull
+American Avocet
+Ring-necked Duck
+Black-and-white Becard
+Veery
+Blue-and-yellow Macaw
+Blue-winged Warbler
+Northern Parula
+Palm Warbler
+Sandhill Crane | Crane
+Masked Booby
+Wattled Jacana
+Masked Duck
+Lark Sparrow
+Rufous-browed Tyrannulet
+Yellow-bellied Tyrannulet
+Common Nighthawk | Nighthawk
+Paint-billed Crake
+Chocó Screech-Owl
+Piping Long-tailed Woodcreeper
+White-fronted Tyrannulet
+Spotted Rail
+Rufous-crested Coquette
+Lincoln's Sparrow
+Rusty Sparrow
+Yellow-breasted Chat
+Black-tailed Flycatcher
+Red Phalarope
+Black-and-white Hawk-Eagle
+Hermit Warbler
+Yellow-winged Flatbill
+Black-eared Wood-Quail
+Western Gull
+Pomarine Jaeger
+Swan Goose
+Common Yellowthroat | Yellowthroat
+Willow Flycatcher
+Alder Flycatcher
+Brown-capped Tyrannulet
+Blue-headed Vireo
+Short-tailed Nighthawk
+Galapagos Shearwater
+Buff-breasted Sandpiper
+Ruddy Foliage-gleaner
+Sooty Shearwater
+Lesser Kiskadee
+Red Knot
+Parasitic Jaeger
+Chimney Swift
+Northern Pintail
+White-cheeked Pintail
+Greater White-fronted Goose
+Crimson-backed Tanager
+Tree Swallow
+Black-throated Blue Warbler
+Great Shearwater
+Wedge-tailed Shearwater
+American Wigeon
+Cinnamon Teal
+White-rumped Sandpiper
+Red-necked Phalarope
+White-chinned Swift
+Cave Swallow
+Yellow-crowned Amazon
+White-tailed Hawk
+Mangrove Rail
+Pink-footed Shearwater
+Mouse-colored Tyrannulet
+Gray-breasted Crake | Grey-breasted Crake
+Tawny-faced Quail
+Dark-billed Cuckoo
+Violaceous Quail-Dove
+Ring-billed Gull
+Greater Scaup
+Chipping Sparrow
+Saffron Finch
+Savannah Sparrow
+Yellow-headed Blackbird
+Spot-crowned Antvireo
+Sepia-capped Flycatcher
+Cattle Tyrant
+Budgerigar
+Botteri's Sparrow
+Tahiti Petrel
+Prairie Warbler
+Golden-winged × Blue-winged Warbler
+Snowy Egret × Tricolored Heron
+Nashville Warbler
+Buff-fronted Foliage-gleaner
+Japanese Quail
+American White Pelican | White Pelican
+Forster's Tern
+Gray-bellied Hawk | Grey-bellied Hawk
+Speckled Mourner
+Bobolink
+Black-banded Woodcreeper
+Least Flycatcher
+Cocos Flycatcher
+Eastern Warbling Vireo
+Red-fronted Parrotlet
+Egyptian Goose
+Bonaparte's Gull
+Sooty Tern
+Least Storm-Petrel
+Hoffmann's × Red-crowned Woodpecker
+Hudsonian Godwit
+Slaty-backed Forest-Falcon
+Green-winged Teal
+Black-capped Antthrush
+White-crowned Sparrow
+Bullock's Oriole
+Ocellated Poorwill
+Spectacled Petrel
+Yellow-billed Tern
+Eastern Whip-poor-will
+Rufous Nightjar
+White-tailed Nightjar
+Ruff
+Greylag × Swan Goose | Graylag × Swan Goose
+White-bellied Emerald
+Manx Shearwater
+Lesser Black-backed Gull
+Piping Plover
+Red-breasted Merganser
+Rufous-breasted Antthrush
+Clay-colored Sparrow
+Violet-green Swallow
+White-eyed Vireo
+Rufous-rumped Antwren
+Orinoco Goose
+Black Storm-Petrel
+Band-rumped Storm-Petrel
+Harlequin Macaw
+Arctic Tern
+Long-tailed Jaeger
+Swallow-tailed Gull
+Common Pochard | Pochard
+Redhead
+Black-crowned Antpitta
+Flame-rumped Tanager
+Cockatiel
+Buff-collared Nightjar
+Sargasso Shearwater
+Townsend's × Black-throated Green Warbler
+Markham's Storm-Petrel
+Leach's Storm-Petrel
+Black Petrel
+Great Black-backed Gull
+Kelp Gull
+Black-legged Kittiwake
+Black Noddy
+Whistling Heron
+Harpy Eagle
+Crested Eagle
+Great Swallow-tailed Swift
+Graylag Goose | Greylag Goose
+Red-throated Pipit
+Tawny-breasted Flycatcher
+Black-whiskered Vireo
+Monk Parakeet
+Least Tern
+Sun Parakeet
+Flesh-footed Shearwater
+Townsend's × Hermit Warbler
+Shamrock Macaw
+Gouldian Finch
+Blue-tailed Hummingbird
+Wattled × Northern Jacana
+Black-cheeked × Hoffmann's Woodpecker
+Hooded × Northern Yellow Warbler
+
+## Known, and not in the ranking above
+American Robin = American Robin isn't on Costa Rica's list
+Andean Condor | Condor = Andean Condor isn't on Costa Rica's list
+Bald Eagle = Bald Eagle isn't on Costa Rica's list
+Blue Jay = Blue Jay isn't on Costa Rica's list
+Emu = Emu isn't on Costa Rica's list
+House Finch = House Finch isn't on Costa Rica's list
+Hyacinth Macaw = Hyacinth Macaw isn't on Costa Rica's list
+Kiwi = Kiwi isn't on Costa Rica's list
+Northern Cardinal | Cardinal = Northern Cardinal isn't on Costa Rica's list
+Ostrich = Ostrich isn't on Costa Rica's list
+Penguin = Penguin isn't on Costa Rica's list
+Toco Toucan = Toco Toucan isn't on Costa Rica's list
+
+## Fair to try and not counted, so they cost nothing
+Seagull = There's more than one kind of gull. Name the one you mean.
+Gull = There's more than one kind of gull. Name the one you mean.
+Duck | Ducks = There's more than one kind of duck. Name the one you mean.
+Owl | Owls = There's more than one kind of owl. Name the one you mean.
+Hawk | Hawks = There's more than one kind of hawk. Name the one you mean.
+Sparrow | Sparrows = There's more than one kind of sparrow. Name the one you mean.
+Woodpecker | Woodpeckers = There's more than one kind of woodpecker. Name the one you mean.
+Hummingbird | Hummingbirds = There's more than one kind of hummingbird. Name the one you mean.
+Eagle | Eagles = There's more than one kind of eagle. Name the one you mean.
+Goose | Geese = There's more than one kind of goose. Name the one you mean.
+Swan | Swans = There's more than one kind of swan. Name the one you mean.
+Heron | Herons = There's more than one kind of heron. Name the one you mean.
+Finch | Finches = There's more than one kind of finch. Name the one you mean.
+Wren | Wrens = There's more than one kind of wren. Name the one you mean.
+Warbler | Warblers = There's more than one kind of warbler. Name the one you mean.
+Dove | Doves = There's more than one kind of dove. Name the one you mean.
+Blackbird | Blackbirds = There's more than one kind of blackbird. Name the one you mean.
+Vulture | Vultures = There's more than one kind of vulture. Name the one you mean.
+Jay | Jays = There's more than one kind of jay. Name the one you mean.
+Falcon | Falcons = There's more than one kind of falcon. Name the one you mean.
+Swallow | Swallows = There's more than one kind of swallow. Name the one you mean.
+Parrot | Parrots = There's more than one kind of parrot. Name the one you mean.
+Macaw | Macaws = There's more than one kind of macaw. Name the one you mean.
+Toucan | Toucans = There's more than one kind of toucan. Name the one you mean.
+Thrush | Thrushes = There's more than one kind of thrush. Name the one you mean.
+Tanager | Tanagers = There's more than one kind of tanager. Name the one you mean.
+Sandpiper | Sandpipers = There's more than one kind of sandpiper. Name the one you mean.
+Gulls = There's more than one kind of gull. Name the one you mean.
+Trogon | Trogons = There's more than one kind of trogon. Name the one you mean.
+Parakeet | Parakeets = There's more than one kind of parakeet. Name the one you mean.
+Flycatcher | Flycatchers = There's more than one kind of flycatcher. Name the one you mean.
+Chickadee | Chickadees = There's more than one kind of chickadee. Name the one you mean.
+Nuthatch | Nuthatches = There's more than one kind of nuthatch. Name the one you mean.
+Grebe | Grebes = There's more than one kind of grebe. Name the one you mean.
+Plover | Plovers = There's more than one kind of plover. Name the one you mean.
+Cormorant | Cormorants = There's more than one kind of cormorant. Name the one you mean.
+Bluebird | Bluebirds = There's more than one kind of bluebird. Name the one you mean.
+Crow | Crows = There's more than one kind of crow. Name the one you mean.
+Quail | Quails = There's more than one kind of quail. Name the one you mean.
+Merganser | Mergansers = There's more than one kind of merganser. Name the one you mean.
+Teal | Teals = There's more than one kind of teal. Name the one you mean.
+Manakin | Manakins = There's more than one kind of manakin. Name the one you mean.
+Grackle | Grackles = There's more than one kind of grackle. Name the one you mean.

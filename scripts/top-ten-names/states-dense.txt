@@ -1,0 +1,59 @@
+# All fifty states by people for each square mile of land, most first. US Census Bureau, July 2026.
+New Jersey
+Rhode Island
+Massachusetts
+Connecticut
+Maryland
+Delaware
+Florida
+New York
+Pennsylvania
+Ohio
+California
+North Carolina
+Illinois
+Virginia
+Hawaii
+Georgia
+Indiana
+South Carolina
+Michigan
+Tennessee
+New Hampshire
+Texas
+Washington
+Kentucky
+Wisconsin
+Louisiana
+Alabama
+Missouri
+Minnesota
+West Virginia
+Vermont
+Arizona
+Mississippi
+Oklahoma
+Arkansas
+Iowa
+Colorado
+Maine
+Oregon
+Utah
+Kansas
+Nevada
+Nebraska
+Idaho
+New Mexico
+South Dakota
+North Dakota
+Montana
+Wyoming
+Alaska
+
+## Fair to try and not counted, so they cost nothing
+District of Columbia = Washington, DC isn't a state.
+Puerto Rico | PR = Puerto Rico isn't a state.
+Guam = Guam isn't a state.
+US Virgin Islands | Virgin Islands = US Virgin Islands isn't a state.
+American Samoa = American Samoa isn't a state.
+Northern Mariana Islands = Northern Mariana Islands isn't a state.

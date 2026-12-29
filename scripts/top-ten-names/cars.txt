@@ -1,0 +1,752 @@
+# Every car, truck and van sold in the US in 2025, most first. GoodCarBadCar.
+Ford F-Series | F-150 | Ford F-150 | F Series | Ford F-150 Lightning | F-150 Lightning | Ford F-250 | F250 | Super Duty
+Chevrolet Silverado | Chevy Silverado | Silverado | Chevrolet Silverado 1500
+Toyota RAV4 | RAV4
+Honda CR-V | CR-V
+Ram Pickup | Ram | Dodge Ram | Ram 1500 | Ram Truck | Dodge Ram 1500 | Ram 2500 | Pickup
+GMC Sierra | Sierra
+Tesla Model Y | Model Y
+Toyota Camry | Camry
+Toyota Tacoma | Tacoma
+Chevrolet Equinox | Chevy Equinox | Equinox
+Toyota Corolla | Corolla
+Honda Civic | Civic
+Hyundai Tucson | Tucson
+Ford Explorer | Explorer
+Nissan Rogue | Rogue
+Jeep Grand Cherokee | Grand Cherokee
+Chevrolet Trax | Trax | Chevy Trax
+Subaru CrossTrek | CrossTrek
+Kia Sportage | Sportage
+Subaru Forester | Forester
+Tesla Model 3 | Model 3
+Jeep Wrangler | Wrangler
+Ford Transit | Transit
+Subaru Outback | Outback
+Ford Maverick | Maverick
+Nissan Sentra | Sentra
+Honda Accord | Accord
+Honda HR-V | HRV
+Chevrolet Traverse | Traverse | Chevy Traverse
+Hyundai Elantra | Elantra
+Toyota Tundra | Tundra
+Ford Bronco | Bronco
+Hyundai Santa Fe | Santa Fe
+Kia K4 | Kia K4 Forte | Forte | Kia Forte | K4
+Ford Escape | Escape
+Toyota Grand Highlander | Grand Highlander
+Mazda CX-5 | CX-5
+Ford Bronco Sport | Bronco Sport
+Honda Pilot | Pilot
+Hyundai Palisade | Palisade
+Kia Telluride | Telluride
+Chevrolet Tahoe | Tahoe | Chevy Tahoe
+Lexus RX | RX
+Mazda CX-50 | CX-50
+Chrysler Pacifica | Pacifica
+Chevrolet Colorado | Colorado | Chevy Colorado
+Nissan Kicks | Kicks
+Jeep Compass | Compass
+Toyota Sienna | Sienna
+Chevrolet TrailBlazer | TrailBlazer | Chevy TrailBlazer
+Toyota Corolla Cross | Corolla Cross
+Toyota 4Runner | Forerunner | 4Runner
+Kia Sorento | Sorento
+Nissan Pathfinder | Pathfinder
+GMC Yukon | Yukon
+Nissan Altima | Altima
+Honda Odyssey | Odyssey
+Ford Expedition | Expedition
+Dodge Durango | Durango
+Volkswagen Tiguan | Tiguan | VW Tiguan
+Lexus NX | NX
+BMW X3 | X3
+BMW X5 | X5
+GMC Terrain | Terrain
+Hyundai Kona | Kona
+Kia K5 | K5
+Mercedes-Benz GLC | GLC | Mercedes GLC
+Kia Carnival | Carnival
+Mercedes-Benz GLE | GLE | Mercedes GLE
+Ford Ranger | Ranger
+Volkswagen Atlas | Atlas | VW Atlas
+Nissan Frontier | Frontier
+Hyundai Sonata | Sonata
+Buick Envista | Envista
+Chevrolet Suburban | Suburban | Chevy Suburban
+Chevrolet Express | Express | Chevy Express
+Chevrolet Equinox EV | Equinox EV | Chevy Equinox EV
+Ram ProMaster | ProMaster
+Buick Encore GX | Encore GX
+Lexus TX | TX
+Kia Seltos | Seltos
+Jeep Gladiator | Gladiator
+Mazda CX-30 | CX-30
+Toyota Prius | Prius
+Toyota Highlander | Highlander
+Honda Passport | Passport
+GMC Acadia | Acadia
+Mazda CX-90 | CX-90
+Volkswagen Taos | Taos | VW Taos
+Volkswagen Jetta | Jetta | VW Jetta
+Ford Mustang Mach E | Mustang Mach E
+Nissan Versa | Versa
+Kia Soul | Soul
+Cadillac Escalade | Escalade
+Honda Ridgeline | Ridgeline
+Hyundai Ioniq 5 | Ioniq 5
+Chevrolet Blazer | Blazer | Chevy Blazer
+Audi Q5 | Q5
+Ford Mustang | Mustang
+Subaru Ascent | Ascent
+Toyota Land Cruiser | Land Cruiser
+Nissan Murano | Murano
+Buick Envision | Envision
+Acura MDX | MDX
+Volvo XC60 | XC60
+Volvo XC90 | XC90
+Ford E-Series | E-Series
+Lexus ES | ES
+Jeep Wagoneer | Wagoneer
+Buick Enclave | Enclave
+BMW 4-Series | 4-Series
+Honda Prologue | Prologue
+Mitsubishi Outlander | Outlander
+Mercedes-Benz Sprinter | Sprinter | Mercedes Sprinter
+Lexus GX | GX
+GMC Canyon | Canyon
+Genesis GV70 | GV70
+Lincoln MKX/Nautilus | MKX/Nautilus
+BMW 3-Series | 3-Series
+Acura RDX | RDX
+BMW X7 | X7
+Volkswagen Atlas Sport | Atlas Sport | VW Atlas Sport
+Kia Niro | Niro
+Mercedes-Benz C-Class | C-Class | Mercedes C-Class
+Infiniti QX60 | QX60
+Hyundai Venue | Venue
+Mazda Mazda3 | Mazda3
+Land Rover Defender | Defender
+Subaru Impreza | Impreza
+BMW X1 | X1
+Porsche Macan | Macan
+BMW 5-Series | 5-Series
+Lincoln Corsair | Lincoln Corsair MKC | MKC | Lincoln MKC | Corsair
+Toyota Sequoia | Sequoia
+Genesis GV80 | GV80
+Hyundai Santa Cruz | Santa Cruz
+Land Rover Range Rover | Range Rover
+Cadillac XT5 | XT5
+Chevrolet Corvette | Vette | Corvette | Chevy Corvette
+Lincoln Aviator | Aviator
+Rivian R1S | R1S
+Mercedes-Benz GLS | GLS | Mercedes GLS
+Audi Q3 | Q3
+Land Rover Range Rover Sport | Range Rover Sport
+Volvo XC40 | XC40
+Chevrolet Blazer EV | Blazer EV | Chevy Blazer EV
+Volkswagen ID.4 | ID.4 | VW ID.4
+Subaru Legacy | Legacy
+Lincoln Navigator | Navigator
+Tesla Cybertruck | Cyber Truck
+BMW 2-Series | 2-Series
+Cadillac Lyriq | Lyriq
+GMC Savana | Savana
+Toyota Crown Signia | Crown Signia
+Mitsubishi Outlander Sport | Outlander Sport
+Porsche Cayenne | Cayenne
+Acura Integra | Integra
+Acura ADX | ADX
+Lexus IS | IS
+Audi Q7 | Q7
+Mitsubishi Eclipse Cross | Eclipse Cross
+Nissan Armada | Armada
+Audi Q6 e-tron | Q6 e-tron
+Cadillac XT6 | XT6
+Mercedes-Benz GLA | GLA | Mercedes GLA
+Audi A5 | A5
+Cadillac CT5 | CT5
+Mini Cooper | Cooper
+Chrysler Voyager | Voyager
+GMC Hummer EV | Hummer EV
+Toyota bZ4X | bZ4X
+Mercedes-Benz CLE | CLE | Mercedes CLE
+Kia EV9 | EV9
+Nissan Ariya | Ariya
+Mitsubishi Mirage | Mirage
+Mazda CX-70 | CX-70
+Mercedes-Benz E-Class | E-Class | Mercedes E-Class
+Porsche 911 | 911
+Infiniti QX80 | QX80
+Tesla Model X | Model X
+Kia EV6 | EV6
+Mini Countryman | Countryman
+BMW iX | iX
+Toyota Crown | Crown
+Cadillac Optiq | Optiq
+Acura ZDX | ZDX
+BMW X6 | X6
+Mercedes-Benz GLB | GLB | Mercedes GLB
+Genesis G70 | G70
+BMW 7-Series | 7-Series
+Cadillac XT4 | XT4
+Subaru WRX | WRX
+Jeep Wagoneer S | Wagoneer S
+Audi Q8 | Q8
+Subaru Solterra | Solterra
+Rivian EDV | EDV
+Audi A6 | A6
+Hyundai Ioniq 6 | Ioniq 6
+Volkswagen Golf | VW Golf | Golf
+Chevrolet Malibu | Malibu | Chevy Malibu
+Mercedes-Benz G-Class | G-Class | Mercedes G-Class
+Toyota GR86 | GR86
+Dodge Hornet | Hornet
+Mazda MX-5 Miata | Miata | MX-5 | MX-5 Miata
+Lexus UX | UX
+Audi A3 | A3
+Mercedes-Benz EQB | EQB | Mercedes EQB
+Cadillac Escalade IQ EV | Escalade IQ EV
+Acura TLX | TLX
+Lucid Air | Air
+Cadillac Vistiq | Vistiq
+Mercedes-Benz CLA | CLA | Mercedes CLA
+Land Rover Range Rover Velar | Range Rover Velar
+Lexus LX | LX
+Rivian R1T | R1T
+Dodge Charger BEV | Charger BEV
+Mercedes-Benz S-Class | S-Class | Mercedes S-Class
+BMW X2 | X2
+Lexus RZ | RZ
+Porsche 718 | 718
+Tesla Model S | Model S
+Volkswagen ID. Buzz | ID. Buzz | VW ID. Buzz
+BMW X4 | X4
+Infiniti QX50 | QX50
+Land Rover Range Rover Evoque | Land Rover Evoque | Evoque | Range Rover Evoque
+Audi Q4 e-tron | Q4 e-tron
+Volvo EX30 | EX30
+Cadillac CT4 | CT4
+Nissan Z | Z
+Hyundai IONIQ 9 | IONIQ 9
+Jeep Grand Wagoneer | Grand Wagoneer
+Nissan Leaf | Leaf
+Chevrolet BrightDrop 400/600 | BrightDrop 400/600 | Chevy BrightDrop 400/600
+Polestar Polestar 3 | Polestar 3
+Porsche Panamera | Panamera
+Porsche Taycan | Taycan
+BMW 8-Series | 8-Series
+Volvo EX90 | EX90
+Mercedes-Benz EQE SUV | EQE SUV | Mercedes EQE SUV
+Mitsubishi Outlander PHEV | Outlander PHEV
+Genesis G80 | G80
+Land Rover Discovery Sport | Discovery Sport
+Volvo 60-Series | 60-Series
+Jaguar F-Pace | F-Pace
+Land Rover Discovery | Land Rover Discovery LR4 | LR4 | Land LR4 | Rover Discovery | Discovery
+Ford Edge | Edge
+Toyota Supra | Supra
+Subaru BRZ | BRZ
+Mercedes-Benz AMG GT | AMG GT | Mercedes AMG GT
+Mercedes-Benz EQE Sedan | EQE Sedan | Mercedes EQE Sedan
+Alfa Romeo Tonale | Tonale
+Infiniti QX55 | QX55
+Mercedes-Benz EQS SUV | EQS SUV | Mercedes EQS SUV
+Dodge Charger | Charger
+BMW Z4 | Z4
+Genesis GV60 | GV60
+BMW XM | XM
+Alfa Romeo Stelvio | Stelvio
+VinFast VF8 | VF8
+Dodge Challenger | Challenger
+Mercedes-Benz EQS-Sedan | EQS-Sedan | Mercedes EQS-Sedan
+Jaguar I-Pace | I-Pace
+Volvo 90-Series | 90-Series
+Genesis G90 | G90
+Audi A7 | A7
+Mercedes-Benz Metris | Metris | Mercedes Metris
+Genesis GV80 Coupe | GV80 Coupe
+Nissan Titan | Titan
+Audi A8 | A8
+Mercedes-Benz SL | SL | Mercedes SL
+Alfa Romeo Giulia | Giulia
+Lexus RC | RC
+Lexus LC | LC
+Audi e-Tron GT | e-Tron GT
+Fiat 500 | 500
+Lucid Gravity | Gravity
+Lexus LS | LS
+Lamborghini Urus | Urus
+Audi Q4 e-tron Sportback | Q4 e-tron Sportback
+Maserati Levante | Levante
+Jaguar XF | XF
+Jeep Renegade | Renegade
+Toyota Venza | Venza
+Audi Q8 e-Tron | Q8 e-Tron
+Chrysler 300 | 300
+Infiniti Q50 | Q50
+Jeep Cherokee | Cherokee
+Audi A4 | A4
+Jaguar E-Pace | E-Pace
+Volvo C40 | C40
+Bentley Bentayga | Bentayga
+VinFast VF9 | VF9
+Audi A6 Sportback e-tron | A6 Sportback e-tron
+Jaguar F-Type | F-Type
+Polestar Polestar 2 | Polestar 2
+Rolls Royce Cullinan | Royce Cullinan
+Audi Q8 Sportback e-tron | Q8 Sportback e-tron
+Toyota Mirai | Mirai
+Honda Prelude | Prelude
+Aston Martin DBX | DBX
+Rivian RCV | RCV
+Fiat 500X | 500X
+Chevrolet Camaro | Camaro | Chevy Camaro
+Ferrari Purosangue | Purosangue
+Chevrolet Bolt | Bolt | Chevy Bolt
+Polestar Polestar 4 | Polestar 4
+Jeep Recon | Recon
+Nissan GT-R | GT-R
+Audi Q6 Sportback e-tron | Q6 Sportback e-tron
+Lotus Eletre | Eletre
+Volkswagen Arteon | Arteon | VW Arteon
+Nissan Maxima | Maxima
+Ram ProMaster City | ProMaster City
+Dodge Journey | Journey
+Dodge Grand Caravan | Grand Caravan
+Dodge Dart | Dart
+Audi R8 | R8
+Hyundai Nexo | Nexo
+BMW 6-Series | 6-Series
+Fiat 500L | 500L
+BMW i3 | i3
+Fiat 124 Spider | 124 Spider
+Toyota C-HR | C-HR
+
+## Known, and not in the ranking above
+Acura ILX | ILX
+Acura NSX | NSX
+Acura RL | RL
+Acura RLX | RLX
+Acura TL | TL
+Acura TSX | TSX
+Audi Allroad | Allroad
+Audi e-tron S | e-tron S
+Audi Q9 | Q9
+Audi RS 3 | RS 3
+Audi RS 4 | RS 4
+Audi RS 5 | RS 5
+Audi RS 7 | RS 7
+Audi RS e-tron GT | RS e-tron GT
+Audi RS e-tron | RS e-tron
+Audi RS Q8 | RS Q8
+Audi RS | RS
+Audi S e-tron | S e-tron
+Audi S3 | S3
+Audi S4 | S4
+Audi S5 | S5
+Audi S6 e-tron | S6 e-tron
+Audi S6 | S6
+Audi S7 | S7
+Audi S8 | S8
+Audi SQ5 | SQ5
+Audi SQ6 e-tron | SQ6 e-tron
+Audi SQ7 | SQ7
+Audi SQ8 e-tron | SQ8 e-tron
+Audi SQ8 | SQ8
+Audi SQ9 | SQ9
+Audi TT RS | TT RS
+Audi TT | TT
+Audi TTS | TTS
+Bentley Arnage | Arnage
+Bentley Azure | Azure
+Bentley Brooklands | Brooklands
+Bentley Continental
+Bentley Continental Flying Spur | Continental Flying Spur
+Bentley Continental GT Convertible | Continental GT Convertible
+Bentley Continental Supersports | Continental Supersports
+Bentley Continental Supersports Convertible | Continental Supersports Convertible
+Bentley Flying Spur | Flying Spur
+Bentley Mulsanne | Mulsanne
+Bentley Supersports | Supersports
+BMW 1 Series | 1 Series
+BMW Active E | Active E
+BMW ActiveHybrid X6 | ActiveHybrid X6
+BMW i4 | i4
+BMW i5 | i5
+BMW i7 | i7
+BMW i8 | i8
+BMW iX3 | iX3
+BMW iX4 | iX4
+BMW iX5 | iX5
+Buick Cascada | Cascada
+Buick Encore | Encore
+Buick LaCrosse | LaCrosse
+Buick Lucerne | Lucerne
+Buick Regal | Regal
+Buick Terraza | Terraza
+Buick Verano | Verano
+Cadillac ATS | ATS
+Cadillac ATS-V | ATS-V
+Cadillac CELESTIQ | CELESTIQ
+Cadillac CT6 | CT6
+Cadillac CTS | CTS
+Cadillac CTS-V | CTS-V
+Cadillac DTS | DTS
+Cadillac ELR | ELR
+Cadillac SRX | SRX
+Cadillac STS | STS
+Cadillac STS-V | STS-V
+Cadillac XLR-V | XLR-V
+Cadillac XLR | XLR
+Cadillac XTS | XTS
+Chevrolet Avalanche | Avalanche | Chevy Avalanche
+Chevrolet Aveo | Aveo | Chevy Aveo
+Chevrolet Bolt EUV | Bolt EUV | Chevy Bolt EUV
+Chevrolet Bolt EV | Bolt EV | Chevy Bolt EV
+Chevrolet Captiva | Captiva | Chevy Captiva
+Chevrolet Classic | Classic | Chevy Classic
+Chevrolet Cobalt | Cobalt | Chevy Cobalt
+Chevrolet Cruze | Cruze | Chevy Cruze
+Chevrolet HHR | HHR | Chevy HHR
+Chevrolet Impala | Impala | Chevy Impala
+Chevrolet Sonic | Sonic | Chevy Sonic
+Chevrolet Spark | Spark | Chevy Spark
+Chevrolet SS | SS | Chevy SS
+Chevrolet Uplander | Uplander | Chevy Uplander
+Chevrolet Van 1500 | Van 1500 | Chevy Van 1500
+Chevrolet Volt | Volt | Chevy Volt
+Chrysler 200
+Chrysler Aspen | Aspen
+Chrysler Crossfire | Crossfire
+Chrysler PT Cruiser | PT Cruiser
+Chrysler Sebring | Sebring
+Chrysler Town and Country | Town and Country
+Dodge Avenger | Avenger
+Dodge Caliber | Caliber
+Dodge Magnum | Magnum
+Dodge Nitro | Nitro
+Dodge Viper | Viper
+Ferrari 12Cilindri | 12Cilindri
+Ferrari 296 GTB | 296 GTB
+Ferrari 296 GTB Spider | 296 GTB Spider
+Ferrari 296 GTS | 296 GTS
+Ferrari 296 Speciale | 296 Speciale
+Ferrari 296 Speciale A | 296 Speciale A
+Ferrari 458 Italia | 458 Italia
+Ferrari 458 Speciale | 458 Speciale
+Ferrari 458 Spider | 458 Spider
+Ferrari 488 GTB | 488 GTB
+Ferrari 488 Pista | 488 Pista
+Ferrari 488 Pista Spider | 488 Pista Spider
+Ferrari 488 Spider | 488 Spider
+Ferrari 599 GTB Fiorano | 599 GTB Fiorano
+Ferrari 599 GTO | 599 GTO
+Ferrari 599 SA Aperta | 599 SA Aperta
+Ferrari 612 Scaglietti | 612 Scaglietti
+Ferrari 812 Competizione | 812 Competizione
+Ferrari 812 GTS | 812 GTS
+Ferrari 812 Superfast | 812 Superfast
+Ferrari Amalfi | Amalfi
+Ferrari California | California
+Ferrari California T | California T
+Ferrari Daytona SP3 | Daytona SP3
+Ferrari F12 Berlinetta | F12 Berlinetta
+Ferrari F12 | F12
+Ferrari F12 tdf | F12 tdf
+Ferrari F167 ABA | F167 ABA
+Ferrari F175 AHA | F175 AHA
+Ferrari F430 | F430
+Ferrari F60 America | F60 America
+Ferrari F8 Spider | F8 Spider
+Ferrari F8 Tributo | F8 Tributo
+Ferrari F80 | F80
+Ferrari FF | FF
+Ferrari GTC4Lusso | GTC4Lusso
+Ferrari LaFerrari | LaFerrari
+Ferrari Monza SP1 | Monza SP1
+Ferrari Monza SP2 | Monza SP2
+Ferrari Portofino | Portofino
+Ferrari Roma | Roma
+Ferrari SF90 | SF90
+Ferrari SF90 Spider | SF90 Spider
+Ferrari SF90 Stradale | SF90 Stradale
+Fiat 500e | 500e
+Ford C-MAX | C-MAX
+Ford Crown Victoria | Crown Victoria
+Ford EcoSport | EcoSport
+Ford Fiesta | Fiesta
+Ford Flex | Flex
+Ford Focus | Focus
+Ford Fusion | Fusion
+Ford GT | GT
+Ford Taurus | Taurus
+Ford Transit Connect | Transit Connect
+GMC Envoy | Envoy
+Honda Clarity | Clarity
+Honda CR-Z | CR-Z
+Honda Crosstour | Crosstour
+Honda Element | Element
+Honda Fit | Fit
+Honda Insight | Insight
+Honda S2000 | S2000
+Hummer H3 | H3
+Hummer H3T | H3T
+Hyundai Accent | Accent
+Hyundai Azera | Azera
+Hyundai Entourage | Entourage
+Hyundai Equus | Equus
+Hyundai Genesis
+Hyundai Ioniq | Ioniq
+Hyundai Tiburon | Tiburon
+Hyundai Veloster | Veloster
+Hyundai Veracruz | Veracruz
+Infiniti EX35 | EX35
+Infiniti EX37 | EX37
+Infiniti FX35 | FX35
+Infiniti FX37 | FX37
+Infiniti FX45 | FX45
+Infiniti FX50 | FX50
+Infiniti G25 | G25
+Infiniti G35 | G35
+Infiniti G37 | G37
+Infiniti JX35 | JX35
+Infiniti M35 | M35
+Infiniti M37 | M37
+Infiniti M45 | M45
+Infiniti M56 | M56
+Infiniti Q40 | Q40
+Infiniti Q60 | Q60
+Infiniti Q70 | Q70
+Infiniti QX30 | QX30
+Infiniti QX56 | QX56
+Infiniti QX65 | QX65
+Infiniti QX70 | QX70
+Jaguar S-type | S-type
+Jaguar Super V8 | Super V8
+Jaguar Vdp | Vdp
+Jaguar X-Type | X-Type
+Jaguar XE | XE
+Jaguar XJ | XJ
+Jaguar XJL | XJL
+Jaguar XJR | XJR
+Jaguar XK | XK
+Jaguar XKR | XKR
+Jeep Commander | Commander
+Jeep Liberty | Liberty
+Jeep Patriot | Patriot
+Kia Amanti | Amanti
+Kia Borrego | Borrego
+Kia Cadenza | Cadenza
+Kia EV3 | EV3
+Kia K900 | K900
+Kia Optima | Optima
+Kia Rio | Rio
+Kia Rondo | Rondo
+Kia Sedona | Sedona
+Kia Spectra | Spectra
+Kia Stinger | Stinger
+Lamborghini Aventador | Aventador
+Lamborghini Gallardo | Gallardo
+Lamborghini Huracan | Huracan
+Lamborghini Murcielago | Murcielago
+Lamborghini Revuelto | Revuelto
+Lamborghini Temerario | Temerario
+Lamborghini Veneno | Veneno
+Land Rover LR2 | LR2
+Land Rover LR3 | LR3
+Land Rover LR4
+Lexus CT | CT
+Lexus GS | GS
+Lexus HS | HS
+Lexus IS F | IS F
+Lexus LFA | LFA
+Lexus RC F | RC F
+Lexus SC | SC
+Lexus TZ | TZ
+Lincoln Continental
+Lincoln Mark LT | Mark LT
+Lincoln MKS | MKS
+Lincoln MKT | MKT
+Lincoln MKX | MKX
+Lincoln MKZ | MKZ
+Lincoln Nautilus | Nautilus
+Lincoln Town Car | Town Car
+Lotus Emira | Emira
+Lotus Evora | Evora
+Maserati Ghibli | Ghibli
+Maserati Grancabrio | Grancabrio
+Maserati GranTurismo | Granturismo
+Maserati Grecale | Grecale
+Maserati GT2 Stradale | GT2 Stradale
+Maserati MC20 | MC20
+Maserati MCPURA | MCPURA
+Maserati Quattroporte | Quattroporte
+Mazda CX-3 | CX-3
+Mazda CX-7 | CX-7
+Mazda CX-9 | CX-9
+Mazda MX-30 | MX-30
+Mazda RX-8 | RX-8
+Mazda Speed 3 | Speed 3
+Mazda Tribute | Tribute
+Mercedes-Benz A-Class | A-Class
+Mercedes-Benz B-Class Electric Drive | B-Class Electric Drive
+Mercedes-Benz CL-Class | CL-Class
+Mercedes-Benz CLK-Class | CLK-Class
+Mercedes-Benz CLS-Class | CLS-Class
+Mercedes-Benz EQE | EQE
+Mercedes-Benz EQS | EQS
+Mercedes-Benz GL-Class | GL-Class
+Mercedes-Benz GLK-Class | GLK-Class
+Mercedes-Benz Maybach | Maybach
+Mercedes-Benz ML-Class | ML-Class
+Mercedes-Benz R-Class | R-Class
+Mercedes-Benz SLC-Class | SLC-Class
+Mercedes-Benz SLK-Class | SLK-Class
+Mercedes-Benz SLR | SLR
+Mercedes-Benz SLS AMG | SLS AMG
+Mercury Grand Marquis | Grand Marquis
+Mercury Mariner | Mariner
+Mercury Milan | Milan
+Mercury Mountaineer | Mountaineer
+Mercury Sable | Sable
+Mitsubishi Eclipse | Eclipse
+Mitsubishi Eclipse Sportback | Eclipse Sportback
+Mitsubishi Endeavor | Endeavor
+Mitsubishi Galant | Galant
+Mitsubishi i-MiEV | i-MiEV
+Mitsubishi Lancer | Lancer
+Nissan 350z | 350z
+Nissan 370z | 370Z
+Nissan Cube | Cube
+Nissan Juke | Juke
+Nissan Quest | Quest
+Nissan Rogue Sport | Rogue Sport
+Nissan Xterra | Xterra
+Pontiac G3 | G3
+Pontiac G5 | G5
+Pontiac G6 | G6
+Pontiac G8 | G8
+Pontiac Grand Prix | Grand Prix
+Pontiac Solstice | Solstice
+Pontiac Torrent | Torrent
+Pontiac Vibe | Vibe
+Porsche Boxster | Boxster
+Porsche Carrera 2 Cabriolet | Carrera 2 Cabriolet
+Porsche Carrera 2 S Cabriolet | Carrera 2 S Cabriolet
+Porsche Carrera 4 Cabriolet | Carrera 4 Cabriolet
+Porsche Carrera 4 S Cabriolet | Carrera 4 S Cabriolet
+Porsche Carrera 4 S Targa | Carrera 4 S Targa
+Porsche Carrera 4 Targa | Carrera 4 Targa
+Porsche Cayman | Cayman
+Porsche New 911 Carrera | New 911 Carrera
+Rivian R2 | R2
+Saturn Astra | Astra
+Saturn Aura | Aura
+Saturn Outlook | Outlook
+Saturn SKY | SKY
+Saturn Vue | Vue
+Scion FR-S | FR-S
+Scion iA | iA
+Scion iM | iM
+Scion iQ | iQ
+Scion tC | tC
+Scion xB | xB
+Scion xD | xD
+smart fortwo | fortwo
+Subaru Trailseeker | Trailseeker
+Subaru Tribeca | Tribeca
+Subaru Uncharted | Uncharted
+Suzuki Equator | Equator
+Suzuki Forenza | Forenza
+Suzuki Grand Vitara | Grand Vitara
+Suzuki Kizashi | Kizashi
+Suzuki Reno | Reno
+Suzuki Swift | Swift
+Suzuki SX4 | SX4
+Suzuki XL7 | XL7
+Toyota 86
+Toyota Avalon | Avalon
+Toyota bZ | bZ
+Toyota FJ Cruiser | FJ Cruiser
+Toyota GR Supra | GR Supra
+Toyota Matrix | Matrix
+Toyota Prius c | Prius c
+Toyota Prius Prime | Prius Prime
+Toyota Prius v | Prius v
+Toyota RAV4 Prime | RAV4 Prime
+Toyota Yaris | Yaris
+Volkswagen Beetle | Beetle
+Volkswagen CC | CC
+Volkswagen Eos | Eos
+Volkswagen GLI | GLI
+Volkswagen Passat | Passat
+Volkswagen R32 | R32
+Volkswagen Rabbit | Rabbit
+Volkswagen Routan | Routan
+Volkswagen Touareg | Touareg
+Volvo C30 | C30
+Volvo C70 | C70
+Volvo EC40 | EC40
+Volvo EX40 | EX40
+Volvo EX60 | EX60
+Volvo S40 | S40
+Volvo S60 | S60
+Volvo S80 | S80
+Volvo S90 | S90
+Volvo V50 | V50
+Volvo V60 | V60
+Volvo V70 | V70
+Volvo V90 | V90
+Volvo XC70 | XC70
+
+## Fair to try and not counted, so they cost nothing
+Ford = Ford makes more than one model. Name the one you mean.
+Chevrolet | Chevy = Chevrolet makes more than one model. Name the one you mean.
+Toyota = Toyota makes more than one model. Name the one you mean.
+Honda = Honda makes more than one model. Name the one you mean.
+GMC = GMC makes more than one model. Name the one you mean.
+Jeep = Jeep makes more than one model. Name the one you mean.
+Hyundai = Hyundai makes more than one model. Name the one you mean.
+Kia = Kia makes more than one model. Name the one you mean.
+Nissan = Nissan makes more than one model. Name the one you mean.
+Tesla = Tesla makes more than one model. Name the one you mean.
+Subaru = Subaru makes more than one model. Name the one you mean.
+Mazda = Mazda makes more than one model. Name the one you mean.
+Volkswagen | VW = Volkswagen makes more than one model. Name the one you mean.
+BMW = BMW makes more than one model. Name the one you mean.
+Mercedes | Mercedes-Benz = Mercedes makes more than one model. Name the one you mean.
+Audi = Audi makes more than one model. Name the one you mean.
+Lexus = Lexus makes more than one model. Name the one you mean.
+Acura = Acura makes more than one model. Name the one you mean.
+Buick = Buick makes more than one model. Name the one you mean.
+Cadillac = Cadillac makes more than one model. Name the one you mean.
+Chrysler = Chrysler makes more than one model. Name the one you mean.
+Volvo = Volvo makes more than one model. Name the one you mean.
+Porsche = Porsche makes more than one model. Name the one you mean.
+Rivian = Rivian makes more than one model. Name the one you mean.
+Lincoln = Lincoln makes more than one model. Name the one you mean.
+Infiniti = Infiniti makes more than one model. Name the one you mean.
+Mitsubishi = Mitsubishi makes more than one model. Name the one you mean.
+Land Rover = Land Rover makes more than one model. Name the one you mean.
+Mini = Mini makes more than one model. Name the one you mean.
+Lucid = Lucid makes more than one model. Name the one you mean.
+Genesis = Genesis makes more than one model. Name the one you mean.
+Fiat = Fiat makes more than one model. Name the one you mean.
+Ferrari = Ferrari makes more than one model. Name the one you mean.
+Lamborghini = Lamborghini makes more than one model. Name the one you mean.
+Jaguar = Jaguar makes more than one model. Name the one you mean.
+Alfa Romeo = Alfa Romeo makes more than one model. Name the one you mean.
+Maserati = Maserati makes more than one model. Name the one you mean.
+Bentley = Bentley makes more than one model. Name the one you mean.
+Rolls-Royce = Rolls-Royce makes more than one model. Name the one you mean.
+Pontiac = Pontiac makes more than one model. Name the one you mean.
+Oldsmobile = Oldsmobile makes more than one model. Name the one you mean.
+Saturn = Saturn makes more than one model. Name the one you mean.
+Mercury = Mercury makes more than one model. Name the one you mean.
+Hummer = Hummer makes more than one model. Name the one you mean.
+Scion = Scion makes more than one model. Name the one you mean.
+Saab = Saab makes more than one model. Name the one you mean.
+Suzuki = Suzuki makes more than one model. Name the one you mean.
+Isuzu = Isuzu makes more than one model. Name the one you mean.
+Plymouth = Plymouth makes more than one model. Name the one you mean.

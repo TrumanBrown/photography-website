@@ -1,0 +1,321 @@
+# Every country the US Department of Agriculture counts coffee from, most first. 2025.
+Brazil
+Vietnam
+Colombia
+Indonesia
+Ethiopia
+Uganda
+India
+Honduras
+Peru
+Mexico
+Guatemala
+Nicaragua
+China
+Malaysia
+Tanzania
+Ivory Coast
+Costa Rica
+Kenya
+Laos
+Thailand
+Papua New Guinea
+El Salvador
+Venezuela
+Philippines
+Ecuador
+Rwanda
+Madagascar
+Cameroon
+Republic of the Congo
+Burundi
+Dominican Republic
+Cuba
+Bolivia
+Panama
+Togo
+Guinea
+United States
+Angola
+Sierra Leone
+Jamaica
+
+## Known, and not in the ranking above
+Afghanistan = Afghanistan isn't one of the countries counted for coffee
+Albania = Albania isn't one of the countries counted for coffee
+Algeria = Algeria isn't one of the countries counted for coffee
+Andorra = Andorra isn't one of the countries counted for coffee
+Antigua and Barbuda = Antigua and Barbuda isn't one of the countries counted for coffee
+Argentina = Argentina isn't one of the countries counted for coffee
+Armenia = Armenia isn't one of the countries counted for coffee
+Australia = Australia isn't one of the countries counted for coffee
+Austria = Austria isn't one of the countries counted for coffee
+Azerbaijan = Azerbaijan isn't one of the countries counted for coffee
+Bahamas = The Bahamas isn't one of the countries counted for coffee
+Bahrain = Bahrain isn't one of the countries counted for coffee
+Bangladesh = Bangladesh isn't one of the countries counted for coffee
+Barbados = Barbados isn't one of the countries counted for coffee
+Belarus = Belarus isn't one of the countries counted for coffee
+Belgium = Belgium isn't one of the countries counted for coffee
+Belize = Belize isn't one of the countries counted for coffee
+Benin = Benin isn't one of the countries counted for coffee
+Bhutan = Bhutan isn't one of the countries counted for coffee
+Bosnia and Herzegovina = Bosnia and Herzegovina isn't one of the countries counted for coffee
+Botswana = Botswana isn't one of the countries counted for coffee
+Brunei = Brunei isn't one of the countries counted for coffee
+Bulgaria = Bulgaria isn't one of the countries counted for coffee
+Burkina Faso = Burkina Faso isn't one of the countries counted for coffee
+Cambodia = Cambodia isn't one of the countries counted for coffee
+Canada = Canada isn't one of the countries counted for coffee
+Cape Verde = Cape Verde isn't one of the countries counted for coffee
+Central African Republic = The Central African Republic isn't one of the countries counted for coffee
+Chad = Chad isn't one of the countries counted for coffee
+Chile = Chile isn't one of the countries counted for coffee
+Comoros = The Comoros isn't one of the countries counted for coffee
+Croatia = Croatia isn't one of the countries counted for coffee
+Cyprus = Cyprus isn't one of the countries counted for coffee
+Czechia = Czechia isn't one of the countries counted for coffee
+Denmark = Denmark isn't one of the countries counted for coffee
+Djibouti = Djibouti isn't one of the countries counted for coffee
+Dominica = Dominica isn't one of the countries counted for coffee
+DR Congo = The DR Congo isn't one of the countries counted for coffee
+Egypt = Egypt isn't one of the countries counted for coffee
+Equatorial Guinea = Equatorial Guinea isn't one of the countries counted for coffee
+Eritrea = Eritrea isn't one of the countries counted for coffee
+Estonia = Estonia isn't one of the countries counted for coffee
+Eswatini = Eswatini isn't one of the countries counted for coffee
+Fiji = Fiji isn't one of the countries counted for coffee
+Finland = Finland isn't one of the countries counted for coffee
+France = France isn't one of the countries counted for coffee
+Gabon = Gabon isn't one of the countries counted for coffee
+Gambia = The Gambia isn't one of the countries counted for coffee
+Georgia = Georgia isn't one of the countries counted for coffee
+Germany = Germany isn't one of the countries counted for coffee
+Ghana = Ghana isn't one of the countries counted for coffee
+Greece = Greece isn't one of the countries counted for coffee
+Grenada = Grenada isn't one of the countries counted for coffee
+Guinea-Bissau = Guinea-Bissau isn't one of the countries counted for coffee
+Guyana = Guyana isn't one of the countries counted for coffee
+Haiti = Haiti isn't one of the countries counted for coffee
+Hungary = Hungary isn't one of the countries counted for coffee
+Iceland = Iceland isn't one of the countries counted for coffee
+Iran = Iran isn't one of the countries counted for coffee
+Iraq = Iraq isn't one of the countries counted for coffee
+Ireland = Ireland isn't one of the countries counted for coffee
+Israel = Israel isn't one of the countries counted for coffee
+Italy = Italy isn't one of the countries counted for coffee
+Japan = Japan isn't one of the countries counted for coffee
+Jordan = Jordan isn't one of the countries counted for coffee
+Kazakhstan = Kazakhstan isn't one of the countries counted for coffee
+Kiribati = Kiribati isn't one of the countries counted for coffee
+Kosovo = Kosovo isn't one of the countries counted for coffee
+Kuwait = Kuwait isn't one of the countries counted for coffee
+Kyrgyzstan = Kyrgyzstan isn't one of the countries counted for coffee
+Latvia = Latvia isn't one of the countries counted for coffee
+Lebanon = Lebanon isn't one of the countries counted for coffee
+Lesotho = Lesotho isn't one of the countries counted for coffee
+Liberia = Liberia isn't one of the countries counted for coffee
+Libya = Libya isn't one of the countries counted for coffee
+Liechtenstein = Liechtenstein isn't one of the countries counted for coffee
+Lithuania = Lithuania isn't one of the countries counted for coffee
+Luxembourg = Luxembourg isn't one of the countries counted for coffee
+Malawi = Malawi isn't one of the countries counted for coffee
+Maldives = The Maldives isn't one of the countries counted for coffee
+Mali = Mali isn't one of the countries counted for coffee
+Malta = Malta isn't one of the countries counted for coffee
+Marshall Islands = The Marshall Islands isn't one of the countries counted for coffee
+Mauritania = Mauritania isn't one of the countries counted for coffee
+Mauritius = Mauritius isn't one of the countries counted for coffee
+Micronesia = Micronesia isn't one of the countries counted for coffee
+Moldova = Moldova isn't one of the countries counted for coffee
+Monaco = Monaco isn't one of the countries counted for coffee
+Mongolia = Mongolia isn't one of the countries counted for coffee
+Montenegro = Montenegro isn't one of the countries counted for coffee
+Morocco = Morocco isn't one of the countries counted for coffee
+Mozambique = Mozambique isn't one of the countries counted for coffee
+Myanmar = Myanmar isn't one of the countries counted for coffee
+Namibia = Namibia isn't one of the countries counted for coffee
+Nauru = Nauru isn't one of the countries counted for coffee
+Nepal = Nepal isn't one of the countries counted for coffee
+Netherlands = The Netherlands isn't one of the countries counted for coffee
+New Zealand = New Zealand isn't one of the countries counted for coffee
+Niger = Niger isn't one of the countries counted for coffee
+Nigeria = Nigeria isn't one of the countries counted for coffee
+North Korea = North Korea isn't one of the countries counted for coffee
+North Macedonia = North Macedonia isn't one of the countries counted for coffee
+Norway = Norway isn't one of the countries counted for coffee
+Oman = Oman isn't one of the countries counted for coffee
+Pakistan = Pakistan isn't one of the countries counted for coffee
+Palau = Palau isn't one of the countries counted for coffee
+Palestine = Palestine isn't one of the countries counted for coffee
+Paraguay = Paraguay isn't one of the countries counted for coffee
+Poland = Poland isn't one of the countries counted for coffee
+Portugal = Portugal isn't one of the countries counted for coffee
+Qatar = Qatar isn't one of the countries counted for coffee
+Romania = Romania isn't one of the countries counted for coffee
+Russia = Russia isn't one of the countries counted for coffee
+Saint Kitts and Nevis = Saint Kitts and Nevis isn't one of the countries counted for coffee
+Saint Lucia = Saint Lucia isn't one of the countries counted for coffee
+Saint Vincent and the Grenadines = Saint Vincent and the Grenadines isn't one of the countries counted for coffee
+Samoa = Samoa isn't one of the countries counted for coffee
+San Marino = San Marino isn't one of the countries counted for coffee
+Sao Tome and Principe = Sao Tome and Principe isn't one of the countries counted for coffee
+Saudi Arabia = Saudi Arabia isn't one of the countries counted for coffee
+Senegal = Senegal isn't one of the countries counted for coffee
+Serbia = Serbia isn't one of the countries counted for coffee
+Seychelles = The Seychelles isn't one of the countries counted for coffee
+Singapore = Singapore isn't one of the countries counted for coffee
+Slovakia = Slovakia isn't one of the countries counted for coffee
+Slovenia = Slovenia isn't one of the countries counted for coffee
+Solomon Islands = The Solomon Islands isn't one of the countries counted for coffee
+Somalia = Somalia isn't one of the countries counted for coffee
+South Africa = South Africa isn't one of the countries counted for coffee
+South Korea = South Korea isn't one of the countries counted for coffee
+South Sudan = South Sudan isn't one of the countries counted for coffee
+Spain = Spain isn't one of the countries counted for coffee
+Sri Lanka = Sri Lanka isn't one of the countries counted for coffee
+Sudan = Sudan isn't one of the countries counted for coffee
+Suriname = Suriname isn't one of the countries counted for coffee
+Sweden = Sweden isn't one of the countries counted for coffee
+Switzerland = Switzerland isn't one of the countries counted for coffee
+Syria = Syria isn't one of the countries counted for coffee
+Taiwan = Taiwan isn't one of the countries counted for coffee
+Tajikistan = Tajikistan isn't one of the countries counted for coffee
+Timor-Leste = Timor-Leste isn't one of the countries counted for coffee
+Tonga = Tonga isn't one of the countries counted for coffee
+Trinidad and Tobago = Trinidad and Tobago isn't one of the countries counted for coffee
+Tunisia = Tunisia isn't one of the countries counted for coffee
+Turkey = Turkey isn't one of the countries counted for coffee
+Turkmenistan = Turkmenistan isn't one of the countries counted for coffee
+Tuvalu = Tuvalu isn't one of the countries counted for coffee
+Ukraine = Ukraine isn't one of the countries counted for coffee
+United Arab Emirates = The United Arab Emirates isn't one of the countries counted for coffee
+United Kingdom = The United Kingdom isn't one of the countries counted for coffee
+Uruguay = Uruguay isn't one of the countries counted for coffee
+Uzbekistan = Uzbekistan isn't one of the countries counted for coffee
+Vanuatu = Vanuatu isn't one of the countries counted for coffee
+Vatican City = Vatican City isn't one of the countries counted for coffee
+Western Sahara = Western Sahara isn't one of the countries counted for coffee
+Yemen = Yemen isn't one of the countries counted for coffee
+Zambia = Zambia isn't one of the countries counted for coffee
+Zimbabwe = Zimbabwe isn't one of the countries counted for coffee
+
+## Fair to try and not counted, so they cost nothing
+Greenland = Greenland is part of Denmark, so it isn't counted on its own.
+Faroe Islands = The Faroe Islands are part of Denmark, so they aren't counted on their own.
+Puerto Rico = Puerto Rico is part of the United States, so it isn't counted on its own.
+Guam = Guam is part of the United States, so it isn't counted on its own.
+American Samoa = American Samoa is part of the United States, so it isn't counted on its own.
+US Virgin Islands | Virgin Islands = The US Virgin Islands are part of the United States, so they aren't counted on their own.
+Hawaii = Hawaii is part of the United States, so it isn't counted on its own.
+Alaska = Alaska is part of the United States, so it isn't counted on its own.
+Hong Kong = Hong Kong is part of China, so it isn't counted on its own.
+Macau | Macao = Macau is part of China, so it isn't counted on its own.
+Tibet = Tibet is part of China, so it isn't counted on its own.
+Gibraltar = Gibraltar is part of the United Kingdom, so it isn't counted on its own.
+Bermuda = Bermuda is part of the United Kingdom, so it isn't counted on its own.
+Cayman Islands = The Cayman Islands are part of the United Kingdom, so they aren't counted on their own.
+British Virgin Islands = The British Virgin Islands are part of the United Kingdom, so they aren't counted on their own.
+Falkland Islands | Falklands = The Falkland Islands are part of the United Kingdom, so they aren't counted on their own.
+Turks and Caicos | Turks and Caicos Islands = Turks and Caicos is part of the United Kingdom, so it isn't counted on its own.
+Anguilla = Anguilla is part of the United Kingdom, so it isn't counted on its own.
+Montserrat = Montserrat is part of the United Kingdom, so it isn't counted on its own.
+Northern Ireland = Northern Ireland is part of the United Kingdom, so it isn't counted on its own.
+Aruba = Aruba is part of the Netherlands, so it isn't counted on its own.
+Curaçao = Curaçao is part of the Netherlands, so it isn't counted on its own.
+Sint Maarten = Sint Maarten is part of the Netherlands, so it isn't counted on its own.
+French Polynesia | Tahiti = French Polynesia is part of France, so it isn't counted on its own.
+New Caledonia = New Caledonia is part of France, so it isn't counted on its own.
+Martinique = Martinique is part of France, so it isn't counted on its own.
+Guadeloupe = Guadeloupe is part of France, so it isn't counted on its own.
+Réunion = Réunion is part of France, so it isn't counted on its own.
+Mayotte = Mayotte is part of France, so it isn't counted on its own.
+Saint Martin = Saint Martin is part of France, so it isn't counted on its own.
+Svalbard = Svalbard is part of Norway, so it isn't counted on its own.
+Canary Islands = The Canary Islands are part of Spain, so they aren't counted on their own.
+Siberia = Siberia is part of Russia, so it isn't counted on its own.
+Tasmania = Tasmania is part of Australia, so it isn't counted on its own.
+Alabama = Alabama is part of the United States, so it isn't counted on its own.
+Arizona = Arizona is part of the United States, so it isn't counted on its own.
+Arkansas = Arkansas is part of the United States, so it isn't counted on its own.
+California = California is part of the United States, so it isn't counted on its own.
+Colorado = Colorado is part of the United States, so it isn't counted on its own.
+Connecticut = Connecticut is part of the United States, so it isn't counted on its own.
+Delaware = Delaware is part of the United States, so it isn't counted on its own.
+Florida = Florida is part of the United States, so it isn't counted on its own.
+Idaho = Idaho is part of the United States, so it isn't counted on its own.
+Illinois = Illinois is part of the United States, so it isn't counted on its own.
+Indiana = Indiana is part of the United States, so it isn't counted on its own.
+Iowa = Iowa is part of the United States, so it isn't counted on its own.
+Kansas = Kansas is part of the United States, so it isn't counted on its own.
+Kentucky = Kentucky is part of the United States, so it isn't counted on its own.
+Louisiana = Louisiana is part of the United States, so it isn't counted on its own.
+Maine = Maine is part of the United States, so it isn't counted on its own.
+Maryland = Maryland is part of the United States, so it isn't counted on its own.
+Massachusetts = Massachusetts is part of the United States, so it isn't counted on its own.
+Michigan = Michigan is part of the United States, so it isn't counted on its own.
+Minnesota = Minnesota is part of the United States, so it isn't counted on its own.
+Mississippi = Mississippi is part of the United States, so it isn't counted on its own.
+Missouri = Missouri is part of the United States, so it isn't counted on its own.
+Montana = Montana is part of the United States, so it isn't counted on its own.
+Nebraska = Nebraska is part of the United States, so it isn't counted on its own.
+Nevada = Nevada is part of the United States, so it isn't counted on its own.
+New Hampshire = New Hampshire is part of the United States, so it isn't counted on its own.
+New Jersey = New Jersey is part of the United States, so it isn't counted on its own.
+New Mexico = New Mexico is part of the United States, so it isn't counted on its own.
+New York = New York is part of the United States, so it isn't counted on its own.
+North Carolina = North Carolina is part of the United States, so it isn't counted on its own.
+North Dakota = North Dakota is part of the United States, so it isn't counted on its own.
+Ohio = Ohio is part of the United States, so it isn't counted on its own.
+Oklahoma = Oklahoma is part of the United States, so it isn't counted on its own.
+Oregon = Oregon is part of the United States, so it isn't counted on its own.
+Pennsylvania = Pennsylvania is part of the United States, so it isn't counted on its own.
+Rhode Island = Rhode Island is part of the United States, so it isn't counted on its own.
+South Carolina = South Carolina is part of the United States, so it isn't counted on its own.
+South Dakota = South Dakota is part of the United States, so it isn't counted on its own.
+Tennessee = Tennessee is part of the United States, so it isn't counted on its own.
+Texas = Texas is part of the United States, so it isn't counted on its own.
+Utah = Utah is part of the United States, so it isn't counted on its own.
+Vermont = Vermont is part of the United States, so it isn't counted on its own.
+Virginia = Virginia is part of the United States, so it isn't counted on its own.
+Washington | Washington state = Washington is part of the United States, so it isn't counted on its own.
+West Virginia = West Virginia is part of the United States, so it isn't counted on its own.
+Wisconsin = Wisconsin is part of the United States, so it isn't counted on its own.
+Wyoming = Wyoming is part of the United States, so it isn't counted on its own.
+Dubai = Dubai is part of the United Arab Emirates, so it isn't counted on its own.
+Abu Dhabi = Abu Dhabi is part of the United Arab Emirates, so it isn't counted on its own.
+Zanzibar = Zanzibar is part of Tanzania, so it isn't counted on its own.
+Bali = Bali is part of Indonesia, so it isn't counted on its own.
+Java = Java is part of Indonesia, so it isn't counted on its own.
+Sumatra = Sumatra is part of Indonesia, so it isn't counted on its own.
+Quebec = Quebec is part of Canada, so it isn't counted on its own.
+Ontario = Ontario is part of Canada, so it isn't counted on its own.
+British Columbia = British Columbia is part of Canada, so it isn't counted on its own.
+Alberta = Alberta is part of Canada, so it isn't counted on its own.
+Sicily = Sicily is part of Italy, so it isn't counted on its own.
+Tuscany = Tuscany is part of Italy, so it isn't counted on its own.
+Catalonia = Catalonia is part of Spain, so it isn't counted on its own.
+Bordeaux = Bordeaux is part of France, so it isn't counted on its own.
+Champagne = Champagne is part of France, so it isn't counted on its own.
+Napa | Napa Valley = Napa is part of the United States, so it isn't counted on its own.
+Kona = Kona is part of the United States, so it isn't counted on its own.
+Kurdistan = Kurdistan isn't counted as a country here.
+Somaliland = Somaliland isn't counted as a country here.
+Transnistria = Transnistria isn't counted as a country here.
+Northern Cyprus = Northern Cyprus isn't counted as a country here.
+Sealand = Sealand isn't counted as a country here.
+Borneo = Borneo isn't counted as a country here.
+Amazon | Amazon Rainforest = The Amazon isn't counted as a country here.
+Sahara = The Sahara isn't counted as a country here.
+New Guinea = New Guinea isn't counted as a country here.
+Cook Islands = The Cook Islands aren't counted as a country here.
+Isle of Man = The Isle of Man isn't counted as a country here.
+Jersey = Jersey isn't counted as a country here.
+Guernsey = Guernsey isn't counted as a country here.
+Antarctica = Antarctica isn't a country.
+European Union | EU | Europe = Guess one country at a time.
+Africa = Guess one country at a time.
+Soviet Union | USSR = The Soviet Union ended in 1991. These are today's countries.
+Yugoslavia = Yugoslavia broke up in the 1990s. These are today's countries.
+Czechoslovakia = Czechoslovakia split in 1993. These are today's countries.
+French Guiana = French Guiana is part of France, so it isn't counted on its own.

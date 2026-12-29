@@ -1,0 +1,721 @@
+# The highest mountains in Washington, highest first, with at least 1,640 feet of their own height.
+# Wikipedia, "List of highest mountain peaks in Washington", December 2026.
+Mount Rainier | Rainier | Tahoma
+Mount Adams | Adams | Pahto
+Mount Baker | Baker | Koma Kulshan | Kulshan
+Glacier Peak | Glacier | DaKobed
+Bonanza Peak | Bonanza
+Mount Stuart | Stuart
+Mount Fernow | Fernow
+Goode Mountain | Goode
+Mount Shuksan | Shuksan
+Buckner Mountain | Buckner
+Jack Mountain | Jack
+Mount Spickard | Spickard
+Black Peak | Black
+Mount Redoubt | Redoubt
+North Gardner Mountain | North Gardner
+Dome Peak | Dome
+Silver Star Mountain | Silver Star
+Eldorado Peak | Eldorado
+Dragontail Peak | Dragontail
+Oval Peak | Oval
+Mesahchie Peak | Mesahchie
+Fortress Mountain | Fortress
+Mount Lago | Lago
+Robinson Mountain | Robinson
+Remmel Mountain
+Martin Peak
+Big Craggy Peak
+Pinnacle Mountain
+Lost Peak
+Tower Mountain
+Azurite Peak
+Reynolds Peak
+Devore Peak
+Snowfield Peak
+Mount St. Helens | Saint Helens = Mount St. Helens was fifth until 1980. It lost about 1,300 feet and stands at 8,363 now.
+Windy Peak
+Mount Formidable
+Flora Mountain
+Luna Peak
+Castle Peak
+Sentinel Peak
+Tiffany Mountain
+Gilbert Peak | Mount Curtis Gilbert
+Mount Terror
+The Needles
+Crater Mountain
+McGregor Mountain
+Big Chiwaukum
+Hozomeen Mountain
+Cutthroat Peak
+American Border Peak | Tum mea hal
+Mount Olympus
+Three Fools Peak
+Gabriel Peak
+Mount Daniel
+Chopaka Mountain
+Plummer Mountain
+Sloan Peak
+Mount Deception
+Mount Aix
+Mount Constance
+Elija Ridge
+Chimney Rock
+Mount Blum
+Mount Prophet
+Daemon Peak
+The Cradle
+Mount Misch
+Tomyhoi Peak | Put-lush-go-hap
+Mount David
+Ruby Mountain
+Indian Head Peak
+Mount Anderson
+Gypsy Peak
+Abercrombie Mountain
+Kyes Peak
+Mount Bonaparte
+Mount Triumph
+Mount Despair
+Mount Pugh | Da Klagwats
+Copper Butte
+Mount Howard
+Bacon Peak
+Davis Peak
+Crystal Mountain
+White Chuck Mountain | Hi Khaed
+Unicorn Peak
+South Twin
+Mission Peak
+Calispell Peak
+Three Fingers | Queest Alb
+The Brothers
+Whitehorse Mountain | So-bahli-ahli
+Molybdenite Mountain
+Moses Mountain
+Del Campo Peak
+Mount Stone
+Oregon Butte
+Dirtyface Peak
+Mount Washington
+
+## Known, and not in the ranking above
+Abiel Peak
+Adelaide Peak
+Agnes Mountain
+Alaska Mountain
+Alta Mountain
+Amphitheater Mountain
+Antler Peak
+Apex Mountain
+Argonaut Peak
+Aries
+Arrowhead Mountain
+Ashnola Mountain
+Athena
+Aurora Peak
+Austera Peak
+Badger Mountain
+Baekos Peak
+Bald Eagle Peak
+Bald Mountain
+Bandera Mountain
+Bandit Peak
+Bannock Mountain
+Banshee Peak
+Baring Mountain
+Barrier Peak
+Beacon Rock
+Bear Mountain
+Bearpaw Mountain
+Bears Breast Mountain
+Beckler Peak
+Bedal Peak
+Beebe Mountain
+Bessemer Mountain
+Big Bear Mountain
+Big Devil Peak
+Big Four Mountain
+Big Horn
+Big Jim Mountain
+Big Kangaroo
+Big Lou
+Big Snow Mountain
+Bills Peak
+Bismarck Peak
+Black Mountain
+Blackbeard Peak
+Blackcap Mountain
+Blue Lake Peak
+Blue Mountain
+Blumaer Hill
+Bogachiel Peak
+Boise Ridge
+Boistfort Peak
+Booker Mountain
+Boston Peak
+Boulder Peak
+Boulder Ridge
+Brahma Peak
+Breccia Peak
+Bryant Peak
+Buck Mountain
+Buckhorn Mountain
+Buell Peak
+Bulger list
+Bulls Tooth
+Bumping Lake
+Burnt Boot Peak
+Burroughs Mountain
+Cadet Peak
+Camp Robber Peak
+Canadian Bacon
+Candy Mountain
+Cannon Mountain
+Cape Horn
+Capitol Peak
+Cardinal Peak
+Carlson Hill
+Carne Mountain
+Cascade Peak
+Cashmere Mountain
+The Castle
+Castle Mountain
+Castle Rock
+Cat Peak
+Cathedral Peak
+Cathedral Rock
+Cedar Butte
+Chair Peak
+Chikamin Peak
+Chilly Peak
+Chimney Peak
+Chinook Peak
+Chiwawa Mountain
+The Chopping Block | Pinnacle Peak North
+Chuckanut Mountain
+Church Mountain
+Chutla Peak
+Cirque Mountain
+Clark Mountain
+Cloudy Peak
+Colchuck Balanced Rock
+Colchuck Peak
+Coldwater Peak
+Colfax Peak
+Colonel Bob Mountain
+Colonial Peak
+Colquhoun Peak
+Columbia Peak
+Cone Mountain
+Copper Benchmark
+Copper Mountain
+Copper Peak
+Corteo Peak
+Cosho Peak
+Cougar Mountain
+Courtney Peak
+Cowboy Mountain
+Cowlitz Chimneys
+Crescent Mountain
+Crooked Bum
+Crooked Thumb Peak
+Crystal Peak
+Damnation Peak
+Dark Peak
+Deadwood Peak
+Dege Peak
+Denman Peak
+Denny Mountain
+Desolation Peak
+Devils Peak
+Devils Thumb
+Dewey Peak
+Diobsud Buttes
+Dip Top Peak
+Dirty Harry's Peak
+Dodger Point
+Dog Mountain
+Dorado Needle
+Double Peak
+Douglas Mountain
+Dumbell Mountain
+Dungeon Peak
+Eagle Peak
+Eagle Point
+Earl Peak
+Early Morning Spire
+Early Winters Spires
+Easy Peak
+Edward Peak
+Eightmile Mountain
+Elephant Butte
+Elk Mountain
+Elkhorn Mountain
+Emerald Peak
+Enchantment Peak
+Esmeralda Peaks
+Fay Peak
+Fifes Peaks
+Fifth of July Mountain
+Finney Peak
+Fisher Peak
+Flagstaff Mountain
+Foggy Peak
+Forbidden Peak
+Fortune Peak
+Foss Peak
+Four Brothers
+French Cabin Mountain
+Frisco Mountain
+Galbraith Mountain
+Gamma Peak
+Gardner Mountain
+Garfield Mountain
+Genesis Peak
+Ghost Peak
+Gibraltar Mountain
+Gibraltar Rock
+Gilbert Mountain
+Glee Peak
+Glory Mountain
+Goat Island Mountain
+Goat Mountain
+Goat Peak
+Goat Rocks
+Gold Mountain
+Golden Horn
+Gothic Peak
+Governors Ridge
+Granite Mountain
+Grasshopper Peak
+Gray Peak
+Graybeard Peak
+Green Mountain
+Greenleaf Peak
+Grindstone Mountain
+Gunn Peak
+Gunsight Peak
+Guye Peak
+Hagan Mountain
+Hal Foss Peak
+Half Moon
+Hall Peak
+Hamilton Mountain
+Hannegan Peak
+Harding Mountain
+Hawkins Mountain
+Helen Buttes
+Helmet Butte
+Hibox Mountain
+Hidden Lake Peak
+Hidden Lake Peaks
+High Rock
+Himmelhorn
+Hinkhouse Peak
+Hock Mountain
+Hogback Mountain
+Holliway Mountain
+Hoodoo Peak
+Horsemans Pack
+Huckleberry Mountain
+Humpback Mountain
+Hurricane Hill
+Hurry-up Peak
+Ice Box
+Icicle Ridge
+Icy Peak
+Indecision Peak
+Indian Mountain
+Indian Rock
+Ingalls Peak
+Inner Constance
+Inspiration Peak
+Iron Cap Mountain
+Iron Mountain
+Ives Peak
+Jefferson Peak
+Jim Hill Mountain
+Johannesburg Mountain
+Johnson Mountain
+Jove Peak
+Jumbo Mountain
+Jumbo Peak
+Jump Off Joe
+Kachess Ridge
+Kaleetan Peak
+Kamiak Butte
+Kamilche Hill
+Katsuk Peak
+Kelly Butte
+Kendall Peak
+Kennedy Peak
+Kimtah Peak
+Kitling Peak
+Kitsap Lookout
+Klawatti Peak
+Kloochman Rock
+Kodak Peak
+Kololo Peaks
+Krell Hill
+La Bohn Peak
+Labyrinth Mountain
+Ladies Peak
+Lane Peak
+Larch Mountain
+Le Conte Mountain
+Lemah Mountain
+Lennox Mountain
+Liberty Bell
+Liberty Bell Mountain
+Liberty Cap
+Liberty Mountain
+Lichtenberg Mountain
+Lilienthal Mountain
+Lincoln Peak
+Little Annapurna
+Little Big Chief Mountain
+Little Comrade
+Little Devil Peak
+Little Jack
+Little Si
+Logger Butte
+Lone Butte
+Lookout Mountain
+Lookout Summit
+Luahna Peak
+Ludden Peak
+Lundin Peak
+Mac Peak
+Magic Mountain
+Maiden Peak
+Mailbox Peak
+Majestic Mountain
+Makah Peaks
+Malachite Peak
+Mantis Peak
+Maple Mountain
+Marcus Peak
+McCartney Peak
+McClellan Butte
+McClellan Peak
+McLeod Mountain
+McMillan Spire
+McNeeley Peak
+Merchant Peak
+Mica Peak
+Middle Peak
+Milk Shakes
+Mineral Mountain
+Minnie Peak
+Mission Ridge
+Mix-up Peak
+Molar Tooth
+Monte Cristo Peak
+Monument Hill
+Monument Peak
+Moolock Mountain
+Morning Star Peak
+Mother Lode
+Mother Mountain
+Mount Angeles
+Mount Ann
+Mount Appleton
+Mount Arriva
+Mount Ballard
+Mount Barnes
+Mount Benzarino
+Mount Berge
+Mount Bigelow
+Mount Bretherton
+Mount Buckindy
+Mount Bullen
+Mount Cameron
+Mount Carrie
+Mount Carru
+Mount Catherine
+Mount Challenger
+Mount Chardonnay
+Mount Chaval
+Mount Childs
+Mount Christie
+Mount Clark
+Mount Claywood
+Mount Coffin
+Mount Constitution
+Mount Crowder
+Mount Cruiser
+Mount Dana
+Mount Defiance
+Mount Degenhardt
+Mount Delabarre
+Mount Dickerman
+Mount Duckabush
+Mount Eleanor
+Mount Elk Lick
+Mount Ellinor
+Mount Erie
+Mount Fairchild
+Mount Ferry
+Mount Fitzhenry
+Mount Forgotten
+Mount Fremont
+Mount Fricaba
+Mount Fromme
+Mount Fury
+Mount Gardner
+Mount Hardy
+Mount Henderson
+Mount Hermann
+Mount Higgins
+Mount Hinman
+Mount Hopper
+Mount Horrible
+Mount Index
+Mount Johnson
+Mount Jupiter
+Mount Kent
+Mount Kit Carson
+Mount LaCrosse
+Mount Larrabee
+Mount Lawson
+Mount Lena
+Mount Lincoln
+Mount Logan
+Mount Margaret
+Mount Mastiff
+Mount Mathias
+Mount Maude
+Mount McCausland
+Mount Meany
+Mount Mitchell
+Mount Mystery
+Mount Norton
+Mount Noyes
+Mount Octopus
+Mount Pershing
+Mount Persis
+Mount Pilchuck
+Mount Pulitzer
+Mount Queets
+Mount Rahm
+Mount Roosevelt
+Mount Rose
+Mount Ross
+Mount Ruth
+Mount Saul
+Mount Scott
+Mount Seattle
+Mount Sefrit
+Mount Si
+Mount Skokomish
+Mount Spokane
+Mount Steel
+Mount Storm King
+Mount Teneriffe
+Mount Thompson
+Mount Thomson
+Mount Tom
+Mount Tommy Thompson
+Mount Torment
+Mount Townsend
+Mount Walkinshaw
+Mount Watson
+Mount Whittier
+Mount Wilder
+Mount Winthrop
+Mount Worthington
+Mount Wow
+Mount Zindorf
+Mount Zion
+Mox Peaks
+Muncaster Mountain
+Naches Peak
+Napeequa Peak
+Navaho Peak
+Neve Peak
+Nodoubt Peak
+Nooksack Tower
+Norse Peak
+North Big Bosom Butte
+North Star Mountain
+Northcraft Mountain
+Obstruction Peak
+Old Baldy Mountain
+Old Desolate
+Old Snowy
+Old Snowy Mountain
+O'Neil Peak
+Osceola Peak
+Overcoat Peak
+Oyster Dome
+Painted Mountain
+Palisades Peak
+Pasayten Peak
+Paul Bunyan's Stump
+Peacock Mountain
+Pelton Peak
+Perdition Peak
+Petunia Peak
+Phantom Peak
+Pica Peak
+Pierce Mountain
+Pinnacle Peak
+Piro's Spire
+Plummer Peak
+Pocket Peak
+Poltergeist Pinnacle
+Porcupine Peak
+Portal Peak
+Powder Mountain
+Prairie Mountain
+Preacher Mountain
+Primus Peak
+Prusik Peak
+The Pulpit
+Pyramid Mountain
+Pyramid Peak
+Rainy Peak
+Rampart Ridge
+Rattlesnake Ledge
+Rattlesnake Mountain
+Red Face Mountain
+Red Mountain
+Repulse Peak
+Rhino Butte
+Riddle Peaks
+Rock Mountain
+Rocky Peak
+The Roost
+Round Mountain
+Russian Butte
+Ruth Mountain
+Ruth Peak
+Sahale
+Sahale Peak
+Saska Peak
+Sauk Mountain
+Scorpion Mountain
+Seahpo Peak
+Seven Fingered Jack
+Seymour Peak
+Sharkfin Tower
+Sheep Mountain
+Sherman Peak
+Sherpa Peak
+Shriner Peak
+Shull Mountain
+Silver Eagle Peak
+Silver Peak
+Silvertip Peak
+Sinister Peak
+Sitting Bull Mountain
+Skagit Peak
+Skykomish Peak
+Skyscraper Mountain
+Slate Peak
+Sleeping Beauty Peak
+Sluiskin Mountain
+Snoqualmie Mountain
+Snowgrass Mountain
+Snowking Mountain
+Sourdough Mountain
+Spark Plug Mountain
+Spectacle Buttes
+Sperry Peak
+Spider Mountain
+Spiral Butte
+Spire Mountain
+Spire Point
+Spratt Mountain
+Squak Mountain
+Star Peak
+Steeple Rock
+Stephen Peak
+Steptoe Butte
+Stevens Peak
+Stiletto Peak
+Stillaguamish Peak
+Striped Peak
+Styloid Peak
+Sumas Mountain
+Summit Chief Mountain
+Sundial
+Sunrise Peak
+Surprise Mountain
+Sweat Spire
+Switchback Peak
+Syncline Mountain
+Table Mountain
+Tahtlum Peak
+Tamanos Mountain
+Tamarack Peak
+Tatie Peak
+Tatoosh Peak
+Taylor Mountain
+Teanaway Peak
+Tekoa Mountain
+The Temple
+Tenpeak Mountain
+Terrace Mountain
+Thor Peak
+Thorp Mountain
+Three Brothers
+Three Queens
+Three Way Peak
+Three Wives
+Thunder Mountain
+Tieton Peak
+Tiger Mountain
+Tinkham Peak
+Tokaloo Rock
+Tolmie Peak
+The Tooth
+Trapper Mountain
+Trappers Peak
+Treen Peak
+The Triad
+Trico Mountain
+Tricouni Peak
+The Triplets
+Tumtum Peak
+Tupshin Peak
+Twin Needles
+Twin Sisters Mountain
+Twisp Mountain
+Tyler Peak
+Vesper Peak
+Vulcan Mountain
+Wahpenayo Peak
+Wallaby Peak
+Warrior Peak
+Wedge Mountain
+Welch Peaks
+West Peak
+Whatcom Peak
+Whiskey Dick Mountain
+Whistler Mountain
+White Goat Mountain
+White Mountain
+Whittier Peak
+Wild Goat Peak
+Wilmans Peaks
+Winchester Mountain
+Winchester Mountain Lookout
+Wind Mountain
+Woden
+Wright Mountain
+Yakima Peak
+Yellow Aster Butte
+
+## Fair to try and not counted, so they cost nothing
+Little Tahoma | Little Tahoma Peak = Little Tahoma counts as part of Mount Rainier.
+Hurricane Ridge = Hurricane Ridge is a ridge, so it isn't counted as a mountain.
+Stevens Pass | Snoqualmie Pass | White Pass | Chinook Pass | Washington Pass = That's a pass, so it isn't counted as a mountain.
+Mount Hood = Mount Hood is in Oregon.
+Mount Jefferson = Mount Jefferson is in Oregon.
+Mount Shasta = Mount Shasta is in California.
+Cascades | Cascade Range | North Cascades = That's a whole range. Name one mountain in it.
+Olympics | Olympic Mountains = That's a whole range. Name one mountain in it.

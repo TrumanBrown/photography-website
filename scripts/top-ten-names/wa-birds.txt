@@ -1,0 +1,585 @@
+# Every kind anyone has recorded in Washington, most sightings first. iNaturalist, December 29, 2026.
+Mallard | Mallard Duck
+Great Blue Heron | Blue Heron
+American Robin | Robin
+Bald Eagle
+Dark-eyed Junco | Junco
+American Crow | Crow
+Song Sparrow
+Canada Goose | Canadian Goose | Canada Geese
+Northern Flicker | Flicker
+Anna's Hummingbird
+Spotted Towhee | Towhee
+Red-winged Blackbird
+Red-tailed Hawk | Red Tail Hawk | Redtail
+House Finch
+Steller's Jay
+Black-capped Chickadee | Chickadee
+White-crowned Sparrow
+Double-crested Cormorant | Cormorant
+Bufflehead
+American Wigeon
+Rock Pigeon | Pigeon | Rock Dove | City Pigeon | Feral Pigeon
+Olympic Gull
+Wood Duck
+Hooded Merganser
+Barred Owl
+American Coot | Coot
+European Starling | Starling
+Gadwall
+Osprey | Fish Hawk
+Killdeer
+Common Merganser | Merganser
+Belted Kingfisher | Kingfisher
+Cedar Waxwing | Waxwing
+Pigeon Guillemot
+Common Goldeneye | Goldeneye
+Chestnut-backed Chickadee
+American Goldfinch | Goldfinch
+Yellow-rumped Warbler
+Golden-crowned Sparrow
+Cooper's Hawk
+Red-breasted Nuthatch
+Surf Scoter
+Canada Jay
+House Sparrow
+Varied Thrush
+Barn Swallow
+Ring-necked Duck
+Pelagic Cormorant
+Northern Shoveler
+Pileated Woodpecker
+Downy Woodpecker
+Green-winged Teal
+Pied-billed Grebe
+Hairy Woodpecker
+Bewick's Wren
+Bushtit
+Horned Grebe
+Red-breasted Sapsucker
+Ring-billed Gull
+Barrow's Goldeneye
+Short-billed Gull
+Sooty Grouse
+Glaucous-winged Gull
+Pine Siskin
+Northern Pintail
+California Scrub-Jay
+Common Raven | Raven
+Common Loon | Loon
+Harlequin Duck
+Ruby-crowned Kinglet
+Northern Harrier
+Savannah Sparrow
+Violet-green Swallow
+California Gull
+Brown Creeper
+Greater Yellowlegs
+Black-headed Grosbeak
+Tree Swallow
+Rufous Hummingbird
+Great Horned Owl | Horned Owl
+Golden-crowned Kinglet
+Brown-headed Cowbird
+Pacific Wren
+California Quail | Quail
+Turkey Vulture | Buzzard
+Red-breasted Merganser
+Trumpeter Swan
+American Kestrel | Kestrel | Sparrow Hawk
+Snow Goose
+Wild Turkey | Turkey
+Black Oystercatcher
+Rhinoceros Auklet
+Brewer's Blackbird
+Caspian Tern
+Mourning Dove
+Western Tanager
+Least Sandpiper
+Brown Pelican | Pelican
+Heermann's Gull
+American Dipper | Dipper
+Cackling Goose
+Western Marsh Wren
+Purple Finch
+Lesser Scaup
+Purple Martin
+Black Turnstone
+Eurasian Collared-Dove
+Red-necked Grebe
+Western Sandpiper
+Bonaparte's Gull
+Fox Sparrow
+Common Yellowthroat | Yellowthroat
+Dunlin
+Common Murre | Murre
+Band-tailed Pigeon
+Brant
+Spotted Sandpiper
+Wilson's Warbler
+Great Egret | Egret
+Swainson's Thrush
+Black-billed Magpie
+Red Crossbill
+American White Pelican | White Pelican
+Ruddy Duck
+Yellow-headed Blackbird
+Greater White-fronted Goose
+Chipping Sparrow
+Sanderling
+Orange-crowned Warbler
+Western Wood-Pewee
+Townsend's Warbler
+Western Meadowlark
+Cinnamon Teal
+Northern Yellow Warbler
+Black-bellied Plover
+Western Grebe
+White-winged Scoter
+Wilson's Snipe
+Sharp-shinned Hawk
+Merlin
+Western Bluebird
+Lazuli Bunting
+Say's Phoebe
+Cliff Swallow
+Mountain Bluebird
+Eastern Kingbird
+Greater Scaup
+Hermit Thrush
+Sandhill Crane | Crane
+Horned Lark
+Lesser Goldfinch
+Brandt's Cormorant
+Short-eared Owl
+Bullock's Oriole
+Evening Grosbeak
+Ring-necked Pheasant | Pheasant
+Green Heron
+American Pipit
+Semipalmated Plover
+Mountain Chickadee
+Ruffed Grouse | Grouse
+Tundra Swan
+Peregrine Falcon | Peregrine
+Rough-legged Hawk
+Eurasian Wigeon
+Long-billed Dowitcher
+Western Kingbird
+Lincoln's Sparrow
+Northern House Wren | House Wren
+Willow Flycatcher
+Townsend's Solitaire
+Calliope Hummingbird
+Western Gull
+Clark's Nutcracker
+Marbled Murrelet
+Redhead
+Virginia Rail
+Tufted Puffin | Puffin
+Western Flycatcher
+Northern Rough-winged Swallow
+American Bittern
+Cassin's Finch
+Lewis's Woodpecker
+Northern Shrike
+Swainson's Hawk
+Western Warbling Vireo
+Hudsonian Whimbrel
+White-breasted Nuthatch
+Red-throated Loon
+American Herring Gull
+Common Nighthawk | Nighthawk
+Olive-sided Flycatcher
+American Barn Owl
+Marbled Godwit
+Canvasback
+Pygmy Nuthatch
+Long-tailed Duck
+Black-necked Stilt
+Chukar
+Blue-winged Teal
+Golden Eagle
+Dusky Grouse
+Black-chinned Hummingbird
+Rock Wren
+Hutton's Vireo
+Black Phoebe
+Pacific Loon
+Snowy Plover
+Black-throated Gray Warbler | Black-throated Grey Warbler
+Northern Pygmy-Owl
+Lesser Yellowlegs
+Vesper Sparrow
+Surfbird
+Northern Saw-whet Owl
+MacGillivray's Warbler
+Gray-crowned Rosy-Finch | Grey-crowned Rosy-Finch
+White-throated Sparrow
+Gray Catbird | Catbird | Grey Catbird
+Red-necked Phalarope
+White-tailed Ptarmigan
+Pectoral Sandpiper
+Red-naped Sapsucker
+Lark Sparrow
+Iceland Gull
+Muscovy Duck
+Yellow-breasted Chat
+Nashville Warbler
+Vaux's Swift
+Solitary Sandpiper
+Black-crowned Night Heron | Night Heron
+Baird's Sandpiper
+White-headed Woodpecker
+American Avocet
+Short-billed Dowitcher
+Hammond's Flycatcher
+Sora
+Eared Grebe
+Bank Swallow
+Spruce Grouse
+Snowy Owl
+Black Scoter
+Forster's Tern
+Wilson's Phalarope
+Cassin's Vireo
+Western Screech-Owl
+Semipalmated Sandpiper
+Brewer's Sparrow
+Snow Bunting
+Burrowing Owl
+Black-backed Woodpecker
+Canyon Wren
+Pine Grosbeak
+Prairie Falcon
+Sage Thrasher
+Long-eared Owl
+Willet
+Long-billed Curlew
+Redpoll
+Common Tern | Tern
+Bohemian Waxwing
+Sagebrush Sparrow
+Red-shouldered Hawk
+Lapland Longspur
+Loggerhead Shrike
+Wandering Tattler
+Graylag Goose | Greylag Goose
+Tropical Kingbird
+Williamson's Sapsucker
+Grasshopper Sparrow
+Franklin's Gull
+American Tree Sparrow
+American Goshawk
+Clark's Grebe
+Greylag × Swan Goose | Graylag × Swan Goose
+Great Gray Owl | Great Grey Owl
+Ancient Murrelet
+American Three-toed Woodpecker
+Tricolored Blackbird
+Red Junglefowl | Chicken | Rooster
+Red-footed Booby
+Gray Partridge | Grey Partridge
+Sabine's Gull
+Mallard × Muscovy Duck
+Harris's Sparrow
+American Redstart
+White-faced Ibis
+Ruddy Turnstone
+Bar-tailed Godwit
+Mandarin Duck
+Black Tern
+Stilt Sandpiper
+Yellow-billed Loon
+Red Knot
+Whooper Swan
+Dusky Flycatcher
+Lesser Black-backed Gull
+Common Poorwill | Poorwill
+White-throated Swift
+Swan Goose
+Sooty Shearwater
+Parasitic Jaeger
+Red-eyed Vireo
+Gray Flycatcher | Grey Flycatcher
+Glaucous Gull
+Veery
+Greylag × Canada Goose | Graylag × Canada Goose
+Rock Sandpiper
+Pacific Golden-Plover
+American Golden-Plover
+Swamp Sparrow
+Acorn Woodpecker
+Cook Inlet Gull
+Blue Jay
+Black Swift
+Clay-colored Sparrow
+Horned Puffin
+Indian Peafowl | Peacock | Peafowl
+Short-tailed Shearwater
+Cocos Booby
+Ferruginous Hawk
+Ash-throated Flycatcher
+Sharp-tailed Sandpiper
+Red Phalarope
+Black-legged Kittiwake
+Northern Waterthrush
+Ruff
+Northern Fulmar
+Palm Warbler
+Ross's Goose
+Common Crane
+Bobolink
+Hudsonian Godwit
+Slaty-backed Gull
+Broad-winged Hawk
+Sharp-tailed Grouse
+White-winged Crossbill
+Great-tailed Grackle
+Least Flycatcher
+Hermit Warbler
+Helmeted Guineafowl
+Tufted Duck
+Gyrfalcon
+Black-and-white Warbler
+Elegant Tern
+Northern Bobwhite | Bobwhite
+Cassin's Auklet
+Brambling
+Northern Mockingbird | Mockingbird
+American × Eurasian Wigeon
+Blue-gray Gnatcatcher
+Rusty Blackbird
+Flammulated Owl
+Greater Sage-Grouse
+Mute Swan
+King Eider
+Siberian Accentor
+Chestnut-sided Warbler
+Terek Sandpiper
+Little Blue Heron
+Black-throated Sparrow
+Emperor Goose
+Arctic Loon
+Northern Hawk Owl
+Tennessee Warbler
+Swallow-tailed Gull
+White-tailed Kite
+Scissor-tailed Flycatcher
+Chestnut-collared Longspur
+Northern Parula
+Mountain Quail
+Arctic Tern
+Orchard Oriole
+Rose-breasted Grosbeak
+Vermilion Flycatcher
+Pink-footed Shearwater
+Black-footed Albatross
+White Wagtail
+Lesser Nighthawk
+Boreal Chickadee
+Townsend's × Hermit Warbler
+Wood Duck × Mallard
+Snowy Egret
+Summer Tanager
+Indigo Bunting
+Hooded Warbler
+Pomarine Jaeger
+Eastern Phoebe
+Green-tailed Towhee
+Eastern Bluebird | Bluebird
+Boreal Owl
+Nazca Booby
+Buff-breasted Sandpiper
+Black-capped × Mountain Chickadee
+Black Swan
+Spotted Owl
+Black-headed Gull
+Laughing Gull
+Least Tern
+Black-throated Green Warbler
+Black-throated Blue Warbler
+Mallard × American Wigeon
+Red-necked Stint
+Hooded Oriole
+Blackpoll Warbler
+Red-flanked Bluetail
+Common × Barrow's Goldeneye
+Manx Shearwater
+Ross's Gull
+White-eyed Vireo
+Budgerigar
+Red-breasted × Red-naped Sapsucker
+Redwing
+Yellow-bellied Sapsucker
+Magnolia Warbler
+Rustic Bunting
+Steller's Jay × California Scrub-Jay
+Winter Wren
+Common Eider | Eider
+Common Grackle | Grackle
+Little Gull
+Cinnamon × Blue-winged Teal
+Fork-tailed Storm-Petrel
+Wilson's Plover
+White-winged Dove
+Little Stint
+Painted Bunting
+Yellow-green Vireo
+Blue Grosbeak
+Western Cattle-Egret
+Mallard × Northern Pintail
+White-crowned × Golden-crowned Sparrow
+Leach's Storm-Petrel
+Swan Goose × Canada Goose
+Japanese Quail
+Golden Pheasant
+Upland Sandpiper
+Common Ringed Plover | Ringed Plover
+Costa's Hummingbird
+Rose-ringed Parakeet
+Phainopepla
+Blackburnian Warbler
+Canada Warbler
+Western × Clark's Grebe
+Bufflehead × Common Goldeneye
+Reeves's Pheasant
+Black-tailed Gull
+Crested Caracara
+Harris's Hawk
+Dickcissel
+Northern Wheatear
+Zebra Finch
+Alder Flycatcher
+Ovenbird
+Cockatiel
+Cape May Warbler
+LeConte's Sparrow
+Tufted Duck × Greater Scaup
+Falcated Duck
+Anna's × Rufous Hummingbird
+Siberian Sand-Plover
+Nelson's Gull
+Little Bunting
+Temminck's Stint
+White-rumped Sandpiper
+Long-tailed Jaeger
+Long-billed Murrelet
+Eurasian Hobby
+Eastern Meadowlark
+Lark Bunting
+Prothonotary Warbler
+Smith's Longspur
+Bay-breasted Warbler
+Yellow-throated Warbler
+Mitred Parakeet
+Buller's Shearwater
+Seward Gull
+Yellow-bellied × Red-naped Sapsucker
+Black-chinned × Calliope Hummingbird
+Mountain Plover
+Snow × Cackling Goose
+Greater White-fronted × Cackling Goose
+Greater White-fronted × Canada Goose
+Lady Amherst's Pheasant
+Glossy Ibis
+Great Knot
+Curlew Sandpiper
+Laysan Albatross
+Great Black-backed Gull
+Thick-billed Murre
+American Black Duck
+Pink-footed Goose
+Bar-headed Goose
+Barnacle Goose
+Steller's Eider
+Eurasian Skylark
+Northern Cardinal | Cardinal
+Field Sparrow
+Island Canary
+Baltimore Oriole | Oriole
+European Goldfinch
+Painted Whitestart
+Cave Swallow
+Scaly-breasted Munia
+Long-tailed Mockingbird
+Dusky-capped Flycatcher
+Eastern Wood-Pewee
+Yellow-bellied Flycatcher
+Variegated Flycatcher
+Plumbeous Vireo
+Yellow-throated Vireo
+Blue-headed Vireo
+Blue-and-yellow Macaw
+Egyptian Goose
+Cassin's Sparrow
+McKay's Bunting
+Common Gallinule | Gallinule
+Prairie Warbler
+Vega Gull
+Flesh-footed Shearwater
+Mallard × Red-crested Pochard
+Lesser Scaup × Ring-necked Duck
+MacGillivray's Warbler × Common Yellowthroat
+Black-throated Gray × Townsend's Warbler | Black-throated Grey × Townsend's Warbler
+Baikal Teal
+Northern Pintail × American Wigeon
+American Wigeon × Gadwall
+Northern Shoveler × Blue-winged Teal
+Brewer's Duck
+Lucy's Warbler
+Black-chinned × Anna's Hummingbird
+Golden-crowned × White-throated Sparrow
+White-crowned × Harris's Sparrow
+Barn × Cliff Swallow
+Song × Swamp Sparrow
+Black × Surf Scoter
+
+## Known, and not in the ranking above
+Emu = Emu isn't on Washington's list
+Flamingo = Flamingo isn't on Washington's list
+Ostrich = Ostrich isn't on Washington's list
+Penguin = Penguin isn't on Washington's list
+Red-bellied Woodpecker = Red-bellied Woodpecker isn't on Washington's list
+Roadrunner | Greater Roadrunner = Roadrunner isn't on Washington's list
+
+## Fair to try and not counted, so they cost nothing
+Seagull = There's more than one kind of gull. Name the one you mean.
+Gull = There's more than one kind of gull. Name the one you mean.
+Duck | Ducks = There's more than one kind of duck. Name the one you mean.
+Owl | Owls = There's more than one kind of owl. Name the one you mean.
+Hawk | Hawks = There's more than one kind of hawk. Name the one you mean.
+Sparrow | Sparrows = There's more than one kind of sparrow. Name the one you mean.
+Woodpecker | Woodpeckers = There's more than one kind of woodpecker. Name the one you mean.
+Hummingbird | Hummingbirds = There's more than one kind of hummingbird. Name the one you mean.
+Eagle | Eagles = There's more than one kind of eagle. Name the one you mean.
+Goose | Geese = There's more than one kind of goose. Name the one you mean.
+Swan | Swans = There's more than one kind of swan. Name the one you mean.
+Heron | Herons = There's more than one kind of heron. Name the one you mean.
+Finch | Finches = There's more than one kind of finch. Name the one you mean.
+Wren | Wrens = There's more than one kind of wren. Name the one you mean.
+Warbler | Warblers = There's more than one kind of warbler. Name the one you mean.
+Dove | Doves = There's more than one kind of dove. Name the one you mean.
+Blackbird | Blackbirds = There's more than one kind of blackbird. Name the one you mean.
+Vulture | Vultures = There's more than one kind of vulture. Name the one you mean.
+Jay | Jays = There's more than one kind of jay. Name the one you mean.
+Falcon | Falcons = There's more than one kind of falcon. Name the one you mean.
+Swallow | Swallows = There's more than one kind of swallow. Name the one you mean.
+Parrot | Parrots = There's more than one kind of parrot. Name the one you mean.
+Macaw | Macaws = There's more than one kind of macaw. Name the one you mean.
+Toucan | Toucans = There's more than one kind of toucan. Name the one you mean.
+Thrush | Thrushes = There's more than one kind of thrush. Name the one you mean.
+Tanager | Tanagers = There's more than one kind of tanager. Name the one you mean.
+Sandpiper | Sandpipers = There's more than one kind of sandpiper. Name the one you mean.
+Gulls = There's more than one kind of gull. Name the one you mean.
+Motmot | Motmots = There's more than one kind of motmot. Name the one you mean.
+Trogon | Trogons = There's more than one kind of trogon. Name the one you mean.
+Parakeet | Parakeets = There's more than one kind of parakeet. Name the one you mean.
+Flycatcher | Flycatchers = There's more than one kind of flycatcher. Name the one you mean.
+Nuthatch | Nuthatches = There's more than one kind of nuthatch. Name the one you mean.
+Grebe | Grebes = There's more than one kind of grebe. Name the one you mean.
+Plover | Plovers = There's more than one kind of plover. Name the one you mean.
+Stork | Storks = There's more than one kind of stork. Name the one you mean.
+Ibis | Ibises = There's more than one kind of ibis. Name the one you mean.
+Teal | Teals = There's more than one kind of teal. Name the one you mean.
+Manakin | Manakins = There's more than one kind of manakin. Name the one you mean.

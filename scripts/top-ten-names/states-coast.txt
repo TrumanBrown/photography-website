@@ -1,0 +1,61 @@
+# The 23 states on an ocean or the Gulf by coastline, longest first. NOAA through Wikipedia, December 2026.
+Alaska
+Florida
+California
+Hawaii
+Louisiana
+Texas
+North Carolina
+Oregon
+Maine
+Massachusetts
+South Carolina
+Washington
+New Jersey
+New York
+Virginia
+Georgia
+Connecticut
+Alabama
+Mississippi
+Rhode Island
+Maryland
+Delaware
+New Hampshire
+
+## Known, and not in the ranking above
+Arizona = Arizona isn't on an ocean or the Gulf
+Arkansas = Arkansas isn't on an ocean or the Gulf
+Colorado = Colorado isn't on an ocean or the Gulf
+Idaho = Idaho isn't on an ocean or the Gulf
+Illinois = Illinois is on the Great Lakes, which are left out
+Indiana = Indiana is on the Great Lakes, which are left out
+Iowa = Iowa isn't on an ocean or the Gulf
+Kansas = Kansas isn't on an ocean or the Gulf
+Kentucky = Kentucky isn't on an ocean or the Gulf
+Michigan = Michigan is on the Great Lakes, which are left out
+Minnesota = Minnesota is on the Great Lakes, which are left out
+Missouri = Missouri isn't on an ocean or the Gulf
+Montana = Montana isn't on an ocean or the Gulf
+Nebraska = Nebraska isn't on an ocean or the Gulf
+Nevada = Nevada isn't on an ocean or the Gulf
+New Mexico = New Mexico isn't on an ocean or the Gulf
+North Dakota = North Dakota isn't on an ocean or the Gulf
+Ohio = Ohio is on the Great Lakes, which are left out
+Oklahoma = Oklahoma isn't on an ocean or the Gulf
+Pennsylvania = Pennsylvania isn't on an ocean or the Gulf
+South Dakota = South Dakota isn't on an ocean or the Gulf
+Tennessee = Tennessee isn't on an ocean or the Gulf
+Utah = Utah isn't on an ocean or the Gulf
+Vermont = Vermont isn't on an ocean or the Gulf
+West Virginia = West Virginia isn't on an ocean or the Gulf
+Wisconsin = Wisconsin is on the Great Lakes, which are left out
+Wyoming = Wyoming isn't on an ocean or the Gulf
+
+## Fair to try and not counted, so they cost nothing
+District of Columbia = Washington, DC isn't a state.
+Puerto Rico | PR = Puerto Rico isn't a state.
+Guam = Guam isn't a state.
+US Virgin Islands | Virgin Islands = US Virgin Islands isn't a state.
+American Samoa = American Samoa isn't a state.
+Northern Mariana Islands = Northern Mariana Islands isn't a state.

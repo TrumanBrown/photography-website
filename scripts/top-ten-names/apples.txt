@@ -1,0 +1,321 @@
+# Every country in the UN's figures for apples, most first. FAO through Our World in Data, 2024.
+China
+United States
+Turkey
+Poland
+India
+Italy
+Iran
+Russia
+France
+Uzbekistan
+South Africa
+Chile
+Ukraine
+Brazil
+Egypt
+Germany
+Pakistan
+Morocco
+North Korea
+Mexico
+Japan
+Algeria
+New Zealand
+Spain
+Argentina
+Romania
+South Korea
+United Kingdom
+Moldova
+Serbia
+Canada
+Hungary
+Belarus
+Afghanistan
+Portugal
+Azerbaijan
+Australia
+Tajikistan
+Greece
+Kazakhstan
+Switzerland
+Lebanon
+Netherlands
+Bosnia and Herzegovina
+Syria
+Austria
+Belgium
+Tunisia
+Kyrgyzstan
+North Macedonia
+Peru
+Albania
+Armenia
+Israel
+Georgia
+Iraq
+Croatia
+Turkmenistan
+Lithuania
+Nepal
+Slovenia
+El Salvador
+Uruguay
+Czechia
+Bulgaria
+Slovakia
+Yemen
+Sweden
+Guatemala
+Ireland
+Norway
+Denmark
+Jordan
+Latvia
+Colombia
+Finland
+Montenegro
+Madagascar
+Ecuador
+Zimbabwe
+Libya
+Malawi
+Cyprus
+Bolivia
+Estonia
+Bhutan
+Saint Vincent and the Grenadines
+Luxembourg
+Taiwan
+Kenya
+Paraguay
+Grenada
+Honduras
+
+## Known, and not in the ranking above
+Andorra = Andorra isn't in the UN's apple figures
+Angola = Angola isn't in the UN's apple figures
+Antigua and Barbuda = Antigua and Barbuda isn't in the UN's apple figures
+Bahamas = The Bahamas isn't in the UN's apple figures
+Bahrain = Bahrain isn't in the UN's apple figures
+Bangladesh = Bangladesh isn't in the UN's apple figures
+Barbados = Barbados isn't in the UN's apple figures
+Belize = Belize isn't in the UN's apple figures
+Benin = Benin isn't in the UN's apple figures
+Botswana = Botswana isn't in the UN's apple figures
+Brunei = Brunei isn't in the UN's apple figures
+Burkina Faso = Burkina Faso isn't in the UN's apple figures
+Burundi = Burundi isn't in the UN's apple figures
+Cambodia = Cambodia isn't in the UN's apple figures
+Cameroon = Cameroon isn't in the UN's apple figures
+Cape Verde = Cape Verde isn't in the UN's apple figures
+Central African Republic = The Central African Republic isn't in the UN's apple figures
+Chad = Chad isn't in the UN's apple figures
+Comoros = The Comoros isn't in the UN's apple figures
+Costa Rica = Costa Rica isn't in the UN's apple figures
+Cuba = Cuba isn't in the UN's apple figures
+Djibouti = Djibouti isn't in the UN's apple figures
+Dominica = Dominica isn't in the UN's apple figures
+Dominican Republic = The Dominican Republic isn't in the UN's apple figures
+DR Congo = The DR Congo isn't in the UN's apple figures
+Equatorial Guinea = Equatorial Guinea isn't in the UN's apple figures
+Eritrea = Eritrea isn't in the UN's apple figures
+Eswatini = Eswatini isn't in the UN's apple figures
+Ethiopia = Ethiopia isn't in the UN's apple figures
+Fiji = Fiji isn't in the UN's apple figures
+Gabon = Gabon isn't in the UN's apple figures
+Gambia = The Gambia isn't in the UN's apple figures
+Ghana = Ghana isn't in the UN's apple figures
+Guinea-Bissau = Guinea-Bissau isn't in the UN's apple figures
+Guinea = Guinea isn't in the UN's apple figures
+Guyana = Guyana isn't in the UN's apple figures
+Haiti = Haiti isn't in the UN's apple figures
+Iceland = Iceland isn't in the UN's apple figures
+Indonesia = Indonesia isn't in the UN's apple figures
+Ivory Coast = Ivory Coast isn't in the UN's apple figures
+Jamaica = Jamaica isn't in the UN's apple figures
+Kiribati = Kiribati isn't in the UN's apple figures
+Kosovo = Kosovo isn't in the UN's apple figures
+Kuwait = Kuwait isn't in the UN's apple figures
+Laos = Laos isn't in the UN's apple figures
+Lesotho = Lesotho isn't in the UN's apple figures
+Liberia = Liberia isn't in the UN's apple figures
+Liechtenstein = Liechtenstein isn't in the UN's apple figures
+Malaysia = Malaysia isn't in the UN's apple figures
+Maldives = The Maldives isn't in the UN's apple figures
+Mali = Mali isn't in the UN's apple figures
+Malta = Malta isn't in the UN's apple figures
+Marshall Islands = The Marshall Islands isn't in the UN's apple figures
+Mauritania = Mauritania isn't in the UN's apple figures
+Mauritius = Mauritius isn't in the UN's apple figures
+Micronesia = Micronesia isn't in the UN's apple figures
+Monaco = Monaco isn't in the UN's apple figures
+Mongolia = Mongolia isn't in the UN's apple figures
+Mozambique = Mozambique isn't in the UN's apple figures
+Myanmar = Myanmar isn't in the UN's apple figures
+Namibia = Namibia isn't in the UN's apple figures
+Nauru = Nauru isn't in the UN's apple figures
+Nicaragua = Nicaragua isn't in the UN's apple figures
+Niger = Niger isn't in the UN's apple figures
+Nigeria = Nigeria isn't in the UN's apple figures
+Oman = Oman isn't in the UN's apple figures
+Palau = Palau isn't in the UN's apple figures
+Palestine = Palestine isn't in the UN's apple figures
+Panama = Panama isn't in the UN's apple figures
+Papua New Guinea = Papua New Guinea isn't in the UN's apple figures
+Philippines = The Philippines isn't in the UN's apple figures
+Qatar = Qatar isn't in the UN's apple figures
+Republic of the Congo = The Republic of the Congo isn't in the UN's apple figures
+Rwanda = Rwanda isn't in the UN's apple figures
+Saint Kitts and Nevis = Saint Kitts and Nevis isn't in the UN's apple figures
+Saint Lucia = Saint Lucia isn't in the UN's apple figures
+Samoa = Samoa isn't in the UN's apple figures
+San Marino = San Marino isn't in the UN's apple figures
+Sao Tome and Principe = Sao Tome and Principe isn't in the UN's apple figures
+Saudi Arabia = Saudi Arabia isn't in the UN's apple figures
+Senegal = Senegal isn't in the UN's apple figures
+Seychelles = The Seychelles isn't in the UN's apple figures
+Sierra Leone = Sierra Leone isn't in the UN's apple figures
+Singapore = Singapore isn't in the UN's apple figures
+Solomon Islands = The Solomon Islands isn't in the UN's apple figures
+Somalia = Somalia isn't in the UN's apple figures
+South Sudan = South Sudan isn't in the UN's apple figures
+Sri Lanka = Sri Lanka isn't in the UN's apple figures
+Sudan = Sudan isn't in the UN's apple figures
+Suriname = Suriname isn't in the UN's apple figures
+Tanzania = Tanzania isn't in the UN's apple figures
+Thailand = Thailand isn't in the UN's apple figures
+Timor-Leste = Timor-Leste isn't in the UN's apple figures
+Togo = Togo isn't in the UN's apple figures
+Tonga = Tonga isn't in the UN's apple figures
+Trinidad and Tobago = Trinidad and Tobago isn't in the UN's apple figures
+Tuvalu = Tuvalu isn't in the UN's apple figures
+Uganda = Uganda isn't in the UN's apple figures
+United Arab Emirates = The United Arab Emirates isn't in the UN's apple figures
+Vanuatu = Vanuatu isn't in the UN's apple figures
+Vatican City = Vatican City isn't in the UN's apple figures
+Venezuela = Venezuela isn't in the UN's apple figures
+Vietnam = Vietnam isn't in the UN's apple figures
+Western Sahara = Western Sahara isn't in the UN's apple figures
+Zambia = Zambia isn't in the UN's apple figures
+
+## Fair to try and not counted, so they cost nothing
+Greenland = Greenland is part of Denmark, so it isn't counted on its own.
+Faroe Islands = The Faroe Islands are part of Denmark, so they aren't counted on their own.
+Puerto Rico = Puerto Rico is part of the United States, so it isn't counted on its own.
+Guam = Guam is part of the United States, so it isn't counted on its own.
+American Samoa = American Samoa is part of the United States, so it isn't counted on its own.
+US Virgin Islands | Virgin Islands = The US Virgin Islands are part of the United States, so they aren't counted on their own.
+Hawaii = Hawaii is part of the United States, so it isn't counted on its own.
+Alaska = Alaska is part of the United States, so it isn't counted on its own.
+Hong Kong = Hong Kong is part of China, so it isn't counted on its own.
+Macau | Macao = Macau is part of China, so it isn't counted on its own.
+Tibet = Tibet is part of China, so it isn't counted on its own.
+Gibraltar = Gibraltar is part of the United Kingdom, so it isn't counted on its own.
+Bermuda = Bermuda is part of the United Kingdom, so it isn't counted on its own.
+Cayman Islands = The Cayman Islands are part of the United Kingdom, so they aren't counted on their own.
+British Virgin Islands = The British Virgin Islands are part of the United Kingdom, so they aren't counted on their own.
+Falkland Islands | Falklands = The Falkland Islands are part of the United Kingdom, so they aren't counted on their own.
+Turks and Caicos | Turks and Caicos Islands = Turks and Caicos is part of the United Kingdom, so it isn't counted on its own.
+Anguilla = Anguilla is part of the United Kingdom, so it isn't counted on its own.
+Montserrat = Montserrat is part of the United Kingdom, so it isn't counted on its own.
+Northern Ireland = Northern Ireland is part of the United Kingdom, so it isn't counted on its own.
+Aruba = Aruba is part of the Netherlands, so it isn't counted on its own.
+Curaçao = Curaçao is part of the Netherlands, so it isn't counted on its own.
+Sint Maarten = Sint Maarten is part of the Netherlands, so it isn't counted on its own.
+French Polynesia | Tahiti = French Polynesia is part of France, so it isn't counted on its own.
+New Caledonia = New Caledonia is part of France, so it isn't counted on its own.
+Martinique = Martinique is part of France, so it isn't counted on its own.
+Guadeloupe = Guadeloupe is part of France, so it isn't counted on its own.
+Réunion = Réunion is part of France, so it isn't counted on its own.
+Mayotte = Mayotte is part of France, so it isn't counted on its own.
+Saint Martin = Saint Martin is part of France, so it isn't counted on its own.
+Svalbard = Svalbard is part of Norway, so it isn't counted on its own.
+Canary Islands = The Canary Islands are part of Spain, so they aren't counted on their own.
+Siberia = Siberia is part of Russia, so it isn't counted on its own.
+Tasmania = Tasmania is part of Australia, so it isn't counted on its own.
+Alabama = Alabama is part of the United States, so it isn't counted on its own.
+Arizona = Arizona is part of the United States, so it isn't counted on its own.
+Arkansas = Arkansas is part of the United States, so it isn't counted on its own.
+California = California is part of the United States, so it isn't counted on its own.
+Colorado = Colorado is part of the United States, so it isn't counted on its own.
+Connecticut = Connecticut is part of the United States, so it isn't counted on its own.
+Delaware = Delaware is part of the United States, so it isn't counted on its own.
+Florida = Florida is part of the United States, so it isn't counted on its own.
+Idaho = Idaho is part of the United States, so it isn't counted on its own.
+Illinois = Illinois is part of the United States, so it isn't counted on its own.
+Indiana = Indiana is part of the United States, so it isn't counted on its own.
+Iowa = Iowa is part of the United States, so it isn't counted on its own.
+Kansas = Kansas is part of the United States, so it isn't counted on its own.
+Kentucky = Kentucky is part of the United States, so it isn't counted on its own.
+Louisiana = Louisiana is part of the United States, so it isn't counted on its own.
+Maine = Maine is part of the United States, so it isn't counted on its own.
+Maryland = Maryland is part of the United States, so it isn't counted on its own.
+Massachusetts = Massachusetts is part of the United States, so it isn't counted on its own.
+Michigan = Michigan is part of the United States, so it isn't counted on its own.
+Minnesota = Minnesota is part of the United States, so it isn't counted on its own.
+Mississippi = Mississippi is part of the United States, so it isn't counted on its own.
+Missouri = Missouri is part of the United States, so it isn't counted on its own.
+Montana = Montana is part of the United States, so it isn't counted on its own.
+Nebraska = Nebraska is part of the United States, so it isn't counted on its own.
+Nevada = Nevada is part of the United States, so it isn't counted on its own.
+New Hampshire = New Hampshire is part of the United States, so it isn't counted on its own.
+New Jersey = New Jersey is part of the United States, so it isn't counted on its own.
+New Mexico = New Mexico is part of the United States, so it isn't counted on its own.
+New York = New York is part of the United States, so it isn't counted on its own.
+North Carolina = North Carolina is part of the United States, so it isn't counted on its own.
+North Dakota = North Dakota is part of the United States, so it isn't counted on its own.
+Ohio = Ohio is part of the United States, so it isn't counted on its own.
+Oklahoma = Oklahoma is part of the United States, so it isn't counted on its own.
+Oregon = Oregon is part of the United States, so it isn't counted on its own.
+Pennsylvania = Pennsylvania is part of the United States, so it isn't counted on its own.
+Rhode Island = Rhode Island is part of the United States, so it isn't counted on its own.
+South Carolina = South Carolina is part of the United States, so it isn't counted on its own.
+South Dakota = South Dakota is part of the United States, so it isn't counted on its own.
+Tennessee = Tennessee is part of the United States, so it isn't counted on its own.
+Texas = Texas is part of the United States, so it isn't counted on its own.
+Utah = Utah is part of the United States, so it isn't counted on its own.
+Vermont = Vermont is part of the United States, so it isn't counted on its own.
+Virginia = Virginia is part of the United States, so it isn't counted on its own.
+Washington | Washington state = Washington is part of the United States, so it isn't counted on its own.
+West Virginia = West Virginia is part of the United States, so it isn't counted on its own.
+Wisconsin = Wisconsin is part of the United States, so it isn't counted on its own.
+Wyoming = Wyoming is part of the United States, so it isn't counted on its own.
+Dubai = Dubai is part of the United Arab Emirates, so it isn't counted on its own.
+Abu Dhabi = Abu Dhabi is part of the United Arab Emirates, so it isn't counted on its own.
+Zanzibar = Zanzibar is part of Tanzania, so it isn't counted on its own.
+Bali = Bali is part of Indonesia, so it isn't counted on its own.
+Java = Java is part of Indonesia, so it isn't counted on its own.
+Sumatra = Sumatra is part of Indonesia, so it isn't counted on its own.
+Quebec = Quebec is part of Canada, so it isn't counted on its own.
+Ontario = Ontario is part of Canada, so it isn't counted on its own.
+British Columbia = British Columbia is part of Canada, so it isn't counted on its own.
+Alberta = Alberta is part of Canada, so it isn't counted on its own.
+Sicily = Sicily is part of Italy, so it isn't counted on its own.
+Tuscany = Tuscany is part of Italy, so it isn't counted on its own.
+Catalonia = Catalonia is part of Spain, so it isn't counted on its own.
+Bordeaux = Bordeaux is part of France, so it isn't counted on its own.
+Champagne = Champagne is part of France, so it isn't counted on its own.
+Napa | Napa Valley = Napa is part of the United States, so it isn't counted on its own.
+Kona = Kona is part of the United States, so it isn't counted on its own.
+Kurdistan = Kurdistan isn't counted as a country here.
+Somaliland = Somaliland isn't counted as a country here.
+Transnistria = Transnistria isn't counted as a country here.
+Northern Cyprus = Northern Cyprus isn't counted as a country here.
+Sealand = Sealand isn't counted as a country here.
+Borneo = Borneo isn't counted as a country here.
+Amazon | Amazon Rainforest = The Amazon isn't counted as a country here.
+Sahara = The Sahara isn't counted as a country here.
+New Guinea = New Guinea isn't counted as a country here.
+Cook Islands = The Cook Islands aren't counted as a country here.
+Isle of Man = The Isle of Man isn't counted as a country here.
+Jersey = Jersey isn't counted as a country here.
+Guernsey = Guernsey isn't counted as a country here.
+Antarctica = Antarctica isn't a country.
+European Union | EU | Europe = Guess one country at a time.
+Africa = Guess one country at a time.
+Soviet Union | USSR = The Soviet Union ended in 1991. These are today's countries.
+Yugoslavia = Yugoslavia broke up in the 1990s. These are today's countries.
+Czechoslovakia = Czechoslovakia split in 1993. These are today's countries.
+French Guiana = French Guiana is part of France, so it isn't counted on its own.

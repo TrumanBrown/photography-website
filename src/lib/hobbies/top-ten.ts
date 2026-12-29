@@ -49,30 +49,31 @@ import {
   wrongSound,
 } from "./puzzle-sound";
 import {
-  named,
-  suggest,
-  type Named,
-  type Suggestion,
-} from "./good-neighbors-core";
-import {
   MISSES,
   MISS_COST,
   TEN,
   TOP_TEN,
   VERDICTS,
   boardOf,
+  find,
   fresh,
+  keyOf,
   lettersOf,
+  missLine,
   moreOrder,
+  offersFor,
   ordinal,
   readProgress,
   shareLines,
   stateOf,
+  subject,
   tierOf,
   todays,
   worthNow,
   type Board,
   type Data,
+  type Names,
+  type Offer,
   type Progress,
   type State,
 } from "./top-ten-core";
@@ -89,6 +90,8 @@ const STORE = `${slug}-v1`;
 const MORE_STORE = `${slug}-more-v1`;
 const HASH = "#more-lists";
 const data = built as unknown as Data;
+/** Everything that can be typed for a list, a file each. */
+const files = import.meta.glob<{ default: Names }>("./top-ten-names/*.json");
 
 /** How long the longest bar takes to run out. */
 const BAR_MS = 460;
@@ -146,14 +149,27 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
   const touch = matchMedia("(pointer: coarse)");
 
   const today = todays(data, day);
-  const boards = new Map<number, Board>();
-  const boardAt = (i: number): Board => {
-    if (!boards.has(i)) boards.set(i, boardOf(data.lists[i], data.pools));
-    return boards.get(i)!;
-  };
+  const boards = new Map<number, Promise<Board>>();
+  /** A list with its names, fetched once. A failed fetch is tried again. */
+  function boardAt(i: number): Promise<Board> {
+    const had = boards.get(i);
+    if (had) return had;
+    const list = data.lists[i];
+    const next = files[`./top-ten-names/${list.id}.json`]()
+      .then(({ default: names }) => boardOf(list, data.pools, names))
+      .catch((error: unknown) => {
+        boards.delete(i);
+        throw error;
+      });
+    boards.set(i, next);
+    return next;
+  }
 
   let mode: Mode = "daily";
-  let board = boardAt(today.i);
+  /** The ten alone until the names arrive, so the page has something to draw. */
+  let board = boardOf(data.lists[today.i], data.pools, {
+    r: data.lists[today.i].top.map(({ n }) => n).join("\n"),
+  });
   let p: Progress = fresh();
   let st: State = stateOf(board, p);
   let more: MoreSaved = { ...readMore(null, day), current: null };
@@ -163,7 +179,7 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
   let armed = 0;
   let busy = false;
 
-  const byCode = (c: string): Named => board.names.find((x) => x.c === c)!;
+  const nameOf = (c: string): string => board.byCode.get(c)!.n;
 
   /* ------------------------------------------------------------ the ground */
 
@@ -334,12 +350,12 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
     wrong.innerHTML = st.misses
       .map((c) => {
         const rank = board.rank.get(c);
-        return `<li>${esc(byCode(c).n)}${rank ? ` <em>${ordinal(rank)}</em>` : ""}</li>`;
+        return `<li>${esc(nameOf(c))}${rank ? ` <em>${ordinal(rank)}</em>` : ""}</li>`;
       })
       .join("");
   }
 
-  let offers: Suggestion<Named>[] = [];
+  let offers: Offer[] = [];
   let at = -1;
   const used = () => new Set(p.picks);
 
@@ -356,11 +372,18 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
     [...listEl.children].forEach((el, k) =>
       el.setAttribute("aria-selected", String(k === i)),
     );
-    if (i >= 0) input.setAttribute("aria-activedescendant", `tt-opt-${i}`);
-    else input.removeAttribute("aria-activedescendant");
+    if (i >= 0) {
+      input.setAttribute("aria-activedescendant", `tt-opt-${i}`);
+      const el = listEl.children[i] as HTMLElement;
+      const room = listEl.clientHeight;
+      if (el.offsetTop < listEl.scrollTop) listEl.scrollTop = el.offsetTop - 5;
+      else if (el.offsetTop + el.offsetHeight > listEl.scrollTop + room)
+        listEl.scrollTop = el.offsetTop + el.offsetHeight + 5 - room;
+    } else input.removeAttribute("aria-activedescendant");
   }
+  /** One letter of a chain's name says nothing yet. One of a country's does. */
   const short = (text: string) =>
-    !board.list.pool && text.replace(/[^\p{L}\p{N}]/gu, "").length < 3;
+    !board.list.pool && keyOf(text).replace(/ /g, "").length < 2;
   function offer(): void {
     const text = input.value;
     goBtn.disabled = !text.trim() || busy;
@@ -369,17 +392,14 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
       tell();
       return;
     }
-    // Two letters of a chain's name would give half the list away.
-    offers = short(text)
-      ? []
-      : suggest(text, board.names, used(), stacked() ? 4 : 6);
+    offers = short(text) ? [] : offersFor(text, board, used(), 40);
     if (!offers.length) {
-      const known = named(text, board.names);
+      const known = find(text, board);
       shut();
-      if (!short(text) && !busy)
-        tell(
-          known ? `You've had ${known.n} already` : "That one isn't on my list",
-        );
+      if (busy) return;
+      if (known && used().has(known.c)) tell(`You've had ${known.n} already`);
+      else if (known || short(text)) tell();
+      else tell("I don't know that one");
       return;
     }
     tell();
@@ -389,7 +409,15 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
           `<li role="option" id="tt-opt-${i}" aria-selected="false" data-i="${i}">${esc(name.n)}${via ? `<small>${esc(via)}</small>` : ""}</li>`,
       )
       .join("");
+    // As much as fits over the box on a phone, or under it. The last name's
+    // cut through, to show there are more.
+    const box = input.getBoundingClientRect();
+    const page = root.getBoundingClientRect();
+    const room =
+      stacked() && !side() ? box.top - page.top : page.bottom - box.bottom;
+    listEl.style.maxHeight = `${Math.round(clamp(room - 28, 88, 234))}px`;
     listEl.hidden = false;
+    listEl.scrollTop = 0;
     input.setAttribute("aria-expanded", "true");
     point(0);
   }
@@ -436,12 +464,12 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
     if (busy || st.done) return;
     // The whole name goes straight in. Part of one becomes the name that's
     // pointed at, so a guess is never a surprise.
-    const whole = named(input.value, board.names);
+    const whole = find(input.value, board);
     if (whole && !used().has(whole.c)) return guess(whole.c);
     if (whole) return tell(`You've had ${whole.n} already`);
     if (offers.length) return take(offers[Math.max(0, at)].name.n);
     if (input.value.trim())
-      tell("That one isn't on my list, so it's free. Check the spelling");
+      tell("I don't know that one, so it's free. Check the spelling");
     shake(input.parentElement!);
   });
 
@@ -464,8 +492,8 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
   }
 
   function pick(c: string): void {
-    const { n } = byCode(c);
-    const note = board.list.notes?.[c];
+    const n = subject(board, c);
+    const note = board.free.get(c);
     if (note) {
       pickSound(0);
       tell(note);
@@ -494,13 +522,7 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
     } else {
       wrongSound();
       pop(lives, `\u2212${MISS_COST}`);
-      tell(
-        rank === TEN + 1
-          ? `${n} is 11th, one short`
-          : rank
-            ? `${n} is ${ordinal(rank)}`
-            : `${n} isn't close`,
-      );
+      tell(missLine(board, c));
       fillWrong();
       announce.textContent = `${say.textContent}. ${plural(MISSES - st.misses.length, "miss", "misses")} left.`;
       shake(hand);
@@ -557,8 +579,8 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
 
   /* ------------------------------------------------------------ the result */
 
-  const moreLeft = () =>
-    pickMore(moreOrder(data, day), more, Infinity) !== null;
+  const nextMore = () => pickMore(moreOrder(data, day), more, Infinity);
+  const moreLeft = () => nextMore() !== null;
   const moreN = () =>
     more.current
       ? Math.max(1, more.played.indexOf(more.current.i) + 1)
@@ -580,7 +602,7 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
         ? `<dt>${plural(st.misses.length, "miss", "misses")}</dt><dd>\u2212${count(Math.min(cost, points))}</dd>`
         : "") +
       `<dt class="is-total">Score</dt><dd class="is-total" data-tt-total>0</dd>`;
-    const after = board.list.rest.slice(0, 3).map(({ n }) => byCode(n).n);
+    const after = [...board.rank.keys()].slice(TEN, TEN + 3).map(nameOf);
     const next = q("[data-tt-after]");
     next.hidden = !after.length;
     next.textContent = `11th to 13th: ${after.join(", ")}.`;
@@ -688,6 +710,9 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
       save();
     }
     const lastOfDay = mode === "more" && !moreLeft();
+    // The next list's names, so its first letter finds them already here.
+    const after = mode === "more" ? nextMore() : null;
+    if (after !== null) void boardAt(after).catch(() => undefined);
     const missed = Array.from({ length: TEN }, (_, i) => TEN - i).filter(
       (r) => !st.found.has(r),
     );
@@ -932,20 +957,36 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
       );
   }
 
+  /** Bumped by every list asked for, so a slow one never lands on a newer. */
+  let asked = 0;
+  /** A list's board once its names are here, or null if it isn't wanted now. */
+  async function fetchBoard(i: number): Promise<Board | null> {
+    const mine = ++asked;
+    // Whatever's up until then isn't the list being played.
+    busy = goBtn.disabled = true;
+    try {
+      const next = await boardAt(i);
+      return mine === asked ? next : null;
+    } catch {
+      if (mine === asked)
+        tell("The list didn't load. Reload the page to try again.");
+      return null;
+    }
+  }
+
   /** Deal the next More list: one this browser has never started, if any. */
-  function dealMore(): boolean {
-    const i = pickMore(moreOrder(data, day), more, Infinity);
-    if (i == null) return false;
+  function dealMore(): void {
+    const i = nextMore();
+    if (i == null) return;
     more = { ...startMore(more, i), current: null };
     more.played = [...more.played, i];
     more.current = { i, ...fresh() };
     writeStore(MORE_STORE, more);
-    loadList(boardAt(i), fresh());
-    return true;
+    void fetchBoard(i).then((next) => next && loadList(next, fresh()));
   }
 
   let wanted: Mode = "daily";
-  function setMode(next: Mode, fromUser: boolean): void {
+  async function setMode(next: Mode, fromUser: boolean): Promise<void> {
     if (next === "more" && toToday()) return;
     wanted = next;
     modes
@@ -961,26 +1002,25 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
       );
     mode = next;
     if (next === "daily") {
-      const own = boardAt(today.i);
+      const own = await fetchBoard(today.i);
+      if (!own) return;
       const saved = readDay(readStore(STORE), day, (s) => readProgress(s, own));
-      loadList(own, saved ?? fresh());
-      return;
+      return loadList(own, saved ?? fresh());
     }
     const raw = readStore(MORE_STORE) as MoreSaved | null;
-    const state = readMore(raw, day);
     const i = raw?.current?.i;
-    let current: MoreSaved["current"] =
-      typeof i === "number" && data.lists[i]
-        ? { i, ...readProgress(raw!.current, boardAt(i)) }
-        : null;
+    more = { ...readMore(raw, day), current: null };
+    if (typeof i !== "number" || !data.lists[i]) return dealMore();
+    const own = await fetchBoard(i);
+    if (!own) return;
+    const saved = readProgress(raw!.current, own);
     // One left half played carries over as the day's first.
-    if (current && raw!.day !== day) {
-      if (stateOf(boardAt(current.i), current).done) current = null;
-      else state.played = [current.i];
+    if (raw!.day !== day) {
+      if (stateOf(own, saved).done) return dealMore();
+      more.played = [i];
     }
-    more = { ...state, current };
-    if (current) loadList(boardAt(current.i), { ...current });
-    else dealMore();
+    more.current = { i, ...saved };
+    loadList(own, saved);
   }
 
   initUnderlineTabs(modes);
@@ -989,7 +1029,7 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
       (event as CustomEvent<string>).detail === "more" ? "more" : "daily";
     if (next === wanted) return;
     nextSound();
-    setMode(next, true);
+    void setMode(next, true);
   });
   q("[data-tt-trow]").append(soundKey("dl-key dl-key-small"));
 
@@ -1032,14 +1072,14 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
   input.addEventListener("blur", () => window.setTimeout(fitKeyboard, 60));
 
   sizeUp();
-  setMode(location.hash === HASH ? "more" : "daily", false);
+  void setMode(location.hash === HASH ? "more" : "daily", false);
 
   // For the checks in a browser: the list, and any one of them put on the board.
   (window as unknown as { __tt: unknown }).__tt = {
     board: () => ({
       id: board.list.id,
       ten: board.ten.map(({ n }) => n),
-      rest: board.list.rest.map(({ n }) => byCode(n).n),
+      after: [...board.rank.keys()].slice(TEN, TEN + 3).map(nameOf),
     }),
     state: () => ({
       score: st.score,
@@ -1050,10 +1090,11 @@ export async function initTopTen(root: HTMLElement): Promise<void> {
       found: [...st.found.keys()],
     }),
     ids: () => data.lists.map(({ id }) => id),
-    load(id: string) {
+    async load(id: string) {
       mode = "more";
       more = { ...more, current: null };
-      loadList(boardAt(data.lists.findIndex((l) => l.id === id)), fresh());
+      const next = await fetchBoard(data.lists.findIndex((l) => l.id === id));
+      if (next) loadList(next, fresh());
     },
   };
 }

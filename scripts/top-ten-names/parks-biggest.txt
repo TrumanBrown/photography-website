@@ -1,0 +1,117 @@
+# All 64 national parks by size, biggest first. National preserves beside them left out. National Park Service, through Wikipedia.
+Wrangell-St. Elias | Wrangell
+Gates of the Arctic | Gates of Arctic
+Denali | Mount McKinley
+Katmai
+Death Valley
+Glacier Bay
+Lake Clark
+Yellowstone
+Kobuk Valley
+Everglades
+Grand Canyon
+Glacier
+Olympic
+Big Bend
+Joshua Tree
+Yosemite
+Kenai Fjords
+Isle Royale
+Great Smoky Mountains | Smoky Mountains | Smokies | Great Smokies
+North Cascades
+Kings Canyon
+Sequoia
+Hawaiʻi Volcanoes | Volcanoes
+Canyonlands
+Grand Teton
+Rocky Mountain
+Channel Islands
+Badlands
+Capitol Reef
+Mount Rainier
+Petrified Forest
+Voyageurs
+Shenandoah
+Crater Lake
+Biscayne
+Zion
+White Sands
+Redwood | Redwoods
+Great Sand Dunes | Sand Dunes
+Lassen Volcanic | Lassen | Mount Lassen
+Saguaro
+Guadalupe Mountains | Guadalupe
+Great Basin
+Arches
+Mammoth Cave
+Theodore Roosevelt | Teddy Roosevelt
+Dry Tortugas
+Mesa Verde
+Acadia
+Carlsbad Caverns | Carlsbad
+Bryce Canyon | Bryce
+Wind Cave
+Haleakalā
+Cuyahoga Valley | Cuyahoga
+Black Canyon of the Gunnison | Black Canyon
+Congaree
+Pinnacles
+Indiana Dunes
+Virgin Islands
+Chiricahua
+American Samoa
+New River Gorge | New River
+Hot Springs
+Gateway Arch | The Arch | St Louis Arch
+
+## Fair to try and not counted, so they cost nothing
+Golden Gate | Golden Gate National Recreation Area = Golden Gate is a national recreation area, so it isn't counted.
+Lake Mead = Lake Mead is a national recreation area, so it isn't counted.
+Glen Canyon | Lake Powell = Glen Canyon is a national recreation area, so it isn't counted.
+Delaware Water Gap = Delaware Water Gap is a national recreation area, so it isn't counted.
+Blue Ridge Parkway | Blue Ridge = Blue Ridge Parkway is a parkway, so it isn't counted.
+Natchez Trace Parkway | Natchez Trace = Natchez Trace Parkway is a parkway, so it isn't counted.
+Cape Cod = Cape Cod is a national seashore, so it isn't counted.
+Cape Hatteras | Outer Banks = Cape Hatteras is a national seashore, so it isn't counted.
+Point Reyes = Point Reyes is a national seashore, so it isn't counted.
+Assateague Island | Assateague = Assateague Island is a national seashore, so it isn't counted.
+Gulf Islands = Gulf Islands is a national seashore, so it isn't counted.
+Padre Island = Padre Island is a national seashore, so it isn't counted.
+Mount Rushmore = Mount Rushmore is a national memorial, so it isn't counted.
+Devils Tower = Devils Tower is a national monument, so it isn't counted.
+Craters of the Moon = Craters of the Moon is a national monument, so it isn't counted.
+White House = White House is a historic site, so it isn't counted.
+Muir Woods = Muir Woods is a national monument, so it isn't counted.
+Dinosaur | Dinosaur National Monument = Dinosaur is a national monument, so it isn't counted.
+Bears Ears = Bears Ears is a national monument, so it isn't counted.
+Organ Pipe Cactus | Organ Pipe = Organ Pipe Cactus is a national monument, so it isn't counted.
+Statue of Liberty | Liberty Island = Statue of Liberty is a national monument, so it isn't counted.
+Independence Hall | Independence = Independence Hall is a historical park, so it isn't counted.
+Gettysburg = Gettysburg is a military park, so it isn't counted.
+Lincoln Memorial = Lincoln Memorial is a national memorial, so it isn't counted.
+National Mall | Washington Monument = National Mall isn't one of the 64 national parks.
+Mount St. Helens = Mount St. Helens is a national volcanic monument, so it isn't counted.
+Mojave | Mojave National Preserve = Mojave is a national preserve, so it isn't counted.
+Big Cypress = Big Cypress is a national preserve, so it isn't counted.
+Pictured Rocks = Pictured Rocks is a national lakeshore, so it isn't counted.
+Sleeping Bear Dunes | Sleeping Bear = Sleeping Bear Dunes is a national lakeshore, so it isn't counted.
+Apostle Islands = Apostle Islands is a national lakeshore, so it isn't counted.
+Lake Tahoe | Tahoe = Lake Tahoe isn't one of the 64 national parks.
+Monument Valley = Monument Valley is a Navajo tribal park, so it isn't counted.
+Niagara Falls = Niagara Falls is a state park, so it isn't counted.
+Adirondack | Adirondacks = Adirondack is a state park, so it isn't counted.
+Antelope Canyon = Antelope Canyon is on Navajo land, so it isn't counted.
+Garden of the Gods = Garden of the Gods is a city park, so it isn't counted.
+Columbia River Gorge | Columbia Gorge = Columbia River Gorge is a national scenic area, so it isn't counted.
+Banff = Banff is in Canada, so it isn't counted.
+Jasper = Jasper is in Canada, so it isn't counted.
+Central Park = Central Park is a city park, so it isn't counted.
+Valley Forge = Valley Forge is a historical park, so it isn't counted.
+San Juan Islands = San Juan Islands isn't one of the 64 national parks.
+Aniakchak = Aniakchak is a national monument, so it isn't counted.
+Noatak = Noatak is a national preserve, so it isn't counted.
+Tongass = Tongass is a national forest, so it isn't counted.
+Arctic National Wildlife Refuge | ANWR | Arctic Refuge = Arctic National Wildlife Refuge is a wildlife refuge, so it isn't counted.
+Grand Staircase-Escalante | Grand Staircase = Grand Staircase-Escalante is a national monument, so it isn't counted.
+Gila = Gila is a national forest, so it isn't counted.
+Havasu Falls = Havasu Falls is on Havasupai land, so it isn't counted.

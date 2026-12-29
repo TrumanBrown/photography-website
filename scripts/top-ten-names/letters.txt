@@ -1,0 +1,27 @@
+# All 26 letters by how often they turn up in English, most first. Peter Norvig, from Google Books, 2012.
+E
+T
+A
+O
+I
+N
+S
+R
+H
+L
+D
+C
+U
+M
+F
+P
+G
+W
+Y
+B
+V
+K
+X
+J
+Q
+Z

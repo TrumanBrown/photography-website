@@ -1,0 +1,59 @@
+# All fifty states by population, fewest first. US Census Bureau, July 2026.
+Wyoming
+Vermont
+Alaska
+North Dakota
+South Dakota
+Delaware
+Rhode Island
+Montana
+Maine
+New Hampshire
+Hawaii
+West Virginia
+Nebraska
+Idaho
+New Mexico
+Mississippi
+Kansas
+Arkansas
+Iowa
+Nevada
+Utah
+Connecticut
+Oklahoma
+Oregon
+Louisiana
+Kentucky
+Alabama
+South Carolina
+Minnesota
+Wisconsin
+Colorado
+Maryland
+Missouri
+Indiana
+Massachusetts
+Tennessee
+Arizona
+Washington
+Virginia
+New Jersey
+Michigan
+North Carolina
+Georgia
+Ohio
+Illinois
+Pennsylvania
+New York
+Florida
+Texas
+California
+
+## Fair to try and not counted, so they cost nothing
+District of Columbia = Washington, DC isn't a state.
+Puerto Rico | PR = Puerto Rico isn't a state.
+Guam = Guam isn't a state.
+US Virgin Islands | Virgin Islands = US Virgin Islands isn't a state.
+American Samoa = American Samoa isn't a state.
+Northern Mariana Islands = Northern Mariana Islands isn't a state.

@@ -1,0 +1,527 @@
+# Retired NBA players by regular season points in the NBA, most first. Basketball-Reference, December 2026.
+Kareem Abdul-Jabbar | Abdul-Jabbar | Kareem | Jabbar | Lew Alcindor
+Karl Malone | The Mailman
+Kobe Bryant | Bryant | Kobe
+Michael Jordan | Jordan | MJ
+Dirk Nowitzki | Nowitzki | Dirk
+Wilt Chamberlain | Chamberlain | Wilt
+Shaquille O'Neal | O'Neal | Shaq
+Carmelo Anthony | Anthony | Melo
+Moses Malone
+Elvin Hayes | Hayes
+Russell Westbrook | Westbrook | Russ
+Hakeem Olajuwon | Olajuwon | Hakeem
+Oscar Robertson | Robertson | Big O
+Dominique Wilkins | Wilkins | Dominique
+Tim Duncan | Duncan
+Paul Pierce | Pierce | The Truth
+John Havlicek | Havlicek
+Kevin Garnett | Garnett | KG
+Vince Carter | Carter
+Alex English | English
+Reggie Miller | Miller
+Jerry West | West
+Patrick Ewing | Ewing
+Ray Allen | Allen
+Allen Iverson | AI | Iverson
+Charles Barkley | Sir Charles | Chuck | Barkley
+Robert Parish | Parish
+Adrian Dantley | Dantley
+Dwyane Wade | D Wade | Dwayne Wade | Wade
+Elgin Baylor | Baylor
+Chris Paul | CP3 | Paul
+Clyde Drexler | Drexler
+Gary Payton | Payton
+Larry Bird | Bird
+Hal Greer | Greer
+Walt Bellamy | Bellamy
+Pau Gasol | Gasol
+Bob Pettit | Pettit
+David Robinson | The Admiral
+George Gervin | Iceman | Gervin
+LaMarcus Aldridge | Aldridge
+Mitch Richmond | Richmond
+Joe Johnson
+Tom Chambers | Chambers
+Antawn Jamison | Jamison
+John Stockton | Stockton
+Bernard King | King
+Clifford Robinson
+Walter Davis
+Dwight Howard
+Tony Parker | Parker
+Terry Cummings | Cummings
+Jamal Crawford | Crawford
+Bob Lanier | Lanier
+Eddie Johnson
+Gail Goodrich | Goodrich
+Reggie Theus | Theus
+Dale Ellis
+Scottie Pippen | Pippen
+Jason Terry | Terry
+Chet Walker
+Isiah Thomas | Thomas
+Bob McAdoo | McAdoo
+Zach Randolph | Randolph
+Mark Aguirre | Aguirre
+Dolph Schayes | Schayes
+Rick Barry | Barry
+Tracy McGrady | TMac | McGrady
+Julius Erving | Dr. J | Erving
+Glen Rice | Rice
+Dave Bing | Bing
+World B. Free | Free
+Calvin Murphy | Murphy
+Lou Hudson | Hudson
+Chris Mullin | Mullin
+Lenny Wilkens | Wilkens
+Bailey Howell | Howell
+Magic Johnson | Magic
+Shawn Marion | Marion
+Rudy Gay | Gay
+Rolando Blackman | Blackman
+Otis Thorpe | Thorpe
+Jason Kidd | Kidd
+Earl Monroe | Monroe
+Steve Nash | Nash
+Kevin McHale | McHale
+Michael Finley | Finley
+Jack Sikma | Sikma
+Kevin Willis | Willis
+Jeff Malone
+Chris Bosh | Bosh
+Chris Webber | Webber
+Grant Hill | Hill
+Bob Cousy | Cousy
+Elton Brand | Brand
+Buck Williams
+Latrell Sprewell | Sprewell
+Tiny Archibald | Archibald
+Jerry Stackhouse | Stackhouse
+Joe Dumars | Dumars
+Kyle Lowry | Lowry
+James Worthy | Worthy
+Stephon Marbury | Marbury
+Andre Miller
+Paul Arizin | Arizin
+Randy Smith
+Juwan Howard
+Derek Harper
+Rasheed Wallace | Wallace
+Amar'e Stoudemire | Stoudemire
+Kiki Vandeweghe | Vandeweghe
+Pete Maravich | Maravich | Pistol Pete
+Jack Twyman | Twyman
+Chauncey Billups | Billups
+Detlef Schrempf | Schrempf
+Richard Hamilton | Hamilton
+Larry Nance | Nance
+Jeff Hornacek | Hornacek
+Antoine Walker
+Sam Cassell | Cassell
+Lou Williams
+Terry Porter | Porter
+Walt Frazier | Frazier
+Artis Gilmore | Gilmore
+Rashard Lewis | Lewis
+Dennis Johnson
+Bob Dandridge | Dandridge
+Sam Jones
+Tim Hardaway | Hardaway
+Dick Barnett | Barnett
+Shawn Kemp | Kemp
+Sam Perkins | Perkins
+John Drew | Drew
+Byron Scott | Scott
+Dick Van Arsdale
+Shareef Abdur-Rahim | Abdur-Rahim
+Mike Mitchell | Mitchell
+Richard Jefferson
+James Edwards | Edwards
+Monta Ellis
+Mike Bibby | Bibby
+Richie Guerin | Guerin
+Dan Issel | Issel
+Jason Richardson | Richardson
+Jamaal Wilkes | Wilkes
+Purvis Short | Short
+Spencer Haywood | Haywood
+Allan Houston | Houston
+Paul Millsap | Millsap
+Bill Russell | Russell
+Blake Griffin | Griffin
+Kemba Walker
+Hersey Hawkins | Hawkins
+Ricky Pierce
+Rod Strickland | Strickland
+Nate Thurmond | Thurmond
+Jo Jo White | White
+Al Jefferson
+Alonzo Mourning | Mourning
+Glenn Robinson
+Tom Van Arsdale
+Thaddeus Young | Young
+Eddie Jones
+Gus Williams
+Dave DeBusschere | DeBusschere
+Jerry Lucas | Lucas
+Manu Ginóbili | Ginóbili
+David West
+Fred Brown | Brown
+Carlos Boozer
+Andre Iguodala | Iguodala
+Alvan Adams | Adams
+Ron Harper
+Bob Love | Love
+Marques Johnson
+Chuck Person | Person
+Deron Williams
+Bill Laimbeer | Laimbeer
+Peja Stojaković | Stojaković
+Billy Cunningham | Cunningham
+Orlando Woolridge | Woolridge
+Xavier McDaniel | McDaniel
+Dave Cowens | Cowens
+Baron Davis
+Cliff Hagan | Hagan
+Steve Smith
+Vlade Divac | Divac
+Rudy Tomjanovich | Tomjanovich
+Luol Deng | Deng
+Jermaine O'Neal
+Al Harrington | Harrington
+Jalen Rose | Rose
+Corey Maggette | Maggette
+Kevin Johnson
+Metta World Peace | Peace | Ron Artest
+Jeff Mullins | Mullins
+Horace Grant | Grant
+Josh Smith
+Stephen Jackson | Jackson
+Bob Boozer
+Kendall Gill | Gill
+Derrick Coleman | Coleman
+Wayman Tisdale | Tisdale
+Rik Smits | Smits
+Mychal Thompson | Thompson
+Paul Westphal | Westphal
+Sidney Wicks | Wicks
+DeMarcus Cousins | Cousins
+
+## Known, and not in the ranking above
+A.C. Green
+Adrian Smith
+Alex Groza | Groza
+Alvin Robertson
+Andrei Kirilenko | Kirilenko
+Andrew Bynum | Bynum
+Andrew Toney | Toney
+Andy Phillip | Phillip
+Anthony Mason | Mason
+Antonio Davis
+Antonio McDyess | McDyess
+Archie Clark
+Arnie Risen | Risen
+Austin Carr | Carr
+B. J. Armstrong | Armstrong
+Ben Wallace
+Bill Bradley
+Bill Bridges | Bridges
+Bill Cartwright | Cartwright
+Bill Sharman | Sharman
+Bill Walton | Walton
+Billy Gabor | Gabor
+Billy Knight | Knight
+Bob Davies | Davies
+Bob Harrison | Harrison
+Bob Kauffman | Kauffman
+Bob Rule | Rule
+Bobby Jones
+Bobby Wanzer | Wanzer
+Bol Bol
+Brad Daugherty | Daugherty
+Brad Miller
+Brandon Roy | Roy
+Brian Winters | Winters
+Bruce Bowen | Bowen
+Butch Beard
+Caitlin Clark
+Calvin Natt | Natt
+Campy Russell
+Carl Braun | Braun
+Caron Butler
+Cazzie Russell
+Cedric Ceballos | Ceballos
+Charles Oakley | Oakley
+Charlie Scott
+Chris Gatling | Gatling
+Chris Kaman | Kaman
+Christian Laettner | Laettner
+Chuck Noble | Noble
+Clyde Lee
+Clyde Lovellette | Lovellette
+Connie Hawkins
+Curtis Rowe | Rowe
+Dale Davis
+Dan Majerle | Majerle
+Dan Roundfield | Roundfield
+Dana Barros | Barros
+Danny Ainge | Ainge
+Danny Granger | Granger
+Danny Manning | Manning
+Darrall Imhoff | Imhoff
+David Lee
+David Thompson
+Dennis Rodman | Rodman
+Derek Fisher | Fisher
+Derrick Rose
+Devin Harris
+Dick Garmaker | Garmaker
+Dick McGuire | McGuire
+Dikembe Mutombo | Mutombo
+Doc Rivers
+Don Barksdale | Barksdale
+Don Buse | Buse
+Don Kojis | Kojis
+Don Ohl | Ohl
+Don Sunderlage | Sunderlage
+Doug Collins | Collins
+Dwight Eddleman | Eddleman
+Ed Macauley | Macauley
+Eddie Miles | Miles
+Fat Lever | Lever
+Flynn Robinson
+Frank Brian | Brian
+Frank Selvy | Selvy
+Fred Schaus | Schaus
+Fred Scolari | Scolari
+Gene Shue | Shue
+Geoff Petrie | Petrie
+George McGinnis | McGinnis
+George Mikan | Mikan
+George Yardley | Yardley
+Gerald Wallace
+Gilbert Arenas | Arenas
+Goran Dragić | Dragić
+Gordon Hayward | Hayward
+Greg Oden | Oden
+Gus Johnson
+Guy Rodgers | Rodgers
+Harry Gallatin | Gallatin
+Isaiah Thomas
+Jack Coleman
+Jack George
+Jack Marin | Marin
+Jack Molinas | Molinas
+Jamaal Magloire | Magloire
+Jamal Mashburn | Mashburn
+Jameer Nelson | Nelson
+James Donaldson | Donaldson
+Jason Williams
+Jayson Williams
+Jeff Ruland | Ruland
+Jeff Teague | Teague
+Jeremy Lin | Lin
+Jerry Sloan
+Jim King
+Jim Paxson | Paxson
+Jim Pollard | Pollard
+Jim Price
+Jimmy Walker
+Joakim Noah | Noah
+Joe Barry Carroll | Carroll
+Joe Caldwell | Caldwell
+Joe Fulks | Fulks
+John Block | Block
+John Johnson
+John Starks | Starks
+John Wall | Wall
+Johnny Green
+Johnny Kerr
+Jon McGlocklin | McGlocklin
+Josh Howard
+J.R. Smith
+Kelly Tripucka | Tripucka
+Ken Sears | Sears
+Kenny Anderson | Anderson
+Kenyon Martin
+Kermit Washington | Washington
+Kevin Duckworth | Duckworth
+Kris Humphries | Humphries
+Kwame Brown
+Kyle Korver | Korver
+Lamar Odom | Odom
+Larry Costello | Costello
+Larry Foust | Foust
+Larry Johnson
+Larry Kenon | Kenon
+Lee Shaffer | Shaffer
+Len Chappell | Chappell
+Leo Barnhorst | Barnhorst
+Lionel Hollins | Hollins
+Lonnie Shelton | Shelton
+Lucious Jackson
+Manute Bol
+Marc Gasol
+Mark Eaton | Eaton
+Mark Jackson
+Mark Price
+Maurice Cheeks | Cheeks
+Maurice Lucas
+Maurice Stokes | Stokes
+Max Zaslofsky | Zaslofsky
+Mehmet Okur | Okur
+Mel Hutchins | Hutchins
+Michael Adams
+Michael Redd | Redd
+Micheal Ray Richardson
+Mo Williams
+Mookie Blaylock | Blaylock
+Muggsy Bogues | Bogues
+Nate Archibald
+Nathaniel Clifton | Clifton
+Neil Johnston | Johnston
+Nick Van Exel | Exel
+Norm Nixon | Nixon
+Norm Van Lier | Lier
+Otis Birdsong | Birdsong
+Pat Riley | Riley
+Paul Seymour | Seymour
+Paul Silas | Silas
+Paul Walther | Walther
+Penny Hardaway
+Phil Chenier | Chenier
+Phil Jackson
+Phil Smith
+Rajon Rondo | Rondo
+Ralph Beard
+Ralph Sampson | Sampson
+Ray Felix | Felix
+Red Rocha | Rocha
+Reggie Lewis
+Richie Regan | Regan
+Rickey Green
+Robert Horry | Horry
+Rod Hundley | Hundley
+Roy Hibbert | Hibbert
+Rudy LaRusso | LaRusso
+Sam Lacey | Lacey
+Scott Wedman | Wedman
+Sean Elliott | Elliott
+Shane Battier | Battier
+Shawn Bradley
+Sidney Moncrief | Moncrief
+Slater Martin
+Sleepy Floyd | Floyd
+Spud Webb | Webb
+Steve Francis
+Steve Johnson
+Steve Kerr
+Steve Mix | Mix
+Terrell Brandon | Brandon
+Terry Dischinger | Dischinger
+Theo Ratliff | Ratliff
+Tom Gola | Gola
+Tom Gugliotta | Gugliotta
+Tom Heinsohn | Heinsohn
+Tom Meschery | Meschery
+Truck Robinson
+Tyrone Hill
+Tyson Chandler | Chandler
+Vern Mikkelsen | Mikkelsen
+Victor Oladipo | Oladipo
+Vin Baker | Baker
+Vince Boryla | Boryla
+Wally Szczerbiak | Szczerbiak
+Walt Hazzard | Hazzard
+Walter Dukes | Dukes
+Wayne Embry | Embry
+Wes Unseld | Unseld
+Willie Naulls | Naulls
+Willis Reed | Reed
+Woody Sauldsberry | Sauldsberry
+Yao Ming | Yao
+Zelmo Beaty | Beaty
+Žydrūnas Ilgauskas | Ilgauskas
+
+## Fair to try and not counted, so they cost nothing
+LeBron James | LeBron | King James | Bron | James = LeBron James is still playing, so he's left out.
+Kevin Durant | KD | Durant = Kevin Durant is still playing, so he's left out.
+James Harden | Harden = James Harden is still playing, so he's left out.
+Stephen Curry | Steph Curry | Curry | Steph = Stephen Curry is still playing, so he's left out.
+DeMar DeRozan | DeRozan = DeMar DeRozan is still playing, so he's left out.
+Damian Lillard | Dame | Lillard = Damian Lillard is still playing, so he's left out.
+Giannis Antetokounmpo | Giannis | Greek Freak | Antetokounmpo = Giannis Antetokounmpo is still playing, so he's left out.
+Anthony Davis = Anthony Davis is still playing, so he's left out.
+Paul George | George = Paul George is still playing, so he's left out.
+Devin Booker | Booker = Devin Booker is still playing, so he's left out.
+Kyrie Irving | Kyrie | Irving = Kyrie Irving is still playing, so he's left out.
+Nikola Jokić | Jokic = Nikola Jokić is still playing, so he's left out.
+Brook Lopez | Lopez = Brook Lopez is still playing, so he's left out.
+Nikola Vučević | Vučević = Nikola Vučević is still playing, so he's left out.
+Klay Thompson = Klay Thompson is still playing, so he's left out.
+Jrue Holiday | Holiday = Jrue Holiday is still playing, so he's left out.
+Bradley Beal | Beal = Bradley Beal is still playing, so he's left out.
+CJ McCollum | McCollum = CJ McCollum is still playing, so he's left out.
+Karl-Anthony Towns | Towns = Karl-Anthony Towns is still playing, so he's left out.
+Mike Conley | Conley = Mike Conley is still playing, so he's left out.
+Jimmy Butler | Butler = Jimmy Butler is still playing, so he's left out.
+Kawhi Leonard | Kawhi | Leonard = Kawhi Leonard is still playing, so he's left out.
+Tobias Harris | Harris = Tobias Harris is still playing, so he's left out.
+Donovan Mitchell = Donovan Mitchell is still playing, so he's left out.
+Luka Dončić | Luka | Doncic = Luka Dončić is still playing, so he's left out.
+Julius Randle | Randle = Julius Randle is still playing, so he's left out.
+Kevin Love = Kevin Love is still playing, so he's left out.
+Andrew Wiggins | Wiggins = Andrew Wiggins is still playing, so he's left out.
+Al Horford | Horford = Al Horford is still playing, so he's left out.
+Jayson Tatum | Tatum = Jayson Tatum is still playing, so he's left out.
+Zach LaVine | LaVine = Zach LaVine is still playing, so he's left out.
+Harrison Barnes = Harrison Barnes is still playing, so he's left out.
+Jeff Green = Jeff Green is still playing, so he's left out.
+Shai Gilgeous-Alexander | SGA | Shai | Gilgeous-Alexander = Shai Gilgeous-Alexander is still playing, so he's left out.
+Eric Gordon | Gordon = Eric Gordon is still playing, so he's left out.
+Joel Embiid | Embiid = Joel Embiid is still playing, so he's left out.
+Jaylen Brown = Jaylen Brown is still playing, so he's left out.
+Khris Middleton | Middleton = Khris Middleton is still playing, so he's left out.
+Pascal Siakam | Siakam = Pascal Siakam is still playing, so he's left out.
+Trae Young = Trae Young is still playing, so he's left out.
+De'Aaron Fox | Fox = De'Aaron Fox is still playing, so he's left out.
+Jonas Valančiūnas | Valančiūnas = Jonas Valančiūnas is still playing, so he's left out.
+Anthony Edwards = Anthony Edwards is still playing, so he's left out.
+Draymond Green = Draymond Green is still playing, so he's left out.
+Bam Adebayo | Adebayo = Bam Adebayo is still playing, so he's left out.
+Jalen Brunson | Brunson = Jalen Brunson is still playing, so he's left out.
+Rudy Gobert | Gobert = Rudy Gobert is still playing, so he's left out.
+Domantas Sabonis | Sabonis = Domantas Sabonis is still playing, so he's left out.
+Ben Simmons | Simmons = Ben Simmons is still playing, so he's left out.
+Scottie Barnes = Scottie Barnes is still playing, so he's left out.
+Cade Cunningham = Cade Cunningham is still playing, so he's left out.
+Andre Drummond | Drummond = Andre Drummond is still playing, so he's left out.
+Darius Garland | Garland = Darius Garland is still playing, so he's left out.
+Tyrese Haliburton | Haliburton = Tyrese Haliburton is still playing, so he's left out.
+Brandon Ingram | Ingram = Brandon Ingram is still playing, so he's left out.
+Jaren Jackson Jr. = Jaren Jackson Jr. is still playing, so he's left out.
+Tyrese Maxey | Maxey = Tyrese Maxey is still playing, so he's left out.
+Ja Morant | Morant = Ja Morant is still playing, so he's left out.
+Alperen Şengün | Şengün = Alperen Şengün is still playing, so he's left out.
+Victor Wembanyama | Wemby | Wembanyama = Victor Wembanyama is still playing, so he's left out.
+Zion Williamson | Williamson = Zion Williamson is still playing, so he's left out.
+Jarrett Allen = Jarrett Allen is still playing, so he's left out.
+Deni Avdija | Avdija = Deni Avdija is still playing, so he's left out.
+LaMelo Ball | Ball = LaMelo Ball is still playing, so he's left out.
+Paolo Banchero | Banchero = Paolo Banchero is still playing, so he's left out.
+Jalen Duren | Duren = Jalen Duren is still playing, so he's left out.
+Tyler Herro | Herro = Tyler Herro is still playing, so he's left out.
+Chet Holmgren | Holmgren = Chet Holmgren is still playing, so he's left out.
+Jalen Johnson = Jalen Johnson is still playing, so he's left out.
+DeAndre Jordan = DeAndre Jordan is still playing, so he's left out.
+Lauri Markkanen | Markkanen = Lauri Markkanen is still playing, so he's left out.
+Evan Mobley | Mobley = Evan Mobley is still playing, so he's left out.
+Dejounte Murray = Dejounte Murray is still playing, so he's left out.
+Jamal Murray = Jamal Murray is still playing, so he's left out.
+Kristaps Porziņģis | Porziņģis = Kristaps Porziņģis is still playing, so he's left out.
+Norman Powell | Powell = Norman Powell is still playing, so he's left out.
+D'Angelo Russell = D'Angelo Russell is still playing, so he's left out.
+Fred VanVleet | VanVleet = Fred VanVleet is still playing, so he's left out.
+Jalen Williams = Jalen Williams is still playing, so he's left out.
+Cooper Flagg | Flagg = Cooper Flagg is still playing, so he's left out.

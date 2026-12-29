@@ -1,0 +1,145 @@
+# The elements in Earth's crust by weight, most first.
+# Wikipedia, "Abundance of elements in Earth's crust", December 2026.
+Oxygen | O
+Silicon | Si
+Aluminum | Aluminium | Al
+Iron | Fe
+Calcium | Ca
+Sodium | Na
+Magnesium | Mg
+Potassium | K
+Titanium | Ti
+Hydrogen | H
+Phosphorus | P
+Manganese | Mn
+Fluorine | F
+Barium | Ba
+Strontium | Sr
+Sulfur | S | Sulphur
+Carbon | C
+Zirconium | Zr
+Chlorine | Cl
+Vanadium | V
+Chromium | Cr
+Rubidium | Rb
+Nickel | Ni
+Zinc | Zn
+Cerium | Ce
+Copper | Cu
+Neodymium | Nd
+Lanthanum | La
+Yttrium | Y
+Cobalt | Co
+Scandium | Sc
+Lithium | Li
+Niobium | Nb
+Nitrogen | N
+Gallium | Ga
+Lead | Pb
+Boron | B
+Thorium | Th
+Praseodymium | Pr
+Samarium | Sm
+Gadolinium | Gd
+Dysprosium | Dy
+Erbium | Er
+Argon | Ar
+Ytterbium | Yb
+Hafnium | Hf
+Cesium | Cs | Caesium
+Beryllium | Be
+Uranium | U
+Bromine | Br
+Tin | Sn
+Tantalum | Ta
+Europium | Eu
+Arsenic | As
+Germanium | Ge
+Holmium | Ho
+Tungsten | W
+Molybdenum | Mo
+Terbium | Tb
+Thallium | Tl
+Lutetium | Lu
+Thulium | Tm
+Iodine | I
+Indium | In
+Antimony | Sb
+Cadmium | Cd
+Mercury | Hg
+Silver | Ag
+Selenium | Se
+Palladium | Pd
+Bismuth | Bi
+Helium | He
+Neon | Ne
+Platinum | Pt
+Gold | Au
+Osmium | Os
+Tellurium | Te
+Ruthenium | Ru
+Iridium | Ir
+Rhodium | Rh
+Rhenium | Re
+Krypton | Kr
+Xenon | Xe
+Protactinium | Pa
+Radium | Ra
+Actinium | Ac
+Polonium | Po
+Radon | Rn
+Technetium | Tc
+Promethium | Pm
+Francium | Fr
+Astatine | At
+
+## Known, and not in the ranking above
+Americium = There's next to no americium in the crust
+Berkelium = There's next to no berkelium in the crust
+Bohrium = There's next to no bohrium in the crust
+Californium = There's next to no californium in the crust
+Copernicium = There's next to no copernicium in the crust
+Curium = There's next to no curium in the crust
+Darmstadtium = There's next to no darmstadtium in the crust
+Dubnium = There's next to no dubnium in the crust
+Einsteinium = There's next to no einsteinium in the crust
+Fermium = There's next to no fermium in the crust
+Flerovium = There's next to no flerovium in the crust
+Hassium = There's next to no hassium in the crust
+Lawrencium = There's next to no lawrencium in the crust
+Livermorium = There's next to no livermorium in the crust
+Meitnerium = There's next to no meitnerium in the crust
+Mendelevium = There's next to no mendelevium in the crust
+Moscovium = There's next to no moscovium in the crust
+Neptunium = There's next to no neptunium in the crust
+Nihonium = There's next to no nihonium in the crust
+Nobelium = There's next to no nobelium in the crust
+Oganesson = There's next to no oganesson in the crust
+Plutonium = There's next to no plutonium in the crust
+Roentgenium = There's next to no roentgenium in the crust
+Rutherfordium = There's next to no rutherfordium in the crust
+Seaborgium = There's next to no seaborgium in the crust
+Tennessine = There's next to no tennessine in the crust
+
+## Fair to try and not counted, so they cost nothing
+Water | H2O = Water isn't an element. Name one that's in it.
+Salt = Salt isn't an element. Name one that's in it.
+Quartz = Quartz isn't an element. Name one that's in it.
+Silica = Silica isn't an element. Name one that's in it.
+Sand = Sand isn't an element. Name one that's in it.
+Granite = Granite isn't an element. Name one that's in it.
+Basalt = Basalt isn't an element. Name one that's in it.
+Limestone = Limestone isn't an element. Name one that's in it.
+Clay = Clay isn't an element. Name one that's in it.
+Feldspar = Feldspar isn't an element. Name one that's in it.
+Rock | Stone = Rock isn't an element. Name one that's in it.
+Dirt | Soil = Dirt isn't an element. Name one that's in it.
+Steel = Steel isn't an element. Name one that's in it.
+Bronze = Bronze isn't an element. Name one that's in it.
+Brass = Brass isn't an element. Name one that's in it.
+Rust = Rust isn't an element. Name one that's in it.
+Magma | Lava = Magma isn't an element. Name one that's in it.
+Oil = Oil isn't an element. Name one that's in it.
+Coal = Coal isn't an element. Name one that's in it.
+Diamond = Diamond isn't an element. Name one that's in it.
+Carbon Dioxide | CO2 = Carbon Dioxide isn't an element. Name one that's in it.

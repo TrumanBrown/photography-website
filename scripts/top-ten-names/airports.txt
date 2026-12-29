@@ -1,0 +1,1152 @@
+# The fifty busiest airports in the world, busiest first. Airports Council International, through Wikipedia, 2025.
+# The others are every large airport with scheduled flights in OurAirports.
+Atlanta | ATL | Hartsfield Jackson | Hartsfield
+Dubai | DXB | Dubai International
+Tokyo Haneda | HND | Haneda | Tokyo
+Dallas Fort Worth | DFW | Dallas
+Shanghai Pudong | PVG | Shanghai | Pudong
+Chicago O'Hare | ORD | O'Hare | Chicago
+London Heathrow | LHR | Heathrow | London
+Istanbul | IST
+Guangzhou | CAN | Guangzhou Baiyun
+Denver | DEN
+Delhi | DEL | New Delhi | Indira Gandhi
+Seoul Incheon | ICN | Seoul | Incheon
+Los Angeles | LAX | LA
+Paris Charles de Gaulle | CDG | Paris | Charles de Gaulle | Roissy
+Beijing Capital | PEK | Beijing
+Singapore | SIN | Changi | Singapore Changi
+Amsterdam | AMS | Schiphol | Amsterdam Schiphol
+Madrid | MAD | Barajas | Madrid Barajas
+Shenzhen | SZX
+Kuala Lumpur | KUL
+Frankfurt | FRA | Frankfurt am Main
+Bangkok | BKK | Suvarnabhumi | Bangkok Suvarnabhumi
+New York JFK | JFK | New York
+Hong Kong | HKG
+Orlando | MCO
+Barcelona | BCN | El Prat
+Chengdu Tianfu | TFU | Chengdu
+Mumbai | BOM | Bombay
+Miami | MIA
+Las Vegas | LAS | Vegas | Harry Reid | McCarran
+Jakarta | CGK | Soekarno-Hatta
+San Francisco | SFO
+Doha | DOH | Hamad | Qatar
+Beijing Daxing | PKX | Daxing
+Charlotte | CLT
+Jeddah | JED
+Seattle | SEA | SeaTac | Seattle Tacoma
+Manila | MNL | Ninoy Aquino
+Phoenix | PHX | Sky Harbor
+Rome Fiumicino | FCO | Rome | Fiumicino
+Hangzhou | HGH
+Shanghai Hongqiao | SHA | Hongqiao
+Chongqing | CKG
+Kunming | KMG
+Xi'an | XIY
+Istanbul Sabiha Gokcen | SAW | Sabiha Gokcen
+Houston | IAH | George Bush | Houston Intercontinental | George Bush Intercontinental
+Taipei | TPE | Taoyuan | Taiwan
+Toronto | YYZ | Pearson | Toronto Pearson
+São Paulo Guarulhos | GRU | Sao Paulo | Guarulhos
+
+## Known, and not in the ranking above
+Aalborg | AAL
+Aarhus | AAR
+Abadan | ABD | Abadan Ayatollah Jami
+Abakan | ABA
+Aberdeen | ABZ
+Abha | AHB
+Abidjan | ABJ | Félix-Houphouët-Boigny
+Abu Dhabi | AUH | Zayed
+Abuja | ABV | Nnamdi Azikiwe
+Acapulco | ACA | General Juan N. Álvarez
+Accra | ACC | Kotoka
+Ad Dammam | DMM | King Fahd
+Addis Ababa | ADD | Bole
+Adelaide | ADL
+Aden | ADE
+Agadir | AGA | Al Massira
+Aguascalientes | AGU
+Ahl Angad | OUD | Oujda Angads
+Ahmedabad | AMD | Sardar Vallabh Patel
+Ahvaz | AWZ | Qasem Soleimani
+Aktau | SCO
+Aktobe | AKX
+Akureyri | AEY
+Al Aaroui | NDR | Nador Al Aaroui
+Al Ain | AAN
+Al Albraq | LAQ | Al Abraq
+Al-Jawf | AJF
+Al Jiza | SPX | Sphinx
+Al-Ula | ULH
+Albany | ALB
+Albuquerque | ABQ | Sunport
+Aleppo | ALP
+Ålesund | AES
+Alexandria | HBE
+Algiers | ALG | Houari Boumediene
+Alicante | ALC
+Almaty | ALA
+Ambon | AMQ | Pattimura
+Amman Marka | ADJ
+Amman Queen Alia | AMM
+Amritsar | ATQ | Sri Guru Ram Das Ji
+Anchorage | ANC | Alaska | Ted Stevens Anchorage
+Ankara | ESB | Esenboğa
+Annaba | AAE | Annaba Rabah Bitat
+Antalya | AYT
+Antananarivo | TNR | Ivato
+Antofagasta | ANF | Andrés Sabella Gálvez
+Aomori | AOJ
+Apia | APW | Faleolo
+Aqaba | AQJ | King Hussein
+Arbil | EBL | Erbil
+Arequipa | AQP | Rodríguez Ballón
+Artyom | VVO | Vladivostok
+Arusha | JRO | Kilimanjaro
+Asaba | ABB
+Ashgabat | ASB
+Astana | NQZ | Nursultan Nazarbayev
+Astrakhan | ASF | Astrakhan Narimanovo Boris M. Kustodiev
+Asunción | ASU | Silvio Pettirossi
+Aswan | ASW
+Asyut | ATZ
+Athens | ATH | Eleftherios Venizelos
+Atyrau | GUW
+Auckland | AKL
+Austin | AUS | Austin Bergstrom
+Avarua | RAR | Rarotonga
+Babelthuap Island | ROR | Roman Tmetuchl
+Bacău | BCM | Bacău George Enescu
+Bacolod City | BCD | Bacolod-Silay
+Baghdad | BGW
+Bahrain | BAH | Manama
+Baikonur | BXY | Baikonur Krayniy
+Baku | GYD | Heydar Aliyev
+Bâle | BSL | EuroAirport Basel-Mulhouse-Freiburg
+Bali | DPS | Denpasar | Ngurah Rai
+Balice | KRK | Kraków John Paul II
+Balikpapan | BPN | Sultan Aji Muhammad Sulaiman Sepinggan
+Baltimore | BWI | Baltimore Washington | Thurgood Marshall
+Bamako | BKO | Modibo Keita
+Banda Aceh | BTJ | Sultan Iskandar Muda
+Bandar Abbas | BND
+Bandar Seri Begawan | BWN | Brunei
+Bangkok Don Mueang | DMK | Don Mueang
+Bangui | BGF | Bangui M'Poko
+Banjarbaru | BDJ | Syamsudin Noor
+Banjul | BJL
+Baotou | BAV | Baotou Donghe
+Barcelona General José Antonio Anzoategui | BLA
+Bari | BRI | Bari Karol Wojtyła | Bari Karol Wojtyla
+Barnaul | BAX | Barnaul Gherman Titov
+Barquisimeto | BRM | Jacinto Lara
+Barranquilla | BAQ | Ernesto Cortissoz
+Basra | BSR
+Basseterre | SKB | Robert L. Bradshaw
+Bastia | BIA | Bastia-Poretta airport
+Bata | BSG
+Batam | BTH | Hang Nadim
+Batna | BLJ | Batna Mostefa Ben Boulaid
+Batumi | BUS | Alexander Kartveli Batumi
+Bauchi | BCU | Sir Abubakar Tafawa Balewa Bauchi State
+Beauvais | BVA | Beauvais-Tillé airport
+Beef Island | EIS | Terrance B. Lettsome
+Beira | BEW
+Beirut | BEY | Beirut Rafic Hariri
+Béjaïa | BJA | Soummam-Abane Ramdane
+Belém | BEL | Val de Cans
+Belfast | BFS
+Belgrade | BEG | Belgrade Nikola Tesla
+Belize City | BZE | Philip S. W. Goldson
+Belo Horizonte | CNF | Tancredo Neves
+Bengaluru | BLR | Bangalore | Kempegowda
+Benina | BEN
+Bergen | BGO | Bergen , Flesland
+Beringin | KNO | Kualanamu
+Berlin Brandenburg | BER | Berlin
+Bhopal | BHO | Raja Bhoj
+Bhubaneswar | BBI | Biju Patnaik
+Bilbao | BIO
+Billund | BLL
+Birjand | XBJ
+Birmingham | BHM | Birmingham-Shuttlesworth | BHX
+Bishkek | BSZ | Manas
+Biskra | BSK | Biskra - Mohamed Khider
+Bissau | OXB | Osvaldo Vieira
+Blantyre | BLZ | Chileka
+Bloemfontein | BFN | Bram Fischer
+Bobo Dioulasso | BOY
+Bodø | BOO | Bodo
+Bodrum | BJV | Milas Bodrum
+Bogota | BOG | El Dorado
+Boise | BOI
+Bokhtar | KQT
+Bologna | BLQ | Bologna Guglielmo Marconi
+Bordeaux | Bordeaux-Mérignac
+Bosaso | BSA | Bender Qassim
+Boston | BOS | Logan | Boston Logan
+Brasília | BSB | Presidente Juscelino Kubitschek
+Brașov | GHV | Brașov-Ghimbav
+Bratislava | BTS | M. R. Štefánik
+Brazzaville | BZV | Maya-Maya
+Bremen | BRE
+Brest | BQT
+Brest Bretagne airport | BES
+Bridgetown | BGI | Grantley Adams
+Brindisi | BDS
+Brisbane | BNE
+Bristol | BRS
+Broome | BME
+Brussels | BRU
+Bucharest | BBU | Bucharest Băneasa Aurel Vlaicu
+Budapest | BUD
+Buenos Aires | AEP | Aeroparque Jorge Newbery
+Buenos Aires Ezeiza | EZE | Ezeiza
+Buffalo | BUF | Buffalo Niagara
+Bujumbura | BJM | Bujumbura Melchior Ndadaye
+Bukhara | BHK
+Bulawayo | BUQ | Joshua Mqabuko Nkomo
+Burbank | BUR | Hollywood Burbank | Bob Hope
+Büren | PAD | Paderborn Lippstadt
+Burgas | BOJ
+Busan | PUS | Gimhae
+Cabatuan | ILO | Iloilo
+Cagliari | CAG | Cagliari Elmas
+Cairns | CNS
+Cairo | CAI
+Calden | KSF | Kassel
+Calgary | YYC
+Cali | CLO | Alfonso Bonilla Aragon
+Calicut | CCJ
+Camaguey | CMW | Ignacio Agramonte
+Campinas | VCP | Viracopos
+Can Tho | VCA
+Cancun | CUN
+Cap Haitien | CAP
+Cape Town | CPT
+Cardiff | CWL
+Cartagena | CTG | Rafael Nuñez
+Casablanca | CMN
+Caselle Torinese | TRN | Turin
+Caselle | VRN | Verona Villafranca Valerio Catullo
+Castletown | IOM | Isle of Man
+Catania | CTA | Catania-Fontanarossa
+Cebu City | CEB | Mactan Cebu
+České Budějovice | JCL | České Budějovice South Bohemian
+Chandigarh | IXC | Shaheed Bhagat Singh
+Changchun | CGQ | Changchun Longjia
+Changsha | CSX | Changsha Huanghua
+Charleroi | CRL | Brussels South Charleroi
+Charleston | CHS | Charleston AFB
+Charlestown | NOC | Ireland West Knock
+Charlotte Amalie | STT | Cyril E. King
+Chattogram | CGP | Shah Amanat
+Chelyabinsk | CEK | Kurchatov Chelyabinsk
+Chengdu Shuangliu | CTU | Shuangliu
+Chennai | MAA | Madras
+Cheongju | CJJ
+Chiang Mai | CNX
+Chiang Rai | CEI | Mae Fah Luang - Chiang Rai
+Chicago Midway | MDW | Midway
+Chiclayo | CIX | Capitán FAP José A. Quiñones González
+Chihuahua | CUU | General Roberto Fierro Villalobos
+Chişinău | RMO
+Chita | HTA | Chita-Kadala
+Chlef | CFK | Chlef Aboubakr Belkaid
+Christchurch | CHC
+Cincinnati | CVG | Northern Kentucky
+Ciudad de la Costa | MVD | Carrasco General Cesáreo L. Berisso
+Ciudad del Este | AGT | Guaraní
+Ciudad Juárez | CJS | Abraham González
+Clermont-Ferrand | CFE | Clermont-Ferrand Auvergne airport
+Cleveland | CLE | Cleveland Hopkins
+Cluj-Napoca | CLJ | Avram Iancu Cluj
+Cochabamba | CBB | Jorge Wilsterman
+Coimbatore | CJB
+Cologne | CGN
+Colombo | CMB | Bandaranaike
+Colombo Ratmalana | RML
+Colorado Springs | COS | City of Colorado Springs
+Columbus | CMH | John Glenn | John Glenn Columbus
+Comodoro Rivadavia | CRD | General Enrique Mosconi
+Conakry | CKY | Ahmed Sékou Touré
+Concepcion | CCP | Carriel Sur
+Constanța | CND | Mihail Kogălniceanu
+Constantine | CZL | Mohamed Boudiaf
+Copenhagen | CPH | Kastrup
+Cordoba | COR | Ingeniero Aeronáutico Ambrosio L.V. Taravella
+Corisco Island | OCS | Corisco
+Cork | ORK
+Corvera | RMU | Region of Murcia
+Cotonou | COO | Cotonou Cadjehoun
+Coxen Hole | RTB | Juan Manuel Gálvez
+Cozumel | CZM
+Craiova | CRA
+Cuiabá | CGB | Várzea Grande-Marechal Rondon
+Culiacán | CUL | Bachigualato Federal
+Curitiba | CWB | Curitiba-Afonso Pena
+Cusco | CUZ | Alejandro Velasco Astete
+Da Nang | DAD
+Daegu | TAE
+Dakar | DSS | Blaise Diagne
+Dakhla | VIL
+Dalaman | DLM
+Dalian | DLC | Dalian Zhoushuizi
+Dallas Love Field | DAL | Love Field
+Damascus | DAM
+Dar es Salaam | DAR | Julius Nyerere
+Darwin | DRW
+Daşoguz | TAZ | Dashoguz
+Datong | DAT | Datong Yungang
+Davao | DVO | Francisco Bangoy
+Debrecen | DEB
+Des Moines | DSM
+Detroit | DTW | Detroit Metro | Detroit Metro Wayne
+Dhaka | DAC
+Dili | DIL | Presidente Nicolau Lobato
+Dire Dawa | DIR | Aba Tenna Dejazmach Yilma
+Djanet | DJG | Tiska Djanet
+Djibouti City | JIB | Djibouti-Ambouli
+Dortmund | DTM
+Douala | DLA
+Dresden | DRS
+Dubai World Central | DWC | Al Maktoum
+Dublin | DUB
+Dubrave Gornje | TZL | Tuzla
+Dubrovnik | DBV | Dubrovnik Ruđer Bošković | Dubrovnik Ruder Bošković
+Dunhuang | DNH | Dunhuang Mogao
+Duqm | DQM
+Durban | DUR | King Shaka
+Dushanbe | DYU
+Dusseldorf | DUS
+Dzaoudzi | DZA | Dzaoudzi Pamandzi
+East London | ELS | King Phalo
+Edinburgh | EDI
+Edmonton | YEG
+Edremit | EDO | Balıkesir Koca Seyit | Balikesir Koca Seyit
+Eilat | ETM | Ramon
+Eindhoven | EIN
+El Aaiún | EUN | Laayoune Hassan I
+El Alamein | DBB
+El Arish | AAC
+El Matorral | FUE | Fuerteventura
+El Paso | ELP
+Eldoret | EDL
+Encarnación | ENO | Teniente Ramon A. Ayub Gonzalez
+Enegu | ENU | Akanu Ibiam
+Entebbe | EBB
+Erfurt | ERF | Erfurt-Weimar
+Es-Sénia | ORN | Oran Es-Sénia
+Eskişehir | AOE | Hasan Polatkan
+Espargos | SID | Amílcar Cabral
+Evenes | EVE | Harstad
+Ezhou | EHU | Ezhou Huahu
+Faisalabad | LYP
+Faro | FAO | Faro - Gago Coutinho
+Feldkirchen bei Graz | GRZ | Graz
+Figari | FSC | Figari Sud-Corse
+Firenze | FLR | Florence , Peretola
+Florianópolis | FLN | Hercílio Luz
+Fort-de-France | FDF | Martinique Aimé Césaire
+Fort Lauderdale | FLL
+Fort Myers | RSW | Southwest Florida
+Fortaleza | FOR | Pinto Martins
+Foz do Iguaçu | IGU | Cataratas
+Francistown | FRW | Phillip Gaonwe Matante
+Frankfurt am Main Frankfurt-Hahn | HHN
+Freeport | FPO | Grand Bahama
+Freetown | FNA | Lungi
+Fresno | FAT | Fresno Yosemite
+Friedrichshafen | FDH | Bodensee Friedrichshafen
+Fujairah | FJR
+Fukuoka | FUK
+Funchal | FNC | Cristiano Ronaldo
+Fuzhou | FOC | Fuzhou Changle
+Gaborone | GBE | Sir Seretse Khama
+Gan
+Ganja | GNJ
+Garoua | GOU
+Gautam Buddha Nagar | DXN | Noida
+Gaziantep | GZT | Gaziantep Oğuzeli
+Gaziemir | ADB | Adnan Menderes
+Gdańsk | GDN | Gdańsk Lech Wałęsa | Gdańsk Lech Walęsa
+Geelong | AVV | Melbourne Avalon
+General Santos | GES
+Geneva | GVA
+Genova | GOA | Genoa Cristoforo Colombo
+George | GRJ
+George Town | GCM | Owen Roberts
+Georgetown Cheddi Jagan | GEO
+Gerald's Park | MNI | John A. Osborne
+Gibraltar | GIB
+Girona | GRO | Girona-Costa Brava
+Glasgow | GLA
+Goiânia | GYN | Santa Genoveva
+Gold Coast | OOL
+Goma | GOM
+Gonghang-ro | YNY | Yangyang
+Göteborg | GOT | Göteborg Landvetter
+Gqeberha | PLZ | Chief Dawid Stuurman
+Gran Canaria Island | LPA | Gran Canaria
+Grand Rapids | GRR | Gerald R Ford
+Greensboro | GSO | Piedmont Triad
+Greven | FMO | Münster Osnabrück
+Groningen | GRQ | Groningen Eelde
+Grozny | GRV | Akhmat Kadyrov Grozny
+Guadalajara | GDL
+Guatemala City | GUA | La Aurora
+Guayaquil | GYE | José Joaquín de Olmedo
+Guilin | KWL | Guilin Liangjiang
+Guiyang | KWE | Guiyang Longdongbao
+Gurandani | GWD | New Gwadar
+Guwahati | GAU | Lokpriya Gopinath Bordoloi
+Guyana City | PZO | General Manuel Carlos Piar
+Guzara | HEA | Herat - Khwaja Abdullah Ansari
+Gyumri | LWN | Shirak
+Haa Dhaalu Atoll | HAQ | Hanimaadhoo
+Hagåtña | GUM | Antonio B. Won Pat
+Haidong | XNN | Xining Caojiabao
+Haikou | HAK | Haikou Meilan
+Hail | HAS
+Hailar | HLD | Hulunbuir Hailar
+Haiphong | HPH | Cat Bi
+Hakodate | HKD
+Halifax | YHZ
+Halwara | HWR
+Hamburg | HAM
+Hamilton L.F. Wade | BDA
+Hanak | RSI | Red Sea
+Hannover | HAJ
+Hanoi | HAN | Noi Bai
+Harare | HRE | Robert Gabriel Mugabe
+Harbin | HRB | Harbin Taiping
+Hargeisa | HGA | Egal
+Harrisburg | MDT
+Hartford | BDL | Bradley | Windsor Locks | Connecticut
+Hat Yai | HDY
+Havana | HAV
+Hawassa | AWA
+Hefei | HFE | Hefei Xinqiao
+Helsinki | HEL | Vantaa
+Heraklion | HER | Heraklion Nikos Kazantzakis
+Hermosillo | HMO | General Ignacio L. Pesqueira
+Hiroshima | HIJ
+Hisar | HSS | Maharaja Agrasen
+Ho Chi Minh City | SGN | Tan Son Nhat
+Hobart | HBA
+Hofuf | HOF | Al-Ahsa
+Hohhot | HET | Hohhot Shengle
+Holguin | HOG | Frank Pais
+Honiara | HIR
+Honolulu | HNL | Hawaii | Daniel K Inouye
+Houston Hobby | HOU | Hobby | William P Hobby
+Huai'an | HIA | Huai'an Lianshui
+Hualien City | HUN | Hualien Chiashan
+Huangshan | TXN | Huangshan Tunxi
+Huatulco | HUX | Bahías de Huatulco
+Huế | HUI | Phu Bai
+Hurghada | HRG
+Huxi | MZG | Penghu Magong
+Hyderabad | HYD
+Iaşi | IAS
+Ibiza | IBZ
+Ilinden | SKP | Skopje
+Ilorin | ILR | General Tunde Idiagbon
+Ilulissat | JAV
+Imphal | IMF | Bir Tikendrajit
+Indianapolis | IND | Indy
+Indore | IDR | Devi Ahilya Bai Holkar
+Innsbruck | INN
+Ipoh | IPH | Sultan Azlan Shah
+Iquique | IQQ | Diego Aracena
+Iquitos | IQT | Coronel FAP Francisco Secada Vignetta
+Irkutsk | IKT
+Isfahan | IFN | Isfahan Shahid Beheshti
+Isla De Pascua | IPC | Mataveri
+Isla Margarita | PMV | Del Caribe Santiago Mariño
+Islamabad | ISB
+Ivalo | IVL
+Ixtapa | ZIH | Ixtapa-Zihuatanejo
+Jacksonville | JAX
+Jaffna | JAF
+Jaipur | JAI
+Jakarta Halim Perdanakusuma | HLP
+Jasionka | RZE | Rzeszów-Jasionka
+Jeju | CJU
+Jiayuguan | JGN
+Jieyang | SWA | Jieyang Chaoshan
+Jijiga | JIJ | Gerad Wilwal
+Jinan | TNA | Jinan Yaoqiang
+Jinghong | JHG | Xishuangbanna Gasa
+João Pessoa | JPA | Presidente Castro Pinto
+Johannesburg | JNB | OR Tambo
+Johannesburg Lanseria | HLA
+John C. Munro Hamilton | YHM
+Johor Bahru | JHB | Senai
+Juba | JUB
+Juliaca | JUL | Inca Manco Capac
+Kabul | KBL
+Kaduna | KAD
+Kagoshima | KOJ
+Kakadi | SAG | Shirdi
+Kalibo | KLO
+Kaliningrad | KGD | Khrabrovo
+Kanazawa | KMQ | Komatsu
+Kandahar | KDH | Ahmad Shah Baba
+Kannur | CNN
+Kano | KAN | Mallam Aminu Kano
+Kansas City | MCI | KC
+Kaohsiung | KHH
+Karachi | KHI | Jinnah
+Karaganda | KGF | Sary-Arka
+Karaj | PYK | Payam
+Kasane | BBK
+Kashgar | KHG | Kashgar Laining
+Kathmandu | KTM | Tribhuvan
+Katowice | KTW | Katowice Wojciech Korfanty
+Kaunas | KUN
+Kavala | KVA | Kavala Alexander the Great
+Kayseri | ASR | Kayseri Erkilet
+Kazan | KZN
+Kefallinia Island | EFL | Kefalonia "Anna Pollatou"
+Kelowna | YLW
+Kemerovo | KEJ | Alexei Leonov Kemerovo
+Kerkyra | CFU | Corfu Ioannis Kapodistrias
+Kerman | KER | Ayatollah Hashemi Rafsanjani
+Khartoum | KRT
+Khujand | LBD
+Kigali | KGL
+Kimberley | KIM
+Kingston | KIN | Norman Manley
+Kingstown | SVD | Argyle
+Kinshasa | FIH | Ndjili
+Kiritimati | CXI | Cassidy
+Kirkuk | KIK
+Kiruna | KRN
+Kisangani | FKI | Bangoka
+Kish Island | KIH | Kish
+Kisumu | KIS
+Kitakyushu | KKJ
+Kittilä | KTT
+Klagenfurt am Wörthersee | KLU | Klagenfurt
+Knoxville | TYS | McGhee Tyson
+Kobe | UKB
+Kochi | COK | Cochin
+Kokshetau | KOV
+Kolkata | CCU | Calcutta
+Kona | KOA | Kailua Kona | Ellison Onizuka Kona
+Konya | KYA
+Kopitnari | KUT | David the Builder Kutaisi
+Kos Island | KGS | Kos "Ippokratis"
+Kostanay | KSN
+Kota Kinabalu | BKI
+Krabi | KBV
+Kralendijk | BON | Flamingo
+Krasnodar | KRR | Krasnodar Pashkovsky
+Krasnoyarsk | KJA
+Kristiansand | KRS
+Kuching | KCH
+Kulob | TJU
+Kumamoto | KMJ
+Kumasi | KMS | Prempeh I
+Kuopio | KUO
+Kuwait | KWI | Kuwait City
+Kyzylorda | KZO | Korkyt Ata
+La Paz | LPB | El Alto
+La Romana | LRM | Casa De Campo
+Lae | Nadzab Tomodachi
+Lagos | LOS | Murtala Muhammed
+Laguindingan | CGY
+Lahore | LHE
+Lamezia Terme | SUF | Lamezia Terme Sant'Eufemia
+Langkawi | LGK
+Lanzhou | LHW | Lanzhou Zhongchuan
+Laoag City | LAO | Laoag
+Lappeenranta | LPP
+Larnaca | LCA
+Leeds | LBA | Leeds Bradford
+Legazpi | DRP | Bicol
+Lesquin | LIL | Lille
+Lianyungang | LYG | Lianyungang Huaguoshan
+Liberia | LIR | Daniel Oduber Quirós
+Libreville | LBV | Libreville Leon M'ba
+Lihue | LIH | Kauai
+Lijiang | LJG | Lijiang Sanyi
+Lima | LIM | Jorge Chavez
+Linköping | LPI | Linköping City
+Linz | LNZ | Linz-Hörsching
+Lisbon | LIS
+Liverpool | LPL | Liverpool John Lennon
+Livingstone | LVI | Harry Mwanga Nkumbula
+Lomé | LFW | Lomé-Tokoin
+London City | LCY
+London Gatwick | LGW | Gatwick
+London Luton | LTN | Luton
+London Stansted | STN | Stansted
+Long Beach | LGB | Long Beach (Daugherty Field)
+Loreto | LTO
+Louisville | SDF | Muhammad Ali | Louisville Muhammad Ali
+Luanda | NBJ | Dr. Antonio Agostinho Neto
+Luang Phabang | LPQ
+Lublin | LUZ
+Lubumbashi | FBM
+Lucknow | LKO | Chaudhary Charan Singh
+Luleå | LLA
+Lumbadzi | LLW | Kamuzu
+Luoyang | LYA | Luoyang Beijiao
+Lusaka | LUN | Kenneth Kaunda
+Luxembourg | LUX | Luxembourg-Findel
+Luxor | LXR
+Lyon | LYS
+Maastricht | MST | Maastricht Aachen
+Mabalacat | CRK | Clark
+Maceió | MCZ | Zumbi dos Palmares
+Magnitogorsk | MQF
+Mahajanga | MJN | Amborovy
+Mahón | MAH | Menorca
+Mahovljani | BNX | Banja Luka
+Maiduguri | MIU
+Maiquetía | CCS | Maiquetía Simón Bolívar
+Majuro Atoll | MAJ | Marshall Islands
+Makassar | UPG | Sultan Hasanuddin
+Makhachkala | MCX | Makhachkala Uytash
+Makinohara | FSZ | Mount Fuji Shizuoka
+Malabo | SSG
+Málaga | AGP
+Malé | MLE | Velana
+Malmö | MMX | Malmö Sturup
+Malung-Sälen | SCR | Scandinavian Mountains
+Manado | MDC | Sam Ratulangi
+Managua | MGA | Augusto C. Sandino
+Manaus | MAO | Eduardo Gomes
+Manchester | MAN
+Mandalay | MDL
+Mangaluru | IXE
+Maputo | MPM
+Maracaibo | MAR | La Chinita
+Maroochydore | MCY | Sunshine Coast
+Marrakesh | RAK | Marrakech
+Marsa Alam | RMF
+Marsa Matruh | MUH | Mersa Matruh
+Marseille | MRS
+Maseru | MSU | Moshoeshoe I
+Mashhad | MHD
+Matanzas | VRA | Juan Gualberto Gomez
+Mataram | LOP | Lombok
+Matoury | CAY | Cayenne - Félix Eboué
+Matsuyama | MYJ
+Maui | OGG | Kahului
+Maun | MUB
+Mazar-i-Sharif | MZR
+Mazatlàn | MZT | General Rafael Buelna
+Mbombela | MQP | Kruger Mpumalanga
+Medellín | MDE | Jose Maria Córdova
+Medina | MED | Prince Mohammad Bin Abdulaziz
+Melbourne | MEL | Tullamarine
+Mellita | DJE | Djerba Zarzis
+Memmingen | FMM | Memmingen Allgau
+Memphis | MEM | Frederick W Smith
+Mendoza | MDZ | Governor Francisco Gabrielli
+Mérida | MID | Manuel Crescencio Rejón
+Mexico City Felipe Angeles | NLU
+Mexico City | MEX | Benito Juarez
+Mfuwe | MFU
+Milan Linate | LIN | Linate
+Milan Malpensa | MXP | Milan | Malpensa
+Milwaukee | MKE | Mitchell | General Mitchell
+Mineralnyye Vody | MRV | Mineralnye Vody
+Minneapolis | MSP | Saint Paul | Minneapolis-St Paul
+Minsk | MSQ | Minsk National
+Miyazaki | KMI
+Mogadishu | MGQ | Aden Adde
+Mombasa | MBA | Moi
+Monrovia | ROB | Roberts
+Montego Bay | MBJ | Sangster
+Monterrey | MTY
+Montpellier | MPL | Montpellier-Méditerranée
+Montreal | YUL | Trudeau
+Mopa | GOX | Manohar
+Morelia | MLM | General Francisco J. Mujica
+Moscow Domodedovo | DME | Domodedovo
+Moscow Sheremetyevo | SVO | Moscow | Sheremetyevo
+Moscow Vnukovo | VKO
+Moscow Zhukovsky | ZIA
+Mošnov | OSR | Leoš Janáček Ostrava
+Mostar | OMO
+Mpaka | SHO | King Mswati III
+Muan | MWX
+Mukalla | RIY | Riyan
+Multan | MUX
+Munich | MUC
+Murmansk | MMK | Emperor Nicholas II Murmansk
+Muscat | MCT | Oman
+Mwanza | MWZ
+Myrtle Beach | MYR
+Na Thon | USM | Samui
+Nadi | NAN
+Nagasaki | NGS
+Nagpur | NAG | Dr. Babasaheb Ambedkar
+Naha | OKA
+Nairobi | NBO | Jomo Kenyatta
+Najaf | NJF | Al Najaf
+Nakhchivan | NAJ
+Nampula | APL
+Nanchang | KHN | Nanchang Changbei
+Nanjing | NKG | Nanjing Lukou
+Nankoku | KCZ | Kochi Ryoma
+Nanning | NNG | Nanning Wuxu
+Nantes | NTE | Nantes Atlantique
+Naples | NAP
+Nashik | ISK
+Nashville | BNA
+Nassau | NAS | Lynden Pindling
+Natal | NAT | Rio Grande do Norte
+Natori | SDJ | Sendai
+Nausori | SUV
+Navegantes | NVT | Ministro Victor Konder
+Navi Mumbai | NMI
+Naypyitaw | NYT
+N'Djamena | NDJ
+Ndola | NLA | Simon Mwansa Kapwepwe
+Neuquén | NQN | Presidente Perón
+Nevşehir | NAV | Nevşehir Kapadokya
+New Orleans | MSY | Louis Armstrong | NOLA | Louis Armstrong New Orleans
+New York LaGuardia | LGA | LaGuardia
+Newark | EWR | Newark Liberty
+Newburgh | SWF | Stewart
+Newcastle upon Tyne | NCL | Newcastle
+Nha Trang | CXR | Cam Ranh
+Niamey | NIM | Diori Hamani
+Nice | NCE
+Niigata | KIJ
+Ningbo | NGB | Ningbo Lishe
+Niš | INI | Niš Constantine the Great
+Nizhnevartovsk | NJC
+Nizhny Novgorod | GOJ
+Norfolk | ORF
+Norilsk | NSK | Alykel
+North Pole | XXX | North Pole Santa
+Nossa Senhora do Carmo | MFM | Macau
+Nosy Be | NOS
+Nottingham | EMA | East Midlands
+Nouadhibou | NDB
+Nouakchott | NKC | Nouakchott-Oumtounsy
+Nouméa | NOU | La Tontouta
+Novosibirsk | OVB | Novosibirsk Tolmachevo
+Nowy Dwór Mazowiecki | WMI | Warsaw Modlin
+Nuku'alofa | TBU | Fua'amotu
+Nukus | NCU
+Nuremberg | NUE
+Nuuk | GOH
+Nyköping | NYO | Stockholm Skavsta
+Oakland | OAK | Oakland San Francisco Bay
+Oaxaca | OAX | Xoxocotlán
+Odense | ODE | Odense Hans Christian Andersen
+Łódź | LCJ | Łódź Władysław Reymont | Lódź | Lódź Wladyslaw Reymont
+Oecussi-Ambeno | OEC | Oecusse Route of the Sandalwood
+Okat | KSA | Kosrae
+Okayama | OKJ | Okayama Momotaro
+Oklahoma City | OKC | Okc Will Rogers
+Olbia | OLB | Olbia Costa Smeralda
+Olongapo | SFS | Subic Bay
+Omaha | OMA | Eppley | Eppley Airfield
+Omitama | IBR | Ibaraki
+Omsk | OMS | Omsk Central
+Ontario | ONT
+Oostende | OST | Ostend-Bruges
+Oradea | OMR
+Oranjestad | AUA | Queen Beatrix
+Ordos | DSN | Ordos Ejin Horo
+Orio al Serio | BGY | Il Caravaggio
+Orlando Sanford | SFB | Sanford
+Oruro | ORU | Juan Mendoza
+Osaka Itami | ITM | Itami
+Osaka Kansai | KIX | Osaka | Kansai
+Osbourn | ANU | V. C. Bird
+Osh | OSS
+Oslo | OSL | Gardermoen
+Otopeni | OTP | Bucharest Henri Coandă
+Ottawa | YOW | Ottawa Macdonald-Cartier
+Ouagadougou | OUA | Ouagadougou Thomas Sankara
+Ouarzazate | OZZ
+Oulad Yaich | BEM | Beni Mellal
+Oulu | OUL
+Padang | PDG | Minangkabau
+Pago Pago | PPG
+Pakse | PKZ
+Palanga | PLQ
+Palermo | PMO | Falcone-Borsellino
+Palm Springs | PSP
+Palma de Mallorca | PMI | Palma | Mallorca | Majorca
+Palmerola | XPL
+Panama City | PTY | Tocumen
+Panglao | TAG | Bohol-Panglao
+Papeete | PPT | Fa'a'ā
+Paphos | PFO
+Paramaribo | PBM | Johan Adolf Pengel
+Pardubice | PED
+Paris Orly | ORY | Orly
+Paro | PBH
+Pavlodar | PWQ
+Pécs | PEV | Pécs-Pogány
+Penang | PEN
+Pensacola | PNS
+Perm | PEE
+Perth | PER
+Perugia | PEG | Perugia San Francesco d'Assisi - Umbria
+Pescara | PSR | Abruzzo
+Peshawar | PEW | Bacha Khan
+Petropavl | PPK
+Petropavlovsk-Kamchatsky | PKC | Yelizovo
+Philadelphia | PHL | Philly
+Phnom Penh | KTI | Techo
+Phu Quoc Island | PQC | Phú Quốc
+Phuket | HKT
+Pisa | PSA
+Pittsburgh | PIT
+Plaine Magnien | MRU | Sir Seewoosagur Ramgoolam
+Plovdiv | PDV
+Podgorica | TGD
+Pointe-à-Pitre | PTP | Maryse Condé
+Pointe Noire | PNR | Antonio Agostinho-Neto
+Pokhara | PHH
+Polokwane | PTG
+Ponta Delgada | PDL | João Paulo II
+Pontianak | PNK | Supadio
+Port-au-Prince | PAP | Toussaint Louverture
+Port Blair | IXZ | Veer Savarkar
+Port Gentil | POG
+Port Harcourt | PHC
+Port Hedland | PHE
+Port Moresby | POM | Port Moresby Jacksons
+Port of Spain | POS | Piarco
+Port Said | PSD
+Port Sudan | PZU | Port Sudan New
+Port Vila | VLI | Bauerfield
+Portland, Maine | PWM
+Portland | PDX | Portland, Oregon
+Porto Alegre | POA | Porto Alegre-Salgado Filho
+Porto | OPO
+Porto Seguro | BPS
+Porto Velho | PVH | Governador Jorge Teixeira de Oliveira
+Poznań | POZ | Poznań-Ławica | Poznań-Lawica
+Prague | PRG
+Praia | RAI | Nelson Mandela
+Preah Sihanouk | KOS | Sihanouk
+Prestwick | PIK | Glasgow Prestwick
+Prishtina | PRN | Priština Adem Jashari
+Providence | PVD | Rhode Island | TF Green | Rhode Island Tf Green
+Providenciales | PLS
+Pucallpa | PCL | Cap FAP David Abenzur Rengifo
+Puebla | PBC | Hermanos Serdán
+Puerto Montt | PMC | El Tepual
+Puerto Princesa | PPS
+Puerto Vallarta | PVR
+Pula | PUY
+Pune | PNQ
+Punta Arenas | PUQ | President Carlos Ibáñez
+Punta Cana | PUJ
+Pyongyang | FNJ | Pyongyang Sunan
+Qaisumah | AQI | Qaisumah-Hafar Al-Batin
+Qassim | ELQ | Prince Naif bin Abdulaziz
+Qeshm | GSM
+Qingdao | TAO | Qingdao Jiaodong
+Qiqihar | NDG | Qiqihar Sanjiazi
+Quanzhou | JJN | Quanzhou Jinjiang
+Quebec | YQB | Quebec Jean Lesage
+Queenstown | ZQN
+Querétaro | QRO
+Quetta | UET
+Quijarro | UYU | Joya Andina
+Quito | UIO
+Rabat | RBA | Rabat-Salé
+Rabil | BVC | Aristides Pereira
+Rajkot | HSR
+Raleigh-Durham | RDU | Raleigh | Durham
+Ranón | OVD | Asturias
+Ras Al Khaimah | RKT
+Rayong | UTP | U-Tapao-Rayong-Pattaya
+Recife | REC
+Reno | RNO | Reno Tahoe
+Resistencia | RES
+Reus | REU
+Reykjavik Keflavik | KEF | Reykjavik | Keflavik
+Rheinmünster | FKB | Karlsruhe Baden-Baden
+Rhodes | RHO | Rhodes "Diagoras"
+Richmond | RIC
+Riga | RIX
+Rijeka | RJK
+Rimini | RMI | Federico Fellini
+Rinas | TIA | Tirana Mother Teresa
+Rio Branco | RBR | Rio Branco-Plácido de Castro
+Rio de Janeiro Galeão | GIG | Rio | Rio de Janeiro | Galeao
+Rio de Janeiro Santos Dumont | SDU
+Rio Gallegos | RGL | Piloto Civil Norberto Fernández
+Riyadh | RUH | King Khalid
+Rochester | ROC
+Rome Ciampino | CIA | Ciampino
+Ronchi dei Legionari | TRS | Trieste
+Rosario | ROS | Rosario Islas Malvinas
+Rota Island | ROP | Rota
+Rotterdam | RTM | Rotterdam The Hague
+Rovaniemi | RVN
+Sacramento | SMF
+Saga | HSG | Kyushu Saga
+Saint George's | GND | Maurice Bishop
+St. John's | YYT
+St. Louis | STL | Lambert | St Louis Lambert
+St. Pete-Clearwater | PIE | Clearwater
+St. Petersburg | LED | Pulkovo
+Saint-Pierre | ZSE | Saint-Pierre Pierrefonds
+Sainte-Marie | RUN | Roland Garros
+Saïss | FEZ | Fes Saïss
+Salalah | SLL
+Salinas | SNC | General Ulpiano Paez
+Salt Lake City | SLC | Salt Lake
+Salta | SLA | Martín Miguel de Güemes
+Salvador | SSA | Deputado Luiz Eduardo Magalhães
+Salzburg | SZG
+Samara | KUF | Kurumoch
+Samarkand | SKD
+San Andrés | ADZ | Gustavo Rojas Pinilla
+San Antonio | SAT
+San Bartolomé | ACE | César Manrique-Lanzarote
+San Bernardino | SBD
+San Carlos de Bariloche | BRC | Teniente Luis Candelaria
+San Diego | SAN
+San Jose, Costa Rica | SJO
+San José del Cabo | SJD | Los Cabos
+San Jose | SJC | San Jose Mineta | Mineta San Jose
+San Juan | SJU | Luis Munoz Marin
+San Miguel de Tucumán | TUC | Teniente Benjamín Matienzo
+San Pedro Sula | SAP | Ramón Villeda Morales
+San Salvador, BS | ZSA
+San Salvador de Jujuy | JUJ | Gobernador Horacio Guzman
+San Salvador | SAL | El Salvador Saint Óscar Arnulfo Romero y Galdámez
+Sanaa | SAH
+Sandefjord | TRF | Sandefjord , Torp
+Şanlıurfa | GNY | Şanlıurfa GAP | Şanliurfa | Şanliurfa GAP
+Santa Ana | SNA | John Wayne | Orange County
+Santa Clara | SNU | Abel Santamaria
+Santa Cruz | VVI | Viru Viru
+Santiago Antonio Maceo | SCU
+Santiago Cibao | STI
+Santiago de Compostela | SCQ | Santiago-Rosalía de Castro
+Santiago | SCL
+Santo Domingo | SDQ | Las Américas
+Santorini Island | JTR | Santorini
+Sanya | SYX | Sanya Phoenix
+São Luís | SLZ | Marechal Cunha Machado
+São Paulo Congonhas | CGH | Congonhas
+São Pedro | VXE | Cesaria Evora
+São Tomé | TMS
+Sapporo | CTS | New Chitose
+Sarajevo | SJJ
+Saransk | SKX
+Sarasota | SRQ
+Saratov | GSV | Gagarin
+Saskatoon | YXE | Saskatoon John G. Diefenbaker
+Savannah | SAV | Hilton Head
+Scarborough | TAB | A.N.R. Robinson
+Schkeuditz | LEJ | Leipzig
+Seiyun | GXF | Seiyun Hadhramaut
+Semarang | SRG | Jenderal Ahmad Yani
+Semey | PLX | Semei
+Sentani | DJJ | Dortheys Hiyo Eluay
+Seoul Gimpo | GMP | Gimpo
+Seville | SVQ
+Shannan | LXA | Lhasa Gonggar
+Shannon | SNN
+Sharjah | SHJ
+Sharm El Sheikh | SSH
+Sharma | NUM | Neom Bay
+Shenyang | SHE | Shenyang Taoxian
+Shijiazhuang | SJW | Shijiazhuang Zhengding
+Shiraz | SYZ | Shiraz Shahid Dastghaib
+Shymkent | CIT
+Sialkot | SKT
+Sibiu | SBZ
+Siddharthanagar | BWA | Gautam Buddha
+Siem Reap | SAI | Siem Reap-Angkor
+Silao | BJX | Guanajuato
+Siliguri | IXB | Bagdogra
+Sint Maarten | SXM | Princess Juliana
+Skardu | KDU
+Sochi | AER
+Sofia | SOF
+Sokoto | SKO | Sadiq Abubakar III
+Souda | CHQ | Chania
+South Tarawa | TRW | Bonriki
+Split | SPU | Split Saint Jerome
+Spokane | GEG
+Srinagar | SXR
+Stavanger | SVG | Stavanger , Sola
+Stockholm Arlanda | ARN | Arlanda
+Stockholm | VST | Stockholm Västerås
+Strasbourg | SXB
+Stuttgart | STR
+Subang | SZB | Sultan Abdul Aziz Shah
+Suceava | SCV | Suceava Ștefan cel Mare
+Sucre | SRE | Alcantarí
+Suhaj | HMB
+Sukhumi | SUI | Vladislav Ardzinba Sukhum
+Surabaya | SUB | Juanda
+Surakarta | SOC | Adisoemarmo
+Surat | STV
+Surgut | SGC
+Sydney | WSI | Western Sydney | SYD | Kingsford Smith
+Sylhet | ZYL | Osmany
+Syracuse | SYR | Syracuse Hancock
+Szczecin | SZZ | Solidarity Szczecin-Goleniów
+Ta Noun | DSY | Dara Sakor
+Tabriz | TBZ
+Tabuk | TUU | Prince Sultan bin Abdulaziz
+Tachina | ESM | Carlos Concha Torres
+Tahir | GJL | Jijel Ferhat Abbas
+Taichung | RMQ
+Taif | TIF
+Tainan | TNN
+Taipei Songshan | TSA
+Taiyuan | TYN | Taiyuan Wusu
+Takamatsu | TAK
+Tallinn | TLL | Lennart Meri Tallinn
+Tamale | TML | Yakubu Tali
+Tamanrasset | TMR | Aguenar - Hadj Bey Akhamok
+Tamchy | IKU | Issyk-Kul
+Tampa | TPA | Tampa Bay
+Tampere | TMP | Tampere-Pirkkala
+Tangier | TNG | Tangier Ibn Battuta
+Taraz | DMB
+Tarsus | COV | Çukurova
+Tashkent | TAS
+Tbilisi | TBS
+Tehran | IKA | Imam Khomeini
+Tehran Mehrabad | THR
+Tel Aviv | TLV | Ben Gurion
+Temuco | ZCO | La Araucanía
+Tenerife Norte-Ciudad de La Laguna | TFN
+Tenerife | TFS
+Tete | TET
+Tétouan | TTU | Sania Ramel
+Thessaloniki | SKG | Thessaloniki Macedonia
+Thiruvananthapuram | TRV
+Tianjin | TSN | Tianjin Binhai
+Tijuana | TIJ | General Abelardo L. Rodriguez
+Timbuktu | TOM | Tombouktou
+Timişoara | TSR | Timișoara Traian Vuia
+Tiruchirappalli | TRZ
+Tirupati | TIR
+Toamasina | TMM | Toamasina Ambalamanasy
+Tokoname | NGO | Chubu Centrair
+Tokushima | TKS | Tokushima Awaodori
+Tokyo Narita | NRT | Narita
+Toluca | TLC | Adolfo López Mateos
+Tomsk | TOF | Tomsk Kamov
+Toowoomba | WTB | Toowoomba Wellcamp
+Toulouse | TLS | Toulouse-Blagnac
+Treviso | TSF
+Tripoli | MJI | Mitiga
+Tromsø | TOS | Tromso
+Trondheim | TRD | Trondheim , Værnes | Trondheim , Vaernes
+Trujillo | TRU | Capitán FAP Carlos Martínez de Pinillos
+Tucson | TUS
+Tulsa | TUL
+Tulum | TQO | Felipe Carrillo Puerto Tulum
+Tunis | TUN | Tunis Carthage
+Tunoshna | IAR | Golden Ring Yaroslavl
+Turbat | TUK
+Turkıstan | HSA | Hazrat Sultan | Turkistan
+Türkmenabat | CRZ
+Turku | TKU
+Tymbou | ECN | Ercan
+Tyumen | TJM | Roshchino
+Udon Thani | UTH
+Ufa
+Ulaanbaatar | UBN | Ulaanbaatar Chinggis Khaan
+Ulan Ude | UUD | Baikal
+Umeå | UME
+Uralsk | URA | Manshuk Mametova
+Urgench | UGC
+Ürümqi | URC | Ürümqi Tianshan
+Ust-Kamenogorsk | UKK | Oskemen
+Vaasa | VAA
+Vadodara | BDQ
+Vágar | FAE
+Valencia Arturo Michelena | VLN
+Valencia | VLC
+Valletta | MLA | Malta
+Vancouver | YVR
+Varanasi | VNS | Lal Bahadur Shastri
+Varna | VAR
+Vasco da Gama | GOI | Goa Dabolim
+Vava'u Island | VAV | Vava'u
+Velika Gorica | ZAG | Zagreb Franjo Tuđman | Zagreb Franjo Tudman
+Venice | VCE | Marco Polo
+Veracruz | VER | General Heriberto Jara
+Victoria Falls | VFA
+Victoria Seychelles | SEZ
+Victoria | YYJ
+Vienna | VIE
+Vientiane | VTE | Wattay
+Vieux Fort | UVF | Hewanorra
+Vijayawada | VGA
+Villahermosa | VSA | Carlos Rovirosa Pérez
+Vilnius | VNO
+Visakhapatnam | VTZ | Alluri Sitarama Raju
+Visby | VBY
+Vitória | VIX | Eurico de Aguiar Salles
+Volgograd | VOG
+Wallis Island | WLS | Hihifo
+Walvis Bay | WVB
+Warsaw | WAW | Chopin
+Washington Dulles | IAD | Dulles
+Washington Reagan | DCA | Reagan | Reagan National
+Weeze | NRN
+Wellington | WLG
+Weno Island | TKK | Chuuk
+Wenzhou | WNZ | Wenzhou Longwan
+West Island | CCK | Cocos Islands
+West Palm Beach | DJT | Palm Beach | PBI | President Donald J Trump
+Willemstad | CUR | Hato
+Williamtown | NTL
+Windhoek | WDH | Hosea Kutako
+Windsor | YQG
+Winnipeg | YWG
+Wrocław | WRO | Copernicus Wrocław | Wroclaw | Copernicus Wroclaw
+Wuhan | WUH | Wuhan Tianhe
+Wuxi | WUX | Sunan Shuofang
+Xiamen | XMN | Xiamen Gaoqi
+Xigazê | RKZ | Xigaze Peace
+Yakutsk | YKS | Platon Oyunsky Yakutsk
+Yanbu | YNB | Prince Abdulmohsen Bin Abdulaziz
+Yancheng | YNZ | Yancheng Nanyang
+Yangon | RGN
+Yantai | YNT | Yantai Penglai
+Yaoundé | NSI | Yaoundé Nsimalen
+Yap Island | YAP
+Yekaterinburg | SVX | Koltsovo
+Yerevan | EVN | Zvartnots
+Yinchuan | INC | Yinchuan Hedong
+Yiwu | YIW
+Yogyakarta | YIA
+Yuncheng | YCU | Yuncheng Yanhu
+Yuzhno-Sakhalinsk | UUS
+Zadar | ZAD
+Zagora | OZG
+Zahedan | ZAH
+Zakynthos | ZTH | Zakynthos "Dionysios Solomos"
+Zamboanga | ZAM
+Zanzibar | ZNZ | Abeid Amani Karume
+Zaragoza | ZAZ
+Zenata | TLM | Zenata - Messali El Hadj
+Zgornji Brnik | LJU | Ljubljana Jože Pučnik
+Zhangjiajie | DYG | Zhangjiajie Hehua
+Zhanjiang | ZHA | Zhanjiang Wuchuan
+Zhengzhou | CGO | Zhengzhou Xinzheng
+Zhezkazgan | DZN | Zhezkazgan National
+Zhoushan | HSN | Zhoushan Putuoshan
+Zhuhai | ZUH | Zhuhai Jinwan
+Zurich | ZRH

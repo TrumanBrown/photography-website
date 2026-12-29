@@ -1,0 +1,938 @@
+# The 50 biggest fast food chains in the US by US sales, most first. QSR magazine, the QSR 50, 2025.
+McDonald's | Mickey D's | McD | Maccas
+Starbucks | Starbucks Coffee | Sbux
+Chick-fil-A | CFA
+Taco Bell
+Dunkin' | Dunkin Donuts
+Wendy's
+Chipotle | Chipotle Mexican Grill
+Burger King | BK
+Domino's | Domino's Pizza
+Subway | Subways
+Panda Express | Panda
+Panera | Panera Bread
+Popeyes
+Raising Cane's | Cane's
+Wingstop
+Sonic | Sonic Drive-In
+Pizza Hut
+Dairy Queen | DQ
+KFC | Kentucky Fried Chicken | Kentucky Fried
+Whataburger
+Arby's
+Jersey Mike's | Jersey Mike's Subs
+Jack in the Box
+Culver's
+Papa Johns | Papa Johns Pizza
+Little Caesars | Little Caesars Pizza
+Zaxbys
+Jimmy John's | JJ
+In-N-Out Burger | In-N-Out | In and Out
+Five Guys | 5 Guys | Five Guys Burgers
+Dutch Bros | Dutch Bros Coffee | Dutch Brothers
+Hardee's
+Bojangles
+Shake Shack
+Tropical Smoothie Cafe | Tropical Smoothie
+Crumbl | Crumbl Cookies
+Carl's Jr. | Carls Junior
+QDOBA
+Firehouse Subs | Firehouse
+7 Brew | 7 Brew Coffee | Seven Brew
+CAVA | Cava Grill
+El Pollo Loco | Pollo Loco
+Marco's Pizza | Marco's
+Freddy's | Freddy's Frozen Custard & Steakburgers | Freddy's Steakburgers | Freddys Frozen Custard
+McAlister's Deli | McAlister's
+Nothing Bundt Cakes | Bundt Cakes
+Dave's Hot Chicken | Dave's
+Del Taco
+Church's Chicken | Church's Texas Chicken | Church's
+Scooter's Coffee | Scooter's
+
+## Known, and not in the ranking above
+2 Bros. Pizza
+4Fingers Crispy Chicken
+7-Eleven
+7 Leaves Cafe
+7th Street Burger
+85C Bakery
+A&W
+A&W Restaurants
+Abbott's Frozen Custard
+Aglamesis Bro's
+Agora
+Al Tazaj
+Albaik
+America's Incredible Pizza Company
+Amigos
+Ampm
+AmRest
+Amy's Ice Creams
+&pizza
+Andy's Frozen Custard
+Angelo Brocato's
+Angry Chickz
+Anthony's Pizza
+Antone's Famous Po' Boys
+Applebee's = Applebee's is a sit-down chain, so it isn't counted
+Arctic Circle
+Arctic Circle Restaurants
+Arni's Restaurant
+Aroma Joe's
+Arthur Treacher's
+Atlanta Bread Company
+Au Bon Pain
+Auntie Anne's
+Aurelio's Pizza
+Austin's Homemade Ice Cream
+Azzip Pizza
+B&K Rootbeer
+Back Yard Burgers
+Bahama Breeze = Bahama Breeze is a sit-down chain, so it isn't counted
+Baja Fresh
+Baker's Drive-Thru
+Barberitos
+Barburrito
+Bareburger
+Baskin-Robbins
+Beard Papa's
+Bearno's
+Beef-A-Roo
+Belchicken
+Bellemonte Silk Mill
+Belles Hot Chicken
+Bembos
+Ben & Bill's Chocolate Emporium
+Ben & Jerry's
+Benihana = Benihana is a sit-down chain, so it isn't counted
+Bennigan's = Bennigan's is a sit-down chain, so it isn't counted
+Bertucci's = Bertucci's is a sit-down chain, so it isn't counted
+Bess Eaton
+Beurger King Muslim
+Biff Burger
+Big Apple Bagels
+Big Bite Submarines
+Big Chicken
+Big Gay Ice Cream
+Big John Steak & Onion
+Big Mama's & Papa's Pizzeria
+Big Mario's Pizza
+Big Rooster
+Biggby Coffee | Biggby
+Bill Gray's
+Biscuitville
+BJ's Restaurant | BJ's Brewhouse = BJ's Restaurant is a sit-down chain, so it isn't counted
+Black Bear Diner = Black Bear Diner is a sit-down chain, so it isn't counted
+Black Rock Coffee | Black Rock Coffee Bar
+Blackjack Pizza
+Blake's Lotaburger
+Blank Street Coffee
+Blaze Pizza
+Blimpie
+Blimpy Burger
+Blue Bottle
+Blue Bottle Coffee
+Blue State Coffee
+Bluestone Lane
+Bob Evans = Bob Evans is a sit-down chain, so it isn't counted
+Bob Evans Restaurants
+Bob's
+Bob's Famous Ice Cream
+Bonchon
+Bonefish Grill = Bonefish Grill is a sit-down chain, so it isn't counted
+Bored & Hungry
+Boston Market
+Boston Pizza
+Brasil
+Braum's
+Brigham's Ice Cream
+The Brothers Three
+Brown's Chicken & Pasta
+Bruegger's
+Bruegger's Bagels
+Bruster's Ice Cream
+Bruxie
+Bubba Gump = Bubba Gump is a sit-down chain, so it isn't counted
+Buc-ee's
+Buddy's Pizza
+Buffalo Wild Wings | BWW | B Dubs = Buffalo Wild Wings is a sit-down chain, so it isn't counted
+Buffalo Wings & Rings
+Bumpers Drive-In
+Burger Baron
+Burger Chef
+Burger Lounge
+Burger Machine
+Burger Queen
+Burger Street
+Burger Time
+Burgeranch
+BurgerFi
+Burgerim
+Burgers Bar
+Burgerville
+Burgs
+BurritoVille
+Bush's Chicken
+Cabot's Ice Cream and Restaurant
+Cafe Barbera
+Café du Monde
+Café Pamplona
+Cafe Rio
+CAFFENIO
+California Fried Chicken
+California Pizza Kitchen | CPK = California Pizza Kitchen is a sit-down chain, so it isn't counted
+Cameron's Coffee
+Campo's
+Capital Grille = Capital Grille is a sit-down chain, so it isn't counted
+Capriotti's
+Capriotti's Sandwich Shop
+Captain D's
+Caribou Coffee | Caribou
+Carl's Ice Cream
+Carrabba's = Carrabba's is a sit-down chain, so it isn't counted
+Carrols
+Carrows
+Carvel
+Casey's
+Casper's Ice Cream
+Cassano's Pizza King
+Champy's Famous Fried Chicken
+Chargrill Charlie's
+Charleys
+Charleys Cheesesteaks
+Charlie's Sandwich Shoppe
+Checkers
+Checkers and Rally's
+Cheddar's = Cheddar's is a sit-down chain, so it isn't counted
+Cheeburger Cheeburger
+Cheesecake Factory = Cheesecake Factory is a sit-down chain, so it isn't counted
+Chefette
+Chester's
+Chevys = Chevys is a sit-down chain, so it isn't counted
+Chicken Cottage
+Chicken Delight
+Chicken Express
+Chicken George
+Chicken in the Rough
+Chicken Licken
+Chicken Republic
+The Chicken Rice Shop
+Chicken Shack
+Chicken Treat
+Chick'nCone
+Chili's = Chili's is a sit-down chain, so it isn't counted
+Chooks-to-Go
+Chopt
+Chronic Tacos
+Chuck E. Cheese = Chuck E. Cheese is a sit-down chain, so it isn't counted
+Chuck E. Cheese Pizza
+Cicis = Cicis is a sit-down chain, so it isn't counted
+Cicis Pizza
+Cinnabon
+Cinnaholic
+Circle K
+City Barbeque
+Claim Jumper = Claim Jumper is a sit-down chain, so it isn't counted
+Clean Eatz
+Clover Food Lab
+Cluck-U Chicken
+Coco's Bakery
+The Coffee Bean & Tea Leaf | Coffee Bean
+Coffee Beanery
+The Coffee Groundz
+Coffeed
+Cold Stone Creamery | Cold Stone
+Colectivo Coffee Roasters
+Cook Out
+Cooper's Hawk = Cooper's Hawk is a sit-down chain, so it isn't counted
+Corner Bakery
+Corner Bakery Cafe
+Cosi
+CosMc's
+Costa Vida
+Costco Food Court
+Cottage Inn Pizza
+The Counter
+Counter Culture Coffee
+Cousins Subs
+Cracker Barrel = Cracker Barrel is a sit-down chain, so it isn't counted
+Crank and Boom Ice Cream
+Crazy Mocha Coffee Company
+Crisp & Green
+Crispers
+Crown Burgers
+Crumbs and Whiskers
+Culver's Frozen Custard
+Cupbop
+Cuppy's Coffee
+Curry House
+Curry Up Now
+Dairy Store
+Dalessandro's Steaks
+D'Angelo
+D'Angelo Grilled Sandwiches
+Dave & Buster's = Dave & Buster's is a sit-down chain, so it isn't counted
+Daylight Donuts
+Dee's Drive-In
+Denny's = Denny's is a sit-down chain, so it isn't counted
+DiBella's
+Dickey's Barbecue Pit | Dickey's
+Dick's Drive-In | Dicks
+Dicos
+Diedrich Coffee
+Dig
+Dion's
+Dippin' Dots
+Dixie Lee Fried Chicken
+Dixy Chicken
+Dom Dom
+Donatos
+Donatos Pizza
+Druther's
+Duchess
+Duck Donuts
+Dunn Brothers Coffee
+Eagle Coffee Shoppe
+Earl of Sandwich
+Earth Burger
+East of Chicago Pizza
+Eatza Pizza
+Eegee's
+Eighth Step Coffee House
+Einstein Bros. Bagels
+Einstein Bros. | Einstein Bagels
+El Jannah
+El Mesón Sándwiches
+El Taco Tote
+El Torito = El Torito is a sit-down chain, so it isn't counted
+Elephant Bar = Elephant Bar is a sit-down chain, so it isn't counted
+Elevation Burger
+Emack & Bolio's
+Erbert & Gerbert's
+Everyman Espresso
+Everytable
+Extreme Pita
+Extreme Pizza
+Ezell's
+Ezell's Chicken
+Famous Dave's = Famous Dave's is a sit-down chain, so it isn't counted
+Farmer Boys
+Fatburger
+Fazoli's
+FEBO
+Federal Donuts
+Fellini's Pizza
+Fergburger
+Figaro's Pizza
+Firestorm Books & Coffee
+First Watch = First Watch is a sit-down chain, so it isn't counted
+Flame Broiler
+Flav's Fried Chicken
+Flying Star
+Fogo de Chao = Fogo de Chao is a sit-down chain, so it isn't counted
+Foosackly's
+Fosters Freeze
+Four Seas Ice Cream
+Fox's Pizza Den
+Foxtail Coffee
+The Freaky Bean Coffee Company
+Freshii
+Freshness Burger
+Friendly's = Friendly's is a sit-down chain, so it isn't counted
+Frisby
+Frostop
+Fryer's
+Fuddruckers
+Fuzzy's Taco Shop | Fuzzy's
+Garbanzo
+G.D. Ritzy's
+Geno's Steaks
+Geprek Bensu
+Geri's Hamburgers
+Gilles Frozen Custard
+Gino's East
+Gino's Hamburgers
+Gino's Pizza and Spaghetti
+Giordano's
+Giovanni's Pizza
+Gloria Jean's
+Gloria Jean's Coffees
+Godfather's Pizza
+Gold Star Chili
+Golden Chick
+Golden Corral = Golden Corral is a sit-down chain, so it isn't counted
+Golden Krust
+Golden Skillet
+Gong Cha
+Good Times
+Good Times Burgers & Frozen Custard
+Graeter's
+Grandy's
+Great American Cookies
+Great Wraps
+Green Burrito
+Gregorys Coffee
+Griff's Hamburgers
+Grill'd
+The Grilled Cheese Truck
+Grimaldi's Pizzeria
+Grotto Pizza
+Grounds for Coffee
+Gumby's Pizza
+Guthrie's
+Guzman y Gomez
+H. Salt Esq. Fish & Chips
+Haagen-Dazs
+Habit Burger & Grill
+The Habit | Habit Burger | The Habit Burger Grill
+The Halal Guys
+Halo Burger
+Hamburger Stand
+Hamburguesas El Corral
+Handel's
+Handel's Homemade Ice Cream & Yogurt
+Happy Joe's
+Happy's Pizza
+Hard Rock Cafe = Hard Rock Cafe is a sit-down chain, so it isn't counted
+Harold's Chicken Shack
+Hartz Chicken
+Harvey's
+Hattie B's
+Heart Attack Grill
+Heine Brothers'
+Henry's Hamburgers
+Hero Certified Burgers
+Herrell's Ice Cream
+Hesburger
+Hey Chicken!
+High's Dairy Store
+Hires Big H
+HNT Chicken
+Home Run Inn
+Honey Baked Ham
+Hooters = Hooters is a sit-down chain, so it isn't counted
+Hopdoddy
+Hot Lips Pizza
+Hot 'n Now
+House of Flavors
+Howlin' Ray's
+Huddle House = Huddle House is a sit-down chain, so it isn't counted
+Huey Magoo's
+Human Bean
+Hungry Howie's
+Hungry Howie's Pizza
+Hungry Jack's
+Hungry Lion
+Hunt Brothers Pizza
+I Can't Believe It's Yogurt!
+Ian's Pizza
+IHOP = IHOP is a sit-down chain, so it isn't counted
+Ikea
+Ike's Love & Sandwiches
+Imo's Pizza
+Insomnia Cookies | Insomnia
+Intelligentsia Coffee & Tea
+Island Creamery
+Islands | Islands Fine Burgers = Islands is a sit-down chain, so it isn't counted
+Ivar's
+Izzy's Pizza
+J&G Fried Chicken
+Jack's
+Jahn's
+Jamba
+Jamba Juice
+James Coney Island
+Jammin' Java
+Jason's Deli
+Java Barn
+Java City
+Jeni's
+Jeni's Splendid Ice Creams
+Jerry's Subs & Pizza
+Jet's Pizza | Jets
+Jimboy's Tacos
+Jim's South Street
+Jim's Steaks
+Jittery Joe's
+Joella's Hot Chicken
+Joe's Crab Shack = Joe's Crab Shack is a sit-down chain, so it isn't counted
+Joe's Steaks + Soda Shop
+Johnny Rockets
+John's Incredible Pizza Company
+John's Roast Pork
+Jollibee
+Juan Pollo
+Juewei Duck Neck
+Juice It Up!
+Just Salad
+KaleidoScoops
+Karen's Diner
+Kelly's Roast Beef
+Kennedy Fried Chicken
+Kenny Rogers Roasters
+Kewpee
+Kidd Valley
+Kilwins
+Klenger Burger
+KLG
+Kline's Dairy Bar
+Koi Palace
+Koo Koo Roo
+Kopp's Frozen Custard
+Krispy Kream Drive-In
+Krispy Kreme
+Krispy Krunchy Chicken
+Krystal
+Kung Fu Tea
+Kyochon
+L&L Hawaiian Barbecue | L&L
+La Colombe Coffee Roasters
+La Prima Espresso Company
+La Salsa
+Lake McDonald Lodge Coffee Shop
+Lappert's
+Larkburger
+LaRosa's = LaRosa's is a sit-down chain, so it isn't counted
+LaRosa's Pizzeria
+Larry's Giant Subs
+Laya Burger
+Layne's
+Le Pain Quotidien
+Ledo Pizza
+Leeann Chin
+Lee's Famous Recipe Chicken
+Lee's Sandwiches
+Lemonade
+Lenny's
+Lennys Grill & Subs
+Leon's Frozen Custard
+Leopold's Ice Cream
+Lick's Homeburgers
+Lion's Choice
+Little Big Burger
+Little Greek
+Logan's Roadhouse = Logan's Roadhouse is a sit-down chain, so it isn't counted
+Lollicup Coffee & Tea
+Long John Silver's
+LongHorn Steakhouse | Longhorn = LongHorn Steakhouse is a sit-down chain, so it isn't counted
+Lotteria
+Lou Malnati's Pizzeria
+Louisiana Famous Fried Chicken
+Luckin Coffee | Luckin
+LYFE Kitchen
+MacDavid
+Mad Mex
+Mad Pizza
+MaDonal
+Maggiano's = Maggiano's is a sit-down chain, so it isn't counted
+MaggieMoo's Ice Cream and Treatery
+The Magic Pan
+Maid-Rite
+The Main Point
+Manchu Wok
+Mang Inasal
+Manhattan Bagel
+Marble Slab Creamery | Marble Slab
+Margie's Candies
+Marie Callender's = Marie Callender's is a sit-down chain, so it isn't counted
+Marion's Piazza
+Marrybrown
+Martin's BBQ
+Mary Brown's
+Matari Coffee
+Maui Tacos
+Max Hamburgers
+Max's Restaurant
+Max's Steaks
+Mazzio's
+McCafé
+Mellow Mushroom
+Mel's Drive-In
+Menchie's
+Menchie's Frozen Yogurt
+Metro
+Miami Grill
+Mighty-O Donuts
+Mighty Taco
+Milio's Sandwiches
+Miller's Ale House = Miller's Ale House is a sit-down chain, so it isn't counted
+Milo's
+Milo's Hamburgers
+Mimi's Cafe = Mimi's Cafe is a sit-down chain, so it isn't counted
+Mission BBQ
+Mister Donut
+Mister Softee
+Mister York
+MOD Pizza
+Moe's Italian Sandwiches
+Moe's Southwest Grill | Moe's
+Mom's Touch
+Monical's Pizza
+Mooyah
+Morning Call Coffee Stand
+Morton's = Morton's is a sit-down chain, so it isn't counted
+MOS Burger
+Mostaza
+Motley Coffeehouse
+Moto Pizza
+Mountain Mike's Pizza
+Mr. Gatti's Pizza
+Mr. Goodcents | Goodcents
+Mr. Sub
+MrBeast Burger
+Mrs. Fields
+Mrs. Winner's Chicken & Biscuits
+Nando's
+Nathan's Famous | Nathan's
+Nation's Giant Hamburgers
+Native Foods Cafe
+Naugles
+Nekter
+Nelson's Ice Cream
+Newk's Eatery | Newks
+Newport Creamery
+Next Level Burger
+Noah's Bagels
+Noble Roman's
+Noodle Box
+Noodles & Company
+Nu Way Cafe
+Nu-Way Weiners
+Oberweis Dairy
+O'Charley's = O'Charley's is a sit-down chain, so it isn't counted
+Old Chicago
+Old Spaghetti Factory = Old Spaghetti Factory is a sit-down chain, so it isn't counted
+Olive Garden = Olive Garden is a sit-down chain, so it isn't counted
+On the Border = On the Border is a sit-down chain, so it isn't counted
+Onyx Coffee Lab
+Oporto
+Orange Julius
+Orange Leaf
+Original Pantry Cafe
+Original Tommy's
+Outback Steakhouse | Outback = Outback Steakhouse is a sit-down chain, so it isn't counted
+P. Terry's
+Pagliacci Pizza
+Pal's
+Pancheros Mexican Grill
+Papa Gino's
+Papa Murphy's
+Paradise Bakery & Café
+Paris Baguette
+Parisi Coffee
+Pat's King of Steaks
+Pat's Pizza
+Patxi's Chicago Pizza
+PDQ
+Peaberry Coffee
+Peet's Coffee | Peet's
+Pei Wei
+Penguin Point
+Penn State Berkey Creamery
+Penn Station | Penn Station East Coast Subs
+People's place
+Perkins = Perkins is a sit-down chain, so it isn't counted
+Perkins Restaurant & Bakery
+Peter Piper Pizza
+Petro's Chili & Chips
+P.F. Chang's = P.F. Chang's is a sit-down chain, so it isn't counted
+Philz
+Philz Coffee
+Piada Italian Street Food
+Pick Up Stix
+Pickl
+Pie Five
+Pieology
+Pietro's Pizza
+Pinkberry
+Pioneer Chicken
+Pistacia Vera
+Pita Pit
+Pizza Boli's
+Pizza Factory
+Pizza Fusion
+Pizza Inn
+Pizza My Heart
+Pizza Patrón
+Pizza Ranch
+Pizza Schmizza
+Pizza Studio
+PJ's Coffee
+Planet Hollywood
+Planet Smoothie
+Planet Sub
+Playa Bowls
+Pluckers
+Pollo Campero
+Pollo Campestre
+Pollo Tropical
+Ponderosa = Ponderosa is a sit-down chain, so it isn't counted
+Popeyes Louisiana Kitchen
+Port City Java
+Port of Subs
+Portillo's
+Portillo's Restaurants
+Postcrypt Coffeehouse
+Potbelly
+Potbelly Sandwich Shop
+Pret a Manger | Pret
+Pretzelmaker
+Primanti Bros.
+Primo Hoagies
+Proud Mary Coffee
+Pudgie's
+Pup 'N' Taco
+Q Burger
+Qahwah House
+Quick
+QuickChek
+Quickly
+QuikTrip
+Quiznos
+The Quorum
+Rainforest Cafe = Rainforest Cafe is a sit-down chain, so it isn't counted
+Raising Cane's Chicken Fingers
+Rally's
+Rax Roast Beef
+Ray's Hell Burger
+Rebecca's Cafe
+Red Barn
+Red Burrito
+Red Emma's
+Red Lobster = Red Lobster is a sit-down chain, so it isn't counted
+Red Mango
+Red Robin = Red Robin is a sit-down chain, so it isn't counted
+Red Rooster
+Regina Pizzeria
+Revelator Coffee
+Richeese Factory
+Rita's Italian Ice | Rita's
+Robeks
+Roberto's Taco Shop
+Rocketown
+Rocky Rococo
+Rolls
+Roly Poly
+Romano's Macaroni Grill | Macaroni Grill = Romano's Macaroni Grill is a sit-down chain, so it isn't counted
+Rosati's
+Roscoe's House of Chicken 'N Waffles
+Rostic's
+Roti
+Rotolo's Pizzeria
+Round Table Pizza | Round Table
+Roy Rogers
+Roy Rogers Restaurants
+Royal Castle
+Royal Ice Cream sit-in
+Rubio's
+Rubio's Coastal Grill
+Ruby Tuesday = Ruby Tuesday is a sit-down chain, so it isn't counted
+Rudy's Country Store and Bar-B-Q
+Runza
+Russo's New York Pizzeria
+Rusty Taco
+Ruth's Chris = Ruth's Chris is a sit-down chain, so it isn't counted
+Salad and Go
+Saladworks
+Sal's Pizza
+Salsarita's
+Salsarita's Fresh Mexican Grill
+Salsas Fresh Mex
+Salt & Straw
+Salumeria Biellese
+Sammy's Pizza
+Sand Mountain Coffee House
+Sandella's Flatbread Café
+Sanders Confectionery
+Sandy's
+Sarku Japan
+Sarris Candies
+Sausalitos
+Saxbys Coffee
+Sbarro
+Schlotzsky's
+Scores
+SCR
+Seasons 52 = Seasons 52 is a sit-down chain, so it isn't counted
+Seattle's Best
+Serious Pie
+Serrano
+Sexy Pizza
+Shake's Frozen Custard
+Shakey's Pizza
+Sheetz
+Sheetz-Wawa rivalry
+Shipley Do-Nuts | Shipley's
+Shoney's = Shoney's is a sit-down chain, so it isn't counted
+Simon's Burger
+Sir Pizza
+Sizzle Pie
+Sizzler = Sizzler is a sit-down chain, so it isn't counted
+Skippers Seafood & Chowder House
+Skyline Chili
+SliceWorks
+Slim Chickens
+Smashburger
+Smashy
+Smithfield's Chicken 'N Bar-B-Q
+Smokey Bones
+Smoothie King
+Snappy Tomato Pizza
+SomiSomi Soft Serve & Taiyaki
+Sonny's BBQ
+Sonny's Famous Steaks
+Southern Fried Chicken
+Southern Maid Donuts
+Spangles
+SPB Hospitality
+Speedway
+Spelunker's Frozen Custard & Cavern Burgers
+Spinx
+Spudbar
+Starburger
+Steak Escape
+Steak 'n Shake Diner = Steak 'n Shake Diner is a sit-down chain, so it isn't counted
+Steak 'n Shake | Steak and Shake
+Stealth Starbucks
+Steers
+Steve's Prince of Steaks
+Stewart's Restaurants
+Straw Hat Pizza
+Strickland's Frozen Custard
+Stumptown Coffee Roasters
+Submarina
+SugarBun
+Super Duper Burgers
+SuperDeluxe
+Surf City Squeeze
+Sweet Frog
+Sweetfin Poke
+Sweetgreen
+Swensen's
+Swensons
+Swig
+Taco Bell Express
+Taco Bueno
+Taco Bus
+Taco Cabana
+Taco del Mar
+Taco John's
+Taco Maker
+Taco Mayo
+Taco Tico
+Taco Time
+Taco Time Northwest
+Tastee-Freez
+Tasti D-Lite
+Tastien
+Tasty Burger
+Tazza d'Oro
+TCBY
+Teavana
+Ted Drewes
+Ted's Hot Dogs
+Tender Greens
+Teriyaki Madness
+Texadelphia
+Texas Roadhouse = Texas Roadhouse is a sit-down chain, so it isn't counted
+Texas Tavern
+TGI Fridays | TGIF | Fridays = TGI Fridays is a sit-down chain, so it isn't counted
+Thrifty Ice Cream
+Tijuana Flats
+Tim Hortons
+Timber Pizza
+Tipsy Scoop
+Tito's Tacos
+T.J. Cinnamons
+TKK Fried Chicken
+Togo's
+Tom Wahl's
+Tom's BaoBao
+Tom's Ice Cream Bowl
+Tony Luke's
+Toppers Pizza
+Torchy's Tacos | Torchy's
+Torrefazione Italia
+Toscanini's
+Tous Les Jours
+Tropical Hut
+Tropical Sno
+Tubby's
+Tully's
+Tutta Bella Neapolitan Pizzeria
+Tutti Frutti Frozen Yogurt
+Twin Peaks = Twin Peaks is a sit-down chain, so it isn't counted
+Twistee Treat
+Two Boots
+Two Pesos
+Two Roosters Ice Cream
+Uncle Maddio's Pizza Joint
+Uno Pizzeria & Grill
+Uno Pizzeria = Uno Pizzeria is a sit-down chain, so it isn't counted
+The Unseen Bean
+Upper Crust
+Upper Crust Pizzeria
+Valpo Velvet
+Van Leeuwen Ice Cream
+The Varsity
+The Vault
+VeganBurg
+Via Tribunali
+The Village Cafe DC
+Village Inn = Village Inn is a sit-down chain, so it isn't counted
+Vocelli Pizza
+Voodoo Doughnut
+Waba Grill
+Waffle House = Waffle House is a sit-down chain, so it isn't counted
+Wahlburgers
+Wahoo's
+Ward's
+Wawa
+Wayback Burgers
+We, the Pizza
+Webers
+Wetson's
+Wetzel's Pretzels | Wetzel's
+Which Wich
+White Castle
+White Tower Hamburgers
+Whitey's Ice Cream
+Wienerschnitzel
+Wienerwald
+Wild Willy's
+Wild Wing Restaurants
+Wilson's Sandwich Shop
+Wilton Candy Kitchen
+Wimpy
+Winchell's Donuts
+Wing Zone
+WingStreet
+Winky's
+Yard House = Yard House is a sit-down chain, so it isn't counted
+YaYa's Flame Broiled Chicken
+Yogi Bear's Honey Fried Chicken
+Yogurtland
+Yoshinoya
+Your Pie
+Yum-Yum Donuts
+Yumilicious
+Z-Burger
+Zachary's Chicago Pizza
+Zaharakos Ice Cream Parlor
+Zambrero
+Zankou Chicken
+Zantigo
+Zesto Drive-In
+Zippy's
+Zip's
+Zip's Drive-in
+Zoe's Kitchen
+Zpizza
+
+## Fair to try and not counted, so they cost nothing
+Yum! Brands | Yum = Yum owns KFC, Pizza Hut and Taco Bell. Name one of them.
+Inspire Brands = That's an owner of chains. Name one of its chains.
+Restaurant Brands International | RBI = That's an owner of chains. Name one of its chains.
+Darden = That's an owner of chains. Name one of its chains.
+CKE = CKE owns Hardee's and Carl's Jr. Name one of them.
