@@ -1120,6 +1120,8 @@ def rivers_field(cfg, W, H, dark, r0):
 
 COUNTRIES = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries_usa.geojson"
 
+STATES = COUNTRIES.replace("admin_0_countries_usa", "admin_1_states_provinces_lakes")
+
 
 def borders_field(cfg, W, H, dark):
     """One country and the ones it touches (Natural Earth 1:10m, public domain):
@@ -1130,8 +1132,9 @@ def borders_field(cfg, W, H, dark):
     islands wholly past `north` or `west` are left out."""
     from rivers import fetch
 
-    path = CACHE / "sources" / "naturalearth" / COUNTRIES.rsplit("/", 1)[1]
-    feats = json.loads(fetch(COUNTRIES, path).read_text())["features"]
+    url, key = (STATES, "name") if cfg.get("states") else (COUNTRIES, "ADMIN")
+    path = CACHE / "sources" / "naturalearth" / url.rsplit("/", 1)[1]
+    feats = json.loads(fetch(url, path).read_text())["features"]
     lat0, lon0 = np.radians(cfg["lat"]), cfg["lon"]
     ss = 3
     big = (W * ss, H * ss)
@@ -1147,7 +1150,7 @@ def borders_field(cfg, W, H, dark):
         return np.column_stack([big[0] / 2 + x * scale, big[1] / 2 - y * scale])
 
     def shape(name):
-        g = next(f for f in feats if f["properties"]["ADMIN"] == name)["geometry"]
+        g = next(f for f in feats if f["properties"][key] == name)["geometry"]
         polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         m = np.zeros(big[::-1], np.uint8)
         for rings in polys:

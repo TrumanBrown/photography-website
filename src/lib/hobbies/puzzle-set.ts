@@ -39,10 +39,15 @@ export const SET: readonly SetPuzzle[] = [
   { slug: "out-of-place", name: "Out of place", best: 5000 },
   { slug: "how-high", name: "How high", best: 5000 },
   { slug: "downstream", name: "Downstream", best: 5000 },
-  { slug: "earth-day", name: "One day on Earth", best: 5000 },
   {
     slug: "good-neighbors",
     name: "Good neighbors",
+    best: 5000,
+    since: "2026-12-29",
+  },
+  {
+    slug: "state-lines",
+    name: "State lines",
     best: 5000,
     since: "2026-12-29",
   },

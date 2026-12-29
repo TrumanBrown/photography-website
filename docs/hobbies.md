@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands, five daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream and One day on Earth are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
+> Status: the shell, six islands, six daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream, Good neighbors and State lines are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
 
 ---
 
@@ -160,7 +160,6 @@ Clicking a hobby card, on `/hobbies/` or in the home page's band, plays a short 
 | Out of place     | The red finder box closes on the swan. It throws its neck up, opens its wings and flies off home along a dotted line, a tape counting the miles under it, and the page opens along its trail.                                                | [out-of-place](../src/lib/scenes/out-of-place.ts) |
 | How high         | Mount Rainier, cut through its summit, sinks below sea level and climbs back out a 1,000 m band at a time against a gauge. A flag plants on top, sea level rises up the screen and the page opens under it.                                  | [how-high](../src/lib/scenes/how-high.ts)         |
 | Downstream       | Every river in the Mississippi's basin fills, the headwaters first, down to the Gulf. The finder box locks on where it reaches the sea, and the page opens out from there.                                                                   | [downstream](../src/lib/scenes/downstream.ts)     |
-| One day on Earth | NOAA-20 paints in the side of the globe the day hasn't reached, a pole-to-pole strip an orbit. The finder box snaps onto Typhoon Hagibis with the date under it, and the page opens along the last strip.                                    | [earth-day](../src/lib/scenes/earth-day.ts)       |
 | What was that?   | The coati has a sniff, looks up and bolts off the left while a camera's frame chases it and shuts too late: all the picture gets is its tail. The page opens behind it.                                                                      | [coati](../src/lib/scenes/coati.ts)               |
 | Leaf or bug?     | The leaf sways in the wind, crouches and jumps off the top of the screen, and the page opens behind it.                                                                                                                                      | [katydid](../src/lib/scenes/katydid.ts)           |
 | Sea to Everest   | The yak lifts its head for a look, leans back and trots off the right of the screen, its long hair swinging. The page opens behind it.                                                                                                       | [yak](../src/lib/scenes/yak.ts)                   |
@@ -561,7 +560,7 @@ as it ends (`rememberToday` in puzzle-daily.ts, one `puzzles-today-v1` key in lo
 cards read that (`fillToday`), since turning a puzzle's own saved progress into points would take
 its rules and data. The four drawings after Narrow nature's globe each show what the game asks: a
 black swan in Shanghai (a real stowaway), Mount Rainier cut through at the summit with a line every
-3,000 ft, the Mississippi and every river in it, and one day's clouds over the Pacific.
+3,000 ft, the Mississippi and every river in it, and a country with the ones it touches.
 
 **Today's six are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
 square before each card's line is empty until the puzzle's played, half full with a set left part way
@@ -617,261 +616,9 @@ The puzzles after Narrow nature share three files, so they look and behave like 
   `EPOCH` with `dailyRound` like the rest). More rounds come from a pool kept apart from the daily set, so they never spoil a
   future day. `backKey` is the "← Things to try" key at the end of every result: each puzzle's
   title panel, with its back key, goes away once the answer is up, and until 2026-11-30 a
-  finished round in Narrow nature, Downstream or One day on Earth could only be left with the
+  finished round in Narrow nature or Downstream could only be left with the
   browser's Back. A new puzzle's result carries it too. Out of place needs none, because its
   title panel comes back for the set's result.
-
-### One day on Earth
-
-The whole Earth as NOAA-20's VIIRS camera saw it on one day, and you guess the date. It's at
-`/hobbies/earth-day/` (`order` 4). The pictures are NASA GIBS corrected reflectance in true color,
-never relabelled or recolored. Three close-ups cost 600 points each, always in this order: both
-poles side by side, a continent, then one telling place (a hurricane, a sea freezing or melting,
-and on the first fifteen days a smoke pall, dust or fog). You turn a year dial to a date and lock
-it in. Truman on it (2026-11-28): "build one day on earth, but i think it will need some work
-later on", so this is a first version.
-
-**Files**
-
-- [src/components/hobbies/EarthDay.astro](../src/components/hobbies/EarthDay.astro): the markup
-  and a namespaced global style block (`ed-`). The root's states are `ed-phone`, `ed-side`,
-  `ed-short`, `ed-low` (a laptop under 960 px tall), `ed-done`, `ed-carded`, `ed-more` and
-  `ed-loading`, never Narrow nature's `is-phone` and `is-done`, because every hobby page loads
-  DayList.astro's global styles and its `.dl.is-phone .dl-ui > *` rule turned every panel
-  `position: relative` in WebKit's first test.
-- [src/lib/hobbies/earth-day.ts](../src/lib/hobbies/earth-day.ts): the page. Layout, the view
-  (a canvas at 1.5, 2 or 3 CSS px a pixel, like the map), the close-ups, the dial, the answer, the
-  card, Today's day and More days, and the sounds.
-- [src/lib/hobbies/earth-day-rules.ts](../src/lib/hobbies/earth-day-rules.ts): the pure parts,
-  tested in `earth-day.test.ts`: the dial's calendar, scoring, tiers, which weekly picture the
-  scrub shows, where each picture lives (`paths`, `MORE_BASE`), saved progress for both, the More
-  line and the share text.
-- [scripts/earth-day-days.json](../scripts/earth-day-days.json): the daily set, in the order it
-  plays. The first fifteen days carry their own close-ups and hand-checked notes; every day after
-  them is a date only. [scripts/earth-day-more.json](../scripts/earth-day-more.json): the More
-  pool, dates only.
-- [scripts/build-earth-day.mjs](../scripts/build-earth-day.mjs) (`npm run build:earth-day`)
-  fetches the pictures and the data, checks every picture, picks close-ups and writes the notes
-  for the computed days, and writes both sets.
-  [scripts/earth-day-data.mjs](../scripts/earth-day-data.mjs) holds its pure parts (the sun, sea
-  ice, storms, the close-ups, the missing-swath check, the notes and their copy check), tested in
-  `earth-day-data.test.mjs`.
-- [src/lib/hobbies/earth-day.json](../src/lib/hobbies/earth-day.json) (the daily set, in the
-  page bundle) and [src/lib/hobbies/earth-day-more.json](../src/lib/hobbies/earth-day-more.json)
-  (the More pool, its own chunk, loaded when More days opens).
-
-**Today's day and More days.** They work as Narrow nature's do, with the same words. Today's day
-is the same for everyone and shareable. More days deals up to ten more a day per browser
-(`MORE_PER_DAY`) from the More pool, which never shares a day with the daily set, so an extra
-can't spoil a future daily round. The builder refuses to write if the two share a date, and a
-test checks it. `pickMore` and `startMore` (puzzle-daily.ts) deal a day this browser has never
-started before any repeat. The title panel has "Today's day" and "More days" keys in a radio group
-(`initUnderlineTabs`), with the date line beside them: "No. 3 · November 28" on Today's day, "Day
-3 of 10 today" on More days. The card offers the next of today's five, "More days" and "Copy result" on the daily,
-"Next day" and "Today's day" on an extra until the tenth, which shows the day's total ("That's all
-ten for today, 31,200 points. Ten more turn up tomorrow") and "Today's day". Extras have no share.
-Every card ends with "← Things to try". On a laptop the three keys stack in the card's right
-column and the note ("A new day turns up tomorrow", or the More count) sits under the score's
-parts; on a phone the keys go two by two with the note beside Things to try (`homeParts` moves
-it). The laptop layout keeps 190 px under the view for the card (`CARD_H`) and centres the view
-and the dial only as far as that allows; before 2026-11-30 the centring took about 40 px of it on
-a 1280x720 screen and pushed the note off the bottom.
-`/hobbies/earth-day/#more-days` opens on More days. Progress saves in `earth-day-v1` (today's day:
-close-ups bought, the dial, locked or not) and `earth-day-more-v1` (puzzle-daily's memory of what's
-been dealt and played, plus the More day on the board), so a reload in the middle of either puts
-the same round back as it was. A More day left half-played carries over as the next day's first.
-
-**The pictures.** The builder asks GIBS's WMS for layer
-`VIIRS_NOAA20_CorrectedReflectance_TrueColor` (no key), all equirectangular (EPSG:4326): the whole
-Earth at 1280 x 640, each close-up box at 1280 x 640, and each polar cap from 35° to the pole at
-2880 x 440, which it turns into a disc laid out like the polar grids (EPSG:3413 north, EPSG:3031
-south). It used to ask GIBS for the polar grids themselves, but GIBS's Antarctic grid draws open
-ocean pure black, which a player reads as night: 1 to 5% of every Antarctic view, even in January.
-Every picture ships as one AVIF, 576 x 288 at quality 56 (effort 2, which looked the same as effort
-7 at a thirtieth of the time), about 28 KB, half the old WebP pair: a laptop's view draws 400 to 570
-pixels across and a phone's about 250, and at those sizes the two read the same in side-by-side
-crops. Each year a round falls in has one picture a week from January 1 for the answer's scrub
-(512 x 256 and 320 x 160, quality 45). The page asks for a close-up's picture only once it's
-bought, and loads the scrub's weeks nearest your guess first (nearest the answer would tell anyone
-watching the network what it is).
-
-No picture is named by its date. Until 2026-11-28 they were (`day/2024-04-18.avif`), so opening
-the whole Earth's tile in a new tab, or the network tab, showed the answer before the guess. Every
-file is now named by an opaque id (`picId` in the builder: the first 12 hex of a SHA-256 of a fixed
-salt, the date and the kind of picture, `earth`, `c1` to `c3`, `frame-l`, `frame-s` or `howto`),
-and only the rounds' data maps a round to its ids (`pics`, the whole Earth first, then the close-ups;
-`frames` as `{ date, l, s }`; `howto` as `{ date, id }`). The salt is in the public repo, so this
-stops a peek, not someone set on reading the bundle, which holds the dates anyway. Renaming the
-pictures meant new versions: `public/earth-day/v3/` and `hobby-media/earth-day/v2/`.
-
-- Today's day plays from `public/earth-day/v3/`: 756 pictures, 15.7 MB, inside the puzzle's 20 MB
-  and 1,500 files. The builder refuses to write past that, and deletes older versions.
-- More days plays from the site's public Blob container,
-  `https://<blobHost>/hobby-media/earth-day/v2/` (`MORE_BLOB` in earth-day-rules.ts, built from
-  `blobHost` in site.config.ts; the host is already in the CSP's `img-src`). The builder writes the
-  pool's pictures outside the repo, to `~/.cache/puzzles/earth-day/out/v2/`, with the same names,
-  and `AZURE_STORAGE_ACCOUNT=<account> node scripts/upload-earth-day.mjs` uploads them from there
-  with immutable caching, skipping any already uploaded at the same size (`--dry-run` counts
-  them; it signs in with your `az login`). The build never deletes them: it only removes
-  blobs from the private `incoming` container. On the dev server
-  (`import.meta.env.DEV`) the page reads `/earth-day-more/v2/` instead: link the builder's folder
-  in with `ln -s ~/.cache/puzzles/earth-day/out public/earth-day-more` (gitignored). Every picture
-  loads with `crossOrigin = "anonymous"`, since the view reads its pixels for the dark and the
-  flash and a canvas can't read a Blob picture without CORS.
-
-Both folders are served immutable, so bump `VERSION` (daily) or `MORE_VERSION` (More, in the
-builder, earth-day-rules.ts and scripts/upload-earth-day.mjs together) whenever a picture changes.
-The first More pictures, named by date, are still in `hobby-media/earth-day/v1/`; nothing reads
-them now. NASA imagery has no
-copyright; the card's Sources footnote and How to play credit "NASA EOSDIS GIBS / Worldview".
-The black round the poles is where the sun was too low when the satellite passed, and the pale
-stripes over the oceans are sunglint along each orbit.
-
-**Checks on every picture.** Every picture of every round and every weekly picture goes through
-`gapShare`: a pixel counts as a missing swath when it's black (no data) where it can't be night,
-that is outside the dark cap round either pole. The cap's edge is the median latitude where the
-day's whole-Earth columns stop being black, with 4° of slack, and 16° within 20° of the date line,
-where the day's picture is stitched from orbits a day apart and the edge steps. Black specks under
-60 pixels (dark lakes) don't count, and a picture may have 0.02% at most. The old check only looked
-between 50° S and 50° N, and missed single missing granules over northern Europe and Russia
-(January 21, February 20 and March 21, 2023, all left out now). Most of October 2023 fails: NOAA-20
-lost swaths that month, so October's daily days come from 2024. A telling place more than 30% in the
-polar night is passed over for the next one, since its close-up would show too little. How to play's
-four 2025 pictures pass the same check (March 21 rather than the equinox itself, which has a gap).
-
-**Picking a computed day's close-ups.** Both poles, always. The telling place is the strongest
-storm active at hurricane strength (64 knots, 74 mph) that day in NOAA's IBTrACS best tracks, its
-box centered where the storm was when the satellite passed (about 13:25 local time) and sized to it
-(about four times its outermost closed isobar each way, 16° by 8° to 40° by 20°), named for the
-storm's own basin and sub-basin in IBTrACS ("The Gulf of Mexico", "The Bay of Bengal", "The western
-Pacific", "Northeast Australia"). A storm within 20° of the date line is skipped. With no storm, it's
-Hudson Bay, the Sea of Okhotsk or the Gulf of St. Lawrence if NSIDC shows its ice moving by 15% or
-more of its winter cover over the month before (freezing or melting), the one that moved most. Last
-comes a storm of 50 to 63 knots. A day with none of these isn't picked. The continent is North
-America, Asia or Europe, chosen by the date, never one that takes in the telling place, and the
-next one if its picture has a missing swath.
-
-**The notes and their sources.** Every computed day has three notes, each made from data, with its
-source and a link:
-
-- The sun: "The sun was overhead at 18.7° S at noon UTC, 36 days before the December solstice.
-  Antarctica was lit all round, and black reached down to about 61° N." The declination comes from
-  NOAA's solar equations (after Meeus), checked against Fred Espenak's solstice and equinox table
-  (it gives 23.44° at every solstice and 0.00° at every equinox from 2018 to 2024), the solstice
-  or equinox from Espenak's table, and the black is measured on the picture (the median latitude
-  where each column stops being black). On the hand-checked days the measure matches what was
-  written by hand: 58° S on May 14, 2023, 57° N on December 21, 2024.
-- The sea ice: NSIDC's Sea Ice Index version 4, daily extent and its five-day average. Within three
-  days of a year's smallest or biggest five-day average it says so ("Arctic sea ice was at its
-  smallest of 2023 that day, 1.64 million sq mi on NSIDC's five-day average"); otherwise how much
-  ice there was and how fast it was growing or shrinking that week ("growing by about 28,000 sq mi
-  a day that week": the five-day average's change from three days before to three days after, per
-  day, which the source line says, since NSIDC's own one-day change can differ by a quarter), for
-  whichever hemisphere was changing faster for its size. The computed minimums and maximums land on the days NSIDC announced (2023
-  Arctic minimum September 19, 2023 Antarctic minimum February 21, 2024 Arctic maximum March 14).
-- The telling place: a storm, with its kind, name, Saffir-Simpson category (Atlantic and east
-  Pacific) and one-minute winds from the US agencies in mph, and how many other named storms were
-  active ("The Gulf of Mexico close-up is centered on Hurricane Ian, a category 4 with 150 mph
-  winds. Two other named storms were active that day."), from IBTrACS v04r01 with the storm's id
-  and the hour used; or a sea's ice against a month before ("Hudson Bay had about 270,000 sq mi of
-  ice, down from 454,000 sq mi a month before"), from NSIDC's regional five-day extent. The Gulf of
-  St. Lawrence is "the Gulf of St. Lawrence region", since NSIDC's region reaches past the Gulf and
-  its ice can be more than the Gulf's own area.
-- The other named storms (`namedOn`): every storm IBTrACS has tropical or subtropical at 34 knots or
-  more, by the US agency's wind or the WMO agency's, at any time that UTC day, provisional tracks
-  included, and the source line says so. Until 2026-11-28 the count took each storm as it was at the
-  satellite's pass and read only final tracks, so a storm that had gone extratropical by its pass
-  hour (Franklin, September 1, 2023), or one whose track was still provisional (Bheki, November 14,
-  2024), was left out: the independent audit found 84 of 509 storm rounds undercounting. One other
-  storm is named, with its highest wind that day ("Subtropical Storm Debby" when it was never
-  tropical).
-
-Areas are in square miles and winds in mph, converted with the factors in `src/lib/units.ts`.
-Every note goes through `noteProblems` before a day is picked: no metric unit, no dash or
-semicolon, a sentence, 30 words at most. The first fifteen days keep their hand-checked notes
-(NSIDC's announced minimums and maximums, Espenak's table, NHC Tropical Cyclone Reports, IMD,
-NASA Earth Observatory, NASA's AMSR2 sea ice layer for Hudson Bay and the Sea of Okhotsk),
-converted to square miles and inches of mercury on 2026-11-28. What's left out of those:
-Hurricane Otis (October 24, 2023 had a missing swath over the Indian Ocean), "worst air on record"
-for New York (only a mayor's briefing says so), and fog on December 21, 2024 (NASA's fog article
-is for the winter before).
-
-**Picking a round.** Today's day is `dailyRound(dayNumber(), dayOf(epoch), rounds.length)` from
-[puzzle-daily.ts](../src/lib/hobbies/puzzle-daily.ts): list 1 on the launch day, one a day after
-it, and days added to the end of `earth-day-days.json` never change an earlier day. The daily set
-is 136 days from 2023 and 2024, 4 1/2 months before a repeat. `--pick-daily` spread the 121
-computed ones round the year (one for each of 125 even slots, the clean day nearest each slot in
-either year, a strong storm winning a tie; four slots had none within a week either side) and
-dealt them about a season apart, so consecutive days don't look alike. The More pool comes from
-2018 to 2022, NOAA-20's first five years on GIBS, so it can't share a day with the daily set.
-`--pick-more` takes one day for each day of the year in turn, from a year not used for it yet, until
-the pool is full. How to play's pictures are from 2025, a year no round uses.
-
-**Scoring.** The most you can score is 5,000, less 600 for each close-up. A guess keeps 100% at
-a day off or less and `exp(-(days - 1) / 40)` after that, measured the short way round the year,
-so December 30 is three days from January 2. Tiers are 3, 14, 45 and 90 days: Spot on, Near
-enough, Right season, Not quite, Wrong side of the year.
-
-**The answer.** `planForTier` paces it like Narrow nature's. The view goes back to the whole
-Earth at your date, then the needle swings to the day, crawling into its last days, while the
-globe plays the answer's year week by week (`frameFor`) and the hub counts the days. A close
-guess holds while the view and the dial darken round the answer, the day inks into the ring, the
-finder slams on, and the view and the dial flash in the tier's colour with ripples. Only then the
-date, the banner in the tier's colour where the title was, and the score counting up. Reduced
-motion, and a reload after the answer, show it all at once.
-
-**Sounds** (`puzzle-sound.ts`). The first press or key on the puzzle wakes the audio
-(`unlockSound`). A blip as the needle crosses into a month (a step higher every two months) and on
-switching to an open close-up (`pickSound`), the coin on a bought close-up (`buySound`), the
-ka-chunk on Lock it in, a tick for each day the needle runs (`tickSound`, rising as it closes in),
-the hum through a close answer's hold (`holdSound`), the tier's cue as the finder locks
-(`hitSound`), a thump as the banner lands (`stampSound`), soft ticks as the score counts, the
-whoosh when the next More day deals (`nextSound`) and the jingle on the tenth (`doneSound`). Under
-reduced motion only `hitSound` plays; a finished round restored on load plays nothing. The speaker
-key beside How to play mutes every puzzle (`soundKey`).
-
-**The layout.** `layout()` sizes everything from the screen. On a laptop the view is as big as the
-height allows (keeping 190 px under it for the card), with the dial beside it and Lock it in under
-the ring; the card's notes scroll under their heading, and on a screen under 960 px tall the long
-date gives its line to them (the dial's hub has the date). On a phone the view runs the width, the
-close-ups sit under it, and the dial takes the rest, with the score and Lock it in in its hub; a
-short phone (iPhone SE, 375 x 548) puts them beside the dial instead so the ring stays big enough
-for a thumb, and its card drops the close-ups' and total's working to leave room for the notes. A
-phone on its side puts the dial in a column on the right. The hub's read-out scales with the hub,
-and "Pick a date" takes two lines when it must. After the answer the small dial beside a phone's
-card draws a thin band with no months, so its hub holds the date and year without spilling onto
-the ring, and "you said ..." moves to the card's date row. The ring has `touch-action: none` and
-pointer capture, so a drag never scrolls the page, and arrow keys move it a day (Shift a week, Page
-Up and Down a month).
-
-**Rebuilding.**
-
-```bash
-npm run build:earth-day                        # both sets (pictures cached, so a rerun is quick)
-npm run build:earth-day -- --daily             # the daily set only
-npm run build:earth-day -- --more              # the More pool only
-npm run build:earth-day -- --pick-daily 20     # add 20 computed daily days
-npm run build:earth-day -- --pick-more 1200    # grow the More pool to 1,200
-npm run build:earth-day -- --plan 2021-09-01   # what a day would get, or why not
-npm run build:earth-day -- --repair-daily      # swap failing daily days the list hasn't reached
-npm run build:earth-day -- --repair-more       # the same for the More pool, before it ships
-```
-
-Every download is cached in `~/.cache/puzzles/earth-day/` (GIBS pictures in `gibs/`, IBTrACS,
-NSIDC and Espenak's table in `src/`), at most two requests a second. Delete a file in `src/` to
-fetch a newer copy (NSIDC's files update daily, IBTrACS's every few months). A day the list has
-reached must keep its place; when a check gets stricter, `--repair-daily` swaps any later day that
-fails for the clean day nearest it in the year. A hand-picked day is only added by hand: an entry
-in `earth-day-days.json` with its clues and notes (both poles first, then two boxes twice as wide
-as tall), each note checked against its source. Run `npx vitest run src/lib/hobbies/earth-day.test.ts
-scripts/earth-day-data.test.mjs` after any rebuild. The tests check both sets: 120 daily days or
-more, the first fifteen where they launched, 400 More days or more and none of them daily, every
-month, three close-ups, two or three notes each with a source, site-copy's rules, no metric unit in
-any note, label or string on the page, every daily picture in `public/`, every More picture in the
-builder's folder when it's there, and the Blob address.
-
-The full data report, with what each check turned away, the known weak spots and a sample of 40
-rounds for an independent audit, is [docs/earth-day-report.md](earth-day-report.md).
 
 ### Out of place
 
@@ -2314,8 +2061,8 @@ them. `scripts/jersey-digits.py` redrew its 6 and 9 with open ends into `jersey-
 One country's outline and nothing else. Name the country, then name every country it touches. It
 came from Truman asking for a Worldle clone "mainly about guessing the country and the borders"
 (2026-12-29), so the outline is the way in and the borders are half the game. Its page is
-[GoodNeighbors.astro](../src/components/hobbies/GoodNeighbors.astro), the engine
-[good-neighbors.ts](../src/lib/hobbies/good-neighbors.ts) and the rules, with no page in them,
+[BordersGame.astro](../src/components/hobbies/BordersGame.astro), the engine
+[borders-game.ts](../src/lib/hobbies/borders-game.ts) and the rules, with no page in them,
 [good-neighbors-core.ts](../src/lib/hobbies/good-neighbors-core.ts).
 
 **How it plays.**
@@ -2365,7 +2112,24 @@ run past the poles, so Russia sits clear of a phone's title panel.
 what's left above it: the title and the guesses go, the outline moves up beside the score, and the
 names come two by two.
 
-Its card has no opening scene yet, so it opens with the plain dive into the plate. The plate is Norway
+**State lines** is the same game with the US states (`/hobbies/state-lines/`, 2026-12-29). `COUNTRIES`
+and `STATES` in good-neighbors-core.ts say what differs (the words, the first day, how long a round
+stays out of More, the miles its colours change at), and
+[good-neighbors.ts](../src/lib/hobbies/good-neighbors.ts) and
+[state-lines.ts](../src/lib/hobbies/state-lines.ts) hand the engine their data. Its rounds come from
+[scripts/build-state-lines.mjs](../scripts/build-state-lines.mjs) (`npm run build:state-lines`), which
+shares [borders-lib.mjs](../scripts/borders-lib.mjs) with the countries: 48 states and 105 borders, plus
+the two DC has, which have to match the Census Bureau's county adjacency file and a published list.
+
+- A river is a border. Meeting at a point (the Four Corners) or out in a lake (Michigan and Illinois)
+  isn't, so those four pairs are never asked for and cost nothing. Delaware and New Jersey do count:
+  Delaware owns two scraps of New Jersey's bank, too small for the map, so that one's added by hand.
+- DC is on the map with its name showing. Alaska and Hawaii can be guessed and are never the answer.
+- The relief has no lakes, so each round brings the ones near it (`water`) and `paintLakes` fills them
+  in. Without them Michigan was a state in the middle of a field.
+- The card shows each state's capital where the countries' shows a border's length.
+
+The countries' card has no opening scene yet, so it opens with the plain dive into the plate. The plate is Norway
 and the three countries it touches, drawn from the same shapes (`"kind": "borders"` in the
 stipple-plates skill).
 

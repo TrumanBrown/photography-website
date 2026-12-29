@@ -1,8 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { dayOf } from "./puzzle-daily";
 import raw from "./good-neighbors.json";
 import {
-  EPOCH,
+  COUNTRIES,
   MAX_SCORE,
   fill,
   fold,
@@ -22,6 +23,7 @@ import {
 } from "./good-neighbors-core";
 
 const data = raw as unknown as Data;
+const EPOCH = dayOf(COUNTRIES.since);
 const byCode = new Map(data.names.map((n) => [n.c, n]));
 const roundOf = (c: string) => data.rounds.find((r) => r.c === c)!;
 const play = (c: string, p: Partial<Progress>) =>

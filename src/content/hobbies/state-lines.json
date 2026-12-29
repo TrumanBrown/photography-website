@@ -1,0 +1,9 @@
+{
+  "title": "State lines",
+  "summary": "One state's outline. Name it, then name every state it touches.",
+  "intro": "One state's outline and nothing else. Name it, then name every state it shares a border with.",
+  "plateNote": "Idaho · and the six it touches",
+  "order": 5,
+  "kind": "puzzle",
+  "interactive": "state-lines"
+}

@@ -1,0 +1,22 @@
+---
+/** State lines: the borders game with the US states (BordersGame.astro). */
+import BordersGame from "@/components/hobbies/BordersGame.astro";
+---
+
+<BordersGame title="State lines" noun="state" nouns="states">
+  <p>
+    The shapes are Natural Earth's, and which states touch is checked against
+    the Census Bureau's county adjacency file and a published list. A river
+    counts as a border. Meeting at a point, like the Four Corners, or out in the
+    middle of a lake doesn't, so those are never asked for and cost nothing.
+    Alaska and Hawaii touch no other state, so they're never the answer.
+  </p>
+</BordersGame>
+
+<script>
+  import { initStateLines } from "@/lib/hobbies/state-lines";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-gn]")
+    .forEach((el) => void initStateLines(el));
+</script>

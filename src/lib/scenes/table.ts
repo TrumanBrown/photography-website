@@ -3,7 +3,6 @@ import birding from "./birding";
 import coati from "./coati";
 import crab from "./crab";
 import downstream from "./downstream";
-import earthDay from "./earth-day";
 import type { Scene } from "./engine";
 import fishing from "./fishing";
 import globe from "./globe";
@@ -25,7 +24,6 @@ export const SCENES: Record<string, Scene> = {
   "out-of-place": outOfPlace,
   "how-high": howHigh,
   downstream,
-  "earth-day": earthDay,
   "aquarium-keeping": aquarium,
   "tide-pooling": crab,
   fishing,

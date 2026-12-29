@@ -2,8 +2,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bestPossible } from "./day-list";
 import { CAPS as DOWNSTREAM_CAPS } from "./downstream-core";
-import { CAPS as EARTH_CAPS } from "./earth-day-rules";
-import { MAX_SCORE as NEIGHBORS_MAX, SINCE } from "./good-neighbors-core";
+import {
+  COUNTRIES,
+  MAX_SCORE as NEIGHBORS_MAX,
+  STATES,
+} from "./good-neighbors-core";
 import { MAX_SCORE } from "./how-high-game";
 import { MAX, PER_DAY } from "./out-of-place-game";
 import { dayOf } from "./puzzle-daily";
@@ -22,8 +25,8 @@ const ALL = {
   "out-of-place": 3300,
   "how-high": 2100,
   downstream: 0,
-  "earth-day": 4980,
   "good-neighbors": 4300,
+  "state-lines": 4980,
 };
 
 describe("today's set", () => {
@@ -48,17 +51,22 @@ describe("today's set", () => {
       "out-of-place": MAX * PER_DAY,
       "how-high": MAX_SCORE,
       downstream: DOWNSTREAM_CAPS[0],
-      "earth-day": EARTH_CAPS[0],
       "good-neighbors": NEIGHBORS_MAX,
+      "state-lines": NEIGHBORS_MAX,
     });
   });
 
   it("leaves a new puzzle out of the days before it", () => {
-    const added = SET.find(({ slug }) => slug === "good-neighbors")!;
-    expect(added.since).toBe(SINCE);
+    for (const { slug, since } of [COUNTRIES, STATES])
+      expect(SET.find((p) => p.slug === slug)?.since).toBe(since);
     const slugs = (day: number) => setOn(day).map(({ slug }) => slug);
-    expect(slugs(dayOf(SINCE))).toContain("good-neighbors");
-    expect(slugs(dayOf(SINCE) - 1)).toHaveLength(5);
+    expect(slugs(dayOf(STATES.since))).toContain("state-lines");
+    expect(slugs(dayOf(COUNTRIES.since) - 1)).toEqual([
+      "narrow-nature",
+      "out-of-place",
+      "how-high",
+      "downstream",
+    ]);
   });
 });
 
@@ -78,7 +86,7 @@ describe("the next one to play", () => {
       ...ALL,
       "out-of-place": "2 of 5 hands played",
     };
-    expect(nextAfter("earth-day", results)?.slug).toBe("out-of-place");
+    expect(nextAfter("state-lines", results)?.slug).toBe("out-of-place");
     expect(playedOf(results)).toBe(5);
   });
 
@@ -100,8 +108,8 @@ describe("sharing them all", () => {
         "Out of place 3,300",
         "How high 2,100",
         "Downstream 0",
-        "One day on Earth 4,980",
         "Good neighbors 4,300",
+        "State lines 4,980",
         "Total 19,780 / 31,000",
         "trumanbrown.com/hobbies",
       ].join("\n"),

@@ -16,3 +16,5 @@ src/lib/hobbies/day-list-borders
 # Generated Good neighbors rounds and shapes, packed on purpose.
 src/lib/hobbies/good-neighbors.json
 src/lib/hobbies/good-neighbors-shapes
+src/lib/hobbies/state-lines.json
+src/lib/hobbies/state-lines-shapes

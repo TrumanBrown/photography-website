@@ -43,6 +43,18 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import {
+  areaOf,
+  clockwise,
+  drawRound,
+  drawnPieces,
+  km,
+  middleOf,
+  polygonsOf,
+  seeded,
+  sharedEdges,
+} from "./borders-lib.mjs";
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE =
   process.env.GN_CACHE ?? join(homedir(), ".cache/puzzles/good-neighbors");
@@ -231,7 +243,6 @@ const OPENING = [
 ];
 
 const SMALLEST_KM2 = 2000;
-const NEAR_KM = 500;
 
 /* ------------------------------------------------------------------ files */
 
@@ -244,238 +255,6 @@ async function get(name, url) {
     writeFileSync(path, Buffer.from(await res.arrayBuffer()));
   }
   return JSON.parse(readFileSync(path, "utf8"));
-}
-
-/* --------------------------------------------------------------- geometry */
-
-const RAD = Math.PI / 180;
-const EARTH_KM = 6371;
-
-function km(a, b) {
-  const h =
-    Math.sin(((b[1] - a[1]) * RAD) / 2) ** 2 +
-    Math.cos(a[1] * RAD) *
-      Math.cos(b[1] * RAD) *
-      Math.sin(((b[0] - a[0]) * RAD) / 2) ** 2;
-  return 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(h)));
-}
-
-/** Square km inside a ring, and its middle, on an equal-area projection. */
-function areaOf(ring) {
-  let twice = 0;
-  let cx = 0;
-  let cy = 0;
-  for (let i = 0; i + 1 < ring.length; i++) {
-    const [x0, y0] = [ring[i][0] * RAD, Math.sin(ring[i][1] * RAD)];
-    const [x1, y1] = [ring[i + 1][0] * RAD, Math.sin(ring[i + 1][1] * RAD)];
-    const cross = x0 * y1 - x1 * y0;
-    twice += cross;
-    cx += (x0 + x1) * cross;
-    cy += (y0 + y1) * cross;
-  }
-  return {
-    km2: (Math.abs(twice) / 2) * EARTH_KM * EARTH_KM,
-    lon: twice ? cx / (3 * twice) / RAD : ring[0][0],
-    lat: twice ? Math.asin(cy / (3 * twice)) / RAD : ring[0][1],
-  };
-}
-
-const polygonsOf = (geometry) =>
-  (geometry.type === "MultiPolygon"
-    ? geometry.coordinates
-    : [geometry.coordinates]
-  ).map((rings) => rings.map((ring) => ring.map(([x, y]) => [x, y])));
-
-const boxOf = (points) => {
-  const b = [Infinity, Infinity, -Infinity, -Infinity];
-  for (const [x, y] of points) {
-    if (x < b[0]) b[0] = x;
-    if (y < b[1]) b[1] = y;
-    if (x > b[2]) b[2] = x;
-    if (y > b[3]) b[3] = y;
-  }
-  return b;
-};
-
-/** The nearest two shorelines get, near enough for a 500 km rule. */
-function gapKm(a, b) {
-  const thin = (ring) => {
-    const step = Math.max(1, Math.floor(ring.length / 160));
-    return ring.filter((_, i) => i % step === 0);
-  };
-  let best = Infinity;
-  const near = thin(b);
-  for (const p of thin(a))
-    for (const q of near) best = Math.min(best, km(p, q));
-  return best;
-}
-
-/** A country's pieces as it's drawn: the mainland and what's near it. */
-function drawnPieces(code, pieces) {
-  const sorted = [...pieces].sort((a, b) => b.km2 - a.km2);
-  const main = sorted[0];
-  const skip = DRAWN_WITHOUT[code];
-  // Across the date line, carry on past 180 rather than coming back round.
-  for (const p of sorted) {
-    const turn =
-      p.lon - main.lon > 180 ? -360 : main.lon - p.lon > 180 ? 360 : 0;
-    if (!turn) continue;
-    p.lon += turn;
-    p.rings = p.rings.map((ring) => ring.map(([x, y]) => [x + turn, y]));
-  }
-  const allowed = sorted.filter((p) => !skip?.([p.lon, p.lat]));
-  const big = allowed.filter((p) => p.km2 >= main.km2 * 0.05);
-  // The smaller the island, the nearer it has to be: a speck far out (Cocos
-  // Island, 300 miles off Costa Rica) only makes the country itself smaller.
-  const reach = (p) => {
-    const share = p.km2 / main.km2;
-    return share < 0.0002
-      ? 0
-      : share < 0.001
-        ? 100
-        : share < 0.005
-          ? 200
-          : NEAR_KM;
-  };
-  return allowed.filter(
-    (p) =>
-      big.includes(p) ||
-      big.some((b) => gapKm(p.rings[0], b.rings[0]) < reach(p)),
-  );
-}
-
-/* --------------------------------------------------------- simplification */
-
-const keyOf = ([x, y]) => `${x.toFixed(7)},${y.toFixed(7)}`;
-
-/**
- * Douglas-Peucker with a tolerance that depends on where a point is, so a
- * neighbour's far coast costs a few points and the shared border keeps all it
- * needs. `sx` squeezes longitude to the round's own latitude.
- */
-function simplify(points, tolAt, sx) {
-  const keep = new Uint8Array(points.length);
-  keep[0] = keep[points.length - 1] = 1;
-  const stack = [[0, points.length - 1]];
-  while (stack.length) {
-    const [a, b] = stack.pop();
-    const [ax, ay] = [points[a][0] * sx, points[a][1]];
-    const [dx, dy] = [points[b][0] * sx - ax, points[b][1] - ay];
-    const len2 = dx * dx + dy * dy;
-    let worst = 1;
-    let at = -1;
-    for (let i = a + 1; i < b; i++) {
-      const [px, py] = [points[i][0] * sx - ax, points[i][1] - ay];
-      const t = len2 ? Math.min(1, Math.max(0, (px * dx + py * dy) / len2)) : 0;
-      const off = Math.hypot(px - t * dx, py - t * dy) / tolAt(points[i]);
-      if (off > worst) {
-        worst = off;
-        at = i;
-      }
-    }
-    if (at < 0) continue;
-    keep[at] = 1;
-    stack.push([a, at], [at, b]);
-  }
-  return points.filter((_, i) => keep[i]);
-}
-
-/** Simplifies every ring, with borders two countries share simplified once. */
-function simplifyTogether(rings, tolAt, sx) {
-  // Who runs through each point: where that changes, a border starts or ends.
-  const who = new Map();
-  rings.forEach(({ owner, points }) => {
-    for (const p of points) {
-      const k = keyOf(p);
-      const set = who.get(k);
-      if (!set) who.set(k, new Set([owner]));
-      else set.add(owner);
-    }
-  });
-  const name = (p) => [...who.get(keyOf(p))].sort().join("+");
-  const done = new Map();
-  const arc = (points) => {
-    const [a, b] = [keyOf(points[0]), keyOf(points.at(-1))];
-    const flip = a > b || (a === b && keyOf(points[1]) > keyOf(points.at(-2)));
-    const way = flip ? [...points].reverse() : points;
-    const id = `${keyOf(way[0])}|${keyOf(way[1])}|${keyOf(way.at(-1))}|${way.length}`;
-    let out = done.get(id);
-    if (!out) done.set(id, (out = simplify(way, tolAt, sx)));
-    return flip ? [...out].reverse() : out;
-  };
-  return rings.map(({ points }) => {
-    let open = points.slice(0, -1);
-    const names = open.map(name);
-    const nodes = [];
-    open.forEach((_, i) => {
-      const before = names[(i + names.length - 1) % names.length];
-      const after = names[(i + 1) % names.length];
-      if (names[i] !== before && names[i].length >= before.length)
-        nodes.push(i);
-      else if (names[i] !== after && names[i].length >= after.length)
-        nodes.push(i);
-    });
-    if (nodes.length < 2) {
-      // An island, or a country inside another: cut it at two far points.
-      let first = 0;
-      open.forEach((p, i) => {
-        if (keyOf(p) < keyOf(open[first])) first = i;
-      });
-      open = [...open.slice(first), ...open.slice(0, first)];
-      let far = 0;
-      let best = -1;
-      open.forEach((p, i) => {
-        const d = Math.hypot((p[0] - open[0][0]) * sx, p[1] - open[0][1]);
-        if (d > best) [best, far] = [d, i];
-      });
-      if (far === 0) return [];
-      const a = arc(open.slice(0, far + 1));
-      const b = arc([...open.slice(far), open[0]]);
-      return [...a, ...b.slice(1, -1)];
-    }
-    const out = [];
-    nodes.forEach((from, i) => {
-      const to = nodes[(i + 1) % nodes.length];
-      const run =
-        to > from
-          ? open.slice(from, to + 1)
-          : [...open.slice(from), ...open.slice(0, to + 1)];
-      out.push(...arc(run).slice(0, -1));
-    });
-    return out;
-  });
-}
-
-/* ------------------------------------------------------------- packing */
-
-/** Google's polyline numbers, which downstream-core's unpackInts reads. */
-function pack(ints) {
-  let out = "";
-  for (const n of ints) {
-    let v = n < 0 ? ~(n << 1) : n << 1;
-    while (v >= 0x20) {
-      out += String.fromCharCode((0x20 | (v & 0x1f)) + 63);
-      v >>>= 5;
-    }
-    out += String.fromCharCode(v + 63);
-  }
-  return out;
-}
-
-function packRing(points, scale) {
-  const ints = [];
-  let [x, y] = [0, 0];
-  let last = "";
-  let count = 0;
-  for (const p of points) {
-    const [nx, ny] = [Math.round(p[0] * scale), Math.round(p[1] * scale)];
-    if (`${nx},${ny}` === last) continue;
-    last = `${nx},${ny}`;
-    ints.push(nx - x, ny - y);
-    [x, y] = [nx, ny];
-    count++;
-  }
-  return count >= 3 ? pack(ints) : null;
 }
 
 /* ------------------------------------------------------------ the sources */
@@ -508,43 +287,6 @@ function readShapes(countries, disputed) {
     france.filter((p) => !guiana(p)),
   );
   return shapes;
-}
-
-/** Every pair that shares an edge, with a point in the middle of what they share. */
-function sharedEdges(shapes) {
-  const edges = new Map();
-  for (const [code, pieces] of shapes)
-    for (const { rings } of pieces)
-      for (const ring of rings)
-        for (let i = 0; i + 1 < ring.length; i++) {
-          const [a, b] = [keyOf(ring[i]), keyOf(ring[i + 1])];
-          if (a === b) continue;
-          const k = a < b ? `${a}|${b}` : `${b}|${a}`;
-          const at = edges.get(k);
-          if (at) at.codes.add(code);
-          else
-            edges.set(k, {
-              codes: new Set([code]),
-              p: ring[i],
-              q: ring[i + 1],
-            });
-        }
-  const pairs = new Map();
-  for (const { codes, p, q } of edges.values()) {
-    if (codes.size < 2) continue;
-    const list = [...codes].sort();
-    for (let i = 0; i < list.length; i++)
-      for (let j = i + 1; j < list.length; j++) {
-        const id = `${list[i]}-${list[j]}`;
-        const at = pairs.get(id) ?? { km: 0, x: 0, y: 0 };
-        const d = km(p, q);
-        at.km += d;
-        at.x += d * (p[0] + q[0]) * 0.5;
-        at.y += d * (p[1] + q[1]) * 0.5;
-        pairs.set(id, at);
-      }
-  }
-  return pairs;
 }
 
 const FACTBOOK_NAMES = {
@@ -643,17 +385,6 @@ async function readFactbook(nameToCode) {
 }
 
 /* --------------------------------------------------------- the daily order */
-
-/** mulberry32: the same order every time it's built. */
-function seeded(a) {
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /**
  * The opening fortnight, then a shuffle where no two days running are on the
@@ -760,23 +491,10 @@ const drawn = new Map(
   names.map((c) => {
     const pieces = shapes.get(c);
     if (!pieces) throw new Error(`No shape for ${c}`);
-    return [c, drawnPieces(c, pieces)];
+    return [c, drawnPieces(pieces, DRAWN_WITHOUT[c])];
   }),
 );
-const middle = (c) => {
-  const main = drawn.get(c);
-  const sum = main.reduce(
-    (s, p) => ({
-      a: s.a + p.km2,
-      x: s.x + p.km2 * p.lon,
-      y: s.y + p.km2 * p.lat,
-    }),
-    { a: 0, x: 0, y: 0 },
-  );
-  let lon = sum.x / sum.a;
-  if (lon > 180) lon -= 360;
-  return { lon, lat: sum.y / sum.a, km2: sum.a };
-};
+const middle = (c) => middleOf(drawn.get(c));
 
 /* The three lists of who touches whom. */
 const neighbours = new Map(names.map((c) => [c, new Set()]));
@@ -832,86 +550,14 @@ for (const c of names) {
   const { km2, lon, lat } = middle(c);
   if (!asked.length || km2 < SMALLEST_KM2) continue;
 
-  const pieces = drawn.get(c);
-  const box = boxOf(pieces.flatMap((p) => p.rings[0]));
-  // Equal scales both ways at the country's own latitude.
-  const lat0 = (box[1] + box[3]) / 2;
-  const sx = Math.cos(lat0 * RAD);
-  const extent = Math.max((box[2] - box[0]) * sx, box[3] - box[1]);
-  const base = extent / 560;
-  const tolAt = ([x, y]) => {
-    const dx = Math.max(box[0] - x, 0, x - box[2]) * sx;
-    const dy = Math.max(box[1] - y, 0, y - box[3]);
-    return base * (1 + Math.min(60, (Math.hypot(dx, dy) / extent) * 26));
-  };
-
-  // A neighbour the other side of the date line from here comes with it.
-  const turnOf = (n) => {
-    const d = middle(n).lon - (lon < box[0] ? lon + 360 : lon);
-    return d > 180 ? -360 : d < -180 ? 360 : 0;
-  };
-  const owners = [c, ...all];
-  const rings = owners.flatMap((o) => {
-    const turn = o === c ? 0 : turnOf(o);
-    return drawn.get(o).flatMap((p) =>
-      p.rings.map((points) => ({
-        owner: o,
-        points: turn ? points.map(([x, y]) => [x + turn, y]) : points,
-      })),
-    );
-  });
-  const simple = simplifyTogether(rings, tolAt, sx);
-  const scale = Math.min(1e5, Math.max(100, Math.ceil(3 / base)));
-  const packed = new Map(owners.map((o) => [o, []]));
-  rings.forEach(({ owner }, i) => {
-    const points = simple[i];
-    if (points.length < 3) return;
-    // Specks nobody could see at this size, unless it's all there is.
-    const b = boxOf(points);
-    const size = Math.max((b[2] - b[0]) * sx, b[3] - b[1]);
-    if (size < 2.4 * tolAt([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2])) {
-      if (packed.get(owner).length || drawn.get(owner).length > 1) return;
-    }
-    const s = packRing(points, scale);
-    if (s) packed.get(owner).push(s);
-  });
-
-  // Too small to have a shape at this size (Vatican City in Italy): a speck
-  // where it is, which the page marks.
-  for (const o of all) {
-    if (packed.get(o).length) continue;
-    const { lon: x, lat: y } = middle(o);
-    const d = 1 / scale;
-    const speck = [
-      [x, y + d],
-      [x + d, y - d],
-      [x - d, y - d],
-    ];
-    packed.get(o).push(packRing(speck, scale));
-  }
-
-  // Numbered clockwise from the north, by where each border runs.
-  const bearing = (n) => {
-    const at = pairs.get([c, n].sort().join("-"));
-    let x = at.x / at.km;
-    if (x < box[0] - 180) x += 360;
-    const cx = lon < box[0] - 1 ? lon + 360 : lon;
-    const a = Math.atan2((x - cx) * sx, at.y / at.km - lat);
-    return a < 0 ? a + 2 * Math.PI : a;
-  };
-  asked.sort((a, b) => bearing(a) - bearing(b));
+  asked.sort(clockwise(pairs, c, drawn));
   const given = all.filter((n) => GIVEN.includes(n));
-
   const id = opaque(c);
-  const shape = {
-    scale,
-    lat: Number(lat0.toFixed(2)),
-    box: box.map((v) => Number(v.toFixed(3))),
-    own: packed.get(c),
-    near: Object.fromEntries(
-      [...asked, ...given].map((n) => [n, packed.get(n)]),
-    ),
-  };
+  const shape = drawRound(c, all, drawn);
+  // In the order they're numbered.
+  shape.near = Object.fromEntries(
+    [...asked, ...given].map((n) => [n, shape.near[n]]),
+  );
   const text = JSON.stringify(shape);
   bytes += text.length;
   writeFileSync(join(SHAPES, `${id}.json`), text);

@@ -137,8 +137,8 @@ describe("the cards on Things to try", () => {
   });
 
   it("count a round that scored nothing as played", () => {
-    const today = readToday({ day: 1, results: { "earth-day": 0 } }, 1);
-    expect(todayLine(today["earth-day"])).toBe("Today: 0");
+    const today = readToday({ day: 1, results: { downstream: 0 } }, 1);
+    expect(todayLine(today.downstream)).toBe("Today: 0");
   });
 
   it("read as unplayed when what's saved is broken", () => {

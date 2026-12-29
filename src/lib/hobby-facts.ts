@@ -34,8 +34,6 @@ export function hobbyFacts(entry: Hobby): string | undefined {
       return `${HERP_SPECIES.length} species to spot`;
     case "pixel-hike":
       return `${hikes.walks.length} of my hikes to walk`;
-    case "earth-day":
-      return "New day every day · 10 more a day";
     case "out-of-place":
       return "New set every day · 10 more a day";
     case "how-high":
@@ -46,6 +44,8 @@ export function hobbyFacts(entry: Hobby): string | undefined {
       return "New drop every day · 10 more a day";
     case "good-neighbors":
       return "New country every day · as many more as you like";
+    case "state-lines":
+      return "New state every day · as many more as you like";
     case "what-was-that":
       return `${whatWasThat.rounds.length} bad photos · 10 a game`;
     case "leaf-or-bug":

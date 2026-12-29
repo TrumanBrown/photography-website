@@ -1,0 +1,1449 @@
+---
+/**
+ * The borders game's page, for Good neighbors (countries) and State lines (US
+ * states): name one from its outline, then the ones it touches. Built on the
+ * daily puzzles' shared pixel world (src/styles/pixel-game.css,
+ * src/lib/hobbies/pixel-game.ts).
+ *
+ * Behaviour lives in @/lib/hobbies/borders-game, bound through [data-gn-*].
+ * GoodNeighbors.astro and StateLines.astro wrap this with their own script.
+ * Everything built at runtime is styled by the namespaced global block below
+ * (`gn-`).
+ */
+import "@/styles/pixel-game.css";
+import "@/styles/puzzle-set.css";
+
+interface Props {
+  title: string;
+  /** What's being named: "country", "countries". */
+  noun: string;
+  nouns: string;
+}
+const { title, noun, nouns } = Astro.props;
+---
+
+<div class="dl gn" data-gn>
+  <div
+    class="dl-map"
+    data-gn-map
+    tabindex="0"
+    role="application"
+    aria-label={`The outline of a ${noun}, and once it's named, a map of the ${nouns} round it. Arrow keys move it, plus and minus zoom. Type your guesses in the box under it.`}
+  >
+    <canvas width="360" height="225"></canvas>
+  </div>
+  <div class="dl-labels" data-gn-labels aria-hidden="true"></div>
+
+  <div class="dl-ui">
+    <header class="dl-panel gn-title">
+      <div class="gn-trow">
+        <a
+          class="dl-key dl-key-small dl-back"
+          href="/hobbies/"
+          aria-label="Things to try"
+          ><span aria-hidden="true">←</span>
+          <span class="gn-back-word">Things to try</span></a
+        >
+        <button
+          type="button"
+          class="dl-key dl-key-small gn-howkey"
+          data-gn-how
+          aria-expanded="false"
+          aria-controls="gn-how">How to play</button
+        >
+      </div>
+      <h1 class="dl-px25">{title}</h1>
+      <p class="dl-px25 gn-rules">
+        1 outline <i>·</i> name it <i>·</i> then who it touches
+      </p>
+      <div class="gn-modes-row">
+        <div
+          class="gn-modes"
+          role="radiogroup"
+          aria-label={`Which ${noun}`}
+          data-gn-modes
+        >
+          <button
+            type="button"
+            role="radio"
+            aria-checked="true"
+            class="dl-key dl-tab"
+            data-value="daily">Today's {noun}</button
+          >
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            class="dl-key dl-tab"
+            data-value="more">More {nouns}</button
+          >
+        </div>
+      </div>
+      <p class="dl-px15 gn-day" data-gn-day></p>
+    </header>
+
+    <div class="dl-panel gn-how" id="gn-how" data-gn-howpanel hidden>
+      <ol class="gn-how-steps">
+        <li>
+          <svg
+            class="gn-how-art"
+            viewBox="0 0 30 18"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path class="a-drop" d="M11 5h7v2h3v5h-2v3h-6v-3h-2z"></path>
+            <path class="a-own" d="M10 4h7v2h3v5h-2v3h-6v-3h-2z"></path>
+          </svg>
+          <b class="dl-px15">Name the outline</b>
+        </li>
+        <li>
+          <svg
+            class="gn-how-art"
+            viewBox="0 0 30 18"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path class="a-own" d="M19 4h6v2h2v5h-2v3h-4v-3h-2z"></path>
+            <path class="a-tag" d="M2 7h6v4h-6z"></path>
+            <path
+              class="a-ray"
+              d="M9 8.5h1v1h-1zM11 8.5h1v1h-1zM13 8.5h1v1h-1zM15 8.5h1v1h-1zM17 8.5h1v1h-1z"
+            ></path>
+          </svg>
+          <b class="dl-px15">A miss says how far off</b>
+        </li>
+        <li>
+          <svg
+            class="gn-how-art"
+            viewBox="0 0 30 18"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path class="a-n1" d="M4 2h6v9h2v5h-8z"></path>
+            <path class="a-n2" d="M11 1h15v4h-6v-1h-9z"></path>
+            <path class="a-n3" d="M21 6h5v10h-13v-1h6v-3h2z"></path>
+            <path class="a-own" d="M11 5h8v2h1v4h-2v3h-5v-4h-2z"></path>
+          </svg>
+          <b class="dl-px15">Name who it touches</b>
+        </li>
+      </ol>
+      <p class="gn-how-note">
+        You get six guesses at the {noun}. Each miss shows up on the side of the
+        outline it's on, with the miles between the two, and takes 500 off what
+        you can score. After three the ground shows inside the outline. Then
+        name the {nouns} it shares a border with, in any order. They split 2,000 points,
+        a wrong one costs 200, and three wrong ones end it. Today's {noun} is the
+        same for everyone. More {nouns} has as many others as you like.
+      </p>
+      <button type="button" class="dl-key dl-key-small" data-gn-how-close
+        >Back to the map</button
+      >
+    </div>
+
+    <div class="dl-panel gn-score">
+      <span class="dl-px15 gn-up">Up to</span>
+      <span class="dl-px25 gn-num" data-gn-worth>5,000</span>
+      <span class="dl-px15 gn-count" data-gn-count hidden></span>
+    </div>
+
+    <div class="gn-zoom" role="group" aria-label="Zoom">
+      <button
+        type="button"
+        class="dl-key dl-zkey"
+        data-gn-zoom="in"
+        aria-label="Zoom in">+</button
+      >
+      <button
+        type="button"
+        class="dl-key dl-zkey"
+        data-gn-zoom="out"
+        aria-label="Zoom out">&minus;</button
+      >
+    </div>
+
+    <div class="gn-foot" data-gn-foot>
+      <section class="dl-panel gn-hand">
+        <div class="gn-hand-top">
+          <p class="dl-px15 gn-say" data-gn-say>What {noun} is this?</p>
+          <span class="gn-lives" role="img" data-gn-lives></span>
+        </div>
+        <ol class="gn-slots is-guesses" data-gn-slots></ol>
+      </section>
+      <form class="gn-form" data-gn-form autocomplete="off">
+        <div class="gn-field">
+          <ul
+            class="dl-panel gn-list dl-px15"
+            role="listbox"
+            id="gn-list"
+            aria-label={nouns}
+            data-gn-list
+            hidden
+          >
+          </ul>
+          <input
+            class="gn-input dl-px15"
+            type="text"
+            name={noun}
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="gn-list"
+            aria-autocomplete="list"
+            aria-label={`The ${noun}'s name`}
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="words"
+            spellcheck="false"
+            enterkeyhint="go"
+            placeholder={`Name the ${noun}`}
+            data-gn-input
+          />
+        </div>
+        <button
+          type="submit"
+          class="dl-key dl-key-amber gn-go"
+          data-gn-go
+          disabled>Guess</button
+        >
+        <button type="button" class="dl-key gn-show" data-gn-show
+          >Show me</button
+        >
+      </form>
+    </div>
+
+    <article
+      class="dl-panel gn-card"
+      data-gn-card
+      hidden
+      aria-labelledby="gn-card-name"
+    >
+      <div class="gn-card-body">
+        <header class="gn-card-hd">
+          <span class="dl-px15 gn-card-kicker" data-gn-kicker></span>
+          <h2 class="dl-px25" id="gn-card-name" tabindex="-1" data-gn-card-name>
+          </h2>
+          <p class="dl-px15 gn-card-touch" data-gn-card-touch></p>
+        </header>
+        <ol class="gn-rows" data-gn-rows></ol>
+        <p class="gn-given" data-gn-given hidden></p>
+        <dl class="gn-points" data-gn-points></dl>
+        <p class="dl-px15 gn-more-total" data-gn-more-total hidden></p>
+        <details class="gn-src">
+          <summary class="dl-px15">Where the borders come from</summary>
+          <slot />
+        </details>
+      </div>
+      <div class="gn-card-keys" data-gn-card-keys></div>
+    </article>
+  </div>
+  <p class="dl-sr" aria-live="polite" data-gn-announce></p>
+</div>
+
+<style is:global>
+  /* Good neighbors: an amber outline alone on the sea, the guesses and the
+     box you type in along the foot, and the answer as a card on the right
+     (docked at the foot on a phone). */
+
+  .landing-scene .gn .dl-ui > * {
+    animation: under-scene 300ms;
+  }
+  .landing-scene .gn .dl-ui > :nth-child(2n) {
+    animation-duration: 420ms;
+  }
+  .gn .dl-map {
+    inset: 0;
+  }
+  /* Laying a round out: the panels go straight to their places. */
+  .gn.gn-still .gn-title,
+  .gn.gn-still .gn-foot {
+    transition: none;
+  }
+
+  /* ---------- Title and score ---------- */
+  .gn-title {
+    position: absolute;
+    left: var(--edge);
+    top: var(--edge);
+    display: grid;
+    justify-items: start;
+    padding: 10px 16px 12px;
+    transition: translate 220ms var(--ease-out);
+  }
+  .gn-trow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .gn-title h1 {
+    margin: 12px 0 0;
+    font-size: 48px;
+    line-height: 0.8;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .gn-rules {
+    margin: 9px 0 0 2px;
+    font-size: 20px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .gn-rules i {
+    font-style: normal;
+    color: var(--amber);
+  }
+  .gn-modes-row {
+    margin-top: 12px;
+  }
+  .gn-modes {
+    display: flex;
+    gap: 10px;
+  }
+  .gn-modes > .utabs-bar {
+    display: none;
+  }
+  .gn-day {
+    margin: 10px 0 0 2px;
+    font-size: 18px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--dim);
+  }
+  .gn.gn-loading .gn-foot {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .gn.gn-done .gn-title {
+    translate: 0 calc(-100% - 40px);
+    visibility: hidden;
+    transition:
+      translate 220ms var(--ease-out),
+      visibility 0s linear 220ms;
+  }
+  .gn-score {
+    position: absolute;
+    right: var(--edge);
+    top: var(--edge);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 16px;
+    pointer-events: none;
+  }
+  .gn-up {
+    font-size: 20px;
+    color: var(--dim);
+  }
+  .gn-num {
+    display: inline-block;
+    min-width: 3.1ch;
+    text-align: right;
+    font-size: 60px;
+    line-height: 0.8;
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+  .gn.gn-card-up .gn-score {
+    display: none;
+  }
+  .gn-count {
+    display: none;
+    font-size: 15px;
+    color: var(--dim);
+  }
+
+  /* ---------- How to play ---------- */
+  .gn-how {
+    position: absolute;
+    left: var(--edge);
+    top: var(--how-top, 210px);
+    z-index: 6;
+    width: min(540px, calc(100% - 2 * var(--edge) - 9px));
+    max-height: calc(100% - var(--how-top, 210px) - 2 * var(--edge));
+    overflow: auto;
+    padding: 16px 16px 14px;
+  }
+  .gn-how-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .gn-how-steps li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 8px;
+    text-align: center;
+  }
+  .gn-how-steps b {
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 400;
+  }
+  .gn-how-art {
+    display: block;
+    width: 120px;
+    height: 72px;
+    background: var(--sea);
+    box-shadow:
+      inset 0 0 0 3px var(--rim),
+      0 0 0 3px var(--drop);
+  }
+  .gn-how-art .a-own {
+    fill: var(--amber);
+  }
+  .gn-how-art .a-drop {
+    fill: var(--drop);
+  }
+  .gn-how-art .a-tag,
+  .gn-how-art .a-ray {
+    fill: #f0d43a;
+  }
+  .gn-how-art .a-ray {
+    animation: gn-ray 2.2s steps(5, end) infinite;
+  }
+  @keyframes gn-ray {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    40%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+  .gn-how-art .a-n1,
+  .gn-how-art .a-n2,
+  .gn-how-art .a-n3 {
+    fill: var(--slate);
+    animation: gn-name 3s steps(1, end) infinite;
+  }
+  .gn-how-art .a-n1 {
+    --t: #ff4f7b;
+  }
+  .gn-how-art .a-n2 {
+    --t: #3cd2ff;
+    animation-delay: 0.5s;
+  }
+  .gn-how-art .a-n3 {
+    --t: #a77bff;
+    animation-delay: 1s;
+  }
+  @keyframes gn-name {
+    0%,
+    15% {
+      fill: var(--slate);
+    }
+    20%,
+    60% {
+      fill: var(--t);
+    }
+    65%,
+    100% {
+      fill: var(--slate);
+    }
+  }
+  .gn-how-note {
+    margin: 14px 2px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ---------- Zoom ---------- */
+  .gn-zoom {
+    position: absolute;
+    right: calc(var(--edge) + 3px);
+    top: 50%;
+    display: grid;
+    gap: 14px;
+    transform: translateY(-60%);
+  }
+  .gn.gn-card-up .gn-zoom {
+    right: calc(400px + var(--edge) + 18px);
+  }
+
+  /* ---------- The foot ---------- */
+  .gn-foot {
+    position: absolute;
+    left: calc(var(--edge) + 3px);
+    right: calc(var(--edge) + 9px);
+    bottom: calc(var(--edge) + 9px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 24px;
+    pointer-events: none;
+    transition: translate 220ms var(--ease-out);
+  }
+  .gn-foot > * {
+    pointer-events: auto;
+  }
+  .gn.gn-done .gn-foot {
+    translate: 0 calc(100% + 40px);
+    visibility: hidden;
+    transition:
+      translate 220ms var(--ease-out),
+      visibility 0s linear 220ms;
+  }
+  .gn-hand {
+    flex: 0 1 920px;
+    min-width: 0;
+    padding: 11px 14px 14px;
+  }
+  .gn-hand-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 24px;
+  }
+  .gn-say {
+    margin: 0;
+    font-size: 23px;
+    line-height: 1;
+    min-width: 0;
+  }
+  .gn-lives {
+    position: relative;
+    display: flex;
+    flex: none;
+    gap: 5px;
+  }
+  .gn-lives i {
+    width: 13px;
+    height: 13px;
+    background: var(--amber);
+    box-shadow:
+      inset 0 -3px 0 var(--amber-lo),
+      0 0 0 2px var(--drop);
+  }
+  .gn-lives .is-gone {
+    background: var(--drop);
+    box-shadow:
+      inset 0 0 0 2px var(--rim),
+      0 0 0 2px var(--drop);
+  }
+  .gn-slots {
+    display: grid;
+    gap: 10px;
+    margin: 11px 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    -webkit-font-smoothing: none;
+  }
+  .gn-slots li {
+    position: relative;
+    min-width: 0;
+    background: var(--drop);
+  }
+  .gn-slots b {
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gn-slots.is-guesses {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .is-guesses li {
+    display: grid;
+    align-content: center;
+    gap: 5px;
+    height: 58px;
+    padding: 0 9px 0 13px;
+  }
+  .is-guesses .gn-n {
+    justify-self: center;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--rim);
+    margin-left: -4px;
+  }
+  .is-guesses .is-in {
+    box-shadow: inset 5px 0 0 var(--tier);
+  }
+  .is-guesses b {
+    font-size: 21px;
+    line-height: 1;
+  }
+  .gn-off {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .gn-off .gn-arrow {
+    flex: none;
+    color: var(--amber);
+  }
+  .gn-off em {
+    font-style: normal;
+    color: var(--tier);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* The neighbors: numbered as they are on the map. */
+  .gn-slots.is-borders {
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  }
+  .gn-slots.is-many {
+    gap: 8px;
+  }
+  .is-borders li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 34px;
+    padding-right: 8px;
+  }
+  .is-borders .gn-n {
+    flex: none;
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    width: 30px;
+    padding-bottom: 2px;
+    font-size: 20px;
+    line-height: 1;
+    background: var(--rim);
+    color: var(--snow);
+  }
+  .is-borders b {
+    font-size: 20px;
+    line-height: 1.15;
+  }
+  .is-borders .is-found .gn-n {
+    background: var(--tint);
+    color: #071230;
+  }
+  .is-borders .is-missed .gn-n {
+    background: var(--red);
+    color: #fff;
+  }
+  .is-many li {
+    gap: 6px;
+  }
+  .is-many .gn-n {
+    width: 25px;
+    font-size: 18px;
+  }
+  .is-many b {
+    font-size: 17px;
+  }
+
+  .gn-form {
+    flex: 0 0 352px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+  .gn-field {
+    grid-column: 1 / -1;
+    position: relative;
+  }
+  .gn-input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px 3px;
+    border: 0;
+    border-radius: 0;
+    background: var(--card-paper);
+    color: var(--card-ink);
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    font-size: 27px;
+    user-select: text;
+    -webkit-user-select: text;
+    appearance: none;
+    box-shadow:
+      inset 0 4px 0 #b9c9de,
+      0 0 0 3px var(--drop),
+      6px 6px 0 3px var(--drop);
+  }
+  .gn-input::placeholder {
+    color: #4a628f;
+    opacity: 1;
+  }
+  .dl .gn-input:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 0;
+    box-shadow:
+      inset 0 4px 0 #b9c9de,
+      0 0 0 6px var(--drop),
+      6px 6px 0 6px var(--drop);
+  }
+  .gn-list {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 12px);
+    z-index: 7;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+    font-size: 23px;
+    line-height: 1;
+  }
+  .gn-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 10px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .gn-list small {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 17px;
+    color: var(--dim);
+  }
+  .gn-list li:hover {
+    background: var(--rim);
+  }
+  .gn-list li[aria-selected="true"] {
+    background: var(--amber);
+    color: #071230;
+  }
+  .gn-list li[aria-selected="true"] small {
+    color: #071230;
+  }
+  .gn-go {
+    height: 48px;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: 30px;
+  }
+  .gn-show {
+    height: 48px;
+    padding: 0 16px 3px;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+  .gn-go:disabled {
+    --k-face: var(--key-lo);
+    --k-hi: var(--key-lo);
+    --k-lo: var(--rim);
+    --k-text: var(--rim);
+  }
+  html.dark .gn-go:disabled {
+    --k-face: var(--slate);
+    --k-hi: var(--slate);
+    --k-lo: var(--drop);
+    --k-text: var(--dim);
+  }
+
+  .gn-pop {
+    position: absolute;
+    right: -6px;
+    top: -14px;
+    z-index: 3;
+    padding: 0 6px 2px;
+    font-size: 28px;
+    line-height: 1;
+    color: #fff;
+    background: var(--red);
+    box-shadow:
+      0 0 0 3px var(--drop),
+      3px 3px 0 3px var(--drop);
+    pointer-events: none;
+  }
+
+  /* ---------- On the map ---------- */
+  .gn-guess {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    gap: 3px;
+    justify-items: center;
+    padding: 4px 9px 6px;
+    font-size: calc(18px * var(--gn-z, 1));
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--slate);
+    color: var(--dim);
+    box-shadow:
+      0 0 0 3px var(--tier),
+      4px 4px 0 3px var(--drop);
+  }
+  .gn-guess b {
+    font-size: calc(21px * var(--gn-z, 1));
+    font-weight: 400;
+    color: var(--snow);
+  }
+  .gn-tag,
+  .gn-own {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 1px 8px 4px;
+    font-size: calc(21px * var(--gn-z, 1));
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--slate);
+    color: var(--snow);
+    box-shadow:
+      0 0 0 2px var(--drop),
+      3px 3px 0 2px var(--drop);
+  }
+  .gn-tag.is-number {
+    min-width: 24px;
+    padding: 1px 6px 3px;
+    text-align: center;
+  }
+  .gn-tag[data-look="found"] {
+    background: var(--tint);
+    color: #071230;
+  }
+  .gn-tag[data-look="missed"] {
+    background: var(--drop);
+    color: #ff9c88;
+    box-shadow:
+      0 0 0 2px var(--red),
+      3px 3px 0 2px var(--drop);
+  }
+  .gn-tag[data-look="given"] {
+    color: var(--dim);
+  }
+  .gn-own {
+    z-index: 1;
+    padding: 2px 10px 6px;
+    font-size: calc(32px * var(--gn-z, 1));
+    background: var(--amber);
+    color: #071230;
+    box-shadow:
+      inset 0 -4px 0 var(--amber-lo),
+      0 0 0 3px var(--drop),
+      4px 4px 0 3px var(--drop);
+  }
+  .gn-own.is-missed {
+    background: var(--slate);
+    color: var(--snow);
+    box-shadow:
+      0 0 0 3px var(--red),
+      4px 4px 0 3px var(--drop);
+  }
+
+  /* ---------- The answer card ---------- */
+  .gn-card {
+    position: absolute;
+    z-index: 4;
+    right: var(--edge);
+    top: var(--edge);
+    max-height: calc(100% - 2 * var(--edge) - 6px);
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 16px;
+    overflow: hidden;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .gn-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rim) transparent;
+  }
+  .gn-card-hd {
+    display: grid;
+    gap: 6px;
+  }
+  .gn-card-kicker {
+    font-size: 17px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .gn-card h2 {
+    margin: 0;
+    font-size: 46px;
+    line-height: 0.85;
+    font-weight: 400;
+  }
+  /* Only script focuses it, to carry a screen reader on from the box. */
+  .gn-card h2:focus-visible {
+    outline: none;
+  }
+  .gn-card-touch {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .gn-rows {
+    display: grid;
+    flex: none;
+    gap: 5px;
+    margin: 0;
+    padding: 12px 0;
+    list-style: none;
+    border-top: 3px solid var(--rim);
+    border-bottom: 3px solid var(--rim);
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    -webkit-font-smoothing: none;
+    font-size: 21px;
+    line-height: 1;
+  }
+  .gn-rows li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+  }
+  .gn-rows .gn-n {
+    padding: 2px 0 4px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1;
+    background: var(--tint);
+    color: #071230;
+  }
+  .gn-rows .is-missed .gn-n {
+    background: var(--red);
+    color: #fff;
+  }
+  .gn-rows b {
+    padding-bottom: 2px;
+    font-weight: 400;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .gn-rows .is-missed b {
+    color: #ff9c88;
+  }
+  .gn-long {
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .gn-rows.is-many {
+    gap: 3px;
+    font-size: 19px;
+  }
+  .gn-rows.is-many .gn-n {
+    padding: 1px 0 3px;
+    font-size: 16px;
+  }
+  .gn-given {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--dim);
+  }
+  .gn-points {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 0;
+    margin: 0;
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    -webkit-font-smoothing: none;
+    font-size: 20px;
+    line-height: 1.05;
+  }
+  .gn-points dt {
+    color: var(--dim);
+  }
+  .gn-points dd {
+    margin: 0;
+    padding-left: 12px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .gn-points .is-total {
+    padding-top: 7px;
+    border-top: 3px solid var(--rim);
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: 30px;
+    color: var(--snow);
+  }
+  .gn-points dd.is-total {
+    color: var(--amber);
+    text-shadow: 2px 2px 0 var(--drop);
+  }
+  .gn-more-total {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.1;
+    color: var(--amber);
+  }
+  .gn-more-total .dl-set-line {
+    color: var(--dim);
+  }
+  .gn-src summary {
+    font-size: 16px;
+    color: var(--dim);
+    cursor: pointer;
+  }
+  .gn-src p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--dim);
+  }
+  .gn-card-keys {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+    padding: 12px 0 4px 3px;
+    box-shadow: 0 -3px 0 var(--rim);
+  }
+  .gn-card-keys .dl-key-small {
+    height: 40px;
+    padding: 0 14px 2px;
+    font-size: 22px;
+  }
+
+  /* ---------- Big screens: the panels grow with the screen ---------- */
+  @media (min-width: 980px) {
+    .gn-title,
+    .gn-score,
+    .gn-zoom,
+    .gn-foot,
+    .gn-card,
+    .gn-how,
+    .gn .dl-banner {
+      zoom: var(--gn-z, 1);
+    }
+  }
+  /* A short laptop: the title gives up its date line to the map. */
+  @media (min-width: 980px) and (max-height: 760px) {
+    .gn-day {
+      display: none;
+    }
+  }
+
+  /* ---------- Phones and tablets ---------- */
+  @media (max-width: 979px) {
+    .gn {
+      --edge: 8px;
+    }
+    .gn-title {
+      padding: 7px 10px 8px;
+    }
+    .gn-trow {
+      gap: 10px;
+    }
+    .gn-title h1 {
+      margin-top: 8px;
+      font-size: 30px;
+    }
+    .gn-rules,
+    .gn-day,
+    .gn-back-word {
+      display: none;
+    }
+    .gn-modes-row {
+      margin-top: 9px;
+    }
+    .gn-modes {
+      gap: 8px;
+    }
+    .gn-modes .dl-tab {
+      height: 24px;
+      padding: 0 7px 2px;
+      font-size: 16px;
+      --k-drop: 3px;
+    }
+    .gn-score {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      padding: 7px 10px 8px;
+    }
+    .gn-up {
+      font-size: 15px;
+    }
+    .gn-num {
+      font-size: 34px;
+    }
+    .gn-count:not([hidden]) {
+      display: block;
+    }
+    .gn-how-steps {
+      gap: 8px;
+    }
+    .gn-how-art {
+      width: 92px;
+      height: 56px;
+    }
+    .gn-how-steps b {
+      font-size: 15px;
+    }
+    .gn-how-note {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .gn-zoom {
+      top: auto;
+      bottom: calc(var(--foot-h, 200px) + 20px);
+      right: calc(var(--edge) + 5px);
+      transform: none;
+      gap: 12px;
+    }
+    .gn-zoom .dl-zkey {
+      width: 36px;
+      height: 32px;
+      font-size: 34px;
+    }
+    .gn.gn-card-up .gn-zoom {
+      display: none;
+    }
+    .gn-foot {
+      left: calc(var(--edge) + 3px);
+      right: calc(var(--edge) + 6px);
+      bottom: calc(var(--edge) + 6px);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .gn-hand {
+      flex: none;
+      padding: 8px 9px 9px;
+    }
+    .gn-hand-top {
+      min-height: 18px;
+      gap: 10px;
+    }
+    .gn-say {
+      font-size: 18px;
+    }
+    .gn-lives {
+      gap: 4px;
+    }
+    .gn-lives i {
+      width: 11px;
+      height: 11px;
+    }
+    .gn-slots {
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .gn-slots.is-guesses,
+    .gn-slots.is-borders,
+    .gn-slots.is-many {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .is-guesses li {
+      height: 36px;
+      gap: 3px;
+      padding: 0 4px 0 9px;
+    }
+    .is-guesses .is-in {
+      box-shadow: inset 4px 0 0 var(--tier);
+    }
+    .is-guesses .gn-n {
+      font-size: 18px;
+    }
+    .is-guesses b {
+      font-size: 16px;
+    }
+    .gn-off {
+      gap: 4px;
+      font-size: 15px;
+    }
+    .gn-off .gn-arrow {
+      width: 10.5px;
+      height: 10.5px;
+    }
+    .gn-off em {
+      display: none;
+    }
+    .is-borders li {
+      height: 26px;
+      gap: 6px;
+      padding-right: 3px;
+    }
+    .is-borders .gn-n {
+      width: 22px;
+      font-size: 16px;
+    }
+    .is-borders b {
+      font-size: 16px;
+    }
+    .gn-slots.is-many {
+      gap: 4px 6px;
+    }
+    .is-many li {
+      height: 21px;
+      gap: 5px;
+    }
+    .is-many .gn-n {
+      width: 20px;
+      font-size: 15px;
+    }
+    .is-many b {
+      font-size: 15px;
+    }
+    .gn-form {
+      flex: none;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 12px;
+    }
+    .gn-field {
+      grid-column: auto;
+    }
+    .gn-input {
+      height: 42px;
+      padding: 0 10px 3px;
+      font-size: 21px;
+    }
+    .gn-go {
+      height: 38px;
+      padding: 0 11px 2px;
+      font-size: 24px;
+    }
+    .gn-show {
+      height: 38px;
+      padding: 0 9px 2px;
+      font-size: 18px;
+    }
+    /* The names go over everything, the width of the screen. */
+    .gn-list {
+      right: auto;
+      width: calc(100vw - 2 * var(--edge) - 9px);
+      max-width: 420px;
+      font-size: 22px;
+    }
+    .gn-list li {
+      padding: 8px 10px 10px;
+    }
+    .gn-pop {
+      font-size: 22px;
+      right: -4px;
+      top: -12px;
+    }
+    .gn-guess {
+      padding: 2px 6px 4px;
+      font-size: 15px;
+      gap: 1px;
+      box-shadow:
+        0 0 0 2px var(--tier),
+        3px 3px 0 2px var(--drop);
+    }
+    .gn-guess b {
+      font-size: 16px;
+    }
+    .gn-tag {
+      padding: 0 5px 2px;
+      font-size: 16px;
+    }
+    .gn-tag.is-number {
+      min-width: 18px;
+      padding: 0 4px 2px;
+    }
+    .gn-own {
+      padding: 1px 7px 4px;
+      font-size: 22px;
+      box-shadow:
+        inset 0 -3px 0 var(--amber-lo),
+        0 0 0 2px var(--drop),
+        3px 3px 0 2px var(--drop);
+    }
+    .gn .dl-banner {
+      left: 8px;
+      right: auto;
+      padding: 9px 12px 8px;
+    }
+    .gn .dl-banner b {
+      font-size: 26px;
+    }
+    .gn .dl-banner span {
+      font-size: 17px;
+    }
+    .gn-card {
+      top: auto;
+      left: var(--edge);
+      right: var(--edge);
+      bottom: calc(var(--edge) + 6px);
+      width: auto;
+      max-height: 58%;
+      padding: 11px 12px 0;
+    }
+    .gn-card-body {
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+    .gn-card-kicker {
+      display: none;
+    }
+    .gn-card-hd {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 10px;
+    }
+    .gn-card h2 {
+      font-size: 30px;
+    }
+    .gn-card-touch {
+      font-size: 16px;
+    }
+    .gn-rows,
+    .gn-rows.is-many {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 12px;
+      padding: 7px 0;
+      border-width: 2px 0 0;
+      font-size: 16px;
+    }
+    .gn-rows li {
+      grid-template-columns: 20px minmax(0, 1fr) auto;
+      gap: 6px;
+    }
+    .gn-rows .gn-n,
+    .gn-rows.is-many .gn-n {
+      padding: 0 0 2px;
+      font-size: 15px;
+    }
+    /* The score comes before the list, so 14 borders don't push it off. */
+    .gn-card-hd {
+      order: 0;
+    }
+    .gn-points {
+      order: 1;
+      font-size: 17px;
+      gap: 2px 0;
+    }
+    .gn-more-total {
+      order: 2;
+    }
+    .gn-rows {
+      order: 3;
+    }
+    .gn-given {
+      order: 4;
+    }
+    .gn-src {
+      order: 5;
+    }
+    .gn-points .is-total {
+      padding-top: 4px;
+      font-size: 24px;
+    }
+    .gn-more-total {
+      font-size: 16px;
+    }
+    .gn-card-keys {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 12px;
+      margin-top: 0;
+      padding: 8px 3px 9px;
+    }
+    .gn-card-keys .dl-key-small {
+      height: 38px;
+      padding: 0 8px 2px;
+      font-size: 20px;
+    }
+    .gn-card-keys [data-set] {
+      padding-inline: 4px;
+      font-size: 17px;
+    }
+  }
+
+  /* The keyboard's up on a phone: the outline, the last word on it and the
+     box, and nothing else (fitKeyboard in borders-game.ts). */
+  .gn.gn-typing .gn-title,
+  .gn.gn-typing .gn-slots,
+  .gn.gn-typing .gn-zoom {
+    display: none;
+  }
+  .gn.gn-typing .gn-list:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 19px;
+  }
+  .gn.gn-typing .gn-list li {
+    padding: 8px 8px 10px;
+    overflow: hidden;
+  }
+  .gn.gn-typing .gn-list small {
+    display: none;
+  }
+
+  /* ---------- A phone on its side ---------- */
+  @media (max-height: 520px) and (min-aspect-ratio: 4/3) {
+    .gn-title {
+      grid-template-columns: auto auto auto;
+      align-items: center;
+      column-gap: 10px;
+    }
+    .gn-title h1 {
+      margin-top: 0;
+      font-size: 26px;
+    }
+    .gn-rules,
+    .gn-day {
+      display: none;
+    }
+    .gn-title .gn-modes-row {
+      margin-top: 0;
+    }
+    .gn-foot {
+      left: auto;
+      width: 290px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .gn-slots.is-borders,
+    .gn-slots.is-many {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px 5px;
+    }
+    .is-guesses li {
+      height: 33px;
+      padding-left: 7px;
+    }
+    .gn-form {
+      flex: none;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .gn-field {
+      grid-column: 1 / -1;
+    }
+    .gn-zoom {
+      top: auto;
+      bottom: calc(var(--edge) + 10px);
+      right: calc(290px + var(--edge) + 22px);
+      transform: none;
+    }
+    .gn-card {
+      top: var(--edge);
+      bottom: calc(var(--edge) + 6px);
+      left: auto;
+      right: var(--edge);
+      width: min(400px, 52%);
+      max-height: none;
+    }
+    .gn-rows,
+    .gn-rows.is-many {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gn-how-art * {
+      animation: none !important;
+    }
+    .gn-how-art .a-n1,
+    .gn-how-art .a-n2,
+    .gn-how-art .a-n3 {
+      fill: var(--t);
+    }
+  }
+</style>

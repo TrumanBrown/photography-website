@@ -1,5 +1,6 @@
 /**
- * Good neighbors' rules, with nothing of the page in them: whose turn it is,
+ * The rules of Good neighbors and State lines, which are one game played with
+ * countries and with states, with nothing of the page in them: whose turn it is,
  * what a guess was worth, how far off it was and which way, what a half-typed
  * name could be, and a country's outline filled into the pixel frame.
  *
@@ -22,6 +23,8 @@ export interface Name {
   s?: string;
   /** What else people type. */
   a?: string[];
+  /** A state's capital, for the answer card. */
+  k?: string;
   /** The middle of it, [lon, lat]. */
   at: [number, number];
 }
@@ -31,7 +34,7 @@ export interface Round {
   id: string;
   c: string;
   /** The countries it touches, clockwise from the north, with each border's length. */
-  n: { c: string; km: number }[];
+  n: { c: string; km?: number }[];
   /** On the map with its name showing already, and never asked for. */
   given?: string[];
   /** True only of land that isn't drawn, so it costs nothing: why, by country. */
@@ -53,6 +56,8 @@ export interface PackedShape {
   box: [number, number, number, number];
   own: string[];
   near: Record<string, string[]>;
+  /** Lakes, laid over the land. */
+  water?: string[];
 }
 
 /** A country's rings, each as flat lon, lat pairs. */
@@ -62,6 +67,7 @@ export interface Shape {
   box: { w: number; s: number; e: number; n: number };
   own: Rings;
   near: Record<string, Rings>;
+  water: Rings;
 }
 
 export const unpackShape = (p: PackedShape): Shape => {
@@ -72,6 +78,7 @@ export const unpackShape = (p: PackedShape): Shape => {
     lat: p.lat,
     box: { w, s, e, n },
     own: rings(p.own),
+    water: rings(p.water ?? []),
     near: Object.fromEntries(
       Object.entries(p.near).map(([c, r]) => [c, rings(r)]),
     ),
@@ -80,31 +87,65 @@ export const unpackShape = (p: PackedShape): Shape => {
 
 /* ------------------------------------------------------------- the days */
 
-/** List 1's day. */
-export const SINCE = "2026-12-29";
-export const EPOCH = dayOf(SINCE);
+/** What makes the game countries or states. */
+export interface Game {
+  slug: string;
+  name: string;
+  /** List 1's day, "YYYY-MM-DD". */
+  since: string;
+  /** What's being named: "country", "countries". */
+  noun: string;
+  nouns: string;
+  /** How many days before and after its own a round stays out of More. */
+  before: number;
+  after: number;
+  /** Where a miss's colour changes, in miles, nearest first. */
+  offMiles: readonly [number, number, number];
+}
+
+export const COUNTRIES: Game = {
+  slug: "good-neighbors",
+  name: "Good neighbors",
+  since: "2026-12-29",
+  noun: "country",
+  nouns: "countries",
+  before: 45,
+  after: 7,
+  offMiles: [700, 2000, 4500],
+};
+export const STATES: Game = {
+  slug: "state-lines",
+  name: "State lines",
+  since: "2026-12-29",
+  noun: "state",
+  nouns: "states",
+  before: 14,
+  after: 3,
+  offMiles: [300, 800, 1600],
+};
 
 export function todays(
   data: Data,
   day: number,
+  game: Game = COUNTRIES,
 ): { list: number; round: Round } {
-  const { list, index } = dailyRound(day, EPOCH, data.daily.length);
+  const { list, index } = dailyRound(day, dayOf(game.since), data.daily.length);
   return { list, round: data.rounds[data.daily[index]] };
 }
 
-/** How long before and after its own day a country stays out of More. */
-const BEFORE = 45;
-const AFTER = 7;
-
 /**
- * Today's order for More countries: every round but the ones the daily list
- * has just played or is about to, so More never gives a coming day away.
+ * Today's order for More: every round but the ones the daily list has just
+ * played or is about to, so More never gives a coming day away.
  */
-export function moreOrder(data: Data, day: number): number[] {
+export function moreOrder(
+  data: Data,
+  day: number,
+  game: Game = COUNTRIES,
+): number[] {
   const n = data.daily.length;
-  const at = Math.max(0, day - EPOCH);
+  const at = Math.max(0, day - dayOf(game.since));
   const soon = new Set<number>();
-  for (let i = Math.max(0, at - AFTER); i <= at + BEFORE; i++)
+  for (let i = Math.max(0, at - game.after); i <= at + game.before; i++)
     soon.add(data.daily[i % n]);
   return dayOrder(data.rounds.length, day).filter((i) => !soon.has(i));
 }
@@ -230,10 +271,12 @@ export interface Off {
 
 const RAD = Math.PI / 180;
 
-/** Where the colours change, in miles, nearest first. */
-export const OFF_MILES = [700, 2000, 4500] as const;
-
-export function offBy(round: Round, from: Name, to: Name): Off {
+export function offBy(
+  round: Round,
+  from: Name,
+  to: Name,
+  bands: Game["offMiles"] = COUNTRIES.offMiles,
+): Off {
   const [lon0, lat0] = from.at;
   const [lon1, lat1] = to.at;
   const mi =
@@ -249,13 +292,7 @@ export function offBy(round: Round, from: Name, to: Name): Off {
     round.n.some((n) => n.c === from.c) ||
     (round.given?.includes(from.c) ?? false);
   const tier: Tier =
-    touches || mi < OFF_MILES[0]
-      ? 3
-      : mi < OFF_MILES[1]
-        ? 2
-        : mi < OFF_MILES[2]
-          ? 1
-          : 0;
+    touches || mi < bands[0] ? 3 : mi < bands[1] ? 2 : mi < bands[2] ? 1 : 0;
   return {
     mi,
     way: Math.round(angle / (Math.PI / 4)) % 8,
@@ -412,18 +449,19 @@ export function readCurrent(
 
 /* -------------------------------------------------------------- sharing */
 
-/** The result as squares: nothing in it says which country it was. */
+/** The result as squares: nothing in it says which one it was. */
 export function shareLines(
   round: Round,
   p: Progress,
   byCode: ReadonlyMap<string, Name>,
+  game: Game = COUNTRIES,
 ): string[] {
   const s = stateOf(round, p);
   const answer = byCode.get(round.c)!;
   const tries: string[] = p.tries.map((c) =>
     c === round.c
       ? TIER_SQUARE[4]
-      : TIER_SQUARE[offBy(round, byCode.get(c)!, answer).tier],
+      : TIER_SQUARE[offBy(round, byCode.get(c)!, answer, game.offMiles).tier],
   );
   if (!s.named) tries.push("\u2B1B");
   const near = [
@@ -431,7 +469,7 @@ export function shareLines(
     ...round.n.filter((n) => !s.found.has(n.c)).map(() => "\u2B1B"),
   ];
   return [
-    `Country ${tries.join("")}`,
+    `${game.noun[0].toUpperCase()}${game.noun.slice(1)} ${tries.join("")}`,
     `Borders ${near.join("")}`,
     `${commas(s.score)} / ${commas(MAX_SCORE)}`,
   ];

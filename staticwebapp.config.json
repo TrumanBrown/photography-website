@@ -56,6 +56,16 @@
       "statusCode": 301
     },
     {
+      "route": "/hobbies/earth-day",
+      "redirect": "/hobbies/",
+      "statusCode": 301
+    },
+    {
+      "route": "/hobbies/earth-day/*",
+      "redirect": "/hobbies/",
+      "statusCode": 301
+    },
+    {
       "route": "/hobbies/day-list",
       "redirect": "/hobbies/narrow-nature/",
       "statusCode": 301
@@ -107,12 +117,6 @@
     },
     {
       "route": "/day-list/relief/*",
-      "headers": {
-        "Cache-Control": "public, max-age=31536000, immutable"
-      }
-    },
-    {
-      "route": "/earth-day/*",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"
       }
