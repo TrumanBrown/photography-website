@@ -1,0 +1,9 @@
+{
+  "title": "On the spot",
+  "summary": "Five places to find on a globe. Tap where you think each one is.",
+  "intro": "Five places a day, from easy to hard. Turn the globe, tap where you think each one is, and see how many miles off you were.",
+  "plateNote": "The globe, with a pin in it",
+  "order": 8,
+  "kind": "puzzle",
+  "interactive": "on-the-spot"
+}

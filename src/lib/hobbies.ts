@@ -69,6 +69,7 @@ const VERBS: Record<string, string> = {
   "state-lines": "Name the state",
   "top-ten": "Name all ten",
   "getting-warmer": "Find the country",
+  "on-the-spot": "Drop your pin",
   "what-was-that": "Take a guess",
   "leaf-or-bug": "Take a look",
   "sea-to-everest": "Start climbing",

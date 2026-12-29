@@ -63,6 +63,12 @@ export const SET: readonly SetPuzzle[] = [
     best: 5000,
     since: "2026-12-29",
   },
+  {
+    slug: "on-the-spot",
+    name: "On the spot",
+    best: 5000,
+    since: "2026-12-29",
+  },
 ];
 
 /** The puzzles there were on `day`. */
@@ -74,8 +80,18 @@ const current = (): readonly SetPuzzle[] => setOn(dayNumber());
 
 /** How many that is in words: "six". */
 export const inWords = (n: number): string =>
-  ["none", "one", "two", "three", "four", "five", "six", "seven", "eight"][n] ??
-  String(n);
+  [
+    "none",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+  ][n] ?? String(n);
 
 export type Results = Record<string, number | string>;
 

@@ -11,6 +11,7 @@ import { MAX_SCORE as WARMER_MAX, WARMER } from "./getting-warmer-core";
 import { MAX_SCORE } from "./how-high-game";
 import { MAX, PER_DAY } from "./out-of-place-game";
 import { dayOf } from "./puzzle-daily";
+import { MAX_SCORE as SPOT_MAX, SPOT } from "./on-the-spot-core";
 import { MAX_SCORE as TOP_TEN_MAX, TOP_TEN } from "./top-ten-core";
 import {
   BEST,
@@ -31,6 +32,7 @@ const ALL = {
   "state-lines": 4980,
   "top-ten": 3900,
   "getting-warmer": 3250,
+  "on-the-spot": 4200,
 };
 
 describe("today's set", () => {
@@ -59,11 +61,12 @@ describe("today's set", () => {
       "state-lines": NEIGHBORS_MAX,
       "top-ten": TOP_TEN_MAX,
       "getting-warmer": WARMER_MAX,
+      "on-the-spot": SPOT_MAX,
     });
   });
 
   it("leaves a new puzzle out of the days before it", () => {
-    for (const { slug, since } of [COUNTRIES, STATES, TOP_TEN, WARMER])
+    for (const { slug, since } of [COUNTRIES, STATES, TOP_TEN, WARMER, SPOT])
       expect(SET.find((p) => p.slug === slug)?.since).toBe(since);
     const slugs = (day: number) => setOn(day).map(({ slug }) => slug);
     expect(slugs(dayOf(STATES.since))).toContain("state-lines");
@@ -92,24 +95,24 @@ describe("the next one to play", () => {
       ...ALL,
       "out-of-place": "2 of 5 hands played",
     };
-    expect(nextAfter("getting-warmer", results)?.slug).toBe("out-of-place");
-    expect(playedOf(results)).toBe(7);
+    expect(nextAfter("on-the-spot", results)?.slug).toBe("out-of-place");
+    expect(playedOf(results)).toBe(8);
   });
 
   it("runs out once they all have a score, a zero included", () => {
     for (const { slug } of SET) expect(nextAfter(slug, ALL)).toBeNull();
-    expect(playedOf(ALL)).toBe(8);
+    expect(playedOf(ALL)).toBe(9);
   });
 });
 
 describe("sharing them all", () => {
   it("has a square, a score each, the total and where to play", () => {
-    expect(totalOf(ALL)).toBe(26930);
-    expect(BEST).toBe(41000);
+    expect(totalOf(ALL)).toBe(31130);
+    expect(BEST).toBe(46000);
     expect(setText(ALL, new Date(2026, 11, 24))).toBe(
       [
-        "Today's eight puzzles, December 24",
-        "\u{1F7E9}\u{1F7E8}\u{1F7E7}\u{1F7E5}\u{1F7E9}\u{1F7E9}\u{1F7E8}\u{1F7E8}",
+        "Today's nine puzzles, December 24",
+        "\u{1F7E9}\u{1F7E8}\u{1F7E7}\u{1F7E5}\u{1F7E9}\u{1F7E9}\u{1F7E8}\u{1F7E8}\u{1F7E9}",
         "Narrow nature 5,100",
         "Out of place 3,300",
         "How high 2,100",
@@ -118,7 +121,8 @@ describe("sharing them all", () => {
         "State lines 4,980",
         "Top ten 3,900",
         "Getting warmer 3,250",
-        "Total 26,930 / 41,000",
+        "On the spot 4,200",
+        "Total 31,130 / 46,000",
         "trumanbrown.com/hobbies",
       ].join("\n"),
     );

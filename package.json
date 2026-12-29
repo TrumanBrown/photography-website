@@ -30,6 +30,8 @@
     "build:state-lines": "node scripts/build-state-lines.mjs",
     "build:top-ten": "node scripts/build-top-ten.mjs",
     "build:getting-warmer": "node scripts/build-getting-warmer.mjs",
+    "build:on-the-spot": "node scripts/build-on-the-spot.mjs",
+    "build:on-the-spot-globe": "node scripts/build-on-the-spot-globe.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",

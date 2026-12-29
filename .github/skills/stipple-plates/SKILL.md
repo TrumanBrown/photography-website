@@ -186,6 +186,7 @@ polygon around any debris as well.
 | `stones`, `ground_at`           | Stone bed with cast shadow; height of the ground (0-1 of subject)                                                      |
 | `bubbles`                       | Rising bubbles in front of a fish's mouth                                                                              |
 | `kind: "globe"`, `lon0`, `lat0` | A lit globe from `src/lib/geo-land.json`; with `src`, one day of Earth from an equirectangular picture (NASA GIBS)     |
+| `pin`, `pin_h`                  | On a globe: a map pin with its tip at [lat, lon], this share of the plate tall                                         |
 | `kind: "map"`, `bbox`, `rule`   | One day's picture laid flat: `bbox` [S, W, N, E] of it, fine rules along its top and bottom                            |
 | `sun`, `track`, `twilight`      | Day pictures: thin the night (subsolar [lat, lon]) or what's west of the last orbit ([lon, lean]) to `night_ink`       |
 | `sea`, `ground`, `cloud_ink`    | Day pictures: ink for sea, land and cloud (`cloud` [lo, hi] says what counts as white). Keep them under 0.65           |

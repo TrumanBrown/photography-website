@@ -1022,7 +1022,8 @@ def sample(maps, u, v):
 def globe_field(cfg, W, H, dark):
     """A lit globe from the site's own coastline data (src/lib/geo-land.json),
     or, with `src`, the whole Earth on one day from an equirectangular
-    picture (`day_picture`), its night side thinned (`night_of`)."""
+    picture (`day_picture`), its night side thinned (`night_of`). `pin` stands
+    a map pin on it at [lat, lon], `pin_h` of the plate tall."""
     if cfg.get("src"):
         return day_globe_field(cfg, W, H, dark)
     polys = json.loads((REPO / "src" / "lib" / "geo-land.json").read_text())
@@ -1034,8 +1035,8 @@ def globe_field(cfg, W, H, dark):
         if len(pts) > 2:
             d.polygon(pts, fill=255)
     land = cv2.GaussianBlur(np.asarray(raster).astype(np.float32) / 255.0, (0, 0), 1.0)
-    R = 0.4 * H
-    cx, cy = W / 2, 0.47 * H
+    R = cfg.get("r", 0.4) * H
+    cx, cy = W / 2, cfg.get("cy", 0.47) * H
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     x, y = (xx - cx) / R, -(yy - cy) / R
     r2 = x**2 + y**2
@@ -1061,7 +1062,38 @@ def globe_field(cfg, W, H, dark):
         # Cast shadow on paper; none on scratchboard.
         sh = np.clip(1 - (((xx - cx) / (0.8 * R)) ** 2 + ((yy - (cy + 1.08 * R)) / (0.09 * R)) ** 2), 0, 1) ** 1.5
         rho = rho + 0.35 * sh * ~inside
+    if cfg.get("pin"):
+        rho = pin_on(rho, cfg, cx, cy, R, lat0, lon0, dark)
     return np.clip(rho, 0, 0.96).astype(np.float32)
+
+
+def pin_on(rho, cfg, cx, cy, R, lat0, lon0, dark):
+    """A map pin with its tip on the globe at `pin`: solid ink with a hole and
+    a lit edge, and a ring of bare paper so it stands clear of the land."""
+    H, W = rho.shape
+    lat, lon = np.radians(cfg["pin"][0]), np.radians(cfg["pin"][1])
+    tx = cx + R * np.cos(lat) * np.sin(lon - lon0)
+    ty = cy - R * (np.cos(lat0) * np.sin(lat) - np.sin(lat0) * np.cos(lat) * np.cos(lon - lon0))
+    tall = cfg.get("pin_h", 0.4) * H
+    a = 0.31 * tall
+    hy = ty - tall + a
+    ss = 4
+    # The sides run from the tip to where they just touch the round head.
+    lean = np.arcsin(a / (ty - hy))
+    out = [(tx, ty)] + [(tx + a * np.cos(t), hy + a * np.sin(t)) for t in np.linspace(lean, -np.pi - lean, 90)]
+    big = np.zeros((H * ss, W * ss), np.uint8)
+    cv2.fillPoly(big, [np.round(np.array(out) * ss).astype(np.int32)], 255)
+    down = lambda m: cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    body = down(big)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    hole = np.hypot(xx - tx, yy - hy) < 0.4 * a
+    gap = cv2.dilate((body > 0.5).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * round(0.014 * W) + 1,) * 2)) > 0
+    rho = np.where(gap, 0.0, rho)
+    side = np.clip((xx - tx) / a * 0.5 + 0.5, 0, 1)
+    ink = (0.95 - 0.38 * side) if dark else (0.5 + 0.46 * side)
+    rho = np.where((body > 0.5) & ~hole, ink, rho)
+    edge = np.maximum(rim(((body > 0.5) & ~hole).astype(np.float32), 1.5), 0)
+    return np.maximum(rho, 0.92 * edge)
 
 
 def rivers_field(cfg, W, H, dark, r0):

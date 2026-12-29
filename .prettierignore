@@ -29,3 +29,8 @@ scripts/top-ten-guesses.json
 src/lib/hobbies/getting-warmer.json
 src/lib/hobbies/getting-warmer-world.json
 src/lib/hobbies/getting-warmer-far
+
+# Generated On the spot places, facts and outlines.
+src/lib/hobbies/on-the-spot.json
+src/lib/hobbies/on-the-spot-facts.json
+src/lib/hobbies/globe-outlines.json

@@ -50,6 +50,8 @@ export function hobbyFacts(entry: Hobby): string | undefined {
       return "New list every day · as many more as you like";
     case "getting-warmer":
       return "New country every day · as many more as you like";
+    case "on-the-spot":
+      return "Five new places every day · as many more as you like";
     case "what-was-that":
       return `${whatWasThat.rounds.length} bad photos · 10 a game`;
     case "leaf-or-bug":

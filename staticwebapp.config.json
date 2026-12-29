@@ -144,6 +144,12 @@
       }
     },
     {
+      "route": "/on-the-spot/*",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
       "route": "/herping/v1/*",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"

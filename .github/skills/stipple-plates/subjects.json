@@ -368,6 +368,16 @@
     "lon0": -100.0,
     "lat0": 22.0
   },
+  "on-the-spot": {
+    "note": "The globe, with a pin in it",
+    "kind": "globe",
+    "lon0": 118.0,
+    "lat0": 6.0,
+    "r": 0.385,
+    "cy": 0.525,
+    "pin": [14.0, 101.0],
+    "pin_h": 0.41
+  },
   "out-of-place": {
     "note": "Black swan · Shanghai, May 2026",
     "src": "shanghai-city-and-birds-spring-2026/DSC00714.JPEG",

@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands, eight daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream, Good neighbors, State lines, Top ten and Getting warmer are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
+> Status: the shell, six islands, nine daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream, Good neighbors, State lines, Top ten, Getting warmer and On the spot are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
 
 ---
 
@@ -562,17 +562,17 @@ its rules and data. The drawings after Narrow nature's globe each show what the 
 black swan in Shanghai (a real stowaway), Mount Rainier cut through at the summit with a line every
 3,000 ft, the Mississippi and every river in it, a country and a state
 with the ones they touch, the ten chains of Top ten's first list as columns, each as tall as its
-sales, and a globe with every country darker the nearer it is to Egypt.
+sales, a globe with every country darker the nearer it is to Egypt, and one with a pin in it.
 
-**Today's eight are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
+**Today's nine are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
 square before each card's line is empty until the puzzle's played, half full with a set left part way
 through, and full once there's a score. The section's heading counts them ("2 of 5 played today ·
-Next: How high", a link), and once they're all done it shows their scores, the total out of 41,000
+Next: How high", a link), and once they're all done it shows their scores, the total out of 46,000
 and one result to copy (share, on a phone): a square each, the scores, the total and
 trumanbrown.com/hobbies. Each puzzle's own daily result ends with the same thing. Its main key is
 "Next: How high", the first puzzle after it that isn't finished, going round to the start, and after
-the last one it's "Copy all eight". `setKey` makes that key, `setLine` a small square each and "2 of
-today's eight played" beside the keys, and `initSet` works the key and brings both up to date when the
+the last one it's "Copy all nine". `setKey` makes that key, `setLine` a small square each and "2 of
+today's nine played" beside the keys, and `initSet` works the key and brings both up to date when the
 page comes back from the browser's memory. More rounds don't count. The next puzzle's page is fetched
 ahead while the result is read. A new daily puzzle goes in `SET` with the most it can score, and
 `puzzle-set.test.ts` checks that list against the hobby files and each game's own top score.
@@ -2321,6 +2321,62 @@ time (`inTurn`), after the globe has set off.
 
 The plate is the globe with every country as dark as it is near to Egypt (`"kind": "warmth"` in the
 stipple-plates skill). It has no opening scene yet, so its card opens with the plain dive.
+
+---
+
+## Reference implementation: On the spot (daily puzzle)
+
+It names five places a day, one at a time, and you tap a globe where you think each one is
+(`/hobbies/on-the-spot/`, 2026-12-29). It came from Truman asking for "games like maptap". More places
+has no daily cap.
+
+- A pin counts once it's locked in. Until then you can turn the globe, zoom in and tap again as often as
+  you like, and a drag never moves the pin. "Whole globe" goes back out.
+- Within 25 miles is worth 1,000 points, and every 500 miles further off halves it, so a day is out of
+  5,000 (`pointsFor`).
+- The five go from easy to hard, by how many people read about each place and how many languages have
+  written about it (`fame`), and one day's five are spread round the world.
+- Locking in turns the globe until both spots are on it, clear of every panel, and runs a line between
+  them while the miles count up. The nearer the guess, the longer that takes, with the last miles ticking
+  by. If the picture would be open sea, it backs out until there's a coast to place it by (`coastIn`).
+- Then it says one thing about the place, with a link to read more.
+- More places leaves out what the days play from 5 days back to 45 ahead, and doesn't repeat a place
+  until you've had them all (`dealMore`).
+
+**Files**
+
+- [scripts/on-the-spot-places.txt](../scripts/on-the-spot-places.txt): the list, one place a line, kept by
+  hand: its Wikipedia article, what kind of place it is, its name, where it is, the fact, and its question
+  if "Where is it?" won't do. A line starting `#x` is a place taken out.
+- [scripts/build-on-the-spot.mjs](../scripts/build-on-the-spot.mjs) (`npm run build:on-the-spot`, a few
+  seconds once its downloads are in `~/.cache/puzzles/on-the-spot/`): checks the list and writes the places,
+  the facts and the days. `-- --sheet` prints every day to read. New places go at the end of the list, and
+  days already dealt stay as they are. `-- --deal` deals them all again, which changes days people have had.
+- [scripts/on-the-spot-explained.json](../scripts/on-the-spot-explained.json): the rows a check would stop
+  on and why they're right, and the coordinates put right by hand.
+- [on-the-spot-core.ts](../src/lib/hobbies/on-the-spot-core.ts) has the rules and
+  [on-the-spot.ts](../src/lib/hobbies/on-the-spot.ts) the page.
+
+**What's checked.** Coordinates come from Wikipedia and have to agree with Wikidata (6 miles for a
+building, 9 for a city), and fall in the country or state the list names by Natural Earth's outlines. Every
+number in a fact has to be in its article. All 920 rows passed that, and then a
+second read, by checkers who hadn't built it and used other sources, found problems in 241 of them: 56 wrong
+facts or points (Lake Baikal pinned at Irkutsk, the Okavango Delta at a town 50 miles off, and
+records that had since been beaten), 37 questions with two right answers (Cartagena is in
+Colombia and in Spain), and 13 places about people being killed or enslaved, which don't belong in a game
+with a score. All of those were fixed or taken out, which left 907. The tests hold the last two.
+
+**The globe** ([turn-globe.ts](../src/lib/hobbies/turn-globe.ts)) is separate from Getting warmer's,
+because this one has to go from the whole world down to one town and stay sharp.
+[globe-mesh.ts](../src/lib/hobbies/globe-mesh.ts) cuts the land into 42,000 triangles in a worker (80 ms),
+and [globe-gl.ts](../src/lib/hobbies/globe-gl.ts) draws them with WebGL at the size of the art's pixels, so
+it holds 120 frames a second in a big window. Without WebGL,
+[globe-flat.ts](../src/lib/hobbies/globe-flat.ts) draws the same land flat on a 2D canvas. The outlines and
+the relief come from `npm run build:on-the-spot-globe`. A new relief picture means a new folder, since
+browsers keep it for good (`staticwebapp.config.json`).
+
+The plate is the site's globe with a pin in it (`"pin"` in the stipple-plates skill). It has no opening
+scene yet, so its card opens with the plain dive.
 
 ---
 
