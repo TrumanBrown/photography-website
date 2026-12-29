@@ -29,6 +29,7 @@
     "build:good-neighbors": "node scripts/build-good-neighbors.mjs",
     "build:state-lines": "node scripts/build-state-lines.mjs",
     "build:top-ten": "node scripts/build-top-ten.mjs",
+    "build:getting-warmer": "node scripts/build-getting-warmer.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",

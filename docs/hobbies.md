@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands, seven daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream, Good neighbors, State lines and Top ten are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
+> Status: the shell, six islands, eight daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream, Good neighbors, State lines, Top ten and Getting warmer are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
 
 ---
 
@@ -561,18 +561,18 @@ cards read that (`fillToday`), since turning a puzzle's own saved progress into 
 its rules and data. The drawings after Narrow nature's globe each show what the game asks: a
 black swan in Shanghai (a real stowaway), Mount Rainier cut through at the summit with a line every
 3,000 ft, the Mississippi and every river in it, a country and a state
-with the ones they touch, and the ten chains of Top ten's first list as columns, each as tall as its
-sales.
+with the ones they touch, the ten chains of Top ten's first list as columns, each as tall as its
+sales, and a globe with every country darker the nearer it is to Egypt.
 
-**Today's seven are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
+**Today's eight are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
 square before each card's line is empty until the puzzle's played, half full with a set left part way
 through, and full once there's a score. The section's heading counts them ("2 of 5 played today ·
-Next: How high", a link), and once they're all done it shows their scores, the total out of 36,000
+Next: How high", a link), and once they're all done it shows their scores, the total out of 41,000
 and one result to copy (share, on a phone): a square each, the scores, the total and
 trumanbrown.com/hobbies. Each puzzle's own daily result ends with the same thing. Its main key is
 "Next: How high", the first puzzle after it that isn't finished, going round to the start, and after
-the last one it's "Copy all seven". `setKey` makes that key, `setLine` a small square each and "2 of
-today's seven played" beside the keys, and `initSet` works the key and brings both up to date when the
+the last one it's "Copy all eight". `setKey` makes that key, `setLine` a small square each and "2 of
+today's eight played" beside the keys, and `initSet` works the key and brings both up to date when the
 page comes back from the browser's memory. More rounds don't count. The next puzzle's page is fetched
 ahead while the result is read. A new daily puzzle goes in `SET` with the most it can score, and
 `puzzle-set.test.ts` checks that list against the hobby files and each game's own top score.
@@ -2244,6 +2244,83 @@ some before then and no day that's been played changes.
 
 The plate is the first list as ten columns (`"kind": "ranks"` in the stipple-plates skill). It has no
 opening scene yet, so its card opens with the plain dive.
+
+---
+
+## Reference implementation: Getting warmer (daily puzzle)
+
+There's one country to find. You type any other, the globe turns to it and fills it in by how near it is,
+from violet to crimson, and it says how many miles off that was and whether you're warmer or colder than
+last time (`/hobbies/getting-warmer/`, 2026-12-29). It came from Truman asking for "the game where you
+type in a country and it tells you hot or colder". More countries has no daily cap.
+
+- Guess as often as you like. A wrong one takes 250 off 5,000, the continent costs 400, the first letter
+  600, and finding it is always worth 500. Show me asks twice and scores nothing.
+- Every guess starts the same way, the right one too: the globe turns to it and the miles run from the last
+  guess's to its own. Nothing says how it went until they stop, and that takes from 0.3 seconds for a cold
+  one to 2.1 for the answer (`RUN_MS`), with the globe darkening round a near one. Typing the next one lands
+  it at once.
+- A name it doesn't know, and one you've had already, cost nothing. Old names, nicknames and common slips
+  count as the country (Persia, Upper Volta, Columbia), "Congo" asks which, and about 240 real places that
+  aren't countries say what they are for nothing ("Greenland is Danish, and not counted here").
+- The list keeps the nearest at the top with the last guess ringed. Every color has its word (Freezing,
+  Cold, Cool, Warm, Hot, Burning) and its miles beside it, so nothing is said by color alone. Two that
+  share a border say "touches it", never 0 miles.
+- Pressing a guess in the list turns the globe to it. The result has the capital, who it touches, a square
+  for each guess, and where the miles come from.
+
+**Files**
+
+- [scripts/build-getting-warmer.mjs](../scripts/build-getting-warmer.mjs) (`npm run build:getting-warmer`,
+  about 20 seconds, after `build:good-neighbors` has filled the cache): the miles, the facts, the days, the
+  outlines and the relief. `-- --sheet` prints every answer card to read.
+- [getting-warmer-core.ts](../src/lib/hobbies/getting-warmer-core.ts) has the rules and
+  [getting-warmer.ts](../src/lib/hobbies/getting-warmer.ts) the page.
+- [getting-warmer-names.ts](../src/lib/hobbies/getting-warmer-names.ts) has what people type that isn't one of
+  the 199 names: more names for a country, and the places that aren't one.
+- [warm-globe.ts](../src/lib/hobbies/warm-globe.ts) is the globe, and knows nothing about the game: hand it
+  outlines, colors and a picture of the relief, and `fill` a country.
+- `getting-warmer.json` has the names, the rounds and the days, and `getting-warmer-far/<id>.json` one
+  answer's miles and facts, about 1 KB. The file names say nothing. A card names the nearest country and
+  not how far it is, because these outlines leave out the smallest cays.
+
+**The miles.** Natural Earth's 1:10m countries, the ones Good neighbors uses, as points at most 2 miles
+apart on a ball, and the nearest two of them (then the nearest line between points, close to). The 199
+names, and how a half-typed one is matched, are Good neighbors' too.
+
+- Two countries touch when their shapes share an edge, and the build stops unless that's the same list as
+  Good neighbors', which was checked against the CIA World Factbook. Namibia and Zimbabwe come to one point
+  without sharing an edge, so they're 0.1 miles apart.
+- The gaps are then checked against 13 straits and crossings of known width (`KNOWN`): the US and Russia come
+  out at 2.5 miles between the Diomedes, Spain and Morocco 8.9 across the Strait of Gibraltar, Britain and
+  France 20.4 at Dover. (Spain and Morocco still say "touches it", at Ceuta and Melilla.)
+- French Guiana is a country of its own here, as it is in Good neighbors, and Western Sahara too. Both can
+  be typed and neither is ever the answer. The rest of overseas France isn't counted, so Brazil and France
+  are an ocean apart. The page says so under How to play.
+- Small islands far out at sea aren't counted either (`whatCounts`). With them, Easter Island put Chile
+  1,500 miles nearer to Fiji, from a speck nobody can see on the globe. A piece counts if it's over 230
+  square miles or within 200 miles of one that does. What counts is what's colored in.
+
+**The days.** 138 countries, as many as Good neighbors has, so the two lists come round together and a
+check of one lap holds for good: a country is never a day here within a week of its day there. The first
+two weeks were picked by hand (`OPENING`). After that a day is on a different continent from the two before
+it. The other 59 (`MORE_ONLY`: the smallest islands, and countries few people could place) are only in More,
+one in three. A build keeps the order there is and stops if it no longer holds. Dealing it again
+(`-- --deal`) changes days to come.
+
+**The globe** is worked out again for every frame on the CPU, 1.5 to 7 ms of it. Each outline that
+faces us is turned, laid flat and filled into a grid that says which country each pixel is in, and the grid
+is painted in the other puzzles' palette. Nothing is stretched, so it's as sharp close up as far off.
+Outlines are simplified together, so borders still meet, and they're about 100 KB of the page's download.
+The relief is one 24 KB picture made from Narrow nature's tiles. Changing it means a new folder, since
+browsers keep it for good (`staticwebapp.config.json`).
+
+What the first guess brings up is drawn once, too faint to see, while the page is still (`rehearse`).
+Without it the first turn started 50 to 77 ms late. What a guess says and lists then comes a frame at a
+time (`inTurn`), after the globe has set off.
+
+The plate is the globe with every country as dark as it is near to Egypt (`"kind": "warmth"` in the
+stipple-plates skill). It has no opening scene yet, so its card opens with the plain dive.
 
 ---
 

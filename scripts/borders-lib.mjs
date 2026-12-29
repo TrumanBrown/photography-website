@@ -1,8 +1,8 @@
 /**
- * What the two border puzzles' builders share (build-good-neighbors.mjs and
- * build-state-lines.mjs): which pieces of a place are drawn, who shares an
- * edge with whom, and one round's shapes, simplified together so borders two
- * places share still meet.
+ * What the border puzzles' builders share (build-good-neighbors.mjs,
+ * build-state-lines.mjs and build-getting-warmer.mjs): the countries' shapes,
+ * which pieces of a place are drawn, who shares an edge with whom, and shapes
+ * simplified together so borders two places share still meet.
  */
 /* --------------------------------------------------------------- geometry */
 
@@ -56,6 +56,59 @@ export const boxOf = (points) => {
   return b;
 };
 
+/* --------------------------------------------------------- the countries */
+
+/** Natural Earth's own codes to ISO's. */
+const CODES = { KOS: "UNK", PSX: "PSE", SDS: "SSD", SAH: "ESH" };
+
+/** A Natural Earth feature's ISO code. */
+export function codeOf(p) {
+  const iso = p.ISO_A3_EH === "-99" ? p.ADM0_A3 : p.ISO_A3_EH;
+  return CODES[p.ADM0_A3] ?? CODES[iso] ?? iso;
+}
+
+/** Parts Natural Earth draws on their own that belong to a round's country. */
+const PART_OF = { HKG: "CHN", MAC: "CHN", ALA: "FIN" };
+
+/**
+ * Holes the US point of view leaves, filled from the disputed areas file the
+ * way Natural Earth's own map has them.
+ */
+const HOLES = {
+  Abyei: "SDN",
+  "Siachen Glacier": "IND",
+  "Ilemi Triangle": "KEN",
+};
+
+/** Every country's pieces, by code, from Natural Earth's two files. */
+export function countryShapes(countries, disputed) {
+  const shapes = new Map();
+  const add = (code, geometry) => {
+    const list = shapes.get(code) ?? [];
+    for (const rings of polygonsOf(geometry))
+      list.push({ rings, ...areaOf(rings[0]) });
+    shapes.set(code, list);
+  };
+  for (const f of countries.features) {
+    const code = codeOf(f.properties);
+    add(PART_OF[code] ?? code, f.geometry);
+  }
+  for (const [name, code] of Object.entries(HOLES)) {
+    const f = disputed.features.find((g) => g.properties.BRK_NAME === name);
+    if (!f) throw new Error(`No ${name} in the disputed areas`);
+    add(code, f.geometry);
+  }
+  // French Guiana is part of France there, and has its own neighbours here.
+  const guiana = (p) => p.lon < -50 && p.lon > -56 && p.lat < 7 && p.lat > 1;
+  const france = shapes.get("FRA");
+  shapes.set("GUF", france.filter(guiana));
+  shapes.set(
+    "FRA",
+    france.filter((p) => !guiana(p)),
+  );
+  return shapes;
+}
+
 /** The nearest two shorelines get, near enough for a 500 km rule. */
 function gapKm(a, b) {
   const thin = (ring) => {
@@ -104,19 +157,25 @@ export function drawnPieces(pieces, skip) {
 
 /* --------------------------------------------------------- simplification */
 
-const keyOf = ([x, y]) => `${x.toFixed(7)},${y.toFixed(7)}`;
+const squeezeAt = (squeeze, lat) =>
+  typeof squeeze === "function" ? squeeze(lat) : squeeze;
+
+export const keyOf = ([x, y]) => `${x.toFixed(7)},${y.toFixed(7)}`;
 
 /**
  * Douglas-Peucker with a tolerance that depends on where a point is, so a
  * neighbour's far coast costs a few points and the shared border keeps all it
- * needs. `sx` squeezes longitude to the round's own latitude.
+ * needs. `squeeze` is what a degree of longitude is worth beside one of
+ * latitude: a number for one round's own latitude, or a function of it for the
+ * whole world.
  */
-function simplify(points, tolAt, sx) {
+function simplify(points, tolAt, squeeze) {
   const keep = new Uint8Array(points.length);
   keep[0] = keep[points.length - 1] = 1;
   const stack = [[0, points.length - 1]];
   while (stack.length) {
     const [a, b] = stack.pop();
+    const sx = squeezeAt(squeeze, (points[a][1] + points[b][1]) / 2);
     const [ax, ay] = [points[a][0] * sx, points[a][1]];
     const [dx, dy] = [points[b][0] * sx - ax, points[b][1] - ay];
     const len2 = dx * dx + dy * dy;
@@ -139,7 +198,7 @@ function simplify(points, tolAt, sx) {
 }
 
 /** Simplifies every ring, with borders two countries share simplified once. */
-function simplifyTogether(rings, tolAt, sx) {
+export function simplifyTogether(rings, tolAt, squeeze) {
   // Who runs through each point: where that changes, a border starts or ends.
   const who = new Map();
   rings.forEach(({ owner, points }) => {
@@ -158,7 +217,7 @@ function simplifyTogether(rings, tolAt, sx) {
     const way = flip ? [...points].reverse() : points;
     const id = `${keyOf(way[0])}|${keyOf(way[1])}|${keyOf(way.at(-1))}|${way.length}`;
     let out = done.get(id);
-    if (!out) done.set(id, (out = simplify(way, tolAt, sx)));
+    if (!out) done.set(id, (out = simplify(way, tolAt, squeeze)));
     return flip ? [...out].reverse() : out;
   };
   return rings.map(({ points }) => {
@@ -180,6 +239,7 @@ function simplifyTogether(rings, tolAt, sx) {
         if (keyOf(p) < keyOf(open[first])) first = i;
       });
       open = [...open.slice(first), ...open.slice(0, first)];
+      const sx = squeezeAt(squeeze, open[0][1]);
       let far = 0;
       let best = -1;
       open.forEach((p, i) => {
@@ -220,7 +280,7 @@ function pack(ints) {
   return out;
 }
 
-function packRing(points, scale) {
+export function packRing(points, scale) {
   const ints = [];
   let [x, y] = [0, 0];
   let last = "";

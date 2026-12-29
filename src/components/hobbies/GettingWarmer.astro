@@ -1,0 +1,1374 @@
+---
+/**
+ * Getting warmer: a country to find, by how near every other one is to it. You
+ * type one, the globe turns to it and fills it in, from freezing to touching,
+ * and says how many miles off it was. Built on the daily puzzles' shared pixel
+ * world (src/styles/pixel-game.css, src/lib/hobbies/pixel-game.ts), with a
+ * globe of its own (warm-globe.ts).
+ *
+ * Behaviour lives in @/lib/hobbies/getting-warmer, bound through [data-gw-*].
+ * Everything built at runtime is styled by the namespaced global block below
+ * (`gw-`).
+ */
+import "@/styles/pixel-game.css";
+import "@/styles/puzzle-set.css";
+import {
+  GUESS_COST,
+  HEAT,
+  HEAT_MILES,
+  HINTS,
+  LEAST,
+} from "@/lib/hobbies/getting-warmer-core";
+import { HEAT_HEX } from "@/lib/hobbies/warm-colors";
+import { commas } from "@/lib/plain-format";
+
+/** "5,000 miles or more", and so on down to the ones that touch. */
+const scale = HEAT.map((word, i) => ({
+  word,
+  hex: HEAT_HEX[i],
+  miles:
+    i === HEAT.length - 1
+      ? "They share a border"
+      : i === HEAT_MILES.length
+        ? `Under ${HEAT_MILES[i - 1]} miles`
+        : `${commas(HEAT_MILES[i])} miles or more`,
+}));
+---
+
+<div
+  class="dl gw"
+  data-gw
+  style={HEAT_HEX.map((hex, i) => `--heat-${i}:${hex}`).join(";")}
+>
+  <div
+    class="dl-map gw-map"
+    data-gw-map
+    tabindex="0"
+    role="application"
+    aria-label="A globe with your guesses filled in by how near they are. Arrow keys turn it, plus and minus zoom, and 0 shows all of it. Your guesses are listed beside it with their miles."
+  >
+    <canvas width="720" height="450"></canvas>
+  </div>
+  <div class="dl-labels" data-gw-labels aria-hidden="true"></div>
+
+  <div class="dl-ui">
+    <header class="dl-panel gw-title">
+      <div class="gw-trow">
+        <a
+          class="dl-key dl-key-small dl-back"
+          href="/hobbies/"
+          aria-label="Things to try"
+          ><span aria-hidden="true">←</span>
+          <span class="gw-back-word">Things to try</span></a
+        >
+        <button
+          type="button"
+          class="dl-key dl-key-small gw-howkey"
+          data-gw-how
+          aria-expanded="false"
+          aria-controls="gw-how">How to play</button
+        >
+      </div>
+      <h1 class="dl-px25">Getting warmer</h1>
+      <p class="dl-px25 gw-rules">
+        1 mystery country <i>·</i> guess till you find it
+      </p>
+      <div
+        class="gw-modes"
+        role="radiogroup"
+        aria-label="Which country"
+        data-gw-modes
+      >
+        <button
+          type="button"
+          role="radio"
+          aria-checked="true"
+          class="dl-key dl-tab"
+          data-value="daily">Today's country</button
+        >
+        <button
+          type="button"
+          role="radio"
+          aria-checked="false"
+          class="dl-key dl-tab"
+          data-value="more">More countries</button
+        >
+      </div>
+      <p class="dl-px15 gw-day" data-gw-day></p>
+    </header>
+
+    <div class="dl-panel gw-how" id="gw-how" data-gw-howpanel hidden>
+      <p class="gw-how-note">
+        There's one country to find. Type any other and the globe fills it in,
+        by how near it is, with the miles between the nearest edges of the two.
+        Then it says whether that was warmer or colder than your last one.
+      </p>
+      <ol class="gw-scale">
+        {
+          scale.map(({ word, hex, miles }) => (
+            <li>
+              <i style={`background:${hex}`} />
+              <b class="dl-px15">{word}</b>
+              <span class="dl-px15">{miles}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="gw-how-note">
+        Guess as often as you like. Each wrong one takes {GUESS_COST} off 5,000, and
+        finding it is always worth {LEAST}. A name it doesn't know costs
+        nothing. The continent costs {HINTS.continent} and the first letter
+        {HINTS.letter}. Today's country is the same for everyone. More countries
+        has as many others as you like, small islands included.
+      </p>
+      <p class="gw-how-note">
+        French Guiana counts as a country of its own here. The rest of overseas
+        France isn't counted, and neither are small islands far out at sea, so
+        what's filled in is what's measured.
+      </p>
+      <button type="button" class="dl-key dl-key-small" data-gw-how-close
+        >Back to the globe</button
+      >
+    </div>
+
+    <div class="gw-side" data-gw-side>
+      <div class="dl-panel gw-score">
+        <span class="dl-px15 gw-up">Up to</span>
+        <span class="dl-px25 gw-num" data-gw-worth>5,000</span>
+        <span class="dl-px15 gw-count" data-gw-count hidden></span>
+      </div>
+      <section class="dl-panel gw-guesses" aria-label="Your guesses">
+        <p class="dl-px15 gw-ghead">
+          <span data-gw-ghead>Your guesses</span>
+          <span data-gw-gcount></span>
+        </p>
+        <ol class="gw-rows dl-px15" data-gw-rows></ol>
+      </section>
+    </div>
+
+    <div class="gw-zoom" role="group" aria-label="Zoom">
+      <button
+        type="button"
+        class="dl-key dl-key-small gw-viewkey"
+        data-gw-view
+        hidden>Whole globe</button
+      >
+      <button
+        type="button"
+        class="dl-key dl-zkey"
+        data-gw-zoom="in"
+        aria-label="Zoom in">+</button
+      >
+      <button
+        type="button"
+        class="dl-key dl-zkey"
+        data-gw-zoom="out"
+        aria-label="Zoom out">&minus;</button
+      >
+    </div>
+
+    <div class="gw-foot" data-gw-foot>
+      <section class="dl-panel gw-hand">
+        <p class="dl-px15 gw-say" data-gw-say>Type any country to start</p>
+        <div class="gw-hints" data-gw-hints>
+          <button
+            type="button"
+            class="dl-key dl-key-small"
+            data-gw-hint="continent"
+            >Continent <s>&minus;{HINTS.continent}</s></button
+          >
+          <button
+            type="button"
+            class="dl-key dl-key-small"
+            data-gw-hint="letter"
+            >First letter <s>&minus;{HINTS.letter}</s></button
+          >
+          <button type="button" class="dl-key dl-key-small gw-show" data-gw-show
+            >Show me</button
+          >
+        </div>
+      </section>
+      <form class="gw-form" data-gw-form autocomplete="off">
+        <div class="gw-field">
+          <ul
+            class="dl-panel gw-list dl-px15"
+            role="listbox"
+            id="gw-list"
+            aria-label="Countries"
+            data-gw-list
+            hidden
+          >
+          </ul>
+          <input
+            class="gw-input dl-px15"
+            type="text"
+            name="country"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="gw-list"
+            aria-autocomplete="list"
+            aria-label="A country to try"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="words"
+            spellcheck="false"
+            enterkeyhint="go"
+            placeholder="Any country"
+            data-gw-input
+          />
+        </div>
+        <button
+          type="submit"
+          class="dl-key dl-key-amber gw-go"
+          data-gw-go
+          disabled>Guess</button
+        >
+      </form>
+    </div>
+
+    <article
+      class="dl-panel gw-card"
+      data-gw-card
+      hidden
+      aria-labelledby="gw-card-name"
+    >
+      <div class="gw-card-body">
+        <header class="gw-card-hd">
+          <span class="dl-px15 gw-card-kicker" data-gw-kicker></span>
+          <h2 class="dl-px25" id="gw-card-name" tabindex="-1" data-gw-card-name>
+          </h2>
+        </header>
+        <p class="gw-facts" data-gw-facts></p>
+        <div class="gw-trail" data-gw-trail></div>
+        <dl class="gw-points" data-gw-points></dl>
+        <p class="dl-px15 gw-more-total" data-gw-more-total hidden></p>
+        <details class="gw-src">
+          <summary class="dl-px15">Where the miles come from</summary>
+          <p>
+            The outlines are Natural Earth's, and the miles run from the nearest
+            edge of one country to the nearest edge of the other, over a round
+            earth. Who touches whom is checked against the CIA World Factbook,
+            and the capitals are from the mledoze/countries list. Some borders
+            are disputed: the globe follows Natural Earth's US view of them, and
+            shows Kosovo, Palestine, Taiwan and Western Sahara on their own.
+          </p>
+        </details>
+      </div>
+      <div class="gw-card-keys" data-gw-card-keys></div>
+    </article>
+  </div>
+  <p class="dl-sr" aria-live="polite" data-gw-announce></p>
+</div>
+
+<script>
+  import { initGettingWarmer } from "@/lib/hobbies/getting-warmer";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-gw]")
+    .forEach((el) => void initGettingWarmer(el));
+</script>
+
+<style is:global>
+  /* Getting warmer: a globe in the middle, the title on the left, the guesses
+     on the right with the nearest at the top, and the box you type in along the
+     foot. On a phone they stack, with the globe on top. */
+
+  .landing-scene .gw .dl-ui > * {
+    animation: under-scene 300ms;
+  }
+  .landing-scene .gw .dl-ui > :nth-child(2n) {
+    animation-duration: 420ms;
+  }
+  .gw,
+  html:has(.gw) {
+    background: #122a5b;
+  }
+  html.dark .gw,
+  html.dark:has(.gw) {
+    background: #071230;
+  }
+  .gw .gw-map {
+    inset: 0;
+    cursor: grab;
+    touch-action: none;
+    overflow: hidden;
+  }
+  .gw .gw-map.is-panning {
+    cursor: grabbing;
+  }
+  .gw .gw-map canvas {
+    inset: auto;
+    left: 0;
+    top: 0;
+  }
+  /* Laying a round out: the panels go straight to their places. */
+  .gw.gw-still .dl-ui > * {
+    transition: none;
+  }
+  .gw .dl-panel {
+    --rim: #3a5fa3;
+  }
+  html.dark .gw .dl-panel {
+    --rim: #2a4a8c;
+  }
+
+  /* ---------- Title ---------- */
+  .gw-title {
+    position: absolute;
+    left: var(--edge);
+    top: var(--edge);
+    display: grid;
+    justify-items: start;
+    padding: 10px 16px 12px;
+    transition: translate 220ms var(--ease-out);
+  }
+  .gw-trow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .gw-title h1 {
+    margin: 12px 0 0;
+    font-size: 46px;
+    line-height: 0.8;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .gw-rules {
+    margin: 9px 0 0 2px;
+    font-size: 19px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .gw-rules i {
+    font-style: normal;
+    color: var(--amber);
+  }
+  .gw-modes {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .gw-modes > .utabs-bar {
+    display: none;
+  }
+  .gw-day {
+    margin: 10px 0 0 2px;
+    font-size: 18px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--dim);
+  }
+
+  /* ---------- Score and guesses ---------- */
+  .gw-side {
+    position: absolute;
+    right: calc(var(--edge) + 6px);
+    top: var(--edge);
+    bottom: calc(var(--foot-h, 120px) + 2 * var(--edge) + 18px);
+    width: 316px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    pointer-events: none;
+    transition: translate 220ms var(--ease-out);
+  }
+  .gw-side > * {
+    pointer-events: auto;
+  }
+  .gw-score {
+    display: flex;
+    flex: none;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+  .gw-up {
+    font-size: 20px;
+    color: var(--dim);
+  }
+  .gw-num {
+    display: inline-block;
+    min-width: 3.1ch;
+    text-align: right;
+    font-size: 60px;
+    line-height: 0.8;
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+  .gw-count {
+    display: none;
+    font-size: 15px;
+    color: var(--dim);
+  }
+  .gw-guesses {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 11px 6px 8px 14px;
+  }
+  .gw-ghead {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding-right: 8px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .gw-rows {
+    position: relative;
+    display: grid;
+    gap: 5px;
+    margin: 10px 0 0;
+    padding: 0 6px 4px 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rim) transparent;
+  }
+  .gw-rows:empty {
+    display: none;
+  }
+  .gw-rows button {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 10px;
+    width: 100%;
+    min-height: 34px;
+    padding: 2px 9px 4px 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--drop);
+    color: var(--snow);
+    font: inherit;
+    font-size: 21px;
+    line-height: 1;
+    text-align: left;
+    cursor: pointer;
+  }
+  .gw-rows button:hover {
+    background: #0e2150;
+  }
+  .gw-rows .gw-chip {
+    align-self: stretch;
+    margin: -2px 0 -4px;
+    background: var(--heat);
+  }
+  .gw-rows .gw-who {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  .gw-who b {
+    font-weight: 400;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .gw-who small {
+    flex: none;
+    font-size: 16px;
+    color: color-mix(in srgb, var(--heat) 72%, #fff);
+  }
+  .gw-far {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The last one in, whatever its place: ringed in the game's amber. */
+  .gw-rows .is-new button {
+    background: var(--rim);
+    box-shadow: inset 0 0 0 2px var(--amber);
+  }
+  .gw-rows .is-new small {
+    color: var(--snow);
+  }
+  .gw-rows .is-new .gw-chip {
+    margin: 0 0 -2px 2px;
+  }
+  .gw .gw-rows button:focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* ---------- How to play ---------- */
+  .gw-how {
+    position: absolute;
+    left: var(--edge);
+    top: var(--how-top, 210px);
+    z-index: 6;
+    width: min(500px, calc(100% - 2 * var(--edge) - 9px));
+    max-height: calc(100% - var(--how-top, 210px) - 2 * var(--edge));
+    overflow: auto;
+    padding: 14px 16px;
+  }
+  .gw-how-note {
+    margin: 0 2px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .gw-scale {
+    display: grid;
+    gap: 4px;
+    margin: 0 2px 13px;
+    padding: 0;
+    list-style: none;
+    font-size: 19px;
+    line-height: 1;
+  }
+  .gw-scale li {
+    display: grid;
+    grid-template-columns: 34px 86px 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  .gw-scale i {
+    height: 18px;
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  .gw-scale b {
+    font-weight: 400;
+  }
+  .gw-scale span {
+    color: var(--dim);
+  }
+
+  /* ---------- Zoom ---------- */
+  .gw-zoom {
+    position: absolute;
+    right: calc(316px + 2 * var(--edge) + 16px);
+    bottom: calc(var(--foot-h, 120px) + 2 * var(--edge) + 22px);
+    display: grid;
+    justify-items: end;
+    gap: 14px;
+  }
+  .gw-viewkey {
+    height: 38px;
+  }
+  .gw.gw-card-up .gw-zoom {
+    right: calc(400px + var(--edge) + 22px);
+    bottom: calc(var(--edge) + 14px);
+  }
+
+  /* ---------- The foot ---------- */
+  .gw-foot {
+    position: absolute;
+    left: calc(var(--edge) + 3px);
+    right: calc(var(--edge) + 9px);
+    bottom: calc(var(--edge) + 9px);
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 24px;
+    pointer-events: none;
+    transition: translate 220ms var(--ease-out);
+  }
+  .gw-foot > * {
+    pointer-events: auto;
+  }
+  .gw.gw-done .gw-title,
+  .gw.gw-done .gw-side,
+  .gw.gw-done .gw-foot {
+    visibility: hidden;
+    transition:
+      translate 220ms var(--ease-out),
+      visibility 0s linear 220ms;
+  }
+  .gw.gw-done .gw-title {
+    translate: 0 calc(-100% - 40px);
+  }
+  .gw.gw-done .gw-side {
+    translate: calc(100% + 40px) 0;
+  }
+  .gw.gw-done .gw-foot {
+    translate: 0 calc(100% + 40px);
+  }
+  .gw-hand {
+    flex: 0 1 640px;
+    min-width: 0;
+    display: grid;
+    align-content: center;
+    gap: 12px;
+    padding: 11px 14px 11px;
+  }
+  .gw-say {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0;
+    min-height: 28px;
+    font-size: 24px;
+    line-height: 1;
+    min-width: 0;
+  }
+  .gw-say > span:last-child {
+    min-width: 0;
+  }
+  /* Warmer or colder, in the color it's gone to. */
+  .gw-turn {
+    flex: none;
+    padding: 2px 9px 5px;
+    background: var(--heat);
+    color: #071230;
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  .gw-turn[data-heat="5"],
+  .gw-turn[data-heat="6"] {
+    color: #fff;
+  }
+  .gw-hints {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 3px;
+  }
+  .gw-hints .dl-key-small {
+    height: 28px;
+    font-size: 19px;
+  }
+  .gw-hints s {
+    text-decoration: none;
+    opacity: 0.72;
+  }
+  .gw-show {
+    margin-left: auto;
+  }
+  /* Bought: what it said, in place of the key. */
+  .gw-told {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 9px 2px;
+    margin-bottom: 4px;
+    font-size: 20px;
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--drop);
+    color: var(--amber);
+  }
+
+  .gw-form {
+    flex: 0 0 330px;
+    display: grid;
+    align-content: space-between;
+    gap: 12px;
+  }
+  .gw-field {
+    position: relative;
+  }
+  .gw-input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    padding: 0 14px 3px;
+    border: 0;
+    border-radius: 0;
+    background: var(--card-paper);
+    color: var(--card-ink);
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    font-size: 27px;
+    user-select: text;
+    -webkit-user-select: text;
+    appearance: none;
+    box-shadow:
+      inset 0 4px 0 #b9c9de,
+      0 0 0 3px var(--drop),
+      6px 6px 0 3px var(--drop);
+  }
+  .gw-input::placeholder {
+    color: #4a628f;
+    opacity: 1;
+  }
+  .dl .gw-input:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 0;
+    box-shadow:
+      inset 0 4px 0 #b9c9de,
+      0 0 0 6px var(--drop),
+      6px 6px 0 6px var(--drop);
+  }
+  .gw-list {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 12px);
+    z-index: 7;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+    font-size: 23px;
+    line-height: 1;
+  }
+  .gw-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 10px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .gw-list small {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 17px;
+    color: var(--dim);
+  }
+  /* A real place that isn't one of the countries. */
+  .gw-list .is-place {
+    color: var(--dim);
+  }
+  .gw-list li:hover {
+    background: var(--rim);
+  }
+  .gw-list li[aria-selected="true"] {
+    background: var(--amber);
+    color: #071230;
+  }
+  .gw-list li[aria-selected="true"] small {
+    color: #071230;
+  }
+  .gw-go {
+    height: 42px;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: 30px;
+  }
+  .gw-go:disabled {
+    --k-face: var(--key-lo);
+    --k-hi: var(--key-lo);
+    --k-lo: var(--rim);
+    --k-text: var(--rim);
+  }
+  html.dark .gw-go:disabled {
+    --k-face: var(--slate);
+    --k-hi: var(--slate);
+    --k-lo: var(--drop);
+    --k-text: var(--dim);
+  }
+  .gw-pop {
+    position: absolute;
+    right: 8px;
+    top: calc(100% - 12px);
+    z-index: 3;
+    padding: 0 6px 2px;
+    font-size: 28px;
+    line-height: 1;
+    color: #fff;
+    background: var(--red);
+    box-shadow:
+      0 0 0 3px var(--drop),
+      3px 3px 0 3px var(--drop);
+    pointer-events: none;
+  }
+
+  /* ---------- On the globe ---------- */
+  .gw-tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    gap: 3px;
+    justify-items: center;
+    padding: 4px 10px 7px;
+    font-size: calc(20px * var(--gw-z, 1));
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--slate);
+    color: var(--dim);
+    box-shadow:
+      0 0 0 3px var(--heat, var(--rim)),
+      4px 4px 0 3px var(--drop);
+  }
+  .gw-tag b {
+    font-size: calc(23px * var(--gw-z, 1));
+    font-weight: 400;
+    color: var(--snow);
+  }
+  .gw-tag > span {
+    font-variant-numeric: tabular-nums;
+  }
+  .gw-tag.is-running > span {
+    min-width: 4.4em;
+    text-align: center;
+    color: var(--amber);
+  }
+  .gw-tag.is-it {
+    padding: 2px 11px 7px;
+    background: var(--amber);
+    box-shadow:
+      inset 0 -4px 0 var(--amber-lo),
+      0 0 0 3px var(--drop),
+      4px 4px 0 3px var(--drop);
+  }
+  .gw-tag.is-it b {
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: calc(32px * var(--gw-z, 1));
+    color: #071230;
+  }
+  .gw-tag.is-it.is-missed {
+    background: var(--slate);
+    box-shadow:
+      0 0 0 3px var(--red),
+      4px 4px 0 3px var(--drop);
+  }
+  .gw-tag.is-it.is-missed b {
+    color: var(--snow);
+  }
+
+  /* ---------- The answer card ---------- */
+  .gw-card {
+    position: absolute;
+    z-index: 4;
+    right: calc(var(--edge) + 6px);
+    top: var(--edge);
+    max-height: calc(100% - 2 * var(--edge) - 6px);
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 16px;
+    overflow: hidden;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .gw-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rim) transparent;
+  }
+  .gw-card-hd {
+    display: grid;
+    gap: 7px;
+  }
+  .gw-card-kicker {
+    font-size: 17px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .gw-card h2 {
+    margin: 0;
+    font-size: 46px;
+    line-height: 0.85;
+    font-weight: 400;
+  }
+  /* Only script focuses it, to carry a screen reader on from the box. */
+  .gw-card h2:focus-visible {
+    outline: none;
+  }
+  .gw-facts {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .gw-trail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px 16px;
+    padding: 12px 0 13px;
+    border-top: 3px solid var(--rim);
+    border-bottom: 3px solid var(--rim);
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    font-size: 21px;
+    line-height: 1;
+    -webkit-font-smoothing: none;
+  }
+  .gw-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .gw-steps i {
+    width: 20px;
+    height: 20px;
+    background: var(--heat);
+    box-shadow: 0 0 0 2px var(--drop);
+  }
+  .gw-steps .is-it {
+    background: var(--amber);
+    box-shadow:
+      inset 0 0 0 4px var(--amber),
+      inset 0 0 0 7px var(--drop),
+      0 0 0 2px var(--drop);
+  }
+  .gw-steps .is-missed {
+    background: var(--drop);
+    box-shadow:
+      inset 0 0 0 2px var(--red),
+      0 0 0 2px var(--drop);
+  }
+  .gw-points {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 0;
+    margin: 0;
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    -webkit-font-smoothing: none;
+    font-size: 20px;
+    line-height: 1.05;
+  }
+  .gw-points dt {
+    color: var(--dim);
+  }
+  .gw-points dd {
+    margin: 0;
+    padding-left: 12px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .gw-points .is-total {
+    padding-top: 7px;
+    border-top: 3px solid var(--rim);
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: 30px;
+    color: var(--snow);
+  }
+  .gw-points dt.is-total:first-child,
+  .gw-points dt.is-total:first-child + dd {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .gw-points dd.is-total {
+    color: var(--amber);
+    text-shadow: 2px 2px 0 var(--drop);
+  }
+  .gw-more-total {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.1;
+    color: var(--amber);
+  }
+  .gw-more-total .dl-set-line {
+    color: var(--dim);
+  }
+  .gw-src summary {
+    font-size: 16px;
+    color: var(--dim);
+    cursor: pointer;
+  }
+  .gw-src p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--dim);
+  }
+  .gw-card-keys {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+    padding: 12px 0 4px 3px;
+    box-shadow: 0 -3px 0 var(--rim);
+  }
+  .gw-card-keys .dl-key-small {
+    height: 40px;
+    padding: 0 14px 2px;
+    font-size: 22px;
+  }
+
+  /* ---------- Big screens: the panels grow with the screen ---------- */
+  @media (min-width: 980px) {
+    .gw-title,
+    .gw-side,
+    .gw-zoom,
+    .gw-foot,
+    .gw-card,
+    .gw-how,
+    .gw .dl-banner {
+      zoom: var(--gw-z, 1);
+    }
+  }
+  /* A short laptop: the title gives up its date line to the globe. */
+  @media (min-width: 980px) and (max-height: 760px) {
+    .gw-day {
+      display: none;
+    }
+  }
+  @media (min-width: 980px) and (max-width: 1180px) {
+    .gw-side {
+      width: 270px;
+    }
+    .gw-zoom {
+      right: calc(270px + 2 * var(--edge) + 16px);
+    }
+    .gw-title h1 {
+      font-size: 38px;
+    }
+    .gw-rules {
+      display: none;
+    }
+  }
+
+  /* ---------- Phones and tablets ---------- */
+  @media (max-width: 979px) {
+    .gw {
+      --edge: 8px;
+    }
+    .gw-title {
+      padding: 7px 10px 8px;
+    }
+    .gw-trow {
+      gap: 10px;
+    }
+    .gw-title h1 {
+      margin-top: 8px;
+      font-size: 29px;
+    }
+    .gw-rules,
+    .gw-day,
+    .gw-back-word {
+      display: none;
+    }
+    .gw-modes {
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .gw-modes .dl-tab {
+      height: 24px;
+      padding: 0 7px 2px;
+      font-size: 16px;
+      --k-drop: 3px;
+    }
+    /* The score goes in the corner, and the guesses down to the foot. */
+    .gw-side {
+      display: contents;
+    }
+    .gw-score {
+      position: absolute;
+      right: calc(var(--edge) + 3px);
+      top: var(--edge);
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      padding: 7px 10px 8px;
+      transition: translate 220ms var(--ease-out);
+    }
+    .gw-up {
+      font-size: 15px;
+    }
+    .gw-num {
+      font-size: 34px;
+    }
+    .gw-count:not([hidden]) {
+      display: block;
+    }
+    .gw-guesses {
+      position: absolute;
+      left: calc(var(--edge) + 3px);
+      right: calc(var(--edge) + 6px);
+      bottom: calc(var(--foot-h, 140px) + var(--edge) + 18px);
+      padding: 5px 2px 5px 7px;
+      transition: translate 220ms var(--ease-out);
+    }
+    .gw-guesses.is-empty,
+    .gw-ghead {
+      display: none;
+    }
+    .gw-rows {
+      gap: 3px;
+      margin: 0;
+      padding: 0 5px 0 0;
+      max-height: var(--rows-h, 96px);
+    }
+    .gw-rows button {
+      grid-template-columns: 11px minmax(0, 1fr) auto;
+      min-height: 25px;
+      padding: 1px 7px 3px 0;
+      font-size: 18px;
+    }
+    .gw-rows .gw-chip {
+      margin: -1px 0 -3px;
+    }
+    .gw-rows .is-new .gw-chip {
+      margin: 1px 0 -1px 2px;
+    }
+    .gw-who small {
+      font-size: 15px;
+    }
+    .gw.gw-done .gw-score {
+      visibility: hidden;
+      translate: 0 -140px;
+    }
+    .gw.gw-done .gw-guesses {
+      visibility: hidden;
+      translate: 0 400px;
+    }
+    .gw-how {
+      padding: 12px;
+    }
+    .gw-how-note {
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 9px;
+    }
+    .gw-scale {
+      font-size: 17px;
+      gap: 3px;
+      margin-bottom: 10px;
+    }
+    .gw-zoom {
+      right: calc(var(--edge) + 5px);
+      bottom: var(--zoom-b, 200px);
+      gap: 12px;
+    }
+    .gw-viewkey {
+      height: 32px;
+      padding: 0 8px 2px;
+      font-size: 17px;
+    }
+    .gw-zoom .dl-zkey {
+      width: 36px;
+      height: 32px;
+      font-size: 34px;
+    }
+    .gw.gw-card-up .gw-zoom {
+      display: none;
+    }
+    /* The line over the hints has the miles already. */
+    .gw-tag:not(.is-running) > span {
+      display: none;
+    }
+    .gw-foot {
+      left: calc(var(--edge) + 3px);
+      right: calc(var(--edge) + 6px);
+      bottom: calc(var(--edge) + 6px);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .gw-hand {
+      flex: none;
+      gap: 8px;
+      padding: 7px 9px 6px;
+    }
+    .gw-say {
+      min-height: 22px;
+      gap: 8px;
+      font-size: 18px;
+    }
+    .gw-turn {
+      padding: 1px 6px 3px;
+    }
+    .gw-hints {
+      gap: 9px;
+      padding: 0 2px;
+    }
+    .gw-hints .dl-key-small {
+      height: 25px;
+      padding: 0 7px 2px;
+      font-size: 16px;
+      --k-drop: 3px;
+    }
+    .gw-told {
+      height: 25px;
+      padding: 0 7px 2px;
+      margin-bottom: 3px;
+      font-size: 17px;
+    }
+    .gw-form {
+      flex: none;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: start;
+      gap: 12px;
+    }
+    .gw-input {
+      height: 42px;
+      padding: 0 10px 3px;
+      font-size: 21px;
+    }
+    .gw-go {
+      height: 38px;
+      padding: 0 14px 2px;
+      font-size: 24px;
+    }
+    /* The names go over everything, the width of the screen. */
+    .gw-list {
+      right: auto;
+      width: calc(100vw - 2 * var(--edge) - 9px);
+      max-width: 420px;
+      font-size: 22px;
+    }
+    .gw-list li {
+      padding: 8px 10px 10px;
+    }
+    .gw-pop {
+      font-size: 22px;
+      right: 2px;
+    }
+    .gw-tag {
+      padding: 2px 7px 4px;
+      font-size: 16px;
+      gap: 1px;
+      box-shadow:
+        0 0 0 2px var(--heat, var(--rim)),
+        3px 3px 0 2px var(--drop);
+    }
+    .gw-tag b {
+      font-size: 18px;
+    }
+    .gw-tag.is-it {
+      padding: 1px 8px 4px;
+    }
+    .gw-tag.is-it b {
+      font-size: 22px;
+    }
+    .gw .dl-banner {
+      left: 8px;
+      right: auto;
+      padding: 9px 12px 8px;
+    }
+    .gw .dl-banner b {
+      font-size: 26px;
+    }
+    .gw .dl-banner span {
+      font-size: 17px;
+    }
+    .gw-card {
+      top: auto;
+      left: var(--edge);
+      right: calc(var(--edge) + 3px);
+      bottom: calc(var(--edge) + 6px);
+      width: auto;
+      max-height: 62%;
+      padding: 11px 12px 0;
+    }
+    .gw-card-body {
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+    .gw-card-kicker {
+      display: none;
+    }
+    .gw-card h2 {
+      font-size: 30px;
+    }
+    .gw-facts {
+      font-size: 13px;
+      line-height: 1.42;
+    }
+    .gw-trail {
+      gap: 7px 14px;
+      padding: 8px 2px 9px;
+      border-width: 2px 0;
+      font-size: 17px;
+    }
+    .gw-steps {
+      gap: 4px;
+    }
+    .gw-steps i {
+      width: 15px;
+      height: 15px;
+    }
+    .gw-points {
+      font-size: 17px;
+      gap: 2px 0;
+    }
+    .gw-points .is-total {
+      padding-top: 4px;
+      border-top-width: 2px;
+      font-size: 24px;
+    }
+    .gw-more-total {
+      font-size: 16px;
+    }
+    .gw-card-keys {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 12px;
+      margin-top: 0;
+      padding: 8px 3px 9px;
+    }
+    .gw-card-keys .dl-key-small {
+      height: 38px;
+      padding: 0 8px 2px;
+      font-size: 20px;
+    }
+    .gw-card-keys [data-set] {
+      padding-inline: 4px;
+      font-size: 17px;
+    }
+  }
+
+  /* The keyboard's up on a phone: the globe, the last word on it and the box,
+     and nothing else (fitKeyboard in getting-warmer.ts). */
+  .gw.gw-typing .gw-title,
+  .gw.gw-typing .gw-guesses,
+  .gw.gw-typing .gw-hints,
+  .gw.gw-typing .gw-zoom {
+    display: none;
+  }
+  .gw.gw-typing .gw-list:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 19px;
+  }
+  .gw.gw-typing .gw-list li {
+    padding: 8px 8px 10px;
+    overflow: hidden;
+  }
+  .gw.gw-typing .gw-list small {
+    display: none;
+  }
+
+  /* ---------- A phone on its side ---------- */
+  @media (max-height: 520px) and (min-aspect-ratio: 4/3) {
+    .gw-title {
+      grid-template-columns: auto auto auto;
+      align-items: center;
+      column-gap: 10px;
+    }
+    .gw-title h1 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+    .gw-rules,
+    .gw-day {
+      display: none;
+    }
+    .gw-modes {
+      margin-top: 0;
+    }
+    .gw-foot {
+      left: auto;
+      width: 318px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .gw-guesses {
+      left: auto;
+      width: 318px;
+    }
+    .gw-hints {
+      gap: 7px;
+    }
+    .gw-hints .dl-key-small {
+      padding: 0 5px 2px;
+      font-size: 15px;
+    }
+    .gw-zoom {
+      right: calc(318px + var(--edge) + 22px);
+      bottom: calc(var(--edge) + 10px);
+    }
+    .gw-card {
+      top: var(--edge);
+      bottom: calc(var(--edge) + 6px);
+      left: auto;
+      right: calc(var(--edge) + 6px);
+      width: min(400px, 52%);
+      max-height: none;
+    }
+  }
+</style>

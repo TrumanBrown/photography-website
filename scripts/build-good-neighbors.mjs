@@ -44,13 +44,13 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
-  areaOf,
   clockwise,
+  codeOf,
+  countryShapes,
   drawRound,
   drawnPieces,
   km,
   middleOf,
-  polygonsOf,
   seeded,
   sharedEdges,
 } from "./borders-lib.mjs";
@@ -144,22 +144,6 @@ const ALIASES = {
   PNG: ["PNG"],
   GMB: ["The Gambia"],
   BHS: ["The Bahamas"],
-};
-
-/** Natural Earth's own codes to ISO's. */
-const CODES = { KOS: "UNK", PSX: "PSE", SDS: "SSD", SAH: "ESH" };
-
-/** Parts Natural Earth draws on their own that belong to a round's country. */
-const PART_OF = { HKG: "CHN", MAC: "CHN", ALA: "FIN" };
-
-/**
- * Holes the US point of view leaves, filled from the disputed areas file the
- * way Natural Earth's own map has them.
- */
-const HOLES = {
-  Abyei: "SDN",
-  "Siachen Glacier": "IND",
-  "Ilemi Triangle": "KEN",
 };
 
 /** Lands left out of an outline though they're too big for the 500 km rule. */
@@ -258,36 +242,6 @@ async function get(name, url) {
 }
 
 /* ------------------------------------------------------------ the sources */
-
-function readShapes(countries, disputed) {
-  const shapes = new Map();
-  const add = (code, geometry) => {
-    const list = shapes.get(code) ?? [];
-    for (const rings of polygonsOf(geometry))
-      list.push({ rings, ...areaOf(rings[0]) });
-    shapes.set(code, list);
-  };
-  for (const f of countries.features) {
-    const p = f.properties;
-    const iso = p.ISO_A3_EH === "-99" ? p.ADM0_A3 : p.ISO_A3_EH;
-    const code = CODES[p.ADM0_A3] ?? CODES[iso] ?? iso;
-    add(PART_OF[code] ?? code, f.geometry);
-  }
-  for (const [name, code] of Object.entries(HOLES)) {
-    const f = disputed.features.find((g) => g.properties.BRK_NAME === name);
-    if (!f) throw new Error(`No ${name} in the disputed areas`);
-    add(code, f.geometry);
-  }
-  // French Guiana is part of France there, and has its own neighbours here.
-  const guiana = (p) => p.lon < -50 && p.lon > -56 && p.lat < 7 && p.lat > 1;
-  const france = shapes.get("FRA");
-  shapes.set("GUF", france.filter(guiana));
-  shapes.set(
-    "FRA",
-    france.filter((p) => !guiana(p)),
-  );
-  return shapes;
-}
 
 const FACTBOOK_NAMES = {
   Burma: "MMR",
@@ -445,7 +399,7 @@ function dailyOrder(rounds, meta) {
 const [countries, disputed, list] = await Promise.all(
   Object.entries(SOURCES).map(([name, url]) => get(name, url)),
 );
-const shapes = readShapes(countries, disputed);
+const shapes = countryShapes(countries, disputed);
 
 const meta = new Map();
 const nameToCode = new Map();
@@ -459,10 +413,8 @@ for (const c of list) {
   });
 }
 for (const f of countries.features) {
-  const p = f.properties;
-  const iso = p.ISO_A3_EH === "-99" ? p.ADM0_A3 : p.ISO_A3_EH;
-  const m = meta.get(CODES[p.ADM0_A3] ?? CODES[iso] ?? iso);
-  if (m) m.pop = Number(p.POP_EST);
+  const m = meta.get(codeOf(f.properties));
+  if (m) m.pop = Number(f.properties.POP_EST);
 }
 const isCountry = (c) =>
   meta.get(c)?.member || c === "VAT" || c === "PSE" || c === "UNK";

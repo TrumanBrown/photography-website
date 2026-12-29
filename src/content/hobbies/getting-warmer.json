@@ -1,0 +1,9 @@
+{
+  "title": "Getting warmer",
+  "summary": "One mystery country. Type any other and see how many miles off it is, and if you're getting warmer.",
+  "intro": "There's one country to find. Type any other and the globe says how far off it is, and if you're warmer or colder than last time.",
+  "plateNote": "Every country · darker the nearer it is to Egypt",
+  "order": 7,
+  "kind": "puzzle",
+  "interactive": "getting-warmer"
+}

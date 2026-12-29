@@ -1182,6 +1182,88 @@ def borders_field(cfg, W, H, dark):
     return np.clip(rho, 0, 0.96).astype(np.float32)
 
 
+def warmth_field(cfg, W, H, dark):
+    """Getting warmer's globe in ink: every country as dense as it is near to
+    `target`, by the game's own miles and steps (built first with
+    `npm run build:getting-warmer`), and the target itself near black with a
+    ring of paper round it. `lon0`, `lat0` face the middle, `r` is how big the
+    globe is beside the plate's height, and `tones` go from freezing to
+    touching."""
+    from rivers import fetch
+
+    lib = REPO / "src" / "lib" / "hobbies"
+    data = json.loads((lib / "getting-warmer.json").read_text())
+    codes = [n["c"] for n in data["names"]]
+    rid = next(r["id"] for r in data["rounds"] if r["c"] == cfg["target"])
+    miles = json.loads((lib / "getting-warmer-far" / f"{rid}.json").read_text())["mi"]
+    steps = [5000, 3000, 1500, 750, 250]
+    tone = {}
+    for code, mi in zip(codes, miles):
+        heat = 6 if mi <= 0 else next((i for i, m in enumerate(steps) if mi >= m), 5)
+        tone[code] = cfg["tones"][heat]
+    path = CACHE / "sources" / "naturalearth" / COUNTRIES.rsplit("/", 1)[1]
+    feats = json.loads(fetch(COUNTRIES, path).read_text())["features"]
+    odd = {"KOS": "UNK", "PSX": "PSE", "SDS": "SSD", "SAH": "ESH"}
+    RW, RH = 7200, 3600
+    ids = np.zeros((RH, RW), np.uint8)
+    for f in feats:
+        q = f["properties"]
+        iso = q["ADM0_A3"] if q["ISO_A3_EH"] == "-99" else q["ISO_A3_EH"]
+        code = odd.get(q["ADM0_A3"], iso)
+        value = codes.index(code) + 1 if code in codes else 255
+        g = f["geometry"]
+        for rings in g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]:
+            pts = [np.round(np.column_stack([(np.asarray(r)[:, 0] + 180) / 360 * RW, (90 - np.asarray(r)[:, 1]) / 180 * RH])).astype(np.int32) for r in rings]
+            cv2.fillPoly(ids, pts, value)
+    R = cfg.get("r", 0.4) * H
+    cx, cy = W / 2, cfg.get("cy", 0.47) * H
+    ss = 3
+    yy, xx = np.mgrid[0 : H * ss, 0 : W * ss].astype(np.float32) / ss
+    x, y = (xx - cx) / R, -(yy - cy) / R
+    r2 = x**2 + y**2
+    z = np.sqrt(np.clip(1 - r2, 0, 1))
+    lat0, lon0 = np.radians(cfg["lat0"]), np.radians(cfg["lon0"])
+    lat = np.arcsin(np.clip(z * np.sin(lat0) + y * np.cos(lat0), -1, 1))
+    lon = lon0 + np.arctan2(x, z * np.cos(lat0) - y * np.sin(lat0))
+    u = (((np.degrees(lon) + 180) % 360) / 360 * RW).astype(int) % RW
+    v = np.clip((90 - np.degrees(lat)) / 180 * RH, 0, RH - 1).astype(int)
+    at = np.where(r2 <= 1, ids[v, u], 0)
+    lut = np.zeros(256, np.float32)
+    lut[255] = cfg["tones"][0]
+    for i, code in enumerate(codes):
+        lut[i + 1] = tone[code]
+    own = at == codes.index(cfg["target"]) + 1
+    lut[codes.index(cfg["target"]) + 1] = 0
+    down = lambda a: cv2.resize(a.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
+    # A pen line wherever one country stops, and none between two pixels of sea.
+    line = np.zeros(at.shape, np.uint8)
+    line[:, 1:] |= at[:, 1:] != at[:, :-1]
+    line[1:, :] |= at[1:, :] != at[:-1, :]
+    pen = np.clip(cv2.GaussianBlur(down(cv2.dilate(line, np.ones((2, 2), np.uint8))), (0, 0), 0.6) * 1.7, 0, 1)
+    rho = down(lut[at])
+    OWN = down(own)
+    inside = down(r2 <= 1) > 0.5
+    lv = np.array([-0.5, 0.55, 0.67])
+    lv /= np.linalg.norm(lv)
+    small = lambda a: down(a)
+    shade = np.clip(small(x) * lv[0] + small(y) * lv[1] + small(z) * lv[2], 0, 1)
+    sea = (small(at == 0) > 0.5) * inside
+    if dark:
+        rho = rho + sea * (0.02 + 0.04 * shade**1.4) + 0.42 * pen
+    else:
+        rho = rho + sea * (0.02 + 0.1 * (1 - shade) ** 2.2) + 0.5 * pen
+    # Paper round the one it's all measured from, so it stands clear.
+    halo = cv2.GaussianBlur(OWN, (0, 0), cfg.get("halo", 0.006) * W) > 0.08
+    rho = np.where(halo & (OWN < 0.5), 0.02, rho)
+    rho = np.maximum(rho, 0.95 * (OWN > 0.5))
+    rho = np.maximum(rho * inside, 0.8 * rim(inside.astype(np.float32), 1.6))
+    if not dark and cfg.get("r", 0.4) < 0.46:
+        x1, y1 = np.mgrid[0:W, 0:H]
+        sh = np.clip(1 - (((x1.T - cx) / (0.8 * R)) ** 2 + ((y1.T - (cy + 1.08 * R)) / (0.09 * R)) ** 2), 0, 1) ** 1.5
+        rho = rho + 0.35 * sh * ~inside
+    return np.clip(rho, 0, 0.96).astype(np.float32)
+
+
 def ranks_field(cfg, W, H, dark):
     """A list of ten as ten round columns, the first the tallest, each as high
     as its number in `values`: lit from the left, with the shadow it throws on
@@ -1465,6 +1547,8 @@ def field(cfg, W, H, dark, r0=1.25):
         return borders_field(cfg, W, H, dark)
     if cfg.get("kind") == "section":
         return section_field(cfg, W, H, dark)
+    if cfg.get("kind") == "warmth":
+        return warmth_field(cfg, W, H, dark)
     if cfg.get("kind") == "ranks":
         return ranks_field(cfg, W, H, dark)
     if cfg.get("kind") == "map":

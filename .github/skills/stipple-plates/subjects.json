@@ -419,6 +419,16 @@
     "values": [55061, 30250, 23918, 17247, 13106, 11898, 11679, 11074, 9953, 9200],
     "data": "US sales in 2025 in millions of dollars, from QSR magazine's QSR 50: McDonald's, Starbucks, Chick-fil-A, Taco Bell, Dunkin', Wendy's, Chipotle, Burger King, Domino's and Subway. It's the game's first list."
   },
+  "getting-warmer": {
+    "note": "Every country · darker the nearer it is to Egypt",
+    "kind": "warmth",
+    "target": "EGY",
+    "lon0": 24.0,
+    "lat0": 24.0,
+    "r": 0.43,
+    "tones": [0.04, 0.08, 0.15, 0.27, 0.42, 0.58, 0.74],
+    "data": "Natural Earth 1:10m countries, v5.1.2, US point of view (public domain), each as dense as it is near to Egypt by the game's own miles."
+  },
   "how-high": {
     "note": "Mount Rainier · cut through the summit",
     "kind": "section",

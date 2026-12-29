@@ -24,3 +24,8 @@ src/lib/hobbies/top-ten.json
 src/lib/hobbies/top-ten-names/
 scripts/top-ten-lists.json
 scripts/top-ten-guesses.json
+
+# Generated Getting warmer miles, names and outlines.
+src/lib/hobbies/getting-warmer.json
+src/lib/hobbies/getting-warmer-world.json
+src/lib/hobbies/getting-warmer-far
