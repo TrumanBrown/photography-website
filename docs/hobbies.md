@@ -2249,6 +2249,9 @@ one that lands on the wrong continent.
 (`FIRST`), and after that continents take turns. A build keeps the order there is and puts new places on the
 end.
 
+Browsers keep the pictures for good (`staticwebapp.config.json`), so changing one that's been published means
+a new `VERSION` in the builder, which gives them all a new folder.
+
 On a laptop the view is over the map, with the keys on the left. On a phone they stack. The view always
 shows whole pixels of its own, two or three of the screen's to one of its own on a laptop, and crops its
 sides to fit. The attribution both data sets ask for is under "Where the view comes from" on the result. The
