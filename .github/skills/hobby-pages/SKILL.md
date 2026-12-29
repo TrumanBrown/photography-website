@@ -51,6 +51,45 @@ Related skills: [stipple-plates](../stipple-plates/SKILL.md) for the card art, [
 - Cards on /hobbies/ end with the same verb and arrow as the home band.
 - **One look across the section.** A toy may keep its own art colours inside its frame, but everything around and on top of it follows the tokens: no fixed light backgrounds in dark mode, no Tailwind palette colours (#0b1220, #2563eb, #f59e0b, #38bdf8) and no glowing blobs. Text drawn on a canvas uses Libre Franklin 300 or 400 and waits for document.fonts.ready (`canvas-font.ts`; the November 2026 site review, TTT-1 to TTT-4).
 
+## Before he sees a puzzle or a toy
+
+"remember all the things i told you and lessons learned with these hobbies and make sure you do them without me telling you" (2026-12-29). Everything below is something he has already had to say once, or a bug that got to him. Play the built page against the whole list, fix what fails, and only then show it or push it. Give the list to any subagent that builds or changes one, and check its work against it yourself.
+
+The data:
+
+- Every answer, number and fact agrees with a second, unrelated source, checked by someone who didn't build it, and every row has been read by eye (lessons 94 and 99, narrow-nature lesson 14).
+- A game you type into knows every real thing a person could type, not only the right ones, with its spellings and nicknames, and says where a wrong one stands. "Not on my list" for a real thing is a bug (lesson 98).
+- What's measured is what's drawn. If the map colors in an island, the distance counts from it, and the other way round.
+- A person has a chance from the first clue: "basically impossible to narrow down" (2026-11-24). Start with something well known. No rounds full of moths, butterflies and dragonflies.
+- Nothing gives it away: file names, alt text, credits, a place in an animal's name, or a bar or range drawn next to the guess (2026-12-17).
+- Feet, miles and °F.
+
+A day of it:
+
+- The daily round, then More with no cap, or ten a day at the least. "those are so quick" (2026-11-28). More never plays something the coming days will ask, and doesn't repeat itself soon.
+- It has a card on Things to try the day it ships, counts in today's set, and every other page that says how many puzzles there are agrees.
+- A finished round has a way out, the next puzzle, and a result to share. A reload in the middle comes back to the same place.
+
+Playing it:
+
+- A map or an outline zooms and drags, by pinch, wheel and keys, and has a way back to the whole. What you're looking for can be found on the first guess: "you cant find the entire country" (2026-12-29). A drag never drops a pin.
+- The answer lands clear of every panel. Try the hard ones: the far side of the Pacific, the poles, the biggest and the smallest (lesson 92). Then two rounds in a row with motion on (lesson 93).
+- A close guess gets the longest, most suspenseful reveal, not the shortest (2026-11-27).
+- Small sounds for picking, locking in and the reveal, with a mute key.
+- A press that doesn't take says why, and a key that shows works.
+
+The look:
+
+- A real map or a real, sharp photo, looked at by eye. No drawn or generated landscapes: "either show a picture, or get rid of it completely" (2026-12-29). A blurry picture, or an animal with a leg missing, doesn't ship.
+- Numbers line up in their boxes and down their columns: "I shouldn't have to tell you when numbers arene't aligned" (2026-11-30).
+- Few words, and none that read like AI. The rules fit on one small panel.
+- It fills his screen: 1985x1148, 1440x900, 1307x590 (short and wide) and 1280x720. On a phone 390x664 is what Safari leaves and 375x553 is the smallest, and the main key is on screen at both. Light and dark.
+
+Speed:
+
+- `node scripts/motion-check.mjs` passes at both sizes the first time, on mains power: "you should've made them this smooth on the original pass" (2026-12-17). It loads quickly at 1.6 Mbps, and the picture has been looked at in Safari's engine and Firefox.
+- After the push, play one round on the live page.
+
 ## Add a hobby
 
 1. Write `src/content/hobbies/<slug>.json`: `title`, `summary`, `intro`, `plateNote`, `order`, and an `interactive` value and/or a personal block (the schema and JSON glob loader are `hobbies` in `src/content.config.ts`). The intro goes personal history, then what the toy does, then one imperative, in his voice.
@@ -272,6 +311,7 @@ On a phone, the result of a tap must land on screen. Tap the last item in every 
 - Trails I've walked shows each session's cover, never its header: many headers are an animal (a marmot, an ice crawler, a crab), which the review's mock would have put on the trail cards. Name a `photo` when a cover isn't a trail or mountain shot. A renamed or split session drops off the list, with one warning in the build log, until its slug in `trails` is changed too (2026-11-12).
 - www.inaturalist.org sits behind Cloudflare, which stops curl and headless Chromium in WSL. To check what an Explore link shows, start Windows Edge with `--headless=new --remote-debugging-port=9333` and a normal `--user-agent`, then run Playwright's `connectOverCDP("http://localhost:9333")` from Windows `node.exe`. Check the "DevTools listening on" line Edge prints for its address: it was `::1` with `127.0.0.1` refused on 2026-11-12, and `127.0.0.1` with `::1` refused on 2026-11-15.
 - Headless Chromium in WSL runs WebGL on SwiftShader, in software, and still passes `failIfMajorPerformanceCaveat`, so a WebGL toy measures at a frame every second or two there (the stippled night drive did, 2026-11-15; the 3D one refuses software rendering and falls back to it). Judge frame times through Windows Edge as above, which uses the real GPU, and test behaviour headless with `--disable-3d-apis`, which sends the toy down its 2D path.
+- To play a 3D page by script on the real graphics chip from WSL, copy the Playwright script beside motion-check's own (`%LOCALAPPDATA%\\motion-check`, which has `playwright-core`), launch `channel: "msedge"`, and run it with `/mnt/c/Program Files/nodejs/node.exe`. It opens a WSL server at 127.0.0.1. The same round took 44 seconds there and timed out in WSL's software 3D (2026-12-29).
 - The tide pool's `window.__tp.state()` gives the view, rocks and animals, so a headless check can tap a rock or an animal by its field position (2026-11-17). Chromium's missing libraries on a fresh machine are in ship-and-ci's gotchas.
 
 Add new verdicts and lessons here, dated, in the commit that acts on them.

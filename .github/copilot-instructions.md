@@ -81,6 +81,11 @@ Each part of the site with a history has a skill in [skills/](skills/): how that
 procedure that works for it, Truman's verdicts, and the lessons that cost a round of rework. Load
 the matching skill before changing that part, even when the change looks small.
 
+For anything under Things to try, play the built page against
+["Before he sees a puzzle or a toy"](skills/hobby-pages/SKILL.md#before-he-sees-a-puzzle-or-a-toy)
+without being asked, and give that list to any subagent working there. He has said each thing on it
+once: "make sure you do them without me telling you" (2026-12-29).
+
 | Skill                                                                                                                                | For                                                                                                 |
 | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
 | [front-door](skills/front-door/SKILL.md)                                                                                             | the title screen at /, About me under it, the 3D camera, animal pages, the radar                    |
