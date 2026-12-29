@@ -11,6 +11,10 @@
  *                                              re-home or re-deal hands that
  *                                              use a new Narrow nature daily
  *                                              place, then check and write
+ *   npm run build:out-of-place -- --swap-bugs --check
+ *                                              deal again, in its own slot,
+ *                                              every hand over the limit on
+ *                                              insects and spiders
  *   npm run build:out-of-place -- --photos     list the photos still to be
  *                                              checked by eye (see below)
  *
@@ -155,9 +159,12 @@ const MONTH_MIN = 600;
 /** Hands a place can deal at most, and how many sets apart. */
 const PLACE_USES = { daily: 8, more: 10 };
 const PLACE_GAP = { daily: 8, more: 12 };
+const PLACE_GAP_LEAST = 5;
 /** How often one species may be a local, and a stowaway, in each pool. */
-const LOCAL_USES = { daily: 6, more: 12 };
-const STOW_USES = { daily: 2, more: 4 };
+const LOCAL_USES = { daily: 8, more: 12 };
+const STOW_USES = { daily: 3, more: 6 };
+/** Days between a daily stowaway's turns, now that it can have three. */
+const STOW_GAP = 14;
 /** Days before a daily local can be dealt again. */
 const LOCAL_GAP = 2;
 /** Places in one set are at least this far apart. */
@@ -173,10 +180,58 @@ const CROSS_KM = 1500;
  * a player there could fairly say it lives there: the common bluebottle and
  * Australia's blue triangle were long one species (second audit, 2026-11-28).
  */
-const NOT_STOW_IN = new Map([[125936, ["Oceania"]]]);
+const NOT_STOW_IN = new Map([
+  [125936, ["Oceania"]],
+  // Names Australians use for animals of their own: the maned duck, and the
+  // small Carlia skinks (2026-12-29).
+  [7107, ["Oceania"]],
+  [1630133, ["Oceania"]],
+  // Loggerheads swim in every warm sea.
+  [39665, ["Oceania", "Asia", "Africa", "North America", "South America"]],
+]);
 const notStowIn = (id, p) => (NOT_STOW_IN.get(id) ?? []).includes(p.continent);
+/**
+ * Stowaways turned away by eye at one place, by "place:taxon", each with why:
+ * iNaturalist has no record of it near there, but it does turn up, so a
+ * player who knows the animal could fairly say it belongs (2026-12-29).
+ */
+const NOT_STOW_AT = new Map([
+  ["69891:12992", "common redstarts winter in East Africa"],
+  ["8425:5043", "Malayan night herons winter in Sri Lanka"],
+  ["8359:144502", "Bonaparte's gulls wander to the southern Caribbean"],
+  ["6693:34615", "tokay geckos have been brought to Oahu"],
+  ["7357:6990", "goldeneyes winter in the Gulf"],
+  ["69537:104226", "mourning geckos live along Vietnam's coast"],
+  ["51932:145275", "Canada warblers pass through the Caribbean"],
+  ["71957:38302", "it lives across the Torres Strait"],
+  ["49231:72458", "spotted sandpipers winter in Chile"],
+  ["1333:34615", "tokay geckos have been brought to Hawaii"],
+  ["51932:3950", "Hudsonian godwits pass through the Caribbean"],
+  ["51932:144497", "Wilson's phalaropes pass through the Caribbean"],
+  ["10282:322417", "cellar slugs live round people across the Baltic"],
+  ["68785:210121", "the name fits Tasmania's own cushion stars"],
+]);
+/**
+ * Homes turned away by eye, by "place:taxon": the Indian garden lizard may
+ * have been brought to the Maldives (third audit), and a few Eurasian wigeon
+ * reach Kauai in winter, far from where they live.
+ */
+const NOT_HOME_AT = new Set(["8425:31281", "1333:558441"]);
 /** At most this many locals brought to the place by people. */
 const INTRO_MAX = 2;
+
+/**
+ * Insects and spiders: at most two in a hand, and never the stowaway. Telling
+ * a butterfly from the wrong continent among butterflies takes a specialist,
+ * and 465 of the 1,345 hands asked for it (Truman, 2026-12-29: "the moth and
+ * butterfly ones are too hard"). Daily sets already played, and the ones on
+ * the board when the rule came in, stay as they were (BUG_RULE_FROM, by
+ * index: day 34 is December 31).
+ */
+const BUGS = new Set(["Insecta", "Arachnida"]);
+const BUGS_MAX = 2;
+const BUG_RULE_FROM = { daily: 33, more: 0 };
+const SWAP_BUGS = flag("swap-bugs");
 
 /** Too everywhere, or not wild: never a local or a stowaway. */
 const NEVER = new Set(
@@ -969,6 +1024,20 @@ function isCard(t) {
   );
 }
 
+/** Insects and spiders, with the centipedes and millipedes people take for them. */
+const MANY_LEGS = new Set([49556, 47735]);
+const isBug = (id) => {
+  const t = TAXA.get(id);
+  return (
+    BUGS.has(t?.iconic ?? NN_POOL.get(id)?.group ?? "") ||
+    Boolean(t?.anc?.some((a) => MANY_LEGS.has(a)))
+  );
+};
+/** Whether a hand breaks the rule on insects and spiders. */
+const buggy = (pool, i, h) =>
+  i >= BUG_RULE_FROM[pool] &&
+  (isBug(h.s) || h.o.filter(isBug).length > BUGS_MAX);
+
 const TALLY_NAMES = { rejected: 0 };
 
 /* ------------------------------------------------------------ the plan */
@@ -1365,6 +1434,7 @@ function homesOf(id, avoid) {
       ({ pid, n }) =>
         n >= HOME_MIN &&
         !avoid.has(pid) &&
+        !NOT_HOME_AT.has(`${pid}:${id}`) &&
         standingOf(pid, id) !== "introduced",
     )
     .sort((a, b) => b.n - a.n || a.pid - b.pid);
@@ -1407,6 +1477,7 @@ function tally(sets) {
     localLast: new Map(),
     stowUses: new Map(),
     stowLast: new Map(),
+    stowAt: new Map(),
   };
   sets.forEach((set, i) => record(t, set, i));
   return t;
@@ -1426,6 +1497,8 @@ function record(t, set, i) {
     }
     t.stowUses.set(h.s, (t.stowUses.get(h.s) ?? 0) + 1);
     t.stowLast.set(h.s, i);
+    if (!t.stowAt.has(h.p)) t.stowAt.set(h.p, new Set());
+    t.stowAt.get(h.p).add(h.s);
   }
 }
 
@@ -1513,6 +1586,9 @@ function shortlistOf(p, withGenera = false) {
     // Not filtered on photos here, so turning a photo away later doesn't
     // change the search's URL and the cache still answers it.
     if (here.has(s.id) || s.obs < STOW_FAME) continue;
+    if (isBug(s.id)) continue;
+    // A swap deals only checked photos, so its 150 are all ones it can use.
+    if (SWAP_BUGS && !usable(s.id, p.pool)) continue;
     const g = genusOf(s);
     const f = familyOf(s);
     const match = genera.has(g)
@@ -1546,6 +1622,7 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
     for (const [id] of SURVEY.get(`${p.id}-${mm}`) ?? []) here.add(id);
   }
   const usedHere = t.localAt.get(p.id) ?? new Set();
+  let bugs = 0;
   const locals = [...counts]
     .filter(([id, n]) => {
       const tx = TAXA.get(id);
@@ -1576,6 +1653,9 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
       return { id, n, tx, score };
     })
     .sort((a, b) => b.score - a.score)
+    // A hand takes two insects at most, so a few to choose from is enough;
+    // more would push out the birds and lizards it needs.
+    .filter((x) => !isBug(x.id) || ++bugs <= 3 * BUGS_MAX)
     .slice(0, 40);
   if (locals.length < 8) return null;
   await morePhotos(locals.map((x) => x.id));
@@ -1602,7 +1682,9 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
       TALLY.stowGenusNear = (TALLY.stowGenusNear ?? 0) + 1;
       continue;
     }
-    if (notStowIn(s.id, p)) continue;
+    if (notStowIn(s.id, p) || NOT_STOW_AT.has(`${p.id}:${s.id}`)) continue;
+    // Never the same stowaway at a place twice, or the second is a giveaway.
+    if (t.stowAt.get(p.id)?.has(s.id)) continue;
     if (
       pool === "more" &&
       (DAILY_STOW.get(s.id) ?? []).some((q) => km(q, p.at) < CROSS_KM)
@@ -1610,7 +1692,11 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
       continue;
     if ((t.stowUses.get(s.id) ?? 0) >= STOW_USES[pool]) continue;
     const last = t.stowLast.get(s.id);
-    if (last !== undefined && setIdx - last <= 1) continue;
+    if (
+      last !== undefined &&
+      setIdx - last <= (pool === "daily" ? STOW_GAP : 1)
+    )
+      continue;
     // Kin by family, never by genus: a stowaway in a genus with one of the
     // locals reads as the same animal (western and eastern cattle-egret).
     const g = genusOf(s);
@@ -1659,7 +1745,7 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
     return null;
   }
   const { radius } = circleOf(p.bbox, MARGIN_KM);
-  for (const c of cands.slice(0, 30)) {
+  for (const c of cands.slice(0, 60)) {
     // No record of any kind in the circle: nothing research grade, wild or
     // captive. Kept with the hand, so checking it again costs nothing.
     const ev = { radius, research: 0, wild: 0, captive: 0, total: 0 };
@@ -1691,6 +1777,8 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
       if (pick.length >= 5) break;
       if (pick.includes(x)) continue;
       if ((kinds.get(x.tx.iconic) ?? 0) >= 3) continue;
+      if (isBug(x.id) && pick.filter((y) => isBug(y.id)).length >= BUGS_MAX)
+        continue;
       if ((fams.get(familyOf(x.tx)) ?? 0) >= 2) continue;
       if (standingOf(p.id, x.id) === "introduced" && intro >= INTRO_MAX)
         continue;
@@ -1703,7 +1791,7 @@ async function dealHand(pool, p, m, t, setIdx, inSet, avoidHomes, homesInSet) {
     }
     // Its genus: the local copy found none of it round here; the API has
     // the last word, one call.
-    if (pool === "more" && (await genusNearApi(p, c.s.id))) {
+    if ((pool === "more" || SWAP_BUGS) && (await genusNearApi(p, c.s.id))) {
       TALLY.stowGenusNear = (TALLY.stowGenusNear ?? 0) + 1;
       continue;
     }
@@ -1853,11 +1941,13 @@ function noteDailyStows() {
 const repaired = { rehomed: 0, redealt: 0 };
 
 /** Usage as `tally` has it, but for dealing slot `i` in the middle of a pool. */
-function tallyAround(sets, i) {
+function tallyAround(sets, i, near) {
   const t = tally(sets);
   t.stowLast = new Map();
-  for (const k of [i - 1, i + 1])
-    for (const h of sets[k] ?? []) t.stowLast.set(h.s, i - 1);
+  sets.forEach((set, k) => {
+    if (Math.abs(k - i) > near) return;
+    for (const h of set) t.stowLast.set(h.s, i - 1);
+  });
   t.localLast = new Map();
   sets.forEach((set, k) => {
     if (Math.abs(k - i) > LOCAL_GAP) return;
@@ -1866,12 +1956,20 @@ function tallyAround(sets, i) {
   return t;
 }
 
-async function dealSlot(pool, sets, i, j, was) {
+async function dealSlot(
+  pool,
+  sets,
+  i,
+  j,
+  was,
+  { stay = false, gap = PLACE_GAP[pool] } = {},
+) {
   const set = sets[i];
   const others = set.filter((_, k) => k !== j);
   const t = tallyAround(
     sets.map((s, k) => (k === i ? others : s)),
     i,
+    pool === "daily" ? STOW_GAP : 1,
   );
   const inSet = new Set(others.flatMap((h) => h.o));
   for (const k of [i - 1, i + 1])
@@ -1884,7 +1982,7 @@ async function dealSlot(pool, sets, i, j, was) {
     p.pool === pool &&
     !(pool === "more" && MORE_TAKEN.has(p.id)) &&
     usesOf(p.id).length < PLACE_USES[pool] &&
-    usesOf(p.id).every((k) => Math.abs(k - i) > PLACE_GAP[pool]) &&
+    usesOf(p.id).every((k) => Math.abs(k - i) > gap) &&
     !others.some((h) => h.h === p.id) &&
     !placesInSet.some((q) => q.id === p.id || km(q.at, p.at) < SET_SPREAD_KM);
   const cont = PLACES.get(was.p)?.continent ?? TAKEN_CONTINENT.get(was.p);
@@ -1896,6 +1994,8 @@ async function dealSlot(pool, sets, i, j, was) {
         usesOf(a.id).length - usesOf(b.id).length ||
         hash(a.id, i) - hash(b.id, i),
     );
+  // The hand's own place first, when only its animals need changing.
+  if (stay && PLACES.has(was.p)) options.unshift(PLACES.get(was.p));
   if (!options.length)
     console.log(`  ${pool} ${i + 1}.${j + 1}: no place free`);
   for (const p of options) {
@@ -1904,7 +2004,8 @@ async function dealSlot(pool, sets, i, j, was) {
       ...placesInSet.map((q) => q.id),
       ...takenFor(pool),
     ]);
-    for (const m of [...p.surveyed].sort((a, b) => a - b)) {
+    const own = (m) => (p.id === was.p && m === was.m ? 0 : 1);
+    for (const m of [...p.surveyed].sort((a, b) => own(a) - own(b) || a - b)) {
       if (!(await reachable(p))) break;
       const hand = await dealHand(
         pool,
@@ -1942,6 +2043,52 @@ async function dealSlot(pool, sets, i, j, was) {
   return null;
 }
 
+if (SWAP_BUGS) {
+  traceLocally(candidates.map((t) => t.id));
+  genusLocally([...PLACES.values()]);
+  const left = [];
+  for (const pool of ["daily", "more"]) {
+    if (pool === "more") noteDailyStows();
+    const sets = plan[pool];
+    const count = { hands: 0, stayed: 0 };
+    for (const [i, set] of sets.entries()) {
+      for (const [j, h] of set.entries()) {
+        const p = PLACES.get(h.p);
+        const misled =
+          i >= BUG_RULE_FROM[pool] &&
+          p &&
+          (notStowIn(h.s, p) || NOT_STOW_AT.has(`${h.p}:${h.s}`));
+        if (!misled && !buggy(pool, i, h)) continue;
+        const before = { ...TALLY };
+        // A daily hand nothing fits may use a place from six days away.
+        const hand =
+          (await dealSlot(pool, sets, i, j, h, { stay: true })) ??
+          (await dealSlot(pool, sets, i, j, h, { gap: PLACE_GAP_LEAST }));
+        if (!hand) {
+          const why = (k) => (TALLY[k] ?? 0) - (before[k] ?? 0);
+          left.push(
+            `${pool} ${i + 1}.${j + 1} (no stowaway ${why("handNoStow")}, too few locals ${why("handFewLocals")})`,
+          );
+          continue;
+        }
+        set[j] = hand;
+        count.hands++;
+        if (hand.p === h.p) count.stayed++;
+        if (count.hands % 20 === 0) {
+          console.log(
+            `  ${pool}: ${count.hands} dealt again (${stats.fetched} fetched)`,
+          );
+          writeFileSync(PLAN_FILE, `${JSON.stringify(plan)}\n`);
+        }
+      }
+    }
+    console.log(
+      `${pool}: ${count.hands} hands dealt again, ${count.stayed} at the same place`,
+    );
+  }
+  writeFileSync(PLAN_FILE, `${JSON.stringify(plan)}\n`);
+  if (left.length) console.log(`No hand fits: ${left.join(", ")}`);
+}
 if (LOCAL) {
   const free = [...PLACES.values()].filter(
     (p) => p.pool === "more" && !MORE_TAKEN.has(p.id),
@@ -2142,6 +2289,10 @@ async function checkHand(pool, h, label, handPicked, setIdx = 0) {
   }
   if (p.pool !== pool)
     problems.push(`${label}: ${p.name} belongs to ${p.pool}`);
+  if (buggy(pool, setIdx, h))
+    problems.push(
+      `${label}: an insect or spider is the stowaway, or more than ${BUGS_MAX} in the hand (--swap-bugs)`,
+    );
   if (new Set(h.o).size !== 6 || h.l.length !== 5 || !h.o.includes(h.s))
     problems.push(`${label}: not five locals and a stowaway`);
   let counts = SURVEY.get(`${h.p}-${h.m}`) ?? new Map();
@@ -2161,6 +2312,10 @@ async function checkHand(pool, h, label, handPicked, setIdx = 0) {
   const brought = h.l.filter((id) => stand.get(id) === "introduced").length;
   if (brought > INTRO_MAX)
     problems.push(`${label}: ${brought} locals were brought to ${p.name}`);
+  if (NOT_STOW_AT.has(`${h.p}:${h.s}`))
+    problems.push(
+      `${label}: stowaway ${h.s} was turned away: ${NOT_STOW_AT.get(`${h.p}:${h.s}`)}`,
+    );
   if (notStowIn(h.s, p))
     problems.push(`${label}: stowaway ${h.s} is lumped with a local species`);
   // The first fourteen days were picked by hand before the genus rule.
@@ -2208,7 +2363,14 @@ async function checkHand(pool, h, label, handPicked, setIdx = 0) {
           );
         else OLD_RULES.photo[pool]++;
       }
-      SPECIES_OUT[pool].set(id, frozen);
+      // Its card stays as it was, with its fact added the first time it's a
+      // daily stowaway: until then it was only a local, which shows none.
+      const late =
+        pool === "daily" && id === h.s && !frozen[5] ? factFor(id) : "";
+      if (late && METRIC.test(late))
+        problems.push(`${label}: fact for ${frozen[0]} is in metric: ${late}`);
+      if (late) SPECIES_OUT[pool].set(id, [...frozen.slice(0, 5), late]);
+      else if (!SPECIES_OUT[pool].has(id)) SPECIES_OUT[pool].set(id, frozen);
       continue;
     }
     const tx = TAXA.get(id) ?? null;

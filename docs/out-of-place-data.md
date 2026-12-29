@@ -11,8 +11,8 @@ Python's `random.Random(20261128)`: days 2, 8, 13, 15, 30, 46, 47, 50, 51, 59, 7
 
 | Pool        | Sets | Hands | Places dealt | Species | Stowaways | Target   |
 | ----------- | ---- | ----- | ------------ | ------- | --------- | -------- |
-| Today's set | 120  | 600   | 99           | 1,208   | 387       | 120 days |
-| More sets   | 149  | 745   | 202          | 1,201   | 585       | 400 sets |
+| Today's set | 120  | 600   | 99           | 1,260   | 410       | 120 days |
+| More sets   | 149  | 745   | 199          | 1,061   | 491       | 400 sets |
 
 Today's sets started on 2026-11-28. Day 120 is 2027-03-27, and after that the days go round again
 from day 1 unless more are added. The first 14 days are the ones picked by hand before this build. They stay where they were, apart from one hand on day 9
@@ -29,14 +29,13 @@ queued on Narrow nature's branch that day, as places and as homes: 122 places, 2
 one of Narrow nature's More lists places (none touches a daily one). That's a repeat for a player,
 never a wrong answer, and `--repair --more-lists` would deal them again.
 
-Hands by continent, daily: North America 114, Europe 103, Africa 99, Asia 96, Oceania 95, South
-America 93. More: Europe 177, North America 170, Asia 145, Oceania 124, Africa 106, South
-America 23.
+Hands by continent, daily: North America 131, Oceania 103, South America 97, Europe 96, Africa 94,
+Asia 79. More: North America 210, Europe 204, Asia 121, Oceania 97, Africa 94, South America 19.
 
-The stowaway's home is a median 5,918 miles from the place in the daily sets and 5,992 miles in
-More. The closest is 484 miles in the daily sets and 628 in More.
+The stowaway's home is a median 5,968 miles from the place in the daily sets and 5,812 miles in
+More. The closest is 542 miles in the daily sets and 593 in More.
 
-On 505 of the 600 daily hands the stowaway comes with a fact, Narrow nature's written facts with
+On 554 of the 600 daily hands the stowaway comes with a fact, Narrow nature's written facts with
 the metric ones put in US units (43 of them, `FACT_US` in the builder, 25 using Narrow nature's
 own converted wording). More sets show no facts.
 
@@ -128,6 +127,21 @@ not changed: 629 daily cards and 639 in More 1 to 105 have a photo the local cop
 a research-grade record of the species (most because the photo isn't in the local copy at all),
 and 337 daily hands and 352 in More 1 to 105 have a stowaway whose genus has research-grade
 records in the circle in the local copy.
+
+## No insect stowaways (2026-12-29)
+
+465 of the 1,345 hands had an insect or a spider as the stowaway (296 of them butterflies), and 262
+had three or more in the hand. Truman found those too hard. From day 34 on, and in every More set,
+the stowaway is never one and a hand has two at most. `--swap-bugs` dealt 451 hands again: 157
+daily ones on 78 days and 294 in 134 More sets, 307 of them at the place they had. Every new
+stowaway was read through by eye against its place, which turned away 14 pairings that iNaturalist has no
+record of but that a player could fairly argue with (a common redstart in Uganda, where they winter,
+`NOT_STOW_AT`), and three species across whole continents (`NOT_STOW_IN`). iNaturalist was asked again about
+a sample of 40 dealt hands, and none had a record near the place. The 115 photos new to
+Out of place were looked at again, whole and along their edges at full size, and all stayed.
+
+To fill the hands without insects, a stowaway can come back more often (3 times in the daily sets,
+14 days apart, and 6 in More, up from 2 and 4) and a daily local 8 times, up from 6.
 
 ## Weak spots
 

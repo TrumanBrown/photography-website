@@ -2,6 +2,8 @@
 
 Forty sets picked at random (Python's `random.Random(20261128)`): twenty of the daily sets and twenty of More sets. Each hand lists the place and month, the stowaway with its home and the counts round the place, the five locals with their research-grade records, and links to iNaturalist for each. The circle is the one the builder searched: from the middle of the place's box, out past its farthest corner by 200 miles (322 km), in km as iNaturalist's search takes it.
 
+Many of these hands were dealt again on 2026-12-29, when insects stopped being stowaways ([out-of-place-data.md](out-of-place-data.md#no-insect-stowaways-2026-12-29)), so this shows them as they were audited, not as they play now. Days up to 33 are unchanged.
+
 ## Daily sets
 
 ### Day 2

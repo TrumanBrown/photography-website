@@ -1020,9 +1020,9 @@ sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
   Níjar..." shows as Cabo de Gata), and four places that matched a name but weren't the place
   (a lodge, a hotel, a zoo, a sea slug census) are left out.
 - **A set** is five places at least 300 km apart, from as many parts of the world as it can
-  manage, never one whose turn was in the last 8 days (12 sets for More), and never a place as a
+  manage, never one whose turn was in the last 8 days (12 sets for More; 5 days when nothing else fits), and never a place as a
   stowaway's home on the same day. No species shows twice in a set, no stowaway twice in a set,
-  no daily stowaway two days running and no daily local within two days of its last. A place
+  no daily stowaway two days running (14 days apart for a hand dealt since 2026-12-29) and no daily local within two days of its last. A place
   comes back only with five new locals, in its next busiest month where it has one.
 - **Locals** are animals with at least two research-grade records at the place in the month,
   Narrow nature's rule against vagrants and misidentifications, among the most recorded there
@@ -1032,6 +1032,13 @@ sample of 40 sets for audit in [out-of-place-audit.md](out-of-place-audit.md).
   flagged records. Introduced animals that really live there are welcome, and the panel says
   which ones people brought. (Narrow nature also marks endemics, at two requests a species, but the
   page never shows that word, so the builder doesn't work it out.)
+- **Insects and spiders** are never the stowaway, and a hand has at most two of them, centipedes
+  and millipedes included. 465 of the 1,345 hands had one as the stowaway, mostly butterflies, and
+  telling a butterfly from the wrong continent among butterflies takes a specialist: "the moth and
+  butterfly ones are too hard" (Truman, 2026-12-29). `npm run build:out-of-place -- --swap-bugs
+--check` deals every hand that breaks the rule again in its own slot, at its own place when it
+  can. It changed 451 hands. Days 1 to 33 (to December 30, 2026) had been played or were about to
+  be, so they stay as they were (`BUG_RULE_FROM`).
 - **The stowaway** is picked first, to look like it belongs: the same family as one of the
   locals, or the same genus as something recorded at the place with one of its own kind in the
   hand. From day 15 on, and in every More set, no local shares the stowaway's genus: at species

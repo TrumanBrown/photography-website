@@ -1,5 +1,5 @@
 {
-  "about": "Narrow nature's facts for the full list, one per species by iNaturalist taxon id. Each is one sentence of 12 to 25 words, written from that species' Wikipedia article and checked against it (November 2026). scripts/build-day-list.mjs copies them into day-list.json and day-list-extra.json. An empty fact says why there isn't one. A wiki link here replaces the one iNaturalist gives.",
+  "about": "Narrow nature's facts for the full list, and Out of place's for its daily stowaways, one per species by iNaturalist taxon id. Each is one sentence of 12 to 25 words, written from that species' Wikipedia article and checked against it (November 2026). scripts/build-day-list.mjs copies them into day-list.json and day-list-extra.json. An empty fact says why there isn't one. A wiki link here replaces the one iNaturalist gives.",
   "facts": {
     "39": {
       "name": "Red-crowned Crane",
@@ -192,6 +192,14 @@
       "fact": "Its gray-brown feathers look like scales, and its wings make a quiet, distinctive rattle as it takes off.",
       "wiki": "https://en.wikipedia.org/wiki/Columbina_inca"
     },
+    "3580": {
+      "name": "Ruddy Ground Dove",
+      "fact": "It lays two white eggs in a solid cup of sticks, and many chicks are lost to predators or falls from the nest."
+    },
+    "3607": {
+      "name": "Zebra Dove",
+      "fact": "In Thailand and Indonesia people keep it for its soft cooing and hold contests to find the best voice."
+    },
     "3652": {
       "name": "Namaqua Dove",
       "fact": "A very small dove found over much of sub-Saharan Africa, as well as Arabia and Madagascar."
@@ -321,10 +329,18 @@
       "name": "Pigeon Guillemot",
       "fact": "Its legs, feet and even the inside of its mouth are red, and a dark wedge breaks up its wing patch."
     },
+    "4494": {
+      "name": "Black-legged Kittiwake",
+      "fact": "It lives at sea and comes ashore only to nest, on the sheerest cliffs, and its hind toe is tiny or missing."
+    },
     "4504": {
       "name": "Atlantic Puffin",
       "fact": "Colonies in Iceland hold 60% of the world's Atlantic puffins, and in their burrows they growl a bit like a chainsaw being revved up.",
       "wiki": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+    },
+    "4551": {
+      "name": "Inca Tern",
+      "fact": "It catches most of its prey by plunging into the sea, and nests on cliffs, guano islands, piers and abandoned barges."
     },
     "4569": {
       "name": "Large-billed Tern",
@@ -369,6 +385,10 @@
       "fact": "About the size of a sparrow, it's one of the smallest birds of prey and usually breeds in an old barbet nest hole.",
       "wiki": "https://en.wikipedia.org/wiki/Black-thighed_falconet"
     },
+    "4719": {
+      "name": "Laughing Falcon",
+      "fact": "In flight it looks more like an Accipiter hawk than most falcons do, with short, rounded wings and a long tail."
+    },
     "4744": {
       "name": "Yellow-billed Stork",
       "fact": "It wades with its bill partly open, stirs up the bottom with one foot, and snaps the bill shut when a fish touches it."
@@ -388,6 +408,10 @@
     "4765": {
       "name": "Black Vulture",
       "fact": "Sharp eyes help it find carcasses, and so does tailing other vultures that have a keen sense of smell."
+    },
+    "4788": {
+      "name": "Eurasian Dotterel",
+      "fact": "The male sits on the eggs and raises the chicks, while the brighter female leaves to find another mate and lay again."
     },
     "4817": {
       "name": "Semipalmated Plover",
@@ -453,6 +477,10 @@
       "fact": "Listen for a loud, sudden kyow, and look for a chestnut neck often pulled in tight against the body.",
       "wiki": "https://en.wikipedia.org/wiki/Green_heron"
     },
+    "5043": {
+      "name": "Malayan Night Heron",
+      "fact": "In the breeding season, males have been reported with bluer skin in front of the eyes and a longer crest than females."
+    },
     "5048": {
       "name": "Rufescent Tiger-Heron",
       "fact": "This heron lives in wetlands from Central America through much of South America.",
@@ -462,6 +490,10 @@
       "name": "Bare-throated Tiger-Heron",
       "fact": "Its bare throat is greenish-yellow to orange at every age, and males give a booming call, especially at sunset.",
       "wiki": "https://en.wikipedia.org/wiki/Bare-throated_tiger_heron"
+    },
+    "5058": {
+      "name": "Capped Heron",
+      "fact": "It's the only heron with a blue beak and face and a black crown, and it's active by day, unlike the night herons it resembles."
     },
     "5106": {
       "name": "Eurasian Sparrowhawk",
@@ -486,6 +518,10 @@
       "fact": "",
       "why": "Its Wikipedia article gives only the countries it lives in and its disputed taxonomy."
     },
+    "5233": {
+      "name": "Common Black Hawk",
+      "fact": "It often reuses its stick nest, which tends to get bigger, and builds it 15 to 100 feet up, often in a mangrove."
+    },
     "5242": {
       "name": "Short-toed Snake-Eagle",
       "fact": "It hovers over open country like a kestrel to hunt snakes, and sometimes ends up tangled with a big one on the ground."
@@ -493,6 +529,10 @@
     "5267": {
       "name": "Red Kite",
       "fact": "It ate the animal waste thrown into Britain's streets in the 1400s, and was among the first species protected in England and Wales."
+    },
+    "5268": {
+      "name": "Black Kite",
+      "fact": "It's more likely to scavenge than other birds in its group, and its forked tail makes it easy to recognize."
     },
     "5305": {
       "name": "Bald Eagle",
@@ -510,6 +550,10 @@
     "5349": {
       "name": "Snail Kite",
       "fact": "When invasive apple snails five times the native size reached the Everglades, the kites there quickly evolved to be 12% bigger."
+    },
+    "5355": {
+      "name": "Harris's Hawk",
+      "fact": "It hunts in cooperative groups, while most other birds of prey hunt alone."
     },
     "5366": {
       "name": "Eurasian Griffon",
@@ -608,6 +652,14 @@
       "fact": "This orange-billed, pink-legged goose weighs about 7 pounds and is the ancestor of most breeds of domestic goose.",
       "wiki": "https://en.wikipedia.org/wiki/Anser_anser"
     },
+    "7024": {
+      "name": "Common Eider",
+      "fact": "It lines its nest with down from the female's breast, which people gather for pillows and quilts after the ducklings leave."
+    },
+    "7036": {
+      "name": "Surf Scoter",
+      "fact": "The male is velvety black with white patches on his forehead and nape, and it's the smallest scoter on average."
+    },
     "7044": {
       "name": "Ring-necked Duck",
       "fact": "Look for the white rings around the male's gray bill, since the cinnamon neck ring is usually hard to see."
@@ -620,6 +672,10 @@
       "name": "Canada Goose",
       "fact": "A common park bird, it's often called a pest for its droppings, noise, aggression and habit of stalking and begging for food."
     },
+    "7101": {
+      "name": "Barnacle Goose",
+      "fact": "In County Kerry, Catholics giving up meat for Lent could still eat it until fairly recently, because it counted as fish."
+    },
     "7104": {
       "name": "Hawaiian Goose",
       "fact": "Its toes are less webbed than a typical goose's, an adaptation for walking on the cooled lava of its volcanic home.",
@@ -628,6 +684,10 @@
     "7107": {
       "name": "Wood Duck",
       "fact": "The day after hatching, ducklings jump from the nest hole, sometimes 50 feet up, and land in water or soft leaf litter."
+    },
+    "7109": {
+      "name": "Hooded Merganser",
+      "fact": "Both sexes can raise or lower the crest, and it's the only merganser whose native range is limited to North America."
     },
     "7117": {
       "name": "Upland Goose",
@@ -859,6 +919,10 @@
       "name": "Summer Tanager",
       "fact": "Mostly an insect eater, it's also been reported eating snails and slugs, and one tried to eat a green anole in Mississippi."
     },
+    "9935": {
+      "name": "Red-crowned Ant-Tanager",
+      "fact": "It follows ants and coatis to snatch the small prey they startle out of hiding."
+    },
     "10019": {
       "name": "Lesser Antillean Bullfinch",
       "fact": "Males are mostly black with a reddish throat patch, while females are warm brown with rusty wing edges."
@@ -941,6 +1005,14 @@
       "name": "Barn Swallow",
       "fact": "The most widespread swallow in the world, it turns up on every continent, with strays reported even in Antarctica."
     },
+    "11935": {
+      "name": "Tree Swallow",
+      "fact": "It nests in holes, natural or built, in pairs or loose groups, and first-year females are mostly brown on top."
+    },
+    "11941": {
+      "name": "Bank Swallow",
+      "fact": "It's the first swallow to reach Britain each spring, from the middle of March, a week or two ahead of the barn swallow."
+    },
     "12024": {
       "name": "Loggerhead Shrike",
       "fact": "Nicknamed the butcherbird, it's the only shrike found only in North America, and eats insects, lizards, small mammals and birds."
@@ -968,6 +1040,10 @@
       "name": "Southern Emuwren",
       "fact": "Named for its loosely barbed, emu-like tail feathers, it's among the smallest Australian birds, while the emu is the largest."
     },
+    "12305": {
+      "name": "Lewin's Honeyeater",
+      "fact": "It binds its large cup nest together with spider web, and the young leave about two weeks after hatching."
+    },
     "12403": {
       "name": "Micronesian Myzomela",
       "fact": "Both sexes are mostly dark with scarlet patches, but only females usually show olive edging and brown on the body."
@@ -975,6 +1051,10 @@
     "12580": {
       "name": "Tūī",
       "fact": "Looking black at first glance with a white tuft at its neck, it resembles a parson, and early colonists called it the parson bird."
+    },
+    "12612": {
+      "name": "New Zealand Bellbird",
+      "fact": "Its brush-like tongue lets it feed on nectar from deep flowers, and its closest living relative is the tūī."
     },
     "12716": {
       "name": "Eurasian Blackbird",
@@ -1058,6 +1138,10 @@
       "name": "European Robin",
       "fact": "Territorial fights cause up to 10% of adult robin deaths in some areas, and robins have even been recorded attacking their own reflection.",
       "wiki": "https://en.wikipedia.org/wiki/European_robin"
+    },
+    "13270": {
+      "name": "Wood Thrush",
+      "fact": "The male's three-part song is often called the most beautiful in North America, and the female isn't known to sing."
     },
     "13631": {
       "name": "Black-crested Titmouse",
@@ -1259,6 +1343,10 @@
       "name": "Tropical Royal Flycatcher",
       "fact": "Royal by name thanks to a striking, colorful crest, it rarely displays it except in courtship, after mating, while preening or when handled."
     },
+    "16567": {
+      "name": "Yellow-olive Flatbill",
+      "fact": "Its nest is a pear-shaped bag with a tube for an entrance, sloping up to the nest."
+    },
     "16787": {
       "name": "Tropical Kingbird",
       "fact": "The melancholicus in its name means melancholic, or bad-tempered, and it aggressively defends its territory even against frigatebirds, toucans and hawks.",
@@ -1282,6 +1370,14 @@
       "name": "Great Kiskadee",
       "fact": "Brazilians know it as bem-te-vi, 'I saw you well,' an echo of its exuberant BEE-tee-WEE call."
     },
+    "17008": {
+      "name": "Eastern Phoebe",
+      "fact": "It pumps its tail up and down when it perches, and often nests on bridges and buildings."
+    },
+    "17009": {
+      "name": "Say's Phoebe",
+      "fact": "It hovers like a kestrel and dips its tail while perched, and eats insects almost exclusively."
+    },
     "17013": {
       "name": "Black Phoebe",
       "fact": "Always near water, it cements its open cup nest in place with mud under a cliff or a bridge."
@@ -1290,6 +1386,10 @@
       "name": "Masked Water-Tyrant",
       "fact": "Its range is split in two: eastern and southern Brazil, and a far-off area from southwestern Colombia through western Ecuador into Peru.",
       "wiki": "https://en.wikipedia.org/wiki/Masked_water_tyrant"
+    },
+    "17289": {
+      "name": "Cattle Tyrant",
+      "fact": "It rides on cattle and other large animals to catch the prey they flush, and hunts horseflies trying to land on capybaras."
     },
     "17383": {
       "name": "Yucatan Vireo",
@@ -1390,10 +1490,18 @@
       "name": "Plain Parakeet",
       "fact": "Found only in Brazil, it's almost all green, and many in São Paulo state carry a blue color mutation."
     },
+    "19822": {
+      "name": "Ferruginous Pygmy-Owl",
+      "fact": "Birdwatchers imitate its call to draw out small songbirds, which come to mob the owl."
+    },
     "19838": {
       "name": "Tamaulipas Pygmy-Owl",
       "fact": "One of the world's smallest owls at about 5 inches long, it still outweighs the elf owl at just under 2 ounces.",
       "wiki": "https://en.wikipedia.org/wiki/Glaucidium_sanchezi"
+    },
+    "19893": {
+      "name": "Barred Owl",
+      "fact": "It eats mostly small mammals but also takes birds, reptiles, amphibians and invertebrates, and often nests in a tree hollow."
     },
     "19975": {
       "name": "Burrowing Owl",
@@ -1527,6 +1635,10 @@
       "fact": "Gilled adults get more common with altitude, so lowland adults almost all live on land while most at very high elevations keep their gills.",
       "wiki": "https://en.wikipedia.org/wiki/Northwestern_salamander"
     },
+    "26904": {
+      "name": "Smooth Snake",
+      "fact": "Denmark has only six known specimens, all found between 1870 and 1914, and in Finland it lives only on Åland."
+    },
     "27125": {
       "name": "Blue Ridge Two-lined Salamander",
       "fact": "Bright yellow to orange, it has two black lines along its back that usually break into dots around the middle of its long tail.",
@@ -1585,9 +1697,17 @@
       "name": "Western Terrestrial Garter Snake",
       "fact": "It ranges from central British Columbia to western Nebraska, with an isolated population far south in Baja California."
     },
+    "28562": {
+      "name": "DeKay's Brownsnake",
+      "fact": "Adults usually measure less than a foot long, and even the longest on record was only about 19 inches."
+    },
     "29044": {
       "name": "Gopher Snake",
       "fact": "When threatened it puffs up, coils like a rattlesnake and vibrates its tail, but it often strikes with its mouth closed."
+    },
+    "29305": {
+      "name": "Common Watersnake",
+      "fact": "It's often mistaken for the venomous cottonmouth, and females usually grow longer and heavier than males."
     },
     "29450": {
       "name": "Eastern Montpellier Snake",
@@ -1600,6 +1720,10 @@
     "29818": {
       "name": "Speckled Kingsnake",
       "fact": "Nicknamed the salt-and-pepper snake, it's black with a small yellow-white speck in the center of almost every scale."
+    },
+    "30487": {
+      "name": "Cape Cobra",
+      "fact": "Its Afrikaans names mean yellow snake, brown cobra and copper cobra, and honey badgers, mongooses and birds of prey all hunt it."
     },
     "30737": {
       "name": "Panamint Rattlesnake",
@@ -1782,6 +1906,10 @@
       "fact": "",
       "why": "Its Wikipedia article is two lines, giving only its names and the country it lives in."
     },
+    "34615": {
+      "name": "Tokay Gecko",
+      "fact": "Its name imitates the male's call, and at night it roams the walls and ceilings of houses hunting insects."
+    },
     "35303": {
       "name": "Black Spiny-tailed Iguana",
       "fact": "The Guinness Book of World Records lists it as the world's fastest lizard, with a top sprint speed of 21.5 miles per hour."
@@ -1916,6 +2044,14 @@
       "fact": "",
       "why": "Its Wikipedia article gives only its common names and the countries it lives in, and the Anolis article has nothing beyond taxonomy that holds for every anole."
     },
+    "37431": {
+      "name": "Red-sided Skink",
+      "fact": "Males grow bright red stripes down their sides in the breeding season, and females lay about six eggs in summer."
+    },
+    "37533": {
+      "name": "Spotted Forest Skink",
+      "fact": "Its tapered tail is about twice as long as its head and body together, and it has no venom."
+    },
     "38008": {
       "name": "Common Sun Skink",
       "fact": "First spotted in Taiwan in 1992, it has spread through the island's western lowlands but its poor cold tolerance keeps it below about 1,600 feet."
@@ -2015,6 +2151,10 @@
       "fact": "Known for sometimes laying its eggs in alligator nest mounds, it has a red-tinged belly and two toothlike cusps on its upper beak.",
       "wiki": "https://en.wikipedia.org/wiki/Florida_red-bellied_cooter"
     },
+    "39867": {
+      "name": "European Pond Turtle",
+      "fact": "It can travel more than half a mile over land, and adult males are always smaller than females."
+    },
     "40232": {
       "name": "Tasmanian Devil",
       "fact": "Tasmania's early explorers heard its far-carrying screeches at night before they ever saw one, and nicknamed it 'Beelzebub's pup'.",
@@ -2078,6 +2218,10 @@
       "name": "Bearded Seal",
       "fact": "In the breeding season males sing a long, warbling trill that ends in a moan and can be heard over 18 miles away underwater.",
       "wiki": "https://en.wikipedia.org/wiki/Bearded_seal"
+    },
+    "41724": {
+      "name": "Leopard Seal",
+      "fact": "It hunts penguins and even other seals as well as krill, and tracks prey underwater by hearing and with its whiskers."
     },
     "41752": {
       "name": "Long-nosed Fur Seal",
@@ -3146,6 +3290,10 @@
       "name": "Socorro Mockingbird",
       "fact": "Endangered and found only on Socorro Island, it's much stouter than its mockingbird relatives and looks more like a thrasher."
     },
+    "73078": {
+      "name": "Taiwan Whistling-Thrush",
+      "fact": "An early name for it was the Formosan cavern-bird, after the dark mountain ravines it lives in."
+    },
     "73669": {
       "name": "Common Spotted Whiptail",
       "fact": "Its tail is usually close to three times the length of its body, and males often show a red throat and blue belly.",
@@ -3398,6 +3546,10 @@
       "why": "Its Wikipedia article gives only its family and that it is native to northern South America.",
       "wiki": "https://en.wikipedia.org/wiki/Gonatodes_vittatus"
     },
+    "102045": {
+      "name": "Checkerboard Wrasse",
+      "fact": "It starts life as a female and later turns male, when it's about 5 inches long."
+    },
     "102814": {
       "name": "Giraffe Seahorse",
       "fact": "Males carry the eggs in a brood pouch and give birth to live young, and adults grow to only about 4 inches.",
@@ -3485,6 +3637,10 @@
     "112568": {
       "name": "Rivulated Rabbitfish",
       "fact": "Native to the Red Sea and western Indian Ocean, it has colonized the Mediterranean through the Suez Canal."
+    },
+    "112860": {
+      "name": "European Parrotfish",
+      "fact": "Under 3 inches long it's mottled with a yellowish head and is neither male nor female yet."
     },
     "113517": {
       "name": "Island Darter",
@@ -3914,6 +4070,14 @@
       "name": "Pallas's Gull",
       "fact": "Easily the world's largest black-headed gull, it's the only gull this big to wear a black hood in summer."
     },
+    "144522": {
+      "name": "Audouin's Gull",
+      "fact": "Only about 1,000 pairs were left in the late 1960s, and unlike many large gulls it rarely scavenges and mostly eats fish."
+    },
+    "144537": {
+      "name": "Caspian Tern",
+      "fact": "It's the world's largest tern, with a wingspan of up to 57 inches."
+    },
     "144539": {
       "name": "Royal Tern",
       "fact": "About two weeks after hatching, chicks gather in a crowd that can reach thousands, and parents find their own by voice and looks."
@@ -3922,6 +4086,10 @@
       "name": "Caroline Islands Swiftlet",
       "fact": "",
       "why": "Its Wikipedia article gives only its family, its range and its habitat."
+    },
+    "144646": {
+      "name": "Azure Kingfisher",
+      "fact": "It nests at the end of a burrow about 3 feet long in a creek bank, where floods sometimes destroy the nest."
     },
     "144651": {
       "name": "Malachite Kingfisher",
@@ -4215,6 +4383,10 @@
       "name": "House Finch",
       "fact": "Sold illegally in New York City as 'Hollywood finches,' birds released in the 1940s went on to settle across the eastern United States."
     },
+    "199841": {
+      "name": "Purple Finch",
+      "fact": "Males are raspberry red on the head, breast, back and rump, and females are streaked brown with a white line above the eye."
+    },
     "199875": {
       "name": "Chocolate-band Snail",
       "fact": "It lies dormant through winter in northern Greece but through summer in Crete, with adults digging into the soil and juveniles sheltering under stones."
@@ -4228,6 +4400,10 @@
       "name": "Marabou Stork",
       "fact": "Marabous living off garbage dumps will swallow virtually anything, and they've been seen eating shoes and pieces of metal.",
       "wiki": "https://en.wikipedia.org/wiki/Marabou_stork"
+    },
+    "201041": {
+      "name": "Roadside Hawk",
+      "fact": "Males are about 20 percent smaller than females, and in flight its tail looks long and its wings oddly short."
     },
     "201149": {
       "name": "Northern Fiscal",
@@ -4593,6 +4769,10 @@
       "name": "Jewelweed Leaf-miner Fly",
       "fact": "Larvae mine the leaves of Himalayan balsam, and adults have a yellow forehead and yellow bands on the thorax."
     },
+    "336399": {
+      "name": "Eurasian Jackdaw",
+      "fact": "Its name probably copies one of its common calls, and pairs nest in holes in trees, cliffs and buildings."
+    },
     "337045": {
       "name": "Italian Wall Lizard",
       "fact": "One of the most common lizards in Italy, it has been introduced to Spain, Turkey, the United States and Canada."
@@ -4638,6 +4818,10 @@
       "name": "White-whiskered Laughingthrush",
       "fact": "Found only in Taiwan's mountains, it's often seen in large groups and doesn't always shy away from people.",
       "wiki": "https://en.wikipedia.org/wiki/White-whiskered_laughingthrush"
+    },
+    "339893": {
+      "name": "Common Chlorospingus",
+      "fact": "It hides a bulky cup nest under plants on a bank, in a hollow or trunk, or among the epiphytes up in a tree."
     },
     "343021": {
       "name": "Common Slowworm",
@@ -5085,6 +5269,10 @@
       "fact": "True to its name, its tail scales are entirely black, no matter what color the rest of the snake is.",
       "wiki": "https://en.wikipedia.org/wiki/Black-tailed_rattlesnake"
     },
+    "506117": {
+      "name": "Woodhouse's Scrub-Jay",
+      "fact": "It's known to steal acorns that acorn woodpeckers have stored in their granary trees."
+    },
     "506118": {
       "name": "California Scrub-Jay",
       "fact": "It summons other jays to screech over a dead jay, and these noisy 'funerals' can last up to half an hour.",
@@ -5205,6 +5393,14 @@
       "name": "Chameleon Grasshopper",
       "fact": "Most grasshoppers stay passive or chirp to settle disputes, but this one is known among entomologists for frequent, escalated physical fights.",
       "wiki": "https://en.wikipedia.org/wiki/Kosciuscola"
+    },
+    "558439": {
+      "name": "Gadwall",
+      "fact": "Nobody knows where the name gadwall comes from, though it has been in use since 1666."
+    },
+    "558441": {
+      "name": "Eurasian Wigeon",
+      "fact": "A resting or flying male shows a bright white patch on the upper wing, and outside the breeding season he looks like a female."
     },
     "558634": {
       "name": "Eurasian Linnet",
@@ -5392,6 +5588,10 @@
       "name": "Morelet's Seedeater",
       "fact": "Meant to honor the collector Morelet, its scientific name came out misspelled as morelleti, and naming rules say the typo stays."
     },
+    "850859": {
+      "name": "Ruddy Duck",
+      "fact": "Nicknamed butterball for its short, stout body, it's awkward at flying and walking, and holds its long, stiff tail cocked up."
+    },
     "862156": {
       "name": "Idaea speciosa",
       "fact": "",
@@ -5480,6 +5680,10 @@
     "979598": {
       "name": "Brown-throated Sunbird",
       "fact": "It lives in all sorts of semi-open country across Southeast Asia, from Myanmar to the Lesser Sundas and the western Philippines."
+    },
+    "979677": {
+      "name": "Tickell's Blue Flycatcher",
+      "fact": "It sometimes keeps feeding after dusk, and its song is a few short clicks followed by five or six metallic notes."
     },
     "979800": {
       "name": "Black-faced Grassquit",
@@ -5619,6 +5823,10 @@
       "fact": "",
       "why": "Its Wikipedia article gives only where it lives and how its classification has changed.",
       "wiki": "https://en.wikipedia.org/wiki/Riccordia_ricordii"
+    },
+    "1289698": {
+      "name": "Spruce Grouse",
+      "fact": "When George Edwards published a picture of the male in 1750, he called it the Black and Spotted Heathcock."
     },
     "1319807": {
       "name": "Marsh Frog",
@@ -5776,6 +5984,10 @@
       "name": "Ornate Sunbird",
       "fact": "Using grass, moss, lichens and spider webs, the female builds a hanging nest up to 2 feet long with a hooded side entrance."
     },
+    "1505493": {
+      "name": "Black Butcherbird",
+      "fact": "It's the only butcherbird with an all-black body, so it gets confused with crows, which lack its gray, hooked bill."
+    },
     "1505653": {
       "name": "White-bellied Sea-Eagle",
       "fact": "As in many raptors, the female is the bigger bird, reaching up to 35 inches long.",
@@ -5836,6 +6048,10 @@
       "name": "Cooper's Hawk",
       "fact": "As in many raptors the male is smaller than the female, and it's easily confused with the smaller sharp-shinned hawk."
     },
+    "1583256": {
+      "name": "Brown Goshawk",
+      "fact": "It waits on a hidden perch until prey comes close, and takes birds as big as kookaburras and domestic chickens."
+    },
     "1585912": {
       "name": "Cape Robin-Chat",
       "fact": "Its harsh, three-syllable alarm call is behind local names like 'Jan frederik', which fits the rhythm if you run the last syllables together.",
@@ -5878,6 +6094,10 @@
     "1651488": {
       "name": "White-headed Woodpecker",
       "fact": "Birds on southern California's mountaintops have longer bills, apparently an adaptation for feeding on the large, spiny cones of Coulter pines."
+    },
+    "1661279": {
+      "name": "Central Ratsnake",
+      "fact": "It usually grows 3 to 6 feet long, though the longest on record was just over 7 feet."
     },
     "1668965": {
       "name": "Japanese Tree Frog",

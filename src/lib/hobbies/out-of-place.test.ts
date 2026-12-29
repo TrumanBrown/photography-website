@@ -246,6 +246,18 @@ describe("the hands", () => {
     }
   });
 
+  // A butterfly from the wrong continent among butterflies takes a
+  // specialist, and a third of the hands asked for one (2026-12-29). The 33
+  // days already played, or on the board that day, stay as they were.
+  it("never make an insect or a spider the stowaway, nor deal more than two", () => {
+    const bug = (c: { group: string }) => /^(Insecta|Arachnida)$/.test(c.group);
+    expect(
+      [...days.slice(33).flat(), ...extras.flat()]
+        .filter((h) => bug(stowOf(h)) || h.cards.filter(bug).length > 2)
+        .map((h) => `${h.place.name}: ${stowOf(h).name}`),
+    ).toEqual([]);
+  });
+
   it("put the stowaway in different slots", () => {
     const slots = new Map<number, number>();
     for (const h of everyHand) {
