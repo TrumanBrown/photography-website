@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { rewriteAstroRefs, walkAndRewrite } from './sync-variants.mjs';
+import { existingSizes, rewriteAstroRefs, walkAndRewrite } from './sync-variants.mjs';
 
 const BLOB = 'https://example.blob.core.windows.net/variants/';
 const files = ['DSC00484.D0sZrV9Z_ZQkrNW.webp', 'kelp.CGbFu5hM_ZdO5pD.jpeg'];
@@ -68,5 +68,18 @@ describe('walkAndRewrite', () => {
     } finally {
       await rm(dist, { recursive: true, force: true });
     }
+  });
+});
+
+describe('existingSizes', () => {
+  it("reads the images' sizes in one listing and leaves the thumbnail folders out", async () => {
+    const container = {
+      async *listBlobsByHierarchy(delimiter) {
+        expect(delimiter).toBe('/');
+        yield { kind: 'prefix', name: 'thumbs/' };
+        yield { kind: 'blob', name: files[0], properties: { contentLength: 120 } };
+      },
+    };
+    expect(await existingSizes(container)).toEqual(new Map([[files[0], 120]]));
   });
 });

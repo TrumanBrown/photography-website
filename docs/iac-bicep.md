@@ -202,6 +202,10 @@ The Infra workflow uses these to populate repo secrets (`AZURE_STATIC_WEB_APPS_A
 
 ---
 
+### 12. The photo switch and the budget: `infra/guard.bicep`
+
+A separate file that the subscription's owner deploys by hand, not part of `subscription.bicep`. Two metric alerts on what's downloaded from storage by the public, a Logic App that turns public access off when either fires, and a monthly budget that sends email. The Logic App's identity gets Storage Account Contributor on the one storage account. Why it's separate, and how to turn the photos back on: [azure.md](azure.md#the-photo-switch).
+
 ## How to deploy / re-deploy
 
 ### From GitHub (normal path)

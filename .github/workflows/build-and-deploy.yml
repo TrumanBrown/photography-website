@@ -218,6 +218,18 @@ jobs:
           [ -n "$SITE" ] || exit 0
           curl -fsS -o /dev/null --max-time 60 --retry 3 --retry-all-errors "$SITE/api/track?warm=1"
 
+      # The new pages are live, so images only the last build used can go. It
+      # counts them until the repository variable PRUNE_VARIANTS is "true"
+      # (docs/image-pipeline.md, "Old page images").
+      - name: Remove old page images
+        if: env.CAN_USE_AZURE == 'true' && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ secrets.AZURE_STORAGE_ACCOUNT }}
+          APPLY: ${{ vars.PRUNE_VARIANTS == 'true' && '--apply' || '' }}
+          MAX: ${{ vars.PRUNE_VARIANTS_MAX || '2000' }}
+        run: node scripts/prune-variants.mjs $APPLY --max "$MAX"
+
       # New photos are live now, without captions. The photo pipeline analyses
       # them, writes their captions and the session description, and starts
       # another build when it's done (docs/photos.md).

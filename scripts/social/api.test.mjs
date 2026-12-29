@@ -400,6 +400,37 @@ describe("vision model", () => {
     expect(sent.body.max_completion_tokens).toBeGreaterThanOrEqual(8000);
     expect(sent.body.response_format).toEqual({ type: "json_object" });
     expect(sent.body.max_tokens).toBeUndefined();
+    expect(sent.body.prompt_cache_options).toBeUndefined();
+  });
+
+  it("turns off paid prompt caching on the models that charge for it", async () => {
+    const asked = [];
+    const used = [];
+    const fetchImpl = async (_url, init) => {
+      asked.push(JSON.parse(init.body).prompt_cache_options);
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { content: "{}" } }],
+          usage: { prompt_tokens: 5 },
+        }),
+      );
+    };
+    for (const model of ["gpt-6.1-sol", "gpt-5.6-luna", "gpt-5.5", "gpt-4.1"])
+      await askJson({
+        provider: "openai",
+        model,
+        prompt: "p",
+        env: { OPENAI_API_KEY: "k" },
+        fetchImpl,
+        onUsage: (u) => used.push(u.prompt_tokens),
+      });
+    expect(asked).toEqual([
+      { mode: "explicit" },
+      { mode: "explicit" },
+      undefined,
+      undefined,
+    ]);
+    expect(used).toEqual([5, 5, 5, 5]);
   });
 
   it("waits as long as a rate limit asks, within reason", () => {

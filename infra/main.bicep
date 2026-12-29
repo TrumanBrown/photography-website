@@ -32,7 +32,7 @@ param enableSocialScheduler bool = false
 @description('Deploy Azure Communication Services email, so each contact form message is also emailed to me (docs/azure.md). A fraction of a cent per message.')
 param enableContactEmail bool = false
 
-@description('Ping the site\'s API every minute so the Functions process never idles out and no visitor waits on a cold start (docs/analytics.md). About two dollars a month.')
+@description('Ping the site\'s API every three minutes so the Functions process never idles out and no visitor waits on a cold start (docs/analytics.md). About 65 cents a month.')
 param enableApiWarmup bool = false
 
 @description('Tags applied to every resource.')

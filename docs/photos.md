@@ -220,6 +220,21 @@ Everything else in `_session.json` (photo order, cover, banner, showcase) is lef
 
 The **overwrite** option on the workflow ignores your edits once, for replacing copy that was never yours, such as text from an older tool.
 
+Those add up: the 30 days to December 27, 2026 came to $9.84. New photos were most of it, and quiet days were about 8 cents each, because an Instagram opening sends about 7,700 tokens of writing rules before it gets to the photo.
+
+GPT-5.6 and later charge 25% extra to keep a prompt in a cache, and do it unless told not to. Almost nothing here is sent twice, so `promptCacheOptions` in [scripts/photos/model.mjs](../scripts/photos/model.mjs) turns it off.
+
+### Trying another model
+
+`compare.mjs` shows the same photos to two models and puts what each one saw side by side, with the cost. Each model needs a deployment on the same Azure OpenAI account, which costs nothing until it's used. It needs an `az login` with the Cognitive Services OpenAI User role.
+
+```bash
+export AZURE_OPENAI_ENDPOINT=<the repository variable, from gh variable list>
+node scripts/photos/compare.mjs costa-rica-tapir-valley-august-2026 --models gpt-6.1-sol,gpt-6.1-terra --count 12
+```
+
+Pick a session with animals that are hard to tell apart. In October 2026 the cheapest tier got 3 or 4 of 10 wrong on one.
+
 ## Setting it up
 
 1. **A vision model.** The keyless Azure OpenAI deployment is recommended: set `enableDescribeModel` to `true` in [infra/main.parameters.json](../infra/main.parameters.json), run the Infra workflow, then set two repository variables from its outputs:
@@ -295,7 +310,7 @@ On this site's deployment (`gpt-6.1-sol`, 50K tokens a minute); times are measur
 |---|---|---|
 | The whole archive, ~820 shots | about 35 minutes | roughly $10 to $15 (estimate) |
 | Every first line again, ~820 photos, text only | about 8 minutes | under a dollar (estimate) |
-| A new session of 30 photos | 2 to 3 minutes | a few cents |
+| A new session of 30 photos | 2 to 3 minutes | about 45 cents (90 photos cost $1.35) |
 | A description rewrite | seconds | under a cent |
 | Instagram facts for a new species or place | seconds | under a cent |
 | Instagram openings, two weeks of posts | about five minutes | a few cents |

@@ -100,7 +100,7 @@ Someone pastes a link into Slack / Teams / LinkedIn
 the app fetches og:image = /api/og?p=<page>&i=<image>
   - writes a "share" row with the app's name, redirects to the image
 
-Logic App, every minute
+Logic App, every 3 minutes
   ↓
 GET /api/track?warm=1 keeps the Functions process alive and loads the lookup, so no visitor waits for them
 ```
@@ -173,7 +173,7 @@ Every page loads Google's [web-vitals](https://github.com/GoogleChrome/web-vital
 
 ### Warm-up ping
 
-All the Functions share one process, and Static Web Apps stops it after about five minutes without a request. The next request then waits for a new process to start, and the lookup takes about five more seconds to load. So a Logic App ([infra/modules/warmup.bicep](../infra/modules/warmup.bicep), `enableApiWarmup`) calls `GET /api/track?warm=1` every minute. It loads the lookup and the Table SDK if needed and records nothing ([api/shared/geo-service.js](../api/shared/geo-service.js)). A deploy starts a new process too, so Build and Deploy calls the same address as its last step instead of leaving the first visitor to start it. Static Web Apps also swaps in a new process now and then on its own, which no ping can prevent. Until 2026-12-04 the front door sent a `HEAD` to the resume PDF to wake it before anyone pressed Resume (PDF). It holds no secrets, so it keeps running when the scheduler's GitHub token expires. Until November 2026 it ran every five minutes, right at the idle limit, and about every other run took five seconds on a new process. A resume opened in that gap sat blank. The PDF also doesn't wait on the lookup, and the files are unpacked off the main thread, so a load never stalls the other functions.
+All the Functions share one process, and Static Web Apps stops it after about five minutes without a request. The next request then waits for a new process to start, and the lookup takes about five more seconds to load. So a Logic App ([infra/modules/warmup.bicep](../infra/modules/warmup.bicep), `enableApiWarmup`) calls `GET /api/track?warm=1` every three minutes. It loads the lookup and the Table SDK if needed and records nothing ([api/shared/geo-service.js](../api/shared/geo-service.js)). A deploy starts a new process too, so Build and Deploy calls the same address as its last step instead of leaving the first visitor to start it. Static Web Apps also swaps in a new process now and then on its own, which no ping can prevent. Until 2026-12-04 the front door sent a `HEAD` to the resume PDF to wake it before anyone pressed Resume (PDF). It holds no secrets, so it keeps running when the scheduler's GitHub token expires. Until November 2026 it ran every five minutes, right at the idle limit, and about every other run took five seconds on a new process. A resume opened in that gap sat blank, so it ran every minute until the end of December 2026. The resume had come off the site by then, and three minutes is still inside the limit for a third of the cost. The files are unpacked off the main thread, so a load never stalls the other functions.
 
 ### Names on the front door
 
@@ -200,7 +200,7 @@ Visitors get the plain-language version of this on the site's privacy page ([src
 ## Storage
 
 - Table: `pageviews` (auto-created on first write).
-- Kept for 180 days, which is as far back as the dashboard looks and what /privacy/ says. The warm-up ping deletes older rows, up to 500 a minute, and rests once a day has none left ([prune.js](../api/track/prune.js)).
+- Kept for 180 days, which is as far back as the dashboard looks and what /privacy/ says. The warm-up ping deletes older rows, up to 500 a run, and rests once a day has none left ([prune.js](../api/track/prune.js)).
 - Partition key: `pv-YYYY-MM-DD` (one partition per day → efficient range queries).
 - Row types: `pv` (pageview: path, ref, `via`, visitor hash, session id, `theme`, `themeFrom`, `vw`, and when the lookup worked `org`, `orgKind`, `city`, `region`, `country`, plus `device`, `os`, `browser`), `dur` (duration in ms), `ev` (a batch of up to 20 events as JSON in `evs`, each `{ k, t, v?, n?, s?, d?, l?, c?, z? }` with `t` in ms since the pageview started; the kinds and their checks are in [api/track/payload.js](../api/track/payload.js)), `share` (`app`, `page`, and `agent` for unnamed fetchers) and `pdf` (`via`, `ref`, `fromSite`, the network and place fields and the device). Rows from before November 9, 2026 have no network, device or `via` fields, and theme, speed, error, photo and hobby data starts later the same day.
 - The largest dashboard request is 90 days plus the preceding 90-day comparison period. Volume is currently small enough for one bounded in-memory aggregation; revisit daily rollups if traffic grows by orders of magnitude.

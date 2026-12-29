@@ -2,12 +2,13 @@
 // Static Web Apps stops it after about five minutes without a request. The
 // next visitor then waits for a new one to start, and for the analytics
 // network lookup (api/shared/geo.js) to load again, about five seconds. With
-// a ping every five minutes, every other ping found a new process, so a
-// resume opened in that gap sat blank. A ping every minute keeps the one
-// process alive. It calls GET /api/track?warm=1, which loads the lookup if
+// a ping every five minutes, every other ping found a new process. A ping
+// every three minutes stays inside that limit and costs a third of the
+// every-minute one it replaced, which was there for the resume PDF until that
+// came off the site. It calls GET /api/track?warm=1, which loads the lookup if
 // needed and records nothing. It holds no secrets, unlike the scheduler, so it
-// keeps running when the GitHub token expires. About 44,000 runs a month cost
-// about two dollars (docs/azure.md).
+// keeps running when the GitHub token expires. About 14,600 runs a month cost
+// about 65 cents (docs/azure.md).
 
 @description('Logic App name.')
 param name string
@@ -19,7 +20,7 @@ param location string
 param siteUrl string
 
 @description('Minutes between pings. Keep it well under the five-minute idle timeout.')
-param everyMinutes int = 1
+param everyMinutes int = 3
 
 @description('Tags.')
 param tags object

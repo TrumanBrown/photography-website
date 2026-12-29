@@ -64,9 +64,10 @@ never restore, stash or reset files you didn't change, and `git pull --rebase` b
   could follow.
 - The repo is public. No secrets, Azure ids, personal email or the Instagram account in code,
   docs, skills or logs.
-- Don't scale a feature down to save Azure money. He has a monthly Azure credit he barely uses and
-  wants performance first: "i dont know how this keeps getting lost" (2026-09-27). The one limit
-  is a paid call a visitor can trigger ([azure-ops](skills/azure-ops/SKILL.md)).
+- The site has to cost him under $15 a month, and less is better (2026-12-28). He pays for it
+  himself now, so the old rule about never holding a feature back for Azure's cost is over. Visitors
+  still shouldn't notice a cut in speed or photo quality. Say what a new feature adds to the month's
+  bill, and never add a paid call a visitor can trigger ([azure-ops](skills/azure-ops/SKILL.md)).
 - When he says he's walking away, make the calls yourself from his prompts and the docs, write
   each assumption down and keep going: "if any decisions needed make them on your best judgement"
   (2026-07-08). While he's around, ask about meaningful changes and play a sound when you need
