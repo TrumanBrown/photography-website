@@ -9,7 +9,7 @@ import {
   isPuzzle,
   sortHobbies,
 } from "@/lib/hobbies";
-import { BEST } from "@/lib/hobbies/puzzle-set";
+import { BEST, inWords, SET } from "@/lib/hobbies/puzzle-set";
 
 const hobbies = sortHobbies(await getCollection("hobbies"));
 // Three groups: the daily puzzles, the hobbies, then the games made of my
@@ -77,7 +77,7 @@ const groups = [
               </span>
             </div>
             {group.id === "puzzles" && (
-              /* All five played today: their scores and one result to share
+              /* All of them played today: their scores and one result to share
                  (fillSet). */
               <div class="set" data-set-done hidden>
                 <dl>
@@ -93,7 +93,7 @@ const groups = [
                   </div>
                 </dl>
                 <button type="button" class="btn btn-ink" data-set-copy>
-                  Copy all five
+                  Copy all {inWords(SET.length)}
                 </button>
               </div>
             )}

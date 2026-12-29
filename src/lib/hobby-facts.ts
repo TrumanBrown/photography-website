@@ -44,6 +44,8 @@ export function hobbyFacts(entry: Hobby): string | undefined {
         : "New spot every day";
     case "downstream":
       return "New drop every day · 10 more a day";
+    case "good-neighbors":
+      return "New country every day · as many more as you like";
     case "what-was-that":
       return `${whatWasThat.rounds.length} bad photos · 10 a game`;
     case "leaf-or-bug":

@@ -115,12 +115,15 @@ export function worldBase(
  * than the canvas it stays in the middle. An answer's view is `free` of the
  * east and west edges, so a place by the date line can sit in the middle: the
  * world comes round again past them, or the sea runs on where there's sea.
+ * With `poles` it may pass the top and bottom too, onto open sea, so a country
+ * near one can sit clear of a panel.
  */
 export function clampView(
   view: View,
   maxZoom = MAX_ZOOM,
   across = 1,
   free = false,
+  poles = false,
 ): View {
   const k = clamp(view.k, 1, maxZoom);
   const halfU = (0.5 * across) / k;
@@ -132,7 +135,9 @@ export function clampView(
     : halfU >= 0.5
       ? 0.5
       : clamp(view.cu, halfU, 1 - halfU);
-  return { k, cu, cv: clamp(view.cv, halfV, 1 - halfV) };
+  const cv =
+    free && poles ? clamp(view.cv, 0, 1) : clamp(view.cv, halfV, 1 - halfV);
+  return { k, cu, cv };
 }
 
 /**
@@ -191,6 +196,7 @@ export function fitView(
   inset: Inset = {},
   worldW = width,
   free = false,
+  poles = false,
 ): View {
   const { top = 0, right = 0, bottom = 0 } = inset;
   const u0 = (box.w + 180) / 360;
@@ -215,6 +221,7 @@ export function fitView(
     maxZoom,
     width / worldW,
     free,
+    poles,
   );
 }
 
@@ -233,6 +240,7 @@ export function answerView(
   room: Inset = {},
   worldW = width,
   free = false,
+  poles = false,
 ): View {
   return fitView(
     box,
@@ -243,6 +251,7 @@ export function answerView(
     { right: 40, ...room },
     worldW,
     free,
+    poles,
   );
 }
 
@@ -380,10 +389,15 @@ export interface WorldMapOptions {
    * each map pixel 4 CSS pixels). Left out, it's the screen's own, up to 2.
    */
   pixelScale?: () => number;
-  /** The widest the world is drawn, width over height (see worldBase). */
-  maxAspect?: number;
+  /**
+   * The widest the world is drawn, width over height (see worldBase). Asked
+   * again by `measure()` when it's a function.
+   */
+  maxAspect?: number | (() => number);
   /** The narrowest the world is drawn; a narrower canvas shows its middle. */
-  minAspect?: number;
+  minAspect?: number | (() => number);
+  /** A framed answer's view may pass the poles as well as the date line. */
+  pastPoles?: boolean;
   /**
    * How much of the canvas's width is on screen, centred, when the canvas
    * runs past both sides of the screen. The view keeps that part inside the
@@ -406,6 +420,8 @@ export interface WorldMap {
   redraw(): void;
   /** Redraw the map as well, after something it's drawn from has changed. */
   refresh(): void;
+  /** Take the canvas's size and the world's shape again. */
+  measure(): void;
   zoomBy(factor: number, at?: Point): void;
   /** Slide the view by a number of CSS pixels. */
   panBy(dx: number, dy: number): void;
@@ -512,7 +528,9 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     Math.min(width, Math.max(1, options.shownWidth?.() ?? width));
   /** The shown width over the world's, for clampView. */
   const across = () => (baseW ? shown() / baseW : 1);
-  const clampHere = (next: View) => clampView(next, MAX_ZOOM, across(), free);
+  const poles = options.pastPoles ?? false;
+  const clampHere = (next: View) =>
+    clampView(next, MAX_ZOOM, across(), free, poles);
   const round = () => baseW >= width - 1;
   /** Whether there's more of the world than the canvas shows. */
   const movable = () => view.k > 1.001 || baseW > width + 1;
@@ -1068,7 +1086,14 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     dpr = Math.min(scale || 1, 2);
     width = rect.width;
     height = rect.height;
-    baseW = worldBase(width, height, options.maxAspect, options.minAspect);
+    const shape = (v?: number | (() => number)) =>
+      typeof v === "function" ? v() : v;
+    baseW = worldBase(
+      width,
+      height,
+      shape(options.maxAspect),
+      shape(options.minAspect),
+    );
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
     drawnAs = null;
@@ -1120,6 +1145,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
     unproject,
     redraw,
     refresh,
+    measure: resize,
     zoomBy,
     panBy(dx, dy) {
       stopAnimation();
@@ -1141,6 +1167,7 @@ export function createWorldMap(options: WorldMapOptions): WorldMap | null {
           room,
           baseW || width || 600,
           past,
+          poles,
         ),
         animate ? ms : 0,
         past,

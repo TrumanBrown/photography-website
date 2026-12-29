@@ -1,0 +1,508 @@
+/**
+ * Good neighbors' rules, with nothing of the page in them: whose turn it is,
+ * what a guess was worth, how far off it was and which way, what a half-typed
+ * name could be, and a country's outline filled into the pixel frame.
+ *
+ * A round has two halves. First the country, from its outline, in six
+ * guesses. Then the countries it touches, in any order, until they're all
+ * named or three guesses have missed. The rounds are built by
+ * scripts/build-good-neighbors.mjs.
+ */
+import { commas } from "../plain-format";
+import { kmToMiles } from "../units";
+import { unpackCoords } from "./downstream-core";
+import { TIER_SQUARE, km } from "./pixel-game";
+import { dailyRound, dayOf, dayOrder } from "./puzzle-daily";
+
+export interface Name {
+  /** ISO 3166 alpha-3 (UNK for Kosovo). */
+  c: string;
+  n: string;
+  /** A shorter name for the small keys and the map. */
+  s?: string;
+  /** What else people type. */
+  a?: string[];
+  /** The middle of it, [lon, lat]. */
+  at: [number, number];
+}
+
+export interface Round {
+  /** Its file in good-neighbors-shapes/. */
+  id: string;
+  c: string;
+  /** The countries it touches, clockwise from the north, with each border's length. */
+  n: { c: string; km: number }[];
+  /** On the map with its name showing already, and never asked for. */
+  given?: string[];
+  /** True only of land that isn't drawn, so it costs nothing: why, by country. */
+  also?: Record<string, string>;
+}
+
+export interface Data {
+  names: Name[];
+  rounds: Round[];
+  /** Which round each day plays, by index, before the list comes round again. */
+  daily: number[];
+}
+
+/** A round's shapes as the builder writes them: packed rings, in degrees. */
+export interface PackedShape {
+  scale: number;
+  /** The latitude they're drawn true at. */
+  lat: number;
+  box: [number, number, number, number];
+  own: string[];
+  near: Record<string, string[]>;
+}
+
+/** A country's rings, each as flat lon, lat pairs. */
+export type Rings = number[][];
+export interface Shape {
+  lat: number;
+  box: { w: number; s: number; e: number; n: number };
+  own: Rings;
+  near: Record<string, Rings>;
+}
+
+export const unpackShape = (p: PackedShape): Shape => {
+  const rings = (packed: string[]) =>
+    packed.map((r) => unpackCoords(r, p.scale));
+  const [w, s, e, n] = p.box;
+  return {
+    lat: p.lat,
+    box: { w, s, e, n },
+    own: rings(p.own),
+    near: Object.fromEntries(
+      Object.entries(p.near).map(([c, r]) => [c, rings(r)]),
+    ),
+  };
+};
+
+/* ------------------------------------------------------------- the days */
+
+/** List 1's day. */
+export const SINCE = "2026-12-29";
+export const EPOCH = dayOf(SINCE);
+
+export function todays(
+  data: Data,
+  day: number,
+): { list: number; round: Round } {
+  const { list, index } = dailyRound(day, EPOCH, data.daily.length);
+  return { list, round: data.rounds[data.daily[index]] };
+}
+
+/** How long before and after its own day a country stays out of More. */
+const BEFORE = 45;
+const AFTER = 7;
+
+/**
+ * Today's order for More countries: every round but the ones the daily list
+ * has just played or is about to, so More never gives a coming day away.
+ */
+export function moreOrder(data: Data, day: number): number[] {
+  const n = data.daily.length;
+  const at = Math.max(0, day - EPOCH);
+  const soon = new Set<number>();
+  for (let i = Math.max(0, at - AFTER); i <= at + BEFORE; i++)
+    soon.add(data.daily[i % n]);
+  return dayOrder(data.rounds.length, day).filter((i) => !soon.has(i));
+}
+
+/* ------------------------------------------------------------ the scoring */
+
+export const TRIES = 6;
+export const COUNTRY = 3000;
+export const TRY_COST = 500;
+export const BORDERS = 2000;
+export const MISSES = 3;
+export const MISS_COST = 200;
+export const MAX_SCORE = COUNTRY + BORDERS;
+
+/** What a browser has done in a round. Everything else follows from it. */
+export interface Progress {
+  /** Guesses at the country, in order, the right one included. */
+  tries: string[];
+  /** Asked to be shown the country. */
+  shown: boolean;
+  /** Guesses at what it touches, in order. */
+  picks: string[];
+  /** Asked to be shown the rest of the borders. */
+  ended: boolean;
+}
+
+export const fresh = (): Progress => ({
+  tries: [],
+  shown: false,
+  picks: [],
+  ended: false,
+});
+
+/** What a guess at a border turned out to be. */
+export type Pick = "right" | "wrong" | "given" | "also" | "itself";
+
+export function pickOf(round: Round, c: string): Pick {
+  if (c === round.c) return "itself";
+  if (round.n.some((x) => x.c === c)) return "right";
+  if (round.given?.includes(c)) return "given";
+  return round.also && c in round.also ? "also" : "wrong";
+}
+
+export interface State {
+  named: boolean;
+  /** The first half is over, named or not. */
+  known: boolean;
+  /** Wrong guesses at the country. */
+  wrong: string[];
+  /** The neighbors named so far, wrong guesses at the country included. */
+  found: Set<string>;
+  misses: string[];
+  done: boolean;
+  /** The most the round can still score. */
+  upTo: number;
+  country: number;
+  borders: number;
+  score: number;
+}
+
+export function stateOf(round: Round, p: Progress): State {
+  const named = p.tries.includes(round.c);
+  const wrong = p.tries.filter((c) => c !== round.c);
+  const known = named || p.shown || wrong.length >= TRIES;
+  const touching = new Set(round.n.map((x) => x.c));
+  const found = new Set([...wrong, ...p.picks].filter((c) => touching.has(c)));
+  const misses = p.picks.filter((c) => pickOf(round, c) === "wrong");
+  const done =
+    known &&
+    (p.ended || found.size === touching.size || misses.length >= MISSES);
+  const country = known && !named ? 0 : COUNTRY - TRY_COST * wrong.length;
+  const lost = MISS_COST * misses.length;
+  const share =
+    found.size === touching.size
+      ? BORDERS
+      : Math.round((BORDERS * found.size) / touching.size / 10) * 10;
+  const borders = Math.max(0, share - lost);
+  return {
+    named,
+    known,
+    wrong,
+    found,
+    misses,
+    done,
+    upTo: country + (done ? borders : BORDERS - lost),
+    country,
+    borders,
+    score: country + borders,
+  };
+}
+
+export type Tier = 0 | 1 | 2 | 3 | 4;
+
+export function tierOf(score: number): Tier {
+  if (score >= MAX_SCORE) return 4;
+  if (score >= 4000) return 3;
+  if (score >= 2500) return 2;
+  return score >= 1000 ? 1 : 0;
+}
+
+/** The verdict for each tier, the worst first. */
+export const VERDICTS = [
+  "Not from around here",
+  "Passing through",
+  "Knows the area",
+  "Good neighbor",
+  "Clean sweep",
+] as const;
+
+/* --------------------------------------------------------- how far off */
+
+export interface Off {
+  /** Middle to middle, to the nearest 10 miles. */
+  mi: number;
+  /** Which way the answer is: 0 north, then clockwise by eighths. */
+  way: number;
+  /** The same in radians clockwise from north, for drawing. */
+  angle: number;
+  /** The guess touches the answer. */
+  touches: boolean;
+  tier: Tier;
+}
+
+const RAD = Math.PI / 180;
+
+/** Where the colours change, in miles, nearest first. */
+export const OFF_MILES = [700, 2000, 4500] as const;
+
+export function offBy(round: Round, from: Name, to: Name): Off {
+  const [lon0, lat0] = from.at;
+  const [lon1, lat1] = to.at;
+  const mi =
+    Math.round(
+      kmToMiles(km({ lon: lon0, lat: lat0 }, { lon: lon1, lat: lat1 })) / 10,
+    ) * 10;
+  // As it looks on a map, the short way round the world.
+  const dLon = ((lon1 - lon0 + 540) % 360) - 180;
+  const x = dLon * Math.cos(((lat0 + lat1) / 2) * RAD);
+  const turn = Math.atan2(x, lat1 - lat0);
+  const angle = turn < 0 ? turn + 2 * Math.PI : turn;
+  const touches =
+    round.n.some((n) => n.c === from.c) ||
+    (round.given?.includes(from.c) ?? false);
+  const tier: Tier =
+    touches || mi < OFF_MILES[0]
+      ? 3
+      : mi < OFF_MILES[1]
+        ? 2
+        : mi < OFF_MILES[2]
+          ? 1
+          : 0;
+  return {
+    mi,
+    way: Math.round(angle / (Math.PI / 4)) % 8,
+    angle,
+    touches,
+    tier,
+  };
+}
+
+export const WAYS = [
+  "north",
+  "northeast",
+  "east",
+  "southeast",
+  "south",
+  "southwest",
+  "west",
+  "northwest",
+] as const;
+
+/* ---------------------------------------------------------------- typing */
+
+/** Letters and numbers only, no accents, so "Côte d'Ivoire" is "cote d ivoire". */
+export const fold = (s: string): string =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/^the /, "")
+    .replace(/^st /, "saint ");
+
+/** Letters to change, add or drop to turn one word into another. */
+function slips(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++)
+      next[j] = Math.min(
+        next[j - 1] + 1,
+        row[j] + 1,
+        row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    row = next;
+  }
+  return row[b.length];
+}
+
+export interface Suggestion {
+  name: Name;
+  /** The other name that matched, when it wasn't the one shown. */
+  via?: string;
+}
+
+/**
+ * The countries a half-typed name could be: ones that start with it, then
+ * ones with a word that does, then ones that contain it, and if there are
+ * none, ones it's a letter or two away from.
+ */
+export function suggest(
+  query: string,
+  names: readonly Name[],
+  skip: ReadonlySet<string> = new Set(),
+  limit = 6,
+): Suggestion[] {
+  const q = fold(query);
+  if (!q) return [];
+  const rank = (text: string): number => {
+    const t = fold(text);
+    if (t.startsWith(q)) return 0;
+    if (t.replace(/ (and|of|the)(?= )/g, "").includes(` ${q}`)) return 2;
+    return q.length >= 3 && t.includes(q) ? 4 : 9;
+  };
+  const all = names
+    .filter(({ c }) => !skip.has(c))
+    .map((name) => {
+      let best = rank(name.n);
+      let via: string | undefined;
+      for (const a of name.a ?? []) {
+        const r = rank(a) + 1;
+        if (r < best) [best, via] = [r, a];
+      }
+      return { name, via, best };
+    });
+  const hits = all.filter(({ best }) => best < 9);
+  if (hits.length)
+    return hits
+      .sort((a, b) => a.best - b.best || (a.name.n < b.name.n ? -1 : 1))
+      .slice(0, limit)
+      .map(({ name, via }) => ({ name, via }));
+  if (q.length < 4) return [];
+  const room = q.length >= 8 ? 2 : 1;
+  return names
+    .filter(({ c }) => !skip.has(c))
+    .map((name) => {
+      const t = fold(name.n);
+      const near = Math.min(
+        slips(q, t),
+        slips(q, t.slice(0, q.length)),
+        slips(q, t.slice(0, q.length + 1)),
+      );
+      return { name, near };
+    })
+    .filter(({ near }) => near <= room)
+    .sort((a, b) => a.near - b.near)
+    .slice(0, limit)
+    .map(({ name }) => ({ name }));
+}
+
+/** The country whose name this is, spelled any way it's known by. */
+export function named(query: string, names: readonly Name[]): Name | undefined {
+  const q = fold(query);
+  if (!q) return undefined;
+  return names.find((x) =>
+    [x.n, x.s, ...(x.a ?? [])].some((t) => t !== undefined && fold(t) === q),
+  );
+}
+
+/* --------------------------------------------------------------- saving */
+
+const codes = (raw: unknown, known: ReadonlySet<string>): string[] =>
+  Array.isArray(raw)
+    ? [...new Set(raw)].filter(
+        (c): c is string => typeof c === "string" && known.has(c),
+      )
+    : [];
+
+/** A round's progress from storage, with anything that isn't a country left out. */
+export function readProgress(raw: unknown, names: readonly Name[]): Progress {
+  if (!raw || typeof raw !== "object") return fresh();
+  const s = raw as Record<string, unknown>;
+  const known = new Set(names.map(({ c }) => c));
+  return {
+    tries: codes(s.tries, known).slice(0, TRIES),
+    shown: s.shown === true,
+    picks: codes(s.picks, known),
+    ended: s.ended === true,
+  };
+}
+
+/** The More country in progress, kept beside the shared More state. */
+export function readCurrent(
+  raw: unknown,
+  data: Data,
+): ({ i: number } & Progress) | null {
+  const c = (raw as { current?: { i?: unknown } } | null)?.current;
+  if (!c || typeof c !== "object") return null;
+  const i = c.i;
+  if (typeof i !== "number" || !data.rounds[i]) return null;
+  return { i, ...readProgress(c, data.names) };
+}
+
+/* -------------------------------------------------------------- sharing */
+
+/** The result as squares: nothing in it says which country it was. */
+export function shareLines(
+  round: Round,
+  p: Progress,
+  byCode: ReadonlyMap<string, Name>,
+): string[] {
+  const s = stateOf(round, p);
+  const answer = byCode.get(round.c)!;
+  const tries: string[] = p.tries.map((c) =>
+    c === round.c
+      ? TIER_SQUARE[4]
+      : TIER_SQUARE[offBy(round, byCode.get(c)!, answer).tier],
+  );
+  if (!s.named) tries.push("\u2B1B");
+  const near = [
+    ...round.n.filter((n) => s.found.has(n.c)).map(() => TIER_SQUARE[3]),
+    ...round.n.filter((n) => !s.found.has(n.c)).map(() => "\u2B1B"),
+  ];
+  return [
+    `Country ${tries.join("")}`,
+    `Borders ${near.join("")}`,
+    `${commas(s.score)} / ${commas(MAX_SCORE)}`,
+  ];
+}
+
+/* ------------------------------------------------------- into the pixels */
+
+/** Degrees to frame pixels: x = lon * ax + bx, y = lat * ay + by. */
+export interface Affine {
+  ax: number;
+  bx: number;
+  ay: number;
+  by: number;
+}
+
+export const mixAffine = (a: Affine, b: Affine, t: number): Affine => ({
+  ax: a.ax + (b.ax - a.ax) * t,
+  bx: a.bx + (b.bx - a.bx) * t,
+  ay: a.ay + (b.ay - a.ay) * t,
+  by: a.by + (b.by - a.by) * t,
+});
+
+/**
+ * Fill `rings` into `mask` as `value`, a pixel at a time, so a hole (Lesotho in
+ * South Africa) stays one. Gives back how many pixels it filled.
+ */
+export function fill(
+  mask: Uint8Array,
+  W: number,
+  H: number,
+  rings: Rings,
+  t: Affine,
+  value: number,
+): number {
+  let top = Infinity;
+  let bottom = -Infinity;
+  for (const ring of rings)
+    for (let i = 1; i < ring.length; i += 2) {
+      const y = ring[i] * t.ay + t.by;
+      if (y < top) top = y;
+      if (y > bottom) bottom = y;
+    }
+  const y0 = Math.max(0, Math.floor(top));
+  const y1 = Math.min(H - 1, Math.ceil(bottom));
+  if (y1 < y0) return 0;
+  const rows: number[][] = Array.from({ length: y1 - y0 + 1 }, () => []);
+  for (const ring of rings) {
+    const n = ring.length / 2;
+    for (let i = 0; i < n; i++) {
+      const j = i + 1 === n ? 0 : i + 1;
+      const ya = ring[2 * i + 1] * t.ay + t.by;
+      const yb = ring[2 * j + 1] * t.ay + t.by;
+      if (ya === yb) continue;
+      const xa = ring[2 * i] * t.ax + t.bx;
+      const xb = ring[2 * j] * t.ax + t.bx;
+      const lo = Math.max(y0, Math.ceil(Math.min(ya, yb) - 0.5));
+      const hi = Math.min(y1, Math.ceil(Math.max(ya, yb) - 0.5) - 1);
+      for (let y = lo; y <= hi; y++)
+        rows[y - y0].push(xa + ((y + 0.5 - ya) * (xb - xa)) / (yb - ya));
+    }
+  }
+  let count = 0;
+  rows.forEach((row, r) => {
+    row.sort((a, b) => a - b);
+    for (let k = 0; k + 1 < row.length; k += 2) {
+      const from = Math.max(0, Math.ceil(row[k] - 0.5));
+      const to = Math.min(W - 1, Math.ceil(row[k + 1] - 0.5) - 1);
+      if (to < from) continue;
+      mask.fill(value, (y0 + r) * W + from, (y0 + r) * W + to + 1);
+      count += to - from + 1;
+    }
+  });
+  return count;
+}

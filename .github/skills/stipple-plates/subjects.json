@@ -397,6 +397,20 @@
       [165, 179, 110, 90, 0.62]
     ]
   },
+  "good-neighbors": {
+    "note": "Norway · and the three it touches",
+    "kind": "borders",
+    "country": "Norway",
+    "near": ["Sweden", "Finland", "Russia"],
+    "tones": [0.13, 0.22, 0.09],
+    "lat": 65.0,
+    "lon": 18.5,
+    "span": 16.4,
+    "north": 73,
+    "west": 0,
+    "edge": 0.24,
+    "data": "Natural Earth 1:10m countries, v5.1.2, US point of view (public domain), on Lambert's azimuthal equal-area projection. Svalbard and Jan Mayen are left out, as they are in the game."
+  },
   "how-high": {
     "note": "Mount Rainier · cut through the summit",
     "kind": "section",

@@ -1118,6 +1118,67 @@ def rivers_field(cfg, W, H, dark, r0):
     return np.clip(np.maximum(rho, lines), 0, 0.96).astype(np.float32)
 
 
+COUNTRIES = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries_usa.geojson"
+
+
+def borders_field(cfg, W, H, dark):
+    """One country and the ones it touches (Natural Earth 1:10m, public domain):
+    `country` in dense ink, lifted off the paper by a shadow, each of `near` a
+    pale wash of its own with a pen line round it, and nothing else. `lat`,
+    `lon` is the middle, on an equal-area projection, `span` the degrees of
+    latitude the plate is tall. `tones` are the washes, in `near`'s order, and
+    islands wholly past `north` or `west` are left out."""
+    from rivers import fetch
+
+    path = CACHE / "sources" / "naturalearth" / COUNTRIES.rsplit("/", 1)[1]
+    feats = json.loads(fetch(COUNTRIES, path).read_text())["features"]
+    lat0, lon0 = np.radians(cfg["lat"]), cfg["lon"]
+    ss = 3
+    big = (W * ss, H * ss)
+    scale = H * ss / np.radians(cfg["span"])
+
+    def project(ring):
+        # Lambert's azimuthal equal-area, so a tall country isn't stretched.
+        lam = np.radians(np.asarray(ring)[:, 0] - lon0)
+        phi = np.radians(np.asarray(ring)[:, 1])
+        k = np.sqrt(2 / (1 + np.sin(lat0) * np.sin(phi) + np.cos(lat0) * np.cos(phi) * np.cos(lam)))
+        x = k * np.cos(phi) * np.sin(lam)
+        y = k * (np.cos(lat0) * np.sin(phi) - np.sin(lat0) * np.cos(phi) * np.cos(lam))
+        return np.column_stack([big[0] / 2 + x * scale, big[1] / 2 - y * scale])
+
+    def shape(name):
+        g = next(f for f in feats if f["properties"]["ADMIN"] == name)["geometry"]
+        polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        m = np.zeros(big[::-1], np.uint8)
+        for rings in polys:
+            outer = np.asarray(rings[0])
+            if outer[:, 0].max() < cfg.get("west", -180) or outer[:, 1].min() > cfg.get("north", 90):
+                continue
+            cv2.fillPoly(m, [np.round(project(r)).astype(np.int32) for r in rings], 255)
+        return cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    # The neighbours run off towards the plate's edge rather than stopping at it.
+    edge = np.minimum.reduce([xx, W - 1 - xx, yy, H - 1 - yy]) / (cfg.get("edge", 0.1) * W)
+    fade = np.clip(edge, 0, 1) ** 1.3
+    own = shape(cfg["country"])
+    rho = np.zeros((H, W), np.float32)
+    for name, tone in zip(cfg["near"], cfg["tones"]):
+        m = shape(name) * (1 - own)
+        rho = np.maximum(rho, (tone * m + (0.5 if dark else 0.62) * rim(m, 1.2)) * fade)
+    # Its shadow falls down and to the right, as the plates' light does.
+    d = cfg.get("lift", 0.011) * W
+    shade = ndimage.shift(own, (d, d), order=1) * (1 - own)
+    lit = np.clip(0.5 + 0.5 * ((xx / W - 0.5) * 0.6 + (yy / H - 0.5) * 0.8), 0, 1)
+    if dark:
+        rho = np.where(shade > 0.4, 0, rho)
+        rho = np.maximum(rho * (1 - own), (0.5 + 0.14 * (1 - lit)) * own + 0.5 * rim(own, 1.3))
+    else:
+        rho = np.maximum(rho, 0.5 * shade)
+        rho = np.maximum(rho * (1 - own), (0.52 + 0.16 * lit) * own + 0.5 * rim(own, 1.3))
+    return np.clip(rho, 0, 0.96).astype(np.float32)
+
+
 TERRARIUM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 
 
@@ -1341,6 +1402,8 @@ def field(cfg, W, H, dark, r0=1.25):
         return globe_field(cfg, W, H, dark)
     if cfg.get("kind") == "rivers":
         return rivers_field(cfg, W, H, dark, r0)
+    if cfg.get("kind") == "borders":
+        return borders_field(cfg, W, H, dark)
     if cfg.get("kind") == "section":
         return section_field(cfg, W, H, dark)
     if cfg.get("kind") == "map":

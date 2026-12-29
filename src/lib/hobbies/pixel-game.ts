@@ -196,9 +196,11 @@ export interface PixelMapOptions {
   /** Frame pixels per CSS pixel: 0.25 on a laptop, 0.5 on a phone. */
   pixelScale?: () => number;
   /** The widest the world is drawn, width over height. */
-  maxAspect?: number;
+  maxAspect?: number | (() => number);
   /** The narrowest the world is drawn; a narrower canvas shows its middle. */
-  minAspect?: number;
+  minAspect?: number | (() => number);
+  /** A framed answer's view may pass the poles as well as the date line. */
+  pastPoles?: boolean;
   shownWidth?: () => number;
 }
 
@@ -232,6 +234,7 @@ export function pixelMap(o: PixelMapOptions): WorldMap | null {
     pixelScale: o.pixelScale ?? (() => 0.25),
     maxAspect: o.maxAspect ?? 2,
     minAspect: o.minAspect,
+    pastPoles: o.pastPoles,
     shownWidth: o.shownWidth,
     keepsMap: true,
     drawOverlay(ctx, wm, same) {

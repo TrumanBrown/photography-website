@@ -1,0 +1,9 @@
+{
+  "title": "Good neighbors",
+  "summary": "One country's outline. Name it, then name every country it touches.",
+  "intro": "One country's outline and nothing else. Name it, then name every country it shares a border with.",
+  "plateNote": "Norway · and the three it touches",
+  "order": 5,
+  "kind": "puzzle",
+  "interactive": "good-neighbors"
+}

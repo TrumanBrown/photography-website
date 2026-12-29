@@ -30,8 +30,8 @@ export const dailyName = (noun: string): string =>
   `${isYesterday() ? "Yesterday's" : "Today's"} ${noun}`;
 
 /** The other mode's key: "More spots", or from yesterday's, "Today's spot". */
-export const otherName = (noun: string): string =>
-  isYesterday() ? `Today's ${noun}` : `More ${noun}s`;
+export const otherName = (noun: string, plural = `${noun}s`): string =>
+  isYesterday() ? `Today's ${noun}` : `More ${plural}`;
 
 /**
  * Yesterday's page has no More rounds: that key goes to today's instead. True
@@ -215,7 +215,7 @@ export function fillToday(root: ParentNode = document): void {
   });
 }
 
-/** The cap on More rounds a browser gets a day, the same on every puzzle. */
+/** The cap on More rounds a browser gets a day, on every puzzle but Good neighbors, which has none. */
 export const MORE_PER_DAY = 10;
 
 /**

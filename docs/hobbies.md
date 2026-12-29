@@ -547,7 +547,7 @@ puzzle: `sortHobbies` puts the puzzles first, the page shows them under their ow
 their page takes the whole screen with no header or footer, as Narrow nature's does
 ([HobbyLayout.astro](../src/layouts/HobbyLayout.astro)). Truman picked this
 over a separate top-level section on 2026-11-28: no URL moves, no new menu item, and the hobbies
-stay findable. Every count says the same thing, "6 hobbies, 5 daily puzzles and 3 photo games"
+stay findable. Every count says the same thing, "6 hobbies, 6 daily puzzles and 3 photo games"
 (`thingsToTryLine` in [src/lib/hobbies.ts](../src/lib/hobbies.ts)).
 
 The front door's Things to try row shows only Narrow nature and the hobbies (`frontDoorPlates`),
@@ -563,23 +563,27 @@ its rules and data. The four drawings after Narrow nature's globe each show what
 black swan in Shanghai (a real stowaway), Mount Rainier cut through at the summit with a line every
 3,000 ft, the Mississippi and every river in it, and one day's clouds over the Pacific.
 
-**Today's five are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
+**Today's six are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
 square before each card's line is empty until the puzzle's played, half full with a set left part way
 through, and full once there's a score. The section's heading counts them ("2 of 5 played today ·
-Next: How high", a link), and once all five are done it shows the five scores, the total out of 26,000
+Next: How high", a link), and once they're all done it shows their scores, the total out of 31,000
 and one result to copy (share, on a phone): a square each, the scores, the total and
 trumanbrown.com/hobbies. Each puzzle's own daily result ends with the same thing. Its main key is
 "Next: How high", the first puzzle after it that isn't finished, going round to the start, and after
-the last one it's "Copy all five". `setKey` makes that key, `setLine` the five small squares and "2 of
-today's five played" beside the keys, and `initSet` works the key and brings both up to date when the
+the last one it's "Copy all six". `setKey` makes that key, `setLine` a small square each and "2 of
+today's six played" beside the keys, and `initSet` works the key and brings both up to date when the
 page comes back from the browser's memory. More rounds don't count. The next puzzle's page is fetched
 ahead while the result is read. A new daily puzzle goes in `SET` with the most it can score, and
 `puzzle-set.test.ts` checks that list against the hobby files and each game's own top score.
 
-**Days in a row.** Finishing any one of the five counts the day (`runAfter` in puzzle-daily.ts). From the second day, Things to try and each result say "4 days in a row". A missed day starts it over. It's kept in the browser as `puzzles-run-v1` and goes nowhere. A phone's result cards have no line to spare, so there only Things to try says it.
+The count is written from `SET`, so a new puzzle changes the words by itself. A puzzle that joins
+later gives its first day as `since`, and the sets before it stay as they were: "Yesterday's five"
+on the day Good neighbors arrived.
 
-**Yesterday's five.** Add `?yesterday` to a puzzle's address and it plays the day before's round
-(`playDate` in puzzle-daily.ts). Things to try links to it before the first of today's five and after
+**Days in a row.** Finishing any one of them counts the day (`runAfter` in puzzle-daily.ts). From the second day, Things to try and each result say "4 days in a row". A missed day starts it over. It's kept in the browser as `puzzles-run-v1` and goes nowhere. A phone's result cards have no line to spare, so there only Things to try says it.
+
+**Yesterday's set.** Add `?yesterday` to a puzzle's address and it plays the day before's round
+(`playDate` in puzzle-daily.ts). Things to try links to it before the first of today's and after
 the last. Its saves sit beside today's under the same key with `-yesterday` on the end, and the day's
 first save moves an unfinished round there, so it opens where it was left. It never counts toward days
 in a row. It has no More rounds: that key goes to today's instead.
@@ -2302,6 +2306,68 @@ by the script at runtime, so Astro's scoped styles never reach them. The compone
 the title screen's Jersey 15 and 25 faces (`public/fonts/`) for this page. Jersey 15's own 6 is an
 8 with one pixel column missing, so 1,600 and 1,800 looked the same at the sizes these pages print
 them. `scripts/jersey-digits.py` redrew its 6 and 9 with open ends into `jersey-15-2.woff2`.
+
+---
+
+## Good neighbors (daily puzzle)
+
+One country's outline and nothing else. Name the country, then name every country it touches. It
+came from Truman asking for a Worldle clone "mainly about guessing the country and the borders"
+(2026-12-29), so the outline is the way in and the borders are half the game. Its page is
+[GoodNeighbors.astro](../src/components/hobbies/GoodNeighbors.astro), the engine
+[good-neighbors.ts](../src/lib/hobbies/good-neighbors.ts) and the rules, with no page in them,
+[good-neighbors-core.ts](../src/lib/hobbies/good-neighbors-core.ts).
+
+**How it plays.**
+
+1. The outline sits alone on the sea, true to shape at its own latitude, and zooms and drags like a
+   map: it follows the real one hidden under it (`followMap`). You get six guesses. A
+   wrong one costs 500 of the 3,000, and its label goes on the side of the outline it's on, with the
+   miles between the two middles and a dotted line running in. After three, the ground shows inside
+   the outline. "Show me" gives up on this half for nothing.
+2. The sea opens from the outline outwards and the country turns out to be sitting in the world. The
+   countries it touches are dark shapes with numbers on. They split 2,000 points and can be named in
+   any order. A wrong one costs 200 and the third ends it. A wrong guess from the first half that
+   touches the country is already filled in.
+3. The ones left over are hatched red with their names, and the card lists every border with its
+   length.
+
+Typing part of a name offers the countries it could be (`suggest`): ones that start with it first,
+then other names they're known by (Burma, Holland), then ones a letter or two off. Enter on part of a
+name fills in the one that's picked, and a second Enter guesses, so a slip is never a guess.
+
+**The rounds** come from [scripts/build-good-neighbors.mjs](../scripts/build-good-neighbors.mjs)
+(`npm run build:good-neighbors`): 152 countries, 138 of them daily, which are the ones that touch at
+least two others. More countries deals from the rest and leaves out any the daily list plays in the
+next 45 days, which leaves about 99. It has no daily cap, unlike the other puzzles' ten: Truman asked
+for more than ten (2026-12-29), and nothing here costs anything to play.
+
+- Shapes are Natural Earth's 1:10m countries in its US point of view, public domain. Borders two
+  countries share are simplified once, so they still meet. Each round is a file of about 3 KB in
+  `good-neighbors-shapes/`, and only the one being played is downloaded. The file names say nothing.
+- Two countries touch when their shapes share an edge, and the build stops unless the CIA World
+  Factbook and the mledoze/countries list both agree. All 320 borders do. What the lists are known to
+  differ on is in `EXPLAINED` with why. Botswana and Zambia meet for 500 feet, too short for the map
+  to have, so that one is in `TOO_SHORT`. Border lengths are the Factbook's.
+- An outline leaves out lands far from the rest of the country (French Guiana, Svalbard, Hawaii). A
+  border that's only true of those (France and Brazil) isn't asked for, and naming it costs nothing
+  and says why (`ALSO`).
+- Kosovo and Palestine are countries here. Western Sahara is on the map with its name showing and is
+  never asked for. The card's footnote says whose view of disputed borders the map follows.
+- Islands with no land border (Japan, Iceland) can be guessed but are never the answer. Neither are
+  the five microstates, whose outlines are a handful of points at this scale.
+
+**On the shared map**, `maxAspect` and `minAspect` can now be functions, asked again by
+`map.measure()`, which is how each round gets its own latitude's shape. `pastPoles` lets a framed view
+run past the poles, so Russia sits clear of a phone's title panel.
+
+**On a phone** the keyboard covers the page without resizing it, so `fitKeyboard` gives the game
+what's left above it: the title and the guesses go, the outline moves up beside the score, and the
+names come two by two.
+
+Its card has no opening scene yet, so it opens with the plain dive into the plate. The plate is Norway
+and the three countries it touches, drawn from the same shapes (`"kind": "borders"` in the
+stipple-plates skill).
 
 ---
 

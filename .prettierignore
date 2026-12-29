@@ -12,3 +12,7 @@ src/lib/geo-land.json
 
 # Generated Day list borders, polyline-encoded on purpose.
 src/lib/hobbies/day-list-borders
+
+# Generated Good neighbors rounds and shapes, packed on purpose.
+src/lib/hobbies/good-neighbors.json
+src/lib/hobbies/good-neighbors-shapes

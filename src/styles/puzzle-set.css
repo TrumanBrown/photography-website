@@ -1,4 +1,4 @@
-/* How far through today's five puzzles a visitor is, by the keys of each
+/* How far through today's puzzles a visitor is, by the keys of each
    puzzle's result (src/lib/hobbies/puzzle-set.ts): a square each, filled once
    it's played. The words take the colour of the card they're on. */
 .dl-set-line {

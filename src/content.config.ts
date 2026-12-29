@@ -171,6 +171,7 @@ const hobbies = defineCollection({
         "how-high",
         "downstream",
         "earth-day",
+        "good-neighbors",
         "what-was-that",
         "leaf-or-bug",
         "sea-to-everest",

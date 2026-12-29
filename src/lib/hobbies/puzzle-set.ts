@@ -1,6 +1,6 @@
 /**
- * Today's five puzzles as one set. Each result ends with the next one to play,
- * and once all five are done, with one result to share. Things to try shows
+ * Today's puzzles as one set. Each result ends with the next one to play, and
+ * once they're all done, with one result to share. Things to try shows
  * the same count (src/pages/hobbies/index.astro).
  *
  * It reads the notes each puzzle leaves in this browser when its daily round
@@ -11,6 +11,7 @@ import { commas } from "../plain-format";
 import { siteConfig } from "../../../site.config";
 import {
   dayNumber,
+  dayOf,
   daysInARow,
   isYesterday,
   playDate,
@@ -28,6 +29,8 @@ export interface SetPuzzle {
   name: string;
   /** The most its daily round can score. */
   best: number;
+  /** Its first day, when it joined after the others: it's in no set before. */
+  since?: string;
 }
 
 /** In the order they're on Things to try, which is the order they're offered. */
@@ -37,7 +40,25 @@ export const SET: readonly SetPuzzle[] = [
   { slug: "how-high", name: "How high", best: 5000 },
   { slug: "downstream", name: "Downstream", best: 5000 },
   { slug: "earth-day", name: "One day on Earth", best: 5000 },
+  {
+    slug: "good-neighbors",
+    name: "Good neighbors",
+    best: 5000,
+    since: "2026-12-29",
+  },
 ];
+
+/** The puzzles there were on `day`. */
+export const setOn = (day: number): readonly SetPuzzle[] =>
+  SET.filter(({ since }) => !since || dayOf(since) <= day);
+
+/** The day being played's: today's, or yesterday's on `?yesterday`. */
+const current = (): readonly SetPuzzle[] => setOn(dayNumber());
+
+/** How many that is in words: "six". */
+export const inWords = (n: number): string =>
+  ["none", "one", "two", "three", "four", "five", "six", "seven", "eight"][n] ??
+  String(n);
 
 export type Results = Record<string, number | string>;
 
@@ -47,22 +68,29 @@ const scoreOf = (results: Results, slug: string): number | null => {
   return typeof result === "number" ? result : null;
 };
 
-export const playedOf = (results: Results): number =>
-  SET.filter(({ slug }) => scoreOf(results, slug) !== null).length;
+export const playedOf = (results: Results, set = SET): number =>
+  set.filter(({ slug }) => scoreOf(results, slug) !== null).length;
 
-export const totalOf = (results: Results): number =>
-  SET.reduce((sum, { slug }) => sum + (scoreOf(results, slug) ?? 0), 0);
+export const totalOf = (results: Results, set = SET): number =>
+  set.reduce((sum, { slug }) => sum + (scoreOf(results, slug) ?? 0), 0);
 
-export const BEST = SET.reduce((sum, { best }) => sum + best, 0);
+export const bestOf = (set = SET): number =>
+  set.reduce((sum, { best }) => sum + best, 0);
+
+export const BEST = bestOf();
 
 /**
  * The one to play after `slug`: the first after it that isn't finished, going
  * round to the start. Null once they all are.
  */
-export function nextAfter(slug: string, results: Results): SetPuzzle | null {
-  const at = SET.findIndex((puzzle) => puzzle.slug === slug);
-  for (let i = 1; i <= SET.length; i++) {
-    const puzzle = SET[(at + i) % SET.length];
+export function nextAfter(
+  slug: string,
+  results: Results,
+  set = SET,
+): SetPuzzle | null {
+  const at = set.findIndex((puzzle) => puzzle.slug === slug);
+  for (let i = 1; i <= set.length; i++) {
+    const puzzle = set[(at + i) % set.length];
     if (puzzle.slug !== slug && scoreOf(results, puzzle.slug) === null)
       return puzzle;
   }
@@ -78,17 +106,18 @@ function squareOf(share: number): string {
 
 const count = commas;
 
-/** All five as text to paste: a square each, their scores, the total, where to play. */
-export function setText(results: Results, date: Date): string {
+/** All of them as text to paste: a square each, their scores, the total, where to play. */
+export function setText(results: Results, date: Date, set = SET): string {
+  const many = inWords(set.length);
   return [
-    `${isYesterday() ? "Five" : "Today's five"} puzzles, ${shortDate(date)}`,
-    SET.map(({ slug, best }) =>
-      squareOf((scoreOf(results, slug) ?? 0) / best),
-    ).join(""),
-    ...SET.map(
+    `${isYesterday() ? many[0].toUpperCase() + many.slice(1) : `Today's ${many}`} puzzles, ${shortDate(date)}`,
+    set
+      .map(({ slug, best }) => squareOf((scoreOf(results, slug) ?? 0) / best))
+      .join(""),
+    ...set.map(
       ({ slug, name }) => `${name} ${count(scoreOf(results, slug) ?? 0)}`,
     ),
-    `Total ${count(totalOf(results))} / ${count(BEST)}`,
+    `Total ${count(totalOf(results, set))} / ${count(bestOf(set))}`,
     `${siteConfig.domain}/hobbies`,
   ].join("\n");
 }
@@ -104,18 +133,19 @@ const run = (): string =>
 const pageOf = (slug: string, yesterday = isYesterday()): string =>
   `/hobbies/${slug}/${yesterday ? "?yesterday" : ""}`;
 
-/** The first of yesterday's five this browser hasn't finished, if any. */
+/** The first of yesterday's this browser hasn't finished, if any. */
 function missed(): SetPuzzle | undefined {
-  const results = readToday(readStore(TODAY_KEY, true), dayNumber() - 1);
-  return SET.find(({ slug }) => scoreOf(results, slug) === null);
+  const day = dayNumber() - 1;
+  const results = readToday(readStore(TODAY_KEY, true), day);
+  return setOn(day).find(({ slug }) => scoreOf(results, slug) === null);
 }
 
 const shareLabel = () =>
-  sharesNatively() ? "Share all five" : "Copy all five";
+  `${sharesNatively() ? "Share" : "Copy"} all ${inWords(current().length)}`;
 
-/** Share all five on a phone, copy them anywhere else, and say so on the key. */
+/** Share them all on a phone, copy them anywhere else, and say so on the key. */
 export async function shareSet(key: HTMLElement): Promise<void> {
-  const text = setText(todaysResults(), playDate());
+  const text = setText(todaysResults(), playDate(), current());
   if (sharesNatively()) {
     try {
       await navigator.share({ text });
@@ -141,8 +171,8 @@ export async function shareSet(key: HTMLElement): Promise<void> {
 /* ------------------------------------------------------- on Things to try */
 
 /**
- * The Daily puzzles heading and what's under it: how many of today's five are
- * played and the next one, or all five scores with one result to share.
+ * The Daily puzzles heading and what's under it: how many of today's are
+ * played and the next one, or all the scores with one result to share.
  */
 export function fillSet(root: HTMLElement): void {
   const line = root.querySelector<HTMLElement>("[data-set-count]");
@@ -167,7 +197,9 @@ export function fillSet(root: HTMLElement): void {
       const link = document.createElement("a");
       link.href = old ? pageOf(old.slug, true) : pageOf(next!.slug);
       link.className = "draw";
-      link.textContent = old ? "Yesterday's five" : `Next: ${next!.name}`;
+      link.textContent = old
+        ? `Yesterday's ${inWords(setOn(dayNumber() - 1).length)}`
+        : `Next: ${next!.name}`;
       line.append(" · ", link);
     }
     done.hidden = Boolean(next);
@@ -200,11 +232,11 @@ function fetchAhead(href: string): void {
 }
 
 /**
- * The main key of a daily result: "Next: How high", or once all five are done,
+ * The main key of a daily result: "Next: How high", or once they're all done,
  * the one that shares them. `cls` is the page's own key class.
  */
 export function setKey(slug: string, cls = "dl-key dl-key-amber"): string {
-  const next = nextAfter(slug, todaysResults());
+  const next = nextAfter(slug, todaysResults(), current());
   const own = `class="${cls}" data-set="${slug}"`;
   if (!next)
     return `<button type="button" ${own} data-set-share>${shareLabel()}</button>`;
@@ -215,20 +247,24 @@ export function setKey(slug: string, cls = "dl-key dl-key-amber"): string {
 
 const lineOf = (): string => {
   const results = todaysResults();
-  const played = playedOf(results);
-  const pips = SET.map(
-    ({ slug }) =>
-      `<i${scoreOf(results, slug) === null ? "" : ' class="is-on"'}></i>`,
-  ).join("");
+  const set = current();
+  const played = playedOf(results, set);
+  const pips = set
+    .map(
+      ({ slug }) =>
+        `<i${scoreOf(results, slug) === null ? "" : ' class="is-on"'}></i>`,
+    )
+    .join("");
+  const many = inWords(set.length);
   const words =
-    played === SET.length
-      ? `All five played, ${count(totalOf(results))} of ${count(BEST)}`
-      : `${played} of ${isYesterday() ? "yesterday" : "today"}'s five played`;
+    played === set.length
+      ? `All ${many} played, ${count(totalOf(results, set))} of ${count(bestOf(set))}`
+      : `${played} of ${isYesterday() ? "yesterday" : "today"}'s ${many} played`;
   const days = run();
   return `<span class="dl-set-pips" aria-hidden="true">${pips}</span>${words}${days ? `<span class="dl-set-run"> · ${days}</span>` : ""}`;
 };
 
-/** How far through today's five this browser is, for the line by the keys. */
+/** How far through today's puzzles this browser is, for the line by the keys. */
 export const setLine = (): string =>
   `<span class="dl-set-line" data-set-line>${lineOf()}</span>`;
 

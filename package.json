@@ -27,6 +27,7 @@
     "build:out-of-place": "node scripts/build-out-of-place.mjs",
     "build:how-high": "node scripts/build-how-high.mjs",
     "build:downstream": "node scripts/build-downstream.mjs",
+    "build:good-neighbors": "node scripts/build-good-neighbors.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
