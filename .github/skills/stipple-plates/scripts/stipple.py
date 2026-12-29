@@ -1182,6 +1182,62 @@ def borders_field(cfg, W, H, dark):
     return np.clip(rho, 0, 0.96).astype(np.float32)
 
 
+def ranks_field(cfg, W, H, dark):
+    """A list of ten as ten round columns, the first the tallest, each as high
+    as its number in `values`: lit from the left, with the shadow it throws on
+    the ones after it and on the floor. `fill` is how much of the plate they
+    take, `gap` the space between two as a share of one."""
+    values = np.asarray(cfg["values"], np.float32)
+    n = len(values)
+    fw, fh = cfg.get("fill", (0.8, 0.74))
+    gap = cfg.get("gap", 0.34)
+    ss = 3
+    yy, xx = np.mgrid[0 : H * ss, 0 : W * ss].astype(np.float32) / ss
+    wide = fw * W / (n + (n - 1) * gap)
+    x0 = (W - fw * W) / 2
+    floor = H * (0.5 + fh / 2)
+    # The caps are ovals, so the columns stand rather than lie flat.
+    oval = wide * 0.17
+    rho = np.zeros_like(xx)
+    lines = np.zeros_like(xx)
+    lw = cfg.get("line", 1.25)
+    cast = np.zeros_like(xx)
+    for i, v in enumerate(values):
+        cx = x0 + wide / 2 + i * wide * (1 + gap)
+        top = floor - fh * H * v / values.max()
+        u = (xx - cx) / (wide / 2)
+        bow = np.sqrt(np.clip(1 - u * u, 0, 1)) * oval
+        inside = np.abs(u) <= 1
+        body = inside & (yy >= top) & (yy <= floor + bow)
+        cap = inside & (np.abs(yy - top) <= bow)
+        # Its shadow on the floor, low and to the right.
+        along = (yy - floor) / (oval * 2.4)
+        thrown = (np.abs(along) <= 1) & (xx > cx) & (xx < cx + wide * 1.5)
+        cast = np.maximum(cast, thrown * (1 - along * along) * np.clip(1 - (xx - cx) / (wide * 1.5), 0, 1))
+        # Light on the left third, the dark side turned away, a little back light.
+        turn = np.clip(u + 0.42, -1, 2)
+        tone = 0.1 + 0.62 * np.clip(turn, 0, 1) ** 1.25 + 0.16 * np.clip(-turn - 0.35, 0, 1)
+        tone = np.where(u > 0.8, tone - 0.55 * (u - 0.8), tone)
+        rho = np.where(body, tone, rho)
+        rho = np.where(cap, 0.05 if not dark else 0.42, rho)
+        edge = np.abs(np.abs(u) - 1) * wide / 2
+        ring = np.abs(np.abs(yy - top) - bow) < lw
+        lines = np.where(body | cap, 0, lines)
+        lines = np.maximum(lines, (inside & ring) | ((edge < lw) & (yy >= top) & (yy <= floor)))
+        lines = np.maximum(lines, inside & (np.abs(yy - floor - bow) < lw))
+
+    def down(a):
+        return cv2.resize(a.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
+
+    standing = down((rho > 0) | (lines > 0))
+    ground = 0.55 * down(cast) * (1 - standing)
+    if dark:
+        # Scratchboard: the light is what's drawn.
+        rho = np.where(rho > 0, np.clip(0.66 - 0.72 * rho, 0.05, 1), 0)
+        return np.clip(down(rho) + 0.7 * down(lines), 0, 0.9).astype(np.float32)
+    return np.clip(down(rho) + 0.85 * down(lines) + ground, 0, 0.95).astype(np.float32)
+
+
 TERRARIUM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 
 
@@ -1409,6 +1465,8 @@ def field(cfg, W, H, dark, r0=1.25):
         return borders_field(cfg, W, H, dark)
     if cfg.get("kind") == "section":
         return section_field(cfg, W, H, dark)
+    if cfg.get("kind") == "ranks":
+        return ranks_field(cfg, W, H, dark)
     if cfg.get("kind") == "map":
         return map_field(cfg, W, H, dark)
     return subject_field(cfg, W, H, dark)

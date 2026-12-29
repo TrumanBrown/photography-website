@@ -15,14 +15,17 @@ import { unpackCoords } from "./downstream-core";
 import { TIER_SQUARE, km } from "./pixel-game";
 import { dailyRound, dayOf, dayOrder } from "./puzzle-daily";
 
-export interface Name {
-  /** ISO 3166 alpha-3 (UNK for Kosovo). */
+/** Anything that can be typed for. */
+export interface Named {
+  /** ISO 3166 alpha-3 for a country (UNK for Kosovo). */
   c: string;
   n: string;
   /** A shorter name for the small keys and the map. */
   s?: string;
   /** What else people type. */
   a?: string[];
+}
+export interface Name extends Named {
   /** A state's capital, for the answer card. */
   k?: string;
   /** The middle of it, [lon, lat]. */
@@ -315,17 +318,20 @@ export const WAYS = [
 
 /* ---------------------------------------------------------------- typing */
 
-/** Letters and numbers only, no accents, so "Côte d'Ivoire" is "cote d ivoire". */
+/** Letters and numbers only, no accents, so "Côte d'Ivoire" is "cote divoire". */
 export const fold = (s: string): string =>
   s
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u0300-\u036f'\u2019.]/g, "")
     .toLowerCase()
     .replace(/&/g, " and ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/^the /, "")
     .replace(/^st /, "saint ");
+
+/** The same without its spaces: "chickfila" is Chick-fil-A. */
+const closed = (s: string): string => fold(s).replace(/ /g, "");
 
 /** Letters to change, add or drop to turn one word into another. */
 function slips(a: string, b: string): number {
@@ -343,8 +349,8 @@ function slips(a: string, b: string): number {
   return row[b.length];
 }
 
-export interface Suggestion {
-  name: Name;
+export interface Suggestion<T extends Named = Name> {
+  name: T;
   /** The other name that matched, when it wasn't the one shown. */
   via?: string;
 }
@@ -354,17 +360,18 @@ export interface Suggestion {
  * ones with a word that does, then ones that contain it, and if there are
  * none, ones it's a letter or two away from.
  */
-export function suggest(
+export function suggest<T extends Named>(
   query: string,
-  names: readonly Name[],
+  names: readonly T[],
   skip: ReadonlySet<string> = new Set(),
   limit = 6,
-): Suggestion[] {
+): Suggestion<T>[] {
   const q = fold(query);
   if (!q) return [];
   const rank = (text: string): number => {
     const t = fold(text);
     if (t.startsWith(q)) return 0;
+    if (q.length >= 3 && closed(text).startsWith(closed(q))) return 1;
     if (t.replace(/ (and|of|the)(?= )/g, "").includes(` ${q}`)) return 2;
     return q.length >= 3 && t.includes(q) ? 4 : 9;
   };
@@ -405,11 +412,14 @@ export function suggest(
 }
 
 /** The country whose name this is, spelled any way it's known by. */
-export function named(query: string, names: readonly Name[]): Name | undefined {
-  const q = fold(query);
+export function named<T extends Named>(
+  query: string,
+  names: readonly T[],
+): T | undefined {
+  const q = closed(query);
   if (!q) return undefined;
   return names.find((x) =>
-    [x.n, x.s, ...(x.a ?? [])].some((t) => t !== undefined && fold(t) === q),
+    [x.n, x.s, ...(x.a ?? [])].some((t) => t !== undefined && closed(t) === q),
   );
 }
 

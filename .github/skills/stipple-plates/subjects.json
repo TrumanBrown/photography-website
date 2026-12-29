@@ -413,6 +413,12 @@
     "edge": 0.2,
     "data": "Natural Earth 1:10m states and provinces, lakes cut out, v5.1.2 (public domain), on Lambert's azimuthal equal-area projection."
   },
+  "top-ten": {
+    "note": "Ten fast food chains · by US sales",
+    "kind": "ranks",
+    "values": [55061, 30250, 23918, 17247, 13106, 11898, 11679, 11074, 9953, 9200],
+    "data": "US sales in 2025 in millions of dollars, from QSR magazine's QSR 50: McDonald's, Starbucks, Chick-fil-A, Taco Bell, Dunkin', Wendy's, Chipotle, Burger King, Domino's and Subway. It's the game's first list."
+  },
   "how-high": {
     "note": "Mount Rainier · cut through the summit",
     "kind": "section",

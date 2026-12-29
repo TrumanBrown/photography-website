@@ -67,6 +67,7 @@ const VERBS: Record<string, string> = {
   hiking: "Walk a trail",
   "good-neighbors": "Name the country",
   "state-lines": "Name the state",
+  "top-ten": "Name all ten",
   "what-was-that": "Take a guess",
   "leaf-or-bug": "Take a look",
   "sea-to-everest": "Start climbing",

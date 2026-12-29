@@ -547,7 +547,7 @@ for (const c of names) {
   if (!isCountry(c)) continue;
   const all = [...neighbours.get(c)];
   const asked = all.filter((n) => !GIVEN.includes(n));
-  const { km2, lon, lat } = middle(c);
+  const { km2 } = middle(c);
   if (!asked.length || km2 < SMALLEST_KM2) continue;
 
   asked.sort(clockwise(pairs, c, drawn));

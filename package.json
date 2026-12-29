@@ -28,6 +28,7 @@
     "build:downstream": "node scripts/build-downstream.mjs",
     "build:good-neighbors": "node scripts/build-good-neighbors.mjs",
     "build:state-lines": "node scripts/build-state-lines.mjs",
+    "build:top-ten": "node scripts/build-top-ten.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",

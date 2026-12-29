@@ -215,7 +215,7 @@ export function fillToday(root: ParentNode = document): void {
   });
 }
 
-/** The cap on More rounds a browser gets a day, on every puzzle but Good neighbors, which has none. */
+/** The cap on More rounds a browser gets a day, on every puzzle but the borders games and Top ten, which have none. */
 export const MORE_PER_DAY = 10;
 
 /**

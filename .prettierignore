@@ -18,3 +18,7 @@ src/lib/hobbies/good-neighbors.json
 src/lib/hobbies/good-neighbors-shapes
 src/lib/hobbies/state-lines.json
 src/lib/hobbies/state-lines-shapes
+
+# Generated Top ten lists, and the file they're built from, one item a line.
+src/lib/hobbies/top-ten.json
+scripts/top-ten-lists.json

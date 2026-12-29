@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands, six daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream, Good neighbors and State lines are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
+> Status: the shell, six islands, seven daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream, Good neighbors, State lines and Top ten are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
 
 ---
 
@@ -558,19 +558,21 @@ it still lands on its own card.
 line reads "Not played yet", "Today: 3,300", or "2 of 5 hands played". Each puzzle notes its result
 as it ends (`rememberToday` in puzzle-daily.ts, one `puzzles-today-v1` key in localStorage), and the
 cards read that (`fillToday`), since turning a puzzle's own saved progress into points would take
-its rules and data. The four drawings after Narrow nature's globe each show what the game asks: a
+its rules and data. The drawings after Narrow nature's globe each show what the game asks: a
 black swan in Shanghai (a real stowaway), Mount Rainier cut through at the summit with a line every
-3,000 ft, the Mississippi and every river in it, and a country with the ones it touches.
+3,000 ft, the Mississippi and every river in it, a country and a state
+with the ones they touch, and the ten chains of Top ten's first list as columns, each as tall as its
+sales.
 
-**Today's six are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
+**Today's seven are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
 square before each card's line is empty until the puzzle's played, half full with a set left part way
 through, and full once there's a score. The section's heading counts them ("2 of 5 played today ·
-Next: How high", a link), and once they're all done it shows their scores, the total out of 31,000
+Next: How high", a link), and once they're all done it shows their scores, the total out of 36,000
 and one result to copy (share, on a phone): a square each, the scores, the total and
 trumanbrown.com/hobbies. Each puzzle's own daily result ends with the same thing. Its main key is
 "Next: How high", the first puzzle after it that isn't finished, going round to the start, and after
-the last one it's "Copy all six". `setKey` makes that key, `setLine` a small square each and "2 of
-today's six played" beside the keys, and `initSet` works the key and brings both up to date when the
+the last one it's "Copy all seven". `setKey` makes that key, `setLine` a small square each and "2 of
+today's seven played" beside the keys, and `initSet` works the key and brings both up to date when the
 page comes back from the browser's memory. More rounds don't count. The next puzzle's page is fetched
 ahead while the result is read. A new daily puzzle goes in `SET` with the most it can score, and
 `puzzle-set.test.ts` checks that list against the hobby files and each game's own top score.
@@ -2132,6 +2134,73 @@ the two DC has, which have to match the Census Bureau's county adjacency file an
 The countries' card has no opening scene yet, so it opens with the plain dive into the plate. The plate is Norway
 and the three countries it touches, drawn from the same shapes (`"kind": "borders"` in the
 stipple-plates skill).
+
+---
+
+## Reference implementation: Top ten (daily puzzle)
+
+One list a day, like the fast food chains with the highest sales in the US, and you name all ten in any
+order (`/hobbies/top-ten/`, 2026-12-29). It's a high score table: ten numbered rows, and each one you
+name fills with a bar as long as its real number. More lists has no daily cap.
+
+- The first is worth 320 points and each one after it 40 more, up to 680 for the tenth, because the
+  bottom of a list is harder to think of than the top. All ten make 5,000.
+- A wrong answer costs 100 and the fifth ends it. If it's on the list further down, it says where
+  ("Panda Express is 11th, one short"), and the wrong ones stay beside the box with their places.
+- Tapping an empty row asks whether you want its first letters for half its points, and a second tap
+  buys them, so a slip of the thumb costs nothing.
+- A name the list doesn't know is free, since it may only be a spelling. So is an answer that would be
+  fair to try and doesn't count (`notes`): Kevin Durant, on the list of retired players, says he's
+  still playing.
+- When it ends, the rows nobody named fill in from the tenth up. The result has the points, the
+  eleventh to the thirteenth, and a link to where the numbers came from.
+
+**Files**
+
+- [scripts/top-ten-lists.json](../scripts/top-ten-lists.json): the 83 lists, by hand. Each has its
+  question, what the number is, its date, its source and a link, and its items ranked past the tenth.
+- [scripts/build-top-ten.mjs](../scripts/build-top-ten.mjs) (`npm run build:top-ten`): checks them,
+  writes the numbers out ("$55.1 billion"), sets the bars and picks which list each day plays.
+  `-- --sheet` prints every list as a visitor sees it, which is how to proofread one.
+- [src/lib/hobbies/top-ten-core.ts](../src/lib/hobbies/top-ten-core.ts) has the rules and
+  [top-ten.ts](../src/lib/hobbies/top-ten.ts) the page. It shares typing (`named`, `suggest`) with
+  Good neighbors, and the days, sounds, set and look with every puzzle here. There's no map: the rows
+  are HTML, and the ground behind them is one small dithered canvas.
+
+**A fair list.** The builder stops on fewer than ten items, a tie for tenth place, a name two answers
+share, and a list with no source, link or date. It can't tell a wrong number from a right one, so read
+the sheet. That's how the farm data's ninth place in coffee for the Central African Republic was caught
+(the list uses the US Department of Agriculture now), and China fifth in wine (now the wine industry's
+own report). Left out for the same reason: anything with a tie in the ten (video games, World Series
+wins), and a ranking about to change (career rushing yards, with an active player one good game from
+sixth). A list that dates gets a `by` day and is played before it. Movies stop at the end of 2025, so a
+film still in theaters can't move them. No lists of insects ([his verdict](../.github/skills/hobby-pages/SKILL.md)).
+
+| Lists                                              | Where the numbers come from                                                                               |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| People, economies, forest and room, by country     | World Bank API, latest year                                                                               |
+| Crops, oil, nuclear, hydro and wind                | Our World in Data (UN FAO, the Energy Institute and Ember), as a share of the world                       |
+| Coffee and wine                                    | USDA's production tables, and the International Organisation of Vine and Wine                             |
+| Fast food and burger chains                        | QSR magazine's QSR 50 for 2026, which has 2025 sales                                                      |
+| Stores, companies, cars and dogs                   | National Retail Federation, Fortune 500, Kelley Blue Book, American Kennel Club                           |
+| States, cities and last names                      | US Census Bureau                                                                                          |
+| Baby names                                         | Social Security Administration                                                                            |
+| Animals people photograph                          | iNaturalist's API, confirmed sightings on December 29, 2026                                               |
+| Letters and words                                  | Peter Norvig's count of Google Books                                                                      |
+| Mountains, rivers, records, movies and the rest    | Wikipedia's lists, December 2026. The ones that pass on somebody else's figures say whose                 |
+
+**Typing.** In a list of countries or states, any of them can be guessed, and they're suggested from the
+first letter. In the others the only names are the ones on the list, so nothing is suggested until the
+third letter: two would give half the answers away. Spaces, accents and apostrophes don't matter
+("chickfila").
+
+**The days.** 83 lists run to March 21, 2027 and then come round again. The first week was picked by hand
+(`FIRST`). After that the order keeps two lists alike a week apart, and never puts two of countries or two
+on one subject on days side by side. A build keeps the order there is and puts new lists on the end, so add
+some before then and no day that's been played changes.
+
+The plate is the first list as ten columns (`"kind": "ranks"` in the stipple-plates skill). It has no
+opening scene yet, so its card opens with the plain dive.
 
 ---
 
