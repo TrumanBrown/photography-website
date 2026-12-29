@@ -10,6 +10,7 @@ import {
 import { MAX_SCORE } from "./how-high-game";
 import { MAX, PER_DAY } from "./out-of-place-game";
 import { dayOf } from "./puzzle-daily";
+import { LAND, MAX_SCORE as LAND_MAX } from "./lay-of-the-land-core";
 import { MAX_SCORE as TOP_TEN_MAX, TOP_TEN } from "./top-ten-core";
 import {
   BEST,
@@ -29,6 +30,7 @@ const ALL = {
   "good-neighbors": 4300,
   "state-lines": 4980,
   "top-ten": 3900,
+  "lay-of-the-land": 2000,
 };
 
 describe("today's set", () => {
@@ -56,11 +58,12 @@ describe("today's set", () => {
       "good-neighbors": NEIGHBORS_MAX,
       "state-lines": NEIGHBORS_MAX,
       "top-ten": TOP_TEN_MAX,
+      "lay-of-the-land": LAND_MAX,
     });
   });
 
   it("leaves a new puzzle out of the days before it", () => {
-    for (const { slug, since } of [COUNTRIES, STATES, TOP_TEN])
+    for (const { slug, since } of [COUNTRIES, STATES, TOP_TEN, LAND])
       expect(SET.find((p) => p.slug === slug)?.since).toBe(since);
     const slugs = (day: number) => setOn(day).map(({ slug }) => slug);
     expect(slugs(dayOf(STATES.since))).toContain("state-lines");
@@ -89,24 +92,24 @@ describe("the next one to play", () => {
       ...ALL,
       "out-of-place": "2 of 5 hands played",
     };
-    expect(nextAfter("top-ten", results)?.slug).toBe("out-of-place");
-    expect(playedOf(results)).toBe(6);
+    expect(nextAfter("lay-of-the-land", results)?.slug).toBe("out-of-place");
+    expect(playedOf(results)).toBe(7);
   });
 
   it("runs out once they all have a score, a zero included", () => {
     for (const { slug } of SET) expect(nextAfter(slug, ALL)).toBeNull();
-    expect(playedOf(ALL)).toBe(7);
+    expect(playedOf(ALL)).toBe(8);
   });
 });
 
 describe("sharing them all", () => {
   it("has a square, a score each, the total and where to play", () => {
-    expect(totalOf(ALL)).toBe(23680);
-    expect(BEST).toBe(36000);
+    expect(totalOf(ALL)).toBe(25680);
+    expect(BEST).toBe(41000);
     expect(setText(ALL, new Date(2026, 11, 24))).toBe(
       [
-        "Today's seven puzzles, December 24",
-        "\u{1F7E9}\u{1F7E8}\u{1F7E7}\u{1F7E5}\u{1F7E9}\u{1F7E9}\u{1F7E8}",
+        "Today's eight puzzles, December 24",
+        "\u{1F7E9}\u{1F7E8}\u{1F7E7}\u{1F7E5}\u{1F7E9}\u{1F7E9}\u{1F7E8}\u{1F7E7}",
         "Narrow nature 5,100",
         "Out of place 3,300",
         "How high 2,100",
@@ -114,7 +117,8 @@ describe("sharing them all", () => {
         "Good neighbors 4,300",
         "State lines 4,980",
         "Top ten 3,900",
-        "Total 23,680 / 36,000",
+        "Lay of the land 2,000",
+        "Total 25,680 / 41,000",
         "trumanbrown.com/hobbies",
       ].join("\n"),
     );

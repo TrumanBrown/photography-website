@@ -1,0 +1,1036 @@
+---
+/**
+ * Lay of the land: a real landscape in pixels, and a world map to pin it on.
+ * Built on the daily puzzles' shared pixel world (src/styles/pixel-game.css,
+ * src/lib/hobbies/pixel-game.ts), with the pictures scripts/real-view.mjs
+ * draws from real terrain.
+ *
+ * Behaviour lives in @/lib/hobbies/lay-of-the-land, bound through [data-ll-*].
+ * Everything built at runtime is styled by the namespaced global block below
+ * (`ll-`).
+ */
+import "@/styles/pixel-game.css";
+import "@/styles/puzzle-set.css";
+---
+
+<div class="dl ll" data-ll>
+  <div class="dl-ui">
+    <header class="dl-panel ll-title" data-ll-title>
+      <div class="ll-trow" data-ll-trow>
+        <a
+          class="dl-key dl-key-small dl-back"
+          href="/hobbies/"
+          aria-label="Things to try"
+          ><span aria-hidden="true">←</span>
+          <span class="ll-back-word">Things to try</span></a
+        >
+        <button
+          type="button"
+          class="dl-key dl-key-small"
+          data-ll-how
+          aria-expanded="false"
+          aria-controls="ll-how">How to play</button
+        >
+      </div>
+      <h1 class="dl-px25">Lay of the land</h1>
+      <p class="dl-px25 ll-rules">
+        1 view <i>·</i> 4 pins <i>·</i> where is it?
+      </p>
+      <div
+        class="ll-modes"
+        role="radiogroup"
+        aria-label="Which view"
+        data-ll-modes
+      >
+        <button
+          type="button"
+          role="radio"
+          aria-checked="true"
+          class="dl-key dl-tab"
+          data-value="daily">Today's view</button
+        >
+        <button
+          type="button"
+          role="radio"
+          aria-checked="false"
+          class="dl-key dl-tab"
+          data-value="more">More views</button
+        >
+      </div>
+      <p class="dl-px15 ll-day" data-ll-day></p>
+    </header>
+
+    <div class="dl-panel ll-pic" data-ll-pic>
+      <canvas data-ll-canvas role="img" aria-label="A landscape in pixels"
+      ></canvas>
+      <span class="ll-name dl-px25" data-ll-name hidden></span>
+    </div>
+
+    <div class="dl-panel ll-map" data-ll-mapbox>
+      <div
+        class="dl-map"
+        data-ll-map
+        tabindex="0"
+        role="application"
+        aria-label="World map. Tap where you think the view is, or move the pin with the arrow keys and press Enter to lock it in. Plus and minus zoom."
+      >
+        <canvas width="256" height="130"></canvas>
+      </div>
+      <div class="dl-labels" data-ll-labels aria-hidden="true"></div>
+      <div class="ll-zoom" role="group" aria-label="Zoom">
+        <button
+          type="button"
+          class="dl-key dl-zkey"
+          data-ll-zoom="in"
+          aria-label="Zoom in">+</button
+        >
+        <button
+          type="button"
+          class="dl-key dl-zkey"
+          data-ll-zoom="out"
+          aria-label="Zoom out">&minus;</button
+        >
+      </div>
+    </div>
+
+    <div class="dl-panel ll-hand" data-ll-hand>
+      <div class="ll-hand-top">
+        <p class="ll-worth">
+          <span class="dl-px15">Up to</span>
+          <span class="dl-px25 ll-num" data-ll-worth>5,000</span>
+        </p>
+        <span class="ll-lives" role="img" data-ll-lives></span>
+      </div>
+      <p class="dl-px15 ll-say" data-ll-say>&nbsp;</p>
+      <ul class="dl-px15 ll-clues" data-ll-clues hidden></ul>
+      <div class="ll-keys">
+        <button
+          type="button"
+          class="dl-key dl-key-amber ll-lock"
+          data-ll-lock
+          disabled>Lock it in</button
+        >
+        <button type="button" class="dl-key ll-show" data-ll-show
+          >Show me</button
+        >
+      </div>
+    </div>
+
+    <article
+      class="dl-panel ll-card"
+      data-ll-card
+      hidden
+      aria-labelledby="ll-card-name"
+    >
+      <div class="ll-card-body">
+        <header class="ll-card-hd">
+          <span class="dl-px15 ll-card-kicker" data-ll-kicker></span>
+          <h2 class="dl-px25" id="ll-card-name" tabindex="-1" data-ll-card-name>
+          </h2>
+          <p class="dl-px15 ll-card-where" data-ll-card-where></p>
+        </header>
+        <p class="ll-stood" data-ll-stood></p>
+        <dl class="ll-points" data-ll-points></dl>
+        <p class="dl-px15 ll-more-total" data-ll-more-total hidden></p>
+        <details class="ll-src">
+          <summary class="dl-px15">Where the view comes from</summary>
+          <p>
+            It's what you'd see from a real spot, drawn from
+            <a
+              href="https://registry.opendata.aws/terrain-tiles/"
+              target="_blank"
+              rel="noopener">the AWS Terrain Tiles</a
+            >. What grows where is © ESA WorldCover project 2021, contains
+            modified Copernicus Sentinel data (2021) processed by the ESA
+            WorldCover consortium. The ground's colors come from Sentinel-2
+            cloudless by EOX IT Services GmbH, contains modified Copernicus
+            Sentinel data 2016 and 2017. Both are CC BY 4.0. Heights are
+            stretched a little where the land is low, and which trees is a
+            guess.
+          </p>
+        </details>
+      </div>
+      <div class="ll-card-keys" data-ll-card-keys></div>
+    </article>
+
+    <div class="dl-panel ll-how" id="ll-how" data-ll-howpanel hidden>
+      <ol class="ll-how-steps">
+        <li>
+          <svg
+            class="ll-how-art"
+            viewBox="0 0 30 18"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              class="a-hill"
+              d="M4 14V12h3v-2h2V7h2V4h2V2h2v2h2v3h3v2h3v2h4v3z"></path>
+            <path class="a-snow" d="M11 6V4h2V2h2v2h2v2h-1v1h-1V6h-2v1h-1V6z"
+            ></path>
+            <path class="a-land" d="M1 14h28v3H1z"></path>
+          </svg>
+          <b class="dl-px15">A real place</b>
+        </li>
+        <li>
+          <svg
+            class="ll-how-art"
+            viewBox="0 0 30 18"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              class="a-land"
+              d="M3 4h8v3h2v4h-3v3H7v-4H4V7H3zM17 3h9v5h-2v4h-4V9h-3z"></path>
+            <path class="a-pin" d="M19 1h4v4h-1v2h-2V5h-1z"></path>
+          </svg>
+          <b class="dl-px15">Pin it on the map</b>
+        </li>
+        <li>
+          <svg
+            class="ll-how-art"
+            viewBox="0 0 30 18"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path class="a-t0" d="M4 7h4v4H4z"></path>
+            <path class="a-t2" d="M13 7h4v4h-4z"></path>
+            <path class="a-t3" d="M22 7h4v4h-4z"></path>
+          </svg>
+          <b class="dl-px15">A miss says how far</b>
+        </li>
+      </ol>
+      <p class="ll-how-note">
+        You're shown one real landscape. Tap the map where you think it is and
+        lock it in. Within 200 miles finds it. A miss says how many miles off it
+        was and gives you a clue: how high you're standing, then the continent,
+        then the country. You get four pins. Finding it with the first is worth
+        5,000 points, and each one after that 1,000 less. Zoom in to be exact.
+        Today's view is the same for everyone. More views has as many others as
+        you like.
+      </p>
+      <button type="button" class="dl-key dl-key-small" data-ll-how-close
+        >Back to the view</button
+      >
+    </div>
+  </div>
+  <p class="dl-sr" aria-live="polite" data-ll-announce></p>
+</div>
+
+<style is:global>
+  /* Lay of the land: the view over the map on the right, and the panel you
+     play from on the left. On a phone they stack: title, view, map, keys. The
+     result takes the keys' place, so the view and the map never move. */
+
+  .landing-scene .ll .dl-ui > * {
+    animation: under-scene 300ms;
+  }
+  .landing-scene .ll .ll-pic {
+    animation-duration: 420ms;
+  }
+  .ll .dl-ui {
+    display: grid;
+    grid-template-columns: calc(376px * var(--ll-z, 1)) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 24px;
+    padding: calc(var(--edge) + 3px) calc(var(--edge) + 9px)
+      calc(var(--edge) + 9px) calc(var(--edge) + 3px);
+  }
+  .ll-title,
+  .ll .dl-banner {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+  .ll-hand,
+  .ll-card {
+    grid-area: 2 / 1;
+    align-self: start;
+    min-height: 0;
+  }
+  .ll-pic,
+  .ll-map {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+  }
+  .ll-pic {
+    align-self: start;
+    height: var(--pic-h, 38%);
+  }
+  .ll-map {
+    margin-top: calc(var(--pic-h, 38%) + 21px);
+  }
+  .ll-title,
+  .ll-hand,
+  .ll-card,
+  .ll-how,
+  .ll .dl-banner {
+    zoom: var(--ll-z, 1);
+  }
+
+  /* ---------- The view ---------- */
+  .ll-pic {
+    overflow: hidden;
+  }
+  .ll-pic canvas {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    display: block;
+    image-rendering: pixelated;
+  }
+  .ll-name {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    max-width: calc(100% - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 2px 10px 6px;
+    font-size: calc(30px * var(--ll-z, 1));
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--amber);
+    color: #071230;
+    box-shadow:
+      inset 0 -4px 0 var(--amber-lo),
+      0 0 0 3px var(--drop),
+      4px 4px 0 3px var(--drop);
+  }
+
+  /* ---------- The map ---------- */
+  .ll .dl-map,
+  .ll .dl-labels {
+    inset: 6px;
+    overflow: hidden;
+  }
+  .ll-zoom {
+    position: absolute;
+    right: 18px;
+    bottom: 20px;
+    display: flex;
+    gap: 14px;
+  }
+  .ll-mark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 1px 8px 4px;
+    font-size: calc(20px * var(--ll-z, 1));
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--slate);
+    color: var(--snow);
+    font-variant-numeric: tabular-nums;
+    box-shadow:
+      0 0 0 3px var(--tier),
+      4px 4px 0 3px var(--drop);
+  }
+  .ll-mark.is-place {
+    z-index: 1;
+    padding: 2px 10px 6px;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: calc(26px * var(--ll-z, 1));
+    background: var(--amber);
+    color: #071230;
+    box-shadow:
+      0 0 0 3px var(--drop),
+      4px 4px 0 3px var(--drop);
+  }
+
+  /* ---------- Title ---------- */
+  .ll-title {
+    display: grid;
+    justify-items: start;
+    padding: 12px 16px 14px;
+  }
+  .ll-trow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ll-title h1 {
+    margin: 14px 0 0;
+    font-size: 52px;
+    line-height: 0.8;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .ll-rules {
+    margin: 11px 0 0 2px;
+    font-size: 21px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .ll-rules i {
+    font-style: normal;
+    color: var(--amber);
+  }
+  .ll-modes {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .ll-modes > .utabs-bar {
+    display: none;
+  }
+  .ll-day {
+    margin: 11px 0 0 2px;
+    font-size: 18px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--dim);
+  }
+
+  /* ---------- The keys ---------- */
+  .ll-hand {
+    display: grid;
+    gap: 13px;
+    padding: 14px 16px 16px;
+  }
+  .ll-hand-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .ll-worth {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .ll-num {
+    font-size: 46px;
+    line-height: 0.75;
+    color: var(--amber);
+    text-shadow: 3px 3px 0 var(--drop);
+  }
+  .ll-lives {
+    position: relative;
+    display: flex;
+    flex: none;
+    gap: 6px;
+  }
+  .ll-lives i {
+    width: 14px;
+    height: 14px;
+    background: var(--amber);
+    box-shadow:
+      inset 0 -3px 0 var(--amber-lo),
+      0 0 0 2px var(--drop);
+  }
+  /* A used pin keeps its distance's colour, as a frame. */
+  .ll-lives .is-gone {
+    background: var(--drop);
+    box-shadow:
+      inset 0 0 0 3px var(--tier),
+      0 0 0 2px var(--drop);
+  }
+  .ll-say {
+    margin: 0;
+    min-height: 1em;
+    font-size: 23px;
+    line-height: 1;
+  }
+  .ll-clues {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 20px;
+    line-height: 1.05;
+  }
+  .ll-clues li {
+    padding: 6px 10px 8px;
+    background: var(--drop);
+  }
+  .ll-keys {
+    display: flex;
+    gap: 16px;
+    padding-left: 3px;
+  }
+  .ll-lock {
+    flex: 1 1 auto;
+    height: 48px;
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: 30px;
+    white-space: nowrap;
+  }
+  .ll-show {
+    height: 48px;
+    padding: 0 16px 3px;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+  .ll-lock:disabled {
+    --k-face: var(--key-lo);
+    --k-hi: var(--key-lo);
+    --k-lo: var(--rim);
+    --k-text: var(--rim);
+  }
+  html.dark .ll-lock:disabled {
+    --k-face: var(--slate);
+    --k-hi: var(--slate);
+    --k-lo: var(--drop);
+    --k-text: var(--dim);
+  }
+  .ll-pop {
+    position: absolute;
+    right: -4px;
+    top: -10px;
+    z-index: 3;
+    padding: 0 6px 2px;
+    font-size: 28px;
+    line-height: 1;
+    color: #fff;
+    background: var(--red);
+    box-shadow:
+      0 0 0 3px var(--drop),
+      3px 3px 0 3px var(--drop);
+    pointer-events: none;
+  }
+
+  /* ---------- How to play ---------- */
+  .ll-how {
+    position: absolute;
+    left: calc(var(--edge) + 3px);
+    top: calc(var(--edge) + 62px);
+    z-index: 8;
+    width: min(540px, calc(100% - 2 * var(--edge) - 9px));
+    max-height: calc(100% - 100px);
+    overflow: auto;
+    padding: 16px 16px 14px;
+  }
+  .ll-how-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .ll-how-steps li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 8px;
+    text-align: center;
+  }
+  .ll-how-steps b {
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 400;
+  }
+  .ll-how-art {
+    display: block;
+    width: 120px;
+    height: 72px;
+    background: var(--sea);
+    box-shadow:
+      inset 0 0 0 3px var(--rim),
+      0 0 0 3px var(--drop);
+  }
+  .ll-how-art .a-hill {
+    fill: #6a6663;
+  }
+  .ll-how-art .a-snow {
+    fill: #fff;
+  }
+  .ll-how-art .a-land {
+    fill: #4d8236;
+  }
+  .ll-how-art .a-pin {
+    fill: var(--amber);
+    animation: ll-drop 2.4s steps(6, end) infinite;
+  }
+  @keyframes ll-drop {
+    0% {
+      transform: translateY(-6px);
+    }
+    20%,
+    100% {
+      transform: none;
+    }
+  }
+  .ll-how-art .a-t0 {
+    fill: #c8352c;
+  }
+  .ll-how-art .a-t2 {
+    fill: #f0d43a;
+  }
+  .ll-how-art .a-t3 {
+    fill: #4fae3c;
+  }
+  .ll-how-note {
+    margin: 14px 2px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ---------- The result ---------- */
+  .ll .dl-banner {
+    position: relative;
+    left: 0;
+    justify-self: start;
+    margin-top: calc(-1 * var(--edge) - 3px);
+  }
+  .ll .dl-banner b {
+    font-size: 36px;
+  }
+  .ll-card {
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    padding: 18px 20px 16px;
+    overflow: hidden;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .ll-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rim) transparent;
+  }
+  .ll-card-hd {
+    display: grid;
+    gap: 7px;
+  }
+  .ll-card-kicker {
+    font-size: 17px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .ll-card h2 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 0.85;
+    font-weight: 400;
+  }
+  /* Only script focuses it, to carry a screen reader on from the keys. */
+  .ll-card h2:focus-visible {
+    outline: none;
+  }
+  .ll-card-where {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .ll-stood {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .ll-card a:not(.dl-key) {
+    color: var(--snow);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ll-points {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 0;
+    margin: 0;
+    padding-top: 11px;
+    border-top: 3px solid var(--rim);
+    font-family: "Jersey 15", ui-sans-serif, sans-serif;
+    -webkit-font-smoothing: none;
+    font-size: 20px;
+    line-height: 1.05;
+  }
+  .ll-points dt {
+    color: var(--dim);
+  }
+  .ll-points dd {
+    margin: 0;
+    padding-left: 12px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ll-points .is-total {
+    padding-top: 7px;
+    border-top: 3px solid var(--rim);
+    font-family: "Jersey 25", ui-sans-serif, sans-serif;
+    font-size: 30px;
+    color: var(--snow);
+  }
+  .ll-points dd.is-total {
+    color: var(--amber);
+    text-shadow: 2px 2px 0 var(--drop);
+  }
+  .ll-more-total {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.1;
+    color: var(--amber);
+  }
+  .ll-more-total .dl-set-line {
+    color: var(--dim);
+  }
+  .ll-src summary {
+    font-size: 16px;
+    color: var(--dim);
+    cursor: pointer;
+  }
+  .ll-src p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--dim);
+  }
+  .ll-card-keys {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+    padding: 12px 0 4px 3px;
+    box-shadow: 0 -3px 0 var(--rim);
+  }
+  .ll-card-keys .dl-key-small {
+    height: 40px;
+    padding: 0 14px 2px;
+    font-size: 22px;
+  }
+
+  @media (min-width: 980px) and (max-height: 760px) {
+    .ll-day {
+      display: none;
+    }
+    .ll-card h2 {
+      font-size: 34px;
+    }
+  }
+
+  /* ---------- Phones and tablets ---------- */
+  @media (max-width: 979px) {
+    .ll {
+      --edge: 8px;
+    }
+    .ll .dl-ui {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: max-content minmax(0, 76vw) max-content max-content;
+      align-content: space-between;
+      gap: 12px;
+      padding: calc(var(--edge) + 3px) calc(var(--edge) + 6px)
+        calc(var(--edge) + 6px) calc(var(--edge) + 3px);
+    }
+    .ll-pic,
+    .ll-map {
+      grid-column: 1;
+      height: auto;
+      margin: 0;
+    }
+    .ll-pic {
+      grid-row: 2;
+      align-self: stretch;
+    }
+    /* The whole world, a little taller than true. */
+    .ll-map {
+      grid-row: 3;
+      height: min(54vw, 46vh);
+    }
+    .ll-hand,
+    .ll-card {
+      grid-area: 4 / 1;
+    }
+    .ll-title {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 9px 10px;
+      padding: 8px 10px 9px;
+    }
+    .ll-trow {
+      grid-column: 1 / -1;
+      gap: 10px;
+    }
+    .ll-title h1 {
+      margin: 0;
+      font-size: clamp(20px, 6.2vw, 34px);
+    }
+    .ll-rules,
+    .ll-day,
+    .ll-back-word {
+      display: none;
+    }
+    .ll-modes {
+      justify-self: end;
+      gap: 7px;
+      margin: 0;
+    }
+    .ll-modes .dl-tab {
+      height: 26px;
+      padding: 0 6px 2px;
+      font-size: 16px;
+      --k-drop: 3px;
+    }
+    .ll-name {
+      padding: 1px 8px 4px;
+      font-size: 20px;
+    }
+    /* The result takes more room than the keys did, so the map gives some up. */
+    .ll-done .ll-map {
+      height: min(46vw, 34vh);
+    }
+    /* A clue says more than "lock it in". */
+    .ll-hand:has(.ll-clues:not([hidden])) .ll-say {
+      display: none;
+    }
+    .ll-zoom {
+      right: 12px;
+      bottom: 13px;
+      gap: 11px;
+    }
+    .ll-zoom .dl-zkey {
+      width: 34px;
+      height: 30px;
+      font-size: 32px;
+    }
+    .ll-mark {
+      padding: 0 6px 3px;
+      font-size: 16px;
+      box-shadow:
+        0 0 0 2px var(--tier),
+        3px 3px 0 2px var(--drop);
+    }
+    .ll-mark.is-place {
+      padding: 1px 7px 4px;
+      font-size: 20px;
+      box-shadow:
+        0 0 0 2px var(--drop),
+        3px 3px 0 2px var(--drop);
+    }
+    .ll-hand {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 9px 10px 11px;
+    }
+    .ll-hand-top,
+    .ll-clues {
+      grid-column: 1 / -1;
+    }
+    .ll-worth {
+      gap: 8px;
+      font-size: 16px;
+    }
+    .ll-num {
+      font-size: 30px;
+      text-shadow: 2px 2px 0 var(--drop);
+    }
+    .ll-lives {
+      gap: 5px;
+    }
+    .ll-lives i {
+      width: 12px;
+      height: 12px;
+    }
+    .ll-say {
+      font-size: 18px;
+    }
+    /* Only the newest clue: the one before it says less. */
+    .ll-clues {
+      font-size: 17px;
+    }
+    .ll-clues li {
+      padding: 4px 8px 6px;
+    }
+    .ll-clues li:not(:last-child) {
+      display: none;
+    }
+    .ll-keys {
+      gap: 12px;
+      padding: 0;
+    }
+    .ll-lock {
+      height: 38px;
+      padding: 0 11px 2px;
+      font-size: 24px;
+    }
+    .ll-show {
+      height: 38px;
+      padding: 0 9px 2px;
+      font-size: 18px;
+    }
+    .ll-pop {
+      font-size: 22px;
+    }
+    .ll-how {
+      top: calc(var(--edge) + 48px);
+    }
+    .ll-how-steps {
+      gap: 8px;
+    }
+    .ll-how-art {
+      width: 92px;
+      height: 56px;
+    }
+    .ll-how-steps b {
+      font-size: 15px;
+    }
+    .ll-how-note {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .ll .dl-banner {
+      grid-template-columns: auto auto;
+      align-items: baseline;
+      gap: 4px 12px;
+      padding: 13px 12px 8px;
+    }
+    .ll .dl-banner b {
+      font-size: 27px;
+    }
+    .ll .dl-banner span {
+      font-size: 17px;
+    }
+    .ll-card {
+      max-height: 40vh;
+      padding: 10px 12px 0;
+    }
+    .ll-card-body {
+      gap: 7px;
+      padding-bottom: 8px;
+    }
+    .ll-card-kicker {
+      display: none;
+    }
+    .ll-card-hd {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 3px 10px;
+    }
+    .ll-card h2 {
+      font-size: 27px;
+    }
+    .ll-card-where {
+      font-size: 17px;
+    }
+    .ll-stood {
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    /* The banner has the points. */
+    .ll-points {
+      display: none;
+    }
+    .ll-more-total {
+      font-size: 16px;
+    }
+    .ll-card-keys {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 12px;
+      margin-top: 0;
+      padding: 8px 3px 9px;
+    }
+    .ll-card-keys .dl-key-small {
+      height: 38px;
+      padding: 0 8px 2px;
+      font-size: 20px;
+    }
+    .ll-card-keys [data-set] {
+      padding-inline: 4px;
+      font-size: 17px;
+    }
+  }
+  /* A short phone: the points are on the banner, and the rest can scroll. */
+  @media (max-width: 979px) and (max-height: 600px) {
+    .ll-title h1 {
+      display: none;
+    }
+    .ll-title {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 7px 8px 8px;
+    }
+    .ll-stood {
+      display: none;
+    }
+  }
+
+  /* A tall phone has room for a bigger world. */
+  @media (max-width: 979px) and (min-height: 800px) {
+    .ll-map {
+      height: 62vw;
+    }
+    .ll-done .ll-map {
+      height: 54vw;
+    }
+  }
+
+  /* ---------- A phone on its side ---------- */
+  @media (max-height: 520px) and (min-aspect-ratio: 4/3) {
+    .ll .dl-ui {
+      grid-template-columns: 262px minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      align-content: stretch;
+      gap: 11px;
+    }
+    .ll-pic,
+    .ll-map,
+    .ll-done .ll-map {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      height: auto;
+    }
+    .ll-pic {
+      align-self: start;
+      height: var(--pic-h, 38%);
+    }
+    .ll-map {
+      margin-top: calc(var(--pic-h, 38%) + 11px);
+    }
+    .ll-hand,
+    .ll-card {
+      grid-area: 2 / 1;
+      max-height: 100%;
+    }
+    .ll-title {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ll-title h1 {
+      display: none;
+    }
+    .ll-modes {
+      justify-self: start;
+    }
+    .ll-hand {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ll-stood {
+      display: block;
+    }
+    .ll-card-keys .dl-key-small {
+      font-size: 17px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ll-how-art * {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { initLayOfTheLand } from "@/lib/hobbies/lay-of-the-land";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-ll]")
+    .forEach((el) => void initLayOfTheLand(el));
+</script>
