@@ -193,7 +193,6 @@ polygon around any debris as well.
 | `scene`                         | Day pictures: also write the ink the thinned side lacks, for the opening scene to paint in (`scene_tone`)              |
 | `kind: "section"`               | Real land cut through a spot from sea level up, in 1,000 m bands with a gauge, from the AWS Terrain Tiles (`lat`, `lon`, `half`, `bearing`, `vex`, `tones`) |
 | `kind: "borders"`               | One country in dense ink (`country`) and the ones it touches as pale washes (`near`, with `tones` in the same order), from Natural Earth, or US states with `states: true`. `lat`, `lon`, `span` frame it, `edge` fades the sides, `north` and `west` drop islands past them |
-| `kind: "view"`                  | One of Lay of the land's views (`view`, drawn first by its builder) in the plates' pen. `ink` is how dark each kind of ground is, `x` and `w` the columns shown |
 | `kind: "ranks"`                 | A list as round columns in order, each as tall as its number in `values`, lit from the left. Top ten's plate is its first list |
 | `kind: "drive"`                 | A toy's props, each cut out and drawn at several heights ([Drives](#drives)); `site` and `props` go with it            |
 | `mask: "green"`, `keep`         | Plants by colour, where rembg sees one texture; `keep` drops pieces smaller than that share of the largest             |

@@ -452,8 +452,7 @@ function stand(put, kind, x, y, tall, haze, seed) {
  * and `far` (km) draw only the land between them, for a scene in layers.
  * Snow steeper than `crag` is bare rock, and `band` ([metres, metres, kind])
  * is a belt of other rock across it, like Everest's Yellow Band. `relief`
- * above 1 shades gentle ground as if it were steeper. `despike` takes out the
- * towers a bad patch of the terrain tiles leaves, like the one in Lake Atitlán.
+ * above 1 shades gentle ground as if it were steeper.
  * Returns the picture (a byte a pixel: kind * 32 + light * 8 + haze, kind 0
  * is sky) and `kinds`, the palettes kinds 1 to 7 stand for.
  */
@@ -477,7 +476,6 @@ export async function realView({
   crag = Infinity,
   band,
   relief = 1,
-  despike = false,
 }) {
   const eyeH = ground + lift;
   const basin = inBasin(eye);
@@ -521,20 +519,6 @@ export async function realView({
       cover[js[Math.floor(i / cols)]][i % cols] = cs[i];
     }
   }
-  if (despike)
-    // No real ground drops away steeper than 70 degrees on every side.
-    for (const reach of [3, 7, 12])
-      for (let j = 0; j < steps.length; j++) {
-        const [a, b] = [grid[j - 2] ?? grid[j], grid[j + 2] ?? grid[j]];
-        const run = steps[j] * 1000 * ((reach * Math.PI) / 180 / perDeg);
-        for (let c = 0; c < cols; c++) {
-          const l = grid[j][Math.max(0, c - reach)];
-          const r = grid[j][Math.min(cols - 1, c + reach)];
-          const over = Math.max(l, r, reach > 3 ? l : Math.min(a[c], b[c]));
-          if (grid[j][c] - over > run * 2.7 + 45)
-            grid[j][c] = Math.max(0, (l + r) / 2);
-        }
-      }
   const px = new Uint8Array(W * H);
   const names = [];
   const code = (k) => {

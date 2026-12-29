@@ -249,7 +249,7 @@ From cutting bills and plumage for /hobbies/birding/ (November 2026, TTT-5).
   setting it.
 - **Plumage crops are only feathers.** The night heron's first neck crop had
   a corner of dark leaf, which came through as green barbs.
-- **Ten thousand dots is a budget, not a style** (2026-12-29). Lay of the land's
+- **Ten thousand dots is a budget, not a style** (2026-12-29). A pixel view's
   plate came out at 20,000 dots and 130 KB, and its card opened with 40 ms gaps
   where every other card had 20: the browser decodes three of them for the hover.
   At 9,800 dots and 84 KB it matched. Thin the `ink` first, not the size.

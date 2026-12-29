@@ -57,12 +57,6 @@ export const SET: readonly SetPuzzle[] = [
     best: 5000,
     since: "2026-12-29",
   },
-  {
-    slug: "lay-of-the-land",
-    name: "Lay of the land",
-    best: 5000,
-    since: "2026-12-29",
-  },
 ];
 
 /** The puzzles there were on `day`. */

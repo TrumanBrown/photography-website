@@ -413,17 +413,6 @@
     "edge": 0.2,
     "data": "Natural Earth 1:10m states and provinces, lakes cut out, v5.1.2 (public domain), on Lambert's azimuthal equal-area projection."
   },
-  "lay-of-the-land": {
-    "note": "Mount Hood · as the game would draw it",
-    "kind": "view",
-    "view": "hood",
-    "size": [600, 230],
-    "x": 300,
-    "w": 236,
-    "foot": 206,
-    "ink": { "snow": 0.02, "tree": 0.36, "tan": 0.18, "rock": 0.21, "meadow": 0.19, "scrub": 0.23, "dry": 0.19 },
-    "data": "Real terrain from the AWS Terrain Tiles and ESA WorldCover 2021 (CC BY 4.0), drawn by scripts/real-view.mjs. Mount Hood is kept out of the game's rounds, so the card gives none away."
-  },
   "top-ten": {
     "note": "Ten fast food chains · by US sales",
     "kind": "ranks",

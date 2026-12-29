@@ -4,7 +4,7 @@ A second, optional top-level section beside Photography. Photography lives at `/
 
 This doc covers how the section is wired, how to add a hobby, the conventions every interactive follows, and the aquarium island as the original reference implementation. It's written so a future session, or you, can pick the work back up cold.
 
-> Status: the shell, six islands, eight daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream, Good neighbors, State lines, Top ten and Lay of the land are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
+> Status: the shell, six islands, seven daily puzzles and four photo games are live: Aquarium keeping, Tide pooling, Fishing, Birding (selfie to bird), Herping (night-drive road cruising), Hiking (walk my real hikes past my photos, then a postcard), and Narrow nature (a daily where-and-when puzzle, called Day list in the code and mounted by its `dayList` content rather than an `interactive` island). Out of place, How high, Downstream, Good neighbors, State lines and Top ten are daily puzzles on the same pixel world ([Daily puzzles](#daily-puzzles)). [What was that?](#what-was-that) is a game made of my worst animal photos, and [Sea to Everest](#sea-to-everest) is a climb past my photos at the heights I took them.
 
 ---
 
@@ -561,18 +561,18 @@ cards read that (`fillToday`), since turning a puzzle's own saved progress into 
 its rules and data. The drawings after Narrow nature's globe each show what the game asks: a
 black swan in Shanghai (a real stowaway), Mount Rainier cut through at the summit with a line every
 3,000 ft, the Mississippi and every river in it, a country and a state
-with the ones they touch, the ten chains of Top ten's first list as columns, each as tall as its
-sales, and Mount Hood as Lay of the land would draw it.
+with the ones they touch, and the ten chains of Top ten's first list as columns, each as tall as its
+sales.
 
-**Today's eight are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
+**Today's seven are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
 square before each card's line is empty until the puzzle's played, half full with a set left part way
 through, and full once there's a score. The section's heading counts them ("2 of 5 played today ·
-Next: How high", a link), and once they're all done it shows their scores, the total out of 41,000
+Next: How high", a link), and once they're all done it shows their scores, the total out of 36,000
 and one result to copy (share, on a phone): a square each, the scores, the total and
 trumanbrown.com/hobbies. Each puzzle's own daily result ends with the same thing. Its main key is
 "Next: How high", the first puzzle after it that isn't finished, going round to the start, and after
-the last one it's "Copy all eight". `setKey` makes that key, `setLine` a small square each and "2 of
-today's eight played" beside the keys, and `initSet` works the key and brings both up to date when the
+the last one it's "Copy all seven". `setKey` makes that key, `setLine` a small square each and "2 of
+today's seven played" beside the keys, and `initSet` works the key and brings both up to date when the
 page comes back from the browser's memory. More rounds don't count. The next puzzle's page is fetched
 ahead while the result is read. A new daily puzzle goes in `SET` with the most it can score, and
 `puzzle-set.test.ts` checks that list against the hobby files and each game's own top score.
@@ -2201,62 +2201,6 @@ some before then and no day that's been played changes.
 
 The plate is the first list as ten columns (`"kind": "ranks"` in the stipple-plates skill). It has no
 opening scene yet, so its card opens with the plain dive.
-
----
-
-## Reference implementation: Lay of the land (daily puzzle)
-
-One real landscape in pixels, and a world map to pin it on (`/hobbies/lay-of-the-land/`, 2026-12-29). The
-picture is what you'd see from a real spot: Mount Fuji from the north, Table Mountain across the bay, the
-Pitons from the water. More views has no daily cap.
-
-- Four pins. One within 200 miles finds it. A miss stays on the map with how many miles off it was, and
-  brings a clue: how high you're standing and which way you're looking, then the continent, then the
-  country.
-- Finding it with the first pin is worth 5,000, and each one after that 1,000 less. Never finding it brings
-  up to 1,000, by how near the closest pin was.
-- Then the line runs from the last pin to the place, the view gets its name, and the result says where you
-  were standing.
-
-**Files**
-
-- [scripts/lay-of-the-land-places.mjs](../scripts/lay-of-the-land-places.mjs): the 114 places and one for
-  the card. Each is a Wikipedia page for the thing and a way to stand: a compass bearing and distance from
-  it, or a second page (Tunnel View, Mather Point, Perast).
-- [scripts/build-lay-of-the-land.mjs](../scripts/build-lay-of-the-land.mjs)
-  (`npm run build:lay-of-the-land`): finds the viewpoint, draws the picture and, with `-- --write`, writes
-  the rounds. `-- --sheets <dir>` makes contact sheets, twelve views to a sheet.
-- [src/lib/hobbies/lay-of-the-land-core.ts](../src/lib/hobbies/lay-of-the-land-core.ts) has the rules and
-  [lay-of-the-land.ts](../src/lib/hobbies/lay-of-the-land.ts) the page.
-- `public/lay-of-the-land/v1/`: the pictures, one byte a pixel, 2.1 MB in all, under names that say
-  nothing. The page colors them for the theme ([real-view.ts](../src/lib/hobbies/real-view.ts)).
-
-**The viewpoint.** Coordinates come from Wikipedia, or Wikidata where the page has none, and the thing's top
-is the highest ground near them. The builder then tries 29 to 49 spots round where you're meant to stand and
-scores each: the top has to clear what's in front of it, and low, open ground beats a hillside with a wall
-beside it. `fix` keeps you exactly on a named lookout. [real-view.mjs](../scripts/real-view.mjs) draws what's
-there, the engine behind How high's answer. Low things are looked at closer before they're stretched, and
-never more than 1.4 times, since a shape people know can't take it.
-
-**Look at every picture.** About 140 were drawn and 27 thrown out: too small for terrain at 30 yards a pixel
-(Masada, Sigiriya, the pyramids of Giza), or a hillside that could be anywhere. Lake Atitlán had a tower
-a thousand feet tall in it from a bad patch of the terrain tiles, and Denali a spike on its summit.
-`despike` takes those out, and it's only on for this builder, so nothing already published changes. Every
-place was also checked against Natural Earth's borders to be in the country it says, and a test catches
-one that lands on the wrong continent.
-
-**The days.** 114 views run to April 21, 2027 and then come round again. The first week was picked by hand
-(`FIRST`), and after that continents take turns. A build keeps the order there is and puts new places on the
-end.
-
-Browsers keep the pictures for good (`staticwebapp.config.json`), so changing one that's been published means
-a new `VERSION` in the builder, which gives them all a new folder.
-
-On a laptop the view is over the map, with the keys on the left. On a phone they stack. The view always
-shows whole pixels of its own, two or three of the screen's to one of its own on a laptop, and crops its
-sides to fit. The attribution both data sets ask for is under "Where the view comes from" on the result. The
-plate is Mount Hood through the same engine (`"kind": "view"` in the stipple-plates skill), kept out of the
-rounds so the card gives none away. It has no opening scene yet.
 
 ---
 

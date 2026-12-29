@@ -1182,47 +1182,6 @@ def borders_field(cfg, W, H, dark):
     return np.clip(rho, 0, 0.96).astype(np.float32)
 
 
-def view_field(cfg, W, H, dark):
-    """A real view as Lay of the land draws it, in the plates' pen: `view` is
-    a place in scripts/lay-of-the-land-places.mjs, drawn first with
-    `node scripts/build-lay-of-the-land.mjs <view>`. `ink` is how dark each kind
-    of ground is, `x` and `w` the part of the picture shown (its columns), and
-    the sides and foot fade into the paper."""
-    from pathlib import Path
-
-    work = Path.home() / ".cache/puzzles/lay-of-the-land"
-    made = json.loads((work / f"{cfg['view']}.json").read_text())
-    px = np.frombuffer((work / f"{cfg['view']}.bin").read_bytes(), np.uint8).reshape(cfg["size"][::-1])
-    w = cfg["w"]
-    h = int(round(w * H / W))
-    x0 = cfg["x"] - w // 2
-    y1 = cfg.get("foot", px.shape[0])
-    px = px[max(0, y1 - h) : y1, x0 : x0 + w]
-    kind, light, haze = px >> 5, (px >> 3) & 3, px & 7
-    ink = np.zeros(8, np.float32)
-    for i, k in enumerate(made["kinds"]):
-        ink[i + 1] = cfg["ink"].get(k, 0.4)
-    land = (kind > 0).astype(np.float32)
-    tone = ink[kind] * (1.26 - 0.17 * light) * (1 - 0.05 * haze)
-
-    def up(a):
-        big = cv2.resize(a.astype(np.float32), (W, int(round(px.shape[0] * W / w))), interpolation=cv2.INTER_CUBIC)
-        out = np.zeros((H, W), np.float32)
-        out[H - big.shape[0] :] = big[-H:]
-        return cv2.GaussianBlur(out, (0, 0), 0.0016 * W)
-
-    LANDED, TONE = np.clip(up(land), 0, 1), np.clip(up(tone * land), 0, 1)
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    side = np.clip(np.minimum(xx, W - 1 - xx) / (cfg.get("sides", 0.16) * W), 0, 1)
-    foot = np.clip((H - 1 - yy) / (cfg.get("fade", 0.3) * H), 0, 1)
-    fade = (side * foot) ** 1.2
-    ridge = rim((LANDED > 0.5).astype(np.float32), 1.2)
-    if dark:
-        rho = LANDED * (0.05 + 0.6 * np.clip(1 - 2.3 * TONE, 0, 1) ** 1.7)
-        return np.clip((rho + 0.35 * ridge) * fade, 0, 0.9).astype(np.float32)
-    return np.clip((TONE + 0.45 * ridge) * fade, 0, 0.92).astype(np.float32)
-
-
 def ranks_field(cfg, W, H, dark):
     """A list of ten as ten round columns, the first the tallest, each as high
     as its number in `values`: lit from the left, with the shadow it throws on
@@ -1506,8 +1465,6 @@ def field(cfg, W, H, dark, r0=1.25):
         return borders_field(cfg, W, H, dark)
     if cfg.get("kind") == "section":
         return section_field(cfg, W, H, dark)
-    if cfg.get("kind") == "view":
-        return view_field(cfg, W, H, dark)
     if cfg.get("kind") == "ranks":
         return ranks_field(cfg, W, H, dark)
     if cfg.get("kind") == "map":

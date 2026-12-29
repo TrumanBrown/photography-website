@@ -68,7 +68,6 @@ const VERBS: Record<string, string> = {
   "good-neighbors": "Name the country",
   "state-lines": "Name the state",
   "top-ten": "Name all ten",
-  "lay-of-the-land": "Pin the view",
   "what-was-that": "Take a guess",
   "leaf-or-bug": "Take a look",
   "sea-to-everest": "Start climbing",

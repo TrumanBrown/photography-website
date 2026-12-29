@@ -22,6 +22,3 @@ src/lib/hobbies/state-lines-shapes
 # Generated Top ten lists, and the file they're built from, one item a line.
 src/lib/hobbies/top-ten.json
 scripts/top-ten-lists.json
-
-# Generated Lay of the land rounds.
-src/lib/hobbies/lay-of-the-land.json
