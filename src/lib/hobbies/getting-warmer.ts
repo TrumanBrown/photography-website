@@ -430,7 +430,8 @@ export async function initGettingWarmer(root: HTMLElement): Promise<void> {
         ? card.offsetTop - h - clear
         : root.clientHeight - h - clear;
     const y = top < roof ? Math.min(at.y + up, floor) : top;
-    tag.el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+    // `translate`, so the pop's `scale` works on the label and not on its place.
+    tag.el.style.translate = `${Math.round(x)}px ${Math.round(y)}px`;
   }
   /** Put a country's name and miles up on the globe, in place of the last. */
   function showTag(c: string, animate: boolean): void {
