@@ -1127,8 +1127,10 @@ export async function initBorders(
     if (ownEl) ownEl.hidden = false;
     for (const n of near) n.el.hidden = false;
     spread();
-    // The neighbors' labels are kept off the panels by where they're put.
-    if (pins.length) taken.push(...panels().map((el) => rectOf(el, 4)));
+    // While the borders are asked for, their labels keep off the panels by where
+    // they're put. The map moves in after that.
+    const bordersOver = pins.length > 0 || inCities();
+    if (bordersOver) taken.push(...panels().map((el) => rectOf(el, 4)));
     const dots = pins.map((pin) => boxFor(pin.dot, pin.at, pin.off));
     pins.forEach((pin, i) => {
       const others = dots.filter((_, k) => k !== i);
@@ -1199,6 +1201,9 @@ export async function initBorders(
       };
       if (set("full") || set("short") || set("number")) continue;
       n.nudge = { x: 0, y: 0, line: false };
+      // Its number has to show while the borders are being named. After that a
+      // city's name matters more, and the card has the neighbors' colors.
+      if (bordersOver) n.el.textContent = "";
     }
     placeTags();
   }
