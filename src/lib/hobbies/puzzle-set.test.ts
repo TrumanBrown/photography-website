@@ -5,6 +5,7 @@ import { CAPS as DOWNSTREAM_CAPS } from "./downstream-core";
 import {
   COUNTRIES,
   MAX_SCORE as NEIGHBORS_MAX,
+  maxOf,
   STATES,
 } from "./good-neighbors-core";
 import { MAX_SCORE as WARMER_MAX, WARMER } from "./getting-warmer-core";
@@ -58,7 +59,7 @@ describe("today's set", () => {
       "how-high": MAX_SCORE,
       downstream: DOWNSTREAM_CAPS[0],
       "good-neighbors": NEIGHBORS_MAX,
-      "state-lines": NEIGHBORS_MAX,
+      "state-lines": maxOf({ cities: true }),
       "top-ten": TOP_TEN_MAX,
       "getting-warmer": WARMER_MAX,
       "on-the-spot": SPOT_MAX,
@@ -108,7 +109,7 @@ describe("the next one to play", () => {
 describe("sharing them all", () => {
   it("has a square, a score each, the total and where to play", () => {
     expect(totalOf(ALL)).toBe(31130);
-    expect(BEST).toBe(46000);
+    expect(BEST).toBe(47000);
     expect(setText(ALL, new Date(2026, 11, 24))).toBe(
       [
         "Today's nine puzzles, December 24",
@@ -122,7 +123,7 @@ describe("sharing them all", () => {
         "Top ten 3,900",
         "Getting warmer 3,250",
         "On the spot 4,200",
-        "Total 31,130 / 46,000",
+        "Total 31,130 / 47,000",
         "trumanbrown.com/hobbies",
       ].join("\n"),
     );

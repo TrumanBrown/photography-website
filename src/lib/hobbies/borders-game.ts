@@ -6,7 +6,8 @@
  * wrong one placed round the outline on the side it's on, with how far off it
  * is. Then the sea opens up, the outline turns out to be sitting in the world,
  * and the countries it touches are dark shapes round it with numbers on. Name
- * them in any order; three wrong ones end it.
+ * them in any order; three wrong ones end it. A state then has two cities to
+ * name, its capital and its biggest, and each one's pin drops where it is.
  *
  * Today's country is the same for everyone. More countries keeps dealing from
  * the rest, leaving out the ones the daily list is about to play.
@@ -70,6 +71,8 @@ import {
   wrongSound,
 } from "./puzzle-sound";
 import {
+  CITY_KEYS,
+  CITY_TRIES,
   MISSES,
   MISS_COST,
   TRIES,
@@ -78,6 +81,7 @@ import {
   WAYS,
   fill,
   fresh,
+  maxOf,
   mixAffine,
   moreOrder,
   named,
@@ -92,6 +96,7 @@ import {
   todays,
   unpackShape,
   type Affine,
+  type CityKey,
   type Data,
   type Game,
   type Name,
@@ -101,8 +106,17 @@ import {
   type Round,
   type Shape,
   type State,
-  type Suggestion,
 } from "./good-neighbors-core";
+import {
+  findCity,
+  idOf,
+  judge,
+  offerCities,
+  openBook,
+  type Book,
+  type PackedCities,
+  type PackedElsewhere,
+} from "./state-cities";
 import { count, miles } from "../units";
 import { initUnderlineTabs, prefersReducedMotion } from "../motion";
 import { covered, whenUncovered } from "../covered";
@@ -113,6 +127,8 @@ export interface Setup {
   data: Data;
   /** One round's shapes, by its id. */
   shapeOf: (id: string) => Promise<PackedShape>;
+  /** For states: that round's cities, and the bigger ones everywhere. */
+  citiesOf?: (id: string) => Promise<[PackedCities, PackedElsewhere]>;
 }
 
 type Mode = "daily" | "more";
@@ -153,6 +169,20 @@ interface Neighbor {
   el: HTMLElement;
   row: HTMLElement | null;
 }
+interface Shift {
+  x: number;
+  y: number;
+}
+const plus = (a: Shift, b: Shift): Shift => ({ x: a.x + b.x, y: a.y + b.y });
+/** One of a state's two cities on the map: a square where it is, and its name. */
+interface Pin {
+  at: [number, number];
+  dot: HTMLElement;
+  tag: HTMLElement;
+  /** Its name's place beside it, and how far it's moved off a city next door. */
+  by: Shift;
+  off: Shift;
+}
 interface Marker {
   c: string;
   off: Off;
@@ -179,6 +209,19 @@ const hash = (x: number, y: number): number => {
   return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
 };
 
+/** What marks each city: the star a map gives a capital, and a skyline. */
+const CITY_ART: Record<CityKey, string> = {
+  capital:
+    "M4 0h1v3h4v1h-1v1h-1v1h1v3h-1v-1h-1v-1h-3v1h-1v1h-1v-3h1v-1h-1v-1h-1v-1h4z",
+  biggest: "M0 4h2v5h-2zM3 0h3v9h-3zM7 3h2v6h-2z",
+};
+const cityArt = (key: CityKey): string =>
+  `<svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="${CITY_ART[key]}"/></svg>`;
+const CITY_LABEL: Record<CityKey, string> = {
+  capital: "Capital",
+  biggest: "Biggest city",
+};
+
 /** An arrow for each eighth of the compass, drawn on a 7-pixel grid. */
 const STRAIGHT = "M3 0h1v1h1v1h1v1h1v1h-2v3h-3v-3h-2v-1h1v-1h1v-1h1z";
 const SLANT = "M2 0h5v5h-1v-1h-1v1h-1v1h-1v1h-2v-2h1v-1h1v-1h1v-1h-2z";
@@ -187,7 +230,7 @@ const arrow = (way: number): string =>
 
 export async function initBorders(
   root: HTMLElement,
-  { game, data, shapeOf }: Setup,
+  { game, data, shapeOf, citiesOf }: Setup,
 ): Promise<void> {
   const { slug, noun, nouns } = game;
   const STORE = `${slug}-v1`;
@@ -247,6 +290,10 @@ export async function initBorders(
   let st: State = stateOf(round, p);
   let near: Neighbor[] = [];
   let markers: Marker[] = [];
+  let pins: Pin[] = [];
+  /** The cities that can be typed, once they're in. */
+  let book: Book | null = null;
+  let booked: Promise<void> = Promise.resolve();
   /** Bumped by every new round, so the last one's motion stops touching this one. */
   let gen = 0;
   let more: MoreSaved = { ...readMore(null, day), current: null };
@@ -264,9 +311,16 @@ export async function initBorders(
   let laid: { stage: Affine; map: Affine } | null = null;
   /** How far above its place a new outline still is as it drops in, CSS px. */
   let lift = 0;
-  let hit: { at: number; tier: 0 | 1 | 2 | 3 | 4 } | null = null;
+  let hit: {
+    at: number;
+    tier: 0 | 1 | 2 | 3 | 4;
+    /** Where it spreads from, when that isn't the middle of the outline. */
+    spot?: [number, number];
+  } | null = null;
   let ownSpot: [number, number] | null = null;
   let ownEl: HTMLElement | null = null;
+  /** How far that's moved over for the cities, or null when it doesn't fit. */
+  let ownBy: { x: number; y: number } | null = { x: 0, y: 0 };
   let ready = false;
 
   /* ------------------------------------------------------------ the map */
@@ -436,8 +490,9 @@ export async function initBorders(
     if (hit) {
       const plan = planForTier(hit.tier);
       const ms = t - hit.at;
-      const c = middleOf(T);
-      const reach = Math.min(W, H) * 0.42;
+      const on = hit.spot && m.project(...hit.spot);
+      const c = on ? { x: on.x * s, y: on.y * s } : middleOf(T);
+      const reach = Math.min(W, H) * (on ? 0.2 : 0.42);
       for (const k of ripplesAt(plan, ms))
         ripple(
           f,
@@ -753,6 +808,19 @@ export async function initBorders(
   }
   const frameWorld = (r: Rect, animate: boolean, ms = PULL_MS) =>
     m.fit(aroundBox(), { animate, ms, room: insets(r), free: true });
+  /** Closer in on the state itself, while it's its cities that are asked for. */
+  function frameState(animate: boolean): Promise<unknown> {
+    const { w, e, s, n } = shape!.box;
+    const mx = (e - w) * 0.05;
+    const my = (n - s) * 0.05;
+    return Promise.resolve(
+      m.fit(
+        { w: w - mx, e: e + mx, s: s - my, n: n + my },
+        { animate, ms: PULL_MS, room: insets(playRoom()), free: true },
+      ),
+    );
+  }
+  const inCities = () => st.stage === "capital" || st.stage === "biggest";
 
   /* ------------------------------------------------------------ labels */
 
@@ -877,6 +945,18 @@ export async function initBorders(
     );
   }
 
+  /** Everything that's up over the map. */
+  const panels = () =>
+    [
+      title,
+      score,
+      foot,
+      card,
+      zoom,
+      ...ui.querySelectorAll<HTMLElement>(".dl-banner"),
+      // The card is laid out before it's shown, and the labels have to know.
+    ].filter((el) => (el === card ? !card.hidden : showing(el)));
+
   /**
    * Where each label goes: well inside the part of its country that's on
    * screen and clear of the panels, and near the border.
@@ -896,16 +976,7 @@ export async function initBorders(
     };
     for (let y = Math.ceil(y0 * s); y < y1 * s; y++)
       free.fill(1, y * W + Math.ceil(x0 * s), y * W + Math.floor(x1 * s));
-    const over = [
-      title,
-      score,
-      foot,
-      card,
-      zoom,
-      ...ui.querySelectorAll<HTMLElement>(".dl-banner"),
-    ];
-    for (const el of over) {
-      if (!showing(el)) continue;
+    for (const el of panels()) {
       const r = rectOf(el, 12);
       for (
         let y = Math.max(0, Math.floor(r.y0 * s));
@@ -996,6 +1067,22 @@ export async function initBorders(
       : [{ x: 0, y: 0 }],
   );
 
+  /** Two cities side by side (Minneapolis and St. Paul) each keep a square. */
+  function spread(): void {
+    for (const pin of pins) pin.off = { x: 0, y: 0 };
+    if (pins.length < 2) return;
+    const [a, b] = pins.map((pin) => m.project(...pin.at));
+    const need = pins[0].dot.offsetWidth + 7;
+    const [dx, dy] = [b.x - a.x, b.y - a.y];
+    // They're squares, so clear one way is clear.
+    const wide = Math.abs(dx) >= Math.abs(dy);
+    const short = need - Math.max(Math.abs(dx), Math.abs(dy));
+    if (short <= 0) return;
+    const by = ((wide ? dx : dy) < 0 ? -1 : 1) * (short / 2);
+    pins[0].off = wide ? { x: -by, y: 0 } : { x: 0, y: -by };
+    pins[1].off = wide ? { x: by, y: 0 } : { x: 0, y: by };
+  }
+
   /**
    * Fit the labels: a whole name where there's room for one, or a short one,
    * or the number. One in another's way moves over within its own country, and
@@ -1018,14 +1105,14 @@ export async function initBorders(
         y1: at.y + by.y + h / 2 + 4,
       };
     };
+    const meet = (a: Rect, b: Rect) =>
+      a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
     const clear = (b: Rect) =>
       b.x0 > -2 &&
       b.y0 > -2 &&
       b.x1 < m.width + 2 &&
       b.y1 < m.height + 2 &&
-      !taken.some(
-        (o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0,
-      );
+      !taken.some((o) => meet(b, o));
     const s = canvas.width / m.width;
     const over = (spot: [number, number], by: { x: number; y: number }) => {
       const at = m.project(...spot);
@@ -1035,7 +1122,55 @@ export async function initBorders(
         ? 0
         : ids[y * canvas.width + x];
     };
-    if (ownEl && ownSpot) taken.push(boxFor(ownEl, ownSpot));
+    // One that's hidden has no size, and would fit anywhere.
+    for (const pin of pins) pin.dot.hidden = pin.tag.hidden = false;
+    if (ownEl) ownEl.hidden = false;
+    for (const n of near) n.el.hidden = false;
+    spread();
+    // The neighbors' labels are kept off the panels by where they're put.
+    if (pins.length) taken.push(...panels().map((el) => rectOf(el, 4)));
+    const dots = pins.map((pin) => boxFor(pin.dot, pin.at, pin.off));
+    pins.forEach((pin, i) => {
+      const others = dots.filter((_, k) => k !== i);
+      const w = (pin.tag.offsetWidth + pin.dot.offsetWidth) / 2 + 5;
+      const h = (pin.tag.offsetHeight + pin.dot.offsetHeight) / 2 + 5;
+      const ways = [
+        { x: w, y: 0 },
+        { x: -w, y: 0 },
+        { x: 0, y: -h },
+        { x: 0, y: h },
+        { x: w, y: -h },
+        { x: -w, y: -h },
+        { x: w, y: h },
+        { x: -w, y: h },
+      ];
+      pin.by =
+        ways.find((by) => {
+          const b = boxFor(pin.tag, pin.at, plus(by, pin.off));
+          return clear(b) && !others.some((o) => meet(b, o));
+        }) ?? ways[0];
+      pin.by = plus(pin.by, pin.off);
+      taken.push(boxFor(pin.tag, pin.at, pin.by));
+    });
+    taken.push(...dots);
+    ownBy = { x: 0, y: 0 };
+    if (ownEl && ownSpot && pins.length) {
+      // Its own name makes room for its cities: over a little, or under a
+      // small state, or away if there's nowhere for it.
+      const step = phone() ? 13 : 20;
+      const from = m.project(...ownSpot);
+      const { w, e, s: south } = shape!.box;
+      const foot = m.project((w + e) / 2, south);
+      const under = {
+        x: foot.x - from.x,
+        y: foot.y - from.y + ownEl.offsetHeight / 2 + 10,
+      };
+      ownBy =
+        [...SHIFTS.map((k) => ({ x: k.x * step, y: k.y * step })), under].find(
+          (by) => clear(boxFor(ownEl!, ownSpot!, by)),
+        ) ?? null;
+    }
+    if (ownEl && ownSpot && ownBy) taken.push(boxFor(ownEl, ownSpot, ownBy));
     // The smallest countries first: a big one has room to move over.
     const order = near
       .map((n, i) => ({ n, i }))
@@ -1065,6 +1200,7 @@ export async function initBorders(
       if (set("full") || set("short") || set("number")) continue;
       n.nudge = { x: 0, y: 0, line: false };
     }
+    placeTags();
   }
   function settleTags(): void {
     if (!shape || view.open < 1) return;
@@ -1079,15 +1215,19 @@ export async function initBorders(
       spot: [number, number] | null,
       by = { x: 0, y: 0 },
     ) => {
-      el.hidden = !on || !spot || !el.textContent;
+      el.hidden = !on || !spot || !el.childNodes.length;
       if (el.hidden || !spot) return;
       const at = m.project(...spot);
       const [w, h] = [el.offsetWidth, el.offsetHeight];
       move(el, at.x + by.x - w / 2, at.y + by.y - h / 2);
     };
     for (const n of near) place(n.el, n.spot, n.nudge);
+    for (const pin of pins) {
+      place(pin.dot, pin.at, pin.off);
+      place(pin.tag, pin.at, pin.by);
+    }
     if (!ownEl) return;
-    if (on) place(ownEl, ownSpot);
+    if (on) place(ownEl, ownBy && ownSpot, ownBy ?? undefined);
     else if (stage) {
       // It goes with the outline as that settles into the map.
       const from = middleOf(stage);
@@ -1121,21 +1261,39 @@ export async function initBorders(
     `${n} ${n === 1 ? one : many}`;
 
   /** The line over the hand: what to do, or how the last guess went. */
+  function asking(): string {
+    switch (st.stage) {
+      case "name":
+        return `What ${noun} is this?`;
+      case "capital":
+        return `What's the capital of ${answer.n}?`;
+      case "biggest":
+        return `What's the biggest city in ${answer.n}?`;
+      default:
+        return `Name ${round.n.length === 1 ? `the ${noun}` : `the ${round.n.length} ${nouns}`} ${answer.n} touches`;
+    }
+  }
+  /** Guesses, or misses, left in what's being asked, and how many it started with. */
+  function chances(): [left: number, most: number] {
+    if (st.cities && inCities())
+      return [
+        CITY_TRIES - st.cities[st.stage as CityKey].wrong.length,
+        CITY_TRIES,
+      ];
+    return st.known
+      ? [MISSES - st.misses.length, MISSES]
+      : [TRIES - st.wrong.length, TRIES];
+  }
   function tell(text?: string): void {
-    say.textContent =
-      text ??
-      (st.known
-        ? `Name ${round.n.length === 1 ? `the ${noun}` : `the ${round.n.length} ${nouns}`} ${answer.n} touches`
-        : `What ${noun} is this?`);
-    const left = st.known ? MISSES - st.misses.length : TRIES - st.wrong.length;
-    const most = st.known ? MISSES : TRIES;
+    say.textContent = text ?? asking();
+    const [left, most] = chances();
     lives.innerHTML = Array.from(
       { length: most },
       (_, i) => `<i${i < left ? "" : ' class="is-gone"'}></i>`,
     ).join("");
     lives.setAttribute(
       "aria-label",
-      st.known
+      st.stage === "borders"
         ? `${plural(left, "miss", "misses")} left`
         : `${plural(left, "guess", "guesses")} left`,
     );
@@ -1205,6 +1363,45 @@ export async function initBorders(
     n.row.innerHTML = `<span class="gn-n">${i + 1}</span><b>${n.look === "dark" ? "" : esc(n.name.s ?? n.name.n)}</b>${n.look === "dark" ? '<span class="dl-sr">not named yet</span>' : ""}`;
   }
 
+  /** The two cities to name, in place of the borders. */
+  function dealCities(animate: boolean): void {
+    slots.className = "gn-slots is-cities";
+    slots.setAttribute("aria-label", `Cities in ${answer.n}`);
+    slots.innerHTML = "";
+    CITY_KEYS.forEach((key, i) => {
+      const li = document.createElement("li");
+      slots.append(li);
+      fillCity(key);
+      if (animate && !reduced())
+        li.animate(
+          [
+            { transform: "translateY(14px)", opacity: 0 },
+            { transform: "translateY(-2px)", opacity: 1, offset: 0.7 },
+            { transform: "none", opacity: 1 },
+          ],
+          {
+            duration: 180,
+            delay: i * 60,
+            easing: "steps(5, end)",
+            fill: "backwards",
+          },
+        );
+    });
+  }
+  function fillCity(key: CityKey): HTMLElement {
+    const li = slots.children[CITY_KEYS.indexOf(key)] as HTMLElement;
+    const { over, right } = st.cities![key];
+    li.className = over
+      ? right
+        ? "is-found"
+        : "is-missed"
+      : st.stage === key
+        ? "is-asked"
+        : "";
+    li.innerHTML = `<span class="gn-n">${cityArt(key)}</span><small>${CITY_LABEL[key]}</small><b>${over ? esc(round.cities![key].n) : ""}</b>${over ? "" : '<span class="dl-sr">not named yet</span>'}`;
+    return li;
+  }
+
   /** The price pops off the thing it was paid for. */
   function pop(host: HTMLElement, text: string): void {
     if (reduced()) return;
@@ -1246,7 +1443,7 @@ export async function initBorders(
 
   /* ------------------------------------------------------------ typing */
 
-  let offers: Suggestion[] = [];
+  let offers: { n: string; via?: string }[] = [];
   let at = -1;
   const used = (): Set<string> =>
     st.known
@@ -1281,11 +1478,26 @@ export async function initBorders(
   }
   function offer(): void {
     const text = input.value;
-    offers = suggest(text, data.names, used(), phone() ? 4 : 6);
+    const most = phone() ? 4 : 6;
+    const cities = inCities();
+    offers = !cities
+      ? suggest(text, data.names, used(), most).map(({ name, via }) => ({
+          n: name.n,
+          via,
+        }))
+      : book
+        ? offerCities(text, book, round.cities!.capital.n, most, tried()).map(
+            (c) => ({
+              n: c.in ? idOf(c) : c.n,
+              via: undefined,
+            }),
+          )
+        : [];
     goBtn.disabled = !text.trim() || busy;
     if (!offers.length) {
-      const known = named(text, data.names);
       shut();
+      if (cities) return tell();
+      const known = named(text, data.names);
       if (text.trim().length >= 3 && !busy)
         tell(
           known ? `You've had ${known.n} already` : `No ${noun} by that name`,
@@ -1295,8 +1507,8 @@ export async function initBorders(
     tell();
     listEl.innerHTML = offers
       .map(
-        ({ name, via }, i) =>
-          `<li role="option" id="gn-opt-${i}" aria-selected="false" data-i="${i}">${esc(name.n)}${via ? `<small>${esc(via)}</small>` : ""}</li>`,
+        ({ n, via }, i) =>
+          `<li role="option" id="gn-opt-${i}" aria-selected="false" data-i="${i}">${esc(n)}${via ? `<small>${esc(via)}</small>` : ""}</li>`,
       )
       .join("");
     listEl.hidden = false;
@@ -1319,7 +1531,7 @@ export async function initBorders(
       e.stopPropagation();
       shut();
     } else if (e.key === "Tab" && at >= 0 && offers.length) {
-      input.value = offers[at].name.n;
+      input.value = offers[at].n;
       shut();
     }
   });
@@ -1328,7 +1540,7 @@ export async function initBorders(
   listEl.addEventListener("click", (e) => {
     const li = (e.target as Element).closest<HTMLElement>("li");
     if (!li) return;
-    take(offers[Number(li.dataset.i)].name.n);
+    take(offers[Number(li.dataset.i)].n);
   });
   /** Put a name in the field, ready to guess. */
   function take(name: string): void {
@@ -1343,19 +1555,23 @@ export async function initBorders(
     e.preventDefault();
     if (busy || st.done) return;
     const typed = input.value;
+    if (inCities()) return void guessCity(typed);
     // The whole name goes straight in. Part of one becomes the name that's
     // pointed at, so a guess is never a surprise.
     const whole = named(typed, data.names);
     if (whole && !used().has(whole.c)) return guess(whole.c);
     if (whole) return tell(`You've had ${whole.n} already`);
-    if (offers.length) return take(offers[Math.max(0, at)].name.n);
+    if (offers.length) return take(offers[Math.max(0, at)].n);
     tell(typed.trim() ? `No ${noun} by that name` : undefined);
-    if (!reduced())
-      input.parentElement!.animate(
-        [0, -6, 6, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` })),
-        { duration: 240, easing: "steps(6, end)" },
-      );
+    shakeBox();
   });
+  function shakeBox(): void {
+    if (reduced()) return;
+    input.parentElement!.animate(
+      [0, -6, 6, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+      { duration: 240, easing: "steps(6, end)" },
+    );
+  }
 
   /* ------------------------------------------------------------ guessing */
 
@@ -1482,15 +1698,205 @@ export async function initBorders(
       setWorth(st.upTo, true);
       tell(`${name.n} doesn't touch ${answer.n}`);
       announce.textContent = `${say.textContent}. ${plural(MISSES - st.misses.length, "miss", "misses")} left.`;
-      if (!reduced())
-        foot.querySelector(".gn-hand")!.animate(
-          [0, -8, 8, -4, 4, 0].map((x) => ({
-            transform: `translateX(${x}px)`,
-          })),
-          { duration: 260, easing: "steps(6, end)" },
-        );
+      shakeHand();
     }
-    if (st.done) void finish(true);
+    if (st.stage !== "borders") void leaveBorders();
+  }
+  function shakeHand(): void {
+    if (reduced()) return;
+    foot.querySelector(".gn-hand")!.animate(
+      [0, -8, 8, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+      { duration: 260, easing: "steps(6, end)" },
+    );
+  }
+
+  /* ------------------------------------------------------------ the cities */
+
+  /** Names already tried at the city being asked for. */
+  const tried = (): Set<string> =>
+    new Set(inCities() ? st.cities![st.stage as CityKey].wrong : []);
+
+  /** Fetch a state's cities ahead of the question, and again if that failed. */
+  function openCities(): Promise<void> {
+    const g = gen;
+    if (!citiesOf || !round.cities) return Promise.resolve();
+    return citiesOf(round.id).then(
+      ([here, far]) => {
+        if (g === gen) book = openBook(round.c, here, far, data.names);
+      },
+      () => undefined,
+    );
+  }
+
+  /** The borders are over: on to a state's cities, or the answer. */
+  async function leaveBorders(): Promise<void> {
+    if (!st.cities || st.done) return finish(true);
+    const g = gen;
+    busy = true;
+    showBtn.disabled = goBtn.disabled = true;
+    if (touch.matches) input.blur();
+    await showMissed(true);
+    if (g !== gen) return;
+    await booked;
+    if (g !== gen) return;
+    if (!book) await (booked = openCities());
+    if (g !== gen) return;
+    dealCities(true);
+    tell();
+    await nextFrame();
+    sizeUp();
+    await nextFrame();
+    if (g !== gen) return;
+    await frameState(!reduced());
+    if (g !== gen) return;
+    settleTags();
+    askNext();
+  }
+  /** Open the box again for the city that's asked for now. */
+  function askNext(): void {
+    busy = false;
+    for (const key of CITY_KEYS) fillCity(key);
+    tell();
+    syncEntry();
+    announce.textContent = asking();
+    if (!touch.matches) input.focus({ preventScroll: true });
+  }
+
+  function guessCity(typed: string): void {
+    const key = st.stage as CityKey;
+    const text = typed.trim();
+    if (!text) return shakeBox();
+    if (!book) {
+      tell("The list of cities didn't load. Reload the page to try again.");
+      return;
+    }
+    const c = findCity(text, book);
+    if (!c) {
+      // Part of a name becomes the one that's pointed at, as with the states.
+      if (offers.length) return take(offers[Math.max(0, at)].n);
+      tell(`No city called ${text.slice(0, 26)} in ${answer.n}`);
+      announce.textContent = say.textContent;
+      return shakeBox();
+    }
+    const id = idOf(c);
+    if (tried().has(id)) return tell(`You've had ${c.n} already`);
+    const what = judge(c, key, round, answer.n, (s) => nameOf(s).n);
+    input.value = "";
+    shut();
+    goBtn.disabled = true;
+    if (what.how === "free") {
+      pickSound(0);
+      tell(what.say);
+      announce.textContent = `${what.say}. That one costs nothing.`;
+    } else {
+      const had = p.cities?.[key] ?? { tries: [], shown: false };
+      p = {
+        ...p,
+        cities: { ...p.cities, [key]: { ...had, tries: [...had.tries, id] } },
+      };
+      st = stateOf(round, p);
+      save();
+      if (what.how === "right") {
+        lockSound();
+        return void landCity(key);
+      }
+      wrongSound();
+      pop(lives, `\u2212${MISS_COST}`);
+      setWorth(st.upTo, true);
+      shakeHand();
+      const { over } = st.cities![key];
+      // The next question's guesses aren't up yet: this one's are all gone.
+      tell(over ? `${what.say}, and that's all three` : what.say);
+      if (over) lives.innerHTML = '<i class="is-gone"></i>'.repeat(CITY_TRIES);
+      announce.textContent = `${say.textContent}. ${over ? "" : `${plural(chances()[0], "guess", "guesses")} left.`}`;
+      if (over) return void landCity(key, 1200);
+    }
+    if (!touch.matches) input.focus({ preventScroll: true });
+  }
+
+  /** Put a city on the map. The capital and the biggest can be the same one. */
+  function addPin(key: CityKey): { pin: Pin; again: boolean } {
+    const { n, at } = round.cities![key];
+    const { right } = st.cities![key];
+    const had = pins.find((x) => x.tag.textContent === n);
+    if (had) {
+      if (right) had.dot.classList.remove("is-missed");
+      return { pin: had, again: true };
+    }
+    const dot = document.createElement("span");
+    dot.className = `gn-dot${right ? "" : " is-missed"}`;
+    dot.innerHTML = cityArt(key);
+    const tag = document.createElement("span");
+    tag.className = "gn-tag gn-town dl-px15";
+    tag.textContent = n;
+    labels.append(dot, tag);
+    const pin: Pin = { at, dot, tag, by: { x: 0, y: 0 }, off: { x: 0, y: 0 } };
+    pins.push(pin);
+    return { pin, again: false };
+  }
+
+  /** The answer to one of the two: its pin drops, then the next question. */
+  async function landCity(key: CityKey, after = 0): Promise<void> {
+    const g = gen;
+    const live = () => g === gen;
+    const city = round.cities![key];
+    const { right, wrong } = st.cities![key];
+    busy = true;
+    showBtn.disabled = goBtn.disabled = true;
+    if (after) await wait(after);
+    if (!live()) return;
+    const { pin, again } = addPin(key);
+    const same = again ? " again" : "";
+    const size = city.p ? `, with ${count(city.p)} people` : "";
+    tell(
+      right
+        ? `${city.n}${same}${size || ", yes"}`
+        : `It's ${city.n}${same}${size}`,
+    );
+    announce.textContent = say.textContent;
+    setWorth(st.upTo, true);
+    fitTags();
+    placeTags();
+    bump(fillCity(key));
+    const tier = right ? (wrong.length ? 3 : 4) : 0;
+    if (!reduced()) {
+      const down = pin.dot.style.transform;
+      pin.dot.animate(
+        [
+          { transform: `${down} translateY(-46px)`, opacity: 0 },
+          { transform: `${down} translateY(-30px)`, opacity: 1, offset: 0.25 },
+          { transform: down, opacity: 1, offset: 0.7 },
+          { transform: `${down} scale(1.25, 0.75)`, opacity: 1, offset: 0.82 },
+          { transform: down, opacity: 1 },
+        ],
+        { duration: 300, easing: "steps(9, end)", fill: "backwards" },
+      );
+      if (!again) {
+        const to = pin.tag.style.transform;
+        pin.tag.animate(
+          [
+            { transform: `${to} scale(1.6)`, opacity: 0 },
+            { transform: `${to} scale(0.92)`, opacity: 1, offset: 0.6 },
+            { transform: to, opacity: 1 },
+          ],
+          {
+            duration: 200,
+            delay: 230,
+            easing: "steps(5, end)",
+            fill: "backwards",
+          },
+        );
+      }
+      await wait(210);
+      if (!live()) return;
+      hit = { at: now(), tier, spot: city.at };
+    }
+    hitSound(tier);
+    m.redraw();
+    await wait(st.done ? 1250 : 1050);
+    if (!live()) return;
+    if (st.done) return finish(true);
+    askNext();
   }
 
   showBtn.addEventListener("click", () => {
@@ -1501,11 +1907,20 @@ export async function initBorders(
       st = stateOf(round, p);
       save();
       void reveal();
+    } else if (inCities()) {
+      const key = st.stage as CityKey;
+      const tries = p.cities?.[key]?.tries ?? [];
+      p = { ...p, cities: { ...p.cities, [key]: { tries, shown: true } } };
+      st = stateOf(round, p);
+      save();
+      input.value = "";
+      shut();
+      void landCity(key);
     } else {
       p = { ...p, ended: true };
       st = stateOf(round, p);
       save();
-      void finish(true);
+      void leaveBorders();
     }
   });
 
@@ -1628,7 +2043,7 @@ export async function initBorders(
     settleTags();
     root.classList.add("gn-open");
     popTags();
-    if (st.done) return void finish(true);
+    if (st.stage !== "borders") return void leaveBorders();
     busy = false;
     syncEntry();
     const have = [...st.found].map((c) => nameOf(c).n);
@@ -1663,21 +2078,32 @@ export async function initBorders(
 
   function syncEntry(): void {
     showBtn.disabled = busy;
-    showBtn.textContent = st.known ? "Show the rest" : "Show me";
-    input.placeholder = st.known ? "Name a neighbor" : `Name the ${noun}`;
+    const borders = st.stage === "borders";
+    showBtn.textContent = borders ? "Show the rest" : "Show me";
+    input.placeholder = borders
+      ? "Name a neighbor"
+      : st.stage === "capital"
+        ? "Name the capital"
+        : st.stage === "biggest"
+          ? "Name the city"
+          : `Name the ${noun}`;
     input.setAttribute(
       "aria-label",
-      st.known ? `A ${noun} ${answer.n} touches` : `The ${noun}'s name`,
+      borders
+        ? `A ${noun} ${answer.n} touches`
+        : inCities()
+          ? asking()
+          : `The ${noun}'s name`,
     );
     goBtn.disabled = busy || !input.value.trim();
   }
 
   /* ------------------------------------------------------------ the answer */
 
-  /** Beside a neighbor on the card: how long the border is, or a state's capital. */
+  /** Beside a neighbor on the card: how long the border is, where that's known. */
   const noteOf = (i: number): string => {
-    const { c, km } = round.n[i];
-    return km === undefined ? (nameOf(c).k ?? "") : miles(km);
+    const { km } = round.n[i];
+    return km === undefined ? "" : miles(km);
   };
   function fillCard(): void {
     q("[data-gn-kicker]").textContent =
@@ -1686,10 +2112,20 @@ export async function initBorders(
         : `More ${nouns} \u00b7 number ${moreN()} today`;
     q("[data-gn-card-name]").textContent = answer.n;
     q("[data-gn-card-touch]").textContent =
-      (answer.k ? `Capital ${answer.k} \u00b7 ` : "") +
       `Touches ${plural(round.n.length, noun, nouns)}`;
+    const fact = q("[data-gn-fact]");
+    fact.hidden = !round.fact;
+    fact.textContent = round.fact ? `${round.fact} ` : "";
+    if (round.read) {
+      const link = document.createElement("a");
+      link.href = `https://en.wikipedia.org/wiki/${encodeURIComponent(round.read.replaceAll(" ", "_"))}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Read about it";
+      fact.append(link);
+    }
     const rows = q("[data-gn-rows]");
-    rows.className = `gn-rows${round.n.length > 9 ? " is-many" : ""}`;
+    rows.className = `gn-rows${round.n.length > 9 ? " is-many" : ""}${round.cities ? " is-short" : ""}`;
     rows.innerHTML = near
       .filter((n) => n.look !== "given")
       .map((n, i) => {
@@ -1711,6 +2147,13 @@ export async function initBorders(
     q("[data-gn-points]").innerHTML =
       `<dt>${guesses}</dt><dd>${count(st.country)}</dd>` +
       `<dt>Borders, ${borders}</dt><dd>${count(st.borders)}</dd>` +
+      (st.cities
+        ? CITY_KEYS.map((key) => {
+            const { right, points } = st.cities![key];
+            const { n } = round.cities![key];
+            return `<dt class="${right ? "is-city" : "is-city is-missed"}">${CITY_LABEL[key]} <b>${esc(n)}</b></dt><dd>${count(right ? points : 0)}</dd>`;
+          }).join("")
+        : "") +
       `<dt class="is-total">Score</dt><dd class="is-total" data-gn-total>0</dd>`;
     fillKeys();
   }
@@ -1748,13 +2191,16 @@ export async function initBorders(
   }
 
   function showBanner(animate: boolean): void {
-    const tier = tierOf(st.score);
+    const tier = tierOf(st.score, maxOf(round));
     const el = document.createElement("div");
     el.className = "dl-banner";
     el.dataset.tier = String(tier);
     el.innerHTML = `<b class="dl-px25"></b><span class="dl-px15"></span>`;
     el.children[0].textContent = VERDICTS[tier];
-    el.children[1].textContent = `${st.found.size} of ${plural(round.n.length, "border")}${st.named ? "" : `, and not the ${noun}`}`;
+    const cities = st.cities
+      ? ` \u00b7 ${CITY_KEYS.filter((k) => st.cities![k].right).length} of 2 cities`
+      : "";
+    el.children[1].textContent = `${st.found.size} of ${plural(round.n.length, "border")}${cities}${st.named ? "" : `, and not the ${noun}`}`;
     ui.append(el);
     if (!animate || reduced()) return;
     window.setTimeout(stampSound, 120);
@@ -1767,6 +2213,25 @@ export async function initBorders(
       ],
       { duration: 300, easing: "steps(8, end)", fill: "backwards" },
     );
+  }
+
+  /** The neighbors nobody named, filled in one after another. */
+  async function showMissed(animate: boolean): Promise<void> {
+    const g = gen;
+    const missed = near.filter((n) => n.look === "dark");
+    if (!animate || reduced()) {
+      for (const n of missed) turn(n, "missed", false);
+      return;
+    }
+    await wait(st.found.size === round.n.length ? 520 : 260);
+    for (const n of missed) {
+      if (g !== gen) return;
+      turn(n, "missed", true);
+      fitTags();
+      tickSound(0.2);
+      await wait(Math.max(70, Math.min(190, 1100 / missed.length)));
+    }
+    await wait(missed.length ? 420 : 60);
   }
 
   /** The round's over: the ones that weren't named, the verdict, the card. */
@@ -1783,21 +2248,10 @@ export async function initBorders(
       save();
     }
     const lastOfDay = mode === "more" && !moreLeft();
-    const missed = near.filter((n) => n.look === "dark");
-    if (animate && !reduced()) {
-      await wait(st.found.size === round.n.length ? 520 : 260);
-      for (const n of missed) {
-        if (!live()) return;
-        turn(n, "missed", true);
-        fitTags();
-        tickSound(0.2);
-        await wait(Math.max(70, Math.min(190, 1100 / missed.length)));
-      }
-      await wait(missed.length ? 420 : 60);
-      if (!live()) return;
-    } else for (const n of missed) turn(n, "missed", false);
+    if (!st.cities) await showMissed(animate);
+    if (!live()) return;
 
-    const tier = tierOf(st.score);
+    const tier = tierOf(st.score, maxOf(round));
     const plan = planForTier(tier);
     root.classList.add("gn-done");
     setHow(false);
@@ -1806,15 +2260,20 @@ export async function initBorders(
     card.style.visibility = "hidden";
     await frameWorld(answerRoom(), animate, 520);
     if (!live()) return;
+    // The labels are most of a frame's work on a slow phone, so they're put in
+    // their places while nothing moves, before the ripples and the banner.
+    if (animate) await nextFrame();
+    settleTags();
+    if (animate) for (let i = 0; i < 2; i++) await nextFrame();
+    if (!live()) return;
     if (animate) {
       if (!reduced()) hit = { at: now(), tier };
       hitSound(tier);
       m.redraw();
     }
     showBanner(animate);
-    settleTags();
     if (animate)
-      announce.textContent = `${VERDICTS[tier]}. ${answer.n} touches ${near.map((n) => n.name.n).join(", ")}. ${count(st.score)} points.`;
+      announce.textContent = `${VERDICTS[tier]}. ${answer.n} touches ${near.map((n) => n.name.n).join(", ")}. ${count(st.score)} points. ${round.fact ?? ""}`;
     await wait(animate ? 260 : 0);
     if (!live()) return;
     const total = q("[data-gn-total]");
@@ -2012,9 +2471,14 @@ export async function initBorders(
     clearMarkers();
     for (const n of near) n.el.remove();
     near = [];
+    for (const x of pins) [x.dot, x.tag].forEach((el) => el.remove());
+    pins = [];
+    book = null;
+    booked = openCities();
     ownEl?.remove();
     ownEl = null;
     ownSpot = null;
+    ownBy = { x: 0, y: 0 };
     ui.querySelectorAll(".dl-banner").forEach((el) => el.remove());
     // The panels come back in from off the screen. Everything here is laid out
     // round where they'll be, so they go straight there, unseen, and slide in
@@ -2052,13 +2516,21 @@ export async function initBorders(
     makeNear();
     nameTag();
     dealBorders(false);
+    if (st.cities && st.stage !== "borders") {
+      await showMissed(false);
+      dealCities(false);
+      for (const key of CITY_KEYS) if (st.cities[key].over) addPin(key);
+      if (!st.done) await booked;
+      if (g !== gen) return;
+    }
     tell();
     syncEntry();
     sizeUp();
     await setStage();
     Object.assign(view, { open: 1, slide: 1, dusk: 1 });
     root.classList.add("gn-open");
-    await frameWorld(playRoom(), false);
+    if (inCities()) await frameState(false);
+    else await frameWorld(playRoom(), false);
     if (g !== gen) return;
     settleTags();
     if (st.done) await finish(false);
@@ -2169,6 +2641,7 @@ export async function initBorders(
       sizeUp();
       if (!shape || busy) return;
       if (!st.known) void setStage();
+      else if (inCities()) void frameState(false).then(settleTags);
       else {
         void frameWorld(
           root.classList.contains("gn-card-up") ? answerRoom() : playRoom(),
@@ -2213,6 +2686,7 @@ export async function initBorders(
   (window as unknown as { __gn: unknown }).__gn = {
     round: () => round,
     state: () => ({ ...st, found: [...st.found], busy, mode }),
+    cities: () => book && { ...book, states: undefined },
     stage: () => stage,
     async load(c: string) {
       const r = data.rounds.find((x) => x.c === c);

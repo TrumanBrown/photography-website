@@ -6,8 +6,9 @@
  *
  * A round has two halves. First the country, from its outline, in six
  * guesses. Then the countries it touches, in any order, until they're all
- * named or three guesses have missed. The rounds are built by
- * scripts/build-good-neighbors.mjs.
+ * named or three guesses have missed. A state goes on to its capital and its
+ * biggest city, three guesses each (state-cities.ts has the names). The rounds
+ * are built by scripts/build-good-neighbors.mjs and build-state-lines.mjs.
  */
 import { commas } from "../plain-format";
 import { kmToMiles } from "../units";
@@ -26,10 +27,19 @@ export interface Named {
   a?: string[];
 }
 export interface Name extends Named {
-  /** A state's capital, for the answer card. */
-  k?: string;
   /** The middle of it, [lon, lat]. */
   at: [number, number];
+}
+
+/** The two cities a state's round asks for, in that order. */
+export const CITY_KEYS = ["capital", "biggest"] as const;
+export type CityKey = (typeof CITY_KEYS)[number];
+export interface PinnedCity {
+  n: string;
+  /** [lon, lat]. */
+  at: [number, number];
+  /** People inside its limits. */
+  p?: number;
 }
 
 export interface Round {
@@ -42,6 +52,10 @@ export interface Round {
   given?: string[];
   /** True only of land that isn't drawn, so it costs nothing: why, by country. */
   also?: Record<string, string>;
+  cities?: Record<CityKey, PinnedCity>;
+  /** One thing about it for the answer card, and the article to read. */
+  fact?: string;
+  read?: string;
 }
 
 export interface Data {
@@ -162,6 +176,11 @@ export const BORDERS = 2000;
 export const MISSES = 3;
 export const MISS_COST = 200;
 export const MAX_SCORE = COUNTRY + BORDERS;
+/** What each of a state's cities is worth, in how many guesses. A miss costs MISS_COST. */
+export const CITY = 500;
+export const CITY_TRIES = 3;
+export const maxOf = (round: { cities?: unknown }): number =>
+  MAX_SCORE + (round.cities ? CITY * CITY_KEYS.length : 0);
 
 /** What a browser has done in a round. Everything else follows from it. */
 export interface Progress {
@@ -173,6 +192,8 @@ export interface Progress {
   picks: string[];
   /** Asked to be shown the rest of the borders. */
   ended: boolean;
+  /** The same for a state's cities, by name ("Chicago, IL" from elsewhere). */
+  cities?: Partial<Record<CityKey, { tries: string[]; shown: boolean }>>;
 }
 
 export const fresh = (): Progress => ({
@@ -192,7 +213,18 @@ export function pickOf(round: Round, c: string): Pick {
   return round.also && c in round.also ? "also" : "wrong";
 }
 
+/** What a round is asking for now. */
+export type Stage = "name" | "borders" | CityKey | "done";
+export interface CityState {
+  right: boolean;
+  wrong: string[];
+  /** It's been settled, right or not. */
+  over: boolean;
+  points: number;
+}
+
 export interface State {
+  stage: Stage;
   named: boolean;
   /** The first half is over, named or not. */
   known: boolean;
@@ -206,7 +238,22 @@ export interface State {
   upTo: number;
   country: number;
   borders: number;
+  cities: Record<CityKey, CityState> | null;
   score: number;
+}
+
+function cityState(round: Round, p: Progress, key: CityKey): CityState {
+  const { tries, shown } = p.cities?.[key] ?? { tries: [], shown: false };
+  const { n } = round.cities![key];
+  const right = tries.includes(n);
+  const wrong = tries.filter((t) => t !== n);
+  const over = right || shown || wrong.length >= CITY_TRIES;
+  return {
+    right,
+    wrong,
+    over,
+    points: over && !right ? 0 : CITY - MISS_COST * wrong.length,
+  };
 }
 
 export function stateOf(round: Round, p: Progress): State {
@@ -216,9 +263,21 @@ export function stateOf(round: Round, p: Progress): State {
   const touching = new Set(round.n.map((x) => x.c));
   const found = new Set([...wrong, ...p.picks].filter((c) => touching.has(c)));
   const misses = p.picks.filter((c) => pickOf(round, c) === "wrong");
-  const done =
+  const crossed =
     known &&
     (p.ended || found.size === touching.size || misses.length >= MISSES);
+  const cities = round.cities
+    ? {
+        capital: cityState(round, p, "capital"),
+        biggest: cityState(round, p, "biggest"),
+      }
+    : null;
+  const stage: Stage = !known
+    ? "name"
+    : !crossed
+      ? "borders"
+      : ((cities && CITY_KEYS.find((k) => !cities[k].over)) ?? "done");
+  const inCities = cities ? cities.capital.points + cities.biggest.points : 0;
   const country = known && !named ? 0 : COUNTRY - TRY_COST * wrong.length;
   const lost = MISS_COST * misses.length;
   const share =
@@ -227,26 +286,36 @@ export function stateOf(round: Round, p: Progress): State {
       : Math.round((BORDERS * found.size) / touching.size / 10) * 10;
   const borders = Math.max(0, share - lost);
   return {
+    stage,
     named,
     known,
     wrong,
     found,
     misses,
-    done,
-    upTo: country + (done ? borders : BORDERS - lost),
+    done: stage === "done",
+    upTo: country + (crossed ? borders : BORDERS - lost) + inCities,
     country,
     borders,
-    score: country + borders,
+    cities,
+    score:
+      country +
+      borders +
+      (cities
+        ? CITY_KEYS.reduce(
+            (sum, k) => sum + (cities[k].right ? cities[k].points : 0),
+            0,
+          )
+        : 0),
   };
 }
 
 export type Tier = 0 | 1 | 2 | 3 | 4;
 
-export function tierOf(score: number): Tier {
-  if (score >= MAX_SCORE) return 4;
-  if (score >= 4000) return 3;
-  if (score >= 2500) return 2;
-  return score >= 1000 ? 1 : 0;
+export function tierOf(score: number, max = MAX_SCORE): Tier {
+  if (score >= max) return 4;
+  if (score >= max * 0.8) return 3;
+  if (score >= max * 0.5) return 2;
+  return score >= max * 0.2 ? 1 : 0;
 }
 
 /** The verdict for each tier, the worst first. */
@@ -334,7 +403,7 @@ export const fold = (s: string): string =>
 const closed = (s: string): string => fold(s).replace(/ /g, "");
 
 /** Letters to change, add or drop to turn one word into another. */
-function slips(a: string, b: string): number {
+export function slips(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const next = [i];
@@ -432,16 +501,36 @@ const codes = (raw: unknown, known: ReadonlySet<string>): string[] =>
       )
     : [];
 
+/** A state's city guesses from storage, or nothing if there were none. */
+function readCityTries(raw: unknown): Progress["cities"] {
+  if (!raw || typeof raw !== "object") return undefined;
+  const out: NonNullable<Progress["cities"]> = {};
+  for (const key of CITY_KEYS) {
+    const had = (raw as Record<string, unknown>)[key] as
+      { tries?: unknown; shown?: unknown } | undefined;
+    if (!had || typeof had !== "object") continue;
+    const tries = Array.isArray(had.tries)
+      ? [...new Set(had.tries)].filter(
+          (t): t is string => typeof t === "string",
+        )
+      : [];
+    out[key] = { tries: tries.slice(0, CITY_TRIES), shown: had.shown === true };
+  }
+  return out;
+}
+
 /** A round's progress from storage, with anything that isn't a country left out. */
 export function readProgress(raw: unknown, names: readonly Name[]): Progress {
   if (!raw || typeof raw !== "object") return fresh();
   const s = raw as Record<string, unknown>;
   const known = new Set(names.map(({ c }) => c));
+  const cities = readCityTries(s.cities);
   return {
     tries: codes(s.tries, known).slice(0, TRIES),
     shown: s.shown === true,
     picks: codes(s.picks, known),
     ended: s.ended === true,
+    ...(cities && { cities }),
   };
 }
 
@@ -478,10 +567,20 @@ export function shareLines(
     ...round.n.filter((n) => s.found.has(n.c)).map(() => TIER_SQUARE[3]),
     ...round.n.filter((n) => !s.found.has(n.c)).map(() => "\u2B1B"),
   ];
+  const { cities } = s;
   return [
     `${game.noun[0].toUpperCase()}${game.noun.slice(1)} ${tries.join("")}`,
     `Borders ${near.join("")}`,
-    `${commas(s.score)} / ${commas(MAX_SCORE)}`,
+    ...(cities
+      ? [
+          `Cities ${CITY_KEYS.map((k) =>
+            !cities[k].right
+              ? "\u2B1B"
+              : TIER_SQUARE[cities[k].wrong.length ? 3 : 4],
+          ).join("")}`,
+        ]
+      : []),
+    `${commas(s.score)} / ${commas(maxOf(round))}`,
   ];
 }
 

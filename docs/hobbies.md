@@ -567,7 +567,7 @@ sales, a globe with every country darker the nearer it is to Egypt, and one with
 **Today's nine are a set** ([src/lib/hobbies/puzzle-set.ts](../src/lib/hobbies/puzzle-set.ts)). The
 square before each card's line is empty until the puzzle's played, half full with a set left part way
 through, and full once there's a score. The section's heading counts them ("2 of 5 played today ·
-Next: How high", a link), and once they're all done it shows their scores, the total out of 46,000
+Next: How high", a link), and once they're all done it shows their scores, the total out of 47,000
 and one result to copy (share, on a phone): a square each, the scores, the total and
 trumanbrown.com/hobbies. Each puzzle's own daily result ends with the same thing. Its main key is
 "Next: How high", the first puzzle after it that isn't finished, going round to the start, and after
@@ -2129,7 +2129,33 @@ the two DC has, which have to match the Census Bureau's county adjacency file an
 - DC is on the map with its name showing. Alaska and Hawaii can be guessed and are never the answer.
 - The relief has no lakes, so each round brings the ones near it (`water`) and `paintLakes` fills them
   in. Without them Michigan was a state in the middle of a field.
-- The card shows each state's capital where the countries' shows a border's length.
+- After the borders come its capital and its biggest city (Truman, 2026-12-30: "also add most populous
+  city and capital city for the states", "and a fun fact for each"). The map moves in on the state, and
+  each answer drops a pin where the city is. They're 500 points each, in three guesses, a wrong one costs
+  200, and the round is out of 6,000. In 16 states one city is both, and it's asked for twice.
+- A wrong answer says what it is: "Spokane is 2nd in Washington", "Portland is in Oregon". Something that
+  isn't a city of its own (Brooklyn, Arlington in Virginia, Metairie) costs nothing. The names offered
+  while you type are in alphabetical order, so the list never says which is the biggest.
+- The answer card has a fact about the state, with a link to read more.
+
+**The cities.** [state-cities-lib.mjs](../scripts/state-cities-lib.mjs) reads the Census Bureau's estimates
+for July 1, 2025: every incorporated place in the state, by the people inside its own limits, so suburbs
+don't count. When the next year's come out each May, change the file's name and the column in it and run
+`npm run build:state-lines`. It stops if a state's two biggest are within 500 people. In 2025 the closest
+were West Virginia (Charleston by 1,302) and Wyoming (Cheyenne by 7,736). Each capital has to be
+the one Natural Earth marks, and each of the two cities has to be within 13 miles in GeoNames and the
+Census gazetteer, and inside the state's outline. Places that aren't cities come from the same estimates'
+townships and from GeoNames (CC BY 4.0, credited on the card). `state-lines-cities/<id>.json` has a state's
+cities in order of size, about 7 KB at the most, and `us.json` every city of 20,000 people and every
+capital, for the ones in other states. They load once the round has. The rules are in
+[state-cities.ts](../src/lib/hobbies/state-cities.ts).
+
+**The facts** are in [state-lines-facts.json](../scripts/state-lines-facts.json), by hand: the fact, the
+Wikipedia article it links to, and any number that's from somewhere else. The build checks every other number
+against the article. All 48 were checked again by someone who didn't write them, outside Wikipedia, and 13
+were changed: Jell-O isn't Utah's official snack in its law, and only some of Hershey's streetlights are
+Kisses. Two to look at again in 2027: Arizona's (daylight saving time) and Vermont's (McDonald's in
+Montpelier).
 
 The countries' card has no opening scene yet, so it opens with the plain dive into the plate. The plate is Norway
 and the three countries it touches, drawn from the same shapes (`"kind": "borders"` in the

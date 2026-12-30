@@ -35,3 +35,10 @@ export const weekdayDate = (at: Date): string =>
 /** "Saturday, October 12, 2019" for a day kept in UTC. */
 export const fullDateUtc = (at: Date): string =>
   `${DAYS[at.getUTCDay()]}, ${MONTHS[at.getUTCMonth()]} ${at.getUTCDate()}, ${at.getUTCFullYear()}`;
+
+/** 11 is "11th", 22 is "22nd", 4120 is "4,120th". */
+export function ordinal(n: number): string {
+  const last = n % 10;
+  const teen = Math.floor((n % 100) / 10) === 1;
+  return `${commas(n)}${teen ? "th" : (["th", "st", "nd", "rd"][last] ?? "th")}`;
+}

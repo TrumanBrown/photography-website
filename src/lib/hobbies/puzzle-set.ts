@@ -48,7 +48,7 @@ export const SET: readonly SetPuzzle[] = [
   {
     slug: "state-lines",
     name: "State lines",
-    best: 5000,
+    best: 6000,
     since: "2026-12-29",
   },
   {

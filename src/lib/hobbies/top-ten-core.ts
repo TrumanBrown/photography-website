@@ -8,7 +8,7 @@
  * one costs 100 and the fifth ends it. The lists are built by
  * scripts/build-top-ten.mjs.
  */
-import { commas } from "../plain-format";
+import { commas, ordinal } from "../plain-format";
 import { fold, type Named, type Tier } from "./good-neighbors-core";
 import { TIER_SQUARE } from "./pixel-game";
 import { dailyRound, dayOf, dayOrder } from "./puzzle-daily";
@@ -380,12 +380,7 @@ export const VERDICTS = [
   "All ten",
 ] as const;
 
-/** 11 is "11th", 22 is "22nd", 4120 is "4,120th". */
-export function ordinal(n: number): string {
-  const last = n % 10;
-  const teen = Math.floor((n % 100) / 10) === 1;
-  return `${commas(n)}${teen ? "th" : (["th", "st", "nd", "rd"][last] ?? "th")}`;
-}
+export { ordinal };
 
 /**
  * A name with its first letters showing and the rest as gaps:
