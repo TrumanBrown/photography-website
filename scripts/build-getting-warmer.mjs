@@ -168,6 +168,19 @@ const TOUCHES = {
   FRA: "It touches 8 countries in Europe, and its longest border there is with Spain.",
   GBR: "It only touches Ireland, not counting the land it has overseas.",
   NLD: "It touches Germany and Belgium, and shares the island of Saint Martin with France.",
+  // Islands with people on them that belong to another country, and lie nearer
+  // than the nearest country does.
+  ATG: "It has no land borders. The nearest country is Saint Kitts and Nevis, not counting Montserrat, which is British.",
+  BHS: "It has no land borders. The nearest country is Cuba, not counting the Turks and Caicos Islands, which are British.",
+  COM: "It has no land borders. The nearest country is Mozambique, not counting Mayotte, which is French.",
+  DMA: "It has no land borders. The nearest country is Saint Lucia, not counting Guadeloupe and Martinique, which are French.",
+  FJI: "It has no land borders. The nearest country is Tonga, not counting Wallis and Futuna, which are French.",
+  ISL: "It has no land borders. The nearest country is the United Kingdom, not counting Greenland and the Faroe Islands, which are Danish.",
+  KNA: "It has no land borders. The nearest country is Antigua and Barbuda, not counting Sint Eustatius, which is Dutch.",
+  LCA: "It has no land borders. The nearest country is Saint Vincent and the Grenadines, not counting Martinique, which is French.",
+  MUS: "It has no land borders. The nearest country is the Seychelles, not counting Réunion, which is French.",
+  TON: "It has no land borders. The nearest country is Fiji, not counting Wallis and Futuna, which are French.",
+  WSM: "It has no land borders. The nearest country is Tonga, not counting American Samoa, which is part of the US.",
   // Rotuma, which isn't counted here, puts Fiji about as near as Kiribati.
   TUV: "It has no land borders. The nearest countries are Kiribati and Fiji.",
 };
