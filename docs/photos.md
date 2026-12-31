@@ -241,7 +241,7 @@ Pick a session with animals that are hard to tell apart. In October 2026 the che
 
    ```
    AZURE_OPENAI_ENDPOINT   = https://<your-resource>.openai.azure.com/
-   AZURE_OPENAI_DEPLOYMENT = gpt-6.1-sol
+   AZURE_OPENAI_DEPLOYMENT = gpt-6.1-terra
    ```
 
    The workflow signs in through the same OIDC login the site build uses, so no API key exists anywhere and the photos stay in your tenant. To use an API key instead, set the `OPENAI_API_KEY` (or `ANTHROPIC_API_KEY`) secret and the variable `PHOTOS_ENABLED=true`.
@@ -304,7 +304,7 @@ Workflow options (Run workflow): `limit` (photos to analyse, default 300), `over
 
 ## Cost and speed
 
-On this site's deployment (`gpt-6.1-sol`, 50K tokens a minute); times are measured, costs estimated:
+On `gpt-6.1-sol` at 50K tokens a minute; times are measured, costs estimated. The site moved to `gpt-6.1-terra` on 2026-12-31, which costs half as much:
 
 | Job | Time | Cost |
 |---|---|---|

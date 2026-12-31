@@ -138,10 +138,10 @@ Created by [`modules/ai.bicep`](../infra/modules/ai.bicep) only when
 at each photo once and write its caption and its session's description
 ([docs/photos.md](photos.md)). The site build itself never calls it.
 
-- One model deployment, `gpt-6.1-sol`, on `DataZoneStandard`, so requests are
+- One model deployment, `gpt-6.1-terra`, on `DataZoneStandard`, so requests are
   processed inside the US data zone. Azure moves it to each new default version
   on its own; change `modelName`/`modelVersion` before the model's retirement
-  date (March 2028 for this one).
+  date (October 2027 for this one).
 - `disableLocalAuth: true`: API keys don't exist, so there's nothing to store or
   rotate. Callers sign in with Entra ID, which is also why the account needs its
   own custom subdomain.

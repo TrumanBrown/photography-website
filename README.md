@@ -29,7 +29,7 @@ On the engineering side:
 - The site sends a strict Content Security Policy (hashed inline scripts, no `'unsafe-inline'` scripts) and HSTS preload, deploys through two least-privilege Azure identities with no stored keys, and pins every GitHub action to a commit. CodeQL, Dependabot and secret scanning with push protection watch the repo, and photos lose their GPS position before they're published ([docs/security.md](docs/security.md)).
 - Every Azure resource is in Bicep and deploys from a manual workflow behind a GitHub environment ([docs/iac-bicep.md](docs/iac-bicep.md)).
 - Builds run on every push and every hour, pick up new photos from Blob Storage, and move the image variants back to Blob so the Static Web Apps deploy stays a few megabytes. Azure sign-ins retry, so a GitHub token hiccup doesn't fail a deploy ([docs/cicd.md](docs/cicd.md)).
-- It cost about $18 a month in December, domain included, and should come down to about $13 ([What it costs](#what-it-costs)).
+- It cost about $18 a month in December, domain included, and should come down to about $8 ([What it costs](#what-it-costs)).
 
 ## Quick links
 
@@ -69,7 +69,7 @@ The site is a static Astro build on Azure Static Web Apps, with the photos in Az
 - Domain and DNS: Azure App Service Domain and Azure DNS.
 - IaC: Bicep ([docs/iac-bicep.md](docs/iac-bicep.md)).
 - CI/CD: GitHub Actions with OIDC federation and no long-lived secrets, a blob-only identity for builds and a separate one for the manual infra deploy ([docs/cicd.md](docs/cicd.md)).
-- Cost: about $13 a month at personal traffic, `.com` domain included ([What it costs](#what-it-costs), [docs/azure.md](docs/azure.md#monthly-cost)).
+- Cost: about $8 a month at personal traffic, `.com` domain included ([What it costs](#what-it-costs), [docs/azure.md](docs/azure.md#monthly-cost)).
 - My name and other personal details in this repo: [docs/privacy.md](docs/privacy.md).
 
 ## The Instagram pipeline
@@ -129,8 +129,10 @@ Then I cut what nobody would notice:
   minute.
 - Page images no page uses anymore get deleted. There were 19,000, about half
   of everything stored.
+- A newer model writes the captions at half the price. I compared the two on 12
+  photos first, and the new one matched my iNaturalist IDs just as well.
 
-That should bring it to about $12.70. A monthly budget emails me when the bill
+That should bring it to about $8.40. A monthly budget emails me when the bill
 passes half of $15, and if downloads ever run away, a switch turns the photos
 off ([docs/azure.md](docs/azure.md#the-photo-switch)). The full table is in
 [docs/azure.md](docs/azure.md#monthly-cost).

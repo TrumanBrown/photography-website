@@ -14,10 +14,10 @@ param ciIdentityName string = 'id-photography-bootstrap'
 param ciIdentityResourceGroup string = 'rg-photography-bootstrap'
 
 @description('Model that drafts session descriptions. It must accept image input.')
-param modelName string = 'gpt-6.1-sol'
+param modelName string = 'gpt-6.1-terra'
 
 @description('Model version. Azure moves the deployment to each new default version on its own.')
-param modelVersion string = '2026-09-29'
+param modelVersion string = '2026-10-26'
 
 @description('DataZoneStandard keeps processing inside the US data zone. GlobalStandard has the widest availability.')
 param skuName string = 'DataZoneStandard'

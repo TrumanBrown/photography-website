@@ -73,7 +73,7 @@ All inside resource group `rg-photography-prod`, except the bootstrap identity (
 | ↳ Custom domain bindings (apex + `www`) | Created by [scripts/bind-domain.sh](../scripts/bind-domain.sh) after the domain is registered, not by Bicep (the apex validation token only exists once binding starts). |
 | **User-assigned managed identity** `id-photography-deploy-<env>` | The build identity: Build and Deploy, Photo captions and Social post sign in as it via OIDC (`AZURE_DEPLOY_CLIENT_ID`). RBAC: `Storage Blob Data Contributor` on the storage account, `Reader` on the RG, and `Cognitive Services OpenAI User` on the Azure OpenAI account when that's deployed. No table access. |
 | ↳ Federated credentials `github-main`, `github-pull-request` | Trust JWTs from this specific repo + branch. No long-lived secrets. |
-| **Azure OpenAI account** `oai-photography-<env>-<suffix>` | Created only when `enableDescribeModel=true`. One model deployment (`gpt-6.1-sol`, US data zone) that the photo pipeline uses to look at each photo once and write captions and session descriptions ([docs/photos.md](photos.md)). API keys are disabled; workflows reach it through their OIDC login, with inference-only access. |
+| **Azure OpenAI account** `oai-photography-<env>-<suffix>` | Created only when `enableDescribeModel=true`. One model deployment (`gpt-6.1-terra`, US data zone) that the photo pipeline uses to look at each photo once and write captions and session descriptions ([docs/photos.md](photos.md)). API keys are disabled; workflows reach it through their OIDC login, with inference-only access. |
 | **Communication Services** `acs-photography-<env>-<suffix>` and **Email Communication Service** `email-photography-<env>-<suffix>` | Created only when `enableContactEmail=true`. Emails you a copy of each contact form message from an Azure-managed sending address (`DoNotReply@<id>.azurecomm.net`), so there's no DNS to set up. See [Contact form email](#contact-form-email). |
 | **Logic App** `logic-photography-<env>-warmup` | Created only when `enableApiWarmup=true`. Calls `GET /api/track?warm=1` every three minutes, so the Functions process never idles out and no visitor waits on a cold start ([docs/analytics.md](analytics.md#warm-up-ping)). No secrets. |
 | **Logic App** `logic-photography-<env>-scheduler` | Created only when `enableSocialScheduler=true`. A timer that starts the Instagram posting and photo workflows on GitHub, because GitHub's own scheduler skips many runs ([docs/social.md](social.md#what-runs-automatically)). Uses the Static Web App's `GITHUB_TOKEN` setting. |
@@ -92,7 +92,7 @@ Measured from the bill for the 30 days to December 27, 2026, with what each line
 
 | Service | Tier / Usage | Measured | After the changes |
 |---|---|---|---|
-| Azure OpenAI (optional) | Captions, descriptions and Instagram posts: 2.8M tokens in and 0.2M out. About $1.35 for 90 new photos, and about 8 cents on a day with nothing new. Prompt caching is off now, since it billed 25% extra for prompts nothing read back ([photos.md](photos.md#cost-and-speed)) | $9.84 | $8.65 |
+| Azure OpenAI (optional) | Captions, descriptions and Instagram posts: 2.8M tokens in and 0.2M out. About $1.35 for 90 new photos, and about 8 cents on a day with nothing new. Prompt caching is off now, since it billed 25% extra for prompts nothing read back, and `gpt-6.1-terra` costs half what `gpt-6.1-sol` did ([photos.md](photos.md#cost-and-speed)) | $9.84 | $4.33 |
 | Logic App warm-up ping (optional) | Consumption, two actions a run, 4,000 free a month. Every minute before, every three minutes now ([analytics.md](analytics.md#warm-up-ping)) | $2.14 | $0.63 |
 | Egress to the public | About 16 GB. Pay-as-you-go includes 100 GB a month, then it's $0.087/GB. The subscription measured here had no free amount | $1.42 | $0.00 |
 | Transfer between regions | $0.02/GB. The Functions run in West US 2 and storage is in West US 3, so each new process loading the 65 MB analytics lookup counts (about 31 GB a month), and so do builds with a cold cache (about 11 GB) | $1.16 | $1.16 |
@@ -103,7 +103,7 @@ Measured from the bill for the 30 days to December 27, 2026, with what each line
 | Functions, email and the posting timer | Static Web Apps' Functions, Communication Services, about 1,000 timer runs | $0.09 | $0.05 |
 | Static Web Apps | Free tier (100 GB bandwidth, TLS, PR previews) | $0.00 | $0.00 |
 | App Service Domain (`.com`) | $11.99/yr | $1.00 | $1.00 |
-| **Total** | | **$18.07** | **about $12.70** |
+| **Total** | | **$18.07** | **about $8.40** |
 
 At ten times the traffic, egress adds about $9 a month. The most the site should cost is $15 a month, and the next section is what guards that.
 
